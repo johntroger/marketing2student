@@ -1,4 +1,4 @@
-import { Article, MarketingTool } from '../types';
+import { Article, MarketingCaseStudy, MarketingTool } from '../types';
 
 /**
  * Remove Vietnamese accents and normalize for flexible search
@@ -164,6 +164,56 @@ export function searchTools(items: MarketingTool[], query: string, limit = 6): M
 
     if (score > 0) {
       scored.push({ item, score: score + (item.featured ? 8 : 0) });
+    }
+  }
+
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, limit).map((s) => s.item);
+}
+
+export function matchCaseStudy(item: MarketingCaseStudy, query: string): boolean {
+  if (!query || !query.trim()) return true;
+  const normQuery = normalizeVietnamese(query);
+  const full = normalizeVietnamese(
+    `${item.title} ${item.titleEn || ''} ${item.brand} ${item.industry} ${item.executiveSummary} ${item.frameworksUsed.join(' ')} ${item.slug}`
+  );
+  if (full.includes(normQuery)) return true;
+  const tokens = normQuery.split(/\s+/).filter(Boolean);
+  return tokens.length > 1 && tokens.every((t) => full.includes(t));
+}
+
+export function searchCaseStudies(
+  items: MarketingCaseStudy[],
+  query: string,
+  limit = 6
+): MarketingCaseStudy[] {
+  if (!query || !query.trim()) return [];
+  const normQuery = normalizeVietnamese(query);
+  const tokens = normQuery.split(/\s+/).filter(Boolean);
+  const scored: { item: MarketingCaseStudy; score: number }[] = [];
+
+  for (const item of items) {
+    const normTitle = normalizeVietnamese(item.title);
+    const normBrand = normalizeVietnamese(item.brand);
+    const normSummary = normalizeVietnamese(item.executiveSummary);
+    const normFrameworks = normalizeVietnamese(item.frameworksUsed.join(' '));
+    const normIndustry = normalizeVietnamese(item.industry);
+    const full = `${normTitle} ${normBrand} ${normSummary} ${normFrameworks} ${normIndustry} ${item.slug}`;
+
+    let score = 0;
+    if (normBrand === normQuery || normTitle === normQuery) score += 100;
+    else if (normBrand.includes(normQuery)) score += 65;
+    else if (normTitle.includes(normQuery)) score += 50;
+
+    if (normFrameworks.includes(normQuery) || item.slug.includes(normQuery)) score += 30;
+    if (normSummary.includes(normQuery) || normIndustry.includes(normQuery)) score += 18;
+
+    if (score === 0 && tokens.length > 1 && tokens.every((t) => full.includes(t))) {
+      score += 15;
+    }
+
+    if (score > 0) {
+      scored.push({ item, score });
     }
   }
 

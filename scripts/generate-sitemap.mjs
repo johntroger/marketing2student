@@ -143,10 +143,11 @@ Sitemap: ${BASE_URL}/sitemap.xml
   const categorySlugs = extractCategorySlugs();
   const martechToolSlugs = extractTopLevelToolSlugs(path.resolve('src/data/tools'));
   const aiToolSlugs = extractTopLevelToolSlugs(path.resolve('src/data/ai-tools'));
+  const caseStudySlugs = extractTopLevelToolSlugs(path.resolve('src/data/case-studies'));
   const bookSlugs = extractMarketingBookSlugs();
 
   console.log(
-    `Found ${martechToolSlugs.length} Martech tools, ${aiToolSlugs.length} AI tools, ${bookSlugs.length} Marketing books, ${articleSlugs.length} published articles, ${categorySlugs.length} categories.`
+    `Found ${martechToolSlugs.length} Martech tools, ${aiToolSlugs.length} AI tools, ${caseStudySlugs.length} Case studies, ${bookSlugs.length} Marketing books, ${articleSlugs.length} published articles, ${categorySlugs.length} categories.`
   );
 
   const urls = [
@@ -156,6 +157,7 @@ Sitemap: ${BASE_URL}/sitemap.xml
     { loc: `${BASE_URL}/tu-sach-cua-toi`, priority: '0.8', changefreq: 'daily' },
     { loc: `${BASE_URL}/cong-cu`, priority: '0.9', changefreq: 'daily' },
     { loc: `${BASE_URL}/ai-tools`, priority: '0.9', changefreq: 'daily' },
+    { loc: `${BASE_URL}/case-study`, priority: '0.9', changefreq: 'daily' },
     { loc: `${BASE_URL}/blog`, priority: '0.9', changefreq: 'daily' },
     { loc: `${BASE_URL}/luyen-tap`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${BASE_URL}/ai-lab`, priority: '0.9', changefreq: 'weekly' },
@@ -189,6 +191,14 @@ Sitemap: ${BASE_URL}/sitemap.xml
   for (const slug of aiToolSlugs) {
     urls.push({
       loc: `${BASE_URL}/ai-tools/${slug}`,
+      priority: '0.8',
+      changefreq: 'weekly',
+    });
+  }
+
+  for (const slug of caseStudySlugs) {
+    urls.push({
+      loc: `${BASE_URL}/case-study/${slug}`,
       priority: '0.8',
       changefreq: 'weekly',
     });

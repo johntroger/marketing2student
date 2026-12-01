@@ -22,9 +22,12 @@ import { LibraryPage } from './pages/LibraryPage';
 import { PublicNftBookshelfPage } from './pages/PublicNftBookshelfPage';
 import { MyBookshelfPage } from './pages/MyBookshelfPage';
 import { AdminPage } from './pages/AdminPage';
+import { CaseStudiesCatalogPage } from './pages/CaseStudiesCatalogPage';
+import { CaseStudyDetailPage } from './pages/CaseStudyDetailPage';
 import { Search, X, Clock } from 'lucide-react';
 import { articles } from './data/articles';
-import { searchArticles } from './utils/search';
+import { caseStudies } from './data/caseStudies';
+import { searchArticles, searchCaseStudies } from './utils/search';
 
 function ScrollToTop() {
   const { pathname, search } = useLocation();
@@ -71,7 +74,8 @@ function QuickSearchDialog({
   if (!isOpen) return null;
 
   const localizedPool = isEn ? articles.map((a) => localizeArticle(a, lang)) : articles;
-  const filtered = query.trim() ? searchArticles(localizedPool, query, 8) : [];
+  const filtered = query.trim() ? searchArticles(localizedPool, query, 6) : [];
+  const filteredCases = query.trim() ? searchCaseStudies(caseStudies, query, 3) : [];
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-ink-900/60 backdrop-blur-sm">
@@ -103,8 +107,33 @@ function QuickSearchDialog({
           )}
         </div>
 
-        {filtered.length > 0 ? (
+        {filtered.length > 0 || filteredCases.length > 0 ? (
           <div className="max-h-96 overflow-y-auto divide-y divide-slate-100">
+            {filteredCases.map((cs) => (
+              <div
+                key={`qs-case-${cs.id}`}
+                onClick={() => {
+                  navigate(`/case-study/${cs.slug}`);
+                  onClose();
+                }}
+                className="p-3.5 hover:bg-brand-50/40 cursor-pointer flex items-center justify-between transition-colors"
+              >
+                <div>
+                  <h4 className="text-xs font-bold text-ink-900 line-clamp-1">
+                    {isEn && cs.titleEn ? cs.titleEn : cs.title}
+                  </h4>
+                  <p className="text-[11px] text-ink-500 line-clamp-1 mt-0.5">
+                    {isEn && cs.executiveSummaryEn ? cs.executiveSummaryEn : cs.executiveSummary}
+                  </p>
+                  <div className="flex items-center gap-2 mt-1">
+                    <span className="text-[10px] font-semibold text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded">
+                      Case Study • {cs.brand}
+                    </span>
+                    <span className="text-[10px] text-ink-400">• {cs.countryOrRegion}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
             {filtered.map((a) => (
               <div
                 key={a.id}
@@ -167,6 +196,8 @@ export function App() {
               <Route path="/cong-cu/:slug" element={<ToolDetailPage />} />
               <Route path="/ai-tools" element={<AiToolsCatalogPage />} />
               <Route path="/ai-tools/:slug" element={<ToolDetailPage />} />
+              <Route path="/case-study" element={<CaseStudiesCatalogPage />} />
+              <Route path="/case-study/:slug" element={<CaseStudyDetailPage />} />
               <Route path="/blog" element={<BlogCatalogPage />} />
               <Route path="/tai-nguyen" element={<ToolsCatalogPage />} />
 

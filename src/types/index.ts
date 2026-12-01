@@ -149,3 +149,90 @@ export interface ToolCategoryInfo {
   iconName: string;
 }
 
+export type CaseStudyScope = 'vietnam-asia' | 'global';
+export type CaseStudyOutcome = 'iconic_success' | 'turnaround' | 'classic_failure';
+
+export type CaseStudyAcademicCategoryId =
+  | 'stp-tai-dinh-vi'
+  | 'thuong-hieu-insight'
+  | 'imc-viral'
+  | 'chien-luoc-4ps'
+  | 'digital-growth-data'
+  | 'khung-hoang-that-bai';
+
+export interface CaseStudyDilemmaOption {
+  id: 'A' | 'B' | 'C';
+  label: string;
+  rationale: string;
+  isActualChoice: boolean;
+}
+
+export interface CaseStudyMetric {
+  label: string;
+  value: string;
+  note?: string;
+}
+
+export interface CaseStudySource {
+  title: string;
+  publisher: string;
+  year?: string;
+  url?: string;
+}
+
+export interface MarketingCaseStudy {
+  id: number;
+  slug: string;
+  title: string;
+  titleEn?: string;
+  brand: string;
+  countryOrRegion: string;
+  industry: string;
+  scope: CaseStudyScope;
+  outcome: CaseStudyOutcome;
+  eraOrYear: string;
+  academicCategorySlug: CaseStudyAcademicCategoryId;
+  frameworksUsed: string[];
+  headlineMetric: string;
+  headlineMetricEn?: string;
+  keyMetrics: CaseStudyMetric[];
+  keyMetricsEn?: CaseStudyMetric[];
+  executiveSummary: string;
+  executiveSummaryEn?: string;
+  contextHtml: string;
+  insightAnatomy: {
+    observation: string;
+    tension: string;
+    consumerTruth: string;
+  };
+  cmoDilemma: {
+    situationPrompt: string;
+    options: CaseStudyDilemmaOption[];
+  };
+  strategyAndExecutionHtml: string;
+  resultsAndImpactHtml: string;
+  criticalReviewHtml: string;
+  studentToolkit: {
+    slideOutline: string[];
+    discussionQuestions: string[];
+    apaReference: string;
+  };
+  faqs?: ToolFAQItem[];
+  relatedArticleSlugs?: string[];
+  relatedToolSlugs?: string[];
+  relatedBookSlugs?: string[];
+  sources: CaseStudySource[];
+  verifiedAt: string;
+}
+
+export interface CaseStudyCategoryInfo {
+  id: CaseStudyAcademicCategoryId;
+  slug: CaseStudyAcademicCategoryId;
+  name: string;
+  nameEn: string;
+  shortName: string;
+  shortNameEn: string;
+  description: string;
+  descriptionEn: string;
+}
+

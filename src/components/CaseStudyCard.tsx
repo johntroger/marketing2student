@@ -1,0 +1,111 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Award, Globe2, MapPin, TrendingUp, AlertTriangle, RefreshCw } from 'lucide-react';
+import type { MarketingCaseStudy } from '../types';
+import { getCaseStudyCategoryById } from '../data/caseStudies';
+import { useTranslation } from '../i18n';
+
+interface CaseStudyCardProps {
+  item: MarketingCaseStudy;
+}
+
+export const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ item }) => {
+  const { isEn } = useTranslation();
+  const cat = getCaseStudyCategoryById(item.academicCategorySlug);
+
+  const outcomeConfig = {
+    iconic_success: {
+      label: isEn ? 'Iconic Success' : 'Thành công biểu tượng',
+      badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      Icon: Award,
+    },
+    turnaround: {
+      label: isEn ? 'Turnaround' : 'Lội ngược dòng',
+      badgeClass: 'bg-violet-50 text-violet-700 border-violet-200',
+      Icon: RefreshCw,
+    },
+    classic_failure: {
+      label: isEn ? 'Failure / Restructuring' : 'Thất bại / Tái cấu trúc',
+      badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+      Icon: AlertTriangle,
+    },
+  }[item.outcome];
+
+  const OutcomeIcon = outcomeConfig.Icon;
+  const displayTitle = isEn && item.titleEn ? item.titleEn : item.title;
+  const displaySummary = isEn && item.executiveSummaryEn ? item.executiveSummaryEn : item.executiveSummary;
+  const displayMetric = isEn && item.headlineMetricEn ? item.headlineMetricEn : item.headlineMetric;
+
+  return (
+    <Link
+      to={`/case-study/${item.slug}`}
+      className="group bg-white rounded-2xl border border-slate-200/90 hover:border-brand-500/70 shadow-xs hover:shadow-lg transition-all duration-200 p-5 flex flex-col justify-between"
+    >
+      <div>
+        {/* Top Row: Brand + Scope + Outcome */}
+        <div className="flex items-start justify-between gap-2 mb-3">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-ink-900 text-white text-xs font-extrabold tracking-tight shrink-0">
+              {item.brand}
+            </span>
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-500 truncate">
+              {item.scope === 'vietnam-asia' ? (
+                <MapPin className="w-3 h-3 text-rose-500 shrink-0" />
+              ) : (
+                <Globe2 className="w-3 h-3 text-brand-600 shrink-0" />
+              )}
+              <span className="truncate">{item.countryOrRegion} • {item.eraOrYear}</span>
+            </span>
+          </div>
+        </div>
+
+        {/* Outcome & Academic Category Badges */}
+        <div className="flex flex-wrap items-center gap-1.5 mb-2.5">
+          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[10px] font-bold ${outcomeConfig.badgeClass}`}>
+            <OutcomeIcon className="w-3 h-3" />
+            <span>{outcomeConfig.label}</span>
+          </span>
+          {cat && (
+            <span className="px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 border border-brand-200/70 text-[10px] font-bold">
+              {isEn ? cat.shortNameEn : cat.shortName}
+            </span>
+          )}
+        </div>
+
+        {/* Title */}
+        <h3 className="text-base font-extrabold text-ink-900 group-hover:text-brand-600 transition-colors leading-snug line-clamp-2 mb-2">
+          {displayTitle}
+        </h3>
+
+        {/* Summary */}
+        <p className="text-xs text-ink-600 leading-relaxed line-clamp-3 mb-3">
+          {displaySummary}
+        </p>
+
+        {/* Headline Metric Highlight */}
+        <div className="rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2 mb-3 flex items-center gap-2">
+          <TrendingUp className="w-4 h-4 text-brand-600 shrink-0" />
+          <span className="text-xs font-bold text-ink-900 line-clamp-1">{displayMetric}</span>
+        </div>
+      </div>
+
+      {/* Footer: Frameworks + Read CTA */}
+      <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-1 min-w-0">
+          {item.frameworksUsed.slice(0, 2).map((fw) => (
+            <span
+              key={fw}
+              className="text-[10px] font-medium text-ink-600 bg-slate-100 px-2 py-0.5 rounded truncate max-w-[145px]"
+            >
+              {fw}
+            </span>
+          ))}
+        </div>
+        <span className="inline-flex items-center gap-1 text-xs font-bold text-brand-600 group-hover:translate-x-0.5 transition-transform shrink-0">
+          <span>{isEn ? 'Analyze' : 'Giải phẫu'}</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </span>
+      </div>
+    </Link>
+  );
+};
