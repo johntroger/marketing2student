@@ -27,6 +27,15 @@ Phân công cố định nằm trong `docs/RESPONSIBILITIES.md`. Codex chỉ ph�
 - Thực hiện từng lô 10 bài. Phân biệt lô chuẩn hóa cấu trúc/metadata với lô biên tập nội dung; báo rõ các phần đã và chưa kiểm tra, không tự mở rộng sang lô tiếp theo.
 - Lưu prompt và thông tin ảnh trong `docs/blog-assets/` để tái tạo; đây không phải nội dung hiển thị cho độc giả.
 
+## Quiz VNE Points cho bài Blog mới
+
+- Trang chi tiết Blog dùng `<VneUnlockGate>` với mức mở khóa 10 VNE Points và `<ArticleQuizBox>` cuối bài để người đọc trả lời câu hỏi tóm tắt, nhận lại +10 VNE Points. Dữ liệu quiz nằm trong `public/data/article-quizzes.json`.
+- Sau khi tạo bài và đăng ký trong `src/data/articles.ts` / `src/data/blog/`, Codex tạo luôn một quiz đọc hiểu/tóm tắt bám sát bài và thêm vào mảng `items` của file JSON. Không bịa chi tiết ngoài bài; câu hỏi có một đáp án đúng rõ ràng, phương án nhiễu hợp lý và giải thích ngắn gọn có căn cứ trong bài.
+- Mỗi item có `slug`, `categorySlug`, `title` khớp chính xác bài đã tích hợp; `quiz.vi` gồm `prompt`, `options` (đúng 4 phương án), `correctIndex` (số nguyên từ 0 đến 3, tính từ 0) và `explanation`. Có thể thêm `diagnosticTag`, ví dụ `sai-lech-do-luong` hoặc `nham-lan-khai-niem`.
+- Cập nhật `count` ở đầu file bằng độ dài thực tế của `items`; cập nhật `generatedAt` bằng thời điểm cập nhật thực tế theo ISO 8601. Giữ nguyên quiz hiện có ngoài phạm vi bài đang làm, tránh trùng `slug`.
+- Trước khi xuất bản, kiểm tra JSON hợp lệ, số lượng, slug duy nhất, metadata khớp bài, đủ 4 phương án, chỉ số đáp án hợp lệ và nội dung đáp án/giải thích đúng với bài. Khi xem bài, kiểm tra quiz cuối bài lấy đúng dữ liệu.
+- Khi commit/push bài Blog mới, luôn đưa `public/data/article-quizzes.json` vào cùng lô với module bài và đăng ký bài để bài lên website có ngay quiz +10 VNE Points. Sau triển khai, xác minh dữ liệu quiz của bài mới đã có trên website. Không tự thay đổi cơ chế điểm hoặc các component nền tảng.
+
 ## Tránh xung đột khi cùng làm việc
 
 1. Trước khi sửa, đọc `git status` và thông báo phạm vi file đang làm cho chủ dự án.
