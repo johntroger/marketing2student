@@ -441,17 +441,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               <span>{pointsState.totalPoints} VNE</span>
             </Link>
 
-            <a
-              href="https://store.vneconomics.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-700 font-semibold text-xs shadow-2xs transition-colors shrink-0"
-              title="Khám phá Sàn Công Cụ Số VibeLab - Vneconomics Store"
-            >
-              <span>Vneconomics Store</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-
             {user ? (
               <div className="relative">
                 <button
