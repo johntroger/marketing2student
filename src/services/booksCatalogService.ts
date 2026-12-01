@@ -332,7 +332,17 @@ export async function upsertMarketingBookInFirestore(params: {
     updated_at: nowIso,
   };
 
-  await setDoc(doc(db, COLLECTION_BOOKS, cleanSlug), payload, { merge: true });
+  try {
+    await setDoc(doc(db, COLLECTION_BOOKS, cleanSlug), payload, { merge: true });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    if (msg.toLowerCase().includes('permission') || msg.toLowerCase().includes('insufficient')) {
+      throw new Error(
+        'Firestore chưa cấp quyền ghi cho collection "m2s_books" (Missing or insufficient permissions). Hãy cập nhật Firestore Rules trong Firebase Console (project vibelab-store).',
+      );
+    }
+    throw err;
+  }
 
   const current = getCachedBookOverrides();
   current[cleanSlug] = { ...payload, inFirestore: true };

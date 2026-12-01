@@ -517,6 +517,20 @@ export const AdminLibraryManager: React.FC = () => {
             </div>
 
             <form onSubmit={(e) => void handleSave(e)} className="flex-1 overflow-y-auto p-6 space-y-5 text-xs">
+              {notice && (
+                <div
+                  className={`rounded-xl border px-4 py-3 text-xs font-semibold flex items-center justify-between gap-2 ${
+                    notice.ok
+                      ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                      : 'border-rose-300 bg-rose-50 text-rose-800'
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    {notice.ok ? <CheckCircle2 className="w-4 h-4 shrink-0" /> : <XCircle className="w-4 h-4 shrink-0" />}
+                    <span>{notice.text}</span>
+                  </div>
+                </div>
+              )}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {/* Left 2 Cols */}
                 <div className="lg:col-span-2 space-y-4">
