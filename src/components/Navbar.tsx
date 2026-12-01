@@ -21,7 +21,11 @@ import {
   Award,
   BookMarked,
   Settings,
-  Wallet
+  Wallet,
+  Briefcase,
+  Globe2,
+  MapPin,
+  AlertTriangle
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -37,11 +41,13 @@ import { subscribeEvmWalletEvents } from '../services/web3Service';
 import { KNOWN_MAINNET_CHAIN_IDS } from '../services/web3Contracts';
 import { getStaticMarketingBooks } from '../services/booksCatalogService';
 import { SUPER_ADMIN_EMAILS } from '../services/adminAuthService';
+import { SIM_LAB_CATALOG } from '../services/simEconomyService';
 import { articles } from '../data/articles';
 import { categories } from '../data/categories';
 import { marketingTools } from '../data/tools';
 import { aiTools, allPlatformTools } from '../data/aiTools';
-import { searchArticles, searchTools } from '../utils/search';
+import { caseStudies } from '../data/caseStudies';
+import { searchArticles, searchCaseStudies, searchTools } from '../utils/search';
 import { getPublishedArticles } from '../utils/blog';
 
 interface NavbarProps {
@@ -97,7 +103,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
   const [topSearchOpen, setTopSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
-  const [openNavDropdown, setOpenNavDropdown] = useState<'books' | 'categories' | 'labs' | null>(null);
+  const [openNavDropdown, setOpenNavDropdown] = useState<'books' | 'caseStudies' | 'categories' | 'labs' | null>(null);
   const [pointsState, setPointsState] = useState(() => getPointsState());
   const [hasAiKey, setHasAiKey] = useState(() => Boolean(getUserAIConfig().apiKey));
   const [walletAddress, setWalletAddress] = useState<string>('');
@@ -183,6 +189,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
 
   const topSearchArticles = topSearchQuery.trim().length >= 2 ? searchArticles(localizedArticlesPool, topSearchQuery, 4) : [];
   const topSearchTools = topSearchQuery.trim().length >= 2 ? searchTools(localizedToolsPool, topSearchQuery, 4) : [];
+  const topSearchCaseStudies = topSearchQuery.trim().length >= 2 ? searchCaseStudies(caseStudies, topSearchQuery, 3) : [];
   const topSearchBooks =
     topSearchQuery.trim().length >= 2
       ? localizedBooksPool
@@ -209,8 +216,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
   const isAboutActive = pathname === '/gioi-thieu' || pathname === '/tieu-chi';
   const isPracticeActive = pathname === '/luyen-tap';
   const isAiLabActive = pathname === '/ai-lab';
-  const isSimActive = pathname === '/mo-phong-marketing';
+  const isSimActive = pathname === '/mo-phong-marketing' || pathname.startsWith('/mo-phong-marketing/');
   const isWeb3Active = pathname === '/web3' || pathname === '/vne-points' || pathname.startsWith('/verify/');
+  const isCaseStudyActive = pathname === '/case-study' || pathname.startsWith('/case-study/');
   const isBlogActive =
     pathname === '/blog' ||
     pathname.startsWith('/bai-viet/') ||
@@ -219,6 +227,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
       !isToolsActive &&
       !isAiToolsActive &&
       !isBooksActive &&
+      !isCaseStudyActive &&
       !isAboutActive &&
       !isPracticeActive &&
       !isAiLabActive &&
@@ -318,7 +327,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
 
               {topSearchOpen && topSearchQuery.trim().length >= 2 && (
                 <div className="absolute right-0 mt-1.5 w-full sm:w-96 rounded-xl border border-slate-200 bg-white text-ink-900 shadow-xl overflow-hidden z-50">
-                  {topSearchTools.length === 0 && topSearchArticles.length === 0 && topSearchBooks.length === 0 ? (
+                  {topSearchTools.length === 0 &&
+                  topSearchArticles.length === 0 &&
+                  topSearchBooks.length === 0 &&
+                  topSearchCaseStudies.length === 0 ? (
                     <div className="p-3 text-xs text-ink-500">
                       {isEn
                         ? `No results found for "${topSearchQuery}".`
@@ -326,6 +338,26 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                     </div>
                   ) : (
                     <ul className="max-h-80 overflow-y-auto divide-y divide-slate-100">
+                      {topSearchCaseStudies.map((cs) => (
+                        <li key={`top-case-${cs.slug}`}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              navigate(`/case-study/${cs.slug}`);
+                              setTopSearchOpen(false);
+                              setTopSearchQuery('');
+                            }}
+                            className="w-full text-left px-3.5 py-2.5 hover:bg-brand-50/60 transition-colors cursor-pointer"
+                          >
+                            <div className="text-[10px] font-bold uppercase text-rose-700">
+                              Case Study • {cs.brand}
+                            </div>
+                            <div className="text-xs font-semibold line-clamp-1">
+                              {isEn && cs.titleEn ? cs.titleEn : cs.title}
+                            </div>
+                          </button>
+                        </li>
+                      ))}
                       {topSearchBooks.map((b) => (
                         <li key={`top-book-${b.slug}`}>
                           <button
@@ -611,7 +643,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
       {/* Category & Lab Navigation Ribbon - Full Width */}
       <div ref={navRibbonRef} className="w-full bg-slate-50/80 border-t border-slate-200/80 text-xs hidden md:block">
         <div className="w-full px-4 sm:px-6 lg:px-10 py-2 flex items-center justify-between gap-4 whitespace-nowrap text-ink-700">
-          <div className="flex items-center gap-4 lg:gap-6">
+          <div className="flex items-center gap-3 lg:gap-4.5">
             <Link
               to="/"
               className={
@@ -719,6 +751,91 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                 </div>
               )}
             </div>
+
+            {/* Dropdown: Case Study Kinh điển */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setOpenNavDropdown(openNavDropdown === 'caseStudies' ? null : 'caseStudies')}
+                className={`flex items-center gap-1 cursor-pointer ${
+                  isCaseStudyActive
+                    ? activePillClass
+                    : 'font-extrabold text-ink-900 hover:text-brand-600 transition-colors'
+                }`}
+              >
+                <Briefcase className="w-3.5 h-3.5 text-rose-600" />
+                <span>{isEn ? `CASE STUDY (${caseStudies.length})` : `CASE STUDY (${caseStudies.length})`}</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openNavDropdown === 'caseStudies' ? 'rotate-180' : ''}`} />
+              </button>
+
+              {openNavDropdown === 'caseStudies' && (
+                <div className="absolute left-0 top-full mt-2 w-80 bg-white rounded-xl shadow-xl border border-slate-200 p-2 z-50 whitespace-normal space-y-1">
+                  <Link
+                    to="/case-study"
+                    onClick={() => setOpenNavDropdown(null)}
+                    className={`flex items-start gap-2.5 p-2.5 rounded-lg transition-colors ${
+                      pathname === '/case-study' ? 'bg-brand-50 text-brand-700' : 'hover:bg-slate-50 text-ink-800'
+                    }`}
+                  >
+                    <Briefcase className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold">
+                        {isEn ? `All Marketing Case Studies (${caseStudies.length})` : `Tất cả Case Study Kinh điển (${caseStudies.length})`}
+                      </div>
+                      <div className="text-[11px] text-ink-500">
+                        {isEn ? '3-Layer Insight • CMO Hot Seat (+10 VNE)' : 'Giải phẫu Insight 3 lớp • Ghế nóng CMO (+10 VNE)'}
+                      </div>
+                    </div>
+                  </Link>
+                  <Link
+                    to="/case-study?scope=vietnam-asia"
+                    onClick={() => setOpenNavDropdown(null)}
+                    className="flex items-start gap-2.5 p-2.5 rounded-lg hover:bg-slate-50 text-ink-800 transition-colors"
+                  >
+                    <MapPin className="w-4 h-4 text-rose-500 mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold">
+                        {isEn ? 'Vietnam & Asia Brands' : 'Thương hiệu Việt Nam & Châu Á'}
+                      </div>
+                      <div className="text-[11px] text-ink-500">
+                        {isEn ? "Biti's Hunter, Vinamilk, Dien May Xanh, MoMo, Grab" : "Biti's Hunter, Vinamilk, Điện Máy Xanh, MoMo, Grab"}
+                      </div>
+                    </div>
+                  </Link>
+                  <Link
+                    to="/case-study?scope=global"
+                    onClick={() => setOpenNavDropdown(null)}
+                    className="flex items-start gap-2.5 p-2.5 rounded-lg hover:bg-slate-50 text-ink-800 transition-colors"
+                  >
+                    <Globe2 className="w-4 h-4 text-sky-600 mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold">
+                        {isEn ? 'Global Textbook Classics' : 'Kinh điển Thế giới & Giáo trình'}
+                      </div>
+                      <div className="text-[11px] text-ink-500">
+                        {isEn ? 'Dove, Coca-Cola, Nike, Spotify Wrapped' : 'Dove, Coca-Cola, Nike, Spotify Wrapped'}
+                      </div>
+                    </div>
+                  </Link>
+                  <Link
+                    to="/case-study?outcome=failure"
+                    onClick={() => setOpenNavDropdown(null)}
+                    className="flex items-start gap-2.5 p-2.5 rounded-lg hover:bg-amber-50/70 text-ink-800 transition-colors"
+                  >
+                    <AlertTriangle className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold text-amber-900">
+                        {isEn ? 'Classic Failures & Restructuring' : 'Bài học Thất bại & Tái cấu trúc'}
+                      </div>
+                      <div className="text-[11px] text-ink-500">
+                        {isEn ? 'New Coke, Kodak, The Coffee House' : 'New Coke, Kodak, The Coffee House'}
+                      </div>
+                    </div>
+                  </Link>
+                </div>
+              )}
+            </div>
+
             {/* Dropdown: Bài viết & Chuyên mục (10) */}
             <div className="relative">
               <button
@@ -789,46 +906,83 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               </button>
 
               {openNavDropdown === 'labs' && (
-                <div className="absolute left-0 top-full mt-2 w-72 bg-white rounded-xl shadow-xl border border-slate-200 p-2 z-50 whitespace-normal space-y-1">
-                  <Link
-                    to="/luyen-tap"
-                    onClick={() => setOpenNavDropdown(null)}
-                    className={`flex items-start gap-2.5 p-2.5 rounded-lg transition-colors ${
-                      isPracticeActive ? 'bg-brand-50 text-brand-700' : 'hover:bg-slate-50 text-ink-800'
-                    }`}
-                  >
-                    <Swords className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
-                    <div>
-                      <div className="text-xs font-bold">{t('nav.practiceArenaTitle')}</div>
-                      <div className="text-[11px] text-ink-500">{t('nav.practiceArenaSub')}</div>
+                <div className="absolute left-0 top-full mt-2 w-[480px] bg-white rounded-xl shadow-xl border border-slate-200 p-2.5 z-50 whitespace-normal space-y-1.5">
+                  <div className="grid grid-cols-1 gap-1">
+                    <Link
+                      to="/luyen-tap"
+                      onClick={() => setOpenNavDropdown(null)}
+                      className={`flex items-start gap-2.5 p-2 rounded-lg transition-colors ${
+                        isPracticeActive ? 'bg-brand-50 text-brand-700' : 'hover:bg-slate-50 text-ink-800'
+                      }`}
+                    >
+                      <Swords className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
+                      <div>
+                        <div className="text-xs font-bold">{t('nav.practiceArenaTitle')}</div>
+                        <div className="text-[11px] text-ink-500">{t('nav.practiceArenaSub')}</div>
+                      </div>
+                    </Link>
+                    <Link
+                      to="/ai-lab"
+                      onClick={() => setOpenNavDropdown(null)}
+                      className={`flex items-start gap-2.5 p-2 rounded-lg transition-colors ${
+                        isAiLabActive ? 'bg-brand-50 text-brand-700' : 'hover:bg-slate-50 text-ink-800'
+                      }`}
+                    >
+                      <Sparkles className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
+                      <div>
+                        <div className="text-xs font-bold">{t('nav.aiLabTitle')}</div>
+                        <div className="text-[11px] text-ink-500">{t('nav.aiLabSub')}</div>
+                      </div>
+                    </Link>
+                    <Link
+                      to="/mo-phong-marketing"
+                      onClick={() => setOpenNavDropdown(null)}
+                      className={`flex items-start gap-2.5 p-2 rounded-lg transition-colors ${
+                        pathname === '/mo-phong-marketing' ? 'bg-brand-50 text-brand-700' : 'hover:bg-slate-50 text-ink-800'
+                      }`}
+                    >
+                      <FlaskConical className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
+                      <div>
+                        <div className="text-xs font-bold">
+                          {isEn ? 'Marketing Simulation Hub (6 Labs)' : 'Trung tâm Mô phỏng Marketing (6 Phòng Lab)'}
+                        </div>
+                        <div className="text-[11px] text-ink-500">
+                          {isEn
+                            ? 'CMO Simternship powered by VNE Points'
+                            : 'Thực hành nhập vai CMO bằng VNE Points & Xuất Phụ lục Đồ án'}
+                        </div>
+                      </div>
+                    </Link>
+                  </div>
+
+                  <div className="pt-2 mt-1 border-t border-slate-100">
+                    <div className="px-2 pb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-ink-400">
+                      {isEn ? 'Direct Simulation Labs' : 'Truy cập nhanh 6 Phòng Lab Mô phỏng'}
                     </div>
-                  </Link>
-                  <Link
-                    to="/ai-lab"
-                    onClick={() => setOpenNavDropdown(null)}
-                    className={`flex items-start gap-2.5 p-2.5 rounded-lg transition-colors ${
-                      isAiLabActive ? 'bg-brand-50 text-brand-700' : 'hover:bg-slate-50 text-ink-800'
-                    }`}
-                  >
-                    <Sparkles className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
-                    <div>
-                      <div className="text-xs font-bold">{t('nav.aiLabTitle')}</div>
-                      <div className="text-[11px] text-ink-500">{t('nav.aiLabSub')}</div>
+                    <div className="grid grid-cols-2 gap-1">
+                      {SIM_LAB_CATALOG.map((lab) => {
+                        const labPath = `/mo-phong-marketing/${lab.slug}`;
+                        const active = pathname === labPath;
+                        return (
+                          <Link
+                            key={lab.slug}
+                            to={labPath}
+                            onClick={() => setOpenNavDropdown(null)}
+                            className={`px-2.5 py-2 rounded-lg text-[11px] transition-colors block ${
+                              active
+                                ? 'bg-brand-50 text-brand-700 font-bold border border-brand-200'
+                                : 'text-ink-700 hover:bg-slate-50 hover:text-brand-600'
+                            }`}
+                          >
+                            <div className="font-bold truncate">{isEn ? lab.titleEn : lab.titleVi}</div>
+                            <div className="text-[10px] text-ink-400 truncate">
+                              {isEn ? lab.badgeEn : lab.badgeVi} • {isEn ? lab.roundsLabelEn : lab.roundsLabelVi}
+                            </div>
+                          </Link>
+                        );
+                      })}
                     </div>
-                  </Link>
-                  <Link
-                    to="/mo-phong-marketing"
-                    onClick={() => setOpenNavDropdown(null)}
-                    className={`flex items-start gap-2.5 p-2.5 rounded-lg transition-colors ${
-                      isSimActive ? 'bg-brand-50 text-brand-700' : 'hover:bg-slate-50 text-ink-800'
-                    }`}
-                  >
-                    <FlaskConical className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
-                    <div>
-                      <div className="text-xs font-bold">{t('nav.budgetSimTitle')}</div>
-                      <div className="text-[11px] text-ink-500">{t('nav.budgetSimSub')}</div>
-                    </div>
-                  </Link>
+                  </div>
                 </div>
               )}
             </div>
@@ -937,6 +1091,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             </div>
           </div>
           <Link
+            to="/case-study"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`flex items-center gap-1.5 py-1.5 font-extrabold ${isCaseStudyActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
+          >
+            <Briefcase className="w-4 h-4 text-rose-600" />
+            <span>{isEn ? `Case Studies (${caseStudies.length})` : `Case Study Kinh điển (${caseStudies.length})`}</span>
+          </Link>
+          <Link
             to="/blog"
             onClick={() => setMobileMenuOpen(false)}
             className={`block py-1.5 font-bold ${isBlogActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
@@ -965,8 +1127,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
           </Link>
           <Link to="/mo-phong-marketing" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-1.5 py-1.5 font-bold text-ink-900">
             <FlaskConical className="w-4 h-4 text-brand-600" />
-            <span>{isEn ? 'Budget Simulator (MMM)' : 'Lab Mô phỏng Ngân sách (MMM)'}</span>
+            <span>{isEn ? 'Marketing Simulation Hub (6 Labs)' : 'Trung tâm Mô phỏng Marketing (6 Labs)'}</span>
           </Link>
+          <div className="pl-5 space-y-1 text-xs border-l-2 border-slate-100">
+            {SIM_LAB_CATALOG.map((lab) => (
+              <Link
+                key={lab.slug}
+                to={`/mo-phong-marketing/${lab.slug}`}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block py-0.5 text-ink-700 hover:text-brand-600 font-medium"
+              >
+                • {isEn ? lab.titleEn : lab.titleVi}
+              </Link>
+            ))}
+          </div>
           <Link to="/web3" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-1.5 py-1.5 font-bold text-amber-700">
             <Coins className="w-4 h-4 text-amber-500" />
             <span>{isEn ? `VNE Points & NFT (${pointsState.totalPoints} VNE)` : `Ví VNE Points & NFT (${pointsState.totalPoints} VNE)`}</span>
