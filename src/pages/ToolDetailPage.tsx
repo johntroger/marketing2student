@@ -28,6 +28,7 @@ import { articles } from '../data/articles';
 import { ToolCard } from '../components/ToolCard';
 import { ArticleCard } from '../components/ArticleCard';
 import { ReviewSection } from '../components/ReviewSection';
+import { VneUnlockGate } from '../components/VneUnlockGate';
 import { getArticleCover } from '../utils/imageGenerator';
 import { useSEO } from '../utils/useSEO';
 import { normalizeVietnamese } from '../utils/search';
@@ -506,8 +507,14 @@ export const ToolDetailPage: React.FC = () => {
           </div>
         </div>
 
-        {/* 2. Use Cases, Pros & Limitations */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        {/* 2. Use Cases, Pros & Limitations + 3. HowTo + 4. Long-Form Body (10 VNE Points Unlock) */}
+        <VneUnlockGate
+          itemKey={`tool:${tool.slug}`}
+          title={tool.name}
+          description={`Sử dụng 10 VNE Points để mở khóa hướng dẫn thực hành ${howToSteps.length} bước, ưu/nhược điểm, mẫu câu lệnh Prompt thực chiến và so sánh đối thủ của ${tool.name}.`}
+        >
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-soft space-y-3">
             <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-brand-600" />
@@ -637,6 +644,8 @@ export const ToolDetailPage: React.FC = () => {
             />
           </article>
         )}
+          </div>
+        </VneUnlockGate>
 
         {/* 5. AEO / GEO FAQ Box */}
         <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-6 space-y-4">

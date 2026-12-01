@@ -23,6 +23,7 @@ import { useSEO } from '../utils/useSEO';
 import { ReviewSection } from '../components/ReviewSection';
 import { ArticleQuizBox } from '../components/ArticleQuizBox';
 import { ArticleAiCompanion } from '../components/ArticleAiCompanion';
+import { VneUnlockGate } from '../components/VneUnlockGate';
 import { getPublishedArticles, getRelatedArticles, sortArticles } from '../utils/blog';
 
 export const ArticleDetailPage: React.FC = () => {
@@ -338,40 +339,48 @@ export const ArticleDetailPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* LEFT: Main Article Content + AEO FAQ + Author Box + Discussion (8 cols) */}
           <div className="lg:col-span-8 space-y-6">
-            <article className="bg-white rounded-2xl shadow-soft border border-slate-200 p-6 sm:p-8 lg:p-10">
-              {/* Article HTML Body */}
-              <div
-                className="article-prose text-sm sm:text-base text-ink-800 leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: article.content }}
-              />
+            <VneUnlockGate
+              itemKey={`article:${article.slug}`}
+              title={article.title}
+              description="Sử dụng 10 VNE Points để mở khóa toàn bộ nội dung chuyên sâu, ví dụ thực chiến và bài kiểm tra tóm tắt nhận lại +10 VNE Points ở cuối bài."
+            >
+              <article className="bg-white rounded-2xl shadow-soft border border-slate-200 p-6 sm:p-8 lg:p-10">
+                {/* Article HTML Body */}
+                <div
+                  className="article-prose text-sm sm:text-base text-ink-800 leading-relaxed"
+                  dangerouslySetInnerHTML={{ __html: article.content }}
+                />
 
-              {/* Bottom Tag Pills */}
-              <div className="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-xs font-bold text-ink-700 mr-1">Chủ đề liên quan:</span>
-                  {article.tags.map((t, idx) => (
-                    <Link
-                      key={idx}
-                      to={`/blog?q=${encodeURIComponent(t)}`}
-                      className="text-xs font-semibold px-3 py-1 rounded-lg bg-brand-50 text-brand-700 border border-brand-200/70 hover:bg-brand-100 transition-colors"
-                    >
-                      #{t}
-                    </Link>
-                  ))}
+                {/* Bottom Tag Pills */}
+                <div className="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-xs font-bold text-ink-700 mr-1">Chủ đề liên quan:</span>
+                    {article.tags.map((t, idx) => (
+                      <Link
+                        key={idx}
+                        to={`/blog?q=${encodeURIComponent(t)}`}
+                        className="text-xs font-semibold px-3 py-1 rounded-lg bg-brand-50 text-brand-700 border border-brand-200/70 hover:bg-brand-100 transition-colors"
+                      >
+                        #{t}
+                      </Link>
+                    ))}
+                  </div>
+
+                  <button
+                    onClick={() => setIsBookmarked(!isBookmarked)}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-600 hover:text-rose-600 transition-colors"
+                  >
+                    <Heart className={`w-4 h-4 ${isBookmarked ? 'fill-rose-500 text-rose-500' : ''}`} />
+                    <span>Bài viết hữu ích</span>
+                  </button>
                 </div>
+              </article>
 
-                <button
-                  onClick={() => setIsBookmarked(!isBookmarked)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-600 hover:text-rose-600 transition-colors"
-                >
-                  <Heart className={`w-4 h-4 ${isBookmarked ? 'fill-rose-500 text-rose-500' : ''}`} />
-                  <span>Bài viết hữu ích</span>
-                </button>
+              {/* Reading Comprehension Quiz (+10 VNE Points) */}
+              <div className="mt-6">
+                <ArticleQuizBox articleSlug={article.slug} articleTitle={article.title} />
               </div>
-            </article>
-
-            {/* Reading Comprehension Quiz (+10 VNE Points) */}
-            <ArticleQuizBox articleSlug={article.slug} articleTitle={article.title} />
+            </VneUnlockGate>
 
             {/* Previous / Next Post Navigation */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
