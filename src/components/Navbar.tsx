@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link, useNavigate, useSearchParams, useLocation } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { 
   Search, 
   BookOpen, 
@@ -9,8 +9,6 @@ import {
   LogIn,
   LogOut,
   User as UserIcon,
-  Clock,
-  ArrowRight,
   ExternalLink,
   Wrench,
   Bot,
@@ -22,7 +20,8 @@ import {
   Layers,
   Award,
   BookMarked,
-  Settings
+  Settings,
+  Wallet
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -31,9 +30,11 @@ import {
   localizeTool,
   localizeCategory,
   localizeBook,
-  localizePricingLabel,
 } from '../i18n';
 import { getPointsState, POINTS_UPDATED_EVENT } from '../services/vnePointsService';
+import { getUserAIConfig, AI_UPDATED_EVENT } from '../services/userAIService';
+import { subscribeEvmWalletEvents } from '../services/web3Service';
+import { KNOWN_MAINNET_CHAIN_IDS } from '../services/web3Contracts';
 import { getStaticMarketingBooks } from '../services/booksCatalogService';
 import { SUPER_ADMIN_EMAILS } from '../services/adminAuthService';
 import { articles } from '../data/articles';
@@ -87,22 +88,20 @@ const SOCIAL_LINKS = [
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) => {
-  const [searchParams] = useSearchParams();
   const location = useLocation();
   const navigate = useNavigate();
   const { user, signInWithGoogle, logout } = useAuth();
   const { lang, isEn, setLanguage, t } = useTranslation();
 
-  const [searchQuery, setSearchQuery] = useState('');
-  const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [topSearchQuery, setTopSearchQuery] = useState('');
   const [topSearchOpen, setTopSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [openNavDropdown, setOpenNavDropdown] = useState<'books' | 'categories' | 'labs' | null>(null);
   const [pointsState, setPointsState] = useState(() => getPointsState());
-  const searchContainerRef = useRef<HTMLDivElement>(null);
-  const mobileSearchRef = useRef<HTMLDivElement>(null);
+  const [hasAiKey, setHasAiKey] = useState(() => Boolean(getUserAIConfig().apiKey));
+  const [walletAddress, setWalletAddress] = useState<string>('');
+  const [walletMainnetDanger, setWalletMainnetDanger] = useState(false);
   const topSearchBoxRef = useRef<HTMLDivElement>(null);
   const navRibbonRef = useRef<HTMLDivElement>(null);
 
@@ -113,27 +112,46 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
 
   useEffect(() => {
     const syncPts = () => setPointsState(getPointsState());
+    const syncAi = () => setHasAiKey(Boolean(getUserAIConfig().apiKey));
+    const syncWallet = async () => {
+      if (typeof window === 'undefined' || !window.ethereum?.request) {
+        setWalletAddress('');
+        setWalletMainnetDanger(false);
+        return;
+      }
+      try {
+        const accounts = (await window.ethereum.request({ method: 'eth_accounts' })) as string[];
+        if (accounts && accounts.length > 0) {
+          setWalletAddress(accounts[0]);
+          const chainId = (await window.ethereum.request({ method: 'eth_chainId' })) as string;
+          setWalletMainnetDanger(KNOWN_MAINNET_CHAIN_IDS.includes(String(chainId || '').toLowerCase()));
+        } else {
+          setWalletAddress('');
+          setWalletMainnetDanger(false);
+        }
+      } catch {
+        setWalletAddress('');
+        setWalletMainnetDanger(false);
+      }
+    };
+
+    void syncWallet();
+    const unsubWallet = subscribeEvmWalletEvents(() => {
+      void syncWallet();
+    });
     window.addEventListener(POINTS_UPDATED_EVENT, syncPts);
-    return () => window.removeEventListener(POINTS_UPDATED_EVENT, syncPts);
+    window.addEventListener(AI_UPDATED_EVENT, syncAi);
+    window.addEventListener('storage', syncAi);
+    return () => {
+      unsubWallet();
+      window.removeEventListener(POINTS_UPDATED_EVENT, syncPts);
+      window.removeEventListener(AI_UPDATED_EVENT, syncAi);
+      window.removeEventListener('storage', syncAi);
+    };
   }, []);
 
   useEffect(() => {
-    if (location.pathname === '/blog') {
-      const q = searchParams.get('q') || '';
-      setSearchQuery(q);
-    }
-  }, [location.pathname, searchParams]);
-
-  useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (
-        searchContainerRef.current &&
-        !searchContainerRef.current.contains(e.target as Node) &&
-        mobileSearchRef.current &&
-        !mobileSearchRef.current.contains(e.target as Node)
-      ) {
-        setIsSearchFocused(false);
-      }
       if (topSearchBoxRef.current && !topSearchBoxRef.current.contains(e.target as Node)) {
         setTopSearchOpen(false);
       }
@@ -147,18 +165,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
 
   const handleSearchSubmit = (e: React.FormEvent, customQuery?: string) => {
     e.preventDefault();
-    const q = (customQuery !== undefined ? customQuery : searchQuery).trim();
-    setIsSearchFocused(false);
+    const q = (customQuery !== undefined ? customQuery : topSearchQuery).trim();
+    setTopSearchOpen(false);
     if (q) {
       navigate(`/blog?q=${encodeURIComponent(q)}`);
     } else {
       navigate('/blog');
     }
-  };
-
-  const handleSelectSuggestion = (slug: string) => {
-    setIsSearchFocused(false);
-    navigate(`/${slug}`);
   };
 
   const publishedArticles = getPublishedArticles(articles);
@@ -167,17 +180,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
   const staticBooks = getStaticMarketingBooks();
   const localizedBooksPool = isEn ? staticBooks.map((b) => localizeBook(b, lang)) : staticBooks;
   const localizedCategories = isEn ? categories.map((c) => localizeCategory(c, lang)) : categories;
-
-  const searchResults = searchQuery.trim() ? searchArticles(localizedArticlesPool, searchQuery, 4) : [];
-  const toolResults = searchQuery.trim() ? searchTools(localizedToolsPool, searchQuery, 4) : [];
-  const bookResults = searchQuery.trim()
-    ? localizedBooksPool
-        .filter((b) => {
-          const q = searchQuery.trim().toLowerCase();
-          return b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
-        })
-        .slice(0, 3)
-    : [];
 
   const topSearchArticles = topSearchQuery.trim().length >= 2 ? searchArticles(localizedArticlesPool, topSearchQuery, 4) : [];
   const topSearchTools = topSearchQuery.trim().length >= 2 ? searchTools(localizedToolsPool, topSearchQuery, 4) : [];
@@ -224,16 +226,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
       !isWeb3Active);
 
   const activePillClass = 'font-extrabold text-brand-700 bg-brand-100/80 hover:bg-brand-200/80 px-2.5 py-0.5 rounded-md border border-brand-200 transition-colors';
-
-  const trendingTags = [
-    { label: 'Google Analytics 4', q: 'GA4' },
-    { label: 'ChatGPT & Claude', q: 'ChatGPT' },
-    { label: 'Meta Ad Library', q: 'Meta Ad' },
-    { label: 'AI Marketing', q: 'AI Marketing' },
-    { label: 'Semrush & SEO', q: 'SEO' },
-    { label: 'Canva & CapCut', q: 'Canva' },
-    { label: 'HubSpot CRM', q: 'HubSpot' }
-  ];
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white border-b border-slate-200/90 shadow-xs">
@@ -420,264 +412,97 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             </div>
           </Link>
 
-          {/* Desktop Search Box with Instant Autocomplete */}
-          <div ref={searchContainerRef} className="flex-1 min-w-0 max-w-3xl hidden sm:block relative">
-            <form onSubmit={handleSearchSubmit} className="relative">
-              <div className="flex items-center bg-white border-2 border-brand-600 rounded-xl overflow-hidden shadow-2xs focus-within:border-brand-700 transition-colors">
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => {
-                    setSearchQuery(e.target.value);
-                    setIsSearchFocused(true);
-                  }}
-                  onFocus={() => setIsSearchFocused(true)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Escape') setIsSearchFocused(false);
-                  }}
-                  placeholder={t('common.searchPlaceholder')}
-                  className="w-full px-4 py-2.5 text-xs sm:text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none"
-                />
+          {/* Right Actions: AI Key + Testnet Wallet + VNE Points + Auth + Mobile Toggle */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <Link
+              to="/ai-lab"
+              title={
+                hasAiKey
+                  ? isEn
+                    ? 'Personal AI Assistant connected'
+                    : 'Đã kết nối Trợ lý AI cá nhân'
+                  : isEn
+                    ? 'Connect your free personal AI Assistant (Gemini / OpenAI)'
+                    : 'Kết nối Trợ lý AI cá nhân miễn phí (Gemini / OpenAI)'
+              }
+              className={`hidden sm:inline-flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border text-xs font-semibold transition-colors ${
+                hasAiKey
+                  ? 'border-emerald-500/50 bg-emerald-50 text-emerald-800 hover:border-emerald-500'
+                  : 'border-slate-200 bg-slate-50/80 text-ink-800 hover:border-emerald-500/60 hover:bg-emerald-50/40'
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+              <span className="hidden xl:inline">{isEn ? 'AI Key' : 'Trợ lý AI'}</span>
+              <span
+                className={`w-2 h-2 rounded-full ${
+                  hasAiKey ? 'bg-emerald-500 ring-2 ring-emerald-500/25' : 'bg-slate-300'
+                }`}
+              />
+            </Link>
 
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSearchQuery('');
-                      setIsSearchFocused(true);
-                    }}
-                    className="p-1.5 text-slate-400 hover:text-slate-600 rounded-full mr-1 transition-colors"
-                    title={t('common.clearSearch')}
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                )}
-
-                <button
-                  type="submit"
-                  className="bg-brand-600 hover:bg-brand-700 text-white px-5 sm:px-6 py-2.5 font-semibold text-xs sm:text-sm flex items-center justify-center transition-colors shrink-0"
-                >
-                  <Search className="w-4 h-4 mr-1.5" />
-                  <span>{t('common.searchBtn')}</span>
-                </button>
-              </div>
-            </form>
-
-            {/* Live Autocomplete Suggestions Dropdown */}
-            {isSearchFocused && (
-              <div className="absolute left-0 right-0 top-full mt-1.5 bg-white rounded-xl shadow-2xl border border-slate-200/90 py-2.5 z-50 text-xs max-h-96 overflow-y-auto">
-                {searchQuery.trim() ? (
-                  (bookResults.length > 0 || toolResults.length > 0 || searchResults.length > 0) ? (
-                    <div>
-                      {bookResults.length > 0 && (
-                        <div className="mb-1.5 border-b border-slate-200 pb-1.5">
-                          <div className="px-3.5 pb-1.5 pt-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-700 border-b border-slate-100 flex items-center justify-between">
-                            <span>{isEn ? `Marketing Books (${bookResults.length})` : `Sách Marketing (${bookResults.length})`}</span>
-                            <span className="text-[10px] lowercase font-normal text-slate-400">{isEn ? 'free unlock & 1/1 NFT' : 'mở khóa 0đ & NFT 1/1'}</span>
-                          </div>
-                          <div className="divide-y divide-slate-100">
-                            {bookResults.map((b) => (
-                              <div
-                                key={b.slug}
-                                onClick={() => {
-                                  setIsSearchFocused(false);
-                                  navigate(`/sach/${b.slug}`);
-                                }}
-                                className="px-3.5 py-2 hover:bg-brand-50/50 cursor-pointer flex items-center justify-between gap-3 transition-colors group"
-                              >
-                                <div className="min-w-0 flex-1">
-                                  <div className="flex items-center gap-2">
-                                    <BookOpen className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                                    <span className="font-bold text-ink-900 group-hover:text-brand-600 truncate">{b.title}</span>
-                                  </div>
-                                  <p className="text-[11px] text-ink-500 truncate mt-0.5">{b.author} • {b.category_name}</p>
-                                </div>
-                                <ArrowRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-brand-600 shrink-0" />
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      {toolResults.length > 0 && (
-                        <div>
-                          <div className="px-3.5 pb-1.5 pt-0.5 text-[11px] font-bold uppercase tracking-wider text-brand-600 border-b border-slate-100 flex items-center justify-between">
-                            <span>{isEn ? `Martech & AI Tools (${toolResults.length})` : `Công cụ Martech & AI (${toolResults.length})`}</span>
-                            <span className="text-[10px] lowercase font-normal text-slate-400">{isEn ? 'click to view details' : 'bấm xem chi tiết'}</span>
-                          </div>
-                          <div className="divide-y divide-slate-100">
-                            {toolResults.map((tool) => (
-                              <div
-                                key={tool.id}
-                                onClick={() => {
-                                  setIsSearchFocused(false);
-                                  navigate(tool.isAiTool ? `/ai-tools/${tool.slug}` : `/cong-cu/${tool.slug}`);
-                                }}
-                                className="px-3.5 py-2 hover:bg-brand-50/50 cursor-pointer flex items-center justify-between gap-3 transition-colors group"
-                              >
-                                <div className="min-w-0 flex-1">
-                                  <div className="flex items-center gap-2">
-                                    {tool.isAiTool ? (
-                                      <Bot className="w-3.5 h-3.5 text-brand-600 shrink-0" />
-                                    ) : (
-                                      <Wrench className="w-3.5 h-3.5 text-brand-600 shrink-0" />
-                                    )}
-                                    <span className="font-bold text-ink-900 group-hover:text-brand-600 truncate">{tool.name}</span>
-                                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 shrink-0">
-                                      {localizePricingLabel(tool.pricing, lang)}
-                                    </span>
-                                  </div>
-                                  <p className="text-[11px] text-ink-500 truncate mt-0.5">{tool.tagline}</p>
-                                </div>
-                                <ArrowRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-brand-600 shrink-0" />
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      {searchResults.length > 0 && (
-                        <div className={toolResults.length > 0 ? 'mt-1.5 border-t border-slate-200 pt-1.5' : ''}>
-                          <div className="px-3.5 pb-1.5 pt-0.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 flex items-center justify-between">
-                            <span>{isEn ? `Articles (${searchResults.length})` : `Bài viết kiến thức (${searchResults.length})`}</span>
-                            <span className="text-[10px] lowercase font-normal text-slate-400">{isEn ? 'click to read' : 'bấm để đọc ngay'}</span>
-                          </div>
-                          <div className="divide-y divide-slate-100">
-                            {searchResults.map((item) => (
-                              <div
-                                key={item.id}
-                                onClick={() => handleSelectSuggestion(item.slug)}
-                                className="px-3.5 py-2.5 hover:bg-brand-50/50 cursor-pointer flex items-center justify-between gap-3 transition-colors group"
-                              >
-                                <div className="min-w-0 flex-1">
-                                  <div className="flex items-center gap-2">
-                                    <span className="font-bold text-ink-900 group-hover:text-brand-600 transition-colors truncate">
-                                      {item.title}
-                                    </span>
-                                    <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 shrink-0">
-                                      {item.category.split('&')[0].trim()}
-                                    </span>
-                                  </div>
-                                  <p className="text-[11px] text-ink-500 truncate mt-0.5">
-                                    {item.excerpt}
-                                  </p>
-                                </div>
-                                <div className="flex items-center gap-1.5 shrink-0 text-ink-500 font-semibold text-[11px]">
-                                  <Clock className="w-3.5 h-3.5 text-brand-600" />
-                                  <span>{item.readTime}</span>
-                                  <ArrowRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-brand-600 transition-colors ml-1" />
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      <div className="pt-2 px-3 border-t border-slate-100 mt-1 flex flex-wrap gap-2">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setIsSearchFocused(false);
-                            navigate(`/ai-tools?q=${encodeURIComponent(searchQuery.trim())}`);
-                          }}
-                          className="flex-1 py-2 px-2.5 bg-ink-900 hover:bg-ink-800 text-white font-bold text-xs rounded-lg flex items-center justify-center gap-1.5 transition-colors"
-                        >
-                          <Bot className="w-3.5 h-3.5 text-amber-300" />
-                          <span>{isEn ? 'AI Tools Hub' : 'Sàn AI Tools'}</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setIsSearchFocused(false);
-                            navigate(`/cong-cu?q=${encodeURIComponent(searchQuery.trim())}`);
-                          }}
-                          className="flex-1 py-2 px-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-lg flex items-center justify-center gap-1.5 transition-colors"
-                        >
-                          <Wrench className="w-3.5 h-3.5" />
-                          <span>{isEn ? 'Martech Hub' : 'Sàn Công Cụ'}</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={(e) => handleSearchSubmit(e)}
-                          className="flex-1 py-2 px-2.5 bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold text-xs rounded-lg flex items-center justify-center gap-1.5 transition-colors"
-                        >
-                          <BookOpen className="w-3.5 h-3.5" />
-                          <span>{isEn ? `Articles (${articles.length})` : `Bài viết (${articles.length})`}</span>
-                        </button>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="p-4 text-center">
-                      <p className="text-ink-600 font-medium">
-                        {isEn ? `No matches found for "${searchQuery}"` : `Không tìm thấy bài viết khớp với "${searchQuery}"`}
-                      </p>
-                      <p className="text-[11px] text-ink-400 mt-1">
-                        {isEn ? 'Try another keyword or browse the full library' : 'Thử từ khóa khác hoặc tìm trong toàn bộ kho bài viết'}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={(e) => handleSearchSubmit(e)}
-                        className="mt-2.5 px-4 py-1.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-xs font-semibold"
-                      >
-                        {isEn ? `Browse all ${articles.length} articles` : `Xem toàn bộ ${articles.length} bài viết`}
-                      </button>
-                    </div>
-                  )
-                ) : (
-                  <div className="px-3.5 py-1">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-                      {isEn ? 'Trending Marketing Topics' : 'Chủ đề Marketing được quan tâm'}
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {trendingTags.map((tg) => (
-                        <button
-                          key={tg.q}
-                          type="button"
-                          onClick={(e) => {
-                            setSearchQuery(tg.q);
-                            handleSearchSubmit(e, tg.q);
-                          }}
-                          className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-ink-700 text-xs font-medium transition-colors"
-                        >
-                          {tg.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* Trending Suggestions Ribbon - Clean, no horizontal scrollbar */}
-            <div className="hidden lg:flex items-center gap-2.5 mt-1.5 text-[11px] text-ink-500 overflow-hidden">
-              <span className="text-ink-400 font-medium shrink-0">{t('nav.trendingLabel')}</span>
-              <div className="flex items-center gap-2.5 flex-wrap max-h-4 overflow-hidden">
-                {trendingTags.map((tg) => (
-                  <Link
-                    key={tg.q}
-                    to={`/blog?q=${encodeURIComponent(tg.q)}`}
-                    className="hover:text-brand-600 transition-colors whitespace-nowrap"
-                  >
-                    {tg.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Right Actions: VNE Points + Auth + Mobile Toggle */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <Link
               to="/web3"
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-extrabold text-xs shadow-2xs transition-colors shrink-0"
+              title={
+                walletMainnetDanger
+                  ? isEn
+                    ? 'Warning: Mainnet detected — switch to Base Sepolia or Cardano Preprod Testnet'
+                    : 'Cảnh báo: Đang ở Mainnet — hãy chuyển sang Testnet 0đ'
+                  : walletAddress
+                    ? isEn
+                      ? `Connected Testnet Wallet: ${walletAddress}`
+                      : `Đã kết nối Ví Testnet: ${walletAddress}`
+                    : isEn
+                      ? 'Connect 0-Cost Testnet Wallet (EVM & Cardano)'
+                      : 'Kết nối Ví Blockchain Testnet 0đ (EVM & Cardano)'
+              }
+              className={`hidden sm:inline-flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border text-xs font-semibold transition-colors ${
+                walletMainnetDanger
+                  ? 'border-red-500/60 bg-red-50 text-red-700 hover:border-red-500'
+                  : walletAddress
+                    ? 'border-emerald-500/50 bg-emerald-50 text-emerald-800 hover:border-emerald-500'
+                    : 'border-slate-200 bg-slate-50/80 text-ink-800 hover:border-brand-600/50 hover:bg-brand-50/40'
+              }`}
+            >
+              <Wallet
+                className={`w-3.5 h-3.5 shrink-0 ${
+                  walletMainnetDanger
+                    ? 'text-red-600'
+                    : walletAddress
+                      ? 'text-emerald-600'
+                      : 'text-[#146EBE]'
+                }`}
+              />
+              <span className={`hidden xl:inline ${walletAddress ? 'font-mono text-[11px]' : ''}`}>
+                {walletMainnetDanger
+                  ? 'Mainnet!'
+                  : walletAddress
+                    ? `${walletAddress.slice(0, 6)}...${walletAddress.slice(-4)}`
+                    : isEn
+                      ? 'Testnet Wallet'
+                      : 'Ví Testnet'}
+              </span>
+              <span
+                className={`w-2 h-2 rounded-full ${
+                  walletMainnetDanger
+                    ? 'bg-red-500 ring-2 ring-red-500/25'
+                    : walletAddress
+                      ? 'bg-emerald-500 ring-2 ring-emerald-500/25'
+                      : 'bg-slate-300'
+                }`}
+              />
+            </Link>
+
+            <Link
+              to="/web3"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white font-bold text-xs shadow-xs transition-colors shrink-0"
               title={
                 isEn
                   ? `VNE Points Wallet (${pointsState.tierTitle}) • Unlock Prompt Packs & Testnet NFTs`
                   : `Ví VNE Points (${pointsState.tierTitle}) • Đổi Prompt Pack & Chứng chỉ NFT`
               }
             >
-              <Coins className="w-3.5 h-3.5 text-amber-500" />
-              <span>{pointsState.totalPoints} VNE</span>
+              <Coins className="w-3.5 h-3.5 text-amber-300" />
+              <span className="tabular-nums">{pointsState.totalPoints} VNE</span>
             </Link>
 
             {user ? (
@@ -780,40 +605,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
-        </div>
-
-        {/* Mobile Search Bar */}
-        <div ref={mobileSearchRef} className="sm:hidden mt-2.5 relative">
-          <form onSubmit={handleSearchSubmit} className="relative">
-            <div className="flex items-center bg-white border border-brand-600 rounded-xl overflow-hidden shadow-2xs">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  setIsSearchFocused(true);
-                }}
-                onFocus={() => setIsSearchFocused(true)}
-                placeholder={isEn ? 'Search AI Marketing, SEO, GA4...' : 'Tìm bài viết AI Marketing, SEO, GA4...'}
-                className="w-full px-3 py-2 text-xs text-ink-900 placeholder:text-ink-400 focus:outline-none"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="p-1 text-slate-400 mr-1"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
-              <button
-                type="submit"
-                className="bg-brand-600 text-white px-3.5 py-2 font-semibold text-xs flex items-center justify-center"
-              >
-                <Search className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </form>
         </div>
       </div>
 
