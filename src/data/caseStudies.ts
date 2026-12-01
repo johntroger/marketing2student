@@ -18,6 +18,8 @@ import { classicsBatch8ACases } from './case-studies/classicsBatch8A';
 import { classicsBatch8BCases } from './case-studies/classicsBatch8B';
 import { classicsBatch9ACases } from './case-studies/classicsBatch9A';
 import { classicsBatch9BCases } from './case-studies/classicsBatch9B';
+import { classicsBatch10ACases } from './case-studies/classicsBatch10A';
+import { classicsBatch10BCases } from './case-studies/classicsBatch10B';
 import { classicsBatch4ACases } from './case-studies/classicsBatch4A';
 import { classicsBatch4BCases } from './case-studies/classicsBatch4B';
 import { batch5ACases } from './case-studies/batch5A';
@@ -132,6 +134,8 @@ export const caseStudies: MarketingCaseStudy[] = [
   ...classicsBatch8BCases,
   ...classicsBatch9ACases,
   ...classicsBatch9BCases,
+  ...classicsBatch10ACases,
+  ...classicsBatch10BCases,
   ...classicsBatch4ACases,
   ...classicsBatch4BCases,
   ...batch5ACases,
