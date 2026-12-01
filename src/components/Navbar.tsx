@@ -15,9 +15,14 @@ import {
   Youtube,
   CheckSquare,
   Wrench,
-  Bot
+  Bot,
+  Coins,
+  Swords,
+  Sparkles,
+  FlaskConical
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { getPointsState, POINTS_UPDATED_EVENT } from '../services/vnePointsService';
 import { articles } from '../data/articles';
 import { categories } from '../data/categories';
 import { marketingTools } from '../data/tools';
@@ -39,8 +44,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+  const [pointsState, setPointsState] = useState(() => getPointsState());
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const mobileSearchRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const syncPts = () => setPointsState(getPointsState());
+    window.addEventListener(POINTS_UPDATED_EVENT, syncPts);
+    return () => window.removeEventListener(POINTS_UPDATED_EVENT, syncPts);
+  }, []);
 
   useEffect(() => {
     if (location.pathname === '/blog') {
@@ -91,11 +103,22 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
   const isAiToolsActive = pathname === '/ai-tools' || pathname.startsWith('/ai-tools/');
   const isCategoryRoute = pathname.startsWith('/category/') || pathname.startsWith('/danh-muc/');
   const isAboutActive = pathname === '/gioi-thieu' || pathname === '/tieu-chi';
+  const isPracticeActive = pathname === '/luyen-tap';
+  const isAiLabActive = pathname === '/ai-lab';
+  const isSimActive = pathname === '/mo-phong-marketing';
+  const isWeb3Active = pathname === '/web3' || pathname === '/vne-points' || pathname.startsWith('/verify/');
   const isBlogActive =
     pathname === '/blog' ||
     pathname.startsWith('/bai-viet/') ||
     isCategoryRoute ||
-    (!isHomeActive && !isToolsActive && !isAiToolsActive && !isAboutActive);
+    (!isHomeActive &&
+      !isToolsActive &&
+      !isAiToolsActive &&
+      !isAboutActive &&
+      !isPracticeActive &&
+      !isAiLabActive &&
+      !isSimActive &&
+      !isWeb3Active);
 
   const activePillClass = 'font-extrabold text-brand-700 bg-brand-100/80 hover:bg-brand-200/80 px-2.5 py-0.5 rounded-md border border-brand-200 transition-colors';
 
@@ -397,8 +420,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             </div>
           </div>
 
-          {/* Right Actions: VNEconomics + Auth + Tools Pill + Mobile Toggle */}
+          {/* Right Actions: VNE Points + VNEconomics + Auth + Tools Pill + Mobile Toggle */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <Link
+              to="/web3"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-extrabold text-xs shadow-2xs transition-colors shrink-0"
+              title={`Ví VNE Points (${pointsState.tierTitle}) • Đổi Prompt Pack & Chứng chỉ NFT`}
+            >
+              <Coins className="w-3.5 h-3.5 text-amber-500" />
+              <span>{pointsState.totalPoints} VNE</span>
+            </Link>
+
             <a
               href="https://store.vneconomics.com/"
               target="_blank"
@@ -597,6 +629,39 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               Tất cả ({categories.length})
             </Link>
             <Link
+              to="/luyen-tap"
+              className={`flex items-center gap-1 ${
+                isPracticeActive
+                  ? activePillClass
+                  : 'font-bold text-ink-800 hover:text-brand-600 transition-colors'
+              }`}
+            >
+              <Swords className="w-3.5 h-3.5 text-brand-600" />
+              <span>Luyện tập</span>
+            </Link>
+            <Link
+              to="/ai-lab"
+              className={`flex items-center gap-1 ${
+                isAiLabActive
+                  ? activePillClass
+                  : 'font-bold text-ink-800 hover:text-brand-600 transition-colors'
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5 text-brand-600" />
+              <span>AI Lab</span>
+            </Link>
+            <Link
+              to="/mo-phong-marketing"
+              className={`flex items-center gap-1 ${
+                isSimActive
+                  ? activePillClass
+                  : 'font-bold text-ink-800 hover:text-brand-600 transition-colors'
+              }`}
+            >
+              <FlaskConical className="w-3.5 h-3.5 text-brand-600" />
+              <span>Lab Ngân sách</span>
+            </Link>
+            <Link
               to="/gioi-thieu"
               className={`flex items-center gap-1 ${
                 isAboutActive
@@ -689,6 +754,22 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               </Link>
             ))}
           </div>
+          <Link to="/luyen-tap" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-1.5 py-1.5 font-bold text-brand-700">
+            <Swords className="w-4 h-4" />
+            <span>Đấu trường Luyện tập & Flashcard</span>
+          </Link>
+          <Link to="/ai-lab" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-1.5 py-1.5 font-bold text-ink-900">
+            <Sparkles className="w-4 h-4 text-brand-600" />
+            <span>AI Lab (Hỏi đáp & Chấm đồ án)</span>
+          </Link>
+          <Link to="/mo-phong-marketing" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-1.5 py-1.5 font-bold text-ink-900">
+            <FlaskConical className="w-4 h-4 text-brand-600" />
+            <span>Lab Mô phỏng Ngân sách (MMM)</span>
+          </Link>
+          <Link to="/web3" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-1.5 py-1.5 font-bold text-amber-700">
+            <Coins className="w-4 h-4 text-amber-500" />
+            <span>Ví VNE Points & NFT ({pointsState.totalPoints} VNE)</span>
+          </Link>
           <Link to="/gioi-thieu" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-ink-700">
             Giới thiệu ThS. Trần Thanh Tùng
           </Link>

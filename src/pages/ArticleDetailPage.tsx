@@ -21,6 +21,8 @@ import { getArticleCover } from '../utils/imageGenerator';
 import { ArticleCard } from '../components/ArticleCard';
 import { useSEO } from '../utils/useSEO';
 import { ReviewSection } from '../components/ReviewSection';
+import { ArticleQuizBox } from '../components/ArticleQuizBox';
+import { ArticleAiCompanion } from '../components/ArticleAiCompanion';
 import { getPublishedArticles, getRelatedArticles, sortArticles } from '../utils/blog';
 
 export const ArticleDetailPage: React.FC = () => {
@@ -368,6 +370,9 @@ export const ArticleDetailPage: React.FC = () => {
               </div>
             </article>
 
+            {/* Reading Comprehension Quiz (+10 VNE Points) */}
+            <ArticleQuizBox articleSlug={article.slug} articleTitle={article.title} />
+
             {/* Previous / Next Post Navigation */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {prevArticle ? (
@@ -477,6 +482,13 @@ export const ArticleDetailPage: React.FC = () => {
 
           {/* RIGHT: Sticky Sidebar (Replaces Astra Sticky Sidebar & fixes broken [wpp] popular posts widget) */}
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-20">
+            {/* Widget 0: Contextual BYOK AI Companion */}
+            <ArticleAiCompanion
+              title={article.title}
+              excerpt={article.excerpt}
+              contentHtml={article.content}
+            />
+
             {/* Widget 1: Bài viết mới nhất */}
             <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-5">
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-900 pb-3 border-b border-slate-100 mb-4 flex items-center justify-between">

@@ -139,6 +139,10 @@ Sitemap: ${BASE_URL}/sitemap.xml
     { loc: `${BASE_URL}/cong-cu`, priority: '0.9', changefreq: 'daily' },
     { loc: `${BASE_URL}/ai-tools`, priority: '0.9', changefreq: 'daily' },
     { loc: `${BASE_URL}/blog`, priority: '0.9', changefreq: 'daily' },
+    { loc: `${BASE_URL}/luyen-tap`, priority: '0.9', changefreq: 'weekly' },
+    { loc: `${BASE_URL}/ai-lab`, priority: '0.9', changefreq: 'weekly' },
+    { loc: `${BASE_URL}/mo-phong-marketing`, priority: '0.8', changefreq: 'weekly' },
+    { loc: `${BASE_URL}/web3`, priority: '0.8', changefreq: 'weekly' },
     { loc: `${BASE_URL}/gioi-thieu`, priority: '0.8', changefreq: 'monthly' },
   ];
 

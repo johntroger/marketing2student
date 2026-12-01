@@ -11,6 +11,11 @@ import { AboutPage } from './pages/AboutPage';
 import { ToolsCatalogPage } from './pages/ToolsCatalogPage';
 import { AiToolsCatalogPage } from './pages/AiToolsCatalogPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
+import { PracticeArenaPage } from './pages/PracticeArenaPage';
+import { AILabPage } from './pages/AILabPage';
+import { Web3HubPage } from './pages/Web3HubPage';
+import { VerifyNftPage } from './pages/VerifyNftPage';
+import { MarketingSimPage } from './pages/MarketingSimPage';
 import { Search, X, Clock } from 'lucide-react';
 import { articles } from './data/articles';
 import { searchArticles } from './utils/search';
@@ -155,6 +160,14 @@ export function App() {
               {/* Lecturer Profile & EEAT Editorial Methodology */}
               <Route path="/gioi-thieu" element={<AboutPage />} />
               <Route path="/tieu-chi" element={<AboutPage />} />
+
+              {/* VNE Points, Practice Arena, AI Lab, Web3 Testnet & Marketing Sim */}
+              <Route path="/luyen-tap" element={<PracticeArenaPage />} />
+              <Route path="/ai-lab" element={<AILabPage />} />
+              <Route path="/web3" element={<Web3HubPage />} />
+              <Route path="/vne-points" element={<Web3HubPage />} />
+              <Route path="/mo-phong-marketing" element={<MarketingSimPage />} />
+              <Route path="/verify/:code" element={<VerifyNftPage />} />
 
               {/* Article Detail routes (both /bai-viet/:slug and original WordPress root /:slug) */}
               <Route path="/bai-viet/:slug" element={<ArticleDetailPage />} />
