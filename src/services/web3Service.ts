@@ -62,7 +62,7 @@ export interface CardanoWalletState {
 
 export interface M2sUserNft {
   verifyCode: string;
-  nftType: 'passport' | 'certificate' | 'proof';
+  nftType: 'passport' | 'certificate' | 'proof' | 'book';
   title: string;
   chainFamily: 'evm' | 'cardano';
   network: string;
@@ -71,6 +71,9 @@ export interface M2sUserNft {
   sha256Proof: string;
   ownerName?: string;
   walletAddress?: string;
+  contractAddress?: string;
+  bookSlug?: string;
+  coverImage?: string;
   mintedAt: string;
 }
 

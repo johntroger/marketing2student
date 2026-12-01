@@ -103,6 +103,20 @@ function extractCategorySlugs() {
   return categorySlugs;
 }
 
+function extractMarketingBookSlugs() {
+  const catalogPath = path.resolve('src/data/booksCatalog.json');
+  if (!fs.existsSync(catalogPath)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+    if (!Array.isArray(parsed.books)) return [];
+    return parsed.books
+      .filter((b) => b && b.slug && b.status !== 'draft')
+      .map((b) => b.slug);
+  } catch {
+    return [];
+  }
+}
+
 async function main() {
   console.log('Generating sitemap.xml and robots.txt for marketing2student.com...');
 
@@ -129,13 +143,17 @@ Sitemap: ${BASE_URL}/sitemap.xml
   const categorySlugs = extractCategorySlugs();
   const martechToolSlugs = extractTopLevelToolSlugs(path.resolve('src/data/tools'));
   const aiToolSlugs = extractTopLevelToolSlugs(path.resolve('src/data/ai-tools'));
+  const bookSlugs = extractMarketingBookSlugs();
 
   console.log(
-    `Found ${martechToolSlugs.length} Martech tools, ${aiToolSlugs.length} AI tools, ${articleSlugs.length} published articles, ${categorySlugs.length} categories.`
+    `Found ${martechToolSlugs.length} Martech tools, ${aiToolSlugs.length} AI tools, ${bookSlugs.length} Marketing books, ${articleSlugs.length} published articles, ${categorySlugs.length} categories.`
   );
 
   const urls = [
     { loc: `${BASE_URL}/`, priority: '1.0', changefreq: 'daily' },
+    { loc: `${BASE_URL}/thu-vien-sach`, priority: '0.9', changefreq: 'daily' },
+    { loc: `${BASE_URL}/tu-sach-cong-cong`, priority: '0.9', changefreq: 'daily' },
+    { loc: `${BASE_URL}/tu-sach-cua-toi`, priority: '0.8', changefreq: 'daily' },
     { loc: `${BASE_URL}/cong-cu`, priority: '0.9', changefreq: 'daily' },
     { loc: `${BASE_URL}/ai-tools`, priority: '0.9', changefreq: 'daily' },
     { loc: `${BASE_URL}/blog`, priority: '0.9', changefreq: 'daily' },
@@ -145,6 +163,14 @@ Sitemap: ${BASE_URL}/sitemap.xml
     { loc: `${BASE_URL}/web3`, priority: '0.8', changefreq: 'weekly' },
     { loc: `${BASE_URL}/gioi-thieu`, priority: '0.8', changefreq: 'monthly' },
   ];
+
+  for (const slug of bookSlugs) {
+    urls.push({
+      loc: `${BASE_URL}/sach/${slug}`,
+      priority: '0.8',
+      changefreq: 'weekly',
+    });
+  }
 
   for (const slug of martechToolSlugs) {
     urls.push({

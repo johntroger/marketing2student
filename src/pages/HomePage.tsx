@@ -8,6 +8,11 @@ import { marketingTools, toolCategories } from '../data/tools';
 import { aiTools, aiToolCategories } from '../data/aiTools';
 import { useSEO } from '../utils/useSEO';
 import { getPublishedArticles, sortArticles } from '../utils/blog';
+import {
+  getMarketingBooks,
+  handleBookCoverError,
+  resolveBookCover,
+} from '../services/booksCatalogService';
 import { 
   ShieldCheck, 
   ChevronRight, 
@@ -22,7 +27,6 @@ import {
   Youtube,
   ExternalLink,
   Award,
-  CheckSquare,
   Wrench,
   Search,
   Palette,
@@ -56,6 +60,8 @@ export const HomePage: React.FC = () => {
   const practicalLabArticles = publishedArticles.filter((a) => a.hasPracticalExercise).slice(0, 6);
   const [discoverLimit, setDiscoverLimit] = useState(18);
   const discoverArticles = publishedArticles.slice(0, discoverLimit);
+  const allMarketingBooks = getMarketingBooks();
+  const featuredMarketingBooks = allMarketingBooks.filter((b) => b.cover_image).slice(0, 6);
 
   // SEO & Schema for HomePage
   useSEO({
@@ -98,14 +104,14 @@ export const HomePage: React.FC = () => {
   });
 
   const quickShortcuts = [
+    { label: 'Sách Marketing', icon: <BookOpen className="w-5 h-5 text-amber-600" />, link: '/thu-vien-sach', external: false },
+    { label: 'Tủ Sách NFT 1/1', icon: <Award className="w-5 h-5 text-brand-600" />, link: '/tu-sach-cong-cong', external: false },
+    { label: 'Tủ Sách Của Tôi', icon: <BookMarked className="w-5 h-5 text-emerald-600" />, link: '/tu-sach-cua-toi', external: false },
     { label: 'Sàn Công Cụ', icon: <Wrench className="w-5 h-5 text-brand-600" />, link: '/cong-cu', external: false },
     { label: 'Sàn AI Tools', icon: <Bot className="w-5 h-5 text-indigo-600" />, link: '/ai-tools', external: false },
-    { label: 'Tools Miễn Phí', icon: <Sparkles className="w-5 h-5 text-emerald-600" />, link: '/ai-tools?pricing=Mi%E1%BB%85n+ph%C3%AD+100%25', external: false },
     { label: 'Đo Lường & GA4', icon: <BarChart3 className="w-5 h-5 text-teal-700" />, link: '/category/do-luong-marketing', external: false },
-    { label: 'SEO & Content', icon: <FileSearch className="w-5 h-5 text-indigo-600" />, link: '/category/seo-content-marketing', external: false },
     { label: 'Khóa Học YouTube', icon: <Youtube className="w-5 h-5 text-rose-600" />, link: 'https://www.youtube.com/watch?v=-FFQdJ3918M&list=PLKmW2URrf3HjXe1Xv5nUlyBtuPmyE8lSt', external: true },
-    { label: 'Thi Thử Marketing', icon: <CheckSquare className="w-5 h-5 text-emerald-600" />, link: 'https://vneconomics.com/kiem-tra-kien-thuc-digital-marketing/', external: true },
-    { label: 'Về Giảng Viên', icon: <Award className="w-5 h-5 text-amber-500" />, link: '/gioi-thieu', external: false },
+    { label: 'Về Giảng Viên', icon: <ShieldCheck className="w-5 h-5 text-emerald-600" />, link: '/gioi-thieu', external: false },
   ];
 
   const ecosystemSites = [
@@ -227,10 +233,17 @@ export const HomePage: React.FC = () => {
                   <span>Sàn AI Tools ({aiTools.length}+)</span>
                 </Link>
                 <Link
+                  to="/thu-vien-sach"
+                  className="px-4 py-2.5 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-ink-900 text-xs font-extrabold uppercase tracking-wider shadow-sm transition-colors flex items-center gap-1.5"
+                >
+                  <BookOpen className="w-4 h-4 text-ink-900" />
+                  <span>Sách Marketing ({allMarketingBooks.length}+)</span>
+                </Link>
+                <Link
                   to="/blog"
                   className="px-4 py-2.5 rounded-lg bg-brand-900/60 text-white text-xs font-semibold border border-white/25 hover:bg-brand-900/80 transition-colors flex items-center gap-1.5"
                 >
-                  <BookOpen className="w-4 h-4 text-brand-100" />
+                  <FileText className="w-4 h-4 text-brand-100" />
                   <span>{articles.length} Bài Viết</span>
                 </Link>
               </div>
@@ -350,6 +363,84 @@ export const HomePage: React.FC = () => {
       </section>
 
       <div className="w-full px-4 sm:px-6 lg:px-10 space-y-6 pt-6">
+        {/* 1B. "THƯ VIỆN SÁCH MARKETING & TỦ SÁCH NFT 1/1" Showcase Section */}
+        <section className="bg-white rounded-xl shadow-soft border border-slate-200 p-5 sm:p-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 mb-5 gap-3">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[10px] font-black uppercase tracking-wider text-ink-900 bg-amber-300 px-2.5 py-0.5 rounded">
+                  THƯ VIỆN SÁCH & NFT 1/1
+                </span>
+                <h2 className="text-lg sm:text-xl font-extrabold text-ink-900 tracking-tight">
+                  Thư Viện Sách Marketing Thực Chiến ({allMarketingBooks.length}+ Đầu Sách 0đ)
+                </h2>
+              </div>
+              <p className="text-xs text-ink-500 mt-1">
+                Mở khóa hồ sơ sách bằng VNE Points, lưu Tủ sách Cá nhân ghi chú đọc sâu và đúc Chứng nhận NFT Độc bản 1-of-1 trên Testnet.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <Link
+                to="/tu-sach-cong-cong"
+                className="inline-flex items-center gap-1 text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 px-3 py-1.5 rounded-lg border border-amber-200 transition-colors"
+              >
+                <Award className="w-3.5 h-3.5 text-amber-600" />
+                <span>Tủ sách Công cộng NFT</span>
+              </Link>
+              <Link
+                to="/tu-sach-cua-toi"
+                className="inline-flex items-center gap-1 text-xs font-bold text-ink-800 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors"
+              >
+                <BookMarked className="w-3.5 h-3.5 text-brand-600" />
+                <span>Tủ sách của tôi</span>
+              </Link>
+              <Link
+                to="/thu-vien-sach"
+                className="inline-flex items-center gap-1 text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 px-3.5 py-1.5 rounded-lg transition-colors"
+              >
+                <span>Xem cả {allMarketingBooks.length} cuốn</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            {featuredMarketingBooks.map((book) => {
+              const { src, isFallbackLogo } = resolveBookCover(book.cover_image);
+              return (
+                <Link
+                  key={book.slug}
+                  to={`/sach/${book.slug}`}
+                  className="group rounded-xl border border-slate-200 hover:border-brand-600 bg-slate-50/40 p-3 flex flex-col justify-between transition-all hover:shadow-card-hover"
+                >
+                  <div>
+                    <div className="aspect-[3/4] rounded-lg bg-white border border-slate-100 overflow-hidden mb-2.5 flex items-center justify-center p-2 relative">
+                      <img
+                        src={src}
+                        alt={book.title}
+                        loading="lazy"
+                        onError={handleBookCoverError}
+                        className={
+                          isFallbackLogo
+                            ? 'w-full h-full object-contain p-4'
+                            : 'w-full h-full object-contain group-hover:scale-105 transition-transform'
+                        }
+                      />
+                      <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-brand-600 text-white text-[9px] font-extrabold">
+                        {book.points_cost === 0 ? '0đ Mở' : `${book.points_cost} VNE`}
+                      </span>
+                    </div>
+                    <h3 className="text-xs font-extrabold text-ink-900 group-hover:text-brand-600 line-clamp-2 leading-snug">
+                      {book.title}
+                    </h3>
+                  </div>
+                  <p className="text-[10px] text-ink-500 mt-1.5 line-clamp-1">{book.author}</p>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
         {/* 2. "SÀN CÔNG CỤ MARKETING & AI CHO SINH VIÊN" Section */}
         <section className="bg-white rounded-xl shadow-soft border border-slate-200 p-5 sm:p-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 mb-5 gap-3">

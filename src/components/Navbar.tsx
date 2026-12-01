@@ -21,10 +21,15 @@ import {
   Sparkles,
   FlaskConical,
   ChevronDown,
-  Layers
+  Layers,
+  Award,
+  BookMarked,
+  Settings
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getPointsState, POINTS_UPDATED_EVENT } from '../services/vnePointsService';
+import { getStaticMarketingBooks } from '../services/booksCatalogService';
+import { SUPER_ADMIN_EMAILS } from '../services/adminAuthService';
 import { articles } from '../data/articles';
 import { categories } from '../data/categories';
 import { marketingTools } from '../data/tools';
@@ -46,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
-  const [openNavDropdown, setOpenNavDropdown] = useState<'categories' | 'labs' | null>(null);
+  const [openNavDropdown, setOpenNavDropdown] = useState<'books' | 'categories' | 'labs' | null>(null);
   const [pointsState, setPointsState] = useState(() => getPointsState());
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const mobileSearchRef = useRef<HTMLDivElement>(null);
@@ -104,13 +109,30 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
   };
 
   const publishedArticles = getPublishedArticles(articles);
+  const staticBooks = getStaticMarketingBooks();
   const searchResults = searchQuery.trim() ? searchArticles(publishedArticles, searchQuery, 4) : [];
   const toolResults = searchQuery.trim() ? searchTools(allPlatformTools, searchQuery, 4) : [];
+  const bookResults = searchQuery.trim()
+    ? staticBooks
+        .filter((b) => {
+          const q = searchQuery.trim().toLowerCase();
+          return b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
+        })
+        .slice(0, 3)
+    : [];
 
   const pathname = location.pathname;
   const isHomeActive = pathname === '/';
   const isToolsActive = pathname === '/cong-cu' || pathname.startsWith('/cong-cu/') || pathname === '/tai-nguyen';
   const isAiToolsActive = pathname === '/ai-tools' || pathname.startsWith('/ai-tools/');
+  const isBooksActive =
+    pathname === '/thu-vien-sach' ||
+    pathname.startsWith('/sach/') ||
+    pathname.startsWith('/product/') ||
+    pathname === '/tu-sach-cong-cong' ||
+    pathname === '/tu-sach-cua-toi' ||
+    pathname.startsWith('/tu-sach-cua-toi/') ||
+    pathname === '/admin';
   const isCategoryRoute = pathname.startsWith('/category/') || pathname.startsWith('/danh-muc/');
   const isAboutActive = pathname === '/gioi-thieu' || pathname === '/tieu-chi';
   const isPracticeActive = pathname === '/luyen-tap';
@@ -124,6 +146,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
     (!isHomeActive &&
       !isToolsActive &&
       !isAiToolsActive &&
+      !isBooksActive &&
       !isAboutActive &&
       !isPracticeActive &&
       !isAiLabActive &&
@@ -266,8 +289,38 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             {isSearchFocused && (
               <div className="absolute left-0 right-0 top-full mt-1.5 bg-white rounded-xl shadow-2xl border border-slate-200/90 py-2.5 z-50 text-xs max-h-96 overflow-y-auto">
                 {searchQuery.trim() ? (
-                  (toolResults.length > 0 || searchResults.length > 0) ? (
+                  (bookResults.length > 0 || toolResults.length > 0 || searchResults.length > 0) ? (
                     <div>
+                      {bookResults.length > 0 && (
+                        <div className="mb-1.5 border-b border-slate-200 pb-1.5">
+                          <div className="px-3.5 pb-1.5 pt-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-700 border-b border-slate-100 flex items-center justify-between">
+                            <span>Sách Marketing ({bookResults.length})</span>
+                            <span className="text-[10px] lowercase font-normal text-slate-400">mở khóa 0đ & NFT 1/1</span>
+                          </div>
+                          <div className="divide-y divide-slate-100">
+                            {bookResults.map((b) => (
+                              <div
+                                key={b.slug}
+                                onClick={() => {
+                                  setIsSearchFocused(false);
+                                  navigate(`/sach/${b.slug}`);
+                                }}
+                                className="px-3.5 py-2 hover:bg-brand-50/50 cursor-pointer flex items-center justify-between gap-3 transition-colors group"
+                              >
+                                <div className="min-w-0 flex-1">
+                                  <div className="flex items-center gap-2">
+                                    <BookOpen className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                                    <span className="font-bold text-ink-900 group-hover:text-brand-600 truncate">{b.title}</span>
+                                  </div>
+                                  <p className="text-[11px] text-ink-500 truncate mt-0.5">{b.author} • {b.category_name}</p>
+                                </div>
+                                <ArrowRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-brand-600 shrink-0" />
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
                       {toolResults.length > 0 && (
                         <div>
                           <div className="px-3.5 pb-1.5 pt-0.5 text-[11px] font-bold uppercase tracking-wider text-brand-600 border-b border-slate-100 flex items-center justify-between">
@@ -472,6 +525,22 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                       <p className="font-bold text-ink-900 truncate">{user.displayName || 'Tài khoản Sinh viên'}</p>
                       <p className="text-[11px] text-ink-500 truncate mt-0.5">{user.email}</p>
                     </div>
+                    <Link
+                      to="/tu-sach-cua-toi"
+                      className="w-full text-left px-4 py-2 text-ink-800 hover:bg-brand-50 font-semibold flex items-center gap-2 transition-colors"
+                    >
+                      <BookMarked className="w-3.5 h-3.5 text-brand-600" />
+                      <span>Tủ sách Cá nhân của tôi</span>
+                    </Link>
+                    {user.email && SUPER_ADMIN_EMAILS.includes(user.email.toLowerCase()) && (
+                      <Link
+                        to="/admin"
+                        className="w-full text-left px-4 py-2 text-brand-700 hover:bg-brand-50 font-bold flex items-center gap-2 transition-colors"
+                      >
+                        <Settings className="w-3.5 h-3.5 text-brand-600" />
+                        <span>Quản trị Admin CMS</span>
+                      </Link>
+                    )}
                     <button
                       onClick={logout}
                       className="w-full text-left px-4 py-2 text-rose-600 hover:bg-rose-50 font-semibold flex items-center gap-2 transition-colors mt-1"
@@ -598,6 +667,69 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               <Bot className={`w-3.5 h-3.5 ${isAiToolsActive ? 'text-brand-700' : 'text-brand-600'}`} />
               <span>SÀN AI TOOLS ({aiTools.length}+)</span>
             </Link>
+
+            {/* Dropdown: Sách Marketing (Thư viện / Tủ sách Công cộng NFT / Tủ sách Cá nhân) */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setOpenNavDropdown(openNavDropdown === 'books' ? null : 'books')}
+                className={`flex items-center gap-1 cursor-pointer ${
+                  isBooksActive
+                    ? activePillClass
+                    : 'font-extrabold text-ink-900 hover:text-brand-600 transition-colors'
+                }`}
+              >
+                <BookOpen className="w-3.5 h-3.5 text-amber-600" />
+                <span>SÁCH MARKETING ({staticBooks.length}+)</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openNavDropdown === 'books' ? 'rotate-180' : ''}`} />
+              </button>
+
+              {openNavDropdown === 'books' && (
+                <div className="absolute left-0 top-full mt-2 w-80 bg-white rounded-xl shadow-xl border border-slate-200 p-2 z-50 whitespace-normal space-y-1">
+                  <Link
+                    to="/thu-vien-sach"
+                    onClick={() => setOpenNavDropdown(null)}
+                    className={`flex items-start gap-2.5 p-2.5 rounded-lg transition-colors ${
+                      pathname === '/thu-vien-sach' || pathname.startsWith('/sach/')
+                        ? 'bg-brand-50 text-brand-700'
+                        : 'hover:bg-slate-50 text-ink-800'
+                    }`}
+                  >
+                    <BookOpen className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold">Thư viện Sách Marketing ({staticBooks.length}+)</div>
+                      <div className="text-[11px] text-ink-500">6 chuyên đề • Mở khóa 0đ bằng VNE Points</div>
+                    </div>
+                  </Link>
+                  <Link
+                    to="/tu-sach-cong-cong"
+                    onClick={() => setOpenNavDropdown(null)}
+                    className={`flex items-start gap-2.5 p-2.5 rounded-lg transition-colors ${
+                      pathname === '/tu-sach-cong-cong' ? 'bg-brand-50 text-brand-700' : 'hover:bg-slate-50 text-ink-800'
+                    }`}
+                  >
+                    <Award className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold">Tủ sách Công cộng NFT 1/1</div>
+                      <div className="text-[11px] text-ink-500">Sổ cái Sách NFT Độc bản On-Chain</div>
+                    </div>
+                  </Link>
+                  <Link
+                    to="/tu-sach-cua-toi"
+                    onClick={() => setOpenNavDropdown(null)}
+                    className={`flex items-start gap-2.5 p-2.5 rounded-lg transition-colors ${
+                      pathname.startsWith('/tu-sach-cua-toi') ? 'bg-brand-50 text-brand-700' : 'hover:bg-slate-50 text-ink-800'
+                    }`}
+                  >
+                    <BookMarked className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold">Tủ sách Cá nhân của tôi</div>
+                      <div className="text-[11px] text-ink-500">Ghi chú cảm nhận & Nhiệm vụ đọc +25 VNE</div>
+                    </div>
+                  </Link>
+                </div>
+              )}
+            </div>
             <Link
               to="/blog"
               className={
@@ -798,6 +930,34 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             <Bot className="w-4 h-4 text-brand-600" />
             <span>Sàn AI Tools ({aiTools.length}+)</span>
           </Link>
+          <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-1.5">
+            <Link
+              to="/thu-vien-sach"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-1.5 font-extrabold text-ink-900"
+            >
+              <BookOpen className="w-4 h-4 text-brand-600" />
+              <span>Thư viện Sách Marketing ({staticBooks.length}+)</span>
+            </Link>
+            <div className="pl-5 space-y-1 text-xs">
+              <Link
+                to="/tu-sach-cong-cong"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-1.5 py-0.5 font-semibold text-amber-800"
+              >
+                <Award className="w-3.5 h-3.5 text-amber-600" />
+                <span>Tủ sách Công cộng NFT 1/1</span>
+              </Link>
+              <Link
+                to="/tu-sach-cua-toi"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-1.5 py-0.5 font-semibold text-brand-700"
+              >
+                <BookMarked className="w-3.5 h-3.5 text-brand-600" />
+                <span>Tủ sách Cá nhân của tôi</span>
+              </Link>
+            </div>
+          </div>
           <Link
             to="/blog"
             onClick={() => setMobileMenuOpen(false)}

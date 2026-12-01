@@ -1,9 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Heart, ExternalLink, Youtube, Linkedin, Facebook, Wrench, Bot } from 'lucide-react';
+import { ShieldCheck, Heart, ExternalLink, Youtube, Linkedin, Facebook, Wrench, Bot, BookOpen, Award, BookMarked } from 'lucide-react';
 import { marketingTools } from '../data/tools';
 import { aiTools } from '../data/aiTools';
 import { categories } from '../data/categories';
+import { getStaticMarketingBooks } from '../services/booksCatalogService';
 
 export const Footer: React.FC = () => {
   return (
@@ -134,10 +135,37 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Học liệu & Kiểm tra */}
+          {/* Học liệu & Tủ sách Marketing */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-ink-900 mb-4">Học liệu & Trắc nghiệm</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-ink-900 mb-4">Thư viện Sách & Học liệu</h3>
             <ul className="space-y-2.5 text-xs text-ink-600 leading-normal">
+              <li>
+                <Link
+                  to="/thu-vien-sach"
+                  className="text-brand-700 font-bold hover:underline flex items-center gap-1.5"
+                >
+                  <BookOpen className="w-3.5 h-3.5 shrink-0 text-brand-600" />
+                  <span>Thư viện Sách Marketing ({getStaticMarketingBooks().length}+ cuốn)</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/tu-sach-cong-cong"
+                  className="text-ink-800 font-semibold hover:text-brand-600 flex items-center gap-1.5"
+                >
+                  <Award className="w-3.5 h-3.5 shrink-0 text-amber-500" />
+                  <span>Tủ sách Công cộng NFT 1/1</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/tu-sach-cua-toi"
+                  className="text-ink-800 font-semibold hover:text-brand-600 flex items-center gap-1.5"
+                >
+                  <BookMarked className="w-3.5 h-3.5 shrink-0 text-brand-600" />
+                  <span>Tủ sách Cá nhân & Cảm nhận</span>
+                </Link>
+              </li>
               <li>
                 <a
                   href="https://www.youtube.com/watch?v=-FFQdJ3918M&list=PLKmW2URrf3HjXe1Xv5nUlyBtuPmyE8lSt"

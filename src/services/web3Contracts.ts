@@ -127,4 +127,27 @@ export const VNE_CERTIFICATE_NFT_ABI = [
     ],
     outputs: [{ name: '', type: 'uint256' }],
   },
+  {
+    type: 'function',
+    name: 'claimBookNFT',
+    stateMutability: 'nonpayable',
+    inputs: [
+      { name: 'recipient', type: 'address' },
+      { name: 'bookSlug', type: 'string' },
+      { name: 'title', type: 'string' },
+      { name: 'sha256Proof', type: 'string' },
+      { name: 'uri', type: 'string' },
+    ],
+    outputs: [{ name: '', type: 'uint256' }],
+  },
+  {
+    type: 'function',
+    name: 'getBookClaimOwner',
+    stateMutability: 'view',
+    inputs: [{ name: 'bookSlug', type: 'string' }],
+    outputs: [
+      { name: 'owner', type: 'address' },
+      { name: 'tokenId', type: 'uint256' },
+    ],
+  },
 ] as const;

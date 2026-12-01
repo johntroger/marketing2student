@@ -1,8 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Award, CheckCircle2, ShieldCheck, XCircle } from 'lucide-react';
-import { useSEO } from '../utils/useSEO';
+import {
+  ArrowLeft,
+  Award,
+  BookOpen,
+  CheckCircle2,
+  ExternalLink,
+  ShieldCheck,
+  XCircle,
+} from 'lucide-react';
+import {
+  getBookNftByVerifyCode,
+  syncBookNftsFromFirestore,
+} from '../services/bookNftRegistryService';
+import { handleBookCoverError, resolveBookCover } from '../services/booksCatalogService';
 import { fetchNftByVerifyCode, type M2sUserNft } from '../services/web3Service';
+import { useSEO } from '../utils/useSEO';
 
 export const VerifyNftPage: React.FC = () => {
   const { code = '' } = useParams<{ code: string }>();
@@ -10,53 +23,128 @@ export const VerifyNftPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   useSEO({
-    title: `Xác minh Chứng chỉ ${code} | Marketing2Student`,
-    description: 'Tra cứu và xác thực tính hợp lệ của Chứng chỉ Thực hành Digital Marketing & AI trên Testnet.',
+    title: `Xác minh Chứng nhận ${code} | Marketing2Student`,
+    description:
+      'Tra cứu và xác thực tính hợp lệ của Chứng nhận Sách NFT Độc bản 1/1 & Chứng chỉ Thực hành Digital Marketing trên Testnet.',
     canonicalUrl: `https://marketing2student.com/verify/${code}`,
   });
 
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    void fetchNftByVerifyCode(code).then((res) => {
+
+    void (async () => {
+      const direct = await fetchNftByVerifyCode(code);
+      if (direct) {
+        if (!cancelled) {
+          setNft(direct);
+          setLoading(false);
+        }
+        return;
+      }
+
+      // Fallback check against 1-of-1 Book NFT registry
+      await syncBookNftsFromFirestore();
+      const bookRec = getBookNftByVerifyCode(code);
       if (!cancelled) {
-        setNft(res);
+        if (bookRec) {
+          setNft({
+            verifyCode: bookRec.verify_code,
+            nftType: 'book',
+            title: `Sách NFT Độc bản 1/1: ${bookRec.book_title}`,
+            chainFamily: bookRec.chain_family,
+            network: bookRec.network,
+            tokenId: bookRec.token_id,
+            txHash: bookRec.tx_hash,
+            sha256Proof: bookRec.sha256_proof,
+            ownerName: bookRec.owner_name,
+            walletAddress: bookRec.owner_address,
+            contractAddress: bookRec.contract_address,
+            bookSlug: bookRec.book_slug,
+            coverImage: bookRec.cover_image,
+            mintedAt: bookRec.minted_at,
+          });
+        } else {
+          setNft(null);
+        }
         setLoading(false);
       }
-    });
+    })();
+
     return () => {
       cancelled = true;
     };
   }, [code]);
 
+  const isBookNft = nft?.nftType === 'book' || code.toUpperCase().startsWith('M2S-BOOK-');
+  const { src: coverSrc, isFallbackLogo } = resolveBookCover(nft?.coverImage);
+  const hasErc721Contract =
+    Boolean(nft?.contractAddress) &&
+    nft!.contractAddress!.startsWith('0x') &&
+    nft!.contractAddress!.length === 42;
+
   return (
     <div className="bg-surface-100 min-h-[75vh] py-12 px-4">
-      <div className="max-w-2xl mx-auto bg-white rounded-2xl shadow-soft border border-slate-200 p-6 sm:p-8 space-y-6">
-        <Link to="/web3" className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 hover:underline">
-          <ArrowLeft className="w-4 h-4" />
-          <span>Quay lại Ví VNE Points & NFT</span>
-        </Link>
+      <div className="max-w-2xl mx-auto bg-white rounded-3xl shadow-soft border border-slate-200 p-6 sm:p-8 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link
+            to={isBookNft ? '/tu-sach-cong-cong' : '/web3'}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 hover:underline"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>{isBookNft ? 'Về Tủ sách Công cộng NFT' : 'Quay lại Ví VNE Points & NFT'}</span>
+          </Link>
+
+          {nft?.bookSlug && (
+            <Link
+              to={`/sach/${nft.bookSlug}`}
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-ink-700 hover:text-brand-600"
+            >
+              <BookOpen className="w-4 h-4 text-brand-600" />
+              <span>Xem trang cuốn sách →</span>
+            </Link>
+          )}
+        </div>
 
         {loading ? (
-          <p className="text-sm text-ink-500">Đang kiểm tra chứng chỉ trên hệ thống...</p>
+          <p className="text-sm text-ink-500">Đang kiểm tra chứng nhận trên hệ thống...</p>
         ) : nft ? (
           <div className="space-y-5">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center">
-                <CheckCircle2 className="w-7 h-7 text-emerald-600" />
-              </div>
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
-                  Chứng chỉ hợp lệ (Testnet Verified)
+            <div className="flex items-start gap-4">
+              {isBookNft ? (
+                <div className="w-20 h-28 rounded-xl bg-slate-50 border border-slate-200 overflow-hidden flex items-center justify-center p-1.5 shrink-0">
+                  <img
+                    src={coverSrc}
+                    alt={nft.title}
+                    onError={handleBookCoverError}
+                    className={isFallbackLogo ? 'w-full h-full object-contain p-2' : 'w-full h-full object-contain'}
+                  />
+                </div>
+              ) : (
+                <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
+                  <CheckCircle2 className="w-7 h-7 text-emerald-600" />
+                </div>
+              )}
+
+              <div className="space-y-1">
+                <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>
+                    {isBookNft
+                      ? 'Chứng nhận Sở hữu Sách Độc bản 1/1 Hợp lệ'
+                      : 'Chứng chỉ Hợp lệ (Testnet Verified)'}
+                  </span>
                 </span>
-                <h1 className="text-xl font-extrabold text-ink-900">{nft.title}</h1>
+                <h1 className="text-lg sm:text-xl font-extrabold text-ink-900 leading-snug">
+                  {nft.title}
+                </h1>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-4 rounded-2xl border border-slate-200">
               <div>
                 <span className="text-ink-400 block">Mã xác minh</span>
-                <span className="font-mono font-bold text-ink-900">{nft.verifyCode}</span>
+                <span className="font-mono font-bold text-brand-700">{nft.verifyCode}</span>
               </div>
               <div>
                 <span className="text-ink-400 block">Mạng lưới</span>
@@ -67,9 +155,17 @@ export const VerifyNftPage: React.FC = () => {
                 <span className="font-bold text-ink-900">{nft.ownerName || 'Sinh viên Marketing2Student'}</span>
               </div>
               <div>
-                <span className="text-ink-400 block">Ngày cấp</span>
-                <span className="font-bold text-ink-900">{nft.mintedAt.slice(0, 10)}</span>
+                <span className="text-ink-400 block">Token ID • Ngày cấp</span>
+                <span className="font-bold text-ink-900">
+                  #{nft.tokenId} • {nft.mintedAt.slice(0, 10)}
+                </span>
               </div>
+              {nft.walletAddress && (
+                <div className="sm:col-span-2">
+                  <span className="text-ink-400 block">Ví Chủ sở hữu</span>
+                  <span className="font-mono text-[11px] break-all text-ink-800">{nft.walletAddress}</span>
+                </div>
+              )}
               <div className="sm:col-span-2">
                 <span className="text-ink-400 block">SHA-256 Proof</span>
                 <span className="font-mono text-[11px] break-all text-ink-700">{nft.sha256Proof}</span>
@@ -80,17 +176,37 @@ export const VerifyNftPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-ink-500">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <span>Chứng chỉ học tập thuộc hệ sinh thái Marketing2Student × VNEconomics (0đ tiền thật).</span>
+            {hasErc721Contract && (
+              <div className="flex flex-wrap gap-2.5">
+                <a
+                  href={
+                    nft.network.toLowerCase().includes('base')
+                      ? `https://base-sepolia.blockscout.com/token/${nft.contractAddress}/instance/${nft.tokenId}`
+                      : `https://eth-sepolia.blockscout.com/token/${nft.contractAddress}/instance/${nft.tokenId}`
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+                >
+                  <span>Xem NFT trực tiếp trên Blockscout</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            )}
+
+            <div className="flex items-center gap-2 text-xs text-ink-500 pt-1">
+              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span>
+                Chứng nhận số thuộc hệ sinh thái học thuật Marketing2Student × VNEconomics (0đ tiền thật).
+              </span>
             </div>
           </div>
         ) : (
           <div className="text-center py-8 space-y-3">
             <XCircle className="w-12 h-12 text-rose-500 mx-auto" />
-            <h2 className="text-lg font-extrabold text-ink-900">Không tìm thấy chứng chỉ "{code}"</h2>
+            <h2 className="text-lg font-extrabold text-ink-900">Không tìm thấy chứng nhận "{code}"</h2>
             <p className="text-xs text-ink-500">
-              Mã xác minh không tồn tại hoặc chưa được đồng bộ lên Firestore.
+              Mã xác minh không tồn tại hoặc chưa được đồng bộ lên sổ cái Cloud Firestore.
             </p>
             <Award className="w-5 h-5 text-slate-300 mx-auto" />
           </div>

@@ -16,6 +16,10 @@ import { AILabPage } from './pages/AILabPage';
 import { Web3HubPage } from './pages/Web3HubPage';
 import { VerifyNftPage } from './pages/VerifyNftPage';
 import { MarketingSimPage } from './pages/MarketingSimPage';
+import { LibraryPage } from './pages/LibraryPage';
+import { PublicNftBookshelfPage } from './pages/PublicNftBookshelfPage';
+import { MyBookshelfPage } from './pages/MyBookshelfPage';
+import { AdminPage } from './pages/AdminPage';
 import { Search, X, Clock } from 'lucide-react';
 import { articles } from './data/articles';
 import { searchArticles } from './utils/search';
@@ -160,6 +164,15 @@ export function App() {
               {/* Lecturer Profile & EEAT Editorial Methodology */}
               <Route path="/gioi-thieu" element={<AboutPage />} />
               <Route path="/tieu-chi" element={<AboutPage />} />
+
+              {/* Marketing Book Library, 1-of-1 NFT Registry, Personal Bookshelf & Admin CMS */}
+              <Route path="/thu-vien-sach" element={<LibraryPage />} />
+              <Route path="/sach/:slug" element={<LibraryPage />} />
+              <Route path="/product/:slug" element={<LibraryPage />} />
+              <Route path="/tu-sach-cong-cong" element={<PublicNftBookshelfPage />} />
+              <Route path="/tu-sach-cua-toi" element={<MyBookshelfPage />} />
+              <Route path="/tu-sach-cua-toi/:handle" element={<MyBookshelfPage />} />
+              <Route path="/admin" element={<AdminPage />} />
 
               {/* VNE Points, Practice Arena, AI Lab, Web3 Testnet & Marketing Sim */}
               <Route path="/luyen-tap" element={<PracticeArenaPage />} />
