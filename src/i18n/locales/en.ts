@@ -23,6 +23,8 @@ export const en: LocaleDictionary = {
     resetFilter: 'Reset filters',
   },
   topBar: {
+    tagline: 'marketing2student.com - Marketing Tools, AI Directory & Applied Learning Hub',
+    compactSearchPlaceholder: 'Search',
     lecturer: 'Tung Tran, MBA • Marketing Lecturer (NTTU)',
     youtubeCourse: 'Digital Marketing Course',
     dmQuiz: 'Digital Marketing Quiz',

@@ -12,8 +12,6 @@ import {
   Clock,
   ArrowRight,
   ExternalLink,
-  Youtube,
-  CheckSquare,
   Wrench,
   Bot,
   Coins,
@@ -49,6 +47,45 @@ interface NavbarProps {
   onOpenSearch?: () => void;
 }
 
+const SOCIAL_LINKS = [
+  {
+    name: 'Facebook',
+    href: 'https://www.facebook.com/tungvneconomics',
+    bg: '#3B5998',
+    path: 'M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z',
+  },
+  {
+    name: 'TikTok',
+    href: 'https://www.tiktok.com/@vneconomics',
+    bg: '#000000',
+    path: 'M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z',
+  },
+  {
+    name: 'Twitter / X',
+    href: 'https://twitter.com/vneconomics_com',
+    bg: '#1DA1F2',
+    path: 'M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z',
+  },
+  {
+    name: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/tranthanhtung37/',
+    bg: '#0077B5',
+    path: 'M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z',
+  },
+  {
+    name: 'YouTube',
+    href: 'https://www.youtube.com/@vn-economics',
+    bg: '#CD201F',
+    path: 'M21.58 7.19a2.75 2.75 0 0 0-1.94-1.94C17.93 4.8 12 4.8 12 4.8s-5.93 0-7.64.45a2.75 2.75 0 0 0-1.94 1.94A28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.94c1.71.45 7.64.45 7.64.45s5.93 0 7.64-.45a2.75 2.75 0 0 0 1.94-1.94A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81zM10 15.1V8.9l5.2 3.1-5.2 3.1z',
+  },
+  {
+    name: 'Telegram',
+    href: 'https://t.me/VNEconomic',
+    bg: '#2CA5E0',
+    path: 'M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0h-.056zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z',
+  },
+];
+
 export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) => {
   const [searchParams] = useSearchParams();
   const location = useLocation();
@@ -58,16 +95,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
 
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [topSearchQuery, setTopSearchQuery] = useState('');
+  const [topSearchOpen, setTopSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [openNavDropdown, setOpenNavDropdown] = useState<'books' | 'categories' | 'labs' | null>(null);
   const [pointsState, setPointsState] = useState(() => getPointsState());
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const mobileSearchRef = useRef<HTMLDivElement>(null);
+  const topSearchBoxRef = useRef<HTMLDivElement>(null);
   const navRibbonRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setOpenNavDropdown(null);
+    setTopSearchOpen(false);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -92,6 +133,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
         !mobileSearchRef.current.contains(e.target as Node)
       ) {
         setIsSearchFocused(false);
+      }
+      if (topSearchBoxRef.current && !topSearchBoxRef.current.contains(e.target as Node)) {
+        setTopSearchOpen(false);
       }
       if (navRibbonRef.current && !navRibbonRef.current.contains(e.target as Node)) {
         setOpenNavDropdown(null);
@@ -134,6 +178,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
         })
         .slice(0, 3)
     : [];
+
+  const topSearchArticles = topSearchQuery.trim().length >= 2 ? searchArticles(localizedArticlesPool, topSearchQuery, 4) : [];
+  const topSearchTools = topSearchQuery.trim().length >= 2 ? searchTools(localizedToolsPool, topSearchQuery, 4) : [];
+  const topSearchBooks =
+    topSearchQuery.trim().length >= 2
+      ? localizedBooksPool
+          .filter((b) => {
+            const q = topSearchQuery.trim().toLowerCase();
+            return b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
+          })
+          .slice(0, 2)
+      : [];
 
   const pathname = location.pathname;
   const isHomeActive = pathname === '/';
@@ -181,65 +237,46 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white border-b border-slate-200/90 shadow-xs">
-      {/* Top Signature Pastel Sky-Blue Utility Bar (#D1EFFF) - Full Width, Single Clean Line */}
-      <div className="w-full bg-brand-100 border-b border-brand-200/80 text-[11px] font-medium hidden lg:block text-ink-900">
-        <div className="w-full px-4 sm:px-6 lg:px-10 py-1.5 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 whitespace-nowrap shrink-0">
-            <span className="font-bold text-ink-900">
-              {t('topBar.lecturer')}
-            </span>
+      {/* Signature Blue Top Bar (matching VNEconomics style) */}
+      <div className="w-full bg-[#146EBE] text-white relative z-50">
+        <div className="w-full px-3 sm:px-6 lg:px-10 py-2 grid grid-cols-1 lg:grid-cols-[auto_1fr_auto] items-center gap-2 sm:gap-3">
+          {/* Social Icons */}
+          <div className="hidden lg:flex items-center justify-start gap-1.5 shrink-0">
+            {SOCIAL_LINKS.map((soc) => (
+              <a
+                key={soc.name}
+                href={soc.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={soc.name}
+                title={soc.name}
+                style={{ backgroundColor: soc.bg }}
+                className="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform shadow-sm"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3 sm:w-3.5 sm:h-3.5" aria-hidden="true">
+                  <path d={soc.path} />
+                </svg>
+              </a>
+            ))}
           </div>
 
-          <div className="flex items-center gap-4 whitespace-nowrap">
-            <a
-              href="https://www.youtube.com/watch?v=-FFQdJ3918M&list=PLKmW2URrf3HjXe1Xv5nUlyBtuPmyE8lSt"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-brand-600 transition-colors flex items-center gap-1 font-semibold"
-            >
-              <Youtube className="w-3.5 h-3.5 text-rose-600 shrink-0" />
-              <span>{t('topBar.youtubeCourse')}</span>
-            </a>
-            <span className="text-brand-600/35">|</span>
-            <a
-              href="https://vneconomics.com/kiem-tra-kien-thuc-digital-marketing/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-brand-600 transition-colors flex items-center gap-1"
-            >
-              <CheckSquare className="w-3.5 h-3.5 text-brand-600 shrink-0" />
-              <span>{t('topBar.dmQuiz')}</span>
-            </a>
-            <span className="text-brand-600/35">|</span>
-            <a
-              href="https://vneconomics.com/kiem-tra-kien-thuc-e-marcomme/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-brand-600 transition-colors"
-            >
-              <span>{t('topBar.emarQuiz')}</span>
-            </a>
-            <span className="text-brand-600/35">|</span>
-            <a
-              href="https://vneconomics.com/kinh-te-ky-thuat-so/digital-marketing/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1 hover:text-brand-600 transition-colors font-semibold"
-            >
-              <span>{t('topBar.vneResearch')}</span>
-              <ExternalLink className="w-3 h-3 shrink-0" />
-            </a>
-            <span className="text-brand-600/35">|</span>
+          {/* Centered Official Tagline */}
+          <div className="hidden sm:block text-center text-xs sm:text-sm font-bold tracking-tight truncate px-2">
+            {t('topBar.tagline')}
+          </div>
+
+          {/* Right: VI | EN Switcher + Compact Search Pill */}
+          <div className="flex items-center justify-end gap-2 w-full lg:w-auto shrink-0">
             <div
               role="group"
-              aria-label="Language switcher VI / EN"
-              className="inline-flex items-center rounded-full bg-white/80 border border-brand-200 p-0.5 text-[10px] font-extrabold shadow-2xs"
+              aria-label="Chuyển đổi ngôn ngữ Việt / Anh"
+              className="flex items-center rounded-full bg-white/15 border border-white/25 p-0.5 text-[11px] font-bold shrink-0"
             >
               <button
                 type="button"
                 onClick={() => setLanguage('vi')}
-                className={`px-2 py-0.5 rounded-full transition-colors cursor-pointer ${
-                  lang === 'vi' ? 'bg-brand-600 text-white shadow-2xs' : 'text-ink-700 hover:text-brand-600'
+                className={`px-2 py-1 rounded-full transition-colors cursor-pointer ${
+                  lang === 'vi' ? 'bg-white text-[#146EBE] shadow-xs' : 'text-white/85 hover:text-white'
                 }`}
               >
                 🇻🇳 VI
@@ -247,12 +284,114 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               <button
                 type="button"
                 onClick={() => setLanguage('en')}
-                className={`px-2 py-0.5 rounded-full transition-colors cursor-pointer ${
-                  lang === 'en' ? 'bg-brand-600 text-white shadow-2xs' : 'text-ink-700 hover:text-brand-600'
+                className={`px-2 py-1 rounded-full transition-colors cursor-pointer ${
+                  lang === 'en' ? 'bg-white text-[#146EBE] shadow-xs' : 'text-white/85 hover:text-white'
                 }`}
               >
-                🇬🇧 EN
+                🌐 EN
               </button>
+            </div>
+
+            <div ref={topSearchBoxRef} className="relative flex-1 lg:w-64 lg:flex-none shrink-0">
+              <form
+                onSubmit={(e) => {
+                  setTopSearchOpen(false);
+                  handleSearchSubmit(e, topSearchQuery);
+                }}
+                className="flex items-center rounded-full bg-white text-ink-900 border border-ink-950/20 px-3.5 py-1.5 shadow-sm"
+              >
+                <input
+                  type="search"
+                  value={topSearchQuery}
+                  onFocus={() => setTopSearchOpen(true)}
+                  onChange={(e) => {
+                    setTopSearchQuery(e.target.value);
+                    setTopSearchOpen(true);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape') setTopSearchOpen(false);
+                  }}
+                  placeholder={t('topBar.compactSearchPlaceholder')}
+                  aria-label={t('common.searchBtn')}
+                  className="w-full bg-transparent text-xs sm:text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  aria-label={t('common.searchBtn')}
+                  className="text-ink-700 hover:text-[#146EBE] pl-1.5 shrink-0 cursor-pointer"
+                >
+                  <Search className="w-4 h-4" />
+                </button>
+              </form>
+
+              {topSearchOpen && topSearchQuery.trim().length >= 2 && (
+                <div className="absolute right-0 mt-1.5 w-full sm:w-96 rounded-xl border border-slate-200 bg-white text-ink-900 shadow-xl overflow-hidden z-50">
+                  {topSearchTools.length === 0 && topSearchArticles.length === 0 && topSearchBooks.length === 0 ? (
+                    <div className="p-3 text-xs text-ink-500">
+                      {isEn
+                        ? `No results found for "${topSearchQuery}".`
+                        : `Không tìm thấy kết quả phù hợp cho “${topSearchQuery}”.`}
+                    </div>
+                  ) : (
+                    <ul className="max-h-80 overflow-y-auto divide-y divide-slate-100">
+                      {topSearchBooks.map((b) => (
+                        <li key={`top-book-${b.slug}`}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              navigate(`/sach/${b.slug}`);
+                              setTopSearchOpen(false);
+                              setTopSearchQuery('');
+                            }}
+                            className="w-full text-left px-3.5 py-2.5 hover:bg-brand-50/60 transition-colors cursor-pointer"
+                          >
+                            <div className="text-[10px] font-bold uppercase text-amber-700">
+                              {isEn ? 'Book' : 'Sách Marketing'}
+                            </div>
+                            <div className="text-xs font-semibold line-clamp-1">{b.title}</div>
+                          </button>
+                        </li>
+                      ))}
+                      {topSearchTools.map((tool) => (
+                        <li key={`top-tool-${tool.id}`}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              navigate(tool.isAiTool ? `/ai-tools/${tool.slug}` : `/cong-cu/${tool.slug}`);
+                              setTopSearchOpen(false);
+                              setTopSearchQuery('');
+                            }}
+                            className="w-full text-left px-3.5 py-2.5 hover:bg-brand-50/60 transition-colors cursor-pointer"
+                          >
+                            <div className="text-[10px] font-bold uppercase text-brand-600">
+                              {tool.isAiTool ? 'AI Tool' : 'Martech Tool'}
+                            </div>
+                            <div className="text-xs font-semibold line-clamp-1">{tool.name}</div>
+                          </button>
+                        </li>
+                      ))}
+                      {topSearchArticles.map((art) => (
+                        <li key={`top-art-${art.id}`}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              navigate(`/${art.slug}`);
+                              setTopSearchOpen(false);
+                              setTopSearchQuery('');
+                            }}
+                            className="w-full text-left px-3.5 py-2.5 hover:bg-brand-50/60 transition-colors cursor-pointer"
+                          >
+                            <div className="text-[10px] font-bold uppercase text-emerald-700">
+                              {isEn ? 'Article' : 'Bài viết'}
+                            </div>
+                            <div className="text-xs font-semibold line-clamp-1">{art.title}</div>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -526,33 +665,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             </div>
           </div>
 
-          {/* Right Actions: Language (mobile/tablet) + VNE Points + Auth + Mobile Toggle */}
+          {/* Right Actions: VNE Points + Auth + Mobile Toggle */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-            <div
-              role="group"
-              aria-label="Language switcher"
-              className="lg:hidden inline-flex items-center rounded-xl bg-slate-100 border border-slate-200 p-0.5 text-[10px] font-extrabold shrink-0"
-            >
-              <button
-                type="button"
-                onClick={() => setLanguage('vi')}
-                className={`px-1.5 py-1 rounded-lg transition-colors cursor-pointer ${
-                  lang === 'vi' ? 'bg-brand-600 text-white shadow-2xs' : 'text-ink-700'
-                }`}
-              >
-                VI
-              </button>
-              <button
-                type="button"
-                onClick={() => setLanguage('en')}
-                className={`px-1.5 py-1 rounded-lg transition-colors cursor-pointer ${
-                  lang === 'en' ? 'bg-brand-600 text-white shadow-2xs' : 'text-ink-700'
-                }`}
-              >
-                EN
-              </button>
-            </div>
-
             <Link
               to="/web3"
               className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-extrabold text-xs shadow-2xs transition-colors shrink-0"

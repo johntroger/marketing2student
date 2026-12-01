@@ -21,6 +21,8 @@ export interface LocaleDictionary {
     resetFilter: string;
   };
   topBar: {
+    tagline: string;
+    compactSearchPlaceholder: string;
     lecturer: string;
     youtubeCourse: string;
     dmQuiz: string;
@@ -96,6 +98,8 @@ export const vi: LocaleDictionary = {
     resetFilter: 'Đặt lại bộ lọc',
   },
   topBar: {
+    tagline: 'marketing2student.com - Sàn Công Cụ Marketing, AI Tools & Thư Viện Thực Chiến',
+    compactSearchPlaceholder: 'Tìm kiếm',
     lecturer: 'ThS. Trần Thanh Tùng • Giảng viên Marketing (NTTU)',
     youtubeCourse: 'Khóa học Digital Marketing',
     dmQuiz: 'Trắc nghiệm Digital Marketing',
