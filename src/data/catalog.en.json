@@ -1,6 +1,46 @@
 {
   "generatedAt": "2026-12-01T09:12:18.218Z",
   "articles": {
+    "ai-marketing-giao-viec-cho-ai": {
+      "title": "AI Marketing: Which Tasks Should You Delegate, and Which Need Human Judgment?",
+      "excerpt": "Start with a task and clear acceptance criteria before choosing an AI tool. Use a practical input, risk, and review matrix to test a small marketing workflow."
+    },
+    "ai-sang-tao-tranh-y-tuong-giong-nhau": {
+      "title": "Creating with AI: How Can a Team Avoid Converging on the Same Ideas?",
+      "excerpt": "A highly rated idea does not guarantee a diverse set of campaign concepts. Try independent ideation, different starting points, and a similarity review before selecting a direction."
+    },
+    "ai-khach-hang-mo-phong-thu-bang-hoi": {
+      "title": "AI-Simulated Customers: How Far Can They Help You Pretest a Survey?",
+      "excerpt": "AI can help flag ambiguous survey questions before fieldwork. Keep simulated responses separate, check them with real people, and avoid treating them as market-demand estimates."
+    },
+    "ai-ca-nhan-hoa-thong-diep-thu-nghiem": {
+      "title": "AI-Personalized Messages: What Should You Test Before Increasing Spend?",
+      "excerpt": "A tailored message may feel more persuasive, but purchase intention is not a sale. Build a controlled pilot, preserve product facts, and choose the outcome before testing."
+    },
+    "danh-gia-goi-y-ai-truoc-quyet-dinh-marketing": {
+      "title": "An AI Recommendation Sounds Convincing: What Should You Check Before Acting?",
+      "excerpt": "A confident answer is not evidence of accuracy. Compare an AI recommendation with reference data, a simple baseline, and a small pilot before acting on it."
+    },
+    "noi-dung-duoc-chia-se-cam-xuc-huu-ich": {
+      "title": "Shareable Content: How Should Emotion and Practical Value Work Together?",
+      "excerpt": "Positive versus negative emotion alone does not explain sharing. Build useful content with a clear reason to pass it on, then evaluate results with a consistent denominator."
+    },
+    "chon-influencer-ngoai-so-nguoi-theo-doi": {
+      "title": "Choosing an Influencer: What Matters Beyond Follower Count?",
+      "excerpt": "Start with the campaign goal and the fit between audience, content, and product. Use an evidence-based comparison and a small pilot before expanding a creator partnership."
+    },
+    "phan-hoi-danh-gia-online-do-luong": {
+      "title": "Responding to Online Reviews: What Should You Say, and How Should You Measure It?",
+      "excerpt": "A public response should show that the issue is understood and offer a clear next step. Track complaint themes, resolution, and new reviews rather than focusing only on star ratings."
+    },
+    "qua-nhieu-lua-chon-co-lam-khach-kho-mua": {
+      "title": "Do More Options Always Make It Harder for Customers to Buy?",
+      "excerpt": "Choice overload is not a universal rule for every assortment. Examine comparison difficulty, customer needs, and presentation before removing products."
+    },
+    "chuong-trinh-tich-diem-tien-gan-phan-thuong": {
+      "title": "Loyalty Programs: Why Track Progress Toward the Reward?",
+      "excerpt": "Purchase timing can change as customers approach a reward. Make progress clear, measure behavior after redemption, and account for reward costs before expanding the program."
+    },
     "giam-gia-20-phan-tram-ban-them-bao-nhieu-giu-loi-nhuan": {
       "title": "A 20% Discount: How Much More Must You Sell to Preserve Profit?",
       "excerpt": "A 20% price cut does not mean you only need to sell 20% more. Work through a hypothetical example using unit contribution margin, required sales volume, and campaign costs."

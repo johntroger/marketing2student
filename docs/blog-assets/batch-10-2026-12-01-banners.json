@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-01",
+  "method": "built-in image_gen",
+  "logoReference": "C:/Users/trant/Desktop/Hình + Logo/logo-vneconomics.png",
+  "export": "1600x900 WebP, quality 87",
+  "assets": [
+    {
+      "slug": "ai-marketing-giao-viec-cho-ai",
+      "title": "GIAO VIỆC CHO AI",
+      "prompt": "Use case: ads-marketing. Create one polished 16:9 landscape editorial banner, composed for 1600x900, for Marketing2Student Vietnamese marketing education blog. Semi-flat editorial illustration with subtle paper texture, ivory background, cobalt blue and restrained coral/teal accents. Scene: Vietnamese student marketer sorts task cards between a human desk and an abstract AI assistant interface; careful approval checkpoint. Short exact Vietnamese headline: \"GIAO VIỆC CHO AI\", correctly accented, large readable typography in central-left area. Leave top 18% mostly empty for website category overlays, 7% outer safe margins. Use the supplied image ONLY as the official VNeconomics logo reference: include its complete exact blue open-book symbol and lowercase vneconomics wordmark in a small white badge bottom-right, preserving all original proportions and spelling. Logo about 12% width. Keep the main subject central-right. No other text, no invented data, no sales promises, no other brands, no watermark. Distinct thoughtful educational editorial composition.",
+      "original": "C:\\Users\\trant\\.codex\\generated_images\\01a215a0-375f-7cb2-890a-35f13a91842f\\exec-067e86ac-448a-43e0-a7a7-de01941ae303.png",
+      "output": "public/images/blog/ai-marketing-giao-viec-cho-ai.webp",
+      "review": "Vietnamese headline, logo, safe area and editorial subject checked; illustration, not empirical evidence.",
+      "bytes": 203528
+    },
+    {
+      "slug": "ai-sang-tao-tranh-y-tuong-giong-nhau",
+      "title": "Ý TƯỞNG KHÁC BIỆT",
+      "prompt": "Use case: ads-marketing. Create one polished 16:9 landscape editorial banner, composed for 1600x900, for Marketing2Student Vietnamese marketing education blog. Semi-flat editorial illustration with subtle paper texture, ivory background, cobalt blue and restrained coral/teal accents. Scene: three Vietnamese creative students develop diverse campaign ideas from sketches, a cluster of identical lightbulbs contrasted with distinct colorful original sketches. Short exact Vietnamese headline: \"Ý TƯỞNG KHÁC BIỆT\", correctly accented, large readable typography in central-left area. Leave top 18% mostly empty for website category overlays, 7% outer safe margins. Use the supplied image ONLY as the official VNeconomics logo reference: include its complete exact blue open-book symbol and lowercase vneconomics wordmark in a small white badge bottom-right, preserving all original proportions and spelling. Logo about 12% width. Keep the main subject central-right. No other text, no invented data, no sales promises, no other brands, no watermark. Distinct thoughtful educational editorial composition.",
+      "original": "C:\\Users\\trant\\.codex\\generated_images\\01a215a0-375f-7cb2-890a-35f13a91842f\\exec-173282df-de91-4b7d-ae9c-faf8639ae7c0.png",
+      "output": "public/images/blog/ai-sang-tao-tranh-y-tuong-giong-nhau.webp",
+      "review": "Vietnamese headline, logo, safe area and editorial subject checked; illustration, not empirical evidence.",
+      "bytes": 248142
+    },
+    {
+      "slug": "ai-khach-hang-mo-phong-thu-bang-hoi",
+      "title": "KHÁCH HÀNG MÔ PHỎNG",
+      "prompt": "Use case: ads-marketing. Create one polished 16:9 landscape editorial banner, composed for 1600x900, for Marketing2Student Vietnamese marketing education blog. Semi-flat editorial illustration with subtle paper texture, ivory background, cobalt blue and restrained coral/teal accents. Scene: Vietnamese researcher compares an abstract digital persona on a screen with a small real interview group, holding a survey sheet. Short exact Vietnamese headline: \"KHÁCH HÀNG MÔ PHỎNG\", correctly accented, large readable typography in central-left area. Leave top 18% mostly empty for website category overlays, 7% outer safe margins. Use the supplied image ONLY as the official VNeconomics logo reference: include its complete exact blue open-book symbol and lowercase vneconomics wordmark in a small white badge bottom-right, preserving all original proportions and spelling. Logo about 12% width. Keep the main subject central-right. No other text, no invented data, no sales promises, no other brands, no watermark. Distinct thoughtful educational editorial composition.",
+      "original": "C:\\Users\\trant\\.codex\\generated_images\\01a215a0-375f-7cb2-890a-35f13a91842f\\exec-6ac42c07-16f4-4d4d-b781-672e1d47de32.png",
+      "output": "public/images/blog/ai-khach-hang-mo-phong-thu-bang-hoi.webp",
+      "review": "Vietnamese headline, logo, safe area and editorial subject checked; illustration, not empirical evidence.",
+      "bytes": 195784
+    },
+    {
+      "slug": "ai-ca-nhan-hoa-thong-diep-thu-nghiem",
+      "title": "CÁ NHÂN HÓA BẰNG AI",
+      "prompt": "Use case: ads-marketing. Create one polished 16:9 landscape editorial banner, composed for 1600x900, for Marketing2Student Vietnamese marketing education blog. Semi-flat editorial illustration with subtle paper texture, ivory background, cobalt blue and restrained coral/teal accents. Scene: Vietnamese marketer compares two friendly message cards for a reusable bottle, one outdoor and one commuting use case, no personal profile spying. Short exact Vietnamese headline: \"CÁ NHÂN HÓA BẰNG AI\", correctly accented, large readable typography in central-left area. Leave top 18% mostly empty for website category overlays, 7% outer safe margins. Use the supplied image ONLY as the official VNeconomics logo reference: include its complete exact blue open-book symbol and lowercase vneconomics wordmark in a small white badge bottom-right, preserving all original proportions and spelling. Logo about 12% width. Keep the main subject central-right. No other text, no invented data, no sales promises, no other brands, no watermark. Distinct thoughtful educational editorial composition.",
+      "original": "C:\\Users\\trant\\.codex\\generated_images\\01a215a0-375f-7cb2-890a-35f13a91842f\\exec-7569d82d-9169-4c09-969f-178c9f3718f7.png",
+      "output": "public/images/blog/ai-ca-nhan-hoa-thong-diep-thu-nghiem.webp",
+      "review": "Vietnamese headline, logo, safe area and editorial subject checked; illustration, not empirical evidence.",
+      "bytes": 154826
+    },
+    {
+      "slug": "danh-gia-goi-y-ai-truoc-quyet-dinh-marketing",
+      "title": "ĐÁNH GIÁ GỢI Ý AI",
+      "prompt": "Use case: ads-marketing. Create one polished 16:9 landscape editorial banner, composed for 1600x900, for Marketing2Student Vietnamese marketing education blog. Semi-flat editorial illustration with subtle paper texture, ivory background, cobalt blue and restrained coral/teal accents. Scene: Vietnamese analyst uses a magnifying glass and checklist to evaluate an abstract AI recommendation beside a simple calculator. Short exact Vietnamese headline: \"ĐÁNH GIÁ GỢI Ý AI\", correctly accented, large readable typography in central-left area. Leave top 18% mostly empty for website category overlays, 7% outer safe margins. Use the supplied image ONLY as the official VNeconomics logo reference: include its complete exact blue open-book symbol and lowercase vneconomics wordmark in a small white badge bottom-right, preserving all original proportions and spelling. Logo about 12% width. Keep the main subject central-right. No other text, no invented data, no sales promises, no other brands, no watermark. Distinct thoughtful educational editorial composition.",
+      "original": "C:\\Users\\trant\\.codex\\generated_images\\01a215a0-375f-7cb2-890a-35f13a91842f\\exec-e484c049-ebf1-4ed4-8611-361911c064d3.png",
+      "output": "public/images/blog/danh-gia-goi-y-ai-truoc-quyet-dinh-marketing.webp",
+      "review": "Vietnamese headline, logo, safe area and editorial subject checked; illustration, not empirical evidence.",
+      "bytes": 190230
+    },
+    {
+      "slug": "noi-dung-duoc-chia-se-cam-xuc-huu-ich",
+      "title": "NỘI DUNG ĐƯỢC CHIA SẺ",
+      "prompt": "Use case: ads-marketing. Create one polished 16:9 landscape editorial banner, composed for 1600x900, for Marketing2Student Vietnamese marketing education blog. Semi-flat editorial illustration with subtle paper texture, ivory background, cobalt blue and restrained coral/teal accents. Scene: Vietnamese content creator sketches a genuinely useful how-to post with a small sharing network, warm expressive faces, no viral metrics. Short exact Vietnamese headline: \"NỘI DUNG ĐƯỢC CHIA SẺ\", correctly accented, large readable typography in central-left area. Leave top 18% mostly empty for website category overlays, 7% outer safe margins. Use the supplied image ONLY as the official VNeconomics logo reference: include its complete exact blue open-book symbol and lowercase vneconomics wordmark in a small white badge bottom-right, preserving all original proportions and spelling. Logo about 12% width. Keep the main subject central-right. No other text, no invented data, no sales promises, no other brands, no watermark. Distinct thoughtful educational editorial composition.",
+      "original": "C:\\Users\\trant\\.codex\\generated_images\\01a215a0-375f-7cb2-890a-35f13a91842f\\exec-cc54e042-f9a9-4dd7-8a60-5cc2de5ecb63.png",
+      "output": "public/images/blog/noi-dung-duoc-chia-se-cam-xuc-huu-ich.webp",
+      "review": "Vietnamese headline, logo, safe area and editorial subject checked; illustration, not empirical evidence.",
+      "bytes": 228002
+    },
+    {
+      "slug": "chon-influencer-ngoai-so-nguoi-theo-doi",
+      "title": "CHỌN INFLUENCER",
+      "prompt": "Use case: ads-marketing. Create one polished 16:9 landscape editorial banner, composed for 1600x900, for Marketing2Student Vietnamese marketing education blog. Semi-flat editorial illustration with subtle paper texture, ivory background, cobalt blue and restrained coral/teal accents. Scene: Vietnamese student marketer compares three creator portraits and content sample cards, focusing on relevance and credible communication. Short exact Vietnamese headline: \"CHỌN INFLUENCER\", correctly accented, large readable typography in central-left area. Leave top 18% mostly empty for website category overlays, 7% outer safe margins. Use the supplied image ONLY as the official VNeconomics logo reference: include its complete exact blue open-book symbol and lowercase vneconomics wordmark in a small white badge bottom-right, preserving all original proportions and spelling. Logo about 12% width. Keep the main subject central-right. No other text, no invented data, no sales promises, no other brands, no watermark. Distinct thoughtful educational editorial composition.",
+      "original": "C:\\Users\\trant\\.codex\\generated_images\\01a215a0-375f-7cb2-890a-35f13a91842f\\exec-670769a9-9430-453e-bb6f-0c860c871951.png",
+      "output": "public/images/blog/chon-influencer-ngoai-so-nguoi-theo-doi.webp",
+      "review": "Vietnamese headline, logo, safe area and editorial subject checked; illustration, not empirical evidence.",
+      "bytes": 224156
+    },
+    {
+      "slug": "phan-hoi-danh-gia-online-do-luong",
+      "title": "PHẢN HỒI ĐÁNH GIÁ",
+      "prompt": "Use case: ads-marketing. Create one polished 16:9 landscape editorial banner, composed for 1600x900, for Marketing2Student Vietnamese marketing education blog. Semi-flat editorial illustration with subtle paper texture, ivory background, cobalt blue and restrained coral/teal accents. Scene: small Vietnamese cafe manager writes a considerate public response to an anonymous review card, cup and small cafe counter. Short exact Vietnamese headline: \"PHẢN HỒI ĐÁNH GIÁ\", correctly accented, large readable typography in central-left area. Leave top 18% mostly empty for website category overlays, 7% outer safe margins. Use the supplied image ONLY as the official VNeconomics logo reference: include its complete exact blue open-book symbol and lowercase vneconomics wordmark in a small white badge bottom-right, preserving all original proportions and spelling. Logo about 12% width. Keep the main subject central-right. No other text, no invented data, no sales promises, no other brands, no watermark. Distinct thoughtful educational editorial composition.",
+      "original": "C:\\Users\\trant\\.codex\\generated_images\\01a215a0-375f-7cb2-890a-35f13a91842f\\exec-826f2ecf-1337-494b-bfda-b5e1c2aa6c18.png",
+      "output": "public/images/blog/phan-hoi-danh-gia-online-do-luong.webp",
+      "review": "Vietnamese headline, logo, safe area and editorial subject checked; illustration, not empirical evidence.",
+      "bytes": 222390
+    },
+    {
+      "slug": "qua-nhieu-lua-chon-co-lam-khach-kho-mua",
+      "title": "BAO NHIÊU LỰA CHỌN?",
+      "prompt": "Use case: ads-marketing. Create one polished 16:9 landscape editorial banner, composed for 1600x900, for Marketing2Student Vietnamese marketing education blog. Semi-flat editorial illustration with subtle paper texture, ivory background, cobalt blue and restrained coral/teal accents. Scene: Vietnamese shopper considers a neatly arranged product shelf with several reusable bottle options, staff provides a simple comparison guide. Short exact Vietnamese headline: \"BAO NHIÊU LỰA CHỌN?\", correctly accented, large readable typography in central-left area. Leave top 18% mostly empty for website category overlays, 7% outer safe margins. Use the supplied image ONLY as the official VNeconomics logo reference: include its complete exact blue open-book symbol and lowercase vneconomics wordmark in a small white badge bottom-right, preserving all original proportions and spelling. Logo about 12% width. Keep the main subject central-right. No other text, no invented data, no sales promises, no other brands, no watermark. Distinct thoughtful educational editorial composition.",
+      "original": "C:\\Users\\trant\\.codex\\generated_images\\01a215a0-375f-7cb2-890a-35f13a91842f\\exec-9e0e1066-00b4-4001-8f80-239d115a329f.png",
+      "output": "public/images/blog/qua-nhieu-lua-chon-co-lam-khach-kho-mua.webp",
+      "review": "Vietnamese headline, logo, safe area and editorial subject checked; illustration, not empirical evidence.",
+      "bytes": 193892
+    },
+    {
+      "slug": "chuong-trinh-tich-diem-tien-gan-phan-thuong",
+      "title": "TIẾN GẦN PHẦN THƯỞNG",
+      "prompt": "Use case: ads-marketing. Create one polished 16:9 landscape editorial banner, composed for 1600x900, for Marketing2Student Vietnamese marketing education blog. Semi-flat editorial illustration with subtle paper texture, ivory background, cobalt blue and restrained coral/teal accents. Scene: Vietnamese cafe customer holds a loyalty stamp card with some abstract filled circles and a cup icon, friendly barista, no numbers or claims. Short exact Vietnamese headline: \"TIẾN GẦN PHẦN THƯỞNG\", correctly accented, large readable typography in central-left area. Leave top 18% mostly empty for website category overlays, 7% outer safe margins. Use the supplied image ONLY as the official VNeconomics logo reference: include its complete exact blue open-book symbol and lowercase vneconomics wordmark in a small white badge bottom-right, preserving all original proportions and spelling. Logo about 12% width. Keep the main subject central-right. No other text, no invented data, no sales promises, no other brands, no watermark. Distinct thoughtful educational editorial composition.",
+      "original": "C:\\Users\\trant\\.codex\\generated_images\\01a215a0-375f-7cb2-890a-35f13a91842f\\exec-3dbad7f4-80ab-4305-8b2f-98e03b598afd.png",
+      "output": "public/images/blog/chuong-trinh-tich-diem-tien-gan-phan-thuong.webp",
+      "review": "Vietnamese headline, logo, safe area and editorial subject checked; illustration, not empirical evidence.",
+      "bytes": 234504
+    }
+  ]
+}

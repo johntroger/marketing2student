@@ -1,9 +1,29 @@
 import { Article } from '../types';
+import { aiTaskDelegationArticle } from './blog/aiTaskDelegation';
+import { aiCreativeDiversityArticle } from './blog/aiCreativeDiversity';
+import { aiSyntheticPretestArticle } from './blog/aiSyntheticPretest';
+import { aiPersonalizedMessagesArticle } from './blog/aiPersonalizedMessages';
+import { aiAdviceEvaluationArticle } from './blog/aiAdviceEvaluation';
+import { shareableContentArticle } from './blog/shareableContent';
+import { influencerSelectionArticle } from './blog/influencerSelection';
+import { onlineReviewResponsesArticle } from './blog/onlineReviewResponses';
+import { choiceOverloadArticle } from './blog/choiceOverload';
+import { loyaltyGoalProgressArticle } from './blog/loyaltyGoalProgress';
 import { searchConsoleCtrArticle } from './blog/searchConsoleCtr';
 import { customerInterviewInsightArticle } from './blog/customerInterviewInsight';
 import { discountProfitArticle } from './blog/discountProfit';
 
 export const articles: Article[] = [
+  loyaltyGoalProgressArticle,
+  choiceOverloadArticle,
+  onlineReviewResponsesArticle,
+  influencerSelectionArticle,
+  shareableContentArticle,
+  aiAdviceEvaluationArticle,
+  aiPersonalizedMessagesArticle,
+  aiSyntheticPretestArticle,
+  aiCreativeDiversityArticle,
+  aiTaskDelegationArticle,
   discountProfitArticle,
   customerInterviewInsightArticle,
   searchConsoleCtrArticle,

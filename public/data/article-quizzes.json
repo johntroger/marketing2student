@@ -1,7 +1,297 @@
 {
-  "generatedAt": "2026-12-01T11:29:59.562Z",
-  "count": 122,
+  "generatedAt": "2026-12-01T12:19:25.309Z",
+  "count": 132,
   "items": [
+    {
+      "slug": "chuong-trinh-tich-diem-tien-gan-phan-thuong",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "title": "Chương trình tích điểm: vì sao cần theo dõi tiến độ đến phần thưởng?",
+      "quiz": {
+        "vi": {
+          "prompt": "Khách mua nhanh hơn khi gần đủ dấu nhận quà. Cần xem thêm gì trước khi mở rộng chương trình?",
+          "options": [
+            "Chỉ số điểm đã phát ra",
+            "Chỉ thời gian hoàn thành thẻ đầu",
+            "Chi phí thưởng, hành vi sau đổi quà và lượng mua tăng thêm",
+            "Không cần xem sau đổi vì đã đạt mục tiêu"
+          ],
+          "correctIndex": 2,
+          "explanation": "Tăng tốc trước thưởng chưa chứng minh lợi nhuận hay giữ chân dài hạn. Cần tính chi phí, theo dõi sau thưởng và xem có mua tăng thêm hay chỉ chuyển thời điểm."
+        },
+        "en": {
+          "prompt": "Customers buy faster as they approach a loyalty reward. What should be checked before expanding the program?",
+          "options": [
+            "Only the number of points issued",
+            "Only the time to complete the first card",
+            "Reward costs, post-redemption behavior, and incremental purchases",
+            "Nothing after redemption because the goal was reached"
+          ],
+          "correctIndex": 2,
+          "explanation": "Acceleration before a reward does not establish profit or long-term retention. Check costs, post-reward behavior, and whether purchases are incremental or shifted in time."
+        }
+      }
+    },
+    {
+      "slug": "qua-nhieu-lua-chon-co-lam-khach-kho-mua",
+      "categorySlug": "san-pham-gia-phan-phoi",
+      "title": "Nhiều lựa chọn có luôn khiến khách khó mua hơn?",
+      "quiz": {
+        "vi": {
+          "prompt": "Khách khó so sánh 18 mẫu sản phẩm. Nhóm thử thêm bảng thông số nhưng giữ nguyên số mẫu và giá. Phép thử chủ yếu trả lời điều gì?",
+          "options": [
+            "Cách trình bày thông tin có giúp lựa chọn rõ hơn không",
+            "Ba mẫu luôn tốt hơn 18 mẫu",
+            "Số sản phẩm tối ưu cho mọi cửa hàng",
+            "Giảm danh mục chắc chắn tăng lợi nhuận"
+          ],
+          "correctIndex": 0,
+          "explanation": "Khi giữ danh mục và giá, thay đổi đang kiểm tra là cách trình bày. Muốn kết luận về số lựa chọn cần một phép thử khác phù hợp."
+        },
+        "en": {
+          "prompt": "Customers struggle to compare 18 products. A team adds a specification table but keeps assortment size and prices unchanged. What does this mainly test?",
+          "options": [
+            "Whether information presentation makes selection clearer",
+            "Whether three options are always better than 18",
+            "The optimal assortment size for every store",
+            "Whether cutting products guarantees higher profit"
+          ],
+          "correctIndex": 0,
+          "explanation": "With assortment and prices held constant, the test concerns presentation. A conclusion about the number of options needs a different, appropriate test."
+        }
+      }
+    },
+    {
+      "slug": "phan-hoi-danh-gia-online-do-luong",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "title": "Phản hồi đánh giá online: viết thế nào và đo hiệu quả ra sao?",
+      "quiz": {
+        "vi": {
+          "prompt": "Điểm sao tăng sau khi quán bắt đầu trả lời review. Kết luận nào thận trọng và phù hợp?",
+          "options": [
+            "Mẫu phản hồi chắc chắn gây ra toàn bộ mức tăng",
+            "Cần xem thay đổi dịch vụ, nhóm khách, lượng review và cách so sánh",
+            "Điểm tăng chứng minh doanh thu tăng cùng tỷ lệ",
+            "Chỉ cần trả lời nhanh, không cần giải quyết vấn đề"
+          ],
+          "correctIndex": 1,
+          "explanation": "So trước/sau chưa tách được các thay đổi đồng thời. Cần theo dõi việc xử lý nguyên nhân và điều kiện so sánh, không chỉ điểm sao."
+        },
+        "en": {
+          "prompt": "Star ratings rise after a cafe starts responding to reviews. Which conclusion is appropriate?",
+          "options": [
+            "The response template definitely caused the entire increase",
+            "Check service changes, customer mix, review volume, and comparison design",
+            "The rating increase proves sales rose by the same proportion",
+            "Fast replies are sufficient even if issues remain unresolved"
+          ],
+          "correctIndex": 1,
+          "explanation": "A before-and-after comparison does not isolate concurrent changes. Track issue resolution and comparison conditions as well as star ratings."
+        }
+      }
+    },
+    {
+      "slug": "chon-influencer-ngoai-so-nguoi-theo-doi",
+      "categorySlug": "social-video-marketing",
+      "title": "Chọn influencer: cần xem gì ngoài số người theo dõi?",
+      "quiz": {
+        "vi": {
+          "prompt": "Hai influencer có lượng follower và giá hợp tác khác nhau. Bước chọn nào phù hợp nhất với bài?",
+          "options": [
+            "Luôn chọn người nhiều follower hơn",
+            "Luôn chọn người báo giá thấp hơn",
+            "Mặc định creator nhỏ chân thực hơn",
+            "So mục tiêu, độ phù hợp, bằng chứng nội dung và phạm vi gói trước khi thử"
+          ],
+          "correctIndex": 3,
+          "explanation": "Follower và giá chưa đủ. Cần so bằng chứng phù hợp với mục tiêu, tổng chi và phạm vi hợp tác, rồi kiểm tra bằng một phép thử phù hợp."
+        },
+        "en": {
+          "prompt": "Two influencers differ in follower count and partnership price. Which selection approach fits the article?",
+          "options": [
+            "Always choose the larger following",
+            "Always choose the lower quote",
+            "Assume smaller creators are more authentic",
+            "Compare goals, fit, content evidence, and package scope before piloting"
+          ],
+          "correctIndex": 3,
+          "explanation": "Follower count and price are insufficient. Compare evidence against the goal, total cost, and partnership scope, then run an appropriate pilot."
+        }
+      }
+    },
+    {
+      "slug": "noi-dung-duoc-chia-se-cam-xuc-huu-ich",
+      "categorySlug": "social-video-marketing",
+      "title": "Nội dung được chia sẻ: cảm xúc và tính hữu ích nên kết hợp thế nào?",
+      "quiz": {
+        "vi": {
+          "prompt": "Một bài có nhiều lượt chia sẻ hơn. Điều gì còn cần biết trước khi gọi bài đó hiệu quả hơn?",
+          "options": [
+            "Chỉ cần số chia sẻ tuyệt đối",
+            "Bài càng gây sợ thì càng đúng mục tiêu",
+            "Mẫu số, mục tiêu, điều kiện phân phối và hành động tiếp theo",
+            "Không cần đọc phản hồi của người xem"
+          ],
+          "correctIndex": 2,
+          "explanation": "Số chia sẻ cần đặt trong quy mô tiếp cận, mục tiêu và bối cảnh. Hành động phù hợp và hiểu đúng nội dung cũng cần được kiểm tra."
+        },
+        "en": {
+          "prompt": "A post receives more shares. What else is needed before calling it more effective?",
+          "options": [
+            "Only the absolute share count",
+            "More fear always means better goal alignment",
+            "The denominator, goal, distribution conditions, and subsequent actions",
+            "Audience feedback does not need to be read"
+          ],
+          "correctIndex": 2,
+          "explanation": "Shares need context: audience reach, the campaign goal, and distribution. Check relevant subsequent actions and whether people understood the content."
+        }
+      }
+    },
+    {
+      "slug": "danh-gia-goi-y-ai-truoc-quyet-dinh-marketing",
+      "categorySlug": "ai-marketing",
+      "title": "Gợi ý AI nghe rất hợp lý: kiểm tra gì trước một quyết định Marketing?",
+      "quiz": {
+        "vi": {
+          "prompt": "AI giải thích dự báo rất thuyết phục. Cách nào đánh giá chất lượng dự báo tốt hơn?",
+          "options": [
+            "So với kết quả thật và phương án nền trên dữ liệu phù hợp",
+            "Chọn dự báo có đoạn giải thích dài nhất",
+            "Mặc định nhãn AI bảo đảm chính xác",
+            "Chỉ yêu cầu AI tự chấm điểm câu trả lời"
+          ],
+          "correctIndex": 0,
+          "explanation": "Độ chính xác cần được đối chiếu với kết quả thực tế và một phương án so sánh. Cách diễn đạt hoặc tự đánh giá không thay cho kiểm tra ngoài."
+        },
+        "en": {
+          "prompt": "AI gives a very convincing forecast explanation. Which approach better evaluates forecast quality?",
+          "options": [
+            "Compare it with actual outcomes and a baseline on appropriate data",
+            "Choose the forecast with the longest explanation",
+            "Assume an AI label guarantees accuracy",
+            "Only ask AI to score its own answer"
+          ],
+          "correctIndex": 0,
+          "explanation": "Accuracy should be checked against actual outcomes and a comparison baseline. Wording and self-assessment do not replace external verification."
+        }
+      }
+    },
+    {
+      "slug": "ai-ca-nhan-hoa-thong-diep-thu-nghiem",
+      "categorySlug": "ai-marketing",
+      "title": "AI cá nhân hóa thông điệp: nên thử gì trước khi tăng ngân sách?",
+      "quiz": {
+        "vi": {
+          "prompt": "Một thông điệp cá nhân hóa có CTR cao hơn nhưng ít đăng ký hợp lệ hơn bản chung. Nhóm nên làm gì?",
+          "options": [
+            "Tăng ngân sách ngay vì CTR cao hơn",
+            "Đọc chỉ số mục tiêu, độ bất định và điều kiện thử trước khi kết luận",
+            "Coi mọi lượt nhấp là một khách hàng mới",
+            "Bỏ qua đăng ký vì AI đã viết bản cá nhân hóa"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lượt nhấp và đăng ký là các kết quả khác nhau. Cần theo mục tiêu đã chọn, kiểm tra chất lượng dữ liệu và thiết kế thử, không chọn CTR chỉ vì số đẹp."
+        },
+        "en": {
+          "prompt": "A personalized message has higher CTR but fewer valid sign-ups than a generic message. What should the team do?",
+          "options": [
+            "Increase spend immediately because CTR is higher",
+            "Review the target outcome, uncertainty, and test conditions before concluding",
+            "Count every click as a new customer",
+            "Ignore sign-ups because AI wrote the tailored version"
+          ],
+          "correctIndex": 1,
+          "explanation": "Clicks and sign-ups are different outcomes. Use the preselected goal and check data quality and test design rather than favoring CTR because it looks better."
+        }
+      }
+    },
+    {
+      "slug": "ai-khach-hang-mo-phong-thu-bang-hoi",
+      "categorySlug": "ai-marketing",
+      "title": "Khách hàng mô phỏng bằng AI: dùng để thử bảng hỏi đến đâu?",
+      "quiz": {
+        "vi": {
+          "prompt": "AI tạo 100 phản hồi mô phỏng, trong đó 80 phản hồi nói muốn mua. Kết luận nào phù hợp?",
+          "options": [
+            "80% sinh viên trên thị trường chắc chắn sẽ mua",
+            "Tạo thêm phản hồi AI sẽ tự giải quyết tính đại diện",
+            "Có thể thay hoàn toàn khảo sát người thật",
+            "Đây là kết quả trong tập mô phỏng; chưa phải tỷ lệ nhu cầu thị trường"
+          ],
+          "correctIndex": 3,
+          "explanation": "80/100 mô tả đầu ra mô phỏng. Nó chưa cho biết mẫu đại diện cho ai hoặc hành vi của người thật; cần tách dữ liệu và kiểm tra thực tế."
+        },
+        "en": {
+          "prompt": "AI generates 100 simulated responses, and 80 express purchase interest. Which conclusion is appropriate?",
+          "options": [
+            "80% of students in the market will definitely buy",
+            "Generating more AI responses automatically solves representativeness",
+            "The simulation can completely replace human fieldwork",
+            "This describes the simulated set, not a market-demand estimate"
+          ],
+          "correctIndex": 3,
+          "explanation": "80 out of 100 describes simulated output. It does not establish who is represented or how real people behave; separate the data and validate with people."
+        }
+      }
+    },
+    {
+      "slug": "ai-sang-tao-tranh-y-tuong-giong-nhau",
+      "categorySlug": "ai-marketing",
+      "title": "Dùng AI sáng tạo: làm sao tránh cả nhóm có những ý tưởng giống nhau?",
+      "quiz": {
+        "vi": {
+          "prompt": "Sáu concept được viết trôi chảy nhưng đều dùng cùng một vấn đề và lợi ích chính. Nhóm nên làm gì?",
+          "options": [
+            "Rà độ đa dạng của cả bộ và phát triển thêm góc xuất phát khác",
+            "Chỉ đổi màu cho sáu concept",
+            "Chọn concept dài nhất vì có nhiều chữ",
+            "Kết luận AI đã tạo đủ sáu hướng khác nhau"
+          ],
+          "correctIndex": 0,
+          "explanation": "Chất lượng từng concept và độ đa dạng của cả tập là hai việc khác nhau. Đổi hình thức chưa chắc tạo ra hướng nội dung mới."
+        },
+        "en": {
+          "prompt": "Six fluent concepts share the same problem and main benefit. What should the team do?",
+          "options": [
+            "Review the set's diversity and develop different starting points",
+            "Only change the colors of the six concepts",
+            "Choose the longest concept because it has more words",
+            "Conclude that AI has produced six distinct directions"
+          ],
+          "correctIndex": 0,
+          "explanation": "Individual concept quality and diversity across the set are different criteria. A change in presentation may not create a new content direction."
+        }
+      }
+    },
+    {
+      "slug": "ai-marketing-giao-viec-cho-ai",
+      "categorySlug": "ai-marketing",
+      "title": "AI Marketing: nên giao việc nào cho AI, việc nào cần người quyết định?",
+      "quiz": {
+        "vi": {
+          "prompt": "Một nhóm muốn dùng AI để gắn nhãn phản hồi. Bước nào giúp kiểm tra đầu ra rõ nhất?",
+          "options": [
+            "Chỉ chọn công cụ trả lời nhanh nhất",
+            "Để AI tự đổi nhãn ở mỗi lượt",
+            "Định nghĩa nhãn, chuẩn bị mẫu đối chiếu và chỉ định người duyệt",
+            "Coi mọi bảng đủ cột là đã chính xác"
+          ],
+          "correctIndex": 2,
+          "explanation": "Cần định nghĩa đầu ra và mẫu đối chiếu, rồi có người kiểm tra. Tốc độ hoặc hình thức đầy đủ chưa chứng minh nhãn đúng."
+        },
+        "en": {
+          "prompt": "A team wants AI to label customer feedback. Which step makes the output most verifiable?",
+          "options": [
+            "Choose only the fastest tool",
+            "Let AI change the labels on every run",
+            "Define labels, prepare a reference sample, and assign a reviewer",
+            "Treat every complete-looking table as accurate"
+          ],
+          "correctIndex": 2,
+          "explanation": "Defined outputs, a reference sample, and a responsible reviewer make verification possible. Speed and a complete-looking table do not establish accuracy."
+        }
+      }
+    },
     {
       "slug": "giam-gia-20-phan-tram-ban-them-bao-nhieu-giu-loi-nhuan",
       "categorySlug": "san-pham-gia-phan-phoi",

@@ -15,6 +15,8 @@ Phân công cố định nằm trong `docs/RESPONSIBILITIES.md`. Codex chỉ ph�
 
 ## Quy ước nội dung
 
+- Cơ cấu bài mới được chủ dự án chốt ngày 01/12/2026: mỗi lô 10 bài gồm 5 AI Marketing, 3 Digital Marketing và 2 Marketing khác. Mỗi bài tính vào một nhóm theo trọng tâm để tránh đếm trùng; chuyên mục đăng vẫn lấy từ 10 chuyên mục chuẩn.
+- Ưu tiên nghiên cứu tạp chí Q1 có toàn văn open access. Ghi hệ thống xếp hạng, năm và ngành đối chiếu; không mặc định xếp hạng tham chiếu là xếp hạng năm công bố. Đặt DOI và link toàn văn miễn phí cạnh tài liệu tham khảo. Khi dùng bản tác giả công bố miễn phí, nêu đúng phiên bản và phân biệt với OA chính thức; không tự gán giấy phép tái sử dụng. Đọc phương pháp, kết quả và giới hạn; tách nhận định nghiên cứu khỏi ứng dụng và dữ liệu giả định do người viết xây dựng.
 - Mỗi bài giải quyết một câu hỏi cụ thể cho sinh viên hoặc người mới làm Marketing; rà bài hiện có để tránh trùng chủ đề.
 - Tách rõ thông tin có nguồn, diễn giải của người viết và tình huống giả định. Không bịa số liệu, trích dẫn, trải nghiệm hoặc kết quả chiến dịch.
 - Đặt nguồn gần nhận định; ưu tiên tài liệu chính thức và nghiên cứu gốc. Có thể thêm bài tập và liên kết đến bài/công cụ liên quan.
