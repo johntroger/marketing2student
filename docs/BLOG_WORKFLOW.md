@@ -27,18 +27,32 @@ Phân công cố định nằm trong `docs/RESPONSIBILITIES.md`. Codex chỉ ph�
 - Thực hiện từng lô 10 bài. Phân biệt lô chuẩn hóa cấu trúc/metadata với lô biên tập nội dung; báo rõ các phần đã và chưa kiểm tra, không tự mở rộng sang lô tiếp theo.
 - Lưu prompt và thông tin ảnh trong `docs/blog-assets/` để tái tạo; đây không phải nội dung hiển thị cho độc giả.
 
-## Quiz VNE Points cho bài Blog mới
+## Metadata tiếng Anh cho bài Blog mới (bắt buộc)
+
+- Sau khi tích hợp bài tiếng Việt, chỉ thêm key slug bài mới vào object `articles` trong `src/data/catalog.en.json`, gồm `title` tiếng Anh tự nhiên, súc tích và `excerpt` tiếng Anh 1–2 câu đúng nội dung bài, dùng cho thẻ danh sách và Executive Summary. Có thể cập nhật `generatedAt` đầu file theo ISO 8601.
+- Không sửa, xóa hoặc format lại các key bài cũ trong `articles`, các phần `tools`, `books` hay schema. Chỉ thêm/sửa key bài mới thuộc lô đang làm.
+- Không cần dịch toàn văn HTML: chế độ EN của trang chi tiết dùng `title`/`excerpt` tiếng Anh và nút “Translate Full Article with Personal AI”. Hệ thống `src/i18n/` tự dịch tên chuyên mục, dạng bài, `readTime` và vai trò tác giả; Codex dùng đúng `categorySlug`/`articleFormat` chuẩn và không sửa `src/i18n/`.
+- Ví dụ cấu trúc bên trong `articles`:
+
+```json
+"<slug-bai-moi>": {
+  "title": "Concise, natural English title matching the Vietnamese article",
+  "excerpt": "One or two sentences summarizing the article in English."
+}
+```
+
+## Quiz VNE Points song ngữ cho bài Blog mới
 
 - Trang chi tiết Blog dùng `<VneUnlockGate>` với mức mở khóa 10 VNE Points và `<ArticleQuizBox>` cuối bài để người đọc trả lời câu hỏi tóm tắt, nhận lại +10 VNE Points. Dữ liệu quiz nằm trong `public/data/article-quizzes.json`.
 - Sau khi tạo bài và đăng ký trong `src/data/articles.ts` / `src/data/blog/`, Codex tạo luôn một quiz đọc hiểu/tóm tắt bám sát bài và thêm vào mảng `items` của file JSON. Không bịa chi tiết ngoài bài; câu hỏi có một đáp án đúng rõ ràng, phương án nhiễu hợp lý và giải thích ngắn gọn có căn cứ trong bài.
-- Mỗi item có `slug`, `categorySlug`, `title` khớp chính xác bài đã tích hợp; `quiz.vi` gồm `prompt`, `options` (đúng 4 phương án), `correctIndex` (số nguyên từ 0 đến 3, tính từ 0) và `explanation`. Có thể thêm `diagnosticTag`, ví dụ `sai-lech-do-luong` hoặc `nham-lan-khai-niem`.
+- Mỗi item có `slug`, `categorySlug`, `title` tiếng Việt khớp chính xác bài đã tích hợp; bắt buộc có cả `quiz.vi` và `quiz.en`. Mỗi ngôn ngữ gồm `prompt`, `options` (đúng 4 phương án), `correctIndex` (số nguyên từ 0 đến 3, tính từ 0) và `explanation`. Có thể thêm `diagnosticTag`, ví dụ `sai-lech-do-luong` hoặc `nham-lan-khai-niem`. Bản EN phải giữ đúng ý câu hỏi, đáp án và giải thích của bản VI; khi giữ cùng thứ tự phương án, dùng cùng `correctIndex`.
 - Cập nhật `count` ở đầu file bằng độ dài thực tế của `items`; cập nhật `generatedAt` bằng thời điểm cập nhật thực tế theo ISO 8601. Giữ nguyên quiz hiện có ngoài phạm vi bài đang làm, tránh trùng `slug`.
-- Trước khi xuất bản, kiểm tra JSON hợp lệ, số lượng, slug duy nhất, metadata khớp bài, đủ 4 phương án, chỉ số đáp án hợp lệ và nội dung đáp án/giải thích đúng với bài. Khi xem bài, kiểm tra quiz cuối bài lấy đúng dữ liệu.
+- Trước khi xuất bản, kiểm tra JSON hợp lệ, số lượng, slug duy nhất, metadata khớp bài, đủ cả VI/EN với 4 phương án mỗi bản, chỉ số đáp án hợp lệ và nội dung đáp án/giải thích đúng với bài. Khi xem bài ở cả hai chế độ VI/EN, kiểm tra quiz cuối bài lấy đúng dữ liệu.
 - Khi commit/push bài Blog mới, luôn đưa `public/data/article-quizzes.json` vào cùng lô với module bài và đăng ký bài để bài lên website có ngay quiz +10 VNE Points. Sau triển khai, xác minh dữ liệu quiz của bài mới đã có trên website. Không tự thay đổi cơ chế điểm hoặc các component nền tảng.
 
 ## Tránh xung đột khi cùng làm việc
 
-1. Trước khi sửa, đọc `git status` và thông báo phạm vi file đang làm cho chủ dự án.
+1. Trước khi sửa mỗi lô, đọc `git status`, thông báo phạm vi file đang làm và chạy `git pull --ff-only origin main`. Giữ nguyên file untracked và thay đổi ngoài Blog; nếu chúng ngăn pull, xác định phần bị chặn, không reset/stash/ghi đè để ép đồng bộ.
 2. Không đồng thời sửa `src/data/articles.ts`, `scripts/generate-sitemap.mjs` hoặc `public/sitemap.xml`. Các module bài và ảnh riêng có thể chuẩn bị độc lập.
 3. Nếu cùng một checkout có thay đổi chưa commit của công cụ khác, giữ nguyên và chỉ stage file/hunk của tác vụ mình. Không reset, stash hoặc ghi đè phần của bên kia.
 4. Nếu khác checkout/máy: lấy thay đổi mới bằng `git pull --ff-only` khi working tree sạch trước khi tích hợp; nếu nhánh đã tách, xử lý hợp nhất rõ ràng, không force-push `main`.
@@ -48,11 +62,11 @@ Phân công cố định nằm trong `docs/RESPONSIBILITIES.md`. Codex chỉ ph�
 ## Kiểm tra và xuất bản
 
 1. Kiểm tra slug, id và khóa sắp xếp không trùng; chuyên mục/chủ đề hợp lệ; nguồn, ngày, đường dẫn ảnh và liên kết nội bộ đúng.
-2. Chạy `npm run typecheck` và `npm run build`. Build sinh lại sitemap; kiểm tra URL mới có trong sitemap và URL cũ không bị mất.
-3. Xem bài và danh sách Blog ở màn hình máy tính/điện thoại; kiểm tra ảnh, bảng, metadata và lỗi hiển thị.
+2. Chạy `npx tsc --noEmit` (bắt buộc 0 lỗi) và `node scripts/generate-sitemap.mjs`, hoặc `npm run build` để kiểm tra build và sinh sitemap. Kiểm tra URL mới có trong sitemap và URL cũ không bị mất.
+3. Xem bài và danh sách Blog ở màn hình máy tính/điện thoại, cả VI và EN; kiểm tra ảnh, bảng, metadata EN, quiz song ngữ và lỗi hiển thị.
 4. Xóa thư mục `dist/` do chính lượt build này tạo sau kiểm tra. Không xóa artifact hoặc file đang làm của bên khác.
-5. Commit theo Conventional Commits, chỉ đưa file thuộc tác vụ. Push `origin main` theo quy tắc dự án trong `GEMINI.md` khi đã được yêu cầu đăng. Với yêu cầu chỉ soạn nháp, giữ nháp local theo yêu cầu đó.
-6. Theo dõi GitHub Actions đến khi hoàn tất. Xác nhận URL bài, ảnh, sitemap và bundle thực tế trên website đã cập nhật. Pipeline thành công chưa đủ chứng minh Plesk đã đồng bộ.
+5. Chỉ stage file/hunk của lô Blog: module trong `src/data/blog/`, `src/data/articles.ts`, ảnh trong `public/images/blog/`, hồ sơ trong `docs/blog-assets/` (và hồ sơ biên tập nếu có), `src/data/catalog.en.json`, `public/data/article-quizzes.json`, `public/sitemap.xml`. Metadata EN và quiz VI/EN phải đi cùng commit bài mới. Commit theo Conventional Commits (`feat(blog): ...`) và tự `git push origin main` theo `GEMINI.md`. Nếu push bị từ chối vì remote có commit mới, chạy `git pull --rebase origin main`, kiểm tra lại `npx tsc --noEmit` rồi push; tuyệt đối không force-push. Không reset/stash/ghi đè thay đổi ngoài phạm vi để thực hiện rebase. Với yêu cầu chỉ soạn nháp, giữ nháp local.
+6. Theo dõi GitHub Actions `deploy-plesk.yml` đến khi hoàn tất. Xác nhận URL bài trên `https://marketing2student.com` ở cả VI/EN, ảnh, metadata EN, quiz song ngữ, sitemap và bundle thực tế đã cập nhật. Pipeline thành công chưa đủ chứng minh Plesk đã đồng bộ.
 7. Nếu website chưa cập nhật, tiếp tục kiểm tra webhook/deployment; báo chính xác bước bị chặn, không gọi bài là đã đăng thành công.
 
 ## Bài thử đầu tiên
