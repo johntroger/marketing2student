@@ -7,6 +7,8 @@ import type {
 } from '../types';
 import { vietnamAsiaSuccessCases } from './case-studies/vietnamAsiaSuccess';
 import { vietnamBatch2Cases } from './case-studies/vietnamBatch2';
+import { vietnamAsiaBatch3ACases } from './case-studies/vietnamAsiaBatch3A';
+import { vietnamAsiaBatch3BCases } from './case-studies/vietnamAsiaBatch3B';
 import { globalClassicsCases } from './case-studies/globalClassics';
 import { failuresAndCrisisCases } from './case-studies/failuresAndCrisis';
 
@@ -107,6 +109,8 @@ export const CASE_STUDY_ERAS: CaseStudyEraInfo[] = [
 export const caseStudies: MarketingCaseStudy[] = [
   ...vietnamAsiaSuccessCases,
   ...vietnamBatch2Cases,
+  ...vietnamAsiaBatch3ACases,
+  ...vietnamAsiaBatch3BCases,
   ...globalClassicsCases,
   ...failuresAndCrisisCases,
 ];
