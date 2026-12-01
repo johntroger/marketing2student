@@ -10,6 +10,8 @@ import { vietnamBatch2Cases } from './case-studies/vietnamBatch2';
 import { vietnamAsiaBatch3ACases } from './case-studies/vietnamAsiaBatch3A';
 import { vietnamAsiaBatch3BCases } from './case-studies/vietnamAsiaBatch3B';
 import { globalClassicsCases } from './case-studies/globalClassics';
+import { classicsBatch4ACases } from './case-studies/classicsBatch4A';
+import { classicsBatch4BCases } from './case-studies/classicsBatch4B';
 import { failuresAndCrisisCases } from './case-studies/failuresAndCrisis';
 
 export const CASE_STUDY_CATEGORIES: CaseStudyCategoryInfo[] = [
@@ -112,6 +114,8 @@ export const caseStudies: MarketingCaseStudy[] = [
   ...vietnamAsiaBatch3ACases,
   ...vietnamAsiaBatch3BCases,
   ...globalClassicsCases,
+  ...classicsBatch4ACases,
+  ...classicsBatch4BCases,
   ...failuresAndCrisisCases,
 ];
 
