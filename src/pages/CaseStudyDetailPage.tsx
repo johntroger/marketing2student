@@ -19,8 +19,15 @@ import {
   TrendingUp,
   AlertTriangle,
   RefreshCw,
+  CalendarRange,
 } from 'lucide-react';
-import { CASE_STUDY_CATEGORIES, caseStudies, getCaseStudyCategoryById } from '../data/caseStudies';
+import {
+  CASE_STUDY_CATEGORIES,
+  CASE_STUDY_ERAS,
+  caseStudies,
+  getCaseStudyCategoryById,
+  getCaseStudyEraId,
+} from '../data/caseStudies';
 import { articles } from '../data/articles';
 import { allPlatformTools } from '../data/aiTools';
 import { CmoDilemmaBox } from '../components/CmoDilemmaBox';
@@ -544,6 +551,32 @@ export const CaseStudyDetailPage: React.FC = () => {
                 )}
               </div>
             )}
+
+            {/* Quick Timeline / Era Filter */}
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-2.5">
+              <div className="text-xs font-black uppercase tracking-wider text-ink-900 flex items-center gap-1.5">
+                <CalendarRange className="w-3.5 h-3.5 text-amber-600" />
+                <span>{isEn ? 'Browse by Era' : 'Xem theo Thời gian'}</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {CASE_STUDY_ERAS.map((era) => {
+                  const isCurrentEra = getCaseStudyEraId(item) === era.id;
+                  return (
+                    <Link
+                      key={era.id}
+                      to={`/case-study?era=${era.id}`}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors ${
+                        isCurrentEra
+                          ? 'bg-amber-100 text-amber-900 border border-amber-300 font-bold'
+                          : 'bg-slate-100 hover:bg-amber-50 text-ink-700 hover:text-amber-900'
+                      }`}
+                    >
+                      {isEn ? era.labelEn : era.label}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
 
             {/* Quick Course Categories */}
             <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-2.5">

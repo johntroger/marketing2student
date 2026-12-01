@@ -2,8 +2,10 @@ import React, { useMemo, useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   AlertTriangle,
+  ArrowUpDown,
   BookOpenCheck,
   Briefcase,
+  CalendarRange,
   Filter,
   Globe2,
   MapPin,
@@ -13,17 +15,27 @@ import {
 } from 'lucide-react';
 import {
   CASE_STUDY_CATEGORIES,
+  CASE_STUDY_ERAS,
   caseStudies,
+  getCaseStudyEraId,
   getCaseStudyIndustries,
+  getCaseStudyMilestoneYear,
 } from '../data/caseStudies';
 import { CaseStudyCard } from '../components/CaseStudyCard';
 import { matchCaseStudy } from '../utils/search';
 import { useSEO } from '../utils/useSEO';
 import { useTranslation } from '../i18n';
-import type { CaseStudyAcademicCategoryId, CaseStudyOutcome, CaseStudyScope } from '../types';
+import type {
+  CaseStudyAcademicCategoryId,
+  CaseStudyEraId,
+  CaseStudyOutcome,
+  CaseStudyScope,
+} from '../types';
 
 type ScopeFilter = 'all' | CaseStudyScope;
 type OutcomeFilter = 'all' | CaseStudyOutcome;
+type EraFilter = 'all' | CaseStudyEraId;
+type CaseSortOption = 'curated' | 'newest' | 'oldest';
 
 export const CaseStudiesCatalogPage: React.FC = () => {
   const { isEn } = useTranslation();
@@ -35,6 +47,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
       ? 'classic_failure'
       : ((searchParams.get('outcome') as OutcomeFilter) || 'all');
   const initialCat = (searchParams.get('cat') as 'all' | CaseStudyAcademicCategoryId) || 'all';
+  const initialEra = (searchParams.get('era') as EraFilter) || 'all';
 
   const [scopeFilter, setScopeFilter] = useState<ScopeFilter>(
     initialScope === 'vietnam-asia' || initialScope === 'global' ? initialScope : 'all',
@@ -46,44 +59,82 @@ export const CaseStudiesCatalogPage: React.FC = () => {
       ? initialOutcome
       : 'all',
   );
+  const [eraFilter, setEraFilter] = useState<EraFilter>(
+    CASE_STUDY_ERAS.some((e) => e.id === initialEra) ? initialEra : 'all',
+  );
   const [categoryFilter, setCategoryFilter] = useState<'all' | CaseStudyAcademicCategoryId>(
     CASE_STUDY_CATEGORIES.some((c) => c.id === initialCat) ? initialCat : 'all',
   );
   const [industryFilter, setIndustryFilter] = useState<string>('all');
+  const [sortBy, setSortBy] = useState<CaseSortOption>('curated');
   const [query, setQuery] = useState<string>(searchParams.get('q') || '');
 
   useEffect(() => {
     const pScope = searchParams.get('scope');
     const pOutcome = searchParams.get('outcome');
     const pCat = searchParams.get('cat');
+    const pEra = searchParams.get('era');
+
     if (pScope === 'vietnam-asia' || pScope === 'global') setScopeFilter(pScope);
-    else if (pScope === null && !pOutcome && !pCat) setScopeFilter('all');
+    else if (pScope === null && !pOutcome && !pCat && !pEra) setScopeFilter('all');
 
     if (pOutcome === 'failure' || pOutcome === 'classic_failure') {
       setOutcomeFilter('classic_failure');
     } else if (pOutcome === 'iconic_success' || pOutcome === 'turnaround') {
       setOutcomeFilter(pOutcome);
-    } else if (pOutcome === null && !pScope && !pCat) {
+    } else if (pOutcome === null && !pScope && !pCat && !pEra) {
       setOutcomeFilter('all');
     }
 
     if (pCat && CASE_STUDY_CATEGORIES.some((c) => c.id === pCat)) {
       setCategoryFilter(pCat as CaseStudyAcademicCategoryId);
     }
+
+    if (pEra && CASE_STUDY_ERAS.some((e) => e.id === pEra)) {
+      setEraFilter(pEra as CaseStudyEraId);
+    } else if (pEra === null && !pScope && !pOutcome && !pCat) {
+      setEraFilter('all');
+    }
   }, [searchParams]);
 
   const industries = useMemo(() => getCaseStudyIndustries(), []);
 
+  const eraCounts = useMemo(() => {
+    const counts: Record<CaseStudyEraId, number> = {
+      '2020-present': 0,
+      '2011-2019': 0,
+      '2000-2010': 0,
+      'pre-2000': 0,
+    };
+    for (const c of caseStudies) {
+      counts[getCaseStudyEraId(c)] += 1;
+    }
+    return counts;
+  }, []);
+
   const filteredCases = useMemo(() => {
-    return caseStudies.filter((item) => {
+    const matched = caseStudies.filter((item) => {
       if (scopeFilter !== 'all' && item.scope !== scopeFilter) return false;
       if (outcomeFilter !== 'all' && item.outcome !== outcomeFilter) return false;
+      if (eraFilter !== 'all' && getCaseStudyEraId(item) !== eraFilter) return false;
       if (categoryFilter !== 'all' && item.academicCategorySlug !== categoryFilter) return false;
       if (industryFilter !== 'all' && item.industry !== industryFilter) return false;
       if (query.trim() && !matchCaseStudy(item, query)) return false;
       return true;
     });
-  }, [scopeFilter, outcomeFilter, categoryFilter, industryFilter, query]);
+
+    if (sortBy === 'newest') {
+      return [...matched].sort(
+        (a, b) => getCaseStudyMilestoneYear(b) - getCaseStudyMilestoneYear(a),
+      );
+    }
+    if (sortBy === 'oldest') {
+      return [...matched].sort(
+        (a, b) => getCaseStudyMilestoneYear(a) - getCaseStudyMilestoneYear(b),
+      );
+    }
+    return matched;
+  }, [scopeFilter, outcomeFilter, eraFilter, categoryFilter, industryFilter, query, sortBy]);
 
   const vnAsiaCount = useMemo(
     () => caseStudies.filter((c) => c.scope === 'vietnam-asia').length,
@@ -97,8 +148,10 @@ export const CaseStudiesCatalogPage: React.FC = () => {
   const resetAll = () => {
     setScopeFilter('all');
     setOutcomeFilter('all');
+    setEraFilter('all');
     setCategoryFilter('all');
     setIndustryFilter('all');
+    setSortBy('curated');
     setQuery('');
     setSearchParams({});
   };
@@ -108,15 +161,16 @@ export const CaseStudiesCatalogPage: React.FC = () => {
       ? 'Marketing Case Study Library — Classic Global & Vietnam Campaigns'
       : 'Thư viện Case Study Marketing Kinh điển — Việt Nam & Thế giới',
     description: isEn
-      ? 'Interactive Harvard-style Marketing Case Studies for students: STP, 4Ps, Consumer Insight, IMC, and classic failures with verified sources.'
-      : 'Phòng giải phẫu Case Study Marketing kinh điển dành cho sinh viên: STP, 4Ps, Insight 3 lớp, IMC, Ghế nóng CMO và bài học thất bại có nguồn kiểm chứng.',
+      ? 'Interactive Harvard-style Marketing Case Studies for students: STP, 4Ps, Consumer Insight, IMC, timeline filters, and classic failures with verified sources.'
+      : 'Phòng giải phẫu Case Study Marketing kinh điển dành cho sinh viên: lọc theo giai đoạn lịch sử, STP, 4Ps, Insight 3 lớp, IMC, Ghế nóng CMO và bài học thất bại có nguồn kiểm chứng.',
     keywords: [
       'case study marketing',
       'case study viet nam',
       'phan tich chien dich marketing',
       'marketing case study cho sinh vien',
       'bitis hunter di de tro ve',
-      'new coke failure',
+      'g7 trung nguyen thu mu',
+      'viettel nong thon bao vay thanh thi',
     ],
     canonicalUrl: 'https://marketing2student.com/case-study',
     jsonLdSchemas: [
@@ -133,8 +187,10 @@ export const CaseStudiesCatalogPage: React.FC = () => {
   const hasActiveFilters =
     scopeFilter !== 'all' ||
     outcomeFilter !== 'all' ||
+    eraFilter !== 'all' ||
     categoryFilter !== 'all' ||
     industryFilter !== 'all' ||
+    sortBy !== 'curated' ||
     query.trim() !== '';
 
   return (
@@ -160,8 +216,8 @@ export const CaseStudiesCatalogPage: React.FC = () => {
 
             <p className="text-sm sm:text-base text-slate-100 leading-relaxed">
               {isEn
-                ? 'Dissect real-world campaigns across Vietnam, Asia, and global textbooks. Practice CMO decision-making (+10 VNE Points), inspect 3-layer consumer insights, and cite verified sources in your assignments.'
-                : 'Giải phẫu các chiến dịch kinh điển tại Việt Nam, Châu Á và giáo trình quốc tế. Thử sức tại Ghế nóng CMO (+10 VNE Points), bóc tách Insight 3 lớp và trích dẫn nguồn báo chí kiểm chứng cho tiểu luận & thi giải Case.'}
+                ? 'Dissect real-world campaigns across Vietnam, Asia, and global textbooks from 1985 to present. Practice CMO decision-making (+10 VNE Points), inspect 3-layer consumer insights, and cite verified sources.'
+                : 'Giải phẫu các chiến dịch kinh điển tại Việt Nam, Châu Á và giáo trình quốc tế qua từng thập niên. Thử sức tại Ghế nóng CMO (+10 VNE Points), bóc tách Insight 3 lớp và trích dẫn nguồn báo chí kiểm chứng cho tiểu luận & thi giải Case.'}
             </p>
 
             {/* Search Input */}
@@ -174,8 +230,8 @@ export const CaseStudiesCatalogPage: React.FC = () => {
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={
                     isEn
-                      ? 'Search brand, framework (STP, 4Ps, Mental Availability), or campaign...'
-                      : 'Tìm thương hiệu (Biti’s, Vinamilk, Dove...), mô hình (STP, 4Ps, Byron Sharp)...'
+                      ? 'Search brand (G7, Viettel, Biti’s, Dove), framework (STP, 4Ps), or year...'
+                      : 'Tìm thương hiệu (G7, Viettel, Biti’s, Vinamilk, Phê La...), mô hình (STP, 4Ps)...'
                   }
                   className="w-full pl-11 pr-4 py-3 rounded-xl bg-white text-ink-900 text-sm placeholder:text-ink-400 shadow-lg focus:outline-none focus:ring-2 focus:ring-amber-300"
                 />
@@ -209,8 +265,8 @@ export const CaseStudiesCatalogPage: React.FC = () => {
 
       {/* Filter Bar */}
       <section className="sticky top-[104px] md:top-[108px] z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-2xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 space-y-3">
-          {/* Row 1: Scope + Outcome + Industry */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 space-y-2.5">
+          {/* Row 1: Scope + Outcome + Industry + Chronological Sort */}
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-1.5">
               <button
@@ -283,6 +339,26 @@ export const CaseStudiesCatalogPage: React.FC = () => {
                 ))}
               </select>
 
+              <div className="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1">
+                <ArrowUpDown className="w-3.5 h-3.5 text-ink-400 shrink-0" />
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as CaseSortOption)}
+                  aria-label={isEn ? 'Sort by time' : 'Sắp xếp theo thời gian'}
+                  className="text-xs font-semibold bg-transparent text-ink-800 focus:outline-none"
+                >
+                  <option value="curated">
+                    {isEn ? 'Sort: Curated' : 'Sắp xếp: Đề xuất'}
+                  </option>
+                  <option value="newest">
+                    {isEn ? 'Time: Newest → Oldest' : 'Thời gian: Mới nhất trước'}
+                  </option>
+                  <option value="oldest">
+                    {isEn ? 'Time: Classic → Newest' : 'Thời gian: Cổ điển trước'}
+                  </option>
+                </select>
+              </div>
+
               {hasActiveFilters && (
                 <button
                   type="button"
@@ -296,7 +372,42 @@ export const CaseStudiesCatalogPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Row 2: Academic Course / Framework Pills */}
+          {/* Row 2: Time / Era Filter Pills */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-ink-500 shrink-0 mr-1">
+              <CalendarRange className="w-3.5 h-3.5 text-brand-600" />
+              <span>{isEn ? 'Timeline:' : 'Thời gian:'}</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => setEraFilter('all')}
+              className={`px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition-colors cursor-pointer ${
+                eraFilter === 'all'
+                  ? 'bg-ink-900 text-white'
+                  : 'bg-slate-100 text-ink-700 hover:bg-slate-200'
+              }`}
+            >
+              {isEn ? `All Eras (${caseStudies.length})` : `Mọi giai đoạn (${caseStudies.length})`}
+            </button>
+            {CASE_STUDY_ERAS.map((era) => (
+              <button
+                key={era.id}
+                type="button"
+                onClick={() => setEraFilter(era.id)}
+                title={isEn ? era.subLabelEn : era.subLabel}
+                className={`px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition-colors cursor-pointer ${
+                  eraFilter === era.id
+                    ? 'bg-amber-600 text-white'
+                    : 'bg-amber-50/80 text-amber-900 border border-amber-200/80 hover:bg-amber-100'
+                }`}
+              >
+                <span>{isEn ? era.labelEn : era.label}</span>
+                <span className="ml-1 opacity-75">({eraCounts[era.id]})</span>
+              </button>
+            ))}
+          </div>
+
+          {/* Row 3: Academic Course / Framework Pills */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
             <span className="inline-flex items-center gap-1 text-[11px] font-bold text-ink-500 shrink-0 mr-1">
               <Filter className="w-3 h-3" />
@@ -333,7 +444,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
 
       {/* Results Grid */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <div className="flex items-center justify-between mb-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
           <p className="text-xs sm:text-sm font-semibold text-ink-600">
             {isEn
               ? `Showing ${filteredCases.length} of ${caseStudies.length} case studies`
@@ -366,8 +477,8 @@ export const CaseStudiesCatalogPage: React.FC = () => {
             </h3>
             <p className="text-xs text-ink-500 max-w-md mx-auto">
               {isEn
-                ? 'Try clearing your active filters or searching by another brand or Marketing framework.'
-                : 'Hãy thử đặt lại bộ lọc hoặc tìm bằng tên thương hiệu, mô hình khác (VD: STP, 4Ps, Vinamilk, Dove).'}
+                ? 'Try clearing your active filters or searching by another brand, era, or Marketing framework.'
+                : 'Hãy thử đặt lại bộ lọc thời gian/học phần hoặc tìm bằng tên thương hiệu khác (VD: G7, Viettel, Vinamilk, Dove).'}
             </p>
             <button
               type="button"

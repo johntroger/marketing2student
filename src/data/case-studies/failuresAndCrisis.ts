@@ -12,6 +12,7 @@ export const failuresAndCrisisCases: MarketingCaseStudy[] = [
     scope: 'vietnam-asia',
     outcome: 'classic_failure',
     eraOrYear: '2021 – 2024',
+    milestoneYear: 2024,
     academicCategorySlug: 'khung-hoang-that-bai',
     frameworksUsed: [
       '4Ps Place & Unit Economics',
@@ -242,6 +243,7 @@ export const failuresAndCrisisCases: MarketingCaseStudy[] = [
     scope: 'global',
     outcome: 'classic_failure',
     eraOrYear: '1975 – 2012',
+    milestoneYear: 2012,
     academicCategorySlug: 'khung-hoang-that-bai',
     frameworksUsed: [
       'Marketing Myopia (Theodore Levitt)',

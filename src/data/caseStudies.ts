@@ -1,5 +1,12 @@
-import type { CaseStudyAcademicCategoryId, CaseStudyCategoryInfo, MarketingCaseStudy } from '../types';
+import type {
+  CaseStudyAcademicCategoryId,
+  CaseStudyCategoryInfo,
+  CaseStudyEraId,
+  CaseStudyEraInfo,
+  MarketingCaseStudy,
+} from '../types';
 import { vietnamAsiaSuccessCases } from './case-studies/vietnamAsiaSuccess';
+import { vietnamBatch2Cases } from './case-studies/vietnamBatch2';
 import { globalClassicsCases } from './case-studies/globalClassics';
 import { failuresAndCrisisCases } from './case-studies/failuresAndCrisis';
 
@@ -66,8 +73,40 @@ export const CASE_STUDY_CATEGORIES: CaseStudyCategoryInfo[] = [
   },
 ];
 
+export const CASE_STUDY_ERAS: CaseStudyEraInfo[] = [
+  {
+    id: '2020-present',
+    label: '2020 – Nay',
+    labelEn: '2020 – Present',
+    subLabel: 'TikTok, AI & Tái cấu trúc',
+    subLabelEn: 'TikTok, AI & Restructuring',
+  },
+  {
+    id: '2011-2019',
+    label: '2011 – 2019',
+    labelEn: '2011 – 2019',
+    subLabel: 'Mạng xã hội, Mobile & O2O',
+    subLabelEn: 'Social, Mobile & O2O Boom',
+  },
+  {
+    id: '2000-2010',
+    label: '2000 – 2010',
+    labelEn: '2000 – 2010',
+    subLabel: 'Định vị & Truyền thông Đại chúng',
+    subLabelEn: 'Brand Positioning & Mass Media',
+  },
+  {
+    id: 'pre-2000',
+    label: 'Trước 2000',
+    labelEn: 'Pre-2000',
+    subLabel: 'Kinh điển Nền tảng Thế kỷ 20',
+    subLabelEn: '20th-Century Classics',
+  },
+];
+
 export const caseStudies: MarketingCaseStudy[] = [
   ...vietnamAsiaSuccessCases,
+  ...vietnamBatch2Cases,
   ...globalClassicsCases,
   ...failuresAndCrisisCases,
 ];
@@ -78,4 +117,20 @@ export function getCaseStudyCategoryById(id: CaseStudyAcademicCategoryId): CaseS
 
 export function getCaseStudyIndustries(): string[] {
   return Array.from(new Set(caseStudies.map((c) => c.industry)));
+}
+
+export function getCaseStudyMilestoneYear(item: MarketingCaseStudy): number {
+  if (typeof item.milestoneYear === 'number') {
+    return item.milestoneYear;
+  }
+  const match = item.eraOrYear.match(/(19|20)\d{2}/);
+  return match ? Number(match[0]) : 2020;
+}
+
+export function getCaseStudyEraId(item: MarketingCaseStudy): CaseStudyEraId {
+  const year = getCaseStudyMilestoneYear(item);
+  if (year >= 2020) return '2020-present';
+  if (year >= 2011) return '2011-2019';
+  if (year >= 2000) return '2000-2010';
+  return 'pre-2000';
 }

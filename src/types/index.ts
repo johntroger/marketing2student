@@ -151,6 +151,7 @@ export interface ToolCategoryInfo {
 
 export type CaseStudyScope = 'vietnam-asia' | 'global';
 export type CaseStudyOutcome = 'iconic_success' | 'turnaround' | 'classic_failure';
+export type CaseStudyEraId = 'pre-2000' | '2000-2010' | '2011-2019' | '2020-present';
 
 export type CaseStudyAcademicCategoryId =
   | 'stp-tai-dinh-vi'
@@ -191,6 +192,8 @@ export interface MarketingCaseStudy {
   scope: CaseStudyScope;
   outcome: CaseStudyOutcome;
   eraOrYear: string;
+  /** Năm cột mốc chính của chiến dịch/sự kiện để lọc giai đoạn & sắp xếp niên đại */
+  milestoneYear?: number;
   academicCategorySlug: CaseStudyAcademicCategoryId;
   frameworksUsed: string[];
   headlineMetric: string;
@@ -234,5 +237,13 @@ export interface CaseStudyCategoryInfo {
   shortNameEn: string;
   description: string;
   descriptionEn: string;
+}
+
+export interface CaseStudyEraInfo {
+  id: CaseStudyEraId;
+  label: string;
+  labelEn: string;
+  subLabel: string;
+  subLabelEn: string;
 }
 
