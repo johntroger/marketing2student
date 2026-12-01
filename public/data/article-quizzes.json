@@ -1,7 +1,26 @@
 {
-  "generatedAt": "2026-12-01T07:05:38.641Z",
-  "count": 120,
+  "generatedAt": "2026-12-01T08:30:38.386Z",
+  "count": 121,
   "items": [
+    {
+      "slug": "phong-van-khach-hang-5-cau-hoi-tim-insight",
+      "categorySlug": "nghien-cuu-thi-truong",
+      "title": "Phỏng vấn khách hàng: 5 câu hỏi để tìm insight có căn cứ",
+      "quiz": {
+        "vi": {
+          "prompt": "Sau một cuộc phỏng vấn, P01 kể rằng đã mất thời gian tìm ảnh chụp bài trong nhóm chat. Nhóm nên ghi nhận và xử lý thông tin này thế nào?",
+          "options": [
+            "Kết luận mọi sinh viên đều cần mua sổ có mục lục và đổi toàn bộ thiết kế ngay.",
+            "Ghi đây là bằng chứng chắc chắn rằng khách sẵn sàng mua sản phẩm của nhóm.",
+            "Tách lời kể khỏi suy luận về nhu cầu tìm lại thông tin, rồi xác định điều cần kiểm tra thêm.",
+            "Bỏ qua lời kể vì chỉ dữ liệu khảo sát định lượng mới có giá trị cho Marketing."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lời kể của P01 là dữ liệu trong một bối cảnh cụ thể. Nhu cầu tiện truy xuất là suy luận cần kiểm tra qua những trải nghiệm hoặc trường hợp khác; chưa thể suy rộng thành nhu cầu của mọi sinh viên hay quyết định mua hàng.",
+          "diagnosticTag": "nham-du-lieu-voi-suy-luan"
+        }
+      }
+    },
     {
       "slug": "search-console-hien-thi-tang-luot-nhap-giam",
       "categorySlug": "do-luong-marketing",
