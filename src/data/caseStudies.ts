@@ -14,6 +14,8 @@ import { vietnamBatch6BCases } from './case-studies/vietnamBatch6B';
 import { asiaBatch7ACases } from './case-studies/asiaBatch7A';
 import { asiaBatch7BCases } from './case-studies/asiaBatch7B';
 import { globalClassicsCases } from './case-studies/globalClassics';
+import { classicsBatch8ACases } from './case-studies/classicsBatch8A';
+import { classicsBatch8BCases } from './case-studies/classicsBatch8B';
 import { classicsBatch4ACases } from './case-studies/classicsBatch4A';
 import { classicsBatch4BCases } from './case-studies/classicsBatch4B';
 import { batch5ACases } from './case-studies/batch5A';
@@ -124,6 +126,8 @@ export const caseStudies: MarketingCaseStudy[] = [
   ...asiaBatch7ACases,
   ...asiaBatch7BCases,
   ...globalClassicsCases,
+  ...classicsBatch8ACases,
+  ...classicsBatch8BCases,
   ...classicsBatch4ACases,
   ...classicsBatch4BCases,
   ...batch5ACases,
