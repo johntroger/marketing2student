@@ -719,30 +719,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                 </div>
               )}
             </div>
-            <Link
-              to="/blog"
-              className={
-                isBlogActive && !isCategoryRoute
-                  ? activePillClass
-                  : 'font-bold text-ink-800 hover:text-brand-600 transition-colors'
-              }
-            >
-              {t('nav.articles', { count: publishedArticles.length })}
-            </Link>
-
-            {/* Dropdown: Chuyên mục (10) */}
+            {/* Dropdown: Bài viết & Chuyên mục (10) */}
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setOpenNavDropdown(openNavDropdown === 'categories' ? null : 'categories')}
-                className={`flex items-center gap-1 ${
-                  isCategoryRoute
+                className={`flex items-center gap-1 cursor-pointer ${
+                  isBlogActive
                     ? activePillClass
-                    : 'font-semibold text-ink-700 hover:text-brand-600 transition-colors'
+                    : 'font-bold text-ink-800 hover:text-brand-600 transition-colors'
                 }`}
               >
                 <Layers className="w-3.5 h-3.5 text-brand-600" />
-                <span>{t('nav.categories', { count: localizedCategories.length })}</span>
+                <span>{t('nav.articles', { count: publishedArticles.length })}</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openNavDropdown === 'categories' ? 'rotate-180' : ''}`} />
               </button>
 
