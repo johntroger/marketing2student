@@ -1048,7 +1048,7 @@ export const LibraryPage: React.FC = () => {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
               {filteredBooks.map((book) => {
                 const { src: coverSrc, isFallbackLogo } = resolveBookCover(book.cover_image);
                 const unlocked = book.points_cost === 0 || isItemUnlocked(`book:${book.slug}`);
@@ -1061,7 +1061,7 @@ export const LibraryPage: React.FC = () => {
                   >
                     <Link
                       to={`/sach/${book.slug}`}
-                      className="aspect-[3/4] bg-slate-50 border-b border-slate-100 relative flex items-center justify-center p-4 overflow-hidden"
+                      className="aspect-[3/4] bg-slate-50 border-b border-slate-100 relative flex items-center justify-center p-3 overflow-hidden"
                     >
                       <img
                         src={coverSrc}
@@ -1070,14 +1070,14 @@ export const LibraryPage: React.FC = () => {
                         onError={handleBookCoverError}
                         className={
                           isFallbackLogo
-                            ? 'w-full h-full object-contain p-8'
+                            ? 'w-full h-full object-contain p-6'
                             : 'w-full h-full object-contain group-hover:scale-103 transition-transform duration-300 drop-shadow-xs'
                         }
                       />
 
                       {/* Top Left Cost / Unlocked Badge */}
                       <span
-                        className={`absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold shadow-2xs ${
+                        className={`absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] font-extrabold shadow-2xs ${
                           unlocked
                             ? 'bg-emerald-600 text-white'
                             : 'bg-brand-600 text-white'
@@ -1085,34 +1085,34 @@ export const LibraryPage: React.FC = () => {
                       >
                         {unlocked
                           ? book.points_cost === 0
-                            ? 'Open Access 0đ'
-                            : 'Đã mở khóa ✓'
-                          : `${book.points_cost} VNE Points`}
+                            ? '0đ Mở'
+                            : 'Đã mở ✓'
+                          : `${book.points_cost} VNE`}
                       </span>
 
                       {/* Top Right NFT Status Badge */}
                       {nftOwner ? (
-                        <span className="absolute top-2.5 right-2.5 px-2 py-1 rounded-full bg-amber-400 text-ink-900 text-[10px] font-extrabold shadow-2xs flex items-center gap-1 max-w-[140px]">
-                          <UserCheck className="w-3 h-3 shrink-0" />
+                        <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded-full bg-amber-400 text-ink-900 text-[9px] font-extrabold shadow-2xs flex items-center gap-0.5 max-w-[110px]">
+                          <UserCheck className="w-2.5 h-2.5 shrink-0" />
                           <span className="truncate">{nftOwner.owner_name}</span>
                         </span>
                       ) : (
-                        <span className="absolute top-2.5 right-2.5 px-2 py-1 rounded-full bg-ink-900/80 text-amber-300 text-[10px] font-bold">
-                          NFT 1/1 Trống
+                        <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded-full bg-ink-900/80 text-amber-300 text-[9px] font-bold">
+                          NFT 1/1
                         </span>
                       )}
                     </Link>
 
-                    <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
-                      <div className="space-y-1.5">
-                        <div className="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-brand-600">
+                    <div className="p-3 flex-1 flex flex-col justify-between space-y-2.5">
+                      <div className="space-y-1">
+                        <div className="flex items-center justify-between gap-1 text-[9px] font-bold uppercase tracking-wider text-brand-600">
                           <span className="truncate">{book.category_name}</span>
                           {book.year && <span className="text-ink-400 shrink-0">{book.year}</span>}
                         </div>
 
                         <Link
                           to={`/sach/${book.slug}`}
-                          className="block text-sm font-extrabold text-ink-900 group-hover:text-brand-600 line-clamp-2 leading-snug"
+                          className="block text-xs font-extrabold text-ink-900 group-hover:text-brand-600 line-clamp-2 leading-snug"
                         >
                           {book.title}
                         </Link>
@@ -1121,41 +1121,41 @@ export const LibraryPage: React.FC = () => {
                           {book.author}
                         </p>
 
-                        <p className="text-xs text-ink-600 line-clamp-2 leading-relaxed">
+                        <p className="text-[11px] text-ink-600 line-clamp-2 leading-relaxed">
                           {book.short_description}
                         </p>
                       </div>
 
-                      <div className="pt-2 border-t border-slate-100 flex items-center gap-2">
+                      <div className="pt-2 border-t border-slate-100 flex items-center gap-1.5">
                         <Link
                           to={`/sach/${book.slug}`}
-                          className="flex-1 py-2 px-3 rounded-xl bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white font-bold text-xs text-center transition-colors"
+                          className="flex-1 py-1.5 px-2 rounded-xl bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white font-bold text-[11px] text-center transition-colors truncate"
                         >
-                          {unlocked ? 'Đọc chi tiết' : 'Xem & Mở khóa'}
+                          {unlocked ? 'Đọc chi tiết' : 'Mở khóa'}
                         </Link>
 
                         {!unlocked && (
                           <button
                             type="button"
                             onClick={(e) => handleAddCart(book, e)}
-                            className="p-2 rounded-xl border border-slate-200 hover:border-brand-600 text-ink-700 hover:text-brand-600 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-xl border border-slate-200 hover:border-brand-600 text-ink-700 hover:text-brand-600 transition-colors cursor-pointer"
                             title="Thêm vào Giỏ mở khóa"
                           >
-                            <ShoppingCart className="w-4 h-4" />
+                            <ShoppingCart className="w-3.5 h-3.5" />
                           </button>
                         )}
 
                         <button
                           type="button"
                           onClick={() => setNftModalBook(book)}
-                          className={`px-2.5 py-2 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition-colors cursor-pointer ${
+                          className={`px-2 py-1.5 rounded-xl border text-[11px] font-bold inline-flex items-center gap-1 transition-colors cursor-pointer ${
                             nftOwner
                               ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                               : 'border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900'
                           }`}
                           title={nftOwner ? 'Xem Chủ sở hữu NFT 1/1' : 'Đúc NFT Sách Độc bản 1/1'}
                         >
-                          <Award className="w-3.5 h-3.5" />
+                          <Award className="w-3 h-3" />
                           <span>{nftOwner ? '1/1' : 'NFT'}</span>
                         </button>
                       </div>
