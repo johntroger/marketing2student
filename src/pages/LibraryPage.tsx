@@ -5,6 +5,8 @@ import {
   BookMarked,
   BookOpen,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Coins,
   Download,
   ExternalLink,
@@ -91,6 +93,7 @@ export const LibraryPage: React.FC = () => {
   const [unlockFilter, setUnlockFilter] = useState<UnlockFilter>('all');
   const [sortBy, setSortBy] = useState<SortOption>('popular');
   const [query, setQuery] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
   const [pdpTab, setPdpTab] = useState<PdpTab>('desc');
@@ -183,6 +186,18 @@ export const LibraryPage: React.FC = () => {
       return a.id - b.id;
     });
   }, [books, category, unlockFilter, sortBy, query, bookNftMap]);
+
+  const booksPerPage = 20;
+  const totalBookPages = Math.max(1, Math.ceil(filteredBooks.length / booksPerPage));
+  const safeBookPage = Math.min(currentPage, totalBookPages);
+  const paginatedBooks = useMemo(() => {
+    const start = (safeBookPage - 1) * booksPerPage;
+    return filteredBooks.slice(start, start + booksPerPage);
+  }, [filteredBooks, safeBookPage]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [category, unlockFilter, sortBy, query]);
 
   useSEO({
     title: activeBook
@@ -1042,35 +1057,66 @@ export const LibraryPage: React.FC = () => {
             <div className="text-xs font-semibold text-ink-600">
               Tìm thấy <strong className="text-ink-900">{filteredBooks.length}</strong> đầu sách chuyên ngành Marketing
             </div>
-            <div className="flex items-center gap-2 text-xs">
-              <span className="text-ink-500">Sắp xếp:</span>
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-semibold text-ink-800 focus:outline-none focus:border-brand-600"
-              >
-                <option value="popular">Đề xuất học thuật</option>
-                <option value="free_first">Miễn phí 0 điểm trước</option>
-                <option value="newest">Năm xuất bản mới nhất</option>
-                <option value="title_az">Tên sách A → Z</option>
-              </select>
+            <div className="flex flex-wrap items-center gap-3 text-xs">
+              <div className="flex items-center gap-2">
+                <span className="text-ink-500">{isEn ? 'Sort:' : 'Sắp xếp:'}</span>
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as SortOption)}
+                  className="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-semibold text-ink-800 focus:outline-none focus:border-brand-600"
+                >
+                  <option value="popular">{isEn ? 'Academic Picks' : 'Đề xuất học thuật'}</option>
+                  <option value="free_first">{isEn ? 'Free 0 VNE First' : 'Miễn phí 0 điểm trước'}</option>
+                  <option value="newest">{isEn ? 'Newest Year' : 'Năm xuất bản mới nhất'}</option>
+                  <option value="title_az">{isEn ? 'Title A → Z' : 'Tên sách A → Z'}</option>
+                </select>
+              </div>
+
+              {totalBookPages > 1 && (
+                <div className="flex items-center gap-1.5">
+                  <span className="text-brand-600 font-bold">{safeBookPage}</span>
+                  <span className="text-ink-400">/{totalBookPages}</span>
+                  <div className="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-white">
+                    <button
+                      type="button"
+                      disabled={safeBookPage <= 1}
+                      onClick={() => setCurrentPage(Math.max(1, safeBookPage - 1))}
+                      aria-label={isEn ? 'Previous page' : 'Trang trước'}
+                      className="p-1.5 hover:bg-slate-100 disabled:opacity-40 cursor-pointer disabled:cursor-default"
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                    </button>
+                    <div className="w-[1px] h-4 bg-slate-200" />
+                    <button
+                      type="button"
+                      disabled={safeBookPage >= totalBookPages}
+                      onClick={() => setCurrentPage(Math.min(totalBookPages, safeBookPage + 1))}
+                      aria-label={isEn ? 'Next page' : 'Trang sau'}
+                      className="p-1.5 hover:bg-slate-100 disabled:opacity-40 cursor-pointer disabled:cursor-default"
+                    >
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
           {/* Grid */}
-          {filteredBooks.length === 0 ? (
+          {paginatedBooks.length === 0 ? (
             <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-3">
               <BookOpen className="w-10 h-10 text-slate-300 mx-auto" />
               <h3 className="text-base font-extrabold text-ink-900">
-                Không tìm thấy đầu sách phù hợp với bộ lọc
+                {isEn ? 'No matching books found' : 'Không tìm thấy đầu sách phù hợp với bộ lọc'}
               </h3>
               <p className="text-xs text-ink-500">
-                Hãy thử xóa từ khóa hoặc chuyển sang chuyên đề Marketing khác.
+                {isEn ? 'Try clearing keywords or switching to another Marketing topic.' : 'Hãy thử xóa từ khóa hoặc chuyển sang chuyên đề Marketing khác.'}
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-              {filteredBooks.map((book) => {
+            <>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                {paginatedBooks.map((book) => {
                 const { src: coverSrc, isFallbackLogo } = resolveBookCover(book.cover_image);
                 const unlocked = book.points_cost === 0 || isItemUnlocked(`book:${book.slug}`);
                 const nftOwner = bookNftMap.get(book.slug.toLowerCase());
@@ -1184,7 +1230,59 @@ export const LibraryPage: React.FC = () => {
                   </article>
                 );
               })}
-            </div>
+              </div>
+
+              {totalBookPages > 1 && (
+                <div className="py-6 flex items-center justify-center gap-2 flex-wrap">
+                  <button
+                    type="button"
+                    disabled={safeBookPage <= 1}
+                    onClick={() => {
+                      setCurrentPage(Math.max(1, safeBookPage - 1));
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    aria-label={isEn ? 'Previous page' : 'Trang trước'}
+                    className="p-2 border border-slate-300 bg-white text-ink-600 rounded-lg hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-default"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+
+                  {Array.from({ length: totalBookPages }).map((_, i) => {
+                    const pNum = i + 1;
+                    return (
+                      <button
+                        key={pNum}
+                        type="button"
+                        onClick={() => {
+                          setCurrentPage(pNum);
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                        className={`w-9 h-9 text-xs font-bold rounded-lg transition-all cursor-pointer ${
+                          safeBookPage === pNum
+                            ? 'bg-brand-600 text-white shadow-xs'
+                            : 'bg-white border border-slate-300 text-ink-700 hover:bg-slate-50'
+                        }`}
+                      >
+                        {pNum}
+                      </button>
+                    );
+                  })}
+
+                  <button
+                    type="button"
+                    disabled={safeBookPage >= totalBookPages}
+                    onClick={() => {
+                      setCurrentPage(Math.min(totalBookPages, safeBookPage + 1));
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    aria-label={isEn ? 'Next page' : 'Trang sau'}
+                    className="p-2 border border-slate-300 bg-white text-ink-600 rounded-lg hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-default"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>

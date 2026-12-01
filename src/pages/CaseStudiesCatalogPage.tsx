@@ -6,6 +6,7 @@ import {
   BookOpenCheck,
   Briefcase,
   CalendarRange,
+  ChevronLeft,
   ChevronRight,
   Filter,
   Globe2,
@@ -137,6 +138,20 @@ export const CaseStudiesCatalogPage: React.FC = () => {
       );
     }
     return matched;
+  }, [scopeFilter, outcomeFilter, eraFilter, categoryFilter, industryFilter, query, sortBy]);
+
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const casesPerPage = 12;
+  const totalCasePages = Math.max(1, Math.ceil(filteredCases.length / casesPerPage));
+  const safeCasePage = Math.min(currentPage, totalCasePages);
+  const paginatedCases = useMemo(() => {
+    const start = (safeCasePage - 1) * casesPerPage;
+    return filteredCases.slice(start, start + casesPerPage);
+  }, [filteredCases, safeCasePage]);
+
+  useEffect(() => {
+    setCurrentPage(1);
   }, [scopeFilter, outcomeFilter, eraFilter, categoryFilter, industryFilter, query, sortBy]);
 
   const vnAsiaCount = useMemo(
@@ -554,15 +569,96 @@ export const CaseStudiesCatalogPage: React.FC = () => {
                     </option>
                   </select>
                 </div>
+
+                {totalCasePages > 1 && (
+                  <div className="flex items-center gap-1.5 text-xs">
+                    <span className="text-brand-600 font-bold">{safeCasePage}</span>
+                    <span className="text-ink-400">/{totalCasePages}</span>
+                    <div className="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-white">
+                      <button
+                        type="button"
+                        disabled={safeCasePage <= 1}
+                        onClick={() => setCurrentPage(Math.max(1, safeCasePage - 1))}
+                        aria-label={isEn ? 'Previous page' : 'Trang trước'}
+                        className="p-1.5 hover:bg-slate-100 disabled:opacity-40 cursor-pointer disabled:cursor-default"
+                      >
+                        <ChevronLeft className="w-3.5 h-3.5" />
+                      </button>
+                      <div className="w-[1px] h-4 bg-slate-200" />
+                      <button
+                        type="button"
+                        disabled={safeCasePage >= totalCasePages}
+                        onClick={() => setCurrentPage(Math.min(totalCasePages, safeCasePage + 1))}
+                        aria-label={isEn ? 'Next page' : 'Trang sau'}
+                        className="p-1.5 hover:bg-slate-100 disabled:opacity-40 cursor-pointer disabled:cursor-default"
+                      >
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
-            {filteredCases.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-5">
-                {filteredCases.map((item) => (
-                  <CaseStudyCard key={item.id} item={item} />
-                ))}
-              </div>
+            {paginatedCases.length > 0 ? (
+              <>
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-5">
+                  {paginatedCases.map((item) => (
+                    <CaseStudyCard key={item.id} item={item} />
+                  ))}
+                </div>
+
+                {totalCasePages > 1 && (
+                  <div className="py-8 flex items-center justify-center gap-2 flex-wrap">
+                    <button
+                      type="button"
+                      disabled={safeCasePage <= 1}
+                      onClick={() => {
+                        setCurrentPage(Math.max(1, safeCasePage - 1));
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      aria-label={isEn ? 'Previous page' : 'Trang trước'}
+                      className="p-2 border border-slate-300 bg-white text-ink-600 rounded-lg hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-default"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+
+                    {Array.from({ length: totalCasePages }).map((_, i) => {
+                      const pNum = i + 1;
+                      return (
+                        <button
+                          key={pNum}
+                          type="button"
+                          onClick={() => {
+                            setCurrentPage(pNum);
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                          }}
+                          className={`w-9 h-9 text-xs font-bold rounded-lg transition-all cursor-pointer ${
+                            safeCasePage === pNum
+                              ? 'bg-brand-600 text-white shadow-xs'
+                              : 'bg-white border border-slate-300 text-ink-700 hover:bg-slate-50'
+                          }`}
+                        >
+                          {pNum}
+                        </button>
+                      );
+                    })}
+
+                    <button
+                      type="button"
+                      disabled={safeCasePage >= totalCasePages}
+                      onClick={() => {
+                        setCurrentPage(Math.min(totalCasePages, safeCasePage + 1));
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      aria-label={isEn ? 'Next page' : 'Trang sau'}
+                      className="p-2 border border-slate-300 bg-white text-ink-600 rounded-lg hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-default"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                )}
+              </>
             ) : (
               <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
                 <Sparkles className="w-8 h-8 text-brand-500 mx-auto" />
