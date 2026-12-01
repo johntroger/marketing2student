@@ -61,6 +61,7 @@ import {
   unlockItemWithPoints,
 } from '../services/vnePointsService';
 import { useSEO } from '../utils/useSEO';
+import { useTranslation, localizeBook, localizeBookCategory } from '../i18n';
 
 type UnlockFilter = 'all' | 'free' | 'points' | 'owned' | 'nft_available' | 'nft_owned';
 type SortOption = 'popular' | 'free_first' | 'newest' | 'title_az';
@@ -74,9 +75,17 @@ function getBookSocialProof(book: MarketingBook) {
 }
 
 export const LibraryPage: React.FC = () => {
+  const { lang, isEn } = useTranslation();
   const { slug } = useParams<{ slug?: string }>();
-  const [books, setBooks] = useState<MarketingBook[]>(() => getMarketingBooks());
-  const allCategories = useMemo(() => getBookCategories(), []);
+  const [rawBooks, setBooks] = useState<MarketingBook[]>(() => getMarketingBooks());
+  const books = useMemo(
+    () => (isEn ? rawBooks.map((b) => localizeBook(b, lang)) : rawBooks),
+    [rawBooks, isEn, lang],
+  );
+  const allCategories = useMemo(
+    () => (isEn ? getBookCategories().map((c) => localizeBookCategory(c, lang)) : getBookCategories()),
+    [isEn, lang],
+  );
 
   const [category, setCategory] = useState('all');
   const [unlockFilter, setUnlockFilter] = useState<UnlockFilter>('all');
@@ -815,18 +824,22 @@ export const LibraryPage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-[11px] font-bold uppercase tracking-wider text-amber-200">
                 <BookOpen className="w-3.5 h-3.5 text-amber-300" />
-                Thư Viện Sách Marketing Thực Chiến • 0đ Tiền Thật
+                {isEn ? 'Applied Marketing Book Library • Zero Real Money' : 'Thư Viện Sách Marketing Thực Chiến • 0đ Tiền Thật'}
               </span>
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-semibold text-sky-100">
                 <Award className="w-3.5 h-3.5 text-emerald-300" />
-                Mỗi cuốn sách 1 NFT Độc bản 1/1
+                {isEn ? '1-of-1 Unique NFT per Book' : 'Mỗi cuốn sách 1 NFT Độc bản 1/1'}
               </span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-extrabold leading-tight">
-              Sàn Tri Thức & Thư Viện Sách Chuyên Ngành Marketing
+              {isEn
+                ? 'Marketing Knowledge & Curated Book Library'
+                : 'Sàn Tri Thức & Thư Viện Sách Chuyên Ngành Marketing'}
             </h1>
             <p className="text-xs sm:text-sm text-sky-100 leading-relaxed">
-              Tuyển chọn các đầu sách kinh điển & hiện đại về Quản trị Marketing, Digital & Performance, Thương hiệu, Hành vi khách hàng, Nghiên cứu thị trường và AI Marketing (kết nối biểu ghi MARC21 Thư viện KHTH TP.HCM & Giáo trình Mở Quốc tế).
+              {isEn
+                ? 'Curated classic and contemporary titles across Marketing Management, Digital & Performance, Branding, Consumer Behavior, Market Research, and AI Marketing (connected to MARC21 bibliographic records & Open Textbooks).'
+                : 'Tuyển chọn các đầu sách kinh điển & hiện đại về Quản trị Marketing, Digital & Performance, Thương hiệu, Hành vi khách hàng, Nghiên cứu thị trường và AI Marketing (kết nối biểu ghi MARC21 Thư viện KHTH TP.HCM & Giáo trình Mở Quốc tế).'}
             </p>
           </div>
 
@@ -836,14 +849,14 @@ export const LibraryPage: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-ink-900 text-xs sm:text-sm font-extrabold shadow-xs transition-colors"
             >
               <Globe className="w-4 h-4" />
-              <span>Tủ sách Công cộng NFT ({bookNfts.length})</span>
+              <span>{isEn ? `Public NFT Shelf (${bookNfts.length})` : `Tủ sách Công cộng NFT (${bookNfts.length})`}</span>
             </Link>
             <Link
               to="/tu-sach-cua-toi"
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-bold transition-colors"
             >
               <BookMarked className="w-4 h-4 text-sky-200" />
-              <span>Tủ sách Cá nhân</span>
+              <span>{isEn ? 'My Bookshelf' : 'Tủ sách Cá nhân'}</span>
             </Link>
             <button
               type="button"
@@ -851,7 +864,7 @@ export const LibraryPage: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-brand-700 hover:bg-brand-50 text-xs sm:text-sm font-extrabold transition-colors cursor-pointer"
             >
               <ShoppingCart className="w-4 h-4" />
-              <span>Giỏ mở khóa ({cart.length})</span>
+              <span>{isEn ? `Unlock Cart (${cart.length})` : `Giỏ mở khóa (${cart.length})`}</span>
             </button>
           </div>
         </div>
@@ -859,19 +872,27 @@ export const LibraryPage: React.FC = () => {
         {/* Metrics Bar */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
           <div className="p-3 rounded-2xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">Tổng đầu sách Marketing</div>
+            <div className="text-[11px] text-sky-100/80">
+              {isEn ? 'Total Marketing Books' : 'Tổng đầu sách Marketing'}
+            </div>
             <div className="text-xl font-black tabular-nums text-white">{books.length}</div>
           </div>
           <div className="p-3 rounded-2xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">Giáo trình Mở (0 điểm)</div>
+            <div className="text-[11px] text-sky-100/80">
+              {isEn ? 'Open Textbooks (0 pts)' : 'Giáo trình Mở (0 điểm)'}
+            </div>
             <div className="text-xl font-black tabular-nums text-emerald-300">{openAccessCount}</div>
           </div>
           <div className="p-3 rounded-2xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">Sách đã có Chủ NFT 1/1</div>
+            <div className="text-[11px] text-sky-100/80">
+              {isEn ? '1/1 NFT Claimed Books' : 'Sách đã có Chủ NFT 1/1'}
+            </div>
             <div className="text-xl font-black tabular-nums text-amber-300">{bookNfts.length}</div>
           </div>
           <div className="p-3 rounded-2xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">Số dư VNE Points của bạn</div>
+            <div className="text-[11px] text-sky-100/80">
+              {isEn ? 'Your VNE Balance' : 'Số dư VNE Points của bạn'}
+            </div>
             <div className="text-xl font-black tabular-nums text-sky-200">{points} VNE</div>
           </div>
         </div>

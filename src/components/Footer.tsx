@@ -5,8 +5,14 @@ import { marketingTools } from '../data/tools';
 import { aiTools } from '../data/aiTools';
 import { categories } from '../data/categories';
 import { getStaticMarketingBooks } from '../services/booksCatalogService';
+import { useTranslation, localizeCategory } from '../i18n';
 
 export const Footer: React.FC = () => {
+  const { lang, isEn, t } = useTranslation();
+  const footerCategories = categories
+    .filter((c) => c.featuredInFooter)
+    .map((c) => localizeCategory(c, lang));
+
   return (
     <footer className="bg-white border-t border-slate-200 mt-16">
       {/* Signature Pastel Sky-Blue Top Banner (#D1EFFF) matching Marketing2Student brand */}
@@ -14,10 +20,10 @@ export const Footer: React.FC = () => {
         <div className="w-full px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row items-center justify-between gap-4">
           <div>
             <span className="text-[10px] font-black uppercase tracking-wider bg-ink-900 text-white px-2.5 py-0.5 rounded">
-              HỆ SINH THÁI HỌC THUẬT & THỰC CHIẾN
+              {t('footer.bannerBadge')}
             </span>
             <h3 className="text-base sm:text-lg font-extrabold text-ink-900 mt-1">
-              Kết nối Kiến thức Digital Marketing, Kiểm tra Năng lực & Sàn Công cụ Số
+              {t('footer.bannerTitle')}
             </h3>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
@@ -36,7 +42,7 @@ export const Footer: React.FC = () => {
               rel="noopener noreferrer"
               className="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-xs"
             >
-              <span>Sàn Công Cụ VibeLab</span>
+              <span>{t('footer.vibelabBtn')}</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -49,19 +55,19 @@ export const Footer: React.FC = () => {
           <div className="md:col-span-2 space-y-4">
             <Link to="/" className="flex items-center gap-2.5">
               <div className="w-10 h-10 rounded-xl bg-white border-2 border-brand-200 flex items-center justify-center p-0.5 shadow-sm overflow-hidden">
-                <img src="/logo.jpg" alt="Marketing2Student - ThS. Trần Thanh Tùng" className="w-full h-full object-cover rounded-lg" />
+                <img src="/logo.jpg" alt="Marketing2Student - Tung Tran MBA" className="w-full h-full object-cover rounded-lg" />
               </div>
               <div>
                 <span className="text-lg font-black tracking-tight text-ink-900 block leading-none">
                   Marketing2Student
                 </span>
                 <span className="text-[11px] text-brand-600 font-semibold">
-                  ThS. Trần Thanh Tùng • Giảng viên Đại học Nguyễn Tất Thành
+                  {t('footer.lecturerSubtitle')}
                 </span>
               </div>
             </Link>
             <p className="text-sm text-ink-600 max-w-md leading-relaxed">
-              Sàn giới thiệu công cụ Digital Marketing, AI Marketing và thư viện kiến thức thực chiến chuẩn EEAT (GA4, A/B Testing, SEO) dành cho sinh viên Việt Nam.
+              {t('footer.brandDesc')}
             </p>
             <div className="flex items-center gap-3 pt-1">
               <a
@@ -97,39 +103,43 @@ export const Footer: React.FC = () => {
                 className="inline-flex items-center gap-1 text-xs font-semibold text-ink-700 hover:text-brand-600 transition-colors"
               >
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>Tiêu chuẩn biên tập EEAT</span>
+                <span>{t('footer.eeatLink')}</span>
               </Link>
             </div>
           </div>
 
           {/* Chuyên mục */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-ink-900 mb-4">Chuyên mục cốt lõi</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-ink-900 mb-4">
+              {t('footer.coreCategoriesHeading')}
+            </h3>
             <ul className="space-y-2.5 text-sm">
-              {categories
-                .filter((c) => c.featuredInFooter)
-                .map((cat) => (
-                  <li key={cat.id}>
-                    <Link to={`/category/${cat.slug}`} className="text-ink-600 hover:text-brand-600 transition-colors">
-                      {cat.name}
-                    </Link>
-                  </li>
-                ))}
+              {footerCategories.map((cat) => (
+                <li key={cat.id}>
+                  <Link to={`/category/${cat.slug}`} className="text-ink-600 hover:text-brand-600 transition-colors">
+                    {cat.name}
+                  </Link>
+                </li>
+              ))}
               <li>
                 <Link to="/blog" className="text-ink-700 font-semibold hover:text-brand-600 transition-colors">
-                  Xem tất cả {categories.length} chuyên mục →
+                  {t('footer.viewAllCategories', { count: categories.length })}
                 </Link>
               </li>
               <li>
                 <Link to="/cong-cu" className="text-brand-600 font-semibold hover:underline flex items-center gap-1.5">
                   <Wrench className="w-4 h-4 shrink-0" />
-                  <span>Sàn Công Cụ Marketing ({marketingTools.length}+)</span>
+                  <span>
+                    {isEn ? `Marketing Tools Hub (${marketingTools.length}+)` : `Sàn Công Cụ Marketing (${marketingTools.length}+)`}
+                  </span>
                 </Link>
               </li>
               <li>
                 <Link to="/ai-tools" className="text-brand-700 font-bold hover:underline flex items-center gap-1.5">
                   <Bot className="w-4 h-4 shrink-0" />
-                  <span>Sàn AI Tools ({aiTools.length}+)</span>
+                  <span>
+                    {isEn ? `AI Tools Hub (${aiTools.length}+)` : `Sàn AI Tools (${aiTools.length}+)`}
+                  </span>
                 </Link>
               </li>
             </ul>
@@ -137,7 +147,9 @@ export const Footer: React.FC = () => {
 
           {/* Học liệu & Tủ sách Marketing */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-ink-900 mb-4">Thư viện Sách & Học liệu</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-ink-900 mb-4">
+              {t('footer.booksHeading')}
+            </h3>
             <ul className="space-y-2.5 text-xs text-ink-600 leading-normal">
               <li>
                 <Link
@@ -145,7 +157,7 @@ export const Footer: React.FC = () => {
                   className="text-brand-700 font-bold hover:underline flex items-center gap-1.5"
                 >
                   <BookOpen className="w-3.5 h-3.5 shrink-0 text-brand-600" />
-                  <span>Thư viện Sách Marketing ({getStaticMarketingBooks().length}+ cuốn)</span>
+                  <span>{t('footer.bookLibraryLink', { count: getStaticMarketingBooks().length })}</span>
                 </Link>
               </li>
               <li>
@@ -154,7 +166,7 @@ export const Footer: React.FC = () => {
                   className="text-ink-800 font-semibold hover:text-brand-600 flex items-center gap-1.5"
                 >
                   <Award className="w-3.5 h-3.5 shrink-0 text-amber-500" />
-                  <span>Tủ sách Công cộng NFT 1/1</span>
+                  <span>{t('footer.publicShelfLink')}</span>
                 </Link>
               </li>
               <li>
@@ -163,7 +175,7 @@ export const Footer: React.FC = () => {
                   className="text-ink-800 font-semibold hover:text-brand-600 flex items-center gap-1.5"
                 >
                   <BookMarked className="w-3.5 h-3.5 shrink-0 text-brand-600" />
-                  <span>Tủ sách Cá nhân & Cảm nhận</span>
+                  <span>{t('footer.myShelfLink')}</span>
                 </Link>
               </li>
               <li>
@@ -173,7 +185,7 @@ export const Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   className="hover:text-brand-600 transition-colors flex items-center gap-1"
                 >
-                  <span>• Khóa học Digital Marketing (YouTube)</span>
+                  <span>{t('footer.youtubeCourseLink')}</span>
                   <ExternalLink className="w-3 h-3 shrink-0" />
                 </a>
               </li>
@@ -184,7 +196,7 @@ export const Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   className="hover:text-brand-600 transition-colors flex items-center gap-1"
                 >
-                  <span>• Kiểm tra kiến thức Digital Marketing</span>
+                  <span>{t('footer.dmQuizLink')}</span>
                   <ExternalLink className="w-3 h-3 shrink-0" />
                 </a>
               </li>
@@ -195,7 +207,7 @@ export const Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   className="hover:text-brand-600 transition-colors flex items-center gap-1"
                 >
-                  <span>• Kiểm tra kiến thức E-Marcomme</span>
+                  <span>{isEn ? '• E-Marcomme Assessment' : '• Kiểm tra kiến thức E-Marcomme'}</span>
                   <ExternalLink className="w-3 h-3 shrink-0" />
                 </a>
               </li>
@@ -206,7 +218,7 @@ export const Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   className="hover:text-brand-600 transition-colors flex items-center gap-1"
                 >
-                  <span>• Bài nghiên cứu về Digital Marketing</span>
+                  <span>{t('footer.vneResearchLink')}</span>
                   <ExternalLink className="w-3 h-3 shrink-0" />
                 </a>
               </li>
@@ -215,9 +227,17 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="border-t border-slate-100 mt-10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-500">
-          <p>© {new Date().getFullYear()} Marketing2Student.com — Biên tập bởi ThS. Trần Thanh Tùng (Hệ sinh thái VNEconomics).</p>
+          <p>{t('footer.copyright', { year: new Date().getFullYear() })}</p>
           <p className="flex items-center gap-1">
-            Nền tảng thế hệ mới xây dựng với <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" /> trên kiến trúc VneconomicsStore (Vite + React + Tailwind CSS).
+            {isEn ? (
+              <>
+                Built with <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" /> on the VNEconomics Ecosystem (Vite + React + Tailwind CSS).
+              </>
+            ) : (
+              <>
+                Nền tảng thế hệ mới xây dựng với <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" /> trên kiến trúc VneconomicsStore (Vite + React + Tailwind CSS).
+              </>
+            )}
           </p>
         </div>
       </div>

@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { categories } from '../data/categories';
 import { useSEO } from '../utils/useSEO';
+import { useTranslation } from '../i18n';
 import { claimPracticePoints, getPointsState, POINTS_UPDATED_EVENT } from '../services/vnePointsService';
 import {
   buildBalancedQuizSession,
@@ -45,10 +46,14 @@ type PracticeTab = 'arena' | 'flashcards' | 'mistakes' | 'quests' | 'analytics';
 type ArenaMode = 'classic' | 'blitz60';
 
 export const PracticeArenaPage: React.FC = () => {
+  const { isEn } = useTranslation();
   useSEO({
-    title: 'Đấu trường Luyện tập Digital Marketing & AI | Marketing2Student',
-    description:
-      'Luyện tập kiến thức Digital Marketing, GA4, SEO, Ads & AI Marketing bằng Trắc nghiệm Arena, Blitz 60s, Flashcard SM-2 và Kho Lỗi sai.',
+    title: isEn
+      ? 'Digital Marketing & AI Practice Arena | Marketing2Student'
+      : 'Đấu trường Luyện tập Digital Marketing & AI | Marketing2Student',
+    description: isEn
+      ? 'Practice Digital Marketing, GA4, SEO, Paid Ads & AI Marketing with Quiz Arena, 60s Blitz, SM-2 Flashcards, and Mistake Vault.'
+      : 'Luyện tập kiến thức Digital Marketing, GA4, SEO, Ads & AI Marketing bằng Trắc nghiệm Arena, Blitz 60s, Flashcard SM-2 và Kho Lỗi sai.',
     canonicalUrl: 'https://marketing2student.com/luyen-tap',
   });
 
@@ -278,14 +283,26 @@ export const PracticeArenaPage: React.FC = () => {
           <div className="space-y-1.5">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-200 text-xs font-bold">
               <Swords className="w-3.5 h-3.5" />
-              <span>Đấu trường Luyện tập • {allQuestions.length} câu hỏi</span>
+              <span>
+                {isEn
+                  ? `Practice Arena • ${allQuestions.length} questions`
+                  : `Đấu trường Luyện tập • ${allQuestions.length} câu hỏi`}
+              </span>
             </span>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-ink-900">
-              Luyện tập Digital Marketing, GA4 & AI
+              {isEn ? 'Digital Marketing, GA4 & AI Practice Arena' : 'Luyện tập Digital Marketing, GA4 & AI'}
             </h1>
             <p className="text-xs sm:text-sm text-ink-600 max-w-2xl">
-              Rèn phản xạ qua Trắc nghiệm Arena, Blitz 60s, Flashcard SM-2 và Kho Lỗi sai để tích lũy{' '}
-              <strong>VNE Points</strong> và mở khóa bộ Prompt / Template đồ án.
+              {isEn ? (
+                <>
+                  Sharpen retention via Quiz Arena, 60s Blitz, SM-2 Spaced Repetition Flashcards, and the Mistake Vault to earn <strong>VNE Points</strong> and unlock Prompt Packs.
+                </>
+              ) : (
+                <>
+                  Rèn phản xạ qua Trắc nghiệm Arena, Blitz 60s, Flashcard SM-2 và Kho Lỗi sai để tích lũy{' '}
+                  <strong>VNE Points</strong> và mở khóa bộ Prompt / Template đồ án.
+                </>
+              )}
             </p>
           </div>
 
@@ -323,11 +340,11 @@ export const PracticeArenaPage: React.FC = () => {
         <div className="flex flex-wrap gap-2">
           {(
             [
-              { id: 'arena', label: 'Đấu trường Trắc nghiệm', icon: Swords },
-              { id: 'flashcards', label: `Flashcard SM-2 (${flashcards.length})`, icon: Layers },
-              { id: 'mistakes', label: `Kho Lỗi sai (${mistakes.length})`, icon: AlertTriangle },
-              { id: 'quests', label: 'Nhiệm vụ Ngày', icon: Target },
-              { id: 'analytics', label: 'Phân tích Lỗ hổng', icon: BarChart3 },
+              { id: 'arena', label: isEn ? 'Quiz Arena' : 'Đấu trường Trắc nghiệm', icon: Swords },
+              { id: 'flashcards', label: `SM-2 Flashcards (${flashcards.length})`, icon: Layers },
+              { id: 'mistakes', label: isEn ? `Mistake Vault (${mistakes.length})` : `Kho Lỗi sai (${mistakes.length})`, icon: AlertTriangle },
+              { id: 'quests', label: isEn ? 'Daily Quests' : 'Nhiệm vụ Ngày', icon: Target },
+              { id: 'analytics', label: isEn ? 'Skill Gap Diagnostics' : 'Phân tích Lỗ hổng', icon: BarChart3 },
             ] as const
           ).map((t) => {
             const Icon = t.icon;

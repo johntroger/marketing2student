@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from '../i18n';
 import { Link, useParams } from 'react-router-dom';
 import {
   Award,
@@ -96,6 +97,7 @@ const STATUS_LABELS: Record<BookReadingStatus, string> = {
 };
 
 export const MyBookshelfPage: React.FC = () => {
+  const { isEn } = useTranslation();
   const { handle: paramHandle } = useParams<{ handle?: string }>();
   const publicHandle = normalizeHandle(paramHandle || '');
   const isPublicRoute = Boolean(publicHandle);
@@ -159,8 +161,12 @@ export const MyBookshelfPage: React.FC = () => {
 
   useSEO({
     title: isPublicRoute
-      ? `Tủ Sách Marketing của ${ownerDisplay.displayName} | Marketing2Student`
-      : 'Tủ Sách Cá Nhân & Nhật Ký Đọc Sách Marketing | Marketing2Student',
+      ? isEn
+        ? `${ownerDisplay.displayName}'s Marketing Bookshelf | Marketing2Student`
+        : `Tủ Sách Marketing của ${ownerDisplay.displayName} | Marketing2Student`
+      : isEn
+        ? 'Personal Marketing Bookshelf & Reading Journal | Marketing2Student'
+        : 'Tủ Sách Cá Nhân & Nhật Ký Đọc Sách Marketing | Marketing2Student',
     description: ownerDisplay.bio,
     canonicalUrl: isPublicRoute
       ? `https://marketing2student.com/tu-sach-cua-toi/${publicHandle}`
@@ -489,7 +495,7 @@ export const MyBookshelfPage: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold"
             >
               <BookOpen className="w-3.5 h-3.5" />
-              <span>Thư viện Sách →</span>
+              <span>{isEn ? 'Book Library →' : 'Thư viện Sách →'}</span>
             </Link>
           </div>
         </div>
@@ -497,23 +503,23 @@ export const MyBookshelfPage: React.FC = () => {
         {/* Metrics Row */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-1">
           <div className="p-3 rounded-2xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">Sách trong Tủ</div>
+            <div className="text-[11px] text-sky-100/80">{isEn ? 'Books on Shelf' : 'Sách trong Tủ'}</div>
             <div className="text-xl font-black tabular-nums">{activeBooks.length}</div>
           </div>
           <div className="p-3 rounded-2xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">Đã đọc xong</div>
+            <div className="text-[11px] text-sky-100/80">{isEn ? 'Completed' : 'Đã đọc xong'}</div>
             <div className="text-xl font-black tabular-nums text-emerald-300">{completedCount}</div>
           </div>
           <div className="p-3 rounded-2xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">Ghi chú Cảm nhận</div>
+            <div className="text-[11px] text-sky-100/80">{isEn ? 'Reading Notes' : 'Ghi chú Cảm nhận'}</div>
             <div className="text-xl font-black tabular-nums text-sky-200">{activeNotes.length}</div>
           </div>
           <div className="p-3 rounded-2xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">Sách NFT Độc bản 1/1</div>
+            <div className="text-[11px] text-sky-100/80">{isEn ? '1/1 Book NFTs' : 'Sách NFT Độc bản 1/1'}</div>
             <div className="text-xl font-black tabular-nums text-amber-300">{ownerMintedNfts.length}</div>
           </div>
           <div className="p-3 rounded-2xl bg-white/10 border border-white/15 col-span-2 sm:col-span-1">
-            <div className="text-[11px] text-sky-100/80">Kinh nghiệm Đọc</div>
+            <div className="text-[11px] text-sky-100/80">{isEn ? 'Reading EXP' : 'Kinh nghiệm Đọc'}</div>
             <div className="text-xl font-black tabular-nums">
               {totalReadingExp} <span className="text-xs font-semibold opacity-75">/ {rank.nextThreshold} EXP</span>
             </div>

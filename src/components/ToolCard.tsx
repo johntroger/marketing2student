@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ShieldCheck, Sparkles, ArrowUpRight, Wrench, Tag, Bot, Flag } from 'lucide-react';
 import { MarketingTool } from '../types';
 import { getArticleCover } from '../utils/imageGenerator';
+import { useTranslation, localizeTool, localizePricingLabel, localizeLevelLabel } from '../i18n';
 
 interface ToolCardProps {
   tool: MarketingTool;
@@ -15,14 +16,18 @@ const pricingBadgeColors: Record<MarketingTool['pricing'], string> = {
   'Dùng thử / Trả phí': 'bg-amber-50 text-amber-800 border-amber-200',
 };
 
-export const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
+export const ToolCard: React.FC<ToolCardProps> = ({ tool: rawTool }) => {
+  const { lang, isEn } = useTranslation();
+  const tool = isEn ? localizeTool(rawTool, lang) : rawTool;
+  const pricingText = localizePricingLabel(rawTool.pricing, lang);
+  const levelText = localizeLevelLabel(rawTool.level, lang);
   const detailPath = tool.isAiTool ? `/ai-tools/${tool.slug}` : `/cong-cu/${tool.slug}`;
 
   const coverUrl = getArticleCover({
     title: tool.name,
     category: tool.category,
     topic: tool.tagline,
-    readTime: tool.pricing,
+    readTime: pricingText,
   });
 
   return (
@@ -45,7 +50,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
             ) : (
               <Wrench className="w-2.5 h-2.5 text-brand-100" />
             )}
-            <span>{tool.level}</span>
+            <span>{levelText}</span>
           </span>
         </div>
 
@@ -62,7 +67,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
           {tool.featured && (
             <span className="bg-brand-600/95 text-white text-[9px] font-bold px-2 py-0.5 rounded shadow-xs uppercase tracking-wider flex items-center gap-1">
               <Sparkles className="w-2.5 h-2.5" />
-              <span>Khuyên dùng</span>
+              <span>{isEn ? 'Featured' : 'Khuyên dùng'}</span>
             </span>
           )}
           <span className="bg-emerald-700/90 text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow-xs uppercase tracking-wider flex items-center gap-1">
@@ -96,8 +101,8 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
 
         {/* Footer Meta */}
         <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2 text-[10px]">
-          <span className={`font-bold px-2 py-0.5 rounded border truncate ${pricingBadgeColors[tool.pricing]}`}>
-            {tool.pricing}
+          <span className={`font-bold px-2 py-0.5 rounded border truncate ${pricingBadgeColors[rawTool.pricing]}`}>
+            {pricingText}
           </span>
 
           {tool.tags[0] && (
@@ -114,7 +119,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
         to={detailPath}
         className="bg-ink-900 text-white text-center text-xs font-semibold py-1.5 hidden group-hover:flex items-center justify-center gap-1 transition-all"
       >
-        <span>Xem đánh giá & hướng dẫn dùng</span>
+        <span>{isEn ? 'View review & practical guide' : 'Xem đánh giá & hướng dẫn dùng'}</span>
         <ArrowUpRight className="w-3.5 h-3.5" />
       </Link>
     </article>

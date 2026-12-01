@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from '../i18n';
 import { Link } from 'react-router-dom';
 import {
   Award,
@@ -74,13 +75,17 @@ function resolveExplorerLinks(nft: BookNftRecord) {
 }
 
 export const PublicNftBookshelfPage: React.FC = () => {
+  const { isEn } = useTranslation();
   const { user } = useAuth();
   const { evm, cardano } = useWalletSession();
 
   useSEO({
-    title: 'Tủ Sách Công Cộng • Sổ Cái Sách Marketing NFT 1/1 | Marketing2Student',
-    description:
-      'Khám phá toàn bộ các đầu sách Marketing đã được cộng đồng sinh viên đúc NFT Độc bản 1/1 trên Marketing2Student kèm bằng chứng SHA-256 và liên kết Tủ sách Cá nhân của chủ sở hữu.',
+    title: isEn
+      ? 'Public 1/1 Book NFT Registry | Marketing2Student'
+      : 'Tủ Sách Công Cộng • Sổ Cái Sách Marketing NFT 1/1 | Marketing2Student',
+    description: isEn
+      ? 'Explore all Marketing books minted as 1-of-1 Testnet NFT Editions by students, complete with SHA-256 proofs and owner bookshelf links.'
+      : 'Khám phá toàn bộ các đầu sách Marketing đã được cộng đồng sinh viên đúc NFT Độc bản 1/1 trên Marketing2Student kèm bằng chứng SHA-256 và liên kết Tủ sách Cá nhân của chủ sở hữu.',
     canonicalUrl: 'https://marketing2student.com/tu-sach-cong-cong',
   });
 
@@ -210,18 +215,22 @@ export const PublicNftBookshelfPage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-[11px] font-bold uppercase tracking-wider text-amber-200">
                 <Globe className="w-3.5 h-3.5 text-amber-300" />
-                Tủ Sách Công Cộng • Sổ Cái Sách Marketing NFT 1/1
+                {isEn ? 'Public Bookshelf • 1/1 Marketing Book NFT Ledger' : 'Tủ Sách Công Cộng • Sổ Cái Sách Marketing NFT 1/1'}
               </span>
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-semibold text-sky-100">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
-                Ai đúc trước sở hữu trước (Write-Once)
+                {isEn ? 'First-to-Mint Ownership (Write-Once)' : 'Ai đúc trước sở hữu trước (Write-Once)'}
               </span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-extrabold leading-tight">
-              Tủ Sách Công Cộng (Sách Marketing Đã Đúc NFT 1/1)
+              {isEn
+                ? 'Public Bookshelf (1-of-1 Minted Marketing Book NFTs)'
+                : 'Tủ Sách Công Cộng (Sách Marketing Đã Đúc NFT 1/1)'}
             </h1>
             <p className="text-xs sm:text-sm text-sky-100 leading-relaxed">
-              Trưng bày toàn bộ các đầu sách Marketing đã được cộng đồng đúc NFT Độc bản 1/1 trên mạng Testnet. Lọc theo mạng lưới Blockchain, chủ đề chuyên môn và ghé thăm Tủ sách Cá nhân của chủ sở hữu để đọc cảm nhận thực chiến.
+              {isEn
+                ? 'Showcases every Marketing book minted as a unique 1-of-1 Testnet NFT by our student community. Filter by blockchain network, topic, and visit owners’ personal shelves.'
+                : 'Trưng bày toàn bộ các đầu sách Marketing đã được cộng đồng đúc NFT Độc bản 1/1 trên mạng Testnet. Lọc theo mạng lưới Blockchain, chủ đề chuyên môn và ghé thăm Tủ sách Cá nhân của chủ sở hữu để đọc cảm nhận thực chiến.'}
             </p>
           </div>
 
@@ -231,14 +240,14 @@ export const PublicNftBookshelfPage: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-ink-900 text-xs sm:text-sm font-extrabold shadow-xs transition-colors"
             >
               <BookMarked className="w-4 h-4" />
-              <span>Tủ sách Cá nhân của tôi</span>
+              <span>{isEn ? 'My Personal Bookshelf' : 'Tủ sách Cá nhân của tôi'}</span>
             </Link>
             <Link
               to="/thu-vien-sach"
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-bold transition-colors"
             >
               <BookOpen className="w-4 h-4 text-sky-200" />
-              <span>Đúc thêm Sách NFT →</span>
+              <span>{isEn ? 'Mint More Book NFTs →' : 'Đúc thêm Sách NFT →'}</span>
             </Link>
           </div>
         </div>
@@ -246,19 +255,19 @@ export const PublicNftBookshelfPage: React.FC = () => {
         {/* Summary Metrics */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
           <div className="p-3 rounded-2xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">Tổng Sách đã NFT</div>
+            <div className="text-[11px] text-sky-100/80">{isEn ? 'Total Minted Books' : 'Tổng Sách đã NFT'}</div>
             <div className="text-xl font-black tabular-nums text-amber-300">{bookNfts.length}</div>
           </div>
           <div className="p-3 rounded-2xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">Xác thực On-Chain</div>
+            <div className="text-[11px] text-sky-100/80">{isEn ? 'Verified On-Chain' : 'Xác thực On-Chain'}</div>
             <div className="text-xl font-black tabular-nums text-emerald-300">{onChainCount}</div>
           </div>
           <div className="p-3 rounded-2xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">Nhà Sưu tầm Độc bản</div>
+            <div className="text-[11px] text-sky-100/80">{isEn ? 'Unique Collectors' : 'Nhà Sưu tầm Độc bản'}</div>
             <div className="text-xl font-black tabular-nums text-white">{uniqueOwnersCount}</div>
           </div>
           <div className="p-3 rounded-2xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">Chủ đề có Sách NFT</div>
+            <div className="text-[11px] text-sky-100/80">{isEn ? 'Active Topics' : 'Chủ đề có Sách NFT'}</div>
             <div className="text-xl font-black tabular-nums text-sky-200">{categoriesWithCounts.length}</div>
           </div>
         </div>

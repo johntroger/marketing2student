@@ -15,6 +15,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useSEO } from '../utils/useSEO';
+import { useTranslation } from '../i18n';
 import {
   callUserAI,
   clearUserAIConfig,
@@ -32,10 +33,14 @@ type LabTab = 'copilot' | 'review';
 type ReviewMode = 'imc_plan' | 'thesis' | 'prompt_copy';
 
 export const AILabPage: React.FC = () => {
+  const { isEn } = useTranslation();
   useSEO({
-    title: 'Trợ lý AI Cá nhân (BYOK) & Chấm Đồ án Marketing | Marketing2Student',
-    description:
-      'Kết nối API Key cá nhân (Gemini miễn phí, OpenAI, OpenRouter) ngay trên trình duyệt để hỏi đáp kho tri thức Marketing2Student và nhận xét Đồ án / Khóa luận.',
+    title: isEn
+      ? 'Personal AI Copilot (BYOK) & Marketing Project Reviewer | Marketing2Student'
+      : 'Trợ lý AI Cá nhân (BYOK) & Chấm Đồ án Marketing | Marketing2Student',
+    description: isEn
+      ? 'Connect your personal API Key (free Gemini, OpenAI, OpenRouter) directly in your browser to query Marketing2Student knowledge and review IMC Plans / Theses.'
+      : 'Kết nối API Key cá nhân (Gemini miễn phí, OpenAI, OpenRouter) ngay trên trình duyệt để hỏi đáp kho tri thức Marketing2Student và nhận xét Đồ án / Khóa luận.',
     canonicalUrl: 'https://marketing2student.com/ai-lab',
   });
 
@@ -157,13 +162,17 @@ export const AILabPage: React.FC = () => {
         <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-6 space-y-2">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-200 text-xs font-bold">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Trợ lý AI Cá nhân (BYOK) • 100% Riêng tư</span>
+            <span>{isEn ? 'Personal AI Copilot (BYOK) • 100% Browser-Local' : 'Trợ lý AI Cá nhân (BYOK) • 100% Riêng tư'}</span>
           </span>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-ink-900">
-            AI Lab: Hỏi đáp Kho Tri thức & Chấm Đồ án Marketing
+            {isEn
+              ? 'AI Lab: Knowledge Copilot & Marketing Project Reviewer'
+              : 'AI Lab: Hỏi đáp Kho Tri thức & Chấm Đồ án Marketing'}
           </h1>
           <p className="text-xs sm:text-sm text-ink-600 max-w-3xl">
-            Dán API Key miễn phí từ Google Gemini (hoặc OpenAI / OpenRouter) một lần. Key được giữ 100% trên trình duyệt của bạn, không gửi qua máy chủ trung gian.
+            {isEn
+              ? 'Paste your free Google Gemini (or OpenAI / OpenRouter) API Key once. Your key stays 100% in your local browser and is never transmitted through intermediary servers.'
+              : 'Dán API Key miễn phí từ Google Gemini (hoặc OpenAI / OpenRouter) một lần. Key được giữ 100% trên trình duyệt của bạn, không gửi qua máy chủ trung gian.'}
           </p>
         </div>
 
@@ -173,7 +182,7 @@ export const AILabPage: React.FC = () => {
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 font-extrabold text-sm text-ink-900">
                 <KeyRound className="w-4 h-4 text-brand-600" />
-                <span>Kết nối AI trong 30 giây</span>
+                <span>{isEn ? 'Connect AI in 30 seconds' : 'Kết nối AI trong 30 giây'}</span>
               </div>
               <a
                 href="https://aistudio.google.com/apikey"
@@ -181,13 +190,15 @@ export const AILabPage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-600 hover:underline"
               >
-                <span>Lấy Gemini Key miễn phí</span>
+                <span>{isEn ? 'Get free Gemini Key' : 'Lấy Gemini Key miễn phí'}</span>
                 <ExternalLink className="w-3 h-3" />
               </a>
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-ink-600">1. Chọn nền tảng AI</label>
+              <label className="text-xs font-semibold text-ink-600">
+                {isEn ? '1. Select AI Provider' : '1. Chọn nền tảng AI'}
+              </label>
               <div className="grid grid-cols-3 gap-2">
                 {(['gemini', 'openai', 'openrouter'] as AIProvider[]).map((pv) => (
                   <button
@@ -208,12 +219,12 @@ export const AILabPage: React.FC = () => {
 
             <div className="space-y-1.5">
               <label htmlFor="m2s-ai-key" className="text-xs font-semibold text-ink-600">
-                2. Dán mã API Key của bạn
+                {isEn ? '2. Paste your API Key' : '2. Dán mã API Key của bạn'}
               </label>
               <input
                 id="m2s-ai-key"
                 type="password"
-                placeholder="Dán AIza... hoặc sk-... vào đây"
+                placeholder={isEn ? 'Paste AIza... or sk-... here' : 'Dán AIza... hoặc sk-... vào đây'}
                 value={config.apiKey}
                 onChange={(e) => setConfig({ ...config, apiKey: e.target.value })}
                 className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-mono"
@@ -225,7 +236,7 @@ export const AILabPage: React.FC = () => {
               onClick={() => setShowAdvanced((v) => !v)}
               className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-500 hover:text-ink-900"
             >
-              <span>Tùy chọn nâng cao (Model & Lưu trữ)</span>
+              <span>{isEn ? 'Advanced options (Model & Storage)' : 'Tùy chọn nâng cao (Model & Lưu trữ)'}</span>
               <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showAdvanced ? 'rotate-180' : ''}`} />
             </button>
 
@@ -241,7 +252,9 @@ export const AILabPage: React.FC = () => {
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-ink-600">Chế độ lưu Key</label>
+                  <label className="text-[11px] font-bold text-ink-600">
+                    {isEn ? 'Storage Mode' : 'Chế độ lưu Key'}
+                  </label>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
@@ -250,7 +263,7 @@ export const AILabPage: React.FC = () => {
                         config.storageMode === 'local' ? 'border-brand-600 bg-brand-50 text-brand-700' : 'border-slate-200 bg-white'
                       }`}
                     >
-                      Nhớ trên máy
+                      {isEn ? 'Remember locally' : 'Nhớ trên máy'}
                     </button>
                     <button
                       type="button"
@@ -259,7 +272,7 @@ export const AILabPage: React.FC = () => {
                         config.storageMode === 'session' ? 'border-brand-600 bg-brand-50 text-brand-700' : 'border-slate-200 bg-white'
                       }`}
                     >
-                      Chỉ phiên này
+                      {isEn ? 'Session only' : 'Chỉ phiên này'}
                     </button>
                   </div>
                 </div>
@@ -272,7 +285,7 @@ export const AILabPage: React.FC = () => {
                 onClick={handleSave}
                 className="flex-1 py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold"
               >
-                Lưu Key
+                {isEn ? 'Save Key' : 'Lưu Key'}
               </button>
               <button
                 type="button"
@@ -280,13 +293,13 @@ export const AILabPage: React.FC = () => {
                 onClick={handleTest}
                 className="flex-1 py-2 px-3 rounded-xl border border-slate-300 hover:border-brand-600 text-xs font-bold"
               >
-                {testing ? 'Đang thử...' : 'Kiểm tra Key'}
+                {testing ? (isEn ? 'Testing...' : 'Đang thử...') : isEn ? 'Test Key' : 'Kiểm tra Key'}
               </button>
               <button
                 type="button"
                 onClick={handleClear}
                 className="p-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50"
-                title="Xóa Key"
+                title={isEn ? 'Clear Key' : 'Xóa Key'}
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -305,7 +318,11 @@ export const AILabPage: React.FC = () => {
 
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-ink-600 flex items-start gap-2">
               <Shield className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" />
-              <span>Mã khóa gọi trực tiếp từ trình duyệt của bạn tới Google/OpenAI, bảo mật tuyệt đối.</span>
+              <span>
+                {isEn
+                  ? 'Requests are sent directly from your browser to Google/OpenAI with zero intermediary storage.'
+                  : 'Mã khóa gọi trực tiếp từ trình duyệt của bạn tới Google/OpenAI, bảo mật tuyệt đối.'}
+              </span>
             </div>
           </section>
 
@@ -324,7 +341,7 @@ export const AILabPage: React.FC = () => {
                 }`}
               >
                 <BookOpen className="w-4 h-4" />
-                <span>Hỏi đáp Kho Tri thức & Công cụ</span>
+                <span>{isEn ? 'Knowledge & Tool Copilot' : 'Hỏi đáp Kho Tri thức & Công cụ'}</span>
               </button>
               <button
                 type="button"
@@ -338,21 +355,27 @@ export const AILabPage: React.FC = () => {
                 }`}
               >
                 <GraduationCap className="w-4 h-4" />
-                <span>Chấm Kế hoạch IMC / Khóa luận</span>
+                <span>{isEn ? 'IMC Plan / Thesis Reviewer' : 'Chấm Kế hoạch IMC / Khóa luận'}</span>
               </button>
             </div>
 
             {activeTab === 'copilot' ? (
               <form onSubmit={handleAskCopilot} className="space-y-3">
                 <label className="text-xs font-bold text-ink-800 block">
-                  Đặt câu hỏi về Chiến lược Marketing, SEO, GA4 hoặc chọn Công cụ cho đồ án:
+                  {isEn
+                    ? 'Ask about Marketing Strategy, SEO, GA4, or selecting tools for your project:'
+                    : 'Đặt câu hỏi về Chiến lược Marketing, SEO, GA4 hoặc chọn Công cụ cho đồ án:'}
                 </label>
                 <div className="flex gap-2">
                   <input
                     type="text"
                     value={question}
                     onChange={(e) => setQuestion(e.target.value)}
-                    placeholder="Ví dụ: Làm đồ án SEO web mới lập không có kinh phí thì dùng bộ công cụ nào?"
+                    placeholder={
+                      isEn
+                        ? 'Example: Which $0 SEO & analytics stack should I use for a new student project site?'
+                        : 'Ví dụ: Làm đồ án SEO web mới lập không có kinh phí thì dùng bộ công cụ nào?'
+                    }
                     className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm"
                   />
                   <button
@@ -361,7 +384,7 @@ export const AILabPage: React.FC = () => {
                     className="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0 disabled:opacity-50"
                   >
                     {loadingAi ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-                    <span>Hỏi AI</span>
+                    <span>{isEn ? 'Ask AI' : 'Hỏi AI'}</span>
                   </button>
                 </div>
               </form>
@@ -370,9 +393,9 @@ export const AILabPage: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   {(
                     [
-                      { id: 'imc_plan', label: 'Kế hoạch IMC / Digital Plan' },
-                      { id: 'thesis', label: 'Khóa luận / Nghiên cứu' },
-                      { id: 'prompt_copy', label: 'Tối ưu Prompt / Ad Copy' },
+                      { id: 'imc_plan', label: isEn ? 'IMC / Digital Plan' : 'Kế hoạch IMC / Digital Plan' },
+                      { id: 'thesis', label: isEn ? 'Thesis / Research Proposal' : 'Khóa luận / Nghiên cứu' },
+                      { id: 'prompt_copy', label: isEn ? 'Prompt / Ad Copy Polish' : 'Tối ưu Prompt / Ad Copy' },
                     ] as const
                   ).map((m) => (
                     <button
@@ -391,7 +414,11 @@ export const AILabPage: React.FC = () => {
                   rows={7}
                   value={draftText}
                   onChange={(e) => setDraftText(e.target.value)}
-                  placeholder="Dán đoạn tóm tắt Kế hoạch Marketing, Đề cương khóa luận hoặc Prompt bạn muốn AI nhận xét theo chuẩn giảng viên..."
+                  placeholder={
+                    isEn
+                      ? 'Paste your Marketing Plan summary, thesis outline, or prompt for structured instructor-style feedback...'
+                      : 'Dán đoạn tóm tắt Kế hoạch Marketing, Đề cương khóa luận hoặc Prompt bạn muốn AI nhận xét theo chuẩn giảng viên...'
+                  }
                   className="w-full p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm"
                 />
                 <button
@@ -400,7 +427,7 @@ export const AILabPage: React.FC = () => {
                   className="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold inline-flex items-center gap-2 disabled:opacity-50"
                 >
                   {loadingAi ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-                  <span>Chấm & Góp ý chi tiết</span>
+                  <span>{isEn ? 'Review & Critique Draft' : 'Chấm & Góp ý chi tiết'}</span>
                 </button>
               </form>
             )}

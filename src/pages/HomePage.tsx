@@ -13,6 +13,12 @@ import {
   handleBookCoverError,
   resolveBookCover,
 } from '../services/booksCatalogService';
+import {
+  useTranslation,
+  localizeCategory,
+  localizeToolCategory,
+  localizeBook,
+} from '../i18n';
 import { 
   ShieldCheck, 
   ChevronRight, 
@@ -52,8 +58,8 @@ import {
 } from 'lucide-react';
 
 export const HomePage: React.FC = () => {
+  const { lang, isEn } = useTranslation();
   const publishedArticles = sortArticles(getPublishedArticles(articles), 'latest');
-  // Featured subsets
   const featuredTools = marketingTools.filter((t) => t.featured).slice(0, 8);
   const featuredAiTools = aiTools.filter((t) => t.featured).slice(0, 8);
   const aiMarketingArticles = publishedArticles.filter((a) => a.categorySlug === 'ai-marketing').slice(0, 6);
@@ -61,22 +67,34 @@ export const HomePage: React.FC = () => {
   const [discoverLimit, setDiscoverLimit] = useState(18);
   const discoverArticles = publishedArticles.slice(0, discoverLimit);
   const allMarketingBooks = getMarketingBooks();
-  const featuredMarketingBooks = allMarketingBooks.filter((b) => b.cover_image).slice(0, 6);
+  const featuredMarketingBooks = allMarketingBooks
+    .filter((b) => b.cover_image)
+    .slice(0, 6)
+    .map((b) => localizeBook(b, lang));
 
-  // SEO & Schema for HomePage
+  const localizedToolCategories = isEn ? toolCategories.map((tc) => localizeToolCategory(tc, lang)) : toolCategories;
+  const localizedAiToolCategories = isEn ? aiToolCategories.map((ac) => localizeToolCategory(ac, lang)) : aiToolCategories;
+  const localizedBlogCategories = isEn ? categories.map((c) => localizeCategory(c, lang)) : categories;
+
   useSEO({
-    title: 'Marketing2Student — Sàn Công Cụ Marketing & Thư Viện Thực Chiến',
-    description: `Tổng hợp ${marketingTools.length}+ công cụ Digital Marketing, AI cho Marketing và ${articles.length} bài phân tích chuyên sâu chuẩn học thuật EEAT do ThS. Trần Thanh Tùng biên tập.`,
+    title: isEn
+      ? 'Marketing2Student — Marketing Tools Hub & Applied Research Library'
+      : 'Marketing2Student — Sàn Công Cụ Marketing & Thư Viện Thực Chiến',
+    description: isEn
+      ? `Curated directory of ${marketingTools.length}+ Digital Marketing tools, ${aiTools.length}+ AI tools, and ${articles.length} EEAT-verified marketing articles edited by Tung Tran, MBA.`
+      : `Tổng hợp ${marketingTools.length}+ công cụ Digital Marketing, AI cho Marketing và ${articles.length} bài phân tích chuyên sâu chuẩn học thuật EEAT do ThS. Trần Thanh Tùng biên tập.`,
     canonicalUrl: 'https://marketing2student.com/',
     ogImage: 'https://marketing2student.com/og-cover.png',
-    keywords: ['marketing2student', 'công cụ marketing', 'AI marketing', 'ThS Trần Thanh Tùng', 'digital marketing', 'đo lường marketing', 'vneconomics'],
+    keywords: ['marketing2student', 'marketing tools', 'AI marketing', 'Tung Tran MBA', 'digital marketing', 'marketing analytics', 'vneconomics'],
     jsonLdSchemas: [
       {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
         'name': 'Marketing2Student',
         'url': 'https://marketing2student.com/',
-        'description': 'Thư viện kiến thức Marketing thực chiến và Phòng Lab dự án sinh viên',
+        'description': isEn
+          ? 'Applied Marketing Knowledge Library & Student Martech/AI Sandbox'
+          : 'Thư viện kiến thức Marketing thực chiến và Phòng Lab dự án sinh viên',
         'potentialAction': {
           '@type': 'SearchAction',
           'target': 'https://marketing2student.com/blog?q={search_term_string}',
@@ -86,11 +104,11 @@ export const HomePage: React.FC = () => {
       {
         '@context': 'https://schema.org',
         '@type': 'Person',
-        'name': 'ThS. Trần Thanh Tùng',
-        'jobTitle': 'Giảng viên Marketing',
+        'name': isEn ? 'Tung Tran, MBA' : 'ThS. Trần Thanh Tùng',
+        'jobTitle': isEn ? 'Marketing Lecturer' : 'Giảng viên Marketing',
         'affiliation': {
           '@type': 'CollegeOrUniversity',
-          'name': 'Trường Đại học Nguyễn Tất Thành (NTTU)'
+          'name': 'Nguyen Tat Thanh University (NTTU)'
         },
         'url': 'https://marketing2student.com/gioi-thieu',
         'sameAs': [
@@ -104,14 +122,14 @@ export const HomePage: React.FC = () => {
   });
 
   const quickShortcuts = [
-    { label: 'Sách Marketing', icon: <BookOpen className="w-5 h-5 text-amber-600" />, link: '/thu-vien-sach', external: false },
-    { label: 'Tủ Sách NFT 1/1', icon: <Award className="w-5 h-5 text-brand-600" />, link: '/tu-sach-cong-cong', external: false },
-    { label: 'Tủ Sách Của Tôi', icon: <BookMarked className="w-5 h-5 text-emerald-600" />, link: '/tu-sach-cua-toi', external: false },
-    { label: 'Sàn Công Cụ', icon: <Wrench className="w-5 h-5 text-brand-600" />, link: '/cong-cu', external: false },
-    { label: 'Sàn AI Tools', icon: <Bot className="w-5 h-5 text-indigo-600" />, link: '/ai-tools', external: false },
-    { label: 'Đo Lường & GA4', icon: <BarChart3 className="w-5 h-5 text-teal-700" />, link: '/category/do-luong-marketing', external: false },
-    { label: 'Khóa Học YouTube', icon: <Youtube className="w-5 h-5 text-rose-600" />, link: 'https://www.youtube.com/watch?v=-FFQdJ3918M&list=PLKmW2URrf3HjXe1Xv5nUlyBtuPmyE8lSt', external: true },
-    { label: 'Về Giảng Viên', icon: <ShieldCheck className="w-5 h-5 text-emerald-600" />, link: '/gioi-thieu', external: false },
+    { label: isEn ? 'Book Library' : 'Sách Marketing', icon: <BookOpen className="w-5 h-5 text-amber-600" />, link: '/thu-vien-sach', external: false },
+    { label: isEn ? '1/1 NFT Shelf' : 'Tủ Sách NFT 1/1', icon: <Award className="w-5 h-5 text-brand-600" />, link: '/tu-sach-cong-cong', external: false },
+    { label: isEn ? 'My Bookshelf' : 'Tủ Sách Của Tôi', icon: <BookMarked className="w-5 h-5 text-emerald-600" />, link: '/tu-sach-cua-toi', external: false },
+    { label: isEn ? 'Martech Hub' : 'Sàn Công Cụ', icon: <Wrench className="w-5 h-5 text-brand-600" />, link: '/cong-cu', external: false },
+    { label: isEn ? 'AI Tools Hub' : 'Sàn AI Tools', icon: <Bot className="w-5 h-5 text-indigo-600" />, link: '/ai-tools', external: false },
+    { label: isEn ? 'Analytics & GA4' : 'Đo Lường & GA4', icon: <BarChart3 className="w-5 h-5 text-teal-700" />, link: '/category/do-luong-marketing', external: false },
+    { label: isEn ? 'YouTube Course' : 'Khóa Học YouTube', icon: <Youtube className="w-5 h-5 text-rose-600" />, link: 'https://www.youtube.com/watch?v=-FFQdJ3918M&list=PLKmW2URrf3HjXe1Xv5nUlyBtuPmyE8lSt', external: true },
+    { label: isEn ? 'About Lecturer' : 'Về Giảng Viên', icon: <ShieldCheck className="w-5 h-5 text-emerald-600" />, link: '/gioi-thieu', external: false },
   ];
 
   const ecosystemSites = [
@@ -119,8 +137,10 @@ export const HomePage: React.FC = () => {
       name: 'VNEconomics',
       domain: 'vneconomics.com',
       url: 'https://vneconomics.com/',
-      tag: 'Kinh tế số & AI',
-      description: 'Chuyên trang Kinh tế số, Tài sản số, Trí tuệ nhân tạo, Digital Marketing và nghiên cứu học thuật.',
+      tag: isEn ? 'Digital Economy & AI' : 'Kinh tế số & AI',
+      description: isEn
+        ? 'Research portal covering the Digital Economy, Digital Assets, Artificial Intelligence, Digital Marketing, and Academic Methodology.'
+        : 'Chuyên trang Kinh tế số, Tài sản số, Trí tuệ nhân tạo, Digital Marketing và nghiên cứu học thuật.',
       icon: <Globe className="w-4 h-4 text-brand-600" />,
       badgeClass: 'bg-brand-50 text-brand-700 border-brand-200',
     },
@@ -128,8 +148,10 @@ export const HomePage: React.FC = () => {
       name: 'VNEconomics Store',
       domain: 'store.vneconomics.com',
       url: 'https://store.vneconomics.com/',
-      tag: 'Kho tài nguyên số',
-      description: 'Thư viện công cụ số, AI tools, phần mềm mã nguồn mở tuyển chọn và giải pháp thực chiến.',
+      tag: isEn ? 'Digital Resource Hub' : 'Kho tài nguyên số',
+      description: isEn
+        ? 'Curated marketplace of digital workflows, AI agent skills, open-source software, and applied templates.'
+        : 'Thư viện công cụ số, AI tools, phần mềm mã nguồn mở tuyển chọn và giải pháp thực chiến.',
       icon: <Store className="w-4 h-4 text-indigo-600" />,
       badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
     },
@@ -137,8 +159,10 @@ export const HomePage: React.FC = () => {
       name: 'VNEconomics Testing',
       domain: 'staging-store.vneconomics.com',
       url: 'https://staging-store.vneconomics.com/',
-      tag: 'Khảo thí trực tuyến',
-      description: 'Hệ thống kiểm tra và đánh giá học phần trực tuyến tối ưu trên di động với 8 lớp bảo vệ.',
+      tag: isEn ? 'Online Assessment' : 'Khảo thí trực tuyến',
+      description: isEn
+        ? 'Mobile-first online examination and course competency assessment portal featuring 8-layer integrity protection.'
+        : 'Hệ thống kiểm tra và đánh giá học phần trực tuyến tối ưu trên di động với 8 lớp bảo vệ.',
       icon: <ClipboardCheck className="w-4 h-4 text-emerald-600" />,
       badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     },
@@ -146,8 +170,10 @@ export const HomePage: React.FC = () => {
       name: 'VNResearch Dictionary',
       domain: 'vnresearch-dictionary.vercel.app',
       url: 'https://vnresearch-dictionary.vercel.app/',
-      tag: 'Từ điển NCKH',
-      description: 'Từ điển thuật ngữ Phương pháp Nghiên cứu Khoa học song ngữ Anh - Việt, trích dẫn APA & chỉ số thực nghiệm.',
+      tag: isEn ? 'Research Lexicon' : 'Từ điển NCKH',
+      description: isEn
+        ? 'Bilingual English–Vietnamese dictionary of Research Methodology terms, APA citations, empirical metrics, and common pitfalls.'
+        : 'Từ điển thuật ngữ Phương pháp Nghiên cứu Khoa học song ngữ Anh - Việt, trích dẫn APA & chỉ số thực nghiệm.',
       icon: <BookMarked className="w-4 h-4 text-amber-600" />,
       badgeClass: 'bg-amber-50 text-amber-700 border-amber-200',
     },
@@ -155,8 +181,10 @@ export const HomePage: React.FC = () => {
       name: 'IELTS Practice Vietnamese',
       domain: 'ielts-practice-vietnamese.vercel.app',
       url: 'https://ielts-practice-vietnamese.vercel.app/',
-      tag: 'Luyện thi IELTS & AI',
-      description: 'Nền tảng luyện tập IELTS chuyên sâu cho người Việt tích hợp Multi-Model AI Engine.',
+      tag: isEn ? 'IELTS & AI Engine' : 'Luyện thi IELTS & AI',
+      description: isEn
+        ? 'Interactive IELTS preparation platform tailored for Vietnamese learners powered by a Multi-Model AI Engine.'
+        : 'Nền tảng luyện tập IELTS chuyên sâu cho người Việt tích hợp Multi-Model AI Engine.',
       icon: <Languages className="w-4 h-4 text-rose-600" />,
       badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
     },
@@ -164,8 +192,10 @@ export const HomePage: React.FC = () => {
       name: 'Yêu Trồng Cây',
       domain: 'yeutrongcay.com',
       url: 'https://yeutrongcay.com/',
-      tag: 'Cộng đồng xanh',
-      description: 'Nền tảng thực vật bản địa, cẩm nang làm vườn đô thị, lịch nông vụ và nông nghiệp tuần hoàn.',
+      tag: isEn ? 'Green Community' : 'Cộng đồng xanh',
+      description: isEn
+        ? 'Native Vietnamese flora encyclopedia, urban balcony gardening guides, seasonal calendars, and circular sustainability.'
+        : 'Nền tảng thực vật bản địa, cẩm nang làm vườn đô thị, lịch nông vụ và nông nghiệp tuần hoàn.',
       icon: <Sprout className="w-4 h-4 text-teal-600" />,
       badgeClass: 'bg-teal-50 text-teal-700 border-teal-200',
     },
@@ -201,19 +231,32 @@ export const HomePage: React.FC = () => {
       <section className="bg-white pb-6 shadow-xs border-b border-slate-200/80">
         <div className="w-full px-4 sm:px-6 lg:px-10 pt-4">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            {/* Big Main Banner (2 cols) - Deep Navy (#1C244B) to Royal Blue (#046BD2) */}
+            {/* Big Main Banner (2 cols) */}
             <div className="lg:col-span-2 relative rounded-xl overflow-hidden bg-gradient-to-br from-[#1c244b] via-[#172859] to-[#046bd2] text-white p-7 sm:p-10 flex flex-col justify-between min-h-[265px] border border-brand-900 shadow-soft">
               <div className="space-y-3">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-brand-100 text-xs font-semibold backdrop-blur-xs">
                   <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                  <span>Sàn Công Cụ Marketing & Thư Viện Thực Chiến</span>
+                  <span>
+                    {isEn ? 'Marketing Tools Hub & Applied Research Library' : 'Sàn Công Cụ Marketing & Thư Viện Thực Chiến'}
+                  </span>
                 </div>
                 <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-snug tracking-tight text-white">
-                  Chọn Đúng Công Cụ. <br />
-                  <span className="text-brand-100">Làm Chủ AI & Marketing Thực Chiến.</span>
+                  {isEn ? (
+                    <>
+                      Choose the Right Stack. <br />
+                      <span className="text-brand-100">Master AI & Evidence-Based Marketing.</span>
+                    </>
+                  ) : (
+                    <>
+                      Chọn Đúng Công Cụ. <br />
+                      <span className="text-brand-100">Làm Chủ AI & Marketing Thực Chiến.</span>
+                    </>
+                  )}
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-200 max-w-xl leading-relaxed">
-                  Hệ sinh thái {marketingTools.length}+ công cụ Martech & {aiTools.length}+ công cụ AI (ghi rõ bản miễn phí, ưu đãi .edu.vn & giới hạn) cùng {articles.length} bài phân tích chuẩn EEAT.
+                  {isEn
+                    ? `Explore ${marketingTools.length}+ Martech tools & ${aiTools.length}+ AI tools (documenting free tiers, .edu.vn student perks & limits) alongside ${articles.length} EEAT-verified articles.`
+                    : `Hệ sinh thái ${marketingTools.length}+ công cụ Martech & ${aiTools.length}+ công cụ AI (ghi rõ bản miễn phí, ưu đãi .edu.vn & giới hạn) cùng ${articles.length} bài phân tích chuẩn EEAT.`}
                 </p>
               </div>
 
@@ -223,57 +266,59 @@ export const HomePage: React.FC = () => {
                   className="px-4 py-2.5 rounded-lg bg-white text-ink-900 text-xs font-bold uppercase tracking-wider shadow-sm hover:bg-brand-50 transition-colors flex items-center gap-1.5"
                 >
                   <Wrench className="w-4 h-4 text-brand-600" />
-                  <span>Sàn Công Cụ ({marketingTools.length}+)</span>
+                  <span>{isEn ? `Martech Hub (${marketingTools.length}+)` : `Sàn Công Cụ (${marketingTools.length}+)`}</span>
                 </Link>
                 <Link
                   to="/ai-tools"
                   className="px-4 py-2.5 rounded-lg bg-amber-300 hover:bg-amber-200 text-ink-900 text-xs font-extrabold uppercase tracking-wider shadow-sm transition-colors flex items-center gap-1.5"
                 >
                   <Bot className="w-4 h-4 text-ink-900" />
-                  <span>Sàn AI Tools ({aiTools.length}+)</span>
+                  <span>{isEn ? `AI Tools (${aiTools.length}+)` : `Sàn AI Tools (${aiTools.length}+)`}</span>
                 </Link>
                 <Link
                   to="/thu-vien-sach"
                   className="px-4 py-2.5 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-ink-900 text-xs font-extrabold uppercase tracking-wider shadow-sm transition-colors flex items-center gap-1.5"
                 >
                   <BookOpen className="w-4 h-4 text-ink-900" />
-                  <span>Sách Marketing ({allMarketingBooks.length}+)</span>
+                  <span>{isEn ? `Books (${allMarketingBooks.length}+)` : `Sách Marketing (${allMarketingBooks.length}+)`}</span>
                 </Link>
                 <Link
                   to="/blog"
                   className="px-4 py-2.5 rounded-lg bg-brand-900/60 text-white text-xs font-semibold border border-white/25 hover:bg-brand-900/80 transition-colors flex items-center gap-1.5"
                 >
                   <FileText className="w-4 h-4 text-brand-100" />
-                  <span>{articles.length} Bài Viết</span>
+                  <span>{isEn ? `${articles.length} Articles` : `${articles.length} Bài Viết`}</span>
                 </Link>
               </div>
             </div>
 
-            {/* 2 Mini Side Cards (1 col): Lecturer Profile & External Quiz/Course Portal */}
+            {/* 2 Mini Side Cards (1 col) */}
             <div className="grid grid-rows-2 gap-3">
-              {/* Card 1: Giới thiệu về Admin - ThS. Trần Thanh Tùng */}
+              {/* Card 1: Lecturer */}
               <div className="bg-brand-50/70 border border-brand-200 rounded-xl p-5 text-ink-900 flex flex-col justify-between shadow-2xs hover:border-brand-400 transition-colors">
                 <div className="flex items-start gap-3.5">
                   <img
                     src="/logo.jpg"
-                    alt="ThS. Trần Thanh Tùng"
+                    alt="Tung Tran, MBA"
                     className="w-12 h-12 rounded-xl object-cover border-2 border-white shadow-xs shrink-0"
                   />
                   <div>
                     <span className="text-[10px] uppercase font-bold tracking-wider bg-brand-600 text-white px-2 py-0.5 rounded">
-                      GIẢNG VIÊN HƯỚNG DẪN
+                      {isEn ? 'FACULTY ADVISOR' : 'GIẢNG VIÊN HƯỚNG DẪN'}
                     </span>
                     <h3 className="text-sm sm:text-base font-extrabold text-ink-900 mt-1.5">
-                      ThS. Trần Thanh Tùng (MBA)
+                      {isEn ? 'Tung Tran, MBA' : 'ThS. Trần Thanh Tùng (MBA)'}
                     </h3>
                     <p className="text-xs text-ink-700 mt-0.5 leading-snug">
-                      Giảng viên Marketing tại Đại học Nguyễn Tất Thành (NTTU) • Sáng lập hệ sinh thái VNEconomics.
+                      {isEn
+                        ? 'Marketing Lecturer at Nguyen Tat Thanh University (NTTU) • Founder of the VNEconomics Ecosystem.'
+                        : 'Giảng viên Marketing tại Đại học Nguyễn Tất Thành (NTTU) • Sáng lập hệ sinh thái VNEconomics.'}
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center justify-between pt-2 border-t border-brand-200/60 mt-2">
                   <Link to="/gioi-thieu" className="text-xs font-bold flex items-center gap-1 text-brand-600 hover:underline">
-                    <span>Hồ sơ giảng viên & phương pháp</span>
+                    <span>{isEn ? 'Lecturer profile & EEAT methodology' : 'Hồ sơ giảng viên & phương pháp'}</span>
                     <ChevronRight className="w-3.5 h-3.5" />
                   </Link>
                   <a
@@ -288,17 +333,19 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Card 2: Kiểm tra kiến thức & Nghiên cứu VNEconomics */}
+              {/* Card 2: Assessments & Research */}
               <div className="bg-slate-50 border border-slate-200/90 rounded-xl p-5 text-ink-900 flex flex-col justify-between shadow-2xs hover:border-brand-300 transition-colors">
                 <div>
                   <span className="text-[10px] uppercase font-bold tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded">
-                    TRẮC NGHIỆM & NGHIÊN CỨU
+                    {isEn ? 'ASSESSMENTS & RESEARCH' : 'TRẮC NGHIỆM & NGHIÊN CỨU'}
                   </span>
                   <h3 className="text-sm sm:text-base font-bold text-ink-900 mt-2">
-                    Đánh Giá Năng Lực Digital Marketing
+                    {isEn ? 'Digital Marketing Competency Check' : 'Đánh Giá Năng Lực Digital Marketing'}
                   </h3>
                   <p className="text-xs text-ink-600 mt-0.5">
-                    Hệ thống bài thi trắc nghiệm Digital Marketing, E-Marcomme và chuyên khảo trên VNEconomics.com.
+                    {isEn
+                      ? 'Diagnostic exams on Digital Marketing, E-Marcomme, and research monographs hosted on VNEconomics.com.'
+                      : 'Hệ thống bài thi trắc nghiệm Digital Marketing, E-Marcomme và chuyên khảo trên VNEconomics.com.'}
                   </p>
                 </div>
                 <div className="flex items-center gap-4 pt-2">
@@ -308,7 +355,7 @@ export const HomePage: React.FC = () => {
                     rel="noopener noreferrer"
                     className="text-xs font-bold flex items-center gap-1 text-brand-600 hover:underline"
                   >
-                    <span>Làm bài kiểm tra ngay</span>
+                    <span>{isEn ? 'Take assessment' : 'Làm bài kiểm tra ngay'}</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                   <a
@@ -317,7 +364,7 @@ export const HomePage: React.FC = () => {
                     rel="noopener noreferrer"
                     className="text-xs font-semibold flex items-center gap-1 text-ink-700 hover:text-brand-600"
                   >
-                    <span>Đọc bài nghiên cứu</span>
+                    <span>{isEn ? 'Read research' : 'Đọc bài nghiên cứu'}</span>
                     <ChevronRight className="w-3.5 h-3.5" />
                   </a>
                 </div>
@@ -363,20 +410,24 @@ export const HomePage: React.FC = () => {
       </section>
 
       <div className="w-full px-4 sm:px-6 lg:px-10 space-y-6 pt-6">
-        {/* 1B. "THƯ VIỆN SÁCH MARKETING & TỦ SÁCH NFT 1/1" Showcase Section */}
+        {/* 1B. Book Library Showcase */}
         <section className="bg-white rounded-xl shadow-soft border border-slate-200 p-5 sm:p-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 mb-5 gap-3">
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[10px] font-black uppercase tracking-wider text-ink-900 bg-amber-300 px-2.5 py-0.5 rounded">
-                  THƯ VIỆN SÁCH & NFT 1/1
+                  {isEn ? 'BOOK LIBRARY & 1/1 NFT' : 'THƯ VIỆN SÁCH & NFT 1/1'}
                 </span>
                 <h2 className="text-lg sm:text-xl font-extrabold text-ink-900 tracking-tight">
-                  Thư Viện Sách Marketing Thực Chiến ({allMarketingBooks.length}+ Đầu Sách 0đ)
+                  {isEn
+                    ? `Essential Marketing Book Library (${allMarketingBooks.length}+ Zero-Cost Titles)`
+                    : `Thư Viện Sách Marketing Thực Chiến (${allMarketingBooks.length}+ Đầu Sách 0đ)`}
                 </h2>
               </div>
               <p className="text-xs text-ink-500 mt-1">
-                Mở khóa hồ sơ sách bằng VNE Points, lưu Tủ sách Cá nhân ghi chú đọc sâu và đúc Chứng nhận NFT Độc bản 1-of-1 trên Testnet.
+                {isEn
+                  ? 'Unlock book dossiers with VNE Points, log reading notes on your Personal Shelf, and mint 1-of-1 Testnet NFT Editions.'
+                  : 'Mở khóa hồ sơ sách bằng VNE Points, lưu Tủ sách Cá nhân ghi chú đọc sâu và đúc Chứng nhận NFT Độc bản 1-of-1 trên Testnet.'}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -385,20 +436,20 @@ export const HomePage: React.FC = () => {
                 className="inline-flex items-center gap-1 text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 px-3 py-1.5 rounded-lg border border-amber-200 transition-colors"
               >
                 <Award className="w-3.5 h-3.5 text-amber-600" />
-                <span>Tủ sách Công cộng NFT</span>
+                <span>{isEn ? 'Public NFT Shelf' : 'Tủ sách Công cộng NFT'}</span>
               </Link>
               <Link
                 to="/tu-sach-cua-toi"
                 className="inline-flex items-center gap-1 text-xs font-bold text-ink-800 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors"
               >
                 <BookMarked className="w-3.5 h-3.5 text-brand-600" />
-                <span>Tủ sách của tôi</span>
+                <span>{isEn ? 'My Bookshelf' : 'Tủ sách của tôi'}</span>
               </Link>
               <Link
                 to="/thu-vien-sach"
                 className="inline-flex items-center gap-1 text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 px-3.5 py-1.5 rounded-lg transition-colors"
               >
-                <span>Xem cả {allMarketingBooks.length} cuốn</span>
+                <span>{isEn ? `Browse all ${allMarketingBooks.length} books` : `Xem cả ${allMarketingBooks.length} cuốn`}</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -427,7 +478,7 @@ export const HomePage: React.FC = () => {
                         }
                       />
                       <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-brand-600 text-white text-[9px] font-extrabold">
-                        {book.points_cost === 0 ? '0đ Mở' : `${book.points_cost} VNE`}
+                        {book.points_cost === 0 ? (isEn ? 'Free' : '0đ Mở') : `${book.points_cost} VNE`}
                       </span>
                     </div>
                     <h3 className="text-xs font-extrabold text-ink-900 group-hover:text-brand-600 line-clamp-2 leading-snug">
@@ -441,20 +492,24 @@ export const HomePage: React.FC = () => {
           </div>
         </section>
 
-        {/* 2. "SÀN CÔNG CỤ MARKETING & AI CHO SINH VIÊN" Section */}
+        {/* 2. Martech Hub Section */}
         <section className="bg-white rounded-xl shadow-soft border border-slate-200 p-5 sm:p-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 mb-5 gap-3">
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-[10px] font-black uppercase tracking-wider text-white bg-brand-600 px-2.5 py-0.5 rounded">
-                  SÀN CÔNG CỤ MARKETING
+                  {isEn ? 'MARTECH DIRECTORY' : 'SÀN CÔNG CỤ MARKETING'}
                 </span>
                 <span className="text-xs text-ink-500 font-medium">
-                  • Tuyển chọn & thẩm định riêng cho Sinh viên Marketing
+                  {isEn
+                    ? '• Curated & verified specifically for Marketing students & practitioners'
+                    : '• Tuyển chọn & thẩm định riêng cho Sinh viên Marketing'}
                 </span>
               </div>
               <h2 className="text-base sm:text-lg font-extrabold text-ink-900 mt-1">
-                Công Cụ Digital Marketing & AI Khuyên Dùng ({marketingTools.length}+ Tools)
+                {isEn
+                  ? `Recommended Digital Marketing & Analytics Stack (${marketingTools.length}+ Tools)`
+                  : `Công Cụ Digital Marketing & AI Khuyên Dùng (${marketingTools.length}+ Tools)`}
               </h2>
             </div>
 
@@ -462,14 +517,13 @@ export const HomePage: React.FC = () => {
               to="/cong-cu"
               className="text-xs text-brand-600 font-bold hover:underline flex items-center self-start sm:self-auto"
             >
-              <span>Xem Toàn Bộ Sàn Công Cụ</span>
+              <span>{isEn ? 'Explore Full Martech Hub' : 'Xem Toàn Bộ Sàn Công Cụ'}</span>
               <ChevronRight className="w-4 h-4" />
             </Link>
           </div>
 
-          {/* Tool Categories Quick Pills (11 Martech + 1 AI Hub Portal = 12) */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 mb-5">
-            {toolCategories.map((tc) => (
+            {localizedToolCategories.map((tc) => (
               <Link
                 key={tc.id}
                 to={`/cong-cu?cat=${tc.slug}`}
@@ -492,7 +546,7 @@ export const HomePage: React.FC = () => {
                   <Bot className="w-3.5 h-3.5" />
                 </div>
                 <span className="text-[11px] font-extrabold text-white truncate">
-                  Sàn AI Tools ({aiTools.length}+)
+                  {isEn ? `AI Tools Hub (${aiTools.length}+)` : `Sàn AI Tools (${aiTools.length}+)`}
                 </span>
               </div>
               <ChevronRight className="w-3.5 h-3.5 text-amber-300 shrink-0" />
@@ -506,21 +560,25 @@ export const HomePage: React.FC = () => {
           </div>
         </section>
 
-        {/* 2B. "SÀN AI TOOLS CHO SINH VIÊN & NGHIÊN CỨU" Section */}
+        {/* 2B. AI Tools Hub Section */}
         <section className="bg-white rounded-xl shadow-soft border border-slate-200 p-5 sm:p-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 mb-5 gap-3">
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-[10px] font-black uppercase tracking-wider text-white bg-ink-900 px-2.5 py-0.5 rounded flex items-center gap-1">
                   <Bot className="w-3 h-3 text-amber-300" />
-                  <span>SÀN AI TOOLS</span>
+                  <span>{isEn ? 'AI TOOLS HUB' : 'SÀN AI TOOLS'}</span>
                 </span>
                 <span className="text-xs text-ink-500 font-medium">
-                  • Hệ sinh thái AI cho Học tập, NCKH, Thiết kế, Video & Vibe Coding
+                  {isEn
+                    ? '• AI Stack for Study, Academic Research, Design, Video & Vibe Coding'
+                    : '• Hệ sinh thái AI cho Học tập, NCKH, Thiết kế, Video & Vibe Coding'}
                 </span>
               </div>
               <h2 className="text-base sm:text-lg font-extrabold text-ink-900 mt-1">
-                Công Cụ Trí Tuệ Nhân Tạo Tuyển Chọn ({aiTools.length}+ AI Tools)
+                {isEn
+                  ? `Curated Artificial Intelligence Directory (${aiTools.length}+ AI Tools)`
+                  : `Công Cụ Trí Tuệ Nhân Tạo Tuyển Chọn (${aiTools.length}+ AI Tools)`}
               </h2>
             </div>
 
@@ -528,14 +586,13 @@ export const HomePage: React.FC = () => {
               to="/ai-tools"
               className="text-xs text-brand-600 font-bold hover:underline flex items-center self-start sm:self-auto"
             >
-              <span>Mở Toàn Bộ Sàn AI Tools</span>
+              <span>{isEn ? 'Open Full AI Tools Hub' : 'Mở Toàn Bộ Sàn AI Tools'}</span>
               <ChevronRight className="w-4 h-4" />
             </Link>
           </div>
 
-          {/* 9 AI Categories Grid (3x3) */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-5">
-            {aiToolCategories.map((ac) => (
+            {localizedAiToolCategories.map((ac) => (
               <Link
                 key={ac.id}
                 to={`/ai-tools?cat=${ac.slug}`}
@@ -558,20 +615,26 @@ export const HomePage: React.FC = () => {
           </div>
         </section>
 
-        {/* 3. "CHUYÊN MỤC KIẾN THỨC" Category Grid (10 Categories) */}
+        {/* 3. Knowledge Categories Grid */}
         <section className="bg-white rounded-xl shadow-soft border border-slate-200 p-5">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
             <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-ink-900">
-              CHUYÊN MỤC KIẾN THỨC MARKETING ({categories.length})
+              {isEn
+                ? `MARKETING KNOWLEDGE PILLARS (${localizedBlogCategories.length})`
+                : `CHUYÊN MỤC KIẾN THỨC MARKETING (${localizedBlogCategories.length})`}
             </h2>
             <Link to="/blog" className="text-xs text-brand-600 font-bold hover:underline flex items-center">
-              <span>Xem Toàn Bộ {publishedArticles.length} Bài Viết</span>
+              <span>
+                {isEn
+                  ? `View All ${publishedArticles.length} Articles`
+                  : `Xem Toàn Bộ ${publishedArticles.length} Bài Viết`}
+              </span>
               <ChevronRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-            {categories.map((c) => {
+            {localizedBlogCategories.map((c) => {
               const count = publishedArticles.filter((a) => a.categorySlug === c.slug).length;
               return (
                 <Link
@@ -585,7 +648,7 @@ export const HomePage: React.FC = () => {
                         {categoryIconMap[c.iconName] || <Layers className="w-4 h-4" />}
                       </div>
                       <span className="text-[11px] font-bold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">
-                        {count} bài
+                        {isEn ? `${count} posts` : `${count} bài`}
                       </span>
                     </div>
                     <h3 className="text-xs font-bold text-ink-900 group-hover:text-brand-600 transition-colors line-clamp-1">
@@ -596,7 +659,7 @@ export const HomePage: React.FC = () => {
                     </p>
                   </div>
                   <span className="text-[10px] text-brand-600 mt-3 font-semibold flex items-center gap-1">
-                    <span>Khám phá chuyên mục</span>
+                    <span>{isEn ? 'Explore topic' : 'Khám phá chuyên mục'}</span>
                     <ChevronRight className="w-3 h-3" />
                   </span>
                 </Link>
@@ -605,20 +668,22 @@ export const HomePage: React.FC = () => {
           </div>
         </section>
 
-        {/* 4. "TIÊU ĐIỂM AI MARKETING & ĐO LƯỜNG 2026" Section */}
+        {/* 4. AI Marketing Spotlight */}
         <section className="bg-white rounded-xl shadow-soft border border-slate-200 p-5">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4 flex-wrap gap-2">
             <div className="flex items-center gap-2.5">
               <span className="text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 border border-brand-200 px-2.5 py-0.5 rounded">
-                MỚI NHẤT 2026
+                {isEn ? 'NEW IN 2026' : 'MỚI NHẤT 2026'}
               </span>
               <h2 className="text-sm sm:text-base font-extrabold text-ink-900 tracking-tight">
-                Ứng dụng AI Marketing & Phân tích Quảng cáo có Bài tập Thực hành
+                {isEn
+                  ? 'Applied AI Marketing & Paid Media Diagnostics with Hands-On Labs'
+                  : 'Ứng dụng AI Marketing & Phân tích Quảng cáo có Bài tập Thực hành'}
               </h2>
             </div>
 
             <Link to="/category/ai-marketing" className="text-xs text-brand-600 font-bold hover:underline flex items-center">
-              <span>Xem Chuyên Mục AI Marketing &gt;</span>
+              <span>{isEn ? 'Browse AI Marketing >' : 'Xem Chuyên Mục AI Marketing >'}</span>
             </Link>
           </div>
 
@@ -629,26 +694,26 @@ export const HomePage: React.FC = () => {
           </div>
         </section>
 
-        {/* 5. "BÀI VIẾT CÓ BÀI TẬP THỰC HÀNH & TRÍCH DẪN KHOA HỌC" */}
+        {/* 5. EEAT Lab */}
         <section className="bg-white rounded-xl shadow-soft border border-slate-200 p-5">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4 flex-wrap gap-2">
             <div className="flex items-center gap-4">
               <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-ink-900 flex items-center gap-1.5">
                 <span className="bg-ink-900 text-white px-2 py-0.5 rounded text-[10px] font-bold">EEAT LAB</span>
-                <span>TÌNH HUỐNG & TRÍCH DẪN HỌC THUẬT</span>
+                <span>{isEn ? 'CASE LABS & ACADEMIC CITATIONS' : 'TÌNH HUỐNG & TRÍCH DẪN HỌC THUẬT'}</span>
               </span>
               <div className="hidden md:flex items-center gap-4 text-xs text-ink-500">
                 <span className="flex items-center gap-1">
-                  <BookOpen className="w-3.5 h-3.5 text-brand-600" /> Có Bài Tập Thực Hành
+                  <BookOpen className="w-3.5 h-3.5 text-brand-600" /> {isEn ? 'Hands-on Exercises' : 'Có Bài Tập Thực Hành'}
                 </span>
                 <span className="flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> Trích Dẫn Nghiên Cứu DOI
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> {isEn ? 'DOI Research Citations' : 'Trích Dẫn Nghiên Cứu DOI'}
                 </span>
               </div>
             </div>
 
             <Link to="/blog?exercise=1" className="text-xs text-brand-600 font-bold hover:underline">
-              Xem Tất Cả &gt;
+              {isEn ? 'View All >' : 'Xem Tất Cả >'}
             </Link>
           </div>
 
@@ -659,21 +724,25 @@ export const HomePage: React.FC = () => {
           </div>
         </section>
 
-        {/* 5B. "HỆ SINH THÁI VNECONOMICS" Section */}
+        {/* 5B. VNEconomics Ecosystem */}
         <section className="bg-white rounded-xl shadow-soft border border-slate-200 p-5 sm:p-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 mb-5 gap-3">
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-[10px] font-black uppercase tracking-wider text-white bg-brand-600 px-2.5 py-0.5 rounded flex items-center gap-1">
                   <Globe className="w-3 h-3" />
-                  <span>HỆ SINH THÁI VNECONOMICS</span>
+                  <span>{isEn ? 'VNECONOMICS ECOSYSTEM' : 'HỆ SINH THÁI VNECONOMICS'}</span>
                 </span>
                 <span className="text-xs text-ink-500 font-medium">
-                  • Các nền tảng học thuật, công cụ số, khảo thí & cộng đồng cùng hệ sinh thái
+                  {isEn
+                    ? '• Connected academic, digital tool, assessment & green community platforms'
+                    : '• Các nền tảng học thuật, công cụ số, khảo thí & cộng đồng cùng hệ sinh thái'}
                 </span>
               </div>
               <h2 className="text-base sm:text-lg font-extrabold text-ink-900 mt-1">
-                Khám Phá Hệ Sinh Thái Nền Tảng VNEconomics ({ecosystemSites.length} Website)
+                {isEn
+                  ? `Explore the VNEconomics Platform Ecosystem (${ecosystemSites.length} Websites)`
+                  : `Khám Phá Hệ Sinh Thái Nền Tảng VNEconomics (${ecosystemSites.length} Website)`}
               </h2>
             </div>
 
@@ -683,7 +752,7 @@ export const HomePage: React.FC = () => {
               rel="noopener noreferrer"
               className="text-xs text-brand-600 font-bold hover:underline flex items-center gap-1 self-start sm:self-auto"
             >
-              <span>Trang chủ VNEconomics</span>
+              <span>{isEn ? 'VNEconomics Home' : 'Trang chủ VNEconomics'}</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -722,7 +791,7 @@ export const HomePage: React.FC = () => {
                 </div>
 
                 <div className="flex items-center justify-between pt-3 mt-3 border-t border-slate-200/60 text-[11px] font-bold text-brand-600">
-                  <span>Truy cập nền tảng</span>
+                  <span>{isEn ? 'Visit platform' : 'Truy cập nền tảng'}</span>
                   <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
               </a>
@@ -730,12 +799,14 @@ export const HomePage: React.FC = () => {
           </div>
         </section>
 
-        {/* 6. "KHO KIẾN THỨC MARKETING TOÀN DIỆN" Feed (All 119 Articles) */}
+        {/* 6. Full Knowledge Feed */}
         <section className="space-y-4">
           <div className="sticky top-14 z-10 bg-surface-100 pt-2 pb-2">
             <div className="bg-white border-b-2 border-brand-600 py-2.5 text-center shadow-xs rounded-t-lg">
               <h2 className="text-xs sm:text-sm font-extrabold uppercase text-brand-700 tracking-wider">
-                KHO KIẾN THỨC HAY VỀ MARKETING ({articles.length} BÀI VIẾT)
+                {isEn
+                  ? `COMPREHENSIVE MARKETING KNOWLEDGE FEED (${articles.length} ARTICLES)`
+                  : `KHO KIẾN THỨC HAY VỀ MARKETING (${articles.length} BÀI VIẾT)`}
               </h2>
             </div>
           </div>
@@ -746,21 +817,22 @@ export const HomePage: React.FC = () => {
             ))}
           </div>
 
-          {/* Load More & View All Buttons */}
           <div className="text-center pt-6 flex flex-wrap items-center justify-center gap-3">
             {discoverLimit < articles.length && (
               <button
                 onClick={() => setDiscoverLimit((prev) => Math.min(prev + 18, articles.length))}
                 className="px-8 py-2.5 bg-white border border-slate-300 text-ink-900 text-xs font-bold rounded-lg shadow-2xs hover:bg-slate-50 hover:border-brand-500 transition-colors uppercase tracking-wider"
               >
-                Xem Thêm Bài Viết ({articles.length - discoverLimit} bài còn lại)
+                {isEn
+                  ? `Load More Articles (${articles.length - discoverLimit} remaining)`
+                  : `Xem Thêm Bài Viết (${articles.length - discoverLimit} bài còn lại)`}
               </button>
             )}
             <Link
               to="/blog"
               className="px-8 py-2.5 bg-brand-600 text-white text-xs font-bold rounded-lg shadow-xs hover:bg-brand-700 transition-colors uppercase tracking-wider"
             >
-              Mở Bộ Lọc Toàn Bộ Thư Viện
+              {isEn ? 'Open Full Filtered Library' : 'Mở Bộ Lọc Toàn Bộ Thư Viện'}
             </Link>
           </div>
         </section>

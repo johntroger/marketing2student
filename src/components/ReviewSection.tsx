@@ -11,6 +11,7 @@ import {
 import { db } from '../services/firebase';
 import { useAuth } from '../context/AuthContext';
 import { Star, MessageSquare, Send, CheckCircle2, User as UserIcon, LogIn, AlertCircle } from 'lucide-react';
+import { useTranslation } from '../i18n';
 
 interface Review {
   id: string;
@@ -30,6 +31,7 @@ interface ReviewSectionProps {
 
 export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, articleTitle }) => {
   const { user, signInWithGoogle } = useAuth();
+  const { isEn } = useTranslation();
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedRating, setSelectedRating] = useState<number>(5);
@@ -60,7 +62,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
             id: doc.id,
             productSlug: data.productSlug,
             userId: data.userId,
-            userName: data.userName || 'Sinh viên / Độc giả',
+            userName: data.userName || (isEn ? 'Student / Reader' : 'Sinh viên / Độc giả'),
             userAvatar: data.userAvatar || '',
             rating: data.rating || 5,
             comment: data.comment || '',
@@ -86,7 +88,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
       console.warn('Firestore setup error:', err);
       setLoading(false);
     }
-  }, [storageSlug]);
+  }, [storageSlug, isEn]);
 
   const averageRating = useMemo(() => {
     if (reviews.length === 0) return 5.0;
@@ -94,13 +96,21 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
     return (sum / reviews.length).toFixed(1);
   }, [reviews]);
 
-  const ratingDescriptions: { [key: number]: string } = {
-    1: 'Cần bổ sung thêm ví dụ',
-    2: 'Tạm ổn — Cần giải thích sâu hơn',
-    3: 'Khá hữu ích cho việc học',
-    4: 'Rất tốt — Dễ áp dụng thực tế',
-    5: 'Tuyệt vời — Kiến thức thực chiến rất giá trị!'
-  };
+  const ratingDescriptions: { [key: number]: string } = isEn
+    ? {
+        1: 'Needs more concrete examples',
+        2: 'Fair — Could use deeper explanation',
+        3: 'Helpful for study & reference',
+        4: 'Very good — Practical & actionable',
+        5: 'Excellent — High-value applied insight!',
+      }
+    : {
+        1: 'Cần bổ sung thêm ví dụ',
+        2: 'Tạm ổn — Cần giải thích sâu hơn',
+        3: 'Khá hữu ích cho việc học',
+        4: 'Rất tốt — Dễ áp dụng thực tế',
+        5: 'Tuyệt vời — Kiến thức thực chiến rất giá trị!',
+      };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -112,7 +122,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
     }
 
     if (!commentText.trim()) {
-      alert('Vui lòng nhập nội dung thảo luận hoặc câu hỏi của bạn.');
+      alert(isEn ? 'Please enter your discussion note or question.' : 'Vui lòng nhập nội dung thảo luận hoặc câu hỏi của bạn.');
       return;
     }
 
@@ -122,7 +132,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
         productSlug: storageSlug,
         productTitle: articleTitle,
         userId: user.uid,
-        userName: user.displayName || user.email?.split('@')[0] || 'Sinh viên Marketing',
+        userName: user.displayName || user.email?.split('@')[0] || (isEn ? 'Marketing Student' : 'Sinh viên Marketing'),
         userAvatar: user.photoURL || '',
         rating: selectedRating,
         comment: commentText.trim(),
@@ -134,7 +144,11 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
       setTimeout(() => setSubmitSuccess(false), 5000);
     } catch (error: any) {
       console.error('Error adding review:', error);
-      setErrorMessage(`Không thể gửi bình luận lúc này: ${error.message}`);
+      setErrorMessage(
+        isEn
+          ? `Unable to submit comment right now: ${error.message}`
+          : `Không thể gửi bình luận lúc này: ${error.message}`,
+      );
     } finally {
       setSubmitting(false);
     }
@@ -148,11 +162,13 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
           <div className="flex items-center gap-2">
             <MessageSquare className="w-5 h-5 text-brand-600" />
             <h2 className="text-lg sm:text-xl font-bold text-ink-900 tracking-tight">
-              Thảo Luận Học Thuật & Giải Bài Tập Thực Hành
+              {isEn ? 'Academic Discussion & Exercise Submissions' : 'Thảo Luận Học Thuật & Giải Bài Tập Thực Hành'}
             </h2>
           </div>
           <p className="text-xs text-ink-500 mt-1">
-            Đặt câu hỏi, nộp kết quả bài tập thực hành hoặc chia sẻ góc nhìn của bạn về chủ đề này
+            {isEn
+              ? 'Ask questions, submit your practical exercise results, or share your analytical perspective'
+              : 'Đặt câu hỏi, nộp kết quả bài tập thực hành hoặc chia sẻ góc nhìn của bạn về chủ đề này'}
           </p>
         </div>
 
@@ -175,7 +191,9 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
               ))}
             </div>
             <div className="text-[11px] font-medium text-ink-600 mt-0.5">
-              {reviews.length} thảo luận từ sinh viên & độc giả
+              {isEn
+                ? `${reviews.length} discussions from students & readers`
+                : `${reviews.length} thảo luận từ sinh viên & độc giả`}
             </div>
           </div>
         </div>
@@ -184,17 +202,17 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
       {/* Submission Box */}
       <div className="my-6 p-5 bg-slate-50/70 border border-slate-200/80 rounded-xl">
         <h3 className="text-sm font-bold text-ink-900 mb-3 flex items-center gap-2">
-          <span>Gửi thảo luận hoặc bài giải thực hành của bạn</span>
+          <span>{isEn ? 'Post your discussion or exercise solution' : 'Gửi thảo luận hoặc bài giải thực hành của bạn'}</span>
           {user && (
             <span className="text-[11px] font-normal text-ink-500">
-              (Đang đăng nhập: <strong>{user.displayName || user.email}</strong>)
+              ({isEn ? 'Signed in as:' : 'Đang đăng nhập:'} <strong>{user.displayName || user.email}</strong>)
             </span>
           )}
         </h3>
 
         <div className="mb-4">
           <label className="block text-xs font-medium text-ink-700 mb-1.5">
-            Đánh giá mức độ hữu ích của bài viết:
+            {isEn ? 'Rate the usefulness of this resource:' : 'Đánh giá mức độ hữu ích của bài viết:'}
           </label>
           <div className="flex items-center gap-1.5 flex-wrap">
             {[1, 2, 3, 4, 5].map((star) => (
@@ -227,7 +245,11 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
               rows={3}
               value={commentText}
               onChange={(e) => setCommentText(e.target.value)}
-              placeholder="Chia sẻ câu trả lời cho phần Bài tập thực hành, đặt câu hỏi cho giảng viên hoặc ghi chú bài học tâm đắc..."
+              placeholder={
+                isEn
+                  ? 'Share your answer to the practical exercise, ask a question, or note key takeaways...'
+                  : 'Chia sẻ câu trả lời cho phần Bài tập thực hành, đặt câu hỏi cho giảng viên hoặc ghi chú bài học tâm đắc...'
+              }
               className="w-full text-xs sm:text-sm p-3.5 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500/20 focus:border-brand-600 focus:outline-none placeholder:text-ink-400 text-ink-900 transition-all resize-y"
               required
             />
@@ -235,7 +257,9 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="text-[11px] text-ink-500">
-              * Thảo luận văn minh, khuyến khích trích dẫn số liệu và tình huống thực tế.
+              {isEn
+                ? '* Constructive academic discussion encouraged — cite metrics and real-world cases.'
+                : '* Thảo luận văn minh, khuyến khích trích dẫn số liệu và tình huống thực tế.'}
             </div>
 
             {user ? (
@@ -245,7 +269,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
                 className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
-                <span>{submitting ? 'Đang gửi...' : 'Gửi thảo luận'}</span>
+                <span>{submitting ? (isEn ? 'Posting...' : 'Đang gửi...') : isEn ? 'Post Discussion' : 'Gửi thảo luận'}</span>
               </button>
             ) : (
               <button
@@ -254,7 +278,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-ink-900 font-semibold text-xs transition-colors shadow-2xs cursor-pointer"
               >
                 <LogIn className="w-4 h-4 text-brand-600" />
-                <span>Đăng nhập Google để thảo luận</span>
+                <span>{isEn ? 'Sign in with Google to comment' : 'Đăng nhập Google để thảo luận'}</span>
               </button>
             )}
           </div>
@@ -269,7 +293,9 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
           {submitSuccess && (
             <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs rounded-xl flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
-              <span>Cảm ơn bạn! Thảo luận của bạn đã được đăng thành công.</span>
+              <span>
+                {isEn ? 'Thank you! Your discussion has been posted.' : 'Cảm ơn bạn! Thảo luận của bạn đã được đăng thành công.'}
+              </span>
             </div>
           )}
         </form>
@@ -278,12 +304,12 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
       {/* Comments List */}
       <div className="space-y-4">
         <h3 className="text-sm font-bold text-ink-800">
-          Tất cả thảo luận ({reviews.length})
+          {isEn ? `All Discussions (${reviews.length})` : `Tất cả thảo luận (${reviews.length})`}
         </h3>
 
         {loading ? (
           <div className="py-8 text-center text-xs text-ink-400">
-            Đang tải thảo luận...
+            {isEn ? 'Loading discussions...' : 'Đang tải thảo luận...'}
           </div>
         ) : reviews.length > 0 ? (
           <div className="divide-y divide-slate-100">
@@ -306,7 +332,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
                       <div className="flex items-center gap-1.5">
                         <span className="text-xs font-bold text-ink-900">{rev.userName}</span>
                         <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200/80 px-1.5 py-0.2 rounded font-medium">
-                          Đã xác thực
+                          {isEn ? 'Verified' : 'Đã xác thực'}
                         </span>
                       </div>
                       <div className="flex items-center gap-2 mt-0.5">
@@ -324,7 +350,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
                         </div>
                         {rev.createdAt && (
                           <span className="text-[10px] text-ink-400">
-                            • {new Date(rev.createdAt.toDate ? rev.createdAt.toDate() : (rev.createdAt as any).seconds ? (rev.createdAt as any).seconds * 1000 : Date.now()).toLocaleDateString('vi-VN')}
+                            • {new Date(rev.createdAt.toDate ? rev.createdAt.toDate() : (rev.createdAt as any).seconds ? (rev.createdAt as any).seconds * 1000 : Date.now()).toLocaleDateString(isEn ? 'en-US' : 'vi-VN')}
                           </span>
                         )}
                       </div>
@@ -340,9 +366,13 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
         ) : (
           <div className="py-8 text-center bg-slate-50/50 rounded-xl border border-dashed border-slate-200 p-6">
             <UserIcon className="w-8 h-8 text-slate-300 mx-auto mb-2" />
-            <p className="text-xs font-medium text-ink-700">Chưa có thảo luận nào cho bài viết này.</p>
+            <p className="text-xs font-medium text-ink-700">
+              {isEn ? 'No discussions yet for this entry.' : 'Chưa có thảo luận nào cho bài viết này.'}
+            </p>
             <p className="text-[11px] text-ink-500 mt-1">
-              Hãy là người đầu tiên chia sẻ lời giải bài tập thực hành hoặc góc nhìn Marketing của bạn!
+              {isEn
+                ? 'Be the first to share your practical exercise solution or marketing perspective!'
+                : 'Hãy là người đầu tiên chia sẻ lời giải bài tập thực hành hoặc góc nhìn Marketing của bạn!'}
             </p>
           </div>
         )}

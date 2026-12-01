@@ -18,6 +18,12 @@ import {
   matchesLegacyTopicFilter,
   sortArticles,
 } from '../utils/blog';
+import {
+  useTranslation,
+  localizeCategory,
+  localizeArticleFormatInfo,
+  localizeArticle,
+} from '../i18n';
 import { 
   Filter, 
   ChevronRight, 
@@ -32,13 +38,21 @@ import {
 } from 'lucide-react';
 
 export const CategoryPage: React.FC = () => {
+  const { lang, isEn } = useTranslation();
   const { slug } = useParams<{ slug: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const itemsPerPage = 16;
 
   const isUncategorized = slug?.toLowerCase() === 'uncategorized';
-
   const publishedArticles = useMemo(() => getPublishedArticles(articles), []);
+  const localizedCategories = useMemo(
+    () => (isEn ? categories.map((c) => localizeCategory(c, lang)) : categories),
+    [isEn, lang],
+  );
+  const localizedFormats = useMemo(
+    () => (isEn ? articleFormats.map((f) => localizeArticleFormatInfo(f, lang)) : articleFormats),
+    [isEn, lang],
+  );
 
   const searchTerm = searchParams.get('q') || '';
   const selectedFormat = searchParams.get('format') || '';
@@ -72,25 +86,28 @@ export const CategoryPage: React.FC = () => {
     setSearchParams(next);
   };
 
-  const category = useMemo(() => {
-    return resolveCategoryBySlugOrName(slug);
-  }, [slug]);
+  const rawCategory = useMemo(() => resolveCategoryBySlugOrName(slug), [slug]);
+  const category = useMemo(
+    () => (rawCategory ? localizeCategory(rawCategory, lang) : undefined),
+    [rawCategory, lang],
+  );
 
   const categoryArticles = useMemo(() => {
-    if (!category) return [];
-    return publishedArticles.filter((a) => matchesCategoryFilter(a, category.slug));
-  }, [category, publishedArticles]);
+    if (!rawCategory) return [];
+    return publishedArticles.filter((a) => matchesCategoryFilter(a, rawCategory.slug));
+  }, [rawCategory, publishedArticles]);
 
   const filteredArticles = useMemo(() => {
     const filtered = categoryArticles.filter((item) => {
-      const matchesSearch = matchArticle(item, searchTerm);
+      const localizedItem = isEn ? localizeArticle(item, lang) : item;
+      const matchesSearch = matchArticle(item, searchTerm) || (isEn && matchArticle(localizedItem, searchTerm));
       const matchesFormat = matchesFormatFilter(item, selectedFormat);
       const matchesTopic = matchesLegacyTopicFilter(item, selectedTopic);
       const matchesExercise = !onlyExercise || item.hasPracticalExercise;
       return matchesSearch && matchesFormat && matchesTopic && matchesExercise;
     });
     return sortArticles(filtered, sortBy);
-  }, [categoryArticles, searchTerm, selectedFormat, selectedTopic, onlyExercise, sortBy]);
+  }, [categoryArticles, isEn, lang, searchTerm, selectedFormat, selectedTopic, onlyExercise, sortBy]);
 
   const totalPages = Math.ceil(filteredArticles.length / itemsPerPage) || 1;
   const safePage = Math.min(currentPage, totalPages);
@@ -108,7 +125,8 @@ export const CategoryPage: React.FC = () => {
     setSearchParams({});
   };
 
-  const activeFormatObj = resolveFormatBySlugOrName(selectedFormat);
+  const rawFormatObj = resolveFormatBySlugOrName(selectedFormat);
+  const activeFormatObj = rawFormatObj ? localizeArticleFormatInfo(rawFormatObj, lang) : undefined;
   const hasActiveFilters = Boolean(searchTerm || selectedFormat || selectedTopic || onlyExercise);
   const practicalCount = useMemo(
     () => categoryArticles.filter((a) => a.hasPracticalExercise).length,
@@ -116,10 +134,16 @@ export const CategoryPage: React.FC = () => {
   );
 
   useSEO({
-    title: category ? `${category.name} — Kiến Thức & Tình Huống Thực Chiến | Marketing2Student` : 'Chuyên mục Marketing',
-    description: category?.description || 'Khám phá bài viết chuyên sâu theo chuyên mục tại Marketing2Student.',
+    title: category
+      ? isEn
+        ? `${category.name} — Applied Marketing & Case Studies | Marketing2Student`
+        : `${category.name} — Kiến Thức & Tình Huống Thực Chiến | Marketing2Student`
+      : isEn
+        ? 'Marketing Topic | Marketing2Student'
+        : 'Chuyên mục Marketing',
+    description: category?.description || (isEn ? 'Explore in-depth marketing articles by topic.' : 'Khám phá bài viết chuyên sâu theo chuyên mục tại Marketing2Student.'),
     canonicalUrl: category ? `https://marketing2student.com/category/${category.slug}` : 'https://marketing2student.com/blog',
-    keywords: category ? [category.name, 'marketing2student', 'ThS Trần Thanh Tùng', 'digital marketing'] : [],
+    keywords: category ? [category.name, 'marketing2student', 'Tung Tran MBA', 'digital marketing'] : [],
     jsonLdSchemas: category ? [
       {
         '@context': 'https://schema.org',
@@ -132,7 +156,7 @@ export const CategoryPage: React.FC = () => {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         'itemListElement': [
-          { '@type': 'ListItem', 'position': 1, 'name': 'Trang chủ', 'item': 'https://marketing2student.com/' },
+          { '@type': 'ListItem', 'position': 1, 'name': isEn ? 'Home' : 'Trang chủ', 'item': 'https://marketing2student.com/' },
           { '@type': 'ListItem', 'position': 2, 'name': 'Blog', 'item': 'https://marketing2student.com/blog' },
           { '@type': 'ListItem', 'position': 3, 'name': category.name, 'item': `https://marketing2student.com/category/${category.slug}` }
         ]
@@ -150,13 +174,17 @@ export const CategoryPage: React.FC = () => {
         <div className="max-w-4xl mx-auto px-4 text-center">
           <div className="bg-white p-12 rounded-xl shadow-soft border border-slate-200">
             <BookOpen className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-            <h2 className="text-xl font-bold text-ink-900">Không tìm thấy chuyên mục yêu cầu</h2>
-            <p className="mt-2 text-sm text-ink-500">Chuyên mục bạn tìm kiếm không tồn tại hoặc đã được chuyển đường dẫn.</p>
+            <h2 className="text-xl font-bold text-ink-900">
+              {isEn ? 'Topic Not Found' : 'Không tìm thấy chuyên mục yêu cầu'}
+            </h2>
+            <p className="mt-2 text-sm text-ink-500">
+              {isEn ? 'The topic you requested does not exist or has moved.' : 'Chuyên mục bạn tìm kiếm không tồn tại hoặc đã được chuyển đường dẫn.'}
+            </p>
             <Link
               to="/blog"
               className="mt-6 inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-brand-600 text-white text-xs font-bold uppercase tracking-wider hover:bg-brand-700 transition-colors shadow-xs"
             >
-              <span>Về Thư Viện Bài Viết</span>
+              <span>{isEn ? 'Back to Articles Library' : 'Về Thư Viện Bài Viết'}</span>
             </Link>
           </div>
         </div>
@@ -170,9 +198,9 @@ export const CategoryPage: React.FC = () => {
       <div className="bg-white border-b border-slate-200/90 py-7 shadow-xs">
         <div className="w-full px-4 sm:px-6 lg:px-10">
           <div className="flex items-center gap-2 text-xs text-ink-500 mb-3">
-            <Link to="/" className="text-brand-600 hover:underline">Trang chủ</Link>
+            <Link to="/" className="text-brand-600 hover:underline">{isEn ? 'Home' : 'Trang chủ'}</Link>
             <span>›</span>
-            <Link to="/blog" className="text-brand-600 hover:underline">Thư viện Blog</Link>
+            <Link to="/blog" className="text-brand-600 hover:underline">{isEn ? 'Articles Library' : 'Thư viện Blog'}</Link>
             <span>›</span>
             <span className="text-ink-900 font-bold">{category.name}</span>
           </div>
@@ -181,7 +209,7 @@ export const CategoryPage: React.FC = () => {
             <div>
               <div className="flex items-center gap-2.5 mb-1.5">
                 <span className="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-brand-100 text-ink-900 border border-brand-200">
-                  CHUYÊN MỤC MARKETING
+                  {isEn ? 'MARKETING PILLAR' : 'CHUYÊN MỤC MARKETING'}
                 </span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink-900">
@@ -195,12 +223,16 @@ export const CategoryPage: React.FC = () => {
             <div className="flex items-center gap-3 bg-brand-50/70 p-3.5 rounded-xl border border-brand-200 self-start md:self-auto shadow-2xs">
               <div className="text-center px-2">
                 <div className="text-lg font-black text-ink-900">{categoryArticles.length}</div>
-                <div className="text-[10px] uppercase text-ink-600 font-bold">Bài viết</div>
+                <div className="text-[10px] uppercase text-ink-600 font-bold">
+                  {isEn ? 'Articles' : 'Bài viết'}
+                </div>
               </div>
               <div className="w-px h-8 bg-brand-200" />
               <div className="text-center px-2">
                 <div className="text-lg font-black text-brand-600">{practicalCount}</div>
-                <div className="text-[10px] uppercase text-ink-600 font-bold">Bài thực hành</div>
+                <div className="text-[10px] uppercase text-ink-600 font-bold">
+                  {isEn ? 'Hands-on Labs' : 'Bài thực hành'}
+                </div>
               </div>
             </div>
           </div>
@@ -214,7 +246,7 @@ export const CategoryPage: React.FC = () => {
           <aside className="lg:col-span-1 hidden lg:block bg-white p-4 rounded-xl shadow-soft border border-slate-200 h-fit space-y-5">
             <div className="flex items-center gap-2 pb-3 border-b border-slate-200 font-extrabold text-xs uppercase tracking-wider text-ink-900">
               <Filter className="w-4 h-4 text-brand-600" />
-              <span>CHUYÊN MỤC</span>
+              <span>{isEn ? 'TOPICS' : 'CHUYÊN MỤC'}</span>
             </div>
 
             <div className="space-y-1 text-xs">
@@ -222,9 +254,9 @@ export const CategoryPage: React.FC = () => {
                 to="/blog"
                 className="w-full flex items-center justify-between py-1.5 px-2 rounded text-left transition-colors text-ink-600 hover:text-brand-600 hover:bg-slate-50"
               >
-                <span>Tất Cả Bài Viết ({publishedArticles.length})</span>
+                <span>{isEn ? `All Articles (${publishedArticles.length})` : `Tất Cả Bài Viết (${publishedArticles.length})`}</span>
               </Link>
-              {categories.map((c) => {
+              {localizedCategories.map((c) => {
                 const isCurrent = c.slug === category.slug;
                 return (
                   <Link
@@ -242,7 +274,9 @@ export const CategoryPage: React.FC = () => {
             </div>
 
             <div className="pt-3 border-t border-slate-200">
-              <h4 className="text-xs font-bold uppercase mb-2 text-ink-900">Định Dạng Học Tập</h4>
+              <h4 className="text-xs font-bold uppercase mb-2 text-ink-900">
+                {isEn ? 'Learning Mode' : 'Định Dạng Học Tập'}
+              </h4>
               <label
                 onClick={() => updateParams({ exercise: onlyExercise ? null : '1' })}
                 className="flex items-center gap-2 py-1 px-1.5 rounded cursor-pointer text-xs text-ink-700 hover:text-brand-600"
@@ -252,14 +286,16 @@ export const CategoryPage: React.FC = () => {
                 }`}>
                   {onlyExercise && <Check className="w-2.5 h-2.5 stroke-[3]" />}
                 </span>
-                <span>Có Bài Tập Thực Hành</span>
+                <span>{isEn ? 'Includes Hands-on Exercise' : 'Có Bài Tập Thực Hành'}</span>
               </label>
             </div>
 
             <div className="pt-3 border-t border-slate-200">
-              <h4 className="text-xs font-bold uppercase mb-2 text-ink-900">Dạng Bài Viết</h4>
+              <h4 className="text-xs font-bold uppercase mb-2 text-ink-900">
+                {isEn ? 'Article Format' : 'Dạng Bài Viết'}
+              </h4>
               <div className="space-y-1 text-xs">
-                {articleFormats.map((f) => {
+                {localizedFormats.map((f) => {
                   const isSelected = activeFormatObj?.slug === f.slug;
                   return (
                     <label
@@ -288,7 +324,7 @@ export const CategoryPage: React.FC = () => {
                   className="w-full flex items-center justify-center gap-1.5 py-2 px-3 bg-ink-900 text-white text-xs font-bold rounded-lg shadow-xs hover:bg-ink-800 transition-colors"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  <span>XÓA BỘ LỌC</span>
+                  <span>{isEn ? 'RESET FILTERS' : 'XÓA BỘ LỌC'}</span>
                 </button>
               </div>
             )}
@@ -298,7 +334,7 @@ export const CategoryPage: React.FC = () => {
           <main className="lg:col-span-4 space-y-4">
             <div className="bg-slate-200/70 p-3 rounded-lg flex flex-wrap items-center justify-between gap-3 text-xs">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-ink-600 font-medium">Sắp xếp theo:</span>
+                <span className="text-ink-600 font-medium">{isEn ? 'Sort by:' : 'Sắp xếp theo:'}</span>
                 <button
                   onClick={() => updateParams({ sort: null })}
                   className={`px-4 py-1.5 rounded font-semibold transition-all ${
@@ -307,7 +343,7 @@ export const CategoryPage: React.FC = () => {
                       : 'bg-white text-ink-800 hover:bg-slate-50'
                   }`}
                 >
-                  Mới nhất
+                  {isEn ? 'Latest' : 'Mới nhất'}
                 </button>
                 <button
                   onClick={() => updateParams({ sort: 'practical' })}
@@ -318,7 +354,7 @@ export const CategoryPage: React.FC = () => {
                   }`}
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>Có bài tập thực hành</span>
+                  <span>{isEn ? 'Hands-on Labs' : 'Có bài tập thực hành'}</span>
                 </button>
                 <button
                   onClick={() => updateParams({ sort: 'academic' })}
@@ -328,7 +364,7 @@ export const CategoryPage: React.FC = () => {
                       : 'bg-white text-ink-800 hover:bg-slate-50'
                   }`}
                 >
-                  Trích dẫn nghiên cứu
+                  {isEn ? 'Cited Research' : 'Trích dẫn nghiên cứu'}
                 </button>
               </div>
 
@@ -364,12 +400,14 @@ export const CategoryPage: React.FC = () => {
             ) : (
               <div className="bg-white p-12 text-center rounded-xl border border-slate-200 shadow-soft">
                 <BookOpen className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                <h3 className="text-sm font-bold text-ink-800">Không tìm thấy bài viết phù hợp</h3>
+                <h3 className="text-sm font-bold text-ink-800">
+                  {isEn ? 'No matching articles found' : 'Không tìm thấy bài viết phù hợp'}
+                </h3>
                 <button
                   onClick={handleClearFilters}
                   className="mt-4 px-4 py-2 bg-brand-600 text-white text-xs font-bold rounded uppercase tracking-wider"
                 >
-                  XÓA BỘ LỌC
+                  {isEn ? 'RESET FILTERS' : 'XÓA BỘ LỌC'}
                 </button>
               </div>
             )}
@@ -413,13 +451,21 @@ export const CategoryPage: React.FC = () => {
             <div className="bg-white p-6 sm:p-8 rounded-xl border border-slate-200 mt-8 space-y-6 text-ink-800 shadow-soft">
               <div>
                 <span className="text-[10px] font-black uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-1 rounded border border-brand-200">
-                  PHƯƠNG PHÁP HỌC THUẬT & THỰC CHIẾN
+                  {isEn ? 'ACADEMIC & APPLIED METHODOLOGY' : 'PHƯƠNG PHÁP HỌC THUẬT & THỰC CHIẾN'}
                 </span>
                 <h2 className="text-lg font-bold text-ink-900 mt-2">
-                  Định hướng học tập chuyên mục {category.name}
+                  {isEn ? `Learning Roadmap for ${category.name}` : `Định hướng học tập chuyên mục ${category.name}`}
                 </h2>
                 <p className="text-xs text-ink-600 mt-1 leading-relaxed">
-                  Các bài viết thuộc chuyên mục <strong>{category.name}</strong> trên Marketing2Student được biên soạn nhằm thu hẹp khoảng cách giữa lý thuyết học thuật trên giảng đường và quyết định tối ưu chiến dịch hàng ngày của Marketer.
+                  {isEn ? (
+                    <>
+                      Articles under <strong>{category.name}</strong> on Marketing2Student are designed to bridge academic marketing frameworks with day-to-day campaign optimization decisions.
+                    </>
+                  ) : (
+                    <>
+                      Các bài viết thuộc chuyên mục <strong>{category.name}</strong> trên Marketing2Student được biên soạn nhằm thu hẹp khoảng cách giữa lý thuyết học thuật trên giảng đường và quyết định tối ưu chiến dịch hàng ngày của Marketer.
+                    </>
+                  )}
                 </p>
               </div>
 
@@ -427,30 +473,36 @@ export const CategoryPage: React.FC = () => {
                 <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200">
                   <div className="flex items-center gap-1.5 font-bold text-ink-900 mb-1">
                     <FileCheck2 className="w-4 h-4 text-brand-600" />
-                    <span>Trích Dẫn Nghiên Cứu (DOI)</span>
+                    <span>{isEn ? 'DOI Research Citations' : 'Trích Dẫn Nghiên Cứu (DOI)'}</span>
                   </div>
                   <p className="text-ink-600 leading-normal">
-                    Mỗi nguyên lý về hành vi khách hàng, định giá hay thử nghiệm quảng cáo đều đối chiếu với các công bố khoa học quốc tế uy tín.
+                    {isEn
+                      ? 'Core principles of consumer behavior, pricing, and ad experimentation are cross-referenced with peer-reviewed international publications.'
+                      : 'Mỗi nguyên lý về hành vi khách hàng, định giá hay thử nghiệm quảng cáo đều đối chiếu với các công bố khoa học quốc tế uy tín.'}
                   </p>
                 </div>
 
                 <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200">
                   <div className="flex items-center gap-1.5 font-bold text-ink-900 mb-1">
                     <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                    <span>Bài Tập Tình Huống Thực Tế</span>
+                    <span>{isEn ? 'Applied Case Exercises' : 'Bài Tập Tình Huống Thực Tế'}</span>
                   </div>
                   <p className="text-ink-600 leading-normal">
-                    Đi kèm bài tập thực hành từng bước với dữ liệu giả lập (GA4, UTM, A/B Testing, Prompt AI) để sinh viên rèn kỹ năng ra quyết định.
+                    {isEn
+                      ? 'Includes step-by-step hands-on tasks with realistic datasets (GA4, UTM, A/B Testing, AI Prompts) to sharpen decision-making.'
+                      : 'Đi kèm bài tập thực hành từng bước với dữ liệu giả lập (GA4, UTM, A/B Testing, Prompt AI) để sinh viên rèn kỹ năng ra quyết định.'}
                   </p>
                 </div>
 
                 <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200">
                   <div className="flex items-center gap-1.5 font-bold text-ink-900 mb-1">
                     <Award className="w-4 h-4 text-amber-500" />
-                    <span>Chuẩn SEO, AEO & GEO</span>
+                    <span>{isEn ? 'SEO, AEO & GEO Standards' : 'Chuẩn SEO, AEO & GEO'}</span>
                   </div>
                   <p className="text-ink-600 leading-normal">
-                    Cấu trúc nội dung tường minh, trả lời trực diện câu hỏi chuyên môn kèm Schema JSON-LD chuẩn hóa.
+                    {isEn
+                      ? 'Structured answer-first explanations paired with standardized JSON-LD schemas.'
+                      : 'Cấu trúc nội dung tường minh, trả lời trực diện câu hỏi chuyên môn kèm Schema JSON-LD chuẩn hóa.'}
                   </p>
                 </div>
               </div>

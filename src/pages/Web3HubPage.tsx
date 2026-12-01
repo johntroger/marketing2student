@@ -14,6 +14,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { useSEO } from '../utils/useSEO';
+import { useTranslation } from '../i18n';
 import { useWalletSession } from '../hooks/useWalletSession';
 import {
   claimDailyCheckin,
@@ -80,10 +81,14 @@ const MARKETING_PROMPT_PACKS: PromptPack[] = [
 ];
 
 export const Web3HubPage: React.FC = () => {
+  const { isEn } = useTranslation();
   useSEO({
-    title: 'Ví VNE Points, Học liệu & Chứng chỉ NFT Testnet | Marketing2Student',
-    description:
-      'Quản lý VNE Points riêng của Marketing2Student, điểm danh nhận thưởng, mở khóa Prompt Pack, đổi Token Testnet và đúc Chứng chỉ NFT.',
+    title: isEn
+      ? 'VNE Points Wallet, Prompt Packs & Testnet NFT Certificates | Marketing2Student'
+      : 'Ví VNE Points, Học liệu & Chứng chỉ NFT Testnet | Marketing2Student',
+    description: isEn
+      ? 'Manage your Marketing2Student VNE Points, claim daily check-ins, unlock Prompt Packs, swap Testnet tokens, and mint NFT Certificates.'
+      : 'Quản lý VNE Points riêng của Marketing2Student, điểm danh nhận thưởng, mở khóa Prompt Pack, đổi Token Testnet và đúc Chứng chỉ NFT.',
     canonicalUrl: 'https://marketing2student.com/web3',
   });
 
@@ -257,13 +262,25 @@ export const Web3HubPage: React.FC = () => {
           <div className="space-y-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-200 text-xs font-bold">
               <Coins className="w-3.5 h-3.5 text-amber-500" />
-              <span>Ví VNE Points riêng của Marketing2Student • 0đ Tiền thật</span>
+              <span>
+                {isEn
+                  ? 'Marketing2Student VNE Points Wallet • Zero Real Money'
+                  : 'Ví VNE Points riêng của Marketing2Student • 0đ Tiền thật'}
+              </span>
             </span>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-ink-900">
               {pointsState.totalPoints} VNE Points — {pointsState.tierTitle}
             </h1>
             <p className="text-xs sm:text-sm text-ink-600">
-              Cấp bậc Lv.{pointsState.tierLevel}/4 • Chuỗi điểm danh: <strong>{pointsState.dailyStreak} ngày</strong> • Tự động nạp tối thiểu 100 VNE mỗi ngày.
+              {isEn ? (
+                <>
+                  Tier Lv.{pointsState.tierLevel}/4 • Daily Streak: <strong>{pointsState.dailyStreak} days</strong> • Auto-replenishes up to 100 VNE daily.
+                </>
+              ) : (
+                <>
+                  Cấp bậc Lv.{pointsState.tierLevel}/4 • Chuỗi điểm danh: <strong>{pointsState.dailyStreak} ngày</strong> • Tự động nạp tối thiểu 100 VNE mỗi ngày.
+                </>
+              )}
             </p>
           </div>
 
@@ -279,13 +296,21 @@ export const Web3HubPage: React.FC = () => {
               }`}
             >
               <Gift className="w-4 h-4" />
-              <span>{checkedIn ? 'Đã điểm danh hôm nay' : 'Điểm danh nhận +20 VNE'}</span>
+              <span>
+                {checkedIn
+                  ? isEn
+                    ? 'Checked in today'
+                    : 'Đã điểm danh hôm nay'
+                  : isEn
+                    ? 'Daily Check-in (+20 VNE)'
+                    : 'Điểm danh nhận +20 VNE'}
+              </span>
             </button>
             <Link
               to="/luyen-tap"
               className="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:border-brand-600 text-xs font-bold"
             >
-              Kiếm thêm tại Đấu trường →
+              {isEn ? 'Earn more in Practice Arena →' : 'Kiếm thêm tại Đấu trường →'}
             </Link>
           </div>
         </div>
@@ -310,7 +335,11 @@ export const Web3HubPage: React.FC = () => {
           <div className="flex items-center justify-between">
             <h2 className="text-base sm:text-lg font-extrabold text-ink-900 flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-brand-600" />
-              <span>Đổi VNE Points lấy Kho Prompt & Template Thực chiến (10 VNE/bộ)</span>
+              <span>
+                {isEn
+                  ? 'Redeem VNE Points for Applied Prompt Packs & Templates (10 VNE/pack)'
+                  : 'Đổi VNE Points lấy Kho Prompt & Template Thực chiến (10 VNE/bộ)'}
+              </span>
             </h2>
           </div>
 

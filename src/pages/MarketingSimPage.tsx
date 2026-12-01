@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { BarChart3, FlaskConical, Sliders, Sparkles, TrendingUp } from 'lucide-react';
 import { useSEO } from '../utils/useSEO';
+import { useTranslation } from '../i18n';
 import {
   computeAbTestStatistics,
   computeMultiTouchAttribution,
@@ -16,10 +17,14 @@ import {
 } from '../services/marketingModelsService';
 
 export const MarketingSimPage: React.FC = () => {
+  const { isEn } = useTranslation();
   useSEO({
-    title: 'Phòng Lab Mô phỏng Ngân sách Marketing (MMM, POAS, A/B Test) | Marketing2Student',
-    description:
-      'Thực hành phân bổ ngân sách đa kênh theo đường cong bão hòa Hill, tối ưu Marginal ROAS, tính LTV/CAC, kiểm định A/B Test và Shapley Attribution.',
+    title: isEn
+      ? 'Marketing Mix Budget Simulator (MMM, POAS, A/B Test) | Marketing2Student'
+      : 'Phòng Lab Mô phỏng Ngân sách Marketing (MMM, POAS, A/B Test) | Marketing2Student',
+    description: isEn
+      ? 'Simulate multi-channel Hill saturation curves, optimize Marginal ROAS, calculate LTV/CAC, and test Frequentist/Bayesian A/B significance.'
+      : 'Thực hành phân bổ ngân sách đa kênh theo đường cong bão hòa Hill, tối ưu Marginal ROAS, tính LTV/CAC, kiểm định A/B Test và Shapley Attribution.',
     canonicalUrl: 'https://marketing2student.com/mo-phong-marketing',
   });
 
@@ -106,23 +111,33 @@ export const MarketingSimPage: React.FC = () => {
             <span>Marketing Quant Lab • MMM + Unit Economics + A/B Test</span>
           </span>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-ink-900">
-            Phòng Lab Mô phỏng Ngân sách & Đo lường Marketing
+            {isEn
+              ? 'Marketing Budget & Attribution Simulator (MMM)'
+              : 'Phòng Lab Mô phỏng Ngân sách & Đo lường Marketing'}
           </h1>
           <p className="text-xs sm:text-sm text-ink-600 max-w-3xl">
-            Công cụ thực hành dành cho sinh viên làm Đồ án Digital Marketing: mô phỏng đường cong bão hòa Hill, tối ưu Marginal ROAS, kiểm tra sức khỏe LTV/CAC và tính ý nghĩa thống kê A/B Testing.
+            {isEn
+              ? 'Interactive quantitative lab for Digital Marketing capstones: simulate Hill saturation curves, optimize Marginal ROAS, check LTV/CAC unit economics, and run A/B significance tests.'
+              : 'Công cụ thực hành dành cho sinh viên làm Đồ án Digital Marketing: mô phỏng đường cong bão hòa Hill, tối ưu Marginal ROAS, kiểm tra sức khỏe LTV/CAC và tính ý nghĩa thống kê A/B Testing.'}
           </p>
         </div>
 
         {/* KPI Summary */}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
           <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-soft">
-            <div className="text-[11px] font-semibold text-ink-500">Doanh thu dự kiến</div>
-            <div className="text-xl font-black text-brand-600 mt-1">{sim.totalRevenueM} Tr</div>
+            <div className="text-[11px] font-semibold text-ink-500">
+              {isEn ? 'Projected Revenue' : 'Doanh thu dự kiến'}
+            </div>
+            <div className="text-xl font-black text-brand-600 mt-1">
+              {sim.totalRevenueM} {isEn ? 'M VND' : 'Tr'}
+            </div>
           </div>
           <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-soft">
-            <div className="text-[11px] font-semibold text-ink-500">Lợi nhuận ròng sau Ads</div>
+            <div className="text-[11px] font-semibold text-ink-500">
+              {isEn ? 'Net Profit after Ads' : 'Lợi nhuận ròng sau Ads'}
+            </div>
             <div className={`text-xl font-black mt-1 ${sim.totalGrossProfitM >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
-              {sim.totalGrossProfitM} Tr
+              {sim.totalGrossProfitM} {isEn ? 'M VND' : 'Tr'}
             </div>
           </div>
           <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-soft">
@@ -136,9 +151,15 @@ export const MarketingSimPage: React.FC = () => {
             <div className="text-xl font-black text-amber-600 mt-1">{unitEcon.ltvCacRatio}x</div>
           </div>
           <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-soft">
-            <div className="text-[11px] font-semibold text-ink-500">Hoàn vốn (Payback)</div>
+            <div className="text-[11px] font-semibold text-ink-500">
+              {isEn ? 'CAC Payback' : 'Hoàn vốn (Payback)'}
+            </div>
             <div className="text-xl font-black text-ink-900 mt-1">
-              {unitEcon.paybackMonths !== null ? `${unitEcon.paybackMonths} tháng` : '> 12 tháng'}
+              {unitEcon.paybackMonths !== null
+                ? `${unitEcon.paybackMonths} ${isEn ? 'mo' : 'tháng'}`
+                : isEn
+                  ? '> 12 mo'
+                  : '> 12 tháng'}
             </div>
           </div>
         </div>
@@ -149,7 +170,7 @@ export const MarketingSimPage: React.FC = () => {
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
                 <Sliders className="w-4 h-4 text-brand-600" />
-                <span>Thiết lập Kịch bản & Ngân sách</span>
+                <span>{isEn ? 'Scenario & Budget Allocation' : 'Thiết lập Kịch bản & Ngân sách'}</span>
               </h2>
               <button
                 type="button"
@@ -157,7 +178,7 @@ export const MarketingSimPage: React.FC = () => {
                 className="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-[11px] font-bold inline-flex items-center gap-1"
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Tối ưu Marginal ROAS</span>
+                <span>{isEn ? 'Optimize Marginal ROAS' : 'Tối ưu Marginal ROAS'}</span>
               </button>
             </div>
 

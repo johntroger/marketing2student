@@ -4,20 +4,27 @@ import { Clock, BookOpen, Sparkles, ArrowUpRight, Tag, CheckCircle2 } from 'luci
 import { Article } from '../types';
 import { getArticleCover } from '../utils/imageGenerator';
 import { getCategoryDisplayName } from '../data/categories';
+import { useTranslation, localizeArticle, localizeCategoryShortName } from '../i18n';
 
 interface ArticleCardProps {
   article: Article;
   onSelect?: (article: Article) => void;
 }
 
-export const ArticleCard: React.FC<ArticleCardProps> = ({ article, onSelect }) => {
-  const categoryName = getCategoryDisplayName(article.categorySlug, article.category);
+export const ArticleCard: React.FC<ArticleCardProps> = ({ article: rawArticle, onSelect }) => {
+  const { lang, isEn } = useTranslation();
+  const article = isEn ? localizeArticle(rawArticle, lang) : rawArticle;
+  const rawCategoryName = getCategoryDisplayName(rawArticle.categorySlug, rawArticle.category);
+  const categoryBadge = isEn
+    ? localizeCategoryShortName(rawArticle.categorySlug, rawCategoryName, lang)
+    : rawCategoryName.split('&')[0].trim();
+
   const coverUrl = getArticleCover({
     title: article.title,
-    category: categoryName,
-    topic: article.articleFormat || article.topic,
+    category: categoryBadge,
+    topic: article.topic,
     readTime: article.readTime,
-    featuredImage: article.featuredImage,
+    featuredImage: rawArticle.featuredImage,
   });
 
   const handleCardClick = (e: React.MouseEvent) => {
@@ -44,7 +51,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article, onSelect }) =
         <div className="absolute top-2 left-2 z-10">
           <span className="bg-ink-900/90 text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-md shadow-xs backdrop-blur-xs flex items-center gap-1">
             <BookOpen className="w-2.5 h-2.5 text-brand-100" />
-            <span>{categoryName.split('&')[0].trim()}</span>
+            <span>{categoryBadge}</span>
           </span>
         </div>
 
@@ -54,13 +61,13 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article, onSelect }) =
             {article.hasPracticalExercise && (
               <span className="bg-brand-600/95 text-white text-[9px] font-bold px-2 py-0.5 rounded shadow-xs uppercase tracking-wider flex items-center gap-1 backdrop-blur-xs">
                 <Sparkles className="w-2.5 h-2.5" />
-                <span>Có bài tập thực hành</span>
+                <span>{isEn ? 'Hands-on Lab' : 'Có bài tập thực hành'}</span>
               </span>
             )}
             {!article.hasPracticalExercise && article.hasAcademicCitation && (
               <span className="bg-emerald-700/90 text-white text-[9px] font-bold px-2 py-0.5 rounded shadow-xs uppercase tracking-wider flex items-center gap-1 backdrop-blur-xs">
                 <CheckCircle2 className="w-2.5 h-2.5" />
-                <span>Có nguồn nghiên cứu</span>
+                <span>{isEn ? 'Cited Research' : 'Có nguồn nghiên cứu'}</span>
               </span>
             )}
           </div>
@@ -73,7 +80,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article, onSelect }) =
           {/* Format / Legacy Topic & Published Date */}
           <div className="flex items-center justify-between text-[11px] text-ink-500 mb-1">
             <span className="font-semibold text-brand-600 truncate max-w-[155px]">
-              {article.articleFormat || article.topic}
+              {isEn ? article.topic : article.articleFormat || article.topic}
             </span>
             <span className="text-slate-400 text-[10px]">
               {article.publishedAt}
@@ -114,7 +121,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article, onSelect }) =
 
       {/* Hover action bar */}
       <div className="bg-ink-900 text-white text-center text-xs font-semibold py-1.5 hidden group-hover:flex items-center justify-center gap-1 transition-all">
-        <span>Đọc bài phân tích & thực hành</span>
+        <span>{isEn ? 'Read analysis & practice' : 'Đọc bài phân tích & thực hành'}</span>
         <ArrowUpRight className="w-3.5 h-3.5" />
       </div>
     </article>

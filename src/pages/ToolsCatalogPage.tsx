@@ -19,8 +19,16 @@ import { marketingTools, toolCategories } from '../data/tools';
 import { aiTools } from '../data/aiTools';
 import { useSEO } from '../utils/useSEO';
 import { matchTool } from '../utils/search';
+import {
+  useTranslation,
+  localizeToolCategory,
+  localizeTool,
+  localizePricingLabel,
+  localizeLevelLabel,
+} from '../i18n';
 
 export const ToolsCatalogPage: React.FC = () => {
+  const { lang, isEn } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
@@ -36,6 +44,11 @@ export const ToolsCatalogPage: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 24;
 
+  const localizedToolCats = useMemo(
+    () => (isEn ? toolCategories.map((tc) => localizeToolCategory(tc, lang)) : toolCategories),
+    [isEn, lang],
+  );
+
   useEffect(() => {
     setSearchTerm(searchParams.get('q') || '');
     setSelectedCat(searchParams.get('cat') || '');
@@ -48,46 +61,25 @@ export const ToolsCatalogPage: React.FC = () => {
   }, [searchTerm, selectedCat, selectedPricing, selectedLevel, sortBy]);
 
   useSEO({
-    title: 'Sàn Công Cụ Digital Marketing & AI Cho Sinh Viên — Marketing2Student',
-    description: `Khám phá ${marketingTools.length}+ công cụ Digital Marketing, AI Content, SEO, Đo lường GA4 và Tự động hóa được ThS. Trần Thanh Tùng tuyển chọn và thẩm định cho sinh viên.`,
+    title: isEn
+      ? 'Digital Marketing & Martech Tools Directory — Marketing2Student'
+      : 'Sàn Công Cụ Digital Marketing & AI Cho Sinh Viên — Marketing2Student',
+    description: isEn
+      ? `Explore ${marketingTools.length}+ EEAT-verified Digital Marketing, SEO, GA4 Analytics, Design, CRM, and Make-in-Vietnam tools curated by Tung Tran, MBA.`
+      : `Khám phá ${marketingTools.length}+ công cụ Digital Marketing, AI Content, SEO, Đo lường GA4 và Tự động hóa được ThS. Trần Thanh Tùng tuyển chọn và thẩm định cho sinh viên.`,
     canonicalUrl: 'https://marketing2student.com/cong-cu',
-    keywords: ['công cụ marketing', 'AI tools marketing', 'công cụ SEO miễn phí', 'GA4', 'Meta Ad Library', 'marketing2student'],
+    keywords: ['marketing tools', 'AI marketing tools', 'free SEO tools', 'GA4', 'Meta Ad Library', 'marketing2student'],
     jsonLdSchemas: [
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: 'Sàn Công Cụ Digital Marketing & AI Cho Sinh Viên — Marketing2Student',
-        description: `Danh mục ${marketingTools.length}+ công cụ Digital Marketing và AI đã qua thẩm định EEAT dành cho sinh viên và Marketer thực chiến.`,
+        name: isEn
+          ? 'Digital Marketing & Martech Tools Directory — Marketing2Student'
+          : 'Sàn Công Cụ Digital Marketing & AI Cho Sinh Viên — Marketing2Student',
+        description: isEn
+          ? `Directory of ${marketingTools.length}+ EEAT-verified Digital Marketing and Analytics tools for students and practitioners.`
+          : `Danh mục ${marketingTools.length}+ công cụ Digital Marketing và AI đã qua thẩm định EEAT dành cho sinh viên và Marketer thực chiến.`,
         url: 'https://marketing2student.com/cong-cu',
-        mainEntity: {
-          '@type': 'ItemList',
-          numberOfItems: marketingTools.length,
-          itemListElement: marketingTools.map((t, index) => ({
-            '@type': 'ListItem',
-            position: index + 1,
-            name: t.name,
-            description: t.tagline,
-            url: `https://marketing2student.com/cong-cu/${t.slug}`,
-          })),
-        },
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Trang chủ',
-            item: 'https://marketing2student.com/',
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Sàn Công Cụ Marketing & AI',
-            item: 'https://marketing2student.com/cong-cu',
-          },
-        ],
       },
     ],
   });
@@ -95,7 +87,8 @@ export const ToolsCatalogPage: React.FC = () => {
   const filteredTools = useMemo(() => {
     return marketingTools
       .filter((t) => {
-        const matchesSearch = matchTool(t, searchTerm);
+        const localized = isEn ? localizeTool(t, lang) : t;
+        const matchesSearch = matchTool(t, searchTerm) || (isEn && matchTool(localized, searchTerm));
         const matchesCat =
           !selectedCat ||
           t.categorySlug === selectedCat ||
@@ -115,7 +108,7 @@ export const ToolsCatalogPage: React.FC = () => {
         }
         return a.name.localeCompare(b.name);
       });
-  }, [searchTerm, selectedCat, selectedPricing, selectedLevel, sortBy]);
+  }, [searchTerm, selectedCat, selectedPricing, selectedLevel, sortBy, isEn, lang]);
 
   const totalPages = Math.ceil(filteredTools.length / itemsPerPage) || 1;
   const paginatedTools = useMemo(() => {
@@ -138,12 +131,14 @@ export const ToolsCatalogPage: React.FC = () => {
     <div className="space-y-5 text-ink-800">
       <div className="flex items-center gap-2 pb-3 border-b border-slate-200 font-extrabold text-xs uppercase tracking-wider text-ink-900">
         <Filter className="w-4 h-4 text-brand-600" />
-        <span>BỘ LỌC CÔNG CỤ</span>
+        <span>{isEn ? 'TOOL FILTERS' : 'BỘ LỌC CÔNG CỤ'}</span>
       </div>
 
-      {/* Nhóm công cụ */}
+      {/* Category */}
       <div>
-        <h4 className="text-xs font-bold uppercase mb-2 text-ink-900">Nhóm Công Cụ</h4>
+        <h4 className="text-xs font-bold uppercase mb-2 text-ink-900">
+          {isEn ? 'Tool Category' : 'Nhóm Công Cụ'}
+        </h4>
         <div className="space-y-1 text-xs">
           <button
             onClick={() => setSelectedCat('')}
@@ -151,10 +146,10 @@ export const ToolsCatalogPage: React.FC = () => {
               !selectedCat ? 'text-brand-600 font-bold bg-brand-50' : 'text-ink-600 hover:text-brand-600 hover:bg-slate-50'
             }`}
           >
-            <span>Tất cả nhóm ({marketingTools.length})</span>
+            <span>{isEn ? `All categories (${marketingTools.length})` : `Tất cả nhóm (${marketingTools.length})`}</span>
             {!selectedCat && <ChevronRight className="w-3.5 h-3.5 text-brand-600" />}
           </button>
-          {toolCategories.map((c) => {
+          {localizedToolCats.map((c) => {
             const isActive = selectedCat === c.slug || selectedCat === c.name;
             const catCount = marketingTools.filter((t) => t.categorySlug === c.slug).length;
             return (
@@ -173,11 +168,13 @@ export const ToolsCatalogPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Chi phí */}
+      {/* Pricing */}
       <div className="pt-3 border-t border-slate-200">
-        <h4 className="text-xs font-bold uppercase mb-2 text-ink-900">Chi Phí & Bản Quyền</h4>
+        <h4 className="text-xs font-bold uppercase mb-2 text-ink-900">
+          {isEn ? 'Pricing & License' : 'Chi Phí & Bản Quyền'}
+        </h4>
         <div className="space-y-1.5 text-xs">
-          {['Miễn phí 100%', 'Freemium', 'Mã nguồn mở', 'Dùng thử / Trả phí'].map((p) => (
+          {(['Miễn phí 100%', 'Freemium', 'Mã nguồn mở', 'Dùng thử / Trả phí'] as const).map((p) => (
             <label
               key={p}
               onClick={() => setSelectedPricing(selectedPricing === p ? '' : p)}
@@ -192,17 +189,19 @@ export const ToolsCatalogPage: React.FC = () => {
               >
                 {selectedPricing === p && <Check className="w-2.5 h-2.5 stroke-[3]" />}
               </span>
-              <span>{p}</span>
+              <span>{localizePricingLabel(p, lang)}</span>
             </label>
           ))}
         </div>
       </div>
 
-      {/* Trình độ */}
+      {/* Level */}
       <div className="pt-3 border-t border-slate-200">
-        <h4 className="text-xs font-bold uppercase mb-2 text-ink-900">Mức Độ Tiếp Cận</h4>
+        <h4 className="text-xs font-bold uppercase mb-2 text-ink-900">
+          {isEn ? 'Difficulty Level' : 'Mức Độ Tiếp Cận'}
+        </h4>
         <div className="space-y-1.5 text-xs">
-          {['Cơ bản', 'Trung bình', 'Nâng cao'].map((lvl) => (
+          {(['Cơ bản', 'Trung bình', 'Nâng cao'] as const).map((lvl) => (
             <label
               key={lvl}
               onClick={() => setSelectedLevel(selectedLevel === lvl ? '' : lvl)}
@@ -217,7 +216,7 @@ export const ToolsCatalogPage: React.FC = () => {
               >
                 {selectedLevel === lvl && <Check className="w-2.5 h-2.5 stroke-[3]" />}
               </span>
-              <span>{lvl}</span>
+              <span>{localizeLevelLabel(lvl, lang)}</span>
             </label>
           ))}
         </div>
@@ -230,12 +229,11 @@ export const ToolsCatalogPage: React.FC = () => {
             className="w-full py-2 bg-ink-900 hover:bg-ink-800 text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-xs transition-colors flex items-center justify-center gap-1.5"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>XÓA BỘ LỌC</span>
+            <span>{isEn ? 'RESET FILTERS' : 'XÓA BỘ LỌC'}</span>
           </button>
         </div>
       )}
 
-      {/* Cross-link to AI Tools Directory */}
       <div className="pt-4 border-t border-slate-200">
         <Link
           to="/ai-tools"
@@ -244,12 +242,14 @@ export const ToolsCatalogPage: React.FC = () => {
           <div className="flex items-center justify-between text-xs font-extrabold">
             <span className="flex items-center gap-1.5">
               <Bot className="w-3.5 h-3.5 text-amber-300" />
-              <span>Sàn AI Tools ({aiTools.length}+)</span>
+              <span>{isEn ? `AI Tools Hub (${aiTools.length}+)` : `Sàn AI Tools (${aiTools.length}+)`}</span>
             </span>
             <ChevronRight className="w-3.5 h-3.5 text-white" />
           </div>
           <p className="text-[11px] text-slate-200 leading-snug">
-            Tìm ChatGPT, NotebookLM, Tạo ảnh/Video AI, Làm Slide & Vibe Coding tại Sàn AI riêng biệt.
+            {isEn
+              ? 'Explore ChatGPT, NotebookLM, AI Image/Video, Slide Decks & Vibe Coding in our dedicated AI Hub.'
+              : 'Tìm ChatGPT, NotebookLM, Tạo ảnh/Video AI, Làm Slide & Vibe Coding tại Sàn AI riêng biệt.'}
           </p>
         </Link>
       </div>
@@ -258,13 +258,14 @@ export const ToolsCatalogPage: React.FC = () => {
 
   return (
     <div className="bg-surface-100 min-h-screen pb-16 text-ink-900">
-      {/* Header Banner */}
       <div className="bg-white border-b border-slate-200/90 py-7 shadow-xs">
         <div className="w-full px-4 sm:px-6 lg:px-10">
           <div className="flex items-center gap-2 text-xs text-ink-500 mb-3">
-            <Link to="/" className="text-brand-600 hover:underline">Trang chủ</Link>
+            <Link to="/" className="text-brand-600 hover:underline">{isEn ? 'Home' : 'Trang chủ'}</Link>
             <span>›</span>
-            <span className="text-ink-900 font-bold">Sàn Công Cụ Marketing & AI</span>
+            <span className="text-ink-900 font-bold">
+              {isEn ? 'Marketing & Martech Tools Hub' : 'Sàn Công Cụ Marketing & AI'}
+            </span>
           </div>
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -274,46 +275,57 @@ export const ToolsCatalogPage: React.FC = () => {
                 <span>MARKETING TOOLS DIRECTORY FOR STUDENTS</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-ink-900 tracking-tight">
-                Sàn Công Cụ Digital Marketing & Martech Tuyển Chọn
+                {isEn
+                  ? 'Curated Digital Marketing & Martech Tools Hub'
+                  : 'Sàn Công Cụ Digital Marketing & Martech Tuyển Chọn'}
               </h1>
               <p className="text-xs sm:text-sm text-ink-600 mt-1 max-w-2xl leading-relaxed">
-                Tổng hợp, phân loại và thẩm định {marketingTools.length}+ nền tảng SEO, Đo lường GA4, Thiết kế, TMĐT, Quảng cáo, PR & CRM — nói rõ chi phí, giới hạn bản miễn phí và mẹo áp dụng vào đồ án.
+                {isEn
+                  ? `Structured directory of ${marketingTools.length}+ SEO, GA4 Analytics, Design, E-commerce, Ads, PR & CRM platforms — documenting pricing, free-tier caps, and student project tips.`
+                  : `Tổng hợp, phân loại và thẩm định ${marketingTools.length}+ nền tảng SEO, Đo lường GA4, Thiết kế, TMĐT, Quảng cáo, PR & CRM — nói rõ chi phí, giới hạn bản miễn phí và mẹo áp dụng vào đồ án.`}
               </p>
             </div>
 
             <div className="flex items-center gap-3 bg-brand-50/80 p-3.5 rounded-xl border border-brand-200 self-start md:self-auto">
               <div className="text-center px-2">
                 <div className="text-lg font-black text-brand-600">{marketingTools.length}+</div>
-                <div className="text-[10px] uppercase text-ink-600 font-bold">Công cụ chuẩn</div>
+                <div className="text-[10px] uppercase text-ink-600 font-bold">
+                  {isEn ? 'Verified Tools' : 'Công cụ chuẩn'}
+                </div>
               </div>
               <div className="w-px h-8 bg-brand-200" />
               <div className="text-center px-2">
                 <div className="text-lg font-black text-emerald-600">EEAT</div>
-                <div className="text-[10px] uppercase text-ink-600 font-bold">Minh bạch</div>
+                <div className="text-[10px] uppercase text-ink-600 font-bold">
+                  {isEn ? 'Transparent' : 'Minh bạch'}
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Main 2-Column Marketplace Layout */}
       <div className="w-full px-4 sm:px-6 lg:px-10 pt-6">
         <div className="flex flex-col lg:flex-row items-start gap-5">
-          {/* Desktop Sidebar */}
           <aside className="hidden lg:block w-60 shrink-0 bg-white border border-slate-200/90 p-4 rounded-xl shadow-soft">
             {FilterSidebar}
           </aside>
 
-          {/* Mobile Filter Bar */}
           <div className="lg:hidden w-full flex items-center justify-between bg-white border border-slate-200/90 p-3 rounded-xl shadow-soft">
             <button
               onClick={() => setMobileFilterOpen(true)}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand-600 text-white font-bold text-xs rounded-lg"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>BỘ LỌC CÔNG CỤ {hasActiveFilters ? '(Đang lọc)' : ''}</span>
+              <span>
+                {isEn
+                  ? `TOOL FILTERS ${hasActiveFilters ? '(Active)' : ''}`
+                  : `BỘ LỌC CÔNG CỤ ${hasActiveFilters ? '(Đang lọc)' : ''}`}
+              </span>
             </button>
-            <span className="text-xs text-ink-600 font-semibold">{filteredTools.length} công cụ</span>
+            <span className="text-xs text-ink-600 font-semibold">
+              {isEn ? `${filteredTools.length} tools` : `${filteredTools.length} công cụ`}
+            </span>
           </div>
 
           {mobileFilterOpen && (
@@ -321,7 +333,9 @@ export const ToolsCatalogPage: React.FC = () => {
               <div className="w-full max-w-xs bg-white h-full p-5 overflow-y-auto shadow-2xl flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
-                    <span className="font-bold text-sm text-brand-600">BỘ LỌC CÔNG CỤ</span>
+                    <span className="font-bold text-sm text-brand-600">
+                      {isEn ? 'TOOL FILTERS' : 'BỘ LỌC CÔNG CỤ'}
+                    </span>
                     <button onClick={() => setMobileFilterOpen(false)} className="p-1">
                       <X className="w-5 h-5 text-slate-500" />
                     </button>
@@ -332,15 +346,13 @@ export const ToolsCatalogPage: React.FC = () => {
                   onClick={() => setMobileFilterOpen(false)}
                   className="w-full py-2.5 bg-brand-600 text-white font-bold text-xs uppercase rounded-lg mt-4"
                 >
-                  Xem {filteredTools.length} công cụ
+                  {isEn ? `Show ${filteredTools.length} tools` : `Xem ${filteredTools.length} công cụ`}
                 </button>
               </div>
             </div>
           )}
 
-          {/* Right Grid */}
           <section className="flex-1 min-w-0 w-full space-y-3">
-            {/* Search & Count */}
             <div className="bg-white border border-slate-200/90 rounded-xl p-3 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-3">
               <div className="relative w-full sm:w-96">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -348,7 +360,11 @@ export const ToolsCatalogPage: React.FC = () => {
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder="Tìm GA4, Canva, Semrush, Heatmap, AI viết bài..."
+                  placeholder={
+                    isEn
+                      ? 'Search GA4, Canva, Semrush, Heatmaps, CRM...'
+                      : 'Tìm GA4, Canva, Semrush, Heatmap, AI viết bài...'
+                  }
                   className="w-full pl-9 pr-8 py-2 text-xs border border-slate-200 rounded-lg text-ink-900 focus:outline-none focus:border-brand-600"
                 />
                 {searchTerm && (
@@ -361,13 +377,14 @@ export const ToolsCatalogPage: React.FC = () => {
                 )}
               </div>
               <div className="text-xs text-ink-500 font-medium">
-                Hiển thị <span className="font-bold text-brand-600">{filteredTools.length}</span> công cụ
+                {isEn ? 'Showing ' : 'Hiển thị '}
+                <span className="font-bold text-brand-600">{filteredTools.length}</span>
+                {isEn ? ' tools' : ' công cụ'}
               </div>
             </div>
 
-            {/* Sort Bar */}
             <div className="bg-slate-200/70 p-3 rounded-lg flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-ink-600 font-medium mr-1">Sắp xếp:</span>
+              <span className="text-ink-600 font-medium mr-1">{isEn ? 'Sort:' : 'Sắp xếp:'}</span>
               <button
                 onClick={() => setSortBy('featured')}
                 className={`px-3.5 py-1.5 rounded font-semibold transition-all flex items-center gap-1 ${
@@ -375,7 +392,7 @@ export const ToolsCatalogPage: React.FC = () => {
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Khuyên dùng cho Sinh viên</span>
+                <span>{isEn ? 'Student Picks' : 'Khuyên dùng cho Sinh viên'}</span>
               </button>
               <button
                 onClick={() => setSortBy('free_first')}
@@ -383,7 +400,7 @@ export const ToolsCatalogPage: React.FC = () => {
                   sortBy === 'free_first' ? 'bg-brand-600 text-white shadow-xs' : 'bg-white text-ink-800'
                 }`}
               >
-                Miễn phí lên trước
+                {isEn ? 'Free First' : 'Miễn phí lên trước'}
               </button>
               <button
                 onClick={() => setSortBy('name')}
@@ -391,7 +408,7 @@ export const ToolsCatalogPage: React.FC = () => {
                   sortBy === 'name' ? 'bg-brand-600 text-white shadow-xs' : 'bg-white text-ink-800'
                 }`}
               >
-                Tên A–Z
+                {isEn ? 'Name A–Z' : 'Tên A–Z'}
               </button>
               <button
                 onClick={() => {
@@ -405,11 +422,14 @@ export const ToolsCatalogPage: React.FC = () => {
                 }`}
               >
                 <Flag className="w-3.5 h-3.5" />
-                <span>Công cụ Việt Nam ({marketingTools.filter((t) => t.categorySlug === 'vietnam-martech').length})</span>
+                <span>
+                  {isEn
+                    ? `Make-in-VN (${marketingTools.filter((t) => t.categorySlug === 'vietnam-martech').length})`
+                    : `Công cụ Việt Nam (${marketingTools.filter((t) => t.categorySlug === 'vietnam-martech').length})`}
+                </span>
               </button>
             </div>
 
-            {/* Tools Grid */}
             {paginatedTools.length > 0 ? (
               <>
                 <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3.5">
@@ -458,12 +478,14 @@ export const ToolsCatalogPage: React.FC = () => {
             ) : (
               <div className="bg-white p-12 text-center rounded-xl border border-slate-200 shadow-soft">
                 <Wrench className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                <h3 className="text-sm font-bold text-ink-900">Không tìm thấy công cụ phù hợp</h3>
+                <h3 className="text-sm font-bold text-ink-900">
+                  {isEn ? 'No matching tools found' : 'Không tìm thấy công cụ phù hợp'}
+                </h3>
                 <button
                   onClick={handleClearFilters}
                   className="mt-4 px-5 py-2 bg-brand-600 text-white text-xs font-bold rounded-lg uppercase"
                 >
-                  Xóa bộ lọc
+                  {isEn ? 'Reset filters' : 'Xóa bộ lọc'}
                 </button>
               </div>
             )}

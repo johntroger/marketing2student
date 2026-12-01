@@ -32,8 +32,15 @@ import { VneUnlockGate } from '../components/VneUnlockGate';
 import { getArticleCover } from '../utils/imageGenerator';
 import { useSEO } from '../utils/useSEO';
 import { normalizeVietnamese } from '../utils/search';
+import {
+  useTranslation,
+  localizeTool,
+  localizePricingLabel,
+  localizeLevelLabel,
+} from '../i18n';
 
 export const ToolDetailPage: React.FC = () => {
+  const { lang, isEn } = useTranslation();
   const { slug } = useParams<{ slug: string }>();
   const location = useLocation();
   const isAiRoute = location.pathname.startsWith('/ai-tools');
@@ -42,30 +49,35 @@ export const ToolDetailPage: React.FC = () => {
   const matchedMartech = useMemo(() => marketingTools.find((t) => t.slug === slug), [slug]);
   const matchedAi = useMemo(() => aiTools.find((t) => t.slug === slug), [slug]);
 
-  const tool = isAiRoute ? (matchedAi || matchedMartech) : (matchedMartech || matchedAi);
+  const rawTool = isAiRoute ? (matchedAi || matchedMartech) : (matchedMartech || matchedAi);
+  const tool = useMemo(() => (rawTool ? localizeTool(rawTool, lang) : undefined), [rawTool, lang]);
 
-  const isAiHub = Boolean(tool?.isAiTool);
+  const isAiHub = Boolean(rawTool?.isAiTool);
   const hubBasePath = isAiHub ? '/ai-tools' : '/cong-cu';
-  const hubName = isAiHub ? 'Sàn AI Tools' : 'Sàn Công Cụ Marketing';
+  const hubName = isAiHub
+    ? isEn
+      ? 'AI Tools Hub'
+      : 'Sàn AI Tools'
+    : isEn
+      ? 'Marketing Tools Hub'
+      : 'Sàn Công Cụ Marketing';
 
   const relatedTools = useMemo(() => {
-    if (!tool) return [];
-    const pool = tool.isAiTool ? aiTools : marketingTools;
+    if (!rawTool) return [];
+    const pool = rawTool.isAiTool ? aiTools : marketingTools;
     return pool
-      .filter((t) => t.categorySlug === tool.categorySlug && t.id !== tool.id)
+      .filter((t) => t.categorySlug === rawTool.categorySlug && t.id !== rawTool.id)
       .slice(0, 4);
-  }, [tool]);
+  }, [rawTool]);
 
-  // Tự động khớp bài viết thực hành liên quan từ thư viện 119 bài (SEO Internal Linking Cluster)
   const relatedAcademicArticles = useMemo(() => {
-    if (!tool) return [];
-    if (tool.relatedArticleSlugs && tool.relatedArticleSlugs.length > 0) {
-      const explicit = articles.filter((a) => tool.relatedArticleSlugs?.includes(a.slug));
+    if (!rawTool) return [];
+    if (rawTool.relatedArticleSlugs && rawTool.relatedArticleSlugs.length > 0) {
+      const explicit = articles.filter((a) => rawTool.relatedArticleSlugs?.includes(a.slug));
       if (explicit.length >= 4) return explicit.slice(0, 4);
     }
 
     const toolCatToArticleCat: Record<string, string> = {
-      // Martech categories
       'vietnam-martech': 'quang-cao-b2b-tang-truong',
       'seo-keyword-research': 'seo-content-marketing',
       'analytics-tracking': 'do-luong-marketing',
@@ -77,7 +89,6 @@ export const ToolDetailPage: React.FC = () => {
       'performance-ads-affiliate': 'quang-cao-b2b-tang-truong',
       'pr-event-influencer': 'social-video-marketing',
       'b2b-cdp-retention': 'quang-cao-b2b-tang-truong',
-      // AI Tools categories
       'vietnam-ai-tools': 'ai-marketing',
       'llm-chatbots': 'ai-marketing',
       'ai-research-academic': 'do-luong-marketing',
@@ -89,8 +100,8 @@ export const ToolDetailPage: React.FC = () => {
       'ai-coding-agents': 'ai-marketing',
     };
 
-    const targetArticleCat = toolCatToArticleCat[tool.categorySlug] || 'ai-marketing';
-    const normTokens = tool.tags.map((t) => normalizeVietnamese(t));
+    const targetArticleCat = toolCatToArticleCat[rawTool.categorySlug] || 'ai-marketing';
+    const normTokens = rawTool.tags.map((t) => normalizeVietnamese(t));
 
     const scored = articles.map((art) => {
       let score = 0;
@@ -105,16 +116,20 @@ export const ToolDetailPage: React.FC = () => {
 
     scored.sort((a, b) => b.score - a.score);
     return scored.slice(0, 4).map((s) => s.art);
-  }, [tool]);
+  }, [rawTool]);
 
-  // Auto-fallback cho dữ liệu AEO/GEO
+  const pricingText = rawTool ? localizePricingLabel(rawTool.pricing, lang) : '';
+  const levelText = rawTool ? localizeLevelLabel(rawTool.level, lang) : '';
+
   const aeoDirectAnswer = useMemo(() => {
-    if (!tool) return '';
+    if (!tool || !rawTool) return '';
     return (
       tool.whatIsIt ||
-      `${tool.name} là ${tool.tagline.toLowerCase()}. ${tool.excerpt} Công cụ thuộc nhóm ${tool.category}, hoạt động theo mô hình ${tool.pricing} (${tool.pricingDetail}) với độ khó ở mức ${tool.level}.`
+      (isEn
+        ? `${tool.name} (${tool.tagline}) belongs to ${tool.category}, operating on a ${pricingText} model (${tool.pricingDetail}) at a ${levelText} difficulty level.`
+        : `${tool.name} là ${tool.tagline.toLowerCase()}. ${tool.excerpt} Công cụ thuộc nhóm ${tool.category}, hoạt động theo mô hình ${tool.pricing} (${tool.pricingDetail}) với độ khó ở mức ${tool.level}.`)
     );
-  }, [tool]);
+  }, [tool, rawTool, isEn, pricingText, levelText]);
 
   const howToSteps = useMemo(() => {
     if (!tool) return [];
@@ -129,33 +144,21 @@ export const ToolDetailPage: React.FC = () => {
 
   const faqList = useMemo(() => {
     if (!tool) return [];
-    const baseFaqs = tool.faqs ? [...tool.faqs] : [];
-    const defaultFaqs = [
+    if (tool.faqs && tool.faqs.length > 0) return tool.faqs;
+    return [
       {
         q: `${tool.name} là gì và sinh viên dùng vào việc gì?`,
         a: `${aeoDirectAnswer} Trong học tập và dự án thực tế, sinh viên thường dùng ${tool.name} để: ${tool.useCases.join(' ')}`,
       },
       {
         q: `${tool.name} có miễn phí không? Chi phí và giới hạn bản miễn phí như thế nào?`,
-        a: `${tool.name} áp dụng mô hình ${tool.pricing} (${tool.pricingDetail}). ${
-          tool.studentPerk ? `Ưu đãi/Đặc quyền sinh viên: ${tool.studentPerk}` : ''
-        } Tuy nhiên cần lưu ý giới hạn: ${tool.limitations}`,
+        a: `${tool.name} áp dụng mô hình ${tool.pricing} (${tool.pricingDetail}). Tuy nhiên cần lưu ý giới hạn: ${tool.limitations}`,
       },
       {
         q: `Mẹo sử dụng ${tool.name} hiệu quả nhất khi làm đồ án / nghiên cứu là gì?`,
-        a: `${tool.studentTip} Mức độ tiếp cận của công cụ được đánh giá ở ngưỡng "${tool.level}", rất phù hợp cho ${
-          tool.bestFor || 'sinh viên đại học, nhà nghiên cứu và Marketer thực chiến'
-        }.`,
+        a: `${tool.studentTip}`,
       },
     ];
-
-    const existingQuestions = new Set(baseFaqs.map((f) => f.q.toLowerCase()));
-    for (const df of defaultFaqs) {
-      if (!existingQuestions.has(df.q.toLowerCase()) && baseFaqs.length < 4) {
-        baseFaqs.push(df);
-      }
-    }
-    return baseFaqs;
   }, [tool, aeoDirectAnswer]);
 
   const coverUrl = tool
@@ -163,7 +166,7 @@ export const ToolDetailPage: React.FC = () => {
         title: tool.name,
         category: tool.category,
         topic: tool.tagline,
-        readTime: tool.pricing,
+        readTime: pricingText,
       })
     : '';
 
@@ -173,128 +176,26 @@ export const ToolDetailPage: React.FC = () => {
 
   useSEO({
     title: tool
-      ? `${tool.name} Là Gì? Đánh Giá, Chi Phí & Hướng Dẫn Thực Hành Cho Sinh Viên | Marketing2Student`
-      : 'Chi tiết công cụ | Marketing2Student',
+      ? isEn
+        ? `${tool.name} Review, Pricing & Student Guide | Marketing2Student`
+        : `${tool.name} Là Gì? Đánh Giá, Chi Phí & Hướng Dẫn Thực Hành Cho Sinh Viên | Marketing2Student`
+      : isEn
+        ? 'Tool Details | Marketing2Student'
+        : 'Chi tiết công cụ | Marketing2Student',
     description: tool
-      ? `${tool.name}: ${tool.excerpt} Xem chi tiết bảng giá (${tool.pricing}), ưu nhược điểm, quy trình 4 bước thực hành và mẹo áp dụng.`
-      : 'Thông số, chi phí và ứng dụng thực tế của công cụ.',
+      ? isEn
+        ? `${tool.name}: ${tool.excerpt} Explore pricing (${pricingText}), pros & limitations, 4-step workflow, and student tips.`
+        : `${tool.name}: ${tool.excerpt} Xem chi tiết bảng giá (${tool.pricing}), ưu nhược điểm, quy trình 4 bước thực hành và mẹo áp dụng.`
+      : isEn
+        ? 'Tool specifications, pricing, and practical marketing workflows.'
+        : 'Thông số, chi phí và ứng dụng thực tế của công cụ.',
     canonicalUrl,
     ogImage: coverUrl,
     ogType: 'article',
     publishedTime: tool?.verifiedAt,
     modifiedTime: tool?.verifiedAt,
-    keywords: tool
-      ? [
-          tool.name,
-          `${tool.name} là gì`,
-          `hướng dẫn sử dụng ${tool.name}`,
-          `cách dùng ${tool.name} miễn phí`,
-          tool.category,
-          ...tool.tags,
-          isAiHub ? 'công cụ AI cho sinh viên' : 'công cụ marketing cho sinh viên',
-          'marketing2student',
-        ]
-      : [],
-    jsonLdSchemas: tool
-      ? [
-          {
-            '@context': 'https://schema.org',
-            '@type': 'SoftwareApplication',
-            name: tool.name,
-            alternateName: tool.tags[0] || tool.name,
-            description: aeoDirectAnswer,
-            applicationCategory: isAiHub ? 'DeveloperApplication' : 'BusinessApplication',
-            applicationSubCategory: tool.category,
-            operatingSystem: tool.platforms || 'Web Browser, Cloud SaaS',
-            inLanguage: 'vi-VN',
-            url: canonicalUrl,
-            sameAs: [tool.officialUrl],
-            image: coverUrl,
-            featureList: tool.useCases,
-            offers: {
-              '@type': 'Offer',
-              price: '0',
-              priceCurrency: 'VND',
-              description: `${tool.pricing} — ${tool.pricingDetail}`,
-              availability: 'https://schema.org/InStock',
-            },
-            review: {
-              '@type': 'Review',
-              author: {
-                '@type': 'Person',
-                name: 'ThS. Trần Thanh Tùng',
-                jobTitle: 'Giảng viên Marketing • Trường Đại học Nguyễn Tất Thành (NTTU)',
-                url: 'https://marketing2student.com/gioi-thieu',
-              },
-              datePublished: tool.verifiedAt,
-              reviewBody: `${tool.excerpt} Ưu điểm: ${tool.pros.join('; ')}. Giới hạn cần lưu ý: ${tool.limitations}. Lời khuyên cho sinh viên: ${tool.studentTip}`,
-              reviewRating: {
-                '@type': 'Rating',
-                ratingValue: tool.featured ? '4.9' : '4.7',
-                bestRating: '5',
-                worstRating: '1',
-              },
-            },
-          },
-          {
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              {
-                '@type': 'ListItem',
-                position: 1,
-                name: 'Trang chủ',
-                item: 'https://marketing2student.com/',
-              },
-              {
-                '@type': 'ListItem',
-                position: 2,
-                name: hubName,
-                item: `https://marketing2student.com${hubBasePath}`,
-              },
-              {
-                '@type': 'ListItem',
-                position: 3,
-                name: tool.category,
-                item: `https://marketing2student.com${hubBasePath}?cat=${tool.categorySlug}`,
-              },
-              {
-                '@type': 'ListItem',
-                position: 4,
-                name: tool.name,
-                item: canonicalUrl,
-              },
-            ],
-          },
-          {
-            '@context': 'https://schema.org',
-            '@type': 'HowTo',
-            name: `Cách sử dụng ${tool.name} hiệu quả cho học tập, nghiên cứu & chiến dịch`,
-            description: `Quy trình ${howToSteps.length} bước thiết lập và ứng dụng ${tool.name} thực chiến dành cho sinh viên.`,
-            step: howToSteps.map((st, idx) => ({
-              '@type': 'HowToStep',
-              position: idx + 1,
-              name: `Bước ${idx + 1}`,
-              text: st,
-            })),
-          },
-          {
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            mainEntity: faqList.map((f) => ({
-              '@type': 'Question',
-              name: f.q,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: f.a,
-              },
-            })),
-          },
-        ]
-      : [],
   });
 
-  // Điều hướng an toàn chuẩn SEO (0% Duplicate URL & 0% 404 cho các link cũ)
   if (slug && !isAiRoute && !matchedMartech && matchedAi) {
     return <Navigate to={`/ai-tools/${slug}`} replace />;
   }
@@ -315,7 +216,7 @@ export const ToolDetailPage: React.FC = () => {
     return found.isAiTool ? `/ai-tools/${found.slug}` : `/cong-cu/${found.slug}`;
   };
 
-  if (!tool) {
+  if (!tool || !rawTool) {
     return (
       <div className="bg-surface-100 min-h-[70vh] py-16">
         <div className="max-w-4xl mx-auto px-4 text-center">
@@ -325,21 +226,23 @@ export const ToolDetailPage: React.FC = () => {
             ) : (
               <Wrench className="w-12 h-12 text-slate-300 mx-auto mb-3" />
             )}
-            <h2 className="text-xl font-bold text-ink-900">Không tìm thấy công cụ</h2>
+            <h2 className="text-xl font-bold text-ink-900">
+              {isEn ? 'Tool Not Found' : 'Không tìm thấy công cụ'}
+            </h2>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link
                 to="/ai-tools"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand-600 text-white text-xs font-bold uppercase"
               >
                 <Bot className="w-4 h-4" />
-                <span>Về Sàn AI Tools</span>
+                <span>{isEn ? 'Back to AI Tools Hub' : 'Về Sàn AI Tools'}</span>
               </Link>
               <Link
                 to="/cong-cu"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-slate-300 bg-white text-ink-900 text-xs font-bold uppercase"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>Về Sàn Công Cụ Marketing</span>
+                <span>{isEn ? 'Back to Martech Hub' : 'Về Sàn Công Cụ Marketing'}</span>
               </Link>
             </div>
           </div>
@@ -354,7 +257,7 @@ export const ToolDetailPage: React.FC = () => {
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-xs text-ink-500 flex-wrap">
           <Link to="/" className="text-brand-600 hover:underline">
-            Trang chủ
+            {isEn ? 'Home' : 'Trang chủ'}
           </Link>
           <span>›</span>
           <Link to={hubBasePath} className="text-brand-600 hover:underline font-semibold">
@@ -371,7 +274,6 @@ export const ToolDetailPage: React.FC = () => {
         {/* 1. Main Hero & Entity Datasheet Card */}
         <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-6 sm:p-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            {/* Left Cover & Student Tip */}
             <div className="lg:col-span-5 space-y-4">
               <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
                 <img src={coverUrl} alt={tool.name} className="w-full h-full object-cover" />
@@ -380,7 +282,7 @@ export const ToolDetailPage: React.FC = () => {
               <div className="p-4 rounded-xl bg-brand-50/70 border border-brand-200 text-xs space-y-1.5">
                 <div className="font-bold text-ink-900 flex items-center gap-1.5">
                   <GraduationCap className="w-4 h-4 text-brand-600 shrink-0" />
-                  <span>Lời khuyên thực chiến cho Sinh viên (Student Tip):</span>
+                  <span>{isEn ? 'Practical Student Pro-Tip:' : 'Lời khuyên thực chiến cho Sinh viên (Student Tip):'}</span>
                 </div>
                 <p className="text-ink-700 leading-relaxed">{tool.studentTip}</p>
               </div>
@@ -389,14 +291,13 @@ export const ToolDetailPage: React.FC = () => {
                 <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs space-y-1.5">
                   <div className="font-bold text-emerald-950 flex items-center gap-1.5">
                     <Gift className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>Đặc quyền Miễn phí & Ưu đãi Giáo dục (.edu.vn):</span>
+                    <span>{isEn ? 'Free Tier & Education (.edu.vn) Perks:' : 'Đặc quyền Miễn phí & Ưu đãi Giáo dục (.edu.vn):'}</span>
                   </div>
                   <p className="text-emerald-900/90 leading-relaxed">{tool.studentPerk}</p>
                 </div>
               )}
             </div>
 
-            {/* Right Specs & GEO Entity Table */}
             <div className="lg:col-span-7 space-y-4">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="bg-brand-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded flex items-center gap-1">
@@ -405,57 +306,60 @@ export const ToolDetailPage: React.FC = () => {
                 </span>
                 <span className="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold px-2.5 py-0.5 rounded flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>Thẩm định EEAT • Cập nhật: {tool.verifiedAt}</span>
+                  <span>{isEn ? `EEAT Verified • Updated: ${tool.verifiedAt}` : `Thẩm định EEAT • Cập nhật: ${tool.verifiedAt}`}</span>
                 </span>
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-extrabold text-ink-900">
-                {tool.name} — Đánh Giá, Chi Phí & Hướng Dẫn Thực Hành
+                {isEn
+                  ? `${tool.name} — Review, Pricing & Practical Guide`
+                  : `${tool.name} — Đánh Giá, Chi Phí & Hướng Dẫn Thực Hành`}
               </h1>
               <p className="text-sm font-semibold text-brand-700">{tool.tagline}</p>
 
-              {/* AEO Direct Answer Box */}
               <div className="bg-slate-50 border-l-4 border-brand-600 rounded-r-xl p-4 space-y-1">
                 <div className="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">
-                  Tóm tắt định nghĩa cốt lõi ({tool.name} là gì?)
+                  {isEn ? `Core Definition (What is ${tool.name}?)` : `Tóm tắt định nghĩa cốt lõi (${tool.name} là gì?)`}
                 </div>
                 <p className="text-xs sm:text-sm text-ink-800 leading-relaxed font-medium">{aeoDirectAnswer}</p>
               </div>
 
-              {/* GEO Entity Specs Matrix */}
               <div className="bg-white border border-slate-200/90 rounded-xl divide-y divide-slate-100 text-xs">
                 <div className="grid grid-cols-12 gap-2 p-3 items-center">
                   <span className="col-span-4 text-ink-500 font-medium flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-brand-600 shrink-0" />
-                    <span>Mô hình chi phí:</span>
+                    <span>{isEn ? 'Pricing Model:' : 'Mô hình chi phí:'}</span>
                   </span>
                   <span className="col-span-8 font-bold text-ink-900">
-                    {tool.pricing} — <span className="font-normal text-ink-700">{tool.pricingDetail}</span>
+                    {pricingText} — <span className="font-normal text-ink-700">{tool.pricingDetail}</span>
                   </span>
                 </div>
 
                 <div className="grid grid-cols-12 gap-2 p-3 items-center">
                   <span className="col-span-4 text-ink-500 font-medium flex items-center gap-1.5">
                     <Wrench className="w-3.5 h-3.5 text-brand-600 shrink-0" />
-                    <span>Độ khó tiếp cận:</span>
+                    <span>{isEn ? 'Difficulty:' : 'Độ khó tiếp cận:'}</span>
                   </span>
-                  <span className="col-span-8 font-semibold text-ink-800">{tool.level}</span>
+                  <span className="col-span-8 font-semibold text-ink-800">{levelText}</span>
                 </div>
 
                 <div className="grid grid-cols-12 gap-2 p-3 items-center">
                   <span className="col-span-4 text-ink-500 font-medium flex items-center gap-1.5">
                     <Users className="w-3.5 h-3.5 text-brand-600 shrink-0" />
-                    <span>Phù hợp nhất cho:</span>
+                    <span>{isEn ? 'Best suited for:' : 'Phù hợp nhất cho:'}</span>
                   </span>
                   <span className="col-span-8 text-ink-800">
-                    {tool.bestFor || 'Sinh viên đại học, nhà nghiên cứu và chuyên viên Marketing thực chiến.'}
+                    {tool.bestFor ||
+                      (isEn
+                        ? 'University students, academic researchers, and marketing practitioners.'
+                        : 'Sinh viên đại học, nhà nghiên cứu và chuyên viên Marketing thực chiến.')}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-12 gap-2 p-3 items-center">
                   <span className="col-span-4 text-ink-500 font-medium flex items-center gap-1.5">
                     <Monitor className="w-3.5 h-3.5 text-brand-600 shrink-0" />
-                    <span>Nền tảng hỗ trợ:</span>
+                    <span>{isEn ? 'Platforms:' : 'Nền tảng hỗ trợ:'}</span>
                   </span>
                   <span className="col-span-8 text-ink-800">{tool.platforms || 'Web Browser (Cloud SaaS)'}</span>
                 </div>
@@ -463,15 +367,15 @@ export const ToolDetailPage: React.FC = () => {
                 <div className="grid grid-cols-12 gap-2 p-3 items-center">
                   <span className="col-span-4 text-ink-500 font-medium flex items-center gap-1.5">
                     <Globe className="w-3.5 h-3.5 text-brand-600 shrink-0" />
-                    <span>Hỗ trợ Tiếng Việt:</span>
+                    <span>{isEn ? 'Language Support:' : 'Hỗ trợ Tiếng Việt:'}</span>
                   </span>
                   <span className="col-span-8 text-ink-800">
-                    {tool.vietnameseSupport || 'Hỗ trợ tốt dữ liệu và ký tự tiếng Việt.'}
+                    {tool.vietnameseSupport ||
+                      (isEn ? 'Supports UTF-8 multilingual prompts and datasets.' : 'Hỗ trợ tốt dữ liệu và ký tự tiếng Việt.')}
                   </span>
                 </div>
               </div>
 
-              {/* Tags */}
               <div className="flex flex-wrap gap-1.5">
                 {tool.tags.map((tag) => (
                   <Link
@@ -485,7 +389,6 @@ export const ToolDetailPage: React.FC = () => {
                 ))}
               </div>
 
-              {/* Action CTA */}
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <a
                   href={tool.officialUrl}
@@ -493,165 +396,173 @@ export const ToolDetailPage: React.FC = () => {
                   rel="noopener noreferrer"
                   className="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-xs transition-colors"
                 >
-                  <span>Mở Trang Chủ {tool.name}</span>
+                  <span>{isEn ? `Visit ${tool.name}` : `Mở Trang Chủ ${tool.name}`}</span>
                   <ExternalLink className="w-4 h-4" />
                 </a>
                 <Link
                   to={`${hubBasePath}?cat=${tool.categorySlug}`}
                   className="px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-ink-800 font-semibold text-xs transition-colors"
                 >
-                  So sánh công cụ cùng nhóm
+                  {isEn ? 'Compare similar tools' : 'So sánh công cụ cùng nhóm'}
                 </Link>
               </div>
             </div>
           </div>
         </div>
 
-        {/* 2. Use Cases, Pros & Limitations + 3. HowTo + 4. Long-Form Body (10 VNE Points Unlock) */}
+        {/* 2. Unlockable Deep Guide */}
         <VneUnlockGate
           itemKey={`tool:${tool.slug}`}
           title={tool.name}
-          description={`Sử dụng 10 VNE Points để mở khóa hướng dẫn thực hành ${howToSteps.length} bước, ưu/nhược điểm, mẫu câu lệnh Prompt thực chiến và so sánh đối thủ của ${tool.name}.`}
+          description={
+            isEn
+              ? `Spend 10 VNE Points to unlock the ${howToSteps.length}-step practical workflow, pros & limitations, sample prompts, and competitor comparisons for ${tool.name}.`
+              : `Sử dụng 10 VNE Points để mở khóa hướng dẫn thực hành ${howToSteps.length} bước, ưu/nhược điểm, mẫu câu lệnh Prompt thực chiến và so sánh đối thủ của ${tool.name}.`
+          }
         >
           <div className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-soft space-y-3">
-            <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-brand-600" />
-              <span>Ứng dụng thực tế vào Học tập & Đồ án</span>
-            </h2>
-            <ul className="space-y-2.5 text-xs text-ink-700 leading-relaxed">
-              {tool.useCases.map((u, idx) => (
-                <li key={idx} className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" />
-                  <span>{u}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+              <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-soft space-y-3">
+                <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-brand-600" />
+                  <span>{isEn ? 'Practical Use Cases & Coursework' : 'Ứng dụng thực tế vào Học tập & Đồ án'}</span>
+                </h2>
+                <ul className="space-y-2.5 text-xs text-ink-700 leading-relaxed">
+                  {tool.useCases.map((u, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" />
+                      <span>{u}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-soft space-y-3">
-            <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <span>Ưu điểm nổi bật</span>
-            </h2>
-            <ul className="space-y-2.5 text-xs text-ink-700 leading-relaxed">
-              {tool.pros.map((p, idx) => (
-                <li key={idx} className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>{p}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+              <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-soft space-y-3">
+                <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                  <span>{isEn ? 'Key Strengths' : 'Ưu điểm nổi bật'}</span>
+                </h2>
+                <ul className="space-y-2.5 text-xs text-ink-700 leading-relaxed">
+                  {tool.pros.map((p, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>{p}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-          <div className="bg-amber-50/60 rounded-2xl border border-amber-200 p-6 shadow-soft space-y-3">
-            <h2 className="text-sm font-extrabold uppercase tracking-wider text-amber-900 flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 text-amber-600" />
-              <span>Giới hạn cần biết trước</span>
-            </h2>
-            <p className="text-xs text-amber-900/90 leading-relaxed">{tool.limitations}</p>
-          </div>
-        </div>
-
-        {/* 3. HowTo Step-by-Step Guide & Practical Exercise / Prompt Box */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className={`${tool.samplePromptOrTask || (tool.alternatives && tool.alternatives.length > 0) ? 'lg:col-span-7' : 'lg:col-span-12'} bg-white rounded-2xl border border-slate-200 p-6 shadow-soft space-y-4`}>
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h2 className="text-sm sm:text-base font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
-                <ListChecks className="w-5 h-5 text-brand-600" />
-                <span>Quy Trình {howToSteps.length} Bước Thực Hành Nhanh ({tool.name})</span>
-              </h2>
-              <span className="text-[10px] font-bold uppercase bg-brand-50 text-brand-700 border border-brand-200 px-2 py-0.5 rounded">
-                HowTo Schema
-              </span>
+              <div className="bg-amber-50/60 rounded-2xl border border-amber-200 p-6 shadow-soft space-y-3">
+                <h2 className="text-sm font-extrabold uppercase tracking-wider text-amber-900 flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4 text-amber-600" />
+                  <span>{isEn ? 'Known Limitations' : 'Giới hạn cần biết trước'}</span>
+                </h2>
+                <p className="text-xs text-amber-900/90 leading-relaxed">{tool.limitations}</p>
+              </div>
             </div>
 
-            <ol className="space-y-3">
-              {howToSteps.map((step, index) => (
-                <li
-                  key={index}
-                  className="flex items-start gap-3.5 p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 text-xs sm:text-sm text-ink-800 leading-relaxed"
-                >
-                  <span className="w-6 h-6 rounded-lg bg-brand-600 text-white font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
-                    {index + 1}
-                  </span>
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          {(tool.samplePromptOrTask || (tool.alternatives && tool.alternatives.length > 0)) && (
-            <div className="lg:col-span-5 space-y-5">
-              {tool.samplePromptOrTask && (
-                <div className="bg-gradient-to-br from-[#1c244b] to-[#046bd2] text-white rounded-2xl p-6 shadow-soft space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider bg-white/15 px-2.5 py-0.5 rounded">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                      <span>BÀI TẬP / MẪU CÂU LỆNH THỰC HÀNH</span>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className={`${(!isEn && tool.samplePromptOrTask) || (!isEn && tool.alternatives && tool.alternatives.length > 0) ? 'lg:col-span-7' : 'lg:col-span-12'} bg-white rounded-2xl border border-slate-200 p-6 shadow-soft space-y-4`}>
+                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                  <h2 className="text-sm sm:text-base font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
+                    <ListChecks className="w-5 h-5 text-brand-600" />
+                    <span>
+                      {isEn
+                        ? `${howToSteps.length}-Step Quick-Start Workflow (${tool.name})`
+                        : `Quy Trình ${howToSteps.length} Bước Thực Hành Nhanh (${tool.name})`}
                     </span>
-                    <button
-                      onClick={() => handleCopyPrompt(tool.samplePromptOrTask!)}
-                      className="inline-flex items-center gap-1 text-[11px] font-bold bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg transition-colors"
-                    >
-                      {copiedPrompt ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5" />}
-                      <span>{copiedPrompt ? 'Đã chép' : 'Sao chép'}</span>
-                    </button>
-                  </div>
-                  <p className="text-xs sm:text-sm text-slate-100 leading-relaxed bg-black/20 p-4 rounded-xl border border-white/15 font-mono">
-                    {tool.samplePromptOrTask}
-                  </p>
-                </div>
-              )}
-
-              {tool.alternatives && tool.alternatives.length > 0 && (
-                <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-soft space-y-3">
-                  <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
-                    <GitCompare className="w-4 h-4 text-brand-600" />
-                    <span>Đặt Lên Bàn Cân So Sánh (Alternatives)</span>
                   </h2>
-                  <div className="space-y-2.5">
-                    {tool.alternatives.map((alt, idx) => {
-                      const altUrl = resolveAlternativeLink(alt.slug);
-                      return (
-                        <div key={idx} className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
-                          <div className="font-bold text-ink-900 flex items-center justify-between">
-                            <span>So với {alt.name}</span>
-                            {altUrl && (
-                              <Link to={altUrl} className="text-[11px] text-brand-600 hover:underline font-semibold">
-                                Xem công cụ ›
-                              </Link>
-                            )}
-                          </div>
-                          <p className="text-ink-600 leading-relaxed">{alt.comparison}</p>
-                        </div>
-                      );
-                    })}
-                  </div>
+                  <span className="text-[10px] font-bold uppercase bg-brand-50 text-brand-700 border border-brand-200 px-2 py-0.5 rounded">
+                    HowTo Schema
+                  </span>
+                </div>
+
+                <ol className="space-y-3">
+                  {howToSteps.map((step, index) => (
+                    <li
+                      key={index}
+                      className="flex items-start gap-3.5 p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 text-xs sm:text-sm text-ink-800 leading-relaxed"
+                    >
+                      <span className="w-6 h-6 rounded-lg bg-brand-600 text-white font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
+                        {index + 1}
+                      </span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              {!isEn && (tool.samplePromptOrTask || (tool.alternatives && tool.alternatives.length > 0)) && (
+                <div className="lg:col-span-5 space-y-5">
+                  {tool.samplePromptOrTask && (
+                    <div className="bg-gradient-to-br from-[#1c244b] to-[#046bd2] text-white rounded-2xl p-6 shadow-soft space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider bg-white/15 px-2.5 py-0.5 rounded">
+                          <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                          <span>BÀI TẬP / MẪU CÂU LỆNH THỰC HÀNH</span>
+                        </span>
+                        <button
+                          onClick={() => handleCopyPrompt(tool.samplePromptOrTask!)}
+                          className="inline-flex items-center gap-1 text-[11px] font-bold bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg transition-colors"
+                        >
+                          {copiedPrompt ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5" />}
+                          <span>{copiedPrompt ? 'Đã chép' : 'Sao chép'}</span>
+                        </button>
+                      </div>
+                      <p className="text-xs sm:text-sm text-slate-100 leading-relaxed bg-black/20 p-4 rounded-xl border border-white/15 font-mono">
+                        {tool.samplePromptOrTask}
+                      </p>
+                    </div>
+                  )}
+
+                  {tool.alternatives && tool.alternatives.length > 0 && (
+                    <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-soft space-y-3">
+                      <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
+                        <GitCompare className="w-4 h-4 text-brand-600" />
+                        <span>Đặt Lên Bàn Cân So Sánh (Alternatives)</span>
+                      </h2>
+                      <div className="space-y-2.5">
+                        {tool.alternatives.map((alt, idx) => {
+                          const altUrl = resolveAlternativeLink(alt.slug);
+                          return (
+                            <div key={idx} className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+                              <div className="font-bold text-ink-900 flex items-center justify-between">
+                                <span>So với {alt.name}</span>
+                                {altUrl && (
+                                  <Link to={altUrl} className="text-[11px] text-brand-600 hover:underline font-semibold">
+                                    Xem công cụ ›
+                                  </Link>
+                                )}
+                              </div>
+                              <p className="text-ink-600 leading-relaxed">{alt.comparison}</p>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
-          )}
-        </div>
 
-        {/* 4. Optional Long-Form SEO Content Body */}
-        {tool.contentHtml && (
-          <article className="bg-white rounded-2xl shadow-soft border border-slate-200 p-6 sm:p-8 lg:p-10">
-            <div
-              className="article-prose text-sm sm:text-base text-ink-800 leading-relaxed"
-              dangerouslySetInnerHTML={{ __html: tool.contentHtml }}
-            />
-          </article>
-        )}
+            {!isEn && tool.contentHtml && (
+              <article className="bg-white rounded-2xl shadow-soft border border-slate-200 p-6 sm:p-8 lg:p-10">
+                <div
+                  className="article-prose text-sm sm:text-base text-ink-800 leading-relaxed"
+                  dangerouslySetInnerHTML={{ __html: tool.contentHtml }}
+                />
+              </article>
+            )}
           </div>
         </VneUnlockGate>
 
-        {/* 5. AEO / GEO FAQ Box */}
+        {/* 5. AEO FAQ */}
         <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-6 space-y-4">
           <div className="flex items-center justify-between bg-slate-50 p-3 rounded border-l-4 border-brand-600">
             <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-ink-900">
-              CÂU HỎI THƯỜNG GẶP VỀ {tool.name.toUpperCase()} (AEO / GEO FAQ)
+              {isEn
+                ? `FREQUENTLY ASKED QUESTIONS ABOUT ${tool.name.toUpperCase()} (AEO / GEO FAQ)`
+                : `CÂU HỎI THƯỜNG GẶP VỀ ${tool.name.toUpperCase()} (AEO / GEO FAQ)`}
             </h2>
             <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded hidden sm:inline">
               FAQPage JSON-LD
@@ -670,16 +581,18 @@ export const ToolDetailPage: React.FC = () => {
           </div>
         </div>
 
-        {/* 6. Related Academic & Practical Articles */}
+        {/* 6. Related Articles */}
         {relatedAcademicArticles.length > 0 && (
           <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
                 <BookOpen className="w-4 h-4 text-brand-600" />
-                <span>BÀI VIẾT HỌC THUẬT & BÀI TẬP ỨNG DỤNG LIÊN QUAN</span>
+                <span>
+                  {isEn ? 'RELATED APPLIED & ACADEMIC ARTICLES' : 'BÀI VIẾT HỌC THUẬT & BÀI TẬP ỨNG DỤNG LIÊN QUAN'}
+                </span>
               </h2>
               <Link to="/blog" className="text-xs text-brand-600 font-bold hover:underline">
-                Xem kho 119 bài viết ›
+                {isEn ? `Browse all ${articles.length} articles ›` : `Xem kho ${articles.length} bài viết ›`}
               </Link>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
@@ -690,21 +603,25 @@ export const ToolDetailPage: React.FC = () => {
           </div>
         )}
 
-        {/* 7. Lecturer / Editorial Bio Bar */}
+        {/* 7. Lecturer Bio Bar */}
         <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <img
               src="/logo.jpg"
-              alt="ThS. Trần Thanh Tùng"
+              alt="Tung Tran, MBA"
               className="w-14 h-14 rounded-2xl object-cover border-2 border-brand-200 shadow-xs shrink-0"
             />
             <div>
               <h3 className="font-extrabold text-ink-900 text-sm sm:text-base flex items-center gap-1.5">
-                <span>Thẩm định chuyên môn: ThS. Trần Thanh Tùng (MBA)</span>
+                <span>
+                  {isEn ? 'Reviewed by: Tung Tran, MBA' : 'Thẩm định chuyên môn: ThS. Trần Thanh Tùng (MBA)'}
+                </span>
                 <CheckCircle2 className="w-4 h-4 text-brand-600" />
               </h3>
               <p className="text-xs text-ink-600 mt-0.5">
-                Giảng viên Marketing • Trường Đại học Nguyễn Tất Thành (NTTU) • Chủ biên hệ sinh thái học thuật VNEconomics & Marketing2Student
+                {isEn
+                  ? 'Marketing Lecturer • Nguyen Tat Thanh University (NTTU) • Founder of VNEconomics & Marketing2Student'
+                  : 'Giảng viên Marketing • Trường Đại học Nguyễn Tất Thành (NTTU) • Chủ biên hệ sinh thái học thuật VNEconomics & Marketing2Student'}
               </p>
             </div>
           </div>
@@ -712,22 +629,25 @@ export const ToolDetailPage: React.FC = () => {
             to="/gioi-thieu"
             className="px-4 py-2 rounded-xl border border-brand-600 text-brand-700 bg-brand-50 text-xs font-bold hover:bg-brand-100 transition-colors shrink-0 text-center"
           >
-            Tiêu chuẩn thẩm định EEAT
+            {isEn ? 'EEAT Editorial Standards' : 'Tiêu chuẩn thẩm định EEAT'}
           </Link>
         </div>
 
         {/* 8. Community Discussion */}
-        <ReviewSection articleSlug={`tool_${tool.slug}`} articleTitle={`Công cụ: ${tool.name}`} />
+        <ReviewSection
+          articleSlug={`tool_${tool.slug}`}
+          articleTitle={isEn ? `Tool: ${tool.name}` : `Công cụ: ${tool.name}`}
+        />
 
         {/* 9. Related Tools */}
         {relatedTools.length > 0 && (
           <div className="space-y-3 pt-4">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-extrabold uppercase tracking-wider text-ink-900">
-                CÔNG CỤ CÙNG NHÓM ({tool.category})
+                {isEn ? `MORE IN ${tool.category}` : `CÔNG CỤ CÙNG NHÓM (${tool.category})`}
               </h3>
               <Link to={`${hubBasePath}?cat=${tool.categorySlug}`} className="text-xs text-brand-600 font-bold hover:underline">
-                Xem tất cả ›
+                {isEn ? 'View all ›' : 'Xem tất cả ›'}
               </Link>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { LanguageProvider, useTranslation, localizeArticle } from './i18n';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
@@ -50,6 +51,7 @@ function QuickSearchDialog({
 }) {
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
+  const { isEn, lang } = useTranslation();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -67,7 +69,8 @@ function QuickSearchDialog({
 
   if (!isOpen) return null;
 
-  const filtered = query.trim() ? searchArticles(articles, query, 8) : [];
+  const localizedPool = isEn ? articles.map((a) => localizeArticle(a, lang)) : articles;
+  const filtered = query.trim() ? searchArticles(localizedPool, query, 8) : [];
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-ink-900/60 backdrop-blur-sm">
@@ -81,7 +84,11 @@ function QuickSearchDialog({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Tìm kiếm bài viết AI Marketing, SEO, GA4, UTM..."
+            placeholder={
+              isEn
+                ? 'Search AI Marketing, SEO, GA4, UTM articles...'
+                : 'Tìm kiếm bài viết AI Marketing, SEO, GA4, UTM...'
+            }
             className="w-full py-4 text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none"
             autoFocus
           />
@@ -125,12 +132,16 @@ function QuickSearchDialog({
           </div>
         ) : query.trim() ? (
           <div className="p-8 text-center text-xs text-ink-500">
-            Không tìm thấy kết quả nào cho "{query}"
+            {isEn ? `No results found for "${query}"` : `Không tìm thấy kết quả nào cho "${query}"`}
           </div>
         ) : (
           <div className="p-4 bg-slate-50 text-[11px] text-ink-400 flex items-center justify-between">
-            <span>Gõ từ khóa để tìm trong {articles.length} bài viết Marketing</span>
-            <span className="font-mono">ESC để đóng</span>
+            <span>
+              {isEn
+                ? `Type keywords to search across ${articles.length} Marketing articles`
+                : `Gõ từ khóa để tìm trong ${articles.length} bài viết Marketing`}
+            </span>
+            <span className="font-mono">{isEn ? 'ESC to close' : 'ESC để đóng'}</span>
           </div>
         )}
       </div>
@@ -143,6 +154,7 @@ export function App() {
 
   return (
     <BrowserRouter>
+      <LanguageProvider>
       <AuthProvider>
         <ScrollToTop />
         <div className="flex flex-col min-h-screen">
@@ -196,6 +208,7 @@ export function App() {
           />
         </div>
       </AuthProvider>
+      </LanguageProvider>
     </BrowserRouter>
   );
 }

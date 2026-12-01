@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { 
   Clock, 
@@ -13,7 +13,8 @@ import {
   Sparkles,
   Wrench,
   Tag,
-  ExternalLink
+  ExternalLink,
+  Globe
 } from 'lucide-react';
 import { articles } from '../data/articles';
 import { getCategoryDisplayName, resolveCategoryBySlugOrName } from '../data/categories';
@@ -25,189 +26,235 @@ import { ArticleQuizBox } from '../components/ArticleQuizBox';
 import { ArticleAiCompanion } from '../components/ArticleAiCompanion';
 import { VneUnlockGate } from '../components/VneUnlockGate';
 import { getPublishedArticles, getRelatedArticles, sortArticles } from '../utils/blog';
+import { callUserAI } from '../services/userAIService';
+import {
+  useTranslation,
+  localizeArticle,
+  localizeCategory,
+  localizeCategoryName,
+  localizeCategoryShortName,
+  localizeArticleFormatLabel,
+} from '../i18n';
+
+const VN_CHAR_RE =
+  /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ]/;
 
 export const ArticleDetailPage: React.FC = () => {
+  const { lang, isEn, setLanguage } = useTranslation();
   const { slug } = useParams<{ slug: string }>();
   const [isBookmarked, setIsBookmarked] = useState(false);
+  const [enBodyHtml, setEnBodyHtml] = useState<string | null>(null);
+  const [translatingFull, setTranslatingFull] = useState(false);
+  const [translateError, setTranslateError] = useState('');
 
   const sortedPublishedArticles = useMemo(
     () => sortArticles(getPublishedArticles(articles), 'latest'),
     []
   );
 
-  const article = useMemo(() => {
+  const rawArticle = useMemo(() => {
     if (!slug) return undefined;
     return sortedPublishedArticles.find((a) => a.slug === slug);
   }, [slug, sortedPublishedArticles]);
 
-  const categoryObj = useMemo(() => {
-    if (!article) return null;
-    return resolveCategoryBySlugOrName(article.categorySlug || article.category) || null;
-  }, [article]);
+  const article = useMemo(
+    () => (rawArticle ? localizeArticle(rawArticle, lang) : undefined),
+    [rawArticle, lang],
+  );
+
+  useEffect(() => {
+    setTranslateError('');
+    if (!slug || !isEn) {
+      setEnBodyHtml(null);
+      return;
+    }
+    try {
+      const cached = localStorage.getItem(`m2s_post_html_en_${slug}`);
+      if (cached && !VN_CHAR_RE.test(cached)) {
+        setEnBodyHtml(cached);
+        return;
+      }
+    } catch {
+      // Ignore storage read issues
+    }
+    setEnBodyHtml(null);
+  }, [slug, isEn]);
+
+  const rawCategoryObj = useMemo(() => {
+    if (!rawArticle) return null;
+    return resolveCategoryBySlugOrName(rawArticle.categorySlug || rawArticle.category) || null;
+  }, [rawArticle]);
+
+  const categoryObj = useMemo(
+    () => (rawCategoryObj ? localizeCategory(rawCategoryObj, lang) : null),
+    [rawCategoryObj, lang],
+  );
 
   const categoryDisplayName = useMemo(() => {
-    if (!article) return '';
-    return getCategoryDisplayName(article.categorySlug, article.category);
-  }, [article]);
+    if (!rawArticle) return '';
+    const viName = getCategoryDisplayName(rawArticle.categorySlug, rawArticle.category);
+    return isEn ? localizeCategoryName(rawArticle.categorySlug, viName, lang) : viName;
+  }, [rawArticle, isEn, lang]);
 
-  // Related articles: prioritize shared tags + format + category, then latest publishedAt
+  const categoryShortBadge = useMemo(() => {
+    if (!rawArticle) return '';
+    const viName = getCategoryDisplayName(rawArticle.categorySlug, rawArticle.category);
+    return isEn
+      ? localizeCategoryShortName(rawArticle.categorySlug, viName, lang)
+      : viName.split('&')[0].trim();
+  }, [rawArticle, isEn, lang]);
+
   const relatedArticles = useMemo(() => {
-    if (!article) return [];
-    return getRelatedArticles(article, sortedPublishedArticles, 6);
-  }, [article, sortedPublishedArticles]);
+    if (!rawArticle) return [];
+    return getRelatedArticles(rawArticle, sortedPublishedArticles, 6);
+  }, [rawArticle, sortedPublishedArticles]);
 
-  // Recent articles for Sticky Right Sidebar sorted by publishedAt
-  const latestSidebarArticles = useMemo(() => {
-    return sortedPublishedArticles.slice(0, 5);
-  }, [sortedPublishedArticles]);
+  const latestSidebarArticles = useMemo(
+    () => sortedPublishedArticles.slice(0, 5).map((a) => localizeArticle(a, lang)),
+    [sortedPublishedArticles, lang],
+  );
 
-  const popularSidebarArticles = useMemo(() => {
-    return sortedPublishedArticles
-      .filter((a) => a.hasPracticalExercise || a.hasAcademicCitation)
-      .slice(0, 6);
-  }, [sortedPublishedArticles]);
+  const popularSidebarArticles = useMemo(
+    () =>
+      sortedPublishedArticles
+        .filter((a) => a.hasPracticalExercise || a.hasAcademicCitation)
+        .slice(0, 6)
+        .map((a) => localizeArticle(a, lang)),
+    [sortedPublishedArticles, lang],
+  );
 
-  // Previous / Next article navigation
   const { prevArticle, nextArticle } = useMemo(() => {
-    if (!article) return { prevArticle: null, nextArticle: null };
-    const idx = sortedPublishedArticles.findIndex((a) => a.id === article.id);
+    if (!rawArticle) return { prevArticle: null, nextArticle: null };
+    const idx = sortedPublishedArticles.findIndex((a) => a.id === rawArticle.id);
+    const prev = idx > 0 ? sortedPublishedArticles[idx - 1] : null;
+    const next = idx >= 0 && idx < sortedPublishedArticles.length - 1 ? sortedPublishedArticles[idx + 1] : null;
     return {
-      prevArticle: idx > 0 ? sortedPublishedArticles[idx - 1] : null,
-      nextArticle: idx >= 0 && idx < sortedPublishedArticles.length - 1 ? sortedPublishedArticles[idx + 1] : null,
+      prevArticle: prev ? localizeArticle(prev, lang) : null,
+      nextArticle: next ? localizeArticle(next, lang) : null,
     };
-  }, [article, sortedPublishedArticles]);
+  }, [rawArticle, sortedPublishedArticles, lang]);
 
-  const coverUrl = article
+  const coverUrl = article && rawArticle
     ? getArticleCover({
         title: article.title,
-        category: article.category,
+        category: categoryDisplayName,
         topic: article.topic,
         readTime: article.readTime,
-        featuredImage: article.featuredImage,
+        featuredImage: rawArticle.featuredImage,
       })
     : '';
 
   const faqItems = useMemo(() => {
     if (!article) return [];
+    if (isEn) {
+      return [
+        {
+          q: `What is the core focus of "${article.title}"?`,
+          a: `${article.excerpt} Published under ${categoryDisplayName} (${article.topic}).`,
+        },
+        {
+          q: 'Who is this article designed for?',
+          a: 'Tailored for Marketing & Business students, growth marketers, and founders making data-backed and evidence-based marketing decisions.',
+        },
+        {
+          q: 'How can I apply this framework in practice?',
+          a: article.hasPracticalExercise
+            ? 'This entry includes a structured hands-on exercise. Follow the steps and share your findings in the Academic Discussion section below.'
+            : 'Map the analytical criteria in this breakdown against your active campaigns alongside GA4 tracking and controlled A/B tests.',
+        },
+      ];
+    }
     return [
       {
         q: `Trọng tâm cốt lõi của bài viết "${article.title}" là gì?`,
-        a: `${article.excerpt} Bài viết thuộc chuyên mục ${article.category}, tập trung vào chủ đề "${article.topic}".`,
+        a: `${article.excerpt} Bài viết thuộc chuyên mục ${article.category}, tập trung vào chủ đề "${rawArticle?.topic || article.topic}".`,
       },
       {
-        q: `Bài viết này dành cho đối tượng người đọc nào?`,
-        a: `Phù hợp cho sinh viên chuyên ngành Marketing, Quản trị kinh doanh, Marketer thực chiến và chủ doanh nghiệp muốn ra quyết định dựa trên dữ liệu và bằng chứng khoa học.`,
+        q: 'Bài viết này dành cho đối tượng người đọc nào?',
+        a: 'Phù hợp cho sinh viên chuyên ngành Marketing, Quản trị kinh doanh, Marketer thực chiến và chủ doanh nghiệp muốn ra quyết định dựa trên dữ liệu và bằng chứng khoa học.',
       },
       {
-        q: `Làm thế nào để áp dụng kiến thức trong bài vào thực tế?`,
+        q: 'Làm thế nào để áp dụng kiến thức trong bài vào thực tế?',
         a: article.hasPracticalExercise
-          ? `Bài viết có sẵn phần "Bài tập thực hành" từng bước. Bạn hãy thực hiện theo hướng dẫn trong bài và gửi kết quả xuống khung Thảo luận bên dưới để cùng trao đổi.`
-          : `Bạn có thể đối chiếu khung lý thuyết trong bài với chiến dịch hiện tại của thương hiệu, đồng thời kết hợp công cụ đo lường GA4 và thử nghiệm A/B.`,
+          ? 'Bài viết có sẵn phần "Bài tập thực hành" từng bước. Bạn hãy thực hiện theo hướng dẫn trong bài và gửi kết quả xuống khung Thảo luận bên dưới để cùng trao đổi.'
+          : 'Bạn có thể đối chiếu khung lý thuyết trong bài với chiến dịch hiện tại của thương hiệu, đồng thời kết hợp công cụ đo lường GA4 và thử nghiệm A/B.',
       },
     ];
-  }, [article]);
+  }, [article, rawArticle, categoryDisplayName, isEn]);
 
   useSEO({
-    title: article ? `${article.title} | Marketing2Student` : 'Bài viết Marketing2Student',
-    description: article?.excerpt || 'Thư viện kiến thức Marketing thực chiến chuẩn EEAT.',
+    title: article
+      ? `${article.title} | Marketing2Student`
+      : isEn
+        ? 'Marketing Article | Marketing2Student'
+        : 'Bài viết Marketing2Student',
+    description:
+      article?.excerpt ||
+      (isEn
+        ? 'EEAT-verified practical Marketing knowledge library.'
+        : 'Thư viện kiến thức Marketing thực chiến chuẩn EEAT.'),
     canonicalUrl: article ? `https://marketing2student.com/${article.slug}` : 'https://marketing2student.com/blog',
     ogImage: coverUrl || 'https://marketing2student.com/og-cover.png',
     ogType: 'article',
     publishedTime: article?.publishedAt,
     modifiedTime: article?.modifiedAt,
-    keywords: article ? [article.title, article.category, article.topic, ...article.tags, 'marketing2student'] : [],
-    jsonLdSchemas: article
-      ? [
-          {
-            '@context': 'https://schema.org',
-            '@type': 'Article',
-            'headline': article.title,
-            'description': article.excerpt,
-            'image': coverUrl,
-            'datePublished': article.publishedAt,
-            'dateModified': article.modifiedAt,
-            'author':
-              article.author === 'Marketing2Student'
-                ? {
-                    '@type': 'Organization',
-                    'name': 'Marketing2Student',
-                    'url': 'https://marketing2student.com/gioi-thieu',
-                  }
-                : {
-                    '@type': 'Person',
-                    'name': article.author,
-                    'jobTitle': article.authorRole,
-                    'url': 'https://marketing2student.com/gioi-thieu',
-                  },
-            'publisher': {
-              '@type': 'Organization',
-              'name': 'Marketing2Student',
-              'logo': {
-                '@type': 'ImageObject',
-                'url': 'https://marketing2student.com/logo.jpg',
-              },
-            },
-            'mainEntityOfPage': {
-              '@type': 'WebPage',
-              '@id': `https://marketing2student.com/${article.slug}`,
-            },
-          },
-          {
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            'itemListElement': [
-              {
-                '@type': 'ListItem',
-                'position': 1,
-                'name': 'Trang chủ',
-                'item': 'https://marketing2student.com/',
-              },
-              {
-                '@type': 'ListItem',
-                'position': 2,
-                'name': article.category,
-                'item': `https://marketing2student.com/category/${article.categorySlug}`,
-              },
-              {
-                '@type': 'ListItem',
-                'position': 3,
-                'name': article.title,
-                'item': `https://marketing2student.com/${article.slug}`,
-              },
-            ],
-          },
-          {
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            'mainEntity': faqItems.map((f) => ({
-              '@type': 'Question',
-              'name': f.q,
-              'acceptedAnswer': {
-                '@type': 'Answer',
-                'text': f.a,
-              },
-            })),
-          },
-        ]
-      : [],
+    keywords: article ? [article.title, categoryDisplayName, article.topic, ...article.tags, 'marketing2student'] : [],
   });
 
-  if (!article) {
+  const handleTranslateFullArticle = async () => {
+    if (!rawArticle || !article || !slug) return;
+    setTranslatingFull(true);
+    setTranslateError('');
+    try {
+      const sourcePlain = rawArticle.content
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 9500);
+      const reply = await callUserAI({
+        prompt: `Translate the following Vietnamese marketing article faithfully into clean, publication-grade English HTML using semantic tags (<p>, <h2>, <h3>, <ul>, <li>, <strong>). Output ONLY pure English HTML with ZERO Vietnamese words or diacritical characters:\n\nEnglish Title: ${article.title}\n\nVietnamese Source:\n${sourcePlain}`,
+      });
+      const cleaned = reply.replace(/^```html\s*/i, '').replace(/```\s*$/, '').trim();
+      if (VN_CHAR_RE.test(cleaned)) {
+        throw new Error('Translation contained residual Vietnamese characters. Please retry.');
+      }
+      setEnBodyHtml(cleaned);
+      try {
+        localStorage.setItem(`m2s_post_html_en_${slug}`, cleaned);
+      } catch {
+        // Ignore storage quota
+      }
+    } catch (err) {
+      setTranslateError(
+        err instanceof Error
+          ? err.message
+          : 'Please configure your free personal AI API Key in AI Lab first.',
+      );
+    } finally {
+      setTranslatingFull(false);
+    }
+  };
+
+  if (!article || !rawArticle) {
     return (
       <div className="bg-surface-100 min-h-[70vh] py-16">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <div className="bg-white p-12 rounded-2xl shadow-soft border border-slate-200">
             <BookOpen className="w-14 h-14 text-slate-300 mx-auto mb-3" />
-            <h2 className="text-xl font-bold text-ink-900">Không tìm thấy bài viết</h2>
+            <h2 className="text-xl font-bold text-ink-900">
+              {isEn ? 'Article Not Found' : 'Không tìm thấy bài viết'}
+            </h2>
             <p className="mt-2 text-sm text-ink-500">
-              Bài viết bạn đang tìm kiếm không tồn tại hoặc đã được cập nhật đường dẫn.
+              {isEn
+                ? 'The article you requested does not exist or its URL has changed.'
+                : 'Bài viết bạn đang tìm kiếm không tồn tại hoặc đã được cập nhật đường dẫn.'}
             </p>
             <Link
               to="/blog"
               className="mt-6 inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-brand-600 text-white text-xs font-bold uppercase tracking-wider hover:bg-brand-700 transition-colors shadow-xs"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Về Thư Viện Bài Viết Marketing2Student</span>
+              <span>{isEn ? 'Back to Articles Library' : 'Về Thư Viện Bài Viết Marketing2Student'}</span>
             </Link>
           </div>
         </div>
@@ -215,26 +262,27 @@ export const ArticleDetailPage: React.FC = () => {
     );
   }
 
+  const formatLabel = localizeArticleFormatLabel(rawArticle.articleFormat, lang);
+
   return (
     <div className="bg-surface-100 min-h-screen py-6 text-ink-900">
       <div className="w-full px-4 sm:px-6 lg:px-10 space-y-6">
         {/* Breadcrumbs */}
         <nav className="flex items-center gap-2 text-xs text-ink-500 flex-wrap">
-          <Link to="/" className="text-brand-600 hover:underline">Trang chủ</Link>
+          <Link to="/" className="text-brand-600 hover:underline">{isEn ? 'Home' : 'Trang chủ'}</Link>
           <span>›</span>
           <Link to="/blog" className="text-brand-600 hover:underline">Blog</Link>
           <span>›</span>
           <Link to={`/category/${article.categorySlug}`} className="text-brand-600 hover:underline">
-            {article.category}
+            {categoryDisplayName}
           </Link>
           <span>›</span>
           <span className="text-ink-900 font-semibold truncate max-w-md">{article.title}</span>
         </nav>
 
-        {/* Top Summary Card (VneconomicsStore 2-Column Header Style adapted for Academic & Practical Marketing Article) */}
+        {/* Top Summary Card */}
         <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left Cover Image (5 cols) */}
             <div className="lg:col-span-5 space-y-3">
               <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-100 group">
                 <img
@@ -244,18 +292,17 @@ export const ArticleDetailPage: React.FC = () => {
                 />
                 <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
                   <span className="bg-brand-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded shadow-xs">
-                    {categoryDisplayName.split('&')[0].trim()}
+                    {categoryShortBadge}
                   </span>
-                  {article.articleFormat && (
+                  {formatLabel && (
                     <span className="bg-ink-900/90 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">
-                      {article.articleFormat}
+                      {formatLabel}
                     </span>
                   )}
                 </div>
               </div>
             </div>
 
-            {/* Right Article Metadata & Quick Overview (7 cols) */}
             <div className="lg:col-span-7 space-y-4">
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <Link
@@ -267,13 +314,13 @@ export const ArticleDetailPage: React.FC = () => {
                 {article.hasPracticalExercise && (
                   <span className="px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 border border-amber-200 font-bold flex items-center gap-1">
                     <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                    <span>Có Bài Tập Thực Hành</span>
+                    <span>{isEn ? 'Hands-on Exercise' : 'Có Bài Tập Thực Hành'}</span>
                   </span>
                 )}
                 {article.hasAcademicCitation && (
                   <span className="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Có Trích Dẫn Nghiên Cứu (DOI)</span>
+                    <span>{isEn ? 'Cited Research (DOI)' : 'Có Trích Dẫn Nghiên Cứu (DOI)'}</span>
                   </span>
                 )}
               </div>
@@ -286,7 +333,6 @@ export const ArticleDetailPage: React.FC = () => {
                 {article.excerpt}
               </p>
 
-              {/* Author & Date Bar */}
               <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-slate-100 text-xs text-ink-500">
                 <Link to="/gioi-thieu" className="flex items-center gap-2 group">
                   <img
@@ -300,7 +346,7 @@ export const ArticleDetailPage: React.FC = () => {
                 </Link>
                 <span className="flex items-center gap-1">
                   <Calendar className="w-3.5 h-3.5 text-brand-600" />
-                  <span>Đăng ngày: {article.publishedAt}</span>
+                  <span>{isEn ? `Published: ${article.publishedAt}` : `Đăng ngày: ${article.publishedAt}`}</span>
                 </span>
                 <span className="flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5 text-brand-600" />
@@ -308,17 +354,16 @@ export const ArticleDetailPage: React.FC = () => {
                 </span>
               </div>
 
-              {/* Tags & Save Button */}
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  {article.tags.map((t, i) => (
+                  {article.tags.map((tg, i) => (
                     <Link
                       key={i}
-                      to={`/blog?q=${encodeURIComponent(t)}`}
+                      to={`/blog?q=${encodeURIComponent(tg)}`}
                       className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-ink-700 transition-colors"
                     >
                       <Tag className="w-3 h-3 text-brand-600" />
-                      <span>{t}</span>
+                      <span>{tg}</span>
                     </Link>
                   ))}
                 </div>
@@ -328,40 +373,107 @@ export const ArticleDetailPage: React.FC = () => {
                   className="px-4 py-1.5 rounded-lg border border-slate-300 bg-white text-ink-800 hover:text-brand-600 hover:border-brand-400 font-semibold text-xs flex items-center gap-1.5 transition-colors shadow-2xs"
                 >
                   <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-brand-600 text-brand-600' : ''}`} />
-                  <span>{isBookmarked ? 'Đã lưu bài học' : 'Lưu bài học'}</span>
+                  <span>
+                    {isBookmarked
+                      ? isEn
+                        ? 'Saved Lesson'
+                        : 'Đã lưu bài học'
+                      : isEn
+                        ? 'Save Lesson'
+                        : 'Lưu bài học'}
+                  </span>
                 </button>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Main 2-Column Reading Layout: Article Prose (8 cols) + Sticky Right Sidebar (4 cols) */}
+        {/* Main 2-Column Reading Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* LEFT: Main Article Content + AEO FAQ + Author Box + Discussion (8 cols) */}
           <div className="lg:col-span-8 space-y-6">
             <VneUnlockGate
               itemKey={`article:${article.slug}`}
               title={article.title}
-              description="Sử dụng 10 VNE Points để mở khóa toàn bộ nội dung chuyên sâu, ví dụ thực chiến và bài kiểm tra tóm tắt nhận lại +10 VNE Points ở cuối bài."
+              description={
+                isEn
+                  ? 'Spend 10 VNE Points to unlock the full analysis, practical exercises, and reading comprehension quiz (earn +10 VNE Points back upon completion).'
+                  : 'Sử dụng 10 VNE Points để mở khóa toàn bộ nội dung chuyên sâu, ví dụ thực chiến và bài kiểm tra tóm tắt nhận lại +10 VNE Points ở cuối bài.'
+              }
             >
-              <article className="bg-white rounded-2xl shadow-soft border border-slate-200 p-6 sm:p-8 lg:p-10">
-                {/* Article HTML Body */}
-                <div
-                  className="article-prose text-sm sm:text-base text-ink-800 leading-relaxed"
-                  dangerouslySetInnerHTML={{ __html: article.content }}
-                />
+              <article className="bg-white rounded-2xl shadow-soft border border-slate-200 p-6 sm:p-8 lg:p-10 space-y-5">
+                {isEn ? (
+                  <>
+                    <div className="rounded-xl border border-brand-200 bg-brand-50/60 p-5 space-y-1.5">
+                      <div className="text-xs font-extrabold uppercase tracking-wider text-brand-700">
+                        Executive Summary (AEO Answer Box)
+                      </div>
+                      <p className="text-sm text-ink-800 leading-relaxed">{article.excerpt}</p>
+                    </div>
 
-                {/* Bottom Tag Pills */}
+                    {enBodyHtml ? (
+                      <div
+                        className="article-prose text-sm sm:text-base text-ink-800 leading-relaxed"
+                        dangerouslySetInnerHTML={{ __html: enBodyHtml }}
+                      />
+                    ) : (
+                      <div className="rounded-xl border border-brand-200 bg-slate-50 p-5 space-y-3">
+                        <div className="flex items-center gap-2 text-xs font-extrabold text-brand-700 uppercase tracking-wider">
+                          <Globe className="w-4 h-4" />
+                          <span>Full English Article Edition</span>
+                        </div>
+                        <p className="text-xs sm:text-sm text-ink-700 leading-relaxed">
+                          Under our clean English-only reading policy, the original Vietnamese long-form body is hidden in English mode. Generate a complete, cached English translation instantly using your personal AI key (BYOK), or switch to the original Vietnamese edition below.
+                        </p>
+                        {translateError && (
+                          <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-700">
+                            {translateError}{' '}
+                            <Link to="/ai-lab" className="font-bold underline">
+                              Configure API Key in AI Lab →
+                            </Link>
+                          </div>
+                        )}
+                        <div className="flex flex-wrap gap-2.5">
+                          <button
+                            type="button"
+                            disabled={translatingFull}
+                            onClick={handleTranslateFullArticle}
+                            className="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold inline-flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                          >
+                            <Sparkles className="w-3.5 h-3.5" />
+                            <span>
+                              {translatingFull ? 'Translating full article...' : 'Translate Full Article with Personal AI'}
+                            </span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setLanguage('vi')}
+                            className="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:border-brand-600 text-ink-800 text-xs font-semibold cursor-pointer"
+                          >
+                            Read Original Vietnamese Edition
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <div
+                    className="article-prose text-sm sm:text-base text-ink-800 leading-relaxed"
+                    dangerouslySetInnerHTML={{ __html: rawArticle.content }}
+                  />
+                )}
+
                 <div className="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-xs font-bold text-ink-700 mr-1">Chủ đề liên quan:</span>
-                    {article.tags.map((t, idx) => (
+                    <span className="text-xs font-bold text-ink-700 mr-1">
+                      {isEn ? 'Related tags:' : 'Chủ đề liên quan:'}
+                    </span>
+                    {article.tags.map((tg, idx) => (
                       <Link
                         key={idx}
-                        to={`/blog?q=${encodeURIComponent(t)}`}
+                        to={`/blog?q=${encodeURIComponent(tg)}`}
                         className="text-xs font-semibold px-3 py-1 rounded-lg bg-brand-50 text-brand-700 border border-brand-200/70 hover:bg-brand-100 transition-colors"
                       >
-                        #{t}
+                        #{tg}
                       </Link>
                     ))}
                   </div>
@@ -371,18 +483,17 @@ export const ArticleDetailPage: React.FC = () => {
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-600 hover:text-rose-600 transition-colors"
                   >
                     <Heart className={`w-4 h-4 ${isBookmarked ? 'fill-rose-500 text-rose-500' : ''}`} />
-                    <span>Bài viết hữu ích</span>
+                    <span>{isEn ? 'Helpful article' : 'Bài viết hữu ích'}</span>
                   </button>
                 </div>
               </article>
 
-              {/* Reading Comprehension Quiz (+10 VNE Points) */}
               <div className="mt-6">
                 <ArticleQuizBox articleSlug={article.slug} articleTitle={article.title} />
               </div>
             </VneUnlockGate>
 
-            {/* Previous / Next Post Navigation */}
+            {/* Prev / Next */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {prevArticle ? (
                 <Link
@@ -391,7 +502,7 @@ export const ArticleDetailPage: React.FC = () => {
                 >
                   <span className="text-[11px] font-bold text-ink-400 uppercase flex items-center gap-1">
                     <ArrowLeft className="w-3.5 h-3.5 text-brand-600" />
-                    <span>Bài viết trước</span>
+                    <span>{isEn ? 'Previous Article' : 'Bài viết trước'}</span>
                   </span>
                   <h4 className="text-xs sm:text-sm font-bold text-ink-900 group-hover:text-brand-600 transition-colors line-clamp-2 mt-1.5">
                     {prevArticle.title}
@@ -405,7 +516,7 @@ export const ArticleDetailPage: React.FC = () => {
                   className="bg-white p-4 rounded-xl border border-slate-200 hover:border-brand-600 shadow-soft transition-all group flex flex-col justify-between text-right"
                 >
                   <span className="text-[11px] font-bold text-ink-400 uppercase flex items-center justify-end gap-1">
-                    <span>Bài viết tiếp theo</span>
+                    <span>{isEn ? 'Next Article' : 'Bài viết tiếp theo'}</span>
                     <ArrowRight className="w-3.5 h-3.5 text-brand-600" />
                   </span>
                   <h4 className="text-xs sm:text-sm font-bold text-ink-900 group-hover:text-brand-600 transition-colors line-clamp-2 mt-1.5">
@@ -415,28 +526,30 @@ export const ArticleDetailPage: React.FC = () => {
               )}
             </div>
 
-            {/* Lecturer / Editorial Bio Bar (VneconomicsStore Publisher Style) */}
+            {/* Lecturer Bio Bar */}
             <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
               <div className="flex items-center gap-4">
                 <img
                   src="/logo.jpg"
-                  alt="ThS. Trần Thanh Tùng"
+                  alt="Tung Tran, MBA"
                   className="w-16 h-16 rounded-2xl object-cover border-2 border-brand-200 shadow-xs shrink-0"
                 />
                 <div>
                   <h3 className="font-extrabold text-ink-900 text-sm sm:text-base flex items-center gap-1.5">
-                    <span>ThS. Trần Thanh Tùng (MBA)</span>
+                    <span>{isEn ? 'Tung Tran, MBA' : 'ThS. Trần Thanh Tùng (MBA)'}</span>
                     <CheckCircle2 className="w-4 h-4 text-brand-600" />
                   </h3>
                   <p className="text-xs text-ink-600 mt-0.5">
-                    Giảng viên Marketing • Trường Đại học Nguyễn Tất Thành (NTTU)
+                    {isEn
+                      ? 'Marketing Lecturer • Nguyen Tat Thanh University (NTTU)'
+                      : 'Giảng viên Marketing • Trường Đại học Nguyễn Tất Thành (NTTU)'}
                   </p>
                   <div className="flex flex-wrap items-center gap-2 mt-2.5">
                     <Link
                       to="/gioi-thieu"
                       className="px-3 py-1 rounded-lg border border-brand-600 text-brand-700 bg-brand-50 text-[11px] font-bold hover:bg-brand-100 transition-colors"
                     >
-                      Phương pháp giảng dạy
+                      {isEn ? 'Teaching Methodology' : 'Phương pháp giảng dạy'}
                     </Link>
                     <a
                       href="https://vneconomics.com/kiem-tra-kien-thuc-digital-marketing/"
@@ -444,7 +557,7 @@ export const ArticleDetailPage: React.FC = () => {
                       rel="noopener noreferrer"
                       className="px-3 py-1 rounded-lg border border-slate-300 text-ink-700 bg-white text-[11px] font-semibold flex items-center gap-1 hover:bg-slate-50 transition-colors"
                     >
-                      <span>Thi thử Digital Marketing</span>
+                      <span>{isEn ? 'Digital Marketing Quiz' : 'Thi thử Digital Marketing'}</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
@@ -453,22 +566,24 @@ export const ArticleDetailPage: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-4 text-xs text-ink-600 border-t sm:border-t-0 sm:border-l border-slate-200 pt-4 sm:pt-0 sm:pl-6 shrink-0">
                 <div>
-                  <span className="text-ink-400 block text-[11px]">Dạng bài</span>
+                  <span className="text-ink-400 block text-[11px]">{isEn ? 'Format' : 'Dạng bài'}</span>
                   <span className="font-bold text-brand-600 text-sm">
-                    {article.articleFormat || 'Bài phân tích'}
+                    {formatLabel || (isEn ? 'Analysis' : 'Bài phân tích')}
                   </span>
                 </div>
                 <div>
-                  <span className="text-ink-400 block text-[11px]">Kho học liệu</span>
-                  <span className="font-bold text-ink-900 text-sm">{sortedPublishedArticles.length}+ bài viết</span>
+                  <span className="text-ink-400 block text-[11px]">{isEn ? 'Library' : 'Kho học liệu'}</span>
+                  <span className="font-bold text-ink-900 text-sm">
+                    {isEn ? `${sortedPublishedArticles.length}+ articles` : `${sortedPublishedArticles.length}+ bài viết`}
+                  </span>
                 </div>
               </div>
             </div>
 
-            {/* AEO / GEO FAQ Box */}
+            {/* AEO FAQ */}
             <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-6 space-y-4">
               <h2 className="text-sm font-bold uppercase tracking-wider bg-slate-50 p-3 rounded text-ink-900 border-l-4 border-brand-600">
-                TÓM TẮT HỎI ĐÁP NHANH (AEO / GEO & THẨM ĐỊNH EEAT)
+                {isEn ? 'QUICK Q&A SUMMARY (AEO / GEO & EEAT REVIEW)' : 'TÓM TẮT HỎI ĐÁP NHANH (AEO / GEO & THẨM ĐỊNH EEAT)'}
               </h2>
               <div className="space-y-3">
                 {faqItems.map((f, fIdx) => (
@@ -485,23 +600,20 @@ export const ArticleDetailPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Firebase Realtime Academic Discussion & Exercise Submission */}
             <ReviewSection articleSlug={article.slug} articleTitle={article.title} />
           </div>
 
-          {/* RIGHT: Sticky Sidebar (Replaces Astra Sticky Sidebar & fixes broken [wpp] popular posts widget) */}
+          {/* RIGHT Sticky Sidebar */}
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-20">
-            {/* Widget 0: Contextual BYOK AI Companion */}
             <ArticleAiCompanion
               title={article.title}
               excerpt={article.excerpt}
-              contentHtml={article.content}
+              contentHtml={enBodyHtml || rawArticle.content}
             />
 
-            {/* Widget 1: Bài viết mới nhất */}
             <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-5">
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-900 pb-3 border-b border-slate-100 mb-4 flex items-center justify-between">
-                <span>BÀI VIẾT MỚI NHẤT</span>
+                <span>{isEn ? 'LATEST ARTICLES' : 'BÀI VIẾT MỚI NHẤT'}</span>
                 <span className="text-[10px] text-brand-600 bg-brand-50 px-2 py-0.5 rounded">2026</span>
               </h3>
               <div className="space-y-3.5">
@@ -533,10 +645,9 @@ export const ArticleDetailPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Widget 2: Bài viết tiêu điểm & nhiều lượt xem (Replaces broken [wpp range='all' limit=10...]) */}
             <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-5">
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-900 pb-3 border-b border-slate-100 mb-4 flex items-center justify-between">
-                <span>BÀI VIẾT TIÊU ĐIỂM & THỰC HÀNH</span>
+                <span>{isEn ? 'SPOTLIGHT & HANDS-ON LABS' : 'BÀI VIẾT TIÊU ĐIỂM & THỰC HÀNH'}</span>
                 <Sparkles className="w-3.5 h-3.5 text-amber-500" />
               </h3>
               <div className="space-y-3">
@@ -562,23 +673,26 @@ export const ArticleDetailPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Widget 3: Tools Directory Promo */}
             <div className="bg-gradient-to-br from-[#1c244b] to-[#046bd2] text-white rounded-2xl p-5 shadow-soft space-y-3">
               <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider bg-white/15 px-2.5 py-0.5 rounded">
                 <Wrench className="w-3.5 h-3.5 text-brand-100" />
-                <span>SÀN CÔNG CỤ MARKETING</span>
+                <span>{isEn ? 'MARTECH & AI HUB' : 'SÀN CÔNG CỤ MARKETING'}</span>
               </div>
               <h3 className="text-sm sm:text-base font-extrabold leading-snug">
-                Khám phá 24+ Công cụ Digital Marketing & AI Tuyển Chọn
+                {isEn
+                  ? 'Explore 500+ Curated Digital Marketing & AI Tools'
+                  : 'Khám phá 500+ Công cụ Digital Marketing & AI Tuyển Chọn'}
               </h3>
               <p className="text-xs text-slate-200 leading-relaxed">
-                Tra cứu nhanh GA4, GTM, Microsoft Clarity, ChatGPT, Claude, Meta Ad Library, Semrush kèm ưu đãi và mẹo dùng cho sinh viên.
+                {isEn
+                  ? 'Quickly look up GA4, GTM, Microsoft Clarity, ChatGPT, Claude, Meta Ad Library, and Semrush with student perks and practical tips.'
+                  : 'Tra cứu nhanh GA4, GTM, Microsoft Clarity, ChatGPT, Claude, Meta Ad Library, Semrush kèm ưu đãi và mẹo dùng cho sinh viên.'}
               </p>
               <Link
                 to="/cong-cu"
                 className="block w-full text-center py-2.5 px-4 rounded-xl bg-white text-ink-900 font-bold text-xs uppercase tracking-wider hover:bg-brand-50 transition-colors"
               >
-                Mở Sàn Công Cụ Marketing
+                {isEn ? 'Open Marketing Tools Hub' : 'Mở Sàn Công Cụ Marketing'}
               </Link>
             </div>
           </aside>
@@ -589,13 +703,15 @@ export const ArticleDetailPage: React.FC = () => {
           <div className="space-y-3 pt-6">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-extrabold uppercase tracking-wider text-ink-900">
-                BÀI VIẾT CÙNG CHUYÊN MỤC ({categoryObj?.name || article.category})
+                {isEn
+                  ? `MORE IN ${categoryObj?.name || categoryDisplayName}`
+                  : `BÀI VIẾT CÙNG CHUYÊN MỤC (${categoryObj?.name || article.category})`}
               </h3>
               <Link
                 to={`/category/${article.categorySlug}`}
                 className="text-xs text-brand-600 font-bold hover:underline"
               >
-                Xem Tất Cả ›
+                {isEn ? 'View All ›' : 'Xem Tất Cả ›'}
               </Link>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
