@@ -38,7 +38,13 @@ import {
   FileText,
   Mic,
   Presentation,
-  Cpu
+  Cpu,
+  Globe,
+  Store,
+  ClipboardCheck,
+  BookMarked,
+  Languages,
+  Sprout
 } from 'lucide-react';
 
 export const HomePage: React.FC = () => {
@@ -100,6 +106,63 @@ export const HomePage: React.FC = () => {
     { label: 'Khóa Học YouTube', icon: <Youtube className="w-5 h-5 text-rose-600" />, link: 'https://www.youtube.com/watch?v=-FFQdJ3918M&list=PLKmW2URrf3HjXe1Xv5nUlyBtuPmyE8lSt', external: true },
     { label: 'Thi Thử Marketing', icon: <CheckSquare className="w-5 h-5 text-emerald-600" />, link: 'https://vneconomics.com/kiem-tra-kien-thuc-digital-marketing/', external: true },
     { label: 'Về Giảng Viên', icon: <Award className="w-5 h-5 text-amber-500" />, link: '/gioi-thieu', external: false },
+  ];
+
+  const ecosystemSites = [
+    {
+      name: 'VNEconomics',
+      domain: 'vneconomics.com',
+      url: 'https://vneconomics.com/',
+      tag: 'Kinh tế số & AI',
+      description: 'Chuyên trang Kinh tế số, Tài sản số, Trí tuệ nhân tạo, Digital Marketing và nghiên cứu học thuật.',
+      icon: <Globe className="w-4 h-4 text-brand-600" />,
+      badgeClass: 'bg-brand-50 text-brand-700 border-brand-200',
+    },
+    {
+      name: 'VNEconomics Store',
+      domain: 'store.vneconomics.com',
+      url: 'https://store.vneconomics.com/',
+      tag: 'Kho tài nguyên số',
+      description: 'Thư viện công cụ số, AI tools, phần mềm mã nguồn mở tuyển chọn và giải pháp thực chiến.',
+      icon: <Store className="w-4 h-4 text-indigo-600" />,
+      badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    },
+    {
+      name: 'VNEconomics Testing',
+      domain: 'staging-store.vneconomics.com',
+      url: 'https://staging-store.vneconomics.com/',
+      tag: 'Khảo thí trực tuyến',
+      description: 'Hệ thống kiểm tra và đánh giá học phần trực tuyến tối ưu trên di động với 8 lớp bảo vệ.',
+      icon: <ClipboardCheck className="w-4 h-4 text-emerald-600" />,
+      badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    },
+    {
+      name: 'VNResearch Dictionary',
+      domain: 'vnresearch-dictionary.vercel.app',
+      url: 'https://vnresearch-dictionary.vercel.app/',
+      tag: 'Từ điển NCKH',
+      description: 'Từ điển thuật ngữ Phương pháp Nghiên cứu Khoa học song ngữ Anh - Việt, trích dẫn APA & chỉ số thực nghiệm.',
+      icon: <BookMarked className="w-4 h-4 text-amber-600" />,
+      badgeClass: 'bg-amber-50 text-amber-700 border-amber-200',
+    },
+    {
+      name: 'IELTS Practice Vietnamese',
+      domain: 'ielts-practice-vietnamese.vercel.app',
+      url: 'https://ielts-practice-vietnamese.vercel.app/',
+      tag: 'Luyện thi IELTS & AI',
+      description: 'Nền tảng luyện tập IELTS chuyên sâu cho người Việt tích hợp Multi-Model AI Engine.',
+      icon: <Languages className="w-4 h-4 text-rose-600" />,
+      badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+    },
+    {
+      name: 'Yêu Trồng Cây',
+      domain: 'yeutrongcay.com',
+      url: 'https://yeutrongcay.com/',
+      tag: 'Cộng đồng xanh',
+      description: 'Nền tảng thực vật bản địa, cẩm nang làm vườn đô thị, lịch nông vụ và nông nghiệp tuần hoàn.',
+      icon: <Sprout className="w-4 h-4 text-teal-600" />,
+      badgeClass: 'bg-teal-50 text-teal-700 border-teal-200',
+    },
   ];
 
   const categoryIconMap: Record<string, React.ReactNode> = {
@@ -501,6 +564,77 @@ export const HomePage: React.FC = () => {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {practicalLabArticles.map((article) => (
               <ArticleCard key={article.id} article={article} />
+            ))}
+          </div>
+        </section>
+
+        {/* 5B. "HỆ SINH THÁI VNECONOMICS" Section */}
+        <section className="bg-white rounded-xl shadow-soft border border-slate-200 p-5 sm:p-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 mb-5 gap-3">
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-[10px] font-black uppercase tracking-wider text-white bg-brand-600 px-2.5 py-0.5 rounded flex items-center gap-1">
+                  <Globe className="w-3 h-3" />
+                  <span>HỆ SINH THÁI VNECONOMICS</span>
+                </span>
+                <span className="text-xs text-ink-500 font-medium">
+                  • Các nền tảng học thuật, công cụ số, khảo thí & cộng đồng cùng hệ sinh thái
+                </span>
+              </div>
+              <h2 className="text-base sm:text-lg font-extrabold text-ink-900 mt-1">
+                Khám Phá Hệ Sinh Thái Nền Tảng VNEconomics ({ecosystemSites.length} Website)
+              </h2>
+            </div>
+
+            <a
+              href="https://vneconomics.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-brand-600 font-bold hover:underline flex items-center gap-1 self-start sm:self-auto"
+            >
+              <span>Trang chủ VNEconomics</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            {ecosystemSites.map((site) => (
+              <a
+                key={site.url}
+                href={site.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-4 rounded-xl border border-slate-200/90 hover:border-brand-600 hover:shadow-card bg-slate-50/50 hover:bg-white transition-all flex flex-col justify-between group"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2.5">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:border-brand-300 transition-all shadow-2xs">
+                        {site.icon}
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="text-sm font-extrabold text-ink-900 group-hover:text-brand-600 transition-colors truncate">
+                          {site.name}
+                        </h3>
+                        <p className="text-[11px] font-medium text-ink-400 truncate">
+                          {site.domain}
+                        </p>
+                      </div>
+                    </div>
+                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${site.badgeClass}`}>
+                      {site.tag}
+                    </span>
+                  </div>
+                  <p className="text-xs text-ink-600 leading-relaxed line-clamp-2">
+                    {site.description}
+                  </p>
+                </div>
+
+                <div className="flex items-center justify-between pt-3 mt-3 border-t border-slate-200/60 text-[11px] font-bold text-brand-600">
+                  <span>Truy cập nền tảng</span>
+                  <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </div>
+              </a>
             ))}
           </div>
         </section>
