@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-01",
+  "method": "built-in image_gen",
+  "logoReference": "C:/Users/trant/Desktop/Hình + Logo/logo-vneconomics.png",
+  "selectedOriginal": "C:/Users/trant/.codex/generated_images/01a215a0-375f-7cb2-890a-35f13a91842f/exec-f50ddc6d-dc14-447e-ba97-f41bcaf0af17.png",
+  "output": "public/images/blog/giam-gia-20-phan-tram-ban-them-bao-nhieu-giu-loi-nhuan.webp",
+  "prompt": "Use case: ads-marketing. Create a professional 16:9 landscape editorial banner for a Vietnamese student marketing blog, 1600x900 composition. Topic: the effect of a 20% price discount on contribution margin and the sales volume required to preserve profit. Show a warm semi-flat editorial illustration of a young Vietnamese marketer analyzing product price tags with a calculator, a small shop/product desk and simple product stacks, cobalt blue, ivory and restrained coral accents. Headline exact Vietnamese: 'GIẢM GIÁ 20%' with subheadline 'BÁN THÊM BAO NHIÊU?'. A compact secondary label: 'GIỮ LỢI NHUẬN'. Do not add other text, numbers, financial promises, currency symbols, equations, charts or invented data. Keep the top 18 percent mostly empty because the website overlays category badges; place headline in the left central area below that safe margin; keep all main text safely away from image edges. Use image 1 ONLY as the official VNeconomics logo reference. Include the exact full supplied logo in a white badge at bottom-right, approx 12 percent image width, preserving its open-book mark, inner white symbols and lowercase vneconomics wordmark, blue color and original proportions. Clear logo and elegant typography with accurate Vietnamese accents. Clean visual hierarchy, polished and readable at thumbnail size. No other brands, no watermark.",
+  "review": "Checked Vietnamese text and VNeconomics logo. Top margin reserved for article category badges. No claims of actual business results in image.",
+  "export": "1600x900 WebP, quality 88"
+}

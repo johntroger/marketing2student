@@ -1,8 +1,10 @@
 import { Article } from '../types';
 import { searchConsoleCtrArticle } from './blog/searchConsoleCtr';
 import { customerInterviewInsightArticle } from './blog/customerInterviewInsight';
+import { discountProfitArticle } from './blog/discountProfit';
 
 export const articles: Article[] = [
+  discountProfitArticle,
   customerInterviewInsightArticle,
   searchConsoleCtrArticle,
   {

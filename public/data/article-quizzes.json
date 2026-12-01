@@ -1,7 +1,38 @@
 {
-  "generatedAt": "2026-12-01T08:30:38.386Z",
-  "count": 121,
+  "generatedAt": "2026-12-01T11:29:59.562Z",
+  "count": 122,
   "items": [
+    {
+      "slug": "giam-gia-20-phan-tram-ban-them-bao-nhieu-giu-loi-nhuan",
+      "categorySlug": "san-pham-gia-phan-phoi",
+      "title": "Giảm giá 20%: phải bán thêm bao nhiêu để giữ lợi nhuận?",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong ví dụ của bài: giá gốc 100.000 đồng, biến phí 60.000 đồng, bán 100 sản phẩm và định phí 1.000.000 đồng. Sau khi giảm giá 20%, cần bán bao nhiêu sản phẩm để giữ lợi nhuận gốc, nếu chi phí không đổi và chưa có chi phí quảng bá thêm?",
+          "options": [
+            "125 sản phẩm, vì giữ doanh thu gốc là đủ để giữ lợi nhuận.",
+            "200 sản phẩm, vì số dư đảm phí đơn vị giảm từ 40.000 xuống 20.000 đồng.",
+            "120 sản phẩm, vì mức giảm giá và mức tăng số lượng đều là 20%.",
+            "100 sản phẩm, vì biến phí trên mỗi sản phẩm không đổi."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lợi nhuận gốc là 3.000.000 đồng. Giá mới 80.000 đồng trừ biến phí 60.000 đồng còn 20.000 đồng đảm phí mỗi sản phẩm. Cần (1.000.000 + 3.000.000) / 20.000 = 200 sản phẩm, khi định phí không đổi và chưa cộng chi phí quảng bá.",
+          "diagnosticTag": "nham-doanh-thu-voi-loi-nhuan"
+        },
+        "en": {
+          "prompt": "In the article example, the original price is VND 100,000, variable cost is VND 60,000, baseline sales are 100 units, and fixed costs are VND 1,000,000. After a 20% price cut, how many units must be sold to preserve the original profit, with costs unchanged and no additional campaign spending?",
+          "options": [
+            "125 units, because maintaining original revenue is enough to preserve profit.",
+            "200 units, because unit contribution margin falls from VND 40,000 to VND 20,000.",
+            "120 units, because the price cut and the volume increase are both 20%.",
+            "100 units, because variable cost per unit is unchanged."
+          ],
+          "correctIndex": 1,
+          "explanation": "Original profit is VND 3,000,000. The new price of VND 80,000 minus variable cost of VND 60,000 leaves VND 20,000 contribution per unit. Required volume is (1,000,000 + 3,000,000) / 20,000 = 200 units, with fixed costs unchanged and no additional campaign costs.",
+          "diagnosticTag": "nham-doanh-thu-voi-loi-nhuan"
+        }
+      }
+    },
     {
       "slug": "phong-van-khach-hang-5-cau-hoi-tim-insight",
       "categorySlug": "nghien-cuu-thi-truong",
