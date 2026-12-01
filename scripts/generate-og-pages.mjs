@@ -1,0 +1,772 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { build as esbuild } from 'esbuild';
+import satori from 'satori';
+import { Resvg } from '@resvg/resvg-js';
+
+const BASE_URL = 'https://marketing2student.com';
+const DIST_DIR = path.resolve('dist');
+const PUBLIC_DIR = path.resolve('public');
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function truncateText(str, maxLen) {
+  const clean = String(str || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  return `${clean.slice(0, maxLen - 1).trimEnd()}…`;
+}
+
+function loadFonts() {
+  const fontDir = path.resolve('node_modules/@fontsource/plus-jakarta-sans/files');
+  const readFont = (file) => fs.readFileSync(path.join(fontDir, file));
+
+  return [
+    {
+      name: 'Plus Jakarta Sans',
+      data: readFont('plus-jakarta-sans-vietnamese-500-normal.woff'),
+      weight: 500,
+      style: 'normal',
+    },
+    {
+      name: 'Plus Jakarta Sans',
+      data: readFont('plus-jakarta-sans-vietnamese-800-normal.woff'),
+      weight: 800,
+      style: 'normal',
+    },
+    {
+      name: 'Plus Jakarta Sans Latin',
+      data: readFont('plus-jakarta-sans-latin-500-normal.woff'),
+      weight: 500,
+      style: 'normal',
+    },
+    {
+      name: 'Plus Jakarta Sans Latin',
+      data: readFont('plus-jakarta-sans-latin-800-normal.woff'),
+      weight: 800,
+      style: 'normal',
+    },
+  ];
+}
+
+async function loadPlatformDatasets() {
+  const tmpFile = path.join(os.tmpdir(), `m2s-og-data-${Date.now()}.mjs`);
+  const virtualEntry = `
+    export { articles } from './src/data/articles.ts';
+    export { categories } from './src/data/categories.ts';
+    export { marketingTools } from './src/data/tools.ts';
+    export { aiTools } from './src/data/aiTools.ts';
+    export { caseStudies } from './src/data/caseStudies.ts';
+  `;
+
+  try {
+    const result = await esbuild({
+      stdin: {
+        contents: virtualEntry,
+        resolveDir: process.cwd(),
+        loader: 'ts',
+      },
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'node',
+      logLevel: 'silent',
+    });
+
+    fs.writeFileSync(tmpFile, result.outputFiles[0].text, 'utf8');
+    const mod = await import(pathToFileURL(tmpFile).href);
+    const booksRaw = JSON.parse(
+      fs.readFileSync(path.resolve('src/data/booksCatalog.json'), 'utf8')
+    );
+
+    return {
+      articles: mod.articles || [],
+      categories: mod.categories || [],
+      marketingTools: mod.marketingTools || [],
+      aiTools: mod.aiTools || [],
+      caseStudies: mod.caseStudies || [],
+      books: Array.isArray(booksRaw?.books) ? booksRaw.books : [],
+    };
+  } finally {
+    if (fs.existsSync(tmpFile)) {
+      fs.unlinkSync(tmpFile);
+    }
+  }
+}
+
+const THEME_PALETTES = {
+  brand: {
+    bg: 'linear-gradient(135deg, #0B2545 0%, #144272 52%, #146EBE 100%)',
+    badgeBg: 'rgba(255, 255, 255, 0.16)',
+    badgeBorder: 'rgba(255, 255, 255, 0.28)',
+    badgeText: '#FDE68A',
+    accent: '#38BDF8',
+  },
+  ai: {
+    bg: 'linear-gradient(135deg, #0F172A 0%, #1E1B4B 55%, #312E81 100%)',
+    badgeBg: 'rgba(167, 139, 250, 0.18)',
+    badgeBorder: 'rgba(167, 139, 250, 0.35)',
+    badgeText: '#DDD6FE',
+    accent: '#A78BFA',
+  },
+  caseStudy: {
+    bg: 'linear-gradient(135deg, #0F2942 0%, #144272 55%, #0D9488 100%)',
+    badgeBg: 'rgba(251, 191, 36, 0.18)',
+    badgeBorder: 'rgba(251, 191, 36, 0.38)',
+    badgeText: '#FDE68A',
+    accent: '#FBBF24',
+  },
+  book: {
+    bg: 'linear-gradient(135deg, #1E293B 0%, #0F3460 55%, #146EBE 100%)',
+    badgeBg: 'rgba(52, 211, 153, 0.16)',
+    badgeBorder: 'rgba(52, 211, 153, 0.35)',
+    badgeText: '#A7F3D0',
+    accent: '#34D399',
+  },
+};
+
+function buildOgElement({ badge, title, subtitle, footerTag, theme = 'brand' }) {
+  const palette = THEME_PALETTES[theme] || THEME_PALETTES.brand;
+  const safeTitle = truncateText(title, 95);
+  const safeSub = truncateText(subtitle, 155);
+  const titleFontSize = safeTitle.length > 68 ? 42 : safeTitle.length > 44 ? 48 : 54;
+
+  return {
+    type: 'div',
+    props: {
+      style: {
+        width: '1200px',
+        height: '630px',
+        boxSizing: 'border-box',
+        overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        padding: '48px 56px',
+        backgroundImage: palette.bg,
+        color: '#FFFFFF',
+        fontFamily: 'Plus Jakarta Sans, Plus Jakarta Sans Latin',
+      },
+      children: [
+        // Top header: brand + section badge
+        {
+          type: 'div',
+          props: {
+            style: {
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              width: '1088px',
+            },
+            children: [
+              {
+                type: 'div',
+                props: {
+                  style: { display: 'flex', alignItems: 'center', gap: '16px' },
+                  children: [
+                    {
+                      type: 'div',
+                      props: {
+                        style: {
+                          width: '54px',
+                          height: '54px',
+                          borderRadius: '14px',
+                          backgroundColor: '#FFFFFF',
+                          color: '#146EBE',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: '20px',
+                          fontWeight: 800,
+                          letterSpacing: '-0.04em',
+                        },
+                        children: 'M2S',
+                      },
+                    },
+                    {
+                      type: 'div',
+                      props: {
+                        style: { display: 'flex', flexDirection: 'column' },
+                        children: [
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                fontSize: '26px',
+                                fontWeight: 800,
+                                letterSpacing: '-0.02em',
+                                color: '#FFFFFF',
+                              },
+                              children: 'Marketing2Student',
+                            },
+                          },
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                fontSize: '15px',
+                                fontWeight: 500,
+                                color: 'rgba(255,255,255,0.78)',
+                              },
+                              children: 'marketing2student.com',
+                            },
+                          },
+                        ],
+                      },
+                    },
+                  ],
+                },
+              },
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    display: 'flex',
+                    alignItems: 'center',
+                    padding: '10px 22px',
+                    borderRadius: '9999px',
+                    backgroundColor: palette.badgeBg,
+                    border: `1.5px solid ${palette.badgeBorder}`,
+                    color: palette.badgeText,
+                    fontSize: '18px',
+                    fontWeight: 800,
+                    letterSpacing: '0.02em',
+                  },
+                  children: truncateText(badge, 42),
+                },
+              },
+            ],
+          },
+        },
+
+        // Middle: Title + Subtitle
+        {
+          type: 'div',
+          props: {
+            style: {
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '18px',
+              width: '1088px',
+            },
+            children: [
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    width: '1088px',
+                    fontSize: `${titleFontSize}px`,
+                    fontWeight: 800,
+                    lineHeight: 1.18,
+                    letterSpacing: '-0.02em',
+                    color: '#FFFFFF',
+                  },
+                  children: safeTitle,
+                },
+              },
+              ...(safeSub
+                ? [
+                    {
+                      type: 'div',
+                      props: {
+                        style: {
+                          width: '1088px',
+                          fontSize: '24px',
+                          fontWeight: 500,
+                          lineHeight: 1.42,
+                          color: 'rgba(241, 245, 249, 0.88)',
+                        },
+                        children: safeSub,
+                      },
+                    },
+                  ]
+                : []),
+            ],
+          },
+        },
+
+        // Bottom bar
+        {
+          type: 'div',
+          props: {
+            style: {
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              width: '1088px',
+              paddingTop: '20px',
+              borderTop: '1px solid rgba(255,255,255,0.2)',
+              fontSize: '18px',
+              fontWeight: 800,
+              color: 'rgba(255,255,255,0.9)',
+            },
+            children: [
+              {
+                type: 'div',
+                props: {
+                  style: { display: 'flex', alignItems: 'center', gap: '10px' },
+                  children: [
+                    {
+                      type: 'div',
+                      props: {
+                        style: {
+                          width: '10px',
+                          height: '10px',
+                          borderRadius: '9999px',
+                          backgroundColor: palette.accent,
+                        },
+                      },
+                    },
+                    {
+                      type: 'span',
+                      props: { children: truncateText(footerTag || 'ThS. Trần Thanh Tùng • Marketing Academy', 65) },
+                    },
+                  ],
+                },
+              },
+              {
+                type: 'div',
+                props: {
+                  style: { color: palette.badgeText, fontSize: '17px', fontWeight: 800 },
+                  children: 'Học Marketing Thực Chiến & AI',
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+  };
+}
+
+async function renderOgPng(outputPath, cardConfig, fonts) {
+  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+  const svg = await satori(buildOgElement(cardConfig), {
+    width: 1200,
+    height: 630,
+    fonts,
+  });
+  const resvg = new Resvg(svg, {
+    fitTo: { mode: 'width', value: 1200 },
+    font: { loadSystemFonts: false },
+  });
+  const pngBuffer = resvg.render().asPng();
+  fs.writeFileSync(outputPath, pngBuffer);
+}
+
+function injectMetaTags(templateHtml, meta) {
+  const safeTitle = escapeHtml(
+    meta.title.includes('Marketing2Student') ? meta.title : `${meta.title} | Marketing2Student`
+  );
+  const safeDesc = escapeHtml(truncateText(meta.description, 200));
+  const safeUrl = escapeHtml(meta.canonicalUrl);
+  const safeImage = escapeHtml(meta.ogImage);
+  const safeType = escapeHtml(meta.ogType || 'website');
+
+  let html = templateHtml;
+
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`);
+  html = html.replace(
+    /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="description" content="${safeDesc}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:type" content="${safeType}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:url" content="${safeUrl}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:title" content="${safeTitle}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:description" content="${safeDesc}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:image" content="${safeImage}" />\n    <meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:url"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="twitter:url" content="${safeUrl}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="twitter:title" content="${safeTitle}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="twitter:description" content="${safeDesc}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="twitter:image" content="${safeImage}" />`
+  );
+
+  if (/<link\s+rel="canonical"/i.test(html)) {
+    html = html.replace(
+      /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
+      `<link rel="canonical" href="${safeUrl}" />`
+    );
+  } else {
+    html = html.replace('</head>', `    <link rel="canonical" href="${safeUrl}" />\n  </head>`);
+  }
+
+  return html;
+}
+
+function hasLocalPublicImage(imageUrl) {
+  if (!imageUrl || typeof imageUrl !== 'string') return false;
+  if (imageUrl.startsWith(BASE_URL)) {
+    const rel = imageUrl.slice(BASE_URL.length).replace(/^\/+/, '');
+    return fs.existsSync(path.join(PUBLIC_DIR, rel));
+  }
+  if (imageUrl.startsWith('/')) {
+    return fs.existsSync(path.join(PUBLIC_DIR, imageUrl.replace(/^\/+/, '')));
+  }
+  return false;
+}
+
+function toAbsoluteUrl(imageUrl) {
+  if (!imageUrl) return `${BASE_URL}/og-cover.png`;
+  if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) return imageUrl;
+  return `${BASE_URL}/${imageUrl.replace(/^\/+/, '')}`;
+}
+
+async function main() {
+  const indexHtmlPath = path.join(DIST_DIR, 'index.html');
+  if (!fs.existsSync(indexHtmlPath)) {
+    throw new Error('dist/index.html not found. Run vite build before generate-og-pages.mjs.');
+  }
+
+  const startedAt = Date.now();
+  const templateHtml = fs.readFileSync(indexHtmlPath, 'utf8');
+  const fonts = loadFonts();
+  const data = await loadPlatformDatasets();
+
+  const tasks = [];
+
+  // 1. Static Hub Pages
+  const hubPages = [
+    {
+      route: '/blog',
+      ogFile: 'og/pages/blog.png',
+      title: 'Thư viện Bài viết Marketing Thực chiến',
+      description: 'Tổng hợp kiến thức Digital Marketing, SEO, Content, GA4 và AI Marketing có trích dẫn học thuật & bài tập thực hành.',
+      badge: 'BLOG KIẾN THỨC',
+      footerTag: `${data.articles.length}+ Bài viết chuyên sâu`,
+      theme: 'brand',
+    },
+    {
+      route: '/case-study',
+      ogFile: 'og/pages/case-study.png',
+      title: 'Thư viện Case Study Marketing Kinh điển',
+      description: 'Giải phẫu các chiến dịch kinh điển Việt Nam, Châu Á & Quốc tế từ 1985 đến nay kèm Ghế nóng CMO.',
+      badge: 'CASE STUDY LAB',
+      footerTag: `${data.caseStudies.length}+ Hồ sơ Case Study kiểm chứng`,
+      theme: 'caseStudy',
+    },
+    {
+      route: '/cong-cu',
+      ogFile: 'og/pages/cong-cu.png',
+      title: 'Sàn Công cụ Martech cho Sinh viên Marketing',
+      description: 'Danh bạ 325+ công cụ SEO, Analytics, Social, Email, CRM và Thiết kế dành cho sinh viên & Marketer.',
+      badge: 'MARTECH DIRECTORY',
+      footerTag: `${data.marketingTools.length}+ Công cụ Marketing`,
+      theme: 'brand',
+    },
+    {
+      route: '/ai-tools',
+      ogFile: 'og/pages/ai-tools.png',
+      title: 'Sàn AI Tools Marketing & Tự động hóa',
+      description: 'Khám phá 191+ công cụ AI Marketing chọn lọc theo quy trình Research, Content, Video, Ads và Analytics.',
+      badge: 'AI TOOLS HUB',
+      footerTag: `${data.aiTools.length}+ Công cụ AI thực chiến`,
+      theme: 'ai',
+    },
+    {
+      route: '/thu-vien-sach',
+      ogFile: 'og/pages/thu-vien-sach.png',
+      title: 'Thư viện Sách Marketing Thực chiến',
+      description: '74+ đầu sách Marketing kinh điển & hiện đại mở khóa 0đ bằng VNE Points và đúc NFT Sách Độc bản 1/1.',
+      badge: 'THƯ VIỆN SÁCH',
+      footerTag: `${data.books.length}+ Đầu sách Marketing & NFT 1/1`,
+      theme: 'book',
+    },
+    {
+      route: '/tu-sach-cong-cong',
+      ogFile: 'og/pages/tu-sach-cong-cong.png',
+      title: 'Tủ sách Công cộng NFT 1/1',
+      description: 'Sổ cái minh bạch các đầu sách Marketing phiên bản Độc bản 1-of-1 đã được sinh viên sở hữu trên hệ thống.',
+      badge: 'NFT 1/1 REGISTRY',
+      footerTag: 'On-Chain Book Registry',
+      theme: 'book',
+    },
+    {
+      route: '/luyen-tap',
+      ogFile: 'og/pages/luyen-tap.png',
+      title: 'Phòng Luyện tập Trắc nghiệm & Case Marketing',
+      description: 'Thực hành bài tập tình huống Marketing, kiểm tra kiến thức chuyên môn và tích lũy VNE Points.',
+      badge: 'PRACTICE ARENA',
+      footerTag: 'Luyện tập & Tích lũy VNE Points',
+      theme: 'brand',
+    },
+    {
+      route: '/ai-lab',
+      ogFile: 'og/pages/ai-lab.png',
+      title: 'AI Marketing Lab & Trợ lý Học tập Cá nhân',
+      description: 'Kết nối API Key cá nhân (Gemini / OpenAI) để thực hành phân tích Insight, viết Prompt và kiểm tra bài.',
+      badge: 'AI MARKETING LAB',
+      footerTag: 'BYOK Personal AI Workspace',
+      theme: 'ai',
+    },
+    {
+      route: '/mo-phong-marketing',
+      ogFile: 'og/pages/mo-phong-marketing.png',
+      title: 'Lab Mô phỏng Ngân sách & Chiến dịch Marketing',
+      description: 'Thử nghiệm phân bổ ngân sách đa kênh, dự báo CAC, ROAS và hiệu quả phễu chuyển đổi.',
+      badge: 'MARKETING SIMULATOR',
+      footerTag: 'Mô phỏng Ngân sách & ROI',
+      theme: 'caseStudy',
+    },
+    {
+      route: '/web3',
+      ogFile: 'og/pages/web3.png',
+      title: 'Web3 Hub & Ví VNE Points Testnet',
+      description: 'Kết nối ví Testnet 0đ (EVM & Cardano), theo dõi VNE Points và chứng chỉ học thuật.',
+      badge: 'WEB3 & VNE POINTS',
+      footerTag: '0-Cost Testnet Learning Hub',
+      theme: 'ai',
+    },
+    {
+      route: '/gioi-thieu',
+      ogFile: 'og/pages/gioi-thieu.png',
+      title: 'Giới thiệu ThS. Trần Thanh Tùng & Chuẩn EEAT',
+      description: 'Thông tin giảng viên chủ biên, tiêu chuẩn biên tập học thuật và hệ sinh thái VNEconomics.',
+      badge: 'CHUẨN EEAT 2026',
+      footerTag: 'ThS. Trần Thanh Tùng • NTTU',
+      theme: 'brand',
+    },
+  ];
+
+  for (const page of hubPages) {
+    tasks.push({
+      route: page.route,
+      ogFile: page.ogFile,
+      meta: {
+        title: page.title,
+        description: page.description,
+        canonicalUrl: `${BASE_URL}${page.route}`,
+        ogImage: `${BASE_URL}/${page.ogFile}`,
+        ogType: 'website',
+      },
+      card: {
+        badge: page.badge,
+        title: page.title,
+        subtitle: page.description,
+        footerTag: page.footerTag,
+        theme: page.theme,
+      },
+    });
+  }
+
+  // 2. Blog Categories
+  for (const cat of data.categories) {
+    if (!cat?.slug) continue;
+    const ogFile = `og/categories/${cat.slug}.png`;
+    tasks.push({
+      route: `/category/${cat.slug}`,
+      ogFile,
+      meta: {
+        title: `${cat.name} — Chuyên mục Marketing`,
+        description: cat.description || `Tổng hợp bài viết chuyên sâu về ${cat.name} tại Marketing2Student.`,
+        canonicalUrl: `${BASE_URL}/category/${cat.slug}`,
+        ogImage: `${BASE_URL}/${ogFile}`,
+        ogType: 'website',
+      },
+      card: {
+        badge: 'CHUYÊN MỤC BLOG',
+        title: cat.name,
+        subtitle: cat.description,
+        footerTag: 'Thư viện Kiến thức Marketing2Student',
+        theme: 'brand',
+      },
+    });
+  }
+
+  // 3. Published Blog Articles (reuse existing local featuredImage if available, otherwise generate OG PNG)
+  for (const article of data.articles) {
+    if (!article?.slug || article.publicationStatus === 'draft' || article.publicationStatus === 'archived') {
+      continue;
+    }
+    const usesExistingBanner = hasLocalPublicImage(article.featuredImage);
+    const ogFile = usesExistingBanner ? null : `og/blog/${article.slug}.png`;
+    const ogImage = usesExistingBanner ? toAbsoluteUrl(article.featuredImage) : `${BASE_URL}/${ogFile}`;
+
+    tasks.push({
+      route: `/${article.slug}`,
+      ogFile,
+      meta: {
+        title: article.title,
+        description: article.excerpt || article.title,
+        canonicalUrl: `${BASE_URL}/${article.slug}`,
+        ogImage,
+        ogType: 'article',
+      },
+      card: ogFile
+        ? {
+            badge: article.category || 'BÀI VIẾT MARKETING',
+            title: article.title,
+            subtitle: article.excerpt,
+            footerTag: `${article.readTime || '5 phút đọc'} • ${article.author || 'Marketing2Student'}`,
+            theme: 'brand',
+          }
+        : null,
+    });
+  }
+
+  // 4. Case Studies
+  for (const cs of data.caseStudies) {
+    if (!cs?.slug) continue;
+    const ogFile = `og/case-study/${cs.slug}.png`;
+    tasks.push({
+      route: `/case-study/${cs.slug}`,
+      ogFile,
+      meta: {
+        title: `${cs.brand}: ${cs.title} — Case Study`,
+        description: cs.subtitle || cs.title,
+        canonicalUrl: `${BASE_URL}/case-study/${cs.slug}`,
+        ogImage: `${BASE_URL}/${ogFile}`,
+        ogType: 'article',
+      },
+      card: {
+        badge: `CASE STUDY • ${cs.yearLabel || 'CLASSIC'}`,
+        title: `${cs.brand} — ${cs.title}`,
+        subtitle: cs.subtitle,
+        footerTag: `${cs.industry || 'Marketing'} • Ghế nóng CMO`,
+        theme: 'caseStudy',
+      },
+    });
+  }
+
+  // 5. Martech Tools
+  for (const tool of data.marketingTools) {
+    if (!tool?.slug) continue;
+    const ogFile = `og/tools/${tool.slug}.png`;
+    tasks.push({
+      route: `/cong-cu/${tool.slug}`,
+      ogFile,
+      meta: {
+        title: `${tool.name} — Đánh giá & Hướng dẫn Công cụ`,
+        description: tool.excerpt || tool.tagline || tool.name,
+        canonicalUrl: `${BASE_URL}/cong-cu/${tool.slug}`,
+        ogImage: `${BASE_URL}/${ogFile}`,
+        ogType: 'article',
+      },
+      card: {
+        badge: `MARTECH TOOL • ${tool.category || 'MARKETING'}`,
+        title: tool.name,
+        subtitle: tool.tagline || tool.excerpt,
+        footerTag: `${tool.pricing || 'Freemium'} • Sàn Công cụ Marketing2Student`,
+        theme: 'brand',
+      },
+    });
+  }
+
+  // 6. AI Tools
+  for (const tool of data.aiTools) {
+    if (!tool?.slug) continue;
+    const ogFile = `og/ai-tools/${tool.slug}.png`;
+    tasks.push({
+      route: `/ai-tools/${tool.slug}`,
+      ogFile,
+      meta: {
+        title: `${tool.name} — Công cụ AI Marketing`,
+        description: tool.excerpt || tool.tagline || tool.name,
+        canonicalUrl: `${BASE_URL}/ai-tools/${tool.slug}`,
+        ogImage: `${BASE_URL}/${ogFile}`,
+        ogType: 'article',
+      },
+      card: {
+        badge: `AI TOOL • ${tool.category || 'AI MARKETING'}`,
+        title: tool.name,
+        subtitle: tool.tagline || tool.excerpt,
+        footerTag: `${tool.pricing || 'Freemium'} • Sàn AI Tools Marketing2Student`,
+        theme: 'ai',
+      },
+    });
+  }
+
+  // 7. Marketing Books
+  for (const book of data.books) {
+    if (!book?.slug || book.status === 'draft') continue;
+    const ogFile = `og/books/${book.slug}.png`;
+    tasks.push({
+      route: `/sach/${book.slug}`,
+      ogFile,
+      meta: {
+        title: `${book.title} — Sách Marketing`,
+        description: book.short_description || `${book.title} (${book.author || 'Marketing2Student'})`,
+        canonicalUrl: `${BASE_URL}/sach/${book.slug}`,
+        ogImage: `${BASE_URL}/${ogFile}`,
+        ogType: 'article',
+      },
+      card: {
+        badge: `SÁCH MARKETING • ${book.category_name || 'THƯ VIỆN'}`,
+        title: book.title,
+        subtitle: book.short_description,
+        footerTag: `${book.author || 'Tác giả'} • ${book.points_cost === 0 ? 'Mở khóa 0đ' : `${book.points_cost} VNE`}`,
+        theme: 'book',
+      },
+    });
+  }
+
+  let generatedImages = 0;
+  let reusedImages = 0;
+  let generatedPages = 0;
+
+  const BATCH_SIZE = 12;
+  for (let i = 0; i < tasks.length; i += BATCH_SIZE) {
+    const batch = tasks.slice(i, i + BATCH_SIZE);
+    await Promise.all(
+      batch.map(async (task) => {
+        if (task.ogFile && task.card) {
+          const outImgPath = path.join(DIST_DIR, task.ogFile);
+          await renderOgPng(outImgPath, task.card, fonts);
+          generatedImages++;
+        } else {
+          reusedImages++;
+        }
+
+        const cleanRoute = task.route.replace(/^\/+|\/+$/g, '');
+        if (cleanRoute) {
+          const outHtmlPath = path.join(DIST_DIR, cleanRoute, 'index.html');
+          fs.mkdirSync(path.dirname(outHtmlPath), { recursive: true });
+          fs.writeFileSync(outHtmlPath, injectMetaTags(templateHtml, task.meta), 'utf8');
+          generatedPages++;
+        }
+      })
+    );
+  }
+
+  const elapsedSec = ((Date.now() - startedAt) / 1000).toFixed(2);
+  console.log(
+    `OG Pre-render complete in ${elapsedSec}s: ${generatedPages} route HTML files, ${generatedImages} generated 1200x630 PNG thumbnails, ${reusedImages} reused existing blog banners.`
+  );
+}
+
+main().catch((err) => {
+  console.error('Failed to generate OG pages:', err);
+  process.exit(1);
+});
