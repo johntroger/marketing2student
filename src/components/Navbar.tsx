@@ -19,7 +19,9 @@ import {
   Coins,
   Swords,
   Sparkles,
-  FlaskConical
+  FlaskConical,
+  ChevronDown,
+  Layers
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getPointsState, POINTS_UPDATED_EVENT } from '../services/vnePointsService';
@@ -44,9 +46,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+  const [openNavDropdown, setOpenNavDropdown] = useState<'categories' | 'labs' | null>(null);
   const [pointsState, setPointsState] = useState(() => getPointsState());
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const mobileSearchRef = useRef<HTMLDivElement>(null);
+  const navRibbonRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setOpenNavDropdown(null);
+  }, [location.pathname]);
 
   useEffect(() => {
     const syncPts = () => setPointsState(getPointsState());
@@ -71,6 +79,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
       ) {
         setIsSearchFocused(false);
       }
+      if (navRibbonRef.current && !navRibbonRef.current.contains(e.target as Node)) {
+        setOpenNavDropdown(null);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
@@ -93,7 +104,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
   };
 
   const publishedArticles = getPublishedArticles(articles);
-  const navCategories = categories.filter((c) => c.featuredInNav);
   const searchResults = searchQuery.trim() ? searchArticles(publishedArticles, searchQuery, 4) : [];
   const toolResults = searchQuery.trim() ? searchTools(allPlatformTools, searchQuery, 4) : [];
 
@@ -435,7 +445,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               href="https://store.vneconomics.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-700 font-semibold text-xs shadow-2xs transition-colors shrink-0"
+              className="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-700 font-semibold text-xs shadow-2xs transition-colors shrink-0"
               title="Khám phá Sàn Công Cụ Số VibeLab - Vneconomics Store"
             >
               <span>Vneconomics Store</span>
@@ -494,10 +504,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               </button>
             )}
 
-            {/* AI Tools Counter Button */}
+            {/* AI Tools Counter Button (visible on small screens where nav ribbon is hidden) */}
             <Link
               to="/ai-tools"
-              className="relative p-2.5 hover:bg-brand-50 rounded-xl transition-colors border border-slate-200/80 bg-white hidden sm:inline-flex"
+              className="relative p-2.5 hover:bg-brand-50 rounded-xl transition-colors border border-slate-200/80 bg-white hidden sm:inline-flex md:hidden"
               title={`Sàn ${aiTools.length}+ Công cụ AI`}
             >
               <Bot className="w-5 h-5 text-brand-600" />
@@ -506,10 +516,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               </span>
             </Link>
 
-            {/* Tools Directory Counter Button */}
+            {/* Tools Directory Counter Button (visible on small screens where nav ribbon is hidden) */}
             <Link 
               to="/cong-cu" 
-              className="relative p-2.5 hover:bg-brand-50 rounded-xl transition-colors border border-slate-200/80 bg-white"
+              className="relative p-2.5 hover:bg-brand-50 rounded-xl transition-colors border border-slate-200/80 bg-white md:hidden"
               title={`Sàn ${marketingTools.length}+ Công cụ Marketing & Martech`}
             >
               <Wrench className="w-5 h-5 text-ink-900" />
@@ -564,9 +574,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
       </div>
 
       {/* Category & Lab Navigation Ribbon - Full Width */}
-      <div className="w-full bg-slate-50/80 border-t border-slate-200/80 text-xs hidden md:block">
-        <div className="w-full px-4 sm:px-6 lg:px-10 py-2 flex items-center justify-between gap-4 overflow-x-auto whitespace-nowrap text-ink-700">
-          <div className="flex items-center gap-5 lg:gap-6">
+      <div ref={navRibbonRef} className="w-full bg-slate-50/80 border-t border-slate-200/80 text-xs hidden md:block">
+        <div className="w-full px-4 sm:px-6 lg:px-10 py-2 flex items-center justify-between gap-4 whitespace-nowrap text-ink-700">
+          <div className="flex items-center gap-4 lg:gap-6">
             <Link
               to="/"
               className={
@@ -602,67 +612,131 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             <Link
               to="/blog"
               className={
-                isBlogActive
+                isBlogActive && !isCategoryRoute
                   ? activePillClass
                   : 'font-bold text-ink-800 hover:text-brand-600 transition-colors'
               }
             >
               BÀI VIẾT ({publishedArticles.length})
             </Link>
-            {navCategories.map((cat) => {
-              const isCatActive = pathname === `/category/${cat.slug}` || pathname === `/danh-muc/${cat.slug}`;
-              return (
-                <Link
-                  key={cat.id}
-                  to={`/category/${cat.slug}`}
-                  className={
-                    isCatActive
-                      ? 'text-brand-700 font-bold bg-brand-50 px-2 py-0.5 rounded-md border border-brand-200/70 transition-colors'
-                      : 'hover:text-brand-600 transition-colors font-medium'
-                  }
-                >
-                  {cat.shortName}
-                </Link>
-              );
-            })}
-            <Link to="/blog" className="hover:text-brand-600 transition-colors font-medium hidden xl:inline">
-              Tất cả ({categories.length})
-            </Link>
-            <Link
-              to="/luyen-tap"
-              className={`flex items-center gap-1 ${
-                isPracticeActive
-                  ? activePillClass
-                  : 'font-bold text-ink-800 hover:text-brand-600 transition-colors'
-              }`}
-            >
-              <Swords className="w-3.5 h-3.5 text-brand-600" />
-              <span>Luyện tập</span>
-            </Link>
-            <Link
-              to="/ai-lab"
-              className={`flex items-center gap-1 ${
-                isAiLabActive
-                  ? activePillClass
-                  : 'font-bold text-ink-800 hover:text-brand-600 transition-colors'
-              }`}
-            >
-              <Sparkles className="w-3.5 h-3.5 text-brand-600" />
-              <span>AI Lab</span>
-            </Link>
-            <Link
-              to="/mo-phong-marketing"
-              className={`flex items-center gap-1 ${
-                isSimActive
-                  ? activePillClass
-                  : 'font-bold text-ink-800 hover:text-brand-600 transition-colors'
-              }`}
-            >
-              <FlaskConical className="w-3.5 h-3.5 text-brand-600" />
-              <span>Lab Ngân sách</span>
-            </Link>
+
+            {/* Dropdown: Chuyên mục (10) */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setOpenNavDropdown(openNavDropdown === 'categories' ? null : 'categories')}
+                className={`flex items-center gap-1 ${
+                  isCategoryRoute
+                    ? activePillClass
+                    : 'font-semibold text-ink-700 hover:text-brand-600 transition-colors'
+                }`}
+              >
+                <Layers className="w-3.5 h-3.5 text-brand-600" />
+                <span>Chuyên mục ({categories.length})</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openNavDropdown === 'categories' ? 'rotate-180' : ''}`} />
+              </button>
+
+              {openNavDropdown === 'categories' && (
+                <div className="absolute left-0 top-full mt-2 w-[420px] bg-white rounded-xl shadow-xl border border-slate-200 p-3 z-50 whitespace-normal">
+                  <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-ink-500">
+                      {categories.length} Chuyên mục Kiến thức
+                    </span>
+                    <Link
+                      to="/blog"
+                      onClick={() => setOpenNavDropdown(null)}
+                      className="text-[11px] font-bold text-brand-600 hover:underline"
+                    >
+                      Xem tất cả ({publishedArticles.length} bài)
+                    </Link>
+                  </div>
+                  <div className="grid grid-cols-2 gap-1">
+                    {categories.map((cat) => {
+                      const isCatActive = pathname === `/category/${cat.slug}` || pathname === `/danh-muc/${cat.slug}`;
+                      return (
+                        <Link
+                          key={cat.id}
+                          to={`/category/${cat.slug}`}
+                          onClick={() => setOpenNavDropdown(null)}
+                          className={`px-2.5 py-2 rounded-lg text-xs transition-colors flex items-center justify-between ${
+                            isCatActive
+                              ? 'bg-brand-50 text-brand-700 font-bold border border-brand-200'
+                              : 'text-ink-700 hover:bg-slate-50 hover:text-brand-600 font-medium'
+                          }`}
+                        >
+                          <span className="truncate">{cat.shortName}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Dropdown: Thực hành & Lab (3) */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setOpenNavDropdown(openNavDropdown === 'labs' ? null : 'labs')}
+                className={`flex items-center gap-1 ${
+                  isPracticeActive || isAiLabActive || isSimActive
+                    ? activePillClass
+                    : 'font-bold text-ink-800 hover:text-brand-600 transition-colors'
+                }`}
+              >
+                <FlaskConical className="w-3.5 h-3.5 text-brand-600" />
+                <span>Thực hành & Lab</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openNavDropdown === 'labs' ? 'rotate-180' : ''}`} />
+              </button>
+
+              {openNavDropdown === 'labs' && (
+                <div className="absolute left-0 top-full mt-2 w-72 bg-white rounded-xl shadow-xl border border-slate-200 p-2 z-50 whitespace-normal space-y-1">
+                  <Link
+                    to="/luyen-tap"
+                    onClick={() => setOpenNavDropdown(null)}
+                    className={`flex items-start gap-2.5 p-2.5 rounded-lg transition-colors ${
+                      isPracticeActive ? 'bg-brand-50 text-brand-700' : 'hover:bg-slate-50 text-ink-800'
+                    }`}
+                  >
+                    <Swords className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold">Đấu trường Luyện tập</div>
+                      <div className="text-[11px] text-ink-500">Trắc nghiệm & Flashcard Marketing</div>
+                    </div>
+                  </Link>
+                  <Link
+                    to="/ai-lab"
+                    onClick={() => setOpenNavDropdown(null)}
+                    className={`flex items-start gap-2.5 p-2.5 rounded-lg transition-colors ${
+                      isAiLabActive ? 'bg-brand-50 text-brand-700' : 'hover:bg-slate-50 text-ink-800'
+                    }`}
+                  >
+                    <Sparkles className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold">AI Lab</div>
+                      <div className="text-[11px] text-ink-500">Hỏi đáp & Chấm đồ án bằng AI</div>
+                    </div>
+                  </Link>
+                  <Link
+                    to="/mo-phong-marketing"
+                    onClick={() => setOpenNavDropdown(null)}
+                    className={`flex items-start gap-2.5 p-2.5 rounded-lg transition-colors ${
+                      isSimActive ? 'bg-brand-50 text-brand-700' : 'hover:bg-slate-50 text-ink-800'
+                    }`}
+                  >
+                    <FlaskConical className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold">Lab Ngân sách (MMM)</div>
+                      <div className="text-[11px] text-ink-500">Mô phỏng phân bổ ngân sách đa kênh</div>
+                    </div>
+                  </Link>
+                </div>
+              )}
+            </div>
+
             <Link
               to="/gioi-thieu"
+              title="Giới thiệu Giảng viên"
               className={`flex items-center gap-1 ${
                 isAboutActive
                   ? activePillClass
@@ -670,10 +744,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               }`}
             >
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Giới thiệu Giảng viên</span>
+              <span>Giới thiệu</span>
             </Link>
           </div>
-          <div className="text-[11px] text-ink-500 hidden lg:block shrink-0">
+          <div className="text-[11px] text-ink-500 hidden xl:block shrink-0">
             <span>Chuẩn học thuật & thực chiến 2026</span>
           </div>
         </div>
