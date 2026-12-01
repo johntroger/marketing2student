@@ -1,0 +1,373 @@
+import { awardSimulationPoints, getPointsState, spendVnePoints, type VnePointsState } from './vnePointsService';
+
+export type SimLabSlug =
+  | 'ngan-sach-da-kenh'
+  | 'dau-thau-tim-kiem-seo'
+  | 'san-tmdt-livestream'
+  | 'crm-giu-chan-ab-test'
+  | 'chien-luoc-stp-4p'
+  | 'dinh-gia-tam-ly';
+
+export type SimTrack = 'digital' | 'strategy';
+export type SimGrade = 'S' | 'A' | 'B' | 'C';
+
+export interface SimLabMeta {
+  slug: SimLabSlug;
+  track: SimTrack;
+  badgeVi: string;
+  badgeEn: string;
+  titleVi: string;
+  titleEn: string;
+  shortDescVi: string;
+  shortDescEn: string;
+  frameworks: string[];
+  difficultyVi: string;
+  difficultyEn: string;
+  roundsLabelVi: string;
+  roundsLabelEn: string;
+}
+
+export const SIM_LAB_CATALOG: SimLabMeta[] = [
+  {
+    slug: 'ngan-sach-da-kenh',
+    track: 'digital',
+    badgeVi: 'Digital Lab #1',
+    badgeEn: 'Digital Lab #1',
+    titleVi: 'Ngân sách Đa kênh (MMM) & Attribution 6 Vòng',
+    titleEn: 'Omnichannel Budget (MMM) & 6-Round Attribution',
+    shortDescVi:
+      'Điều hành ngân sách 6 kênh qua 6 tháng với đường cong bão hòa Hill, tích lũy Adstock, đối chiếu Shapley và ứng phó cú sốc thị trường.',
+    shortDescEn:
+      'Manage 6-channel budgets across 6 months with Hill saturation curves, Adstock carryover, Shapley attribution, and market shocks.',
+    frameworks: ['Hill Saturation', 'Adstock Decay', 'Marginal ROAS', 'Shapley Attribution'],
+    difficultyVi: 'Trung bình – Nâng cao',
+    difficultyEn: 'Intermediate – Advanced',
+    roundsLabelVi: '6 Tháng (CMO Mode)',
+    roundsLabelEn: '6 Months (CMO Mode)',
+  },
+  {
+    slug: 'dau-thau-tim-kiem-seo',
+    track: 'digital',
+    badgeVi: 'Digital Lab #2',
+    badgeEn: 'Digital Lab #2',
+    titleVi: 'Đấu thầu Từ khóa SEM & Kiến trúc SEO/GEO',
+    titleEn: 'Google Ads SEM Auction & SEO/GEO Cluster',
+    shortDescVi:
+      'Cạnh tranh Ad Rank = Max CPC × Quality Score với 3 đối thủ AI trên 12 từ khóa, kết hợp đầu tư SEO Topic Cluster để giảm phụ thuộc Paid Ads.',
+    shortDescEn:
+      'Compete on Ad Rank = Max CPC × Quality Score against 3 AI rivals across 12 keywords while compounding SEO Topic Clusters.',
+    frameworks: ['Ad Rank Auction', 'Quality Score', 'Topic Cluster', 'GEO Answer-First'],
+    difficultyVi: 'Thực chiến Search',
+    difficultyEn: 'Search Execution',
+    roundsLabelVi: '4 Quý (Quarters)',
+    roundsLabelEn: '4 Quarters',
+  },
+  {
+    slug: 'san-tmdt-livestream',
+    track: 'digital',
+    badgeVi: 'Digital Lab #3',
+    badgeEn: 'Digital Lab #3',
+    titleVi: 'Sàn TMĐT Mega Sale & Livestream P&L',
+    titleEn: 'Marketplace Mega Sale & Livestream P&L',
+    shortDescVi:
+      'Tránh bẫy GMV ảo trên Shopee/TikTok Shop: tính chồng Voucher, phí sàn, hoa hồng Affiliate KOC, chi phí Mega Live và tỷ lệ hoàn hủy.',
+    shortDescEn:
+      'Avoid the vanity GMV trap on Shopee/TikTok Shop: stack vouchers, platform take-rates, KOC affiliate fees, livestream costs, and return rates.',
+    frameworks: ['Waterfall P&L', 'Voucher Stacking', 'KOC Affiliate', 'Take-rate Margin'],
+    difficultyVi: 'Đặc sản TMĐT VN',
+    difficultyEn: 'SEA E-commerce',
+    roundsLabelVi: '4 Đợt Mega Sale',
+    roundsLabelEn: '4 Mega Sale Waves',
+  },
+  {
+    slug: 'crm-giu-chan-ab-test',
+    track: 'digital',
+    badgeVi: 'Digital Lab #4',
+    badgeEn: 'Digital Lab #4',
+    titleVi: 'CRM Giữ chân RFM & Kiểm định A/B Test Trực tiếp',
+    titleEn: 'CRM RFM Retention & Live 14-Day A/B Testing',
+    shortDescVi:
+      'Phân bổ chiến dịch Zalo ZNS/Email cho 5 nhóm RFM để tối đa CLV mà không gây chặn OA, và chạy A/B Test 14 ngày tránh bẫy Peeking.',
+    shortDescEn:
+      'Allocate Zalo ZNS/Email flows across 5 RFM segments to maximize CLV without unsubscribes, plus a 14-day A/B Test fighting the Peeking Problem.',
+    frameworks: ['RFM 5-Segment', 'CLV & Churn', 'Frequentist p-value', 'Bayesian Win Prob'],
+    difficultyVi: 'Retention & Data',
+    difficultyEn: 'Retention & Data',
+    roundsLabelVi: '4 Chu kỳ + 14 Ngày A/B',
+    roundsLabelEn: '4 Cycles + 14-Day A/B',
+  },
+  {
+    slug: 'chien-luoc-stp-4p',
+    track: 'strategy',
+    badgeVi: 'Strategy Lab #5',
+    badgeEn: 'Strategy Lab #5',
+    titleVi: 'Chiến lược STP, Bản đồ Nhận thức & Phối thức 4Ps',
+    titleEn: 'STP Strategy, 2D Perceptual Map & 4Ps Mix',
+    shortDescVi:
+      'Chọn phân khúc mục tiêu, định vị trên Bản đồ Nhận thức 2D, thiết kế R&D sản phẩm và kênh phân phối GT/MT/D2C trước 3 đối thủ AI.',
+    shortDescEn:
+      'Target segments, position on a 2D Perceptual Map, balance product R&D and GT/MT/D2C trade margins against 3 AI competitors.',
+    frameworks: ['STP & Ideal Point', '2D Perceptual Map', 'Multinomial Logit', '4Ps Trade-off'],
+    difficultyVi: 'Chiến lược Thương hiệu',
+    difficultyEn: 'Brand Strategy',
+    roundsLabelVi: '4 Quý Cạnh tranh',
+    roundsLabelEn: '4 Competitive Quarters',
+  },
+  {
+    slug: 'dinh-gia-tam-ly',
+    track: 'strategy',
+    badgeVi: 'Strategy Lab #6',
+    badgeEn: 'Strategy Lab #6',
+    titleVi: 'Định giá Co giãn, Chim mồi (Decoy) & Price War',
+    titleEn: 'Price Elasticity, Decoy Effect & Price War',
+    shortDescVi:
+      'Tìm mức giá cực đại lợi nhuận (MR = MC), thiết kế bảng giá 3 gói hiệu ứng Chim mồi và đấu trí Lý thuyết trò chơi tránh chiến tranh giá.',
+    shortDescEn:
+      'Find profit-maximizing price (MR = MC), engineer 3-tier Decoy pricing, and play 5-round Oligopoly Price War game theory.',
+    frameworks: ['Price Elasticity', 'MR = MC Solver', 'Decoy Effect', 'Oligopoly Game'],
+    difficultyVi: 'Định giá & Hành vi',
+    difficultyEn: 'Pricing & Behavioral',
+    roundsLabelVi: '3 Module + 5 Vòng Đấu',
+    roundsLabelEn: '3 Modules + 5 Rounds',
+  },
+];
+
+export const SIM_COSTS = {
+  CAMPAIGN_ENTRY: 20,
+  MARKET_RESEARCH: 10,
+  QUANT_HINT: 10,
+  CAPSTONE_EXPORT: 15,
+} as const;
+
+export const SIM_REWARDS: Record<SimGrade, number> = {
+  S: 50,
+  A: 35,
+  B: 20,
+  C: 0,
+};
+
+export const MAX_DAILY_PROFIT_WINS_PER_LAB = 2;
+
+export interface SimProgressState {
+  bestGrades: Partial<Record<SimLabSlug, SimGrade>>;
+  bestScores: Partial<Record<SimLabSlug, number>>;
+  completedCampaigns: number;
+  dailyProfitWins: Record<string, Record<string, number>>; // dateKey -> { [labSlug]: count }
+  dailyChallengeCompletedDate: string;
+  badges: string[];
+}
+
+const KEY_SIM_PROGRESS = 'm2s_sim_progress_v1';
+
+function getTodayKey(): string {
+  try {
+    return new Date().toLocaleDateString('en-CA');
+  } catch {
+    return new Date().toISOString().slice(0, 10);
+  }
+}
+
+export function getSimProgress(): SimProgressState {
+  try {
+    const raw = localStorage.getItem(KEY_SIM_PROGRESS);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<SimProgressState>;
+      return {
+        bestGrades: parsed.bestGrades || {},
+        bestScores: parsed.bestScores || {},
+        completedCampaigns: parsed.completedCampaigns || 0,
+        dailyProfitWins: parsed.dailyProfitWins || {},
+        dailyChallengeCompletedDate: parsed.dailyChallengeCompletedDate || '',
+        badges: Array.isArray(parsed.badges) ? parsed.badges : [],
+      };
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return {
+    bestGrades: {},
+    bestScores: {},
+    completedCampaigns: 0,
+    dailyProfitWins: {},
+    dailyChallengeCompletedDate: '',
+    badges: [],
+  };
+}
+
+function saveSimProgress(state: SimProgressState): void {
+  try {
+    localStorage.setItem(KEY_SIM_PROGRESS, JSON.stringify(state));
+  } catch {
+    // Ignore
+  }
+}
+
+const GRADE_RANK: Record<SimGrade, number> = { C: 1, B: 2, A: 3, S: 4 };
+
+export function getDailyCmoChallenge(): {
+  dateKey: string;
+  lab: SimLabMeta;
+  seed: number;
+  completedToday: boolean;
+} {
+  const dateKey = getTodayKey();
+  let hash = 0;
+  for (let i = 0; i < dateKey.length; i += 1) {
+    hash = (hash * 31 + dateKey.charCodeAt(i)) % 100000;
+  }
+  const lab = SIM_LAB_CATALOG[hash % SIM_LAB_CATALOG.length];
+  const progress = getSimProgress();
+  return {
+    dateKey,
+    lab,
+    seed: hash,
+    completedToday: progress.dailyChallengeCompletedDate === dateKey,
+  };
+}
+
+export function enterSimCampaign(labSlug: SimLabSlug): {
+  ok: boolean;
+  message: string;
+  pointsState: VnePointsState;
+} {
+  const meta = SIM_LAB_CATALOG.find((l) => l.slug === labSlug);
+  const res = spendVnePoints(
+    SIM_COSTS.CAMPAIGN_ENTRY,
+    `Khởi chạy Chiến dịch CMO: ${meta?.titleVi || labSlug}`,
+  );
+  return { ok: res.ok, message: res.message, pointsState: res.state };
+}
+
+export function buyMarketResearchIntel(labSlug: SimLabSlug): {
+  ok: boolean;
+  message: string;
+  pointsState: VnePointsState;
+} {
+  const meta = SIM_LAB_CATALOG.find((l) => l.slug === labSlug);
+  const res = spendVnePoints(
+    SIM_COSTS.MARKET_RESEARCH,
+    `Mua Báo cáo Nghiên cứu Thị trường (${meta?.badgeVi || labSlug})`,
+  );
+  return { ok: res.ok, message: res.message, pointsState: res.state };
+}
+
+export function buyQuantHint(labSlug: SimLabSlug): {
+  ok: boolean;
+  message: string;
+  pointsState: VnePointsState;
+} {
+  const meta = SIM_LAB_CATALOG.find((l) => l.slug === labSlug);
+  const res = spendVnePoints(
+    SIM_COSTS.QUANT_HINT,
+    `Chạy Thuật toán Tối ưu Tham chiếu (${meta?.badgeVi || labSlug})`,
+  );
+  return { ok: res.ok, message: res.message, pointsState: res.state };
+}
+
+export function exportCapstoneAppendix(
+  labSlug: SimLabSlug,
+  filename: string,
+  markdownContent: string,
+): { ok: boolean; message: string; pointsState: VnePointsState } {
+  const meta = SIM_LAB_CATALOG.find((l) => l.slug === labSlug);
+  const res = spendVnePoints(
+    SIM_COSTS.CAPSTONE_EXPORT,
+    `Xuất Phụ lục Đồ án (${meta?.badgeVi || labSlug})`,
+  );
+  if (!res.ok) {
+    return { ok: false, message: res.message, pointsState: res.state };
+  }
+  try {
+    const blob = new Blob([markdownContent], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  } catch {
+    // Ignore download fallback
+  }
+  return {
+    ok: true,
+    message: `Đã xuất file ${filename} (-${SIM_COSTS.CAPSTONE_EXPORT} VNE Points).`,
+    pointsState: res.state,
+  };
+}
+
+export function completeSimCampaign(params: {
+  labSlug: SimLabSlug;
+  grade: SimGrade;
+  score: number;
+}): {
+  rewardVne: number;
+  message: string;
+  progress: SimProgressState;
+  pointsState: VnePointsState;
+} {
+  const { labSlug, grade, score } = params;
+  const today = getTodayKey();
+  const progress = getSimProgress();
+
+  const prevGrade = progress.bestGrades[labSlug];
+  if (!prevGrade || GRADE_RANK[grade] > GRADE_RANK[prevGrade]) {
+    progress.bestGrades[labSlug] = grade;
+  }
+  if ((progress.bestScores[labSlug] || 0) < score) {
+    progress.bestScores[labSlug] = Math.round(score);
+  }
+  progress.completedCampaigns += 1;
+
+  const todayMap = progress.dailyProfitWins[today] || {};
+  const winsForLabToday = todayMap[labSlug] || 0;
+
+  let rewardVne = SIM_REWARDS[grade];
+  let antiFarmNote = '';
+
+  if ((grade === 'A' || grade === 'S') && winsForLabToday >= MAX_DAILY_PROFIT_WINS_PER_LAB) {
+    rewardVne = SIM_REWARDS.B; // Hoàn vốn 20 VNE
+    antiFarmNote = ' (Đã đạt giới hạn 2 lượt nhận thưởng lãi/ngày cho Lab này — hoàn lại 20 VNE vốn)';
+  } else if (grade === 'A' || grade === 'S') {
+    todayMap[labSlug] = winsForLabToday + 1;
+    progress.dailyProfitWins = { [today]: todayMap };
+  }
+
+  const dailyChallenge = getDailyCmoChallenge();
+  if (dailyChallenge.lab.slug === labSlug && grade === 'S' && progress.dailyChallengeCompletedDate !== today) {
+    progress.dailyChallengeCompletedDate = today;
+    if (!progress.badges.includes('CMO Daily Champion')) {
+      progress.badges.push('CMO Daily Champion');
+    }
+  }
+
+  if (grade === 'S') {
+    const sBadge = `Hạng S: ${labSlug}`;
+    if (!progress.badges.includes(sBadge)) {
+      progress.badges.push(sBadge);
+    }
+  }
+
+  saveSimProgress(progress);
+
+  if (rewardVne > 0) {
+    const res = awardSimulationPoints(
+      rewardVne,
+      `Hoàn thành Chiến dịch ${labSlug} (Hạng ${grade} • ${Math.round(score)}/100)${antiFarmNote}`,
+    );
+    return {
+      rewardVne,
+      message: res.message,
+      progress,
+      pointsState: res.state,
+    };
+  }
+
+  return {
+    rewardVne: 0,
+    message: `Chiến dịch kết thúc ở Hạng C (${Math.round(score)}/100). Hãy thử điều chỉnh chiến lược để đạt Hạng B trở lên và hoàn vốn VNE!`,
+    progress,
+    pointsState: getPointsState(),
+  };
+}

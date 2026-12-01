@@ -308,6 +308,46 @@ export function claimPracticePoints(points: number, reason: string): {
   };
 }
 
+export function spendVnePoints(
+  cost: number,
+  reason: string,
+): { ok: boolean; message: string; state: VnePointsState } {
+  const safeCost = Math.max(0, Math.round(cost));
+  const current = getPointsState();
+  if (safeCost === 0) {
+    return { ok: true, message: '', state: current };
+  }
+  if (current.totalPoints < safeCost) {
+    return {
+      ok: false,
+      message: `Cần ${safeCost} VNE Points (bạn đang có ${current.totalPoints} VNE). Hãy điểm danh, đọc bài hoặc làm Quiz để tích thêm điểm.`,
+      state: current,
+    };
+  }
+  const next = mutatePoints(-safeCost, reason);
+  return {
+    ok: true,
+    message: `Đã sử dụng ${safeCost} VNE Points: ${reason}`,
+    state: next,
+  };
+}
+
+export function awardSimulationPoints(
+  points: number,
+  reason: string,
+): { ok: boolean; message: string; state: VnePointsState } {
+  const safePts = Math.max(0, Math.round(points));
+  if (safePts === 0) {
+    return { ok: true, message: '', state: getPointsState() };
+  }
+  const next = mutatePoints(safePts, reason);
+  return {
+    ok: true,
+    message: `+${safePts} VNE Points: ${reason}`,
+    state: next,
+  };
+}
+
 export function unlockItemWithPoints(
   itemKey: string,
   cost = DEFAULT_UNLOCK_COST,

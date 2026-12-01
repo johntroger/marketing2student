@@ -17,6 +17,7 @@ import { AILabPage } from './pages/AILabPage';
 import { Web3HubPage } from './pages/Web3HubPage';
 import { VerifyNftPage } from './pages/VerifyNftPage';
 import { MarketingSimPage } from './pages/MarketingSimPage';
+import { MarketingSimLabPage } from './pages/MarketingSimLabPage';
 import { LibraryPage } from './pages/LibraryPage';
 import { PublicNftBookshelfPage } from './pages/PublicNftBookshelfPage';
 import { MyBookshelfPage } from './pages/MyBookshelfPage';
@@ -192,6 +193,7 @@ export function App() {
               <Route path="/web3" element={<Web3HubPage />} />
               <Route path="/vne-points" element={<Web3HubPage />} />
               <Route path="/mo-phong-marketing" element={<MarketingSimPage />} />
+              <Route path="/mo-phong-marketing/:labSlug" element={<MarketingSimLabPage />} />
               <Route path="/verify/:code" element={<VerifyNftPage />} />
 
               {/* Article Detail routes (both /bai-viet/:slug and original WordPress root /:slug) */}
