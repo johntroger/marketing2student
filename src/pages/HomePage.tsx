@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArticleCard } from '../components/ArticleCard';
 import { ToolCard } from '../components/ToolCard';
@@ -59,22 +59,47 @@ import {
 
 export const HomePage: React.FC = () => {
   const { lang, isEn } = useTranslation();
-  const publishedArticles = sortArticles(getPublishedArticles(articles), 'latest');
-  const featuredTools = marketingTools.filter((t) => t.featured).slice(0, 8);
-  const featuredAiTools = aiTools.filter((t) => t.featured).slice(0, 8);
-  const aiMarketingArticles = publishedArticles.filter((a) => a.categorySlug === 'ai-marketing').slice(0, 6);
-  const practicalLabArticles = publishedArticles.filter((a) => a.hasPracticalExercise).slice(0, 6);
+  const publishedArticles = useMemo(
+    () => sortArticles(getPublishedArticles(articles), 'latest'),
+    [],
+  );
+  const featuredTools = useMemo(() => marketingTools.filter((t) => t.featured).slice(0, 8), []);
+  const featuredAiTools = useMemo(() => aiTools.filter((t) => t.featured).slice(0, 8), []);
+  const aiMarketingArticles = useMemo(
+    () => publishedArticles.filter((a) => a.categorySlug === 'ai-marketing').slice(0, 6),
+    [publishedArticles],
+  );
+  const practicalLabArticles = useMemo(
+    () => publishedArticles.filter((a) => a.hasPracticalExercise).slice(0, 6),
+    [publishedArticles],
+  );
   const [discoverLimit, setDiscoverLimit] = useState(18);
-  const discoverArticles = publishedArticles.slice(0, discoverLimit);
-  const allMarketingBooks = getMarketingBooks();
-  const featuredMarketingBooks = allMarketingBooks
-    .filter((b) => b.cover_image)
-    .slice(0, 6)
-    .map((b) => localizeBook(b, lang));
+  const discoverArticles = useMemo(
+    () => publishedArticles.slice(0, discoverLimit),
+    [publishedArticles, discoverLimit],
+  );
+  const allMarketingBooks = useMemo(() => getMarketingBooks(), []);
+  const featuredMarketingBooks = useMemo(
+    () =>
+      allMarketingBooks
+        .filter((b) => b.cover_image)
+        .slice(0, 6)
+        .map((b) => localizeBook(b, lang)),
+    [allMarketingBooks, lang],
+  );
 
-  const localizedToolCategories = isEn ? toolCategories.map((tc) => localizeToolCategory(tc, lang)) : toolCategories;
-  const localizedAiToolCategories = isEn ? aiToolCategories.map((ac) => localizeToolCategory(ac, lang)) : aiToolCategories;
-  const localizedBlogCategories = isEn ? categories.map((c) => localizeCategory(c, lang)) : categories;
+  const localizedToolCategories = useMemo(
+    () => (isEn ? toolCategories.map((tc) => localizeToolCategory(tc, lang)) : toolCategories),
+    [isEn, lang],
+  );
+  const localizedAiToolCategories = useMemo(
+    () => (isEn ? aiToolCategories.map((ac) => localizeToolCategory(ac, lang)) : aiToolCategories),
+    [isEn, lang],
+  );
+  const localizedBlogCategories = useMemo(
+    () => (isEn ? categories.map((c) => localizeCategory(c, lang)) : categories),
+    [isEn, lang],
+  );
 
   useSEO({
     title: isEn

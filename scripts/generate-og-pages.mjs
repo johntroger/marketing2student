@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -9,6 +10,7 @@ import { Resvg } from '@resvg/resvg-js';
 const BASE_URL = 'https://marketing2student.com';
 const DIST_DIR = path.resolve('dist');
 const PUBLIC_DIR = path.resolve('public');
+const OG_CACHE_DIR = path.resolve('.cache/og');
 
 function escapeHtml(str) {
   return String(str || '')
@@ -348,6 +350,17 @@ function buildOgElement({ badge, title, subtitle, footerTag, theme = 'brand' }) 
 
 async function renderOgPng(outputPath, cardConfig, fonts) {
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+  fs.mkdirSync(OG_CACHE_DIR, { recursive: true });
+  const cacheKey = crypto
+    .createHash('sha256')
+    .update(JSON.stringify(cardConfig))
+    .digest('hex')
+    .slice(0, 24);
+  const cachedPath = path.join(OG_CACHE_DIR, `${cacheKey}.png`);
+  if (fs.existsSync(cachedPath)) {
+    fs.copyFileSync(cachedPath, outputPath);
+    return true;
+  }
   const svg = await satori(buildOgElement(cardConfig), {
     width: 1200,
     height: 630,
@@ -358,7 +371,9 @@ async function renderOgPng(outputPath, cardConfig, fonts) {
     font: { loadSystemFonts: false },
   });
   const pngBuffer = resvg.render().asPng();
+  fs.writeFileSync(cachedPath, pngBuffer);
   fs.writeFileSync(outputPath, pngBuffer);
+  return false;
 }
 
 function injectMetaTags(templateHtml, meta) {
@@ -541,6 +556,60 @@ async function main() {
       theme: 'caseStudy',
     },
     {
+      route: '/mo-phong-marketing/ngan-sach-da-kenh',
+      ogFile: 'og/pages/sim-ngan-sach-da-kenh.png',
+      title: 'Lab 1: Phân bổ Ngân sách Đa kênh (ROAS & CAC)',
+      description: 'Mô phỏng tối ưu hóa ngân sách Meta, Google Search, TikTok và Retention theo CAC/ROAS mục tiêu.',
+      badge: 'SIM LAB 01',
+      footerTag: 'Marketing Simulator • Lab Ngân sách',
+      theme: 'caseStudy',
+    },
+    {
+      route: '/mo-phong-marketing/dau-thau-tim-kiem-seo',
+      ogFile: 'og/pages/sim-dau-thau-seo.png',
+      title: 'Lab 2: Đấu thầu Google Search & Content SEO',
+      description: 'Thực hành cân bằng CPC bidding, Quality Score và tăng trưởng organic traffic dài hạn.',
+      badge: 'SIM LAB 02',
+      footerTag: 'Marketing Simulator • Search & SEO',
+      theme: 'caseStudy',
+    },
+    {
+      route: '/mo-phong-marketing/san-tmdt-livestream',
+      ogFile: 'og/pages/sim-san-tmdt.png',
+      title: 'Lab 3: Vận hành Sàn TMĐT & Livestream Commerce',
+      description: 'Mô phỏng phễu chuyển đổi Shopee/TikTok Shop, voucher, flash sale và biên lợi nhuận gộp.',
+      badge: 'SIM LAB 03',
+      footerTag: 'Marketing Simulator • E-Commerce',
+      theme: 'caseStudy',
+    },
+    {
+      route: '/mo-phong-marketing/crm-giu-chan-ab-test',
+      ogFile: 'og/pages/sim-crm-ab.png',
+      title: 'Lab 4: CRM Giữ chân Khách hàng & A/B Testing',
+      description: 'Thực nghiệm phân khúc RFM, kịch bản Email/Zalo retention và kiểm định A/B Test.',
+      badge: 'SIM LAB 04',
+      footerTag: 'Marketing Simulator • CRM & A/B',
+      theme: 'caseStudy',
+    },
+    {
+      route: '/mo-phong-marketing/chien-luoc-stp-4p',
+      ogFile: 'og/pages/sim-stp-4p.png',
+      title: 'Lab 5: Chiến lược STP & Phối thức Marketing 4Ps',
+      description: 'Lựa chọn phân khúc mục tiêu, định vị và phối hợp Product–Price–Place–Promotion.',
+      badge: 'SIM LAB 05',
+      footerTag: 'Marketing Simulator • STP & 4Ps',
+      theme: 'caseStudy',
+    },
+    {
+      route: '/mo-phong-marketing/dinh-gia-tam-ly',
+      ogFile: 'og/pages/sim-dinh-gia.png',
+      title: 'Lab 6: Định giá Tâm lý & Độ co giãn Cầu',
+      description: 'Thử nghiệm neo giá (Price Anchoring), combo bundling và bảo vệ biên lợi nhuận.',
+      badge: 'SIM LAB 06',
+      footerTag: 'Marketing Simulator • Pricing Lab',
+      theme: 'caseStudy',
+    },
+    {
       route: '/web3',
       ogFile: 'og/pages/web3.png',
       title: 'Web3 Hub & Ví VNE Points Testnet',
@@ -640,21 +709,23 @@ async function main() {
   for (const cs of data.caseStudies) {
     if (!cs?.slug) continue;
     const ogFile = `og/case-study/${cs.slug}.png`;
+    const summary = cs.executiveSummary || cs.headlineMetric || cs.title;
+    const eraLabel = cs.eraOrYear || 'CLASSIC';
     tasks.push({
       route: `/case-study/${cs.slug}`,
       ogFile,
       meta: {
         title: `${cs.brand}: ${cs.title} — Case Study`,
-        description: cs.subtitle || cs.title,
+        description: summary,
         canonicalUrl: `${BASE_URL}/case-study/${cs.slug}`,
         ogImage: `${BASE_URL}/${ogFile}`,
         ogType: 'article',
       },
       card: {
-        badge: `CASE STUDY • ${cs.yearLabel || 'CLASSIC'}`,
+        badge: `CASE STUDY • ${eraLabel}`,
         title: `${cs.brand} — ${cs.title}`,
-        subtitle: cs.subtitle,
-        footerTag: `${cs.industry || 'Marketing'} • Ghế nóng CMO`,
+        subtitle: summary,
+        footerTag: `${cs.industry || 'Marketing'} • ${cs.countryOrRegion || 'Ghế nóng CMO'}`,
         theme: 'caseStudy',
       },
     });
@@ -733,6 +804,7 @@ async function main() {
   }
 
   let generatedImages = 0;
+  let cachedImages = 0;
   let reusedImages = 0;
   let generatedPages = 0;
 
@@ -743,8 +815,9 @@ async function main() {
       batch.map(async (task) => {
         if (task.ogFile && task.card) {
           const outImgPath = path.join(DIST_DIR, task.ogFile);
-          await renderOgPng(outImgPath, task.card, fonts);
-          generatedImages++;
+          const hit = await renderOgPng(outImgPath, task.card, fonts);
+          if (hit) cachedImages++;
+          else generatedImages++;
         } else {
           reusedImages++;
         }
@@ -762,7 +835,7 @@ async function main() {
 
   const elapsedSec = ((Date.now() - startedAt) / 1000).toFixed(2);
   console.log(
-    `OG Pre-render complete in ${elapsedSec}s: ${generatedPages} route HTML files, ${generatedImages} generated 1200x630 PNG thumbnails, ${reusedImages} reused existing blog banners.`
+    `OG Pre-render complete in ${elapsedSec}s: ${generatedPages} route HTML files, ${generatedImages} rendered + ${cachedImages} cached 1200x630 PNGs, ${reusedImages} reused existing blog banners.`
   );
 }
 

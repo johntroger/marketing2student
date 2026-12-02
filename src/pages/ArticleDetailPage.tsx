@@ -26,6 +26,7 @@ import { ArticleQuizBox } from '../components/ArticleQuizBox';
 import { ArticleAiCompanion } from '../components/ArticleAiCompanion';
 import { VneUnlockGate } from '../components/VneUnlockGate';
 import { getPublishedArticles, getRelatedArticles, sortArticles } from '../utils/blog';
+import { sanitizeHtml } from '../utils/sanitizeHtml';
 import { callUserAI } from '../services/userAIService';
 import {
   useTranslation,
@@ -71,7 +72,7 @@ export const ArticleDetailPage: React.FC = () => {
     try {
       const cached = localStorage.getItem(`m2s_post_html_en_${slug}`);
       if (cached && !VN_CHAR_RE.test(cached)) {
-        setEnBodyHtml(cached);
+        setEnBodyHtml(sanitizeHtml(cached));
         return;
       }
     } catch {

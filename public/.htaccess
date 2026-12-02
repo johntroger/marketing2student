@@ -1,15 +1,31 @@
+# Tắt tự động redirect 301 thêm dấu "/" cuối đường dẫn khi có thư mục pre-render (giữ nguyên canonical SEO)
+DirectorySlash Off
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
 
-  # Security Headers
+  # Security & Cache Headers
   <IfModule mod_headers.c>
     Header set X-Content-Type-Options "nosniff"
     Header set X-Frame-Options "SAMEORIGIN"
     Header set X-XSS-Protection "1; mode=block"
+
+    <FilesMatch "\.(html)$">
+      Header set Cache-Control "no-cache, no-store, must-revalidate"
+    </FilesMatch>
+    <FilesMatch "\.(js|css|woff2|png|jpg|jpeg|webp|svg|ico)$">
+      Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
   </IfModule>
 
-  # SPA Routing: Route non-existing files/directories to index.html
+  # Phục vụ trực tiếp pre-rendered route HTML (dist/<route>/index.html) mà không bị 301 trailing-slash
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} ^/(.+?)/?$
+  RewriteCond %{DOCUMENT_ROOT}/%1/index.html -f
+  RewriteRule ^(.+?)/?$ $1/index.html [L]
+
+  # SPA Routing fallback: Route các đường dẫn chưa pre-render về index.html
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_URI} !^/api/

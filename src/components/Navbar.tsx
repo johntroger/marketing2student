@@ -37,7 +37,6 @@ import {
 } from '../i18n';
 import { getPointsState, POINTS_UPDATED_EVENT } from '../services/vnePointsService';
 import { getUserAIConfig, AI_UPDATED_EVENT } from '../services/userAIService';
-import { subscribeEvmWalletEvents } from '../services/web3Service';
 import { KNOWN_MAINNET_CHAIN_IDS } from '../services/web3Contracts';
 import { getStaticMarketingBooks } from '../services/booksCatalogService';
 import { SUPER_ADMIN_EMAILS } from '../services/adminAuthService';
@@ -142,14 +141,26 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
     };
 
     void syncWallet();
-    const unsubWallet = subscribeEvmWalletEvents(() => {
+    const eth =
+      typeof window !== 'undefined'
+        ? (window.ethereum as
+            | {
+                on?: (event: string, cb: () => void) => void;
+                removeListener?: (event: string, cb: () => void) => void;
+              }
+            | undefined)
+        : undefined;
+    const onWalletChange = () => {
       void syncWallet();
-    });
+    };
+    eth?.on?.('accountsChanged', onWalletChange);
+    eth?.on?.('chainChanged', onWalletChange);
     window.addEventListener(POINTS_UPDATED_EVENT, syncPts);
     window.addEventListener(AI_UPDATED_EVENT, syncAi);
     window.addEventListener('storage', syncAi);
     return () => {
-      unsubWallet();
+      eth?.removeListener?.('accountsChanged', onWalletChange);
+      eth?.removeListener?.('chainChanged', onWalletChange);
       window.removeEventListener(POINTS_UPDATED_EVENT, syncPts);
       window.removeEventListener(AI_UPDATED_EVENT, syncAi);
       window.removeEventListener('storage', syncAi);
@@ -180,12 +191,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
     }
   };
 
-  const publishedArticles = getPublishedArticles(articles);
-  const localizedArticlesPool = isEn ? publishedArticles.map((a) => localizeArticle(a, lang)) : publishedArticles;
-  const localizedToolsPool = isEn ? allPlatformTools.map((tl) => localizeTool(tl, lang)) : allPlatformTools;
-  const staticBooks = getStaticMarketingBooks();
-  const localizedBooksPool = isEn ? staticBooks.map((b) => localizeBook(b, lang)) : staticBooks;
-  const localizedCategories = isEn ? categories.map((c) => localizeCategory(c, lang)) : categories;
+  const publishedArticles = React.useMemo(() => getPublishedArticles(articles), []);
+  const localizedArticlesPool = React.useMemo(
+    () => (isEn ? publishedArticles.map((a) => localizeArticle(a, lang)) : publishedArticles),
+    [isEn, lang, publishedArticles],
+  );
+  const localizedToolsPool = React.useMemo(
+    () => (isEn ? allPlatformTools.map((tl) => localizeTool(tl, lang)) : allPlatformTools),
+    [isEn, lang],
+  );
+  const staticBooks = React.useMemo(() => getStaticMarketingBooks(), []);
+  const localizedBooksPool = React.useMemo(
+    () => (isEn ? staticBooks.map((b) => localizeBook(b, lang)) : staticBooks),
+    [isEn, lang, staticBooks],
+  );
+  const localizedCategories = React.useMemo(
+    () => (isEn ? categories.map((c) => localizeCategory(c, lang)) : categories),
+    [isEn, lang],
+  );
 
   const topSearchArticles = topSearchQuery.trim().length >= 2 ? searchArticles(localizedArticlesPool, topSearchQuery, 4) : [];
   const topSearchTools = topSearchQuery.trim().length >= 2 ? searchTools(localizedToolsPool, topSearchQuery, 4) : [];

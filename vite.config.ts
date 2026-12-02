@@ -13,19 +13,33 @@ export default defineConfig({
     outDir: 'dist',
     sourcemap: false,
     minify: 'esbuild',
+    chunkSizeWarningLimit: 900,
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('node_modules')) {
-            if (id.includes('react-router') || id.includes('react-dom') || id.includes('/react/')) {
+          const norm = id.replace(/\\/g, '/');
+          if (norm.includes('node_modules')) {
+            if (norm.includes('react-router') || norm.includes('react-dom') || norm.includes('/react/')) {
               return 'vendor-react';
             }
-            if (id.includes('lucide-react')) {
+            if (norm.includes('lucide-react')) {
               return 'vendor-icons';
             }
+            if (norm.includes('firebase')) {
+              return 'vendor-firebase';
+            }
+            if (norm.includes('viem')) {
+              return 'vendor-viem';
+            }
           }
-          if (id.includes('src/data/')) {
-            return 'marketing-database';
+          if (norm.includes('src/data/')) {
+            if (norm.includes('catalog.en.json')) return 'data-i18n-en';
+            if (norm.includes('booksCatalog.json')) return 'data-books';
+            if (norm.includes('/case-studies/') || norm.endsWith('/caseStudies.ts')) return 'data-case-studies';
+            if (norm.includes('/ai-tools/') || norm.endsWith('/aiTools.ts')) return 'data-ai-tools';
+            if (norm.includes('/tools/') || norm.endsWith('/tools.ts')) return 'data-martech';
+            if (norm.includes('/blog/') || norm.endsWith('/articles.ts')) return 'data-blog';
+            return 'data-core';
           }
         },
       },

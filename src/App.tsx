@@ -1,33 +1,48 @@
-import { useState, useEffect } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
-import { LanguageProvider, useTranslation, localizeArticle } from './i18n';
+import { LanguageProvider, useTranslation, localizeArticle, localizeTool, localizeBook } from './i18n';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { HomePage } from './pages/HomePage';
-import { BlogCatalogPage } from './pages/BlogCatalogPage';
-import { CategoryPage } from './pages/CategoryPage';
-import { ArticleDetailPage } from './pages/ArticleDetailPage';
-import { AboutPage } from './pages/AboutPage';
-import { ToolsCatalogPage } from './pages/ToolsCatalogPage';
-import { AiToolsCatalogPage } from './pages/AiToolsCatalogPage';
-import { ToolDetailPage } from './pages/ToolDetailPage';
-import { PracticeArenaPage } from './pages/PracticeArenaPage';
-import { AILabPage } from './pages/AILabPage';
-import { Web3HubPage } from './pages/Web3HubPage';
-import { VerifyNftPage } from './pages/VerifyNftPage';
-import { MarketingSimPage } from './pages/MarketingSimPage';
-import { MarketingSimLabPage } from './pages/MarketingSimLabPage';
-import { LibraryPage } from './pages/LibraryPage';
-import { PublicNftBookshelfPage } from './pages/PublicNftBookshelfPage';
-import { MyBookshelfPage } from './pages/MyBookshelfPage';
-import { AdminPage } from './pages/AdminPage';
-import { CaseStudiesCatalogPage } from './pages/CaseStudiesCatalogPage';
-import { CaseStudyDetailPage } from './pages/CaseStudyDetailPage';
-import { Search, X, Clock } from 'lucide-react';
+import { Search, X, Clock, Wrench, BookMarked } from 'lucide-react';
 import { articles } from './data/articles';
 import { caseStudies } from './data/caseStudies';
-import { searchArticles, searchCaseStudies } from './utils/search';
+import { allPlatformTools } from './data/aiTools';
+import { getStaticMarketingBooks } from './services/booksCatalogService';
+import { searchArticles, searchCaseStudies, searchTools } from './utils/search';
+import { getPublishedArticles } from './utils/blog';
+
+const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
+const BlogCatalogPage = lazy(() => import('./pages/BlogCatalogPage').then((m) => ({ default: m.BlogCatalogPage })));
+const CategoryPage = lazy(() => import('./pages/CategoryPage').then((m) => ({ default: m.CategoryPage })));
+const ArticleDetailPage = lazy(() => import('./pages/ArticleDetailPage').then((m) => ({ default: m.ArticleDetailPage })));
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const ToolsCatalogPage = lazy(() => import('./pages/ToolsCatalogPage').then((m) => ({ default: m.ToolsCatalogPage })));
+const AiToolsCatalogPage = lazy(() => import('./pages/AiToolsCatalogPage').then((m) => ({ default: m.AiToolsCatalogPage })));
+const ToolDetailPage = lazy(() => import('./pages/ToolDetailPage').then((m) => ({ default: m.ToolDetailPage })));
+const PracticeArenaPage = lazy(() => import('./pages/PracticeArenaPage').then((m) => ({ default: m.PracticeArenaPage })));
+const AILabPage = lazy(() => import('./pages/AILabPage').then((m) => ({ default: m.AILabPage })));
+const Web3HubPage = lazy(() => import('./pages/Web3HubPage').then((m) => ({ default: m.Web3HubPage })));
+const VerifyNftPage = lazy(() => import('./pages/VerifyNftPage').then((m) => ({ default: m.VerifyNftPage })));
+const MarketingSimPage = lazy(() => import('./pages/MarketingSimPage').then((m) => ({ default: m.MarketingSimPage })));
+const MarketingSimLabPage = lazy(() => import('./pages/MarketingSimLabPage').then((m) => ({ default: m.MarketingSimLabPage })));
+const LibraryPage = lazy(() => import('./pages/LibraryPage').then((m) => ({ default: m.LibraryPage })));
+const PublicNftBookshelfPage = lazy(() => import('./pages/PublicNftBookshelfPage').then((m) => ({ default: m.PublicNftBookshelfPage })));
+const MyBookshelfPage = lazy(() => import('./pages/MyBookshelfPage').then((m) => ({ default: m.MyBookshelfPage })));
+const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
+const CaseStudiesCatalogPage = lazy(() => import('./pages/CaseStudiesCatalogPage').then((m) => ({ default: m.CaseStudiesCatalogPage })));
+const CaseStudyDetailPage = lazy(() => import('./pages/CaseStudyDetailPage').then((m) => ({ default: m.CaseStudyDetailPage })));
+
+function PageLoader() {
+  return (
+    <div className="min-h-[55vh] flex items-center justify-center px-4">
+      <div className="flex items-center gap-3 text-xs font-semibold text-ink-500">
+        <div className="w-5 h-5 rounded-full border-2 border-brand-600 border-t-transparent animate-spin" />
+        <span>Đang tải nội dung...</span>
+      </div>
+    </div>
+  );
+}
 
 function ScrollToTop() {
   const { pathname, search } = useLocation();
@@ -71,14 +86,37 @@ function QuickSearchDialog({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
+  const publishedArticles = useMemo(() => getPublishedArticles(articles), []);
+  const localizedPool = useMemo(
+    () => (isEn ? publishedArticles.map((a) => localizeArticle(a, lang)) : publishedArticles),
+    [isEn, lang, publishedArticles],
+  );
+  const localizedToolsPool = useMemo(
+    () => (isEn ? allPlatformTools.map((tl) => localizeTool(tl, lang)) : allPlatformTools),
+    [isEn, lang],
+  );
+  const staticBooks = useMemo(() => getStaticMarketingBooks(), []);
+  const localizedBooksPool = useMemo(
+    () => (isEn ? staticBooks.map((b) => localizeBook(b, lang)) : staticBooks),
+    [isEn, lang, staticBooks],
+  );
+
   if (!isOpen) return null;
 
-  const localizedPool = isEn ? articles.map((a) => localizeArticle(a, lang)) : articles;
-  const filtered = query.trim() ? searchArticles(localizedPool, query, 6) : [];
-  const filteredCases = query.trim() ? searchCaseStudies(caseStudies, query, 3) : [];
+  const trimmed = query.trim();
+  const filteredTools = trimmed ? searchTools(localizedToolsPool, trimmed, 4) : [];
+  const filteredCases = trimmed ? searchCaseStudies(caseStudies, trimmed, 3) : [];
+  const filteredBooks = trimmed
+    ? localizedBooksPool
+        .filter((b) => b.title.toLowerCase().includes(trimmed.toLowerCase()) || b.author.toLowerCase().includes(trimmed.toLowerCase()))
+        .slice(0, 2)
+    : [];
+  const filtered = trimmed ? searchArticles(localizedPool, trimmed, 5) : [];
+
+  const hasAny = filtered.length > 0 || filteredCases.length > 0 || filteredTools.length > 0 || filteredBooks.length > 0;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-ink-900/60 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-ink-900/60 backdrop-blur-sm" onClick={onClose}>
       <div
         className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
@@ -91,8 +129,8 @@ function QuickSearchDialog({
             onChange={(e) => setQuery(e.target.value)}
             placeholder={
               isEn
-                ? 'Search AI Marketing, SEO, GA4, UTM articles...'
-                : 'Tìm kiếm bài viết AI Marketing, SEO, GA4, UTM...'
+                ? 'Search AI Tools, MarTech, Case Studies, Books & Articles...'
+                : 'Tìm kiếm Công cụ AI, MarTech, Case Study, Sách & Bài viết...'
             }
             className="w-full py-4 text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none"
             autoFocus
@@ -107,8 +145,29 @@ function QuickSearchDialog({
           )}
         </div>
 
-        {filtered.length > 0 || filteredCases.length > 0 ? (
+        {hasAny ? (
           <div className="max-h-96 overflow-y-auto divide-y divide-slate-100">
+            {filteredTools.map((tl) => (
+              <div
+                key={`qs-tool-${tl.id}-${tl.slug}`}
+                onClick={() => {
+                  navigate(tl.isAiTool ? `/ai-tools/${tl.slug}` : `/cong-cu/${tl.slug}`);
+                  onClose();
+                }}
+                className="p-3.5 hover:bg-brand-50/40 cursor-pointer flex items-center justify-between transition-colors"
+              >
+                <div className="min-w-0">
+                  <h4 className="text-xs font-bold text-ink-900 line-clamp-1 flex items-center gap-1.5">
+                    <Wrench className="w-3.5 h-3.5 text-brand-600 shrink-0" />
+                    <span className="truncate">{tl.name}</span>
+                  </h4>
+                  <p className="text-[11px] text-ink-500 line-clamp-1 mt-0.5">{tl.tagline}</p>
+                </div>
+                <span className="text-[10px] font-semibold text-brand-700 bg-brand-50 px-2 py-0.5 rounded shrink-0 ml-3">
+                  {tl.isAiTool ? 'AI Tool' : 'MarTech'}
+                </span>
+              </div>
+            ))}
             {filteredCases.map((cs) => (
               <div
                 key={`qs-case-${cs.id}`}
@@ -132,6 +191,27 @@ function QuickSearchDialog({
                     <span className="text-[10px] text-ink-400">• {cs.countryOrRegion}</span>
                   </div>
                 </div>
+              </div>
+            ))}
+            {filteredBooks.map((bk) => (
+              <div
+                key={`qs-book-${bk.slug}`}
+                onClick={() => {
+                  navigate(`/sach/${bk.slug}`);
+                  onClose();
+                }}
+                className="p-3.5 hover:bg-brand-50/40 cursor-pointer flex items-center justify-between transition-colors"
+              >
+                <div className="min-w-0">
+                  <h4 className="text-xs font-bold text-ink-900 line-clamp-1 flex items-center gap-1.5">
+                    <BookMarked className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span className="truncate">{bk.title}</span>
+                  </h4>
+                  <p className="text-[11px] text-ink-500 line-clamp-1 mt-0.5">{bk.author}</p>
+                </div>
+                <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded shrink-0 ml-3">
+                  {isEn ? 'Book' : 'Sách'}
+                </span>
               </div>
             ))}
             {filtered.map((a) => (
@@ -160,7 +240,7 @@ function QuickSearchDialog({
               </div>
             ))}
           </div>
-        ) : query.trim() ? (
+        ) : trimmed ? (
           <div className="p-8 text-center text-xs text-ink-500">
             {isEn ? `No results found for "${query}"` : `Không tìm thấy kết quả nào cho "${query}"`}
           </div>
@@ -168,8 +248,8 @@ function QuickSearchDialog({
           <div className="p-4 bg-slate-50 text-[11px] text-ink-400 flex items-center justify-between">
             <span>
               {isEn
-                ? `Type keywords to search across ${articles.length} Marketing articles`
-                : `Gõ từ khóa để tìm trong ${articles.length} bài viết Marketing`}
+                ? `Search across ${allPlatformTools.length}+ Tools, ${caseStudies.length} Case Studies, ${staticBooks.length} Books & ${publishedArticles.length} Articles`
+                : `Tìm nhanh trong ${allPlatformTools.length}+ Công cụ, ${caseStudies.length} Case Study, ${staticBooks.length} Sách & ${publishedArticles.length} Bài viết`}
             </span>
             <span className="font-mono">{isEn ? 'ESC to close' : 'ESC để đóng'}</span>
           </div>
@@ -190,49 +270,51 @@ export function App() {
         <div className="flex flex-col min-h-screen">
           <Navbar onOpenSearch={() => setSearchOpen(true)} />
           <main className="flex-grow">
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/cong-cu" element={<ToolsCatalogPage />} />
-              <Route path="/cong-cu/:slug" element={<ToolDetailPage />} />
-              <Route path="/ai-tools" element={<AiToolsCatalogPage />} />
-              <Route path="/ai-tools/:slug" element={<ToolDetailPage />} />
-              <Route path="/case-study" element={<CaseStudiesCatalogPage />} />
-              <Route path="/case-study/:slug" element={<CaseStudyDetailPage />} />
-              <Route path="/blog" element={<BlogCatalogPage />} />
-              <Route path="/tai-nguyen" element={<ToolsCatalogPage />} />
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/cong-cu" element={<ToolsCatalogPage />} />
+                <Route path="/cong-cu/:slug" element={<ToolDetailPage />} />
+                <Route path="/ai-tools" element={<AiToolsCatalogPage />} />
+                <Route path="/ai-tools/:slug" element={<ToolDetailPage />} />
+                <Route path="/case-study" element={<CaseStudiesCatalogPage />} />
+                <Route path="/case-study/:slug" element={<CaseStudyDetailPage />} />
+                <Route path="/blog" element={<BlogCatalogPage />} />
+                <Route path="/tai-nguyen" element={<ToolsCatalogPage />} />
 
-              {/* Category routes (both modern & WordPress legacy /category/:slug) */}
-              <Route path="/category/:slug" element={<CategoryPage />} />
-              <Route path="/danh-muc/:slug" element={<CategoryPage />} />
+                {/* Category routes (both modern & WordPress legacy /category/:slug) */}
+                <Route path="/category/:slug" element={<CategoryPage />} />
+                <Route path="/danh-muc/:slug" element={<CategoryPage />} />
 
-              {/* Lecturer Profile & EEAT Editorial Methodology */}
-              <Route path="/gioi-thieu" element={<AboutPage />} />
-              <Route path="/tieu-chi" element={<AboutPage />} />
+                {/* Lecturer Profile & EEAT Editorial Methodology */}
+                <Route path="/gioi-thieu" element={<AboutPage />} />
+                <Route path="/tieu-chi" element={<AboutPage />} />
 
-              {/* Marketing Book Library, 1-of-1 NFT Registry, Personal Bookshelf & Admin CMS */}
-              <Route path="/thu-vien-sach" element={<LibraryPage />} />
-              <Route path="/sach/:slug" element={<LibraryPage />} />
-              <Route path="/product/:slug" element={<LibraryPage />} />
-              <Route path="/tu-sach-cong-cong" element={<PublicNftBookshelfPage />} />
-              <Route path="/tu-sach-cua-toi" element={<MyBookshelfPage />} />
-              <Route path="/tu-sach-cua-toi/:handle" element={<MyBookshelfPage />} />
-              <Route path="/admin" element={<AdminPage />} />
+                {/* Marketing Book Library, 1-of-1 NFT Registry, Personal Bookshelf & Admin CMS */}
+                <Route path="/thu-vien-sach" element={<LibraryPage />} />
+                <Route path="/sach/:slug" element={<LibraryPage />} />
+                <Route path="/product/:slug" element={<LibraryPage />} />
+                <Route path="/tu-sach-cong-cong" element={<PublicNftBookshelfPage />} />
+                <Route path="/tu-sach-cua-toi" element={<MyBookshelfPage />} />
+                <Route path="/tu-sach-cua-toi/:handle" element={<MyBookshelfPage />} />
+                <Route path="/admin" element={<AdminPage />} />
 
-              {/* VNE Points, Practice Arena, AI Lab, Web3 Testnet & Marketing Sim */}
-              <Route path="/luyen-tap" element={<PracticeArenaPage />} />
-              <Route path="/ai-lab" element={<AILabPage />} />
-              <Route path="/web3" element={<Web3HubPage />} />
-              <Route path="/vne-points" element={<Web3HubPage />} />
-              <Route path="/mo-phong-marketing" element={<MarketingSimPage />} />
-              <Route path="/mo-phong-marketing/:labSlug" element={<MarketingSimLabPage />} />
-              <Route path="/verify/:code" element={<VerifyNftPage />} />
+                {/* VNE Points, Practice Arena, AI Lab, Web3 Testnet & Marketing Sim */}
+                <Route path="/luyen-tap" element={<PracticeArenaPage />} />
+                <Route path="/ai-lab" element={<AILabPage />} />
+                <Route path="/web3" element={<Web3HubPage />} />
+                <Route path="/vne-points" element={<Web3HubPage />} />
+                <Route path="/mo-phong-marketing" element={<MarketingSimPage />} />
+                <Route path="/mo-phong-marketing/:labSlug" element={<MarketingSimLabPage />} />
+                <Route path="/verify/:code" element={<VerifyNftPage />} />
 
-              {/* Article Detail routes (both /bai-viet/:slug and original WordPress root /:slug) */}
-              <Route path="/bai-viet/:slug" element={<ArticleDetailPage />} />
-              <Route path="/:slug" element={<ArticleDetailPage />} />
+                {/* Article Detail routes (both /bai-viet/:slug and original WordPress root /:slug) */}
+                <Route path="/bai-viet/:slug" element={<ArticleDetailPage />} />
+                <Route path="/:slug" element={<ArticleDetailPage />} />
 
-              <Route path="*" element={<HomePage />} />
-            </Routes>
+                <Route path="*" element={<HomePage />} />
+              </Routes>
+            </Suspense>
           </main>
           <Footer />
           <QuickSearchDialog

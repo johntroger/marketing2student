@@ -9,9 +9,6 @@ const KEY_ADMIN_SESSION = 'm2s_admin_session_unlocked';
 // Super Admin email của ThS. Trần Thanh Tùng (đồng bộ với hệ sinh thái VNEconomics)
 export const SUPER_ADMIN_EMAILS = ['tranthanhtung37@gmail.com'];
 
-// SHA-256 của mã dự phòng mặc định "M2S-ADMIN-2026" (có thể đổi trực tiếp trong trang Admin Settings)
-const DEFAULT_PASSCODE_SHA256 = '8f32e541b25f84dc1ef9a0a43b8c0de4fb6a56488a9d224f1f89598d77a960cb';
-
 export interface AdminConfigDoc {
   extraAdminEmails: string[];
   passcodeSha256?: string;
@@ -50,12 +47,10 @@ export async function verifyAdminPasscode(rawPasscode: string): Promise<boolean>
   if (clean.length < 6) return false;
   const hash = await computeSha256Hex(clean);
   const cfg = await fetchAdminConfig();
-  if (cfg.passcodeSha256) {
-    return hash === cfg.passcodeSha256;
+  if (!cfg.passcodeSha256) {
+    return false;
   }
-  // Hỗ trợ mã dự phòng mặc định "M2S-ADMIN-2026" lần đầu khởi tạo
-  const defaultHash = await computeSha256Hex('M2S-ADMIN-2026');
-  return hash === defaultHash || hash === DEFAULT_PASSCODE_SHA256;
+  return hash === cfg.passcodeSha256;
 }
 
 export async function updateAdminConfig(params: {

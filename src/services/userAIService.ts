@@ -1,6 +1,9 @@
 import { articles } from '../data/articles';
 import { allPlatformTools } from '../data/aiTools';
+import { caseStudies } from '../data/caseStudies';
+import { getStaticMarketingBooks } from './booksCatalogService';
 import { getPublishedArticles } from '../utils/blog';
+import { normalizeVietnamese } from '../utils/search';
 
 export type AIProvider = 'gemini' | 'openai' | 'openrouter';
 
@@ -198,16 +201,16 @@ export async function testUserAIKey(config: UserAIConfig): Promise<{ ok: boolean
 }
 
 export interface RagContextItem {
-  kind: 'Bài viết' | 'Công cụ AI' | 'Công cụ MarTech';
+  kind: 'Bài viết' | 'Công cụ AI' | 'Công cụ MarTech' | 'Case Study' | 'Sách Marketing';
   title: string;
   url: string;
   snippet: string;
   score: number;
 }
 
-export function searchPlatformContext(query: string, limit = 6): RagContextItem[] {
-  const tokens = query
-    .toLowerCase()
+export function searchPlatformContext(query: string, limit = 8): RagContextItem[] {
+  const normQuery = normalizeVietnamese(query);
+  const tokens = normQuery
     .replace(/[^\p{L}\p{N}\s]/gu, ' ')
     .split(/\s+/)
     .filter((t) => t.length >= 2);
@@ -216,10 +219,11 @@ export function searchPlatformContext(query: string, limit = 6): RagContextItem[
   const results: RagContextItem[] = [];
 
   for (const art of getPublishedArticles(articles)) {
-    const hay = `${art.title} ${art.excerpt} ${art.category} ${art.topic} ${art.tags.join(' ')}`.toLowerCase();
+    const titleNorm = normalizeVietnamese(art.title);
+    const hay = normalizeVietnamese(`${art.title} ${art.excerpt} ${art.category} ${art.topic} ${art.tags.join(' ')}`);
     let score = 0;
     for (const tk of tokens) {
-      if (art.title.toLowerCase().includes(tk)) score += 3;
+      if (titleNorm.includes(tk)) score += 3;
       else if (hay.includes(tk)) score += 1;
     }
     if (score > 0) {
@@ -234,10 +238,13 @@ export function searchPlatformContext(query: string, limit = 6): RagContextItem[
   }
 
   for (const tool of allPlatformTools) {
-    const hay = `${tool.name} ${tool.tagline} ${tool.excerpt} ${tool.category} ${tool.tags.join(' ')} ${tool.whatIsIt || ''}`.toLowerCase();
+    const nameNorm = normalizeVietnamese(tool.name);
+    const hay = normalizeVietnamese(
+      `${tool.name} ${tool.tagline} ${tool.excerpt} ${tool.category} ${tool.tags.join(' ')} ${tool.whatIsIt || ''}`,
+    );
     let score = 0;
     for (const tk of tokens) {
-      if (tool.name.toLowerCase().includes(tk)) score += 3;
+      if (nameNorm.includes(tk)) score += 3;
       else if (hay.includes(tk)) score += 1;
     }
     if (score > 0) {
@@ -246,6 +253,46 @@ export function searchPlatformContext(query: string, limit = 6): RagContextItem[
         title: `${tool.name} (${tool.pricing})`,
         url: tool.isAiTool ? `/ai-tools/${tool.slug}` : `/cong-cu/${tool.slug}`,
         snippet: `${tool.tagline}. ${tool.studentTip}`,
+        score,
+      });
+    }
+  }
+
+  for (const cs of caseStudies) {
+    const titleNorm = normalizeVietnamese(`${cs.brand} ${cs.title}`);
+    const hay = normalizeVietnamese(
+      `${cs.brand} ${cs.title} ${cs.industry} ${cs.executiveSummary} ${cs.frameworksUsed.join(' ')}`,
+    );
+    let score = 0;
+    for (const tk of tokens) {
+      if (titleNorm.includes(tk)) score += 3;
+      else if (hay.includes(tk)) score += 1;
+    }
+    if (score > 0) {
+      results.push({
+        kind: 'Case Study',
+        title: `${cs.brand} — ${cs.title}`,
+        url: `/case-study/${cs.slug}`,
+        snippet: cs.executiveSummary,
+        score,
+      });
+    }
+  }
+
+  for (const book of getStaticMarketingBooks()) {
+    const titleNorm = normalizeVietnamese(`${book.title} ${book.author}`);
+    const hay = normalizeVietnamese(`${book.title} ${book.author} ${book.category_name} ${book.short_description}`);
+    let score = 0;
+    for (const tk of tokens) {
+      if (titleNorm.includes(tk)) score += 3;
+      else if (hay.includes(tk)) score += 1;
+    }
+    if (score > 0) {
+      results.push({
+        kind: 'Sách Marketing',
+        title: `${book.title} (${book.author})`,
+        url: `/sach/${book.slug}`,
+        snippet: book.short_description,
         score,
       });
     }

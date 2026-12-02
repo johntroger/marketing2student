@@ -3,6 +3,7 @@ import { collection, deleteDoc, doc, getDocs, setDoc } from 'firebase/firestore'
 import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import rawCatalog from '../data/booksCatalog.json';
 import { db, storage } from './firebase';
+import { sanitizeHtml } from '../utils/sanitizeHtml';
 
 export type BookCategorySlug =
   | 'marketing-can-ban-chien-luoc'
@@ -229,10 +230,7 @@ export async function fetchBookDescriptionHtml(book: MarketingBook): Promise<str
 }
 
 export function sanitizeBookHtml(html: string): string {
-  return html
-    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
-    .replace(/\son\w+\s*=\s*["'][^"']*["']/gi, '')
-    .replace(/javascript:/gi, '');
+  return sanitizeHtml(html);
 }
 
 async function compressImageFileToDataUri(file: File, maxHeight = 840, quality = 0.84): Promise<string> {
