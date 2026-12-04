@@ -66,6 +66,24 @@ export const Footer: React.FC = () => {
                 </span>
               </div>
             </Link>
+            <Link
+              to="/gioi-thieu"
+              className="inline-flex items-center gap-2.5 px-3 py-2 rounded-xl bg-slate-50 hover:bg-brand-50 border border-slate-200 hover:border-brand-300 transition-colors group"
+            >
+              <img
+                src="/images/founder-tran-thanh-tung.jpg"
+                alt="ThS. Trần Thanh Tùng (Tran Thanh Tung, MBA)"
+                className="w-8 h-8 rounded-lg object-cover object-top border border-brand-200 shrink-0"
+              />
+              <div className="leading-tight">
+                <span className="text-xs font-bold text-ink-900 group-hover:text-brand-700 block">
+                  {isEn ? 'Admin & Founder: Tran Thanh Tung, MBA' : 'Admin & Founder: ThS. Trần Thanh Tùng'}
+                </span>
+                <span className="text-[11px] text-ink-500 block">
+                  {isEn ? 'Lecturer at NTTU • ORCID 0009-0003-9206-916X' : 'Giảng viên ĐH Nguyễn Tất Thành • Hồ sơ ORCID'}
+                </span>
+              </div>
+            </Link>
             <p className="text-sm text-ink-600 max-w-md leading-relaxed">
               {t('footer.brandDesc')}
             </p>

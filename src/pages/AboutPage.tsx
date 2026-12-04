@@ -1,56 +1,254 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  GraduationCap, 
-  BookOpen, 
-  Bot, 
-  ExternalLink, 
-  Award, 
-  Youtube, 
-  Linkedin, 
-  Facebook 
+import {
+  GraduationCap,
+  BookOpen,
+  Bot,
+  ExternalLink,
+  Award,
+  Youtube,
+  Linkedin,
+  Facebook,
+  Briefcase,
+  FileText,
+  ShieldCheck,
+  Building2,
+  Sparkles,
+  Globe,
 } from 'lucide-react';
 import { useSEO } from '../utils/useSEO';
 import { articles } from '../data/articles';
 import { marketingTools } from '../data/tools';
 import { useTranslation } from '../i18n';
 
+interface CareerItem {
+  roleVi: string;
+  roleEn: string;
+  org: string;
+  deptVi: string;
+  deptEn: string;
+  period: string;
+  type: 'academic' | 'industry';
+  url?: string;
+}
+
+const CAREER_TIMELINE: CareerItem[] = [
+  {
+    roleVi: 'Phó Trưởng Bộ môn Kinh tế số',
+    roleEn: 'Deputy Head of Department — Digital Economics',
+    org: 'Trường Đại học Nguyễn Tất Thành (NTTU)',
+    deptVi: 'Khoa Quản trị Kinh doanh • TP. Hồ Chí Minh',
+    deptEn: 'Faculty of Business Administration • Ho Chi Minh City',
+    period: '10/2025 – Hiện tại',
+    type: 'academic',
+    url: 'https://fba.ntt.edu.vn/kinh-te-so/',
+  },
+  {
+    roleVi: 'Giảng viên cơ hữu Digital Marketing',
+    roleEn: 'Full-time Lecturer in Digital Marketing',
+    org: 'Trường Đại học Nguyễn Tất Thành (NTTU)',
+    deptVi: 'Khoa Quản trị Kinh doanh • TP. Hồ Chí Minh',
+    deptEn: 'Faculty of Business Administration • Ho Chi Minh City',
+    period: '08/2022 – Hiện tại',
+    type: 'academic',
+  },
+  {
+    roleVi: 'Nhà sáng lập & Chủ biên (Founder & Editor)',
+    roleEn: 'Founder & Editor',
+    org: 'VNEconomics & Marketing2Student',
+    deptVi: 'Nền tảng nghiên cứu & giáo dục mở về Kinh tế số & Marketing',
+    deptEn: 'Open Research & Educational Platform on Digital Economics & Marketing',
+    period: '02/2021 – Hiện tại',
+    type: 'academic',
+    url: 'https://vneconomics.com',
+  },
+  {
+    roleVi: 'Senior Digital Marketing Specialist',
+    roleEn: 'Senior Digital Marketing Specialist',
+    org: 'KPMG Vietnam',
+    deptVi: 'Phòng Marketing & Truyền thông',
+    deptEn: 'Marketing & Communications',
+    period: '11/2021 – 06/2022',
+    type: 'industry',
+  },
+  {
+    roleVi: 'Digital Marketing & Association Specialist',
+    roleEn: 'Digital Marketing & Association Specialist',
+    org: 'VeXeRe Joint Stock Company',
+    deptVi: 'Phòng Marketing (SaaS & Platform)',
+    deptEn: 'Marketing Department (SaaS & Platform)',
+    period: '11/2020 – 11/2021',
+    type: 'industry',
+  },
+  {
+    roleVi: 'Senior Digital Planning Officer',
+    roleEn: 'Senior Digital Planning Officer',
+    org: 'Chailease International Leasing Co., Ltd.',
+    deptVi: 'Phòng Marketing & Kế hoạch',
+    deptEn: 'Marketing & Planning Department',
+    period: '10/2017 – 04/2020',
+    type: 'industry',
+  },
+  {
+    roleVi: 'Marketing Executive',
+    roleEn: 'Marketing Executive',
+    org: 'Prime Group',
+    deptVi: 'Phòng Marketing',
+    deptEn: 'Marketing Department',
+    period: '12/2016 – 09/2017',
+    type: 'industry',
+  },
+];
+
+const RESEARCH_KEYWORDS = [
+  'Digital Marketing',
+  'Digital Economy',
+  'E-Commerce',
+  'Consumer Behavior',
+  'Social Media Marketing',
+  'Search Engine Optimization (SEO)',
+  'Blockchain & Digital Assets',
+  'AI & Marketing Automation',
+  'Higher Education Accreditation',
+];
+
+const PUBLICATIONS = [
+  {
+    year: '2026',
+    typeVi: 'Sách chuyên khảo',
+    typeEn: 'Book',
+    title: 'Thập kỷ Tài sản số Việt Nam: Pháp lý, Quản trị, Giáo dục, Marketing',
+    venueVi: 'Nhà xuất bản / Nền tảng VNEconomics',
+    venueEn: 'VNEconomics',
+    url: 'https://vneconomics.com/product/thap-ky-tai-san-so-viet-nam-phap-ly-quan-tri-giao-duc-marketing/',
+    identifier: 'VNEconomics',
+  },
+  {
+    year: '2023',
+    typeVi: 'Chương sách / Giáo trình',
+    typeEn: 'Book Chapter',
+    title: 'Chapter 9: Digital Marketing',
+    venueVi: 'Principles of Marketing (Giáo trình Nguyên lý Marketing)',
+    venueEn: 'Principles of Marketing (Giáo trình Nguyên lý Marketing)',
+    url: null,
+    identifier: null,
+  },
+  {
+    year: '2022',
+    typeVi: 'Bài báo khoa học',
+    typeEn: 'Journal Article',
+    title: 'Ứng dụng mạng xã hội trong việc định hướng dư luận sinh viên tại các trường đại học ở Việt Nam',
+    venueVi: 'Tạp chí Khoa học và Công nghệ - Trường Đại học Nguyễn Tất Thành (ISSN: 2615-9015)',
+    venueEn: 'NTTU Journal of Science and Technology (ISSN: 2615-9015)',
+    url: 'https://jst.ntt.edu.vn/index.php/jst/article/view/80',
+    identifier: 'DOI: 10.55401/75z0j675',
+  },
+];
+
 export const AboutPage: React.FC = () => {
   const { isEn } = useTranslation();
 
   useSEO({
     title: isEn
-      ? 'About Tung Tran, MBA & EEAT Editorial Methodology — Marketing2Student'
-      : 'Giới Thiệu ThS. Trần Thanh Tùng & Phương Pháp Biên Tập EEAT — Marketing2Student',
+      ? 'Admin & Founder: Tran Thanh Tung, MBA (ORCID) — Marketing2Student'
+      : 'Admin & Founder: ThS. Trần Thanh Tùng (ORCID) — Marketing2Student',
     description: isEn
-      ? 'Learn about Tung Tran, MBA (Marketing Lecturer at Nguyen Tat Thanh University) and the EEAT methodology bridging Q1/Scopus marketing science with AI & GA4 analytics.'
-      : 'Tìm hiểu về ThS. Trần Thanh Tùng (MBA, Giảng viên Marketing tại Đại học Nguyễn Tất Thành) và phương pháp đào tạo Digital Marketing kết hợp nghiên cứu khoa học với AI & dữ liệu thực chiến.',
+      ? 'Profile of Tran Thanh Tung, MBA — Deputy Head of Digital Economics Department & Lecturer at Nguyen Tat Thanh University (NTTU), Founder of Marketing2Student & VNEconomics, verified on ORCID (0009-0003-9206-916X).'
+      : 'Hồ sơ ThS. Trần Thanh Tùng (MBA) — Phó Trưởng Bộ môn Kinh tế số, Giảng viên Marketing tại ĐH Nguyễn Tất Thành (NTTU), Nhà sáng lập Marketing2Student & VNEconomics, định danh học thuật ORCID 0009-0003-9206-916X.',
     canonicalUrl: 'https://marketing2student.com/gioi-thieu',
-    keywords: ['Tung Tran MBA', 'ThS Trần Thanh Tùng', 'marketing2student', 'vneconomics', 'EEAT marketing'],
+    ogImage: 'https://marketing2student.com/images/founder-tran-thanh-tung.jpg',
+    keywords: [
+      'Tran Thanh Tung MBA',
+      'ThS Trần Thanh Tùng',
+      'ORCID 0009-0003-9206-916X',
+      'Nguyen Tat Thanh University',
+      'marketing2student founder',
+      'vneconomics',
+    ],
+    jsonLdSchemas: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ProfilePage',
+        mainEntity: {
+          '@type': 'Person',
+          name: 'Tran Thanh Tung',
+          alternateName: 'ThS. Trần Thanh Tùng',
+          honorificPrefix: 'MBA',
+          jobTitle: 'Deputy Head of Digital Economics Department & Lecturer in Digital Marketing',
+          worksFor: {
+            '@type': 'CollegeOrUniversity',
+            name: 'Nguyen Tat Thanh University (NTTU)',
+            url: 'https://fba.ntt.edu.vn/kinh-te-so/',
+          },
+          alumniOf: {
+            '@type': 'CollegeOrUniversity',
+            name: 'University of Economics Ho Chi Minh City (UEH)',
+          },
+          image: 'https://marketing2student.com/images/founder-tran-thanh-tung.jpg',
+          url: 'https://marketing2student.com/gioi-thieu',
+          sameAs: [
+            'https://orcid.org/0009-0003-9206-916X',
+            'https://scholar.google.com/citations?user=e-69HSYAAAAJ&hl=en',
+            'https://www.linkedin.com/in/tranthanhtung37/',
+            'https://vneconomics.com',
+            'https://fba.ntt.edu.vn/kinh-te-so/',
+            'https://www.youtube.com/@vn-economics',
+            'https://www.facebook.com/tungvneconomics',
+          ],
+          knowsAbout: RESEARCH_KEYWORDS,
+        },
+      },
+    ],
   });
 
   return (
     <div className="w-full px-4 sm:px-6 lg:px-10 py-10 space-y-8">
-      {/* Lecturer Profile Hero Card */}
+      {/* Founder & Admin Profile Hero Card */}
       <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-soft">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          <div className="md:col-span-4 flex flex-col items-center text-center">
-            <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl overflow-hidden border-4 border-brand-100 shadow-md">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Portrait & Verified IDs */}
+          <div className="lg:col-span-4 flex flex-col items-center text-center">
+            <div className="w-48 h-48 sm:w-56 sm:h-56 rounded-3xl overflow-hidden border-4 border-brand-100 shadow-lg bg-slate-50">
               <img
-                src="/logo.jpg"
-                alt="Tung Tran, MBA - Marketing Lecturer"
-                className="w-full h-full object-cover"
+                src="/images/founder-tran-thanh-tung.jpg"
+                alt="ThS. Trần Thanh Tùng (Tran Thanh Tung, MBA) - Admin & Founder Marketing2Student"
+                className="w-full h-full object-cover object-top"
               />
             </div>
-            <span className="mt-4 px-3 py-1 rounded-full bg-brand-600 text-white text-xs font-bold">
-              {isEn ? 'MBA • University Lecturer' : 'MBA • Giảng viên Đại học'}
-            </span>
-            <div className="flex items-center gap-2.5 mt-3">
+
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+              <span className="px-3 py-1 rounded-full bg-brand-600 text-white text-xs font-bold">
+                {isEn ? 'Admin & Founder' : 'Admin & Founder'}
+              </span>
+              <a
+                href="https://orcid.org/0009-0003-9206-916X"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold hover:bg-emerald-100 transition-colors"
+              >
+                <span className="w-4 h-4 rounded-full bg-[#A6CE39] text-white font-black text-[10px] flex items-center justify-center">
+                  iD
+                </span>
+                <span>0009-0003-9206-916X</span>
+              </a>
+            </div>
+
+            {/* Verified Academic & Social Links */}
+            <div className="flex flex-wrap items-center justify-center gap-2 mt-4">
+              <a
+                href="https://scholar.google.com/citations?user=e-69HSYAAAAJ&hl=en"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-brand-600 hover:text-white text-ink-800 text-xs font-semibold flex items-center gap-1.5 transition-colors"
+              >
+                <GraduationCap className="w-3.5 h-3.5" />
+                <span>Google Scholar</span>
+              </a>
               <a
                 href="https://www.linkedin.com/in/tranthanhtung37/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-brand-600 hover:text-white text-ink-800 text-xs font-semibold flex items-center gap-1 transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-brand-600 hover:text-white text-ink-800 text-xs font-semibold flex items-center gap-1.5 transition-colors"
               >
                 <Linkedin className="w-3.5 h-3.5" />
                 <span>LinkedIn</span>
@@ -59,7 +257,7 @@ export const AboutPage: React.FC = () => {
                 href="https://www.youtube.com/@vn-economics"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-rose-600 hover:text-white text-ink-800 text-xs font-semibold flex items-center gap-1 transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-rose-600 hover:text-white text-ink-800 text-xs font-semibold flex items-center gap-1.5 transition-colors"
               >
                 <Youtube className="w-3.5 h-3.5" />
                 <span>YouTube</span>
@@ -68,41 +266,81 @@ export const AboutPage: React.FC = () => {
                 href="https://www.facebook.com/tungvneconomics"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-brand-600 hover:text-white text-ink-800 text-xs font-semibold flex items-center gap-1 transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-brand-600 hover:text-white text-ink-800 text-xs font-semibold flex items-center gap-1.5 transition-colors"
               >
                 <Facebook className="w-3.5 h-3.5" />
                 <span>Facebook</span>
               </a>
+              <a
+                href="https://fba.ntt.edu.vn/kinh-te-so/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-brand-600 hover:text-white text-ink-800 text-xs font-semibold flex items-center gap-1.5 transition-colors"
+              >
+                <Building2 className="w-3.5 h-3.5" />
+                <span>{isEn ? 'NTTU Dept.' : 'Bộ môn KTS - NTTU'}</span>
+              </a>
             </div>
           </div>
 
-          <div className="md:col-span-8 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-100 px-3 py-1 rounded-full border border-brand-200">
-              {isEn ? 'ABOUT THE FOUNDER & LECTURER' : 'GIỚI THIỆU VỀ ADMIN & GIẢNG VIÊN'}
-            </span>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink-900">
-              {isEn ? 'Tung Tran, MBA (ThS. Trần Thanh Tùng)' : 'ThS. Trần Thanh Tùng (MBA. Tung Tran)'}
-            </h1>
-            <p className="text-sm text-ink-700 font-semibold">
-              {isEn
-                ? 'Marketing Lecturer at Nguyen Tat Thanh University (NTTU) • Founder of VNEconomics & Marketing2Student'
-                : 'Giảng viên Marketing tại Trường Đại học Nguyễn Tất Thành (NTTU) • Nhà sáng lập hệ sinh thái học thuật VNEconomics & Marketing2Student'}
-            </p>
-            <p className="text-xs sm:text-sm text-ink-600 leading-relaxed">
+          {/* Bio & Credentials */}
+          <div className="lg:col-span-8 space-y-4">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+              <span>
+                {isEn ? 'FOUNDER, ADMIN & ACADEMIC PROFILE' : 'HỒ SƠ ADMIN, FOUNDER & GIẢNG VIÊN'}
+              </span>
+            </div>
+
+            <div>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink-900">
+                {isEn ? 'Tran Thanh Tung, MBA' : 'ThS. Trần Thanh Tùng (Tran Thanh Tung, MBA)'}
+              </h1>
+              <p className="mt-1.5 text-sm sm:text-base text-brand-700 font-semibold">
+                {isEn
+                  ? 'Deputy Head of Digital Economics Department & Full-time Lecturer, Faculty of Business Administration — Nguyen Tat Thanh University (NTTU)'
+                  : 'Phó Trưởng Bộ môn Kinh tế số & Giảng viên cơ hữu Khoa Quản trị Kinh doanh — Trường Đại học Nguyễn Tất Thành (NTTU)'}
+              </p>
+            </div>
+
+            <div className="space-y-3 text-xs sm:text-sm text-ink-700 leading-relaxed">
               {isEn ? (
                 <>
-                  Driven by a mission to bring international Q1/Scopus marketing research, generative AI workflows, and modern digital analytics closer to university students, <strong>Marketing2Student.com</strong> was built as an open lecture hall — where rigorous theory meets hands-on labs and real brand execution.
+                  <p>
+                    Tran Thanh Tung, MBA, serves as the Deputy Head of the Digital Economics Department and a full-time Lecturer in the Faculty of Business Administration at <strong>Nguyen Tat Thanh University (NTTU)</strong>, Ho Chi Minh City, Vietnam. He holds both a Master of Business Administration (MBA) and a Bachelor of Business Administration from the <strong>University of Economics Ho Chi Minh City (UEH)</strong>.
+                  </p>
+                  <p>
+                    Prior to transitioning into academia, he accumulated over a decade of industry leadership in digital marketing, marketing strategy, and CRM/analytics at leading multinational and technology enterprises including <strong>KPMG Vietnam</strong>, <strong>Chailease International Leasing</strong>, <strong>VeXeRe</strong>, and <strong>Prime Group</strong>.
+                  </p>
+                  <p>
+                    At NTTU, he leads curriculum design for the Digital Economy program and actively contributes to higher education quality assurance and program accreditations (MOET Circulars 04 &amp; 17, and UPM standards). He is the Founder of <strong>VNEconomics</strong> (<a href="https://vneconomics.com" target="_blank" rel="noopener noreferrer" className="text-brand-600 underline font-semibold">vneconomics.com</a>) and <strong>Marketing2Student</strong>.
+                  </p>
                 </>
               ) : (
                 <>
-                  Với tâm huyết đưa những công trình nghiên cứu Marketing quốc tế (Q1/Scopus) và các công nghệ AI tạo sinh, phân tích dữ liệu hiện đại đến gần hơn với sinh viên Việt Nam, <strong>Marketing2Student.com</strong> được xây dựng như một giảng đường mở — nơi lý thuyết gắn liền với bài tập thực hành và các dự án thương hiệu thực tế.
+                  <p>
+                    ThS. Trần Thanh Tùng hiện là <strong>Phó Trưởng Bộ môn Kinh tế số</strong> và <strong>Giảng viên cơ hữu ngành Digital Marketing</strong> tại Khoa Quản trị Kinh doanh, Trường Đại học Nguyễn Tất Thành (NTTU), TP. Hồ Chí Minh. Thầy tốt nghiệp Cử nhân (BBA) và Thạc sĩ Quản trị Kinh doanh (MBA) tại <strong>Trường Đại học Kinh tế TP. Hồ Chí Minh (UEH)</strong>.
+                  </p>
+                  <p>
+                    Trước khi gắn bó toàn thời gian với sự nghiệp giảng dạy và nghiên cứu, thầy có hơn một thập kỷ kinh nghiệm thực chiến ở các vị trí quản lý và chuyên gia Digital Marketing, chiến lược tiếp thị và CRM/Analytics tại các doanh nghiệp đa quốc gia và công nghệ hàng đầu như <strong>KPMG Vietnam</strong>, <strong>Chailease International Leasing</strong>, <strong>VeXeRe</strong> và <strong>Prime Group</strong>.
+                  </p>
+                  <p>
+                    Tại NTTU, thầy trực tiếp chủ trì thiết kế chương trình đào tạo ngành Kinh tế số và tham gia công tác đảm bảo chất lượng, kiểm định chương trình đào tạo theo chuẩn Bộ GD&amp;ĐT (Thông tư 04 &amp; 17) và chuẩn UPM. Thầy đồng thời là Nhà sáng lập hệ sinh thái học thuật mở <strong>VNEconomics</strong> (<a href="https://vneconomics.com" target="_blank" rel="noopener noreferrer" className="text-brand-600 underline font-semibold">vneconomics.com</a>) và <strong>Marketing2Student.com</strong>.
+                  </p>
                 </>
               )}
-            </p>
+            </div>
 
-            <div className="grid grid-cols-3 gap-4 pt-3 border-t border-slate-100">
+            {/* Quick Stats */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-slate-100">
               <div>
-                <div className="text-xl font-black text-brand-600">{marketingTools.length}+</div>
+                <div className="text-xl font-black text-brand-600">10+ {isEn ? 'Yrs' : 'Năm'}</div>
+                <div className="text-xs text-ink-500">
+                  {isEn ? 'Industry & Academic Exp.' : 'Thực chiến & Giảng dạy'}
+                </div>
+              </div>
+              <div>
+                <div className="text-xl font-black text-ink-900">{marketingTools.length}+</div>
                 <div className="text-xs text-ink-500">
                   {isEn ? 'Martech & AI Tools' : 'Công cụ Marketing & AI'}
                 </div>
@@ -114,9 +352,9 @@ export const AboutPage: React.FC = () => {
                 </div>
               </div>
               <div>
-                <div className="text-xl font-black text-emerald-600">EEAT</div>
+                <div className="text-xl font-black text-emerald-600">ORCID</div>
                 <div className="text-xs text-ink-500">
-                  {isEn ? 'DOI-Cited Research' : 'Trích dẫn DOI học thuật'}
+                  {isEn ? 'Verified Researcher' : 'Định danh học thuật'}
                 </div>
               </div>
             </div>
@@ -124,7 +362,215 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 3 Core Pillars */}
+      {/* Research Interests & Education */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Research Focus / Keywords */}
+        <section className="lg:col-span-7 bg-white border border-slate-200/90 rounded-2xl p-6 shadow-soft space-y-4">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
+              <Sparkles className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-base sm:text-lg font-bold text-ink-900">
+                {isEn ? 'Teaching & Research Interests' : 'Lĩnh vực Giảng dạy & Nghiên cứu'}
+              </h2>
+              <p className="text-xs text-ink-500">
+                {isEn ? 'Synced from ORCID record 0009-0003-9206-916X' : 'Đồng bộ từ hồ sơ khoa học ORCID 0009-0003-9206-916X'}
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {RESEARCH_KEYWORDS.map((kw) => (
+              <span
+                key={kw}
+                className="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-ink-700"
+              >
+                {kw}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        {/* Education */}
+        <section className="lg:col-span-5 bg-white border border-slate-200/90 rounded-2xl p-6 shadow-soft space-y-4">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <GraduationCap className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-base sm:text-lg font-bold text-ink-900">
+                {isEn ? 'Education' : 'Quá trình Đào tạo'}
+              </h2>
+              <p className="text-xs text-ink-500">University of Economics Ho Chi Minh City (UEH)</p>
+            </div>
+          </div>
+          <div className="space-y-3">
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-bold text-brand-700">2014 – 2017</span>
+                <span className="text-[11px] font-semibold text-ink-500">UEH</span>
+              </div>
+              <h3 className="text-sm font-bold text-ink-900 mt-1">
+                Master of Business Administration (MBA)
+              </h3>
+              <p className="text-xs text-ink-600 mt-0.5">
+                {isEn
+                  ? 'Business Administration & Management — School of Business Administration'
+                  : 'Quản trị Kinh doanh — Khoa Quản trị, ĐH Kinh tế TP.HCM'}
+              </p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-bold text-brand-700">2010 – 2014</span>
+                <span className="text-[11px] font-semibold text-ink-500">UEH</span>
+              </div>
+              <h3 className="text-sm font-bold text-ink-900 mt-1">
+                Bachelor of Business Administration (BBA)
+              </h3>
+              <p className="text-xs text-ink-600 mt-0.5">
+                {isEn
+                  ? 'Business Administration & Management — School of Business Administration'
+                  : 'Quản trị Kinh doanh — Khoa Quản trị, ĐH Kinh tế TP.HCM'}
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* Career Timeline (Academic & Industry) */}
+      <section className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-soft space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
+              <Briefcase className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-lg sm:text-xl font-bold text-ink-900">
+                {isEn ? 'Academic Leadership & Industry Experience' : 'Kinh nghiệm Học thuật & Doanh nghiệp'}
+              </h2>
+              <p className="text-xs text-ink-500">
+                {isEn
+                  ? 'Verified employment history bridging enterprise Martech and university education'
+                  : 'Lộ trình công tác kết nối thực tiễn doanh nghiệp với giảng dạy đại học'}
+              </p>
+            </div>
+          </div>
+          <a
+            href="https://orcid.org/0009-0003-9206-916X"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 hover:text-brand-700"
+          >
+            <span>{isEn ? 'View on ORCID' : 'Xem trên ORCID'}</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {CAREER_TIMELINE.map((item) => (
+            <div
+              key={`${item.org}-${item.period}`}
+              className="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/60 hover:bg-white hover:border-brand-200 transition-colors space-y-1.5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                    item.type === 'academic'
+                      ? 'bg-brand-100 text-brand-700'
+                      : 'bg-amber-100 text-amber-800'
+                  }`}
+                >
+                  {item.type === 'academic'
+                    ? isEn
+                      ? 'Academic / Founder'
+                      : 'Học thuật / Sáng lập'
+                    : isEn
+                    ? 'Industry'
+                    : 'Doanh nghiệp'}
+                </span>
+                <span className="text-xs font-mono font-semibold text-ink-500">{item.period}</span>
+              </div>
+              <h3 className="text-sm sm:text-base font-bold text-ink-900">
+                {isEn ? item.roleEn : item.roleVi}
+              </h3>
+              <div className="text-xs sm:text-sm font-semibold text-brand-700 flex items-center gap-1.5">
+                <span>{item.org}</span>
+                {item.url && (
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={item.org}
+                    className="text-brand-600 hover:text-brand-800"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+              </div>
+              <p className="text-xs text-ink-600">{isEn ? item.deptEn : item.deptVi}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Selected Publications */}
+      <section className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-soft space-y-5">
+        <div className="flex items-center gap-2.5">
+          <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <FileText className="w-5 h-5" />
+          </div>
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold text-ink-900">
+              {isEn ? 'Selected Publications & Textbooks' : 'Công trình Công bố & Giáo trình'}
+            </h2>
+            <p className="text-xs text-ink-500">
+              {isEn ? 'Books, textbook chapters, and peer-reviewed journal articles' : 'Sách chuyên khảo, chương giáo trình và bài báo khoa học'}
+            </p>
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          {PUBLICATIONS.map((pub) => (
+            <article
+              key={pub.title}
+              className="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-full bg-brand-600 text-white text-[11px] font-bold">
+                    {pub.year}
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-slate-200 text-ink-800 text-[11px] font-semibold">
+                    {isEn ? pub.typeEn : pub.typeVi}
+                  </span>
+                  {pub.identifier && (
+                    <span className="text-[11px] font-mono font-semibold text-emerald-700">
+                      {pub.identifier}
+                    </span>
+                  )}
+                </div>
+                <h3 className="text-sm sm:text-base font-bold text-ink-900 leading-snug">
+                  {pub.title}
+                </h3>
+                <p className="text-xs text-ink-600">{isEn ? pub.venueEn : pub.venueVi}</p>
+              </div>
+              {pub.url && (
+                <a
+                  href={pub.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-brand-500 text-xs font-bold text-brand-600 transition-colors"
+                >
+                  <Globe className="w-3.5 h-3.5" />
+                  <span>{isEn ? 'Read Source' : 'Xem nguồn'}</span>
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* 3 Core EEAT Pillars */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <section className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-soft space-y-3">
           <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
@@ -187,7 +633,7 @@ export const AboutPage: React.FC = () => {
           </div>
           <h2 className="text-xl sm:text-2xl font-extrabold">
             {isEn
-              ? 'Explore the Full Learning Ecosystem with Tung Tran, MBA'
+              ? 'Explore the Full Learning Ecosystem with Tran Thanh Tung, MBA'
               : 'Khám phá toàn bộ tài nguyên học tập cùng ThS. Trần Thanh Tùng'}
           </h2>
           <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
