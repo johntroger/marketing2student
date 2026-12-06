@@ -12,6 +12,8 @@ export interface SEOProps {
   jsonLdSchemas?: Record<string, any>[];
 }
 
+let lastTrackedPath = '';
+
 export function useSEO({
   title,
   description,
@@ -24,7 +26,21 @@ export function useSEO({
   jsonLdSchemas = [],
 }: SEOProps) {
   useEffect(() => {
-    document.title = title.includes('Marketing2Student') ? title : `${title} | Marketing2Student`;
+    const finalTitle = title.includes('Marketing2Student') ? title : `${title} | Marketing2Student`;
+    document.title = finalTitle;
+
+    if (typeof window !== 'undefined') {
+      const currentPath = window.location.pathname + window.location.search;
+      const gtagFn = (window as unknown as { gtag?: Function }).gtag;
+      if (typeof gtagFn === 'function' && lastTrackedPath !== currentPath) {
+        lastTrackedPath = currentPath;
+        gtagFn('event', 'page_view', {
+          page_path: currentPath,
+          page_location: window.location.href,
+          page_title: finalTitle,
+        });
+      }
+    }
 
     const setMetaTag = (attrName: string, attrVal: string, content: string) => {
       let element = document.querySelector(`meta[${attrName}="${attrVal}"]`);
