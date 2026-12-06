@@ -238,6 +238,9 @@ export const AdminPage: React.FC = () => {
               <KeyRound className="w-4 h-4 text-ink-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="password"
+                name="admin-passcode"
+                autoComplete="current-password"
+                required
                 value={passcodeInput}
                 onChange={(e) => setPasscodeInput(e.target.value)}
                 placeholder="Nhập mã Admin Passcode..."
@@ -558,6 +561,8 @@ export const AdminPage: React.FC = () => {
             <form onSubmit={(e) => void handleChangePasscode(e)} className="space-y-3">
               <input
                 type="password"
+                name="new-admin-passcode"
+                autoComplete="new-password"
                 minLength={6}
                 required
                 value={newPasscodeInput}

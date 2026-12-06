@@ -1066,6 +1066,7 @@ export const MyBookshelfPage: React.FC = () => {
                           }
                           onKeyDown={(e) => {
                             if (e.key === 'Enter') {
+                              if (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;
                               e.preventDefault();
                               void handlePostDiscussion(note.id);
                             }
