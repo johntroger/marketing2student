@@ -29,6 +29,15 @@ Phân công cố định nằm trong `docs/RESPONSIBILITIES.md`. Codex chỉ ph�
 - Thực hiện từng lô 10 bài. Phân biệt lô chuẩn hóa cấu trúc/metadata với lô biên tập nội dung; báo rõ các phần đã và chưa kiểm tra, không tự mở rộng sang lô tiếp theo.
 - Lưu prompt và thông tin ảnh trong `docs/blog-assets/` để tái tạo; đây không phải nội dung hiển thị cho độc giả.
 
+## Banner Blog: SEO, dung lượng và chất lượng
+
+- Banner phải bám sát chủ đề bài, có điểm nhấn rõ và vẫn dễ nhận diện ở kích thước thẻ Blog trên điện thoại. Không nhồi từ khóa hoặc đưa quá nhiều chữ nhỏ vào ảnh; thông tin thiết yếu vẫn phải có trong nội dung HTML.
+- Tên file dùng slug mô tả, chữ thường không dấu, phân cách bằng dấu gạch ngang. Điền `coverAlt` mô tả đúng hình ảnh, tự nhiên và phù hợp ngữ cảnh bài; không lặp từ khóa. `featuredImage` trỏ đúng file qua URL HTTPS tuyệt đối để dùng cho SEO và chia sẻ.
+- Ưu tiên WebP theo quy ước hiện tại. Có thể cân nhắc AVIF hoặc định dạng khác nếu giảm dung lượng mà giữ chất lượng và đã kiểm tra khả năng hiển thị cùng ảnh xem trước khi chia sẻ; cập nhật phần mở rộng và mọi tham chiếu tương ứng. Tránh dùng PNG cho banner ảnh chụp thông thường nếu không có nhu cầu đặc biệt.
+- Mốc xuất ban đầu: tỷ lệ 16:9, khoảng 1200 × 675 px; điều chỉnh theo chi tiết và kích thước hiển thị thực tế. Mục tiêu dung lượng mỗi banner là 100–200 KB; nếu vượt 300 KB, cần thử tối ưu lại và ghi rõ lý do giữ file lớn trong hồ sơ ảnh. Đây là ngân sách nội bộ, không phải ngưỡng xếp hạng SEO; không ép ảnh đơn giản đạt dung lượng tối thiểu.
+- So sánh bản xuất sau nén ở kích thước gốc và kích thước hiển thị trên máy tính/điện thoại: chữ (nếu có) phải đọc được, chủ thể rõ, không vỡ hình, nhòe hoặc xuất hiện lỗi nén rõ rệt. Chọn chất lượng nén theo từng ảnh; không giảm chất lượng chỉ để đạt chỉ tiêu KB.
+- Ghi định dạng, kích thước pixel, dung lượng cuối và kết quả kiểm tra vào `docs/blog-assets/` cùng prompt/thông tin nguồn. Trước khi xuất bản, kiểm tra file tồn tại, URL ảnh tải được và banner hiển thị đúng trên bài lẫn danh sách Blog.
+
 ## Metadata tiếng Anh cho bài Blog mới (bắt buộc)
 
 - Sau khi tích hợp bài tiếng Việt, chỉ thêm key slug bài mới vào object `articles` trong `src/data/catalog.en.json`, gồm `title` tiếng Anh tự nhiên, súc tích và `excerpt` tiếng Anh 1–2 câu đúng nội dung bài, dùng cho thẻ danh sách và Executive Summary. Có thể cập nhật `generatedAt` đầu file theo ISO 8601.
