@@ -9,6 +9,9 @@ File của Claude Code: `src/data/tools.ts`, `src/data/tools/`, `src/data/aiTool
 
 Không thuộc phạm vi: mục Blog (Codex; gồm `src/data/articles.ts`, `src/data/blog/`, key `articles` trong catalog EN, `public/data/article-quizzes.json`) và mọi mục khác (Antigravity).
 
+## SEO của hai sàn (Claude Code chủ trì)
+`useSEO` và JSON-LD trong 3 trang công cụ; phần công cụ trong `scripts/generate-sitemap.mjs`, `scripts/generate-og-pages.mjs`, `scripts/validate-catalog.mjs`. `src/utils/useSEO.ts` chỉ thêm tham số tùy chọn. Không sửa `robots.txt`, `.htaccess`, `index.html`. Chi tiết: mục 2b của `docs/tools/PHAN-QUYEN-CLAUDE-CODE.md`.
+
 ## File dùng chung
 Antigravity chủ trì `src/App.tsx`, `src/types/`, `src/utils/`, `src/i18n/`, `Navbar`/`Footer`/`HomePage`, `index.css`, `tailwind.config.js`, `scripts/`, `vite.config.ts`, `.github/workflows/`. Claude Code chỉ sửa khi việc của hai sàn cần: sửa tối thiểu, không đổi hành vi mục khác, build pass, và thêm dòng `Shared: <file> - <lý do>` vào commit. Thay đổi lớn ở hạ tầng (CI/CD, Plesk, Vite, router tổng) thì dùng nhánh `claude/<chu-de>` + Pull Request.
 

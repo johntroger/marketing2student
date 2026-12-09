@@ -23,6 +23,18 @@ Ranh giới tính theo **khu vực xuất bản**, không theo chủ đề: bài
 - **Bản dịch EN của công cụ:** key `tools` trong `src/data/catalog.en.json` (thêm/sửa/xóa theo slug công cụ). Không chạm `articles` (Codex) và `books` (Antigravity).
 - **Tài liệu riêng:** thư mục mới `docs/tools/` (quy chuẩn review công cụ, lịch xác minh giá, nhật ký lô) và file `CLAUDE.md` ở gốc repo.
 
+## 2b. SEO, sitemap và ảnh chia sẻ của hai sàn (bổ sung 09/12/2026)
+
+Claude Code chủ trì toàn bộ SEO của hai sàn, gồm:
+- **Meta và dữ liệu có cấu trúc trên trang:** lời gọi `useSEO` (title, description, canonical, ogImage) và mọi JSON-LD (`CollectionPage`, `SoftwareApplication`, `FAQPage`, `HowTo`, `BreadcrumbList`...) trong `ToolsCatalogPage`, `AiToolsCatalogPage`, `ToolDetailPage`.
+- **`scripts/generate-sitemap.mjs`:** phần sinh URL `/cong-cu`, `/ai-tools`, `/cong-cu/:slug`, `/ai-tools/:slug` (hàm đọc slug công cụ, priority, changefreq, lastmod của các URL này).
+- **`scripts/generate-og-pages.mjs`:** khối route `/cong-cu`, `/ai-tools` trong danh sách trang tĩnh và hai vòng lặp "Martech Tools", "AI Tools" (ảnh OG, meta và HTML tĩnh của từng trang công cụ).
+- **`scripts/validate-catalog.mjs`:** các kiểm tra liên quan tới công cụ (trùng slug/id, trường bắt buộc, trường SEO).
+- **`src/utils/useSEO.ts`:** dùng chung toàn site nên Antigravity vẫn chủ trì; Claude Code chỉ được **thêm** tham số tùy chọn, không đổi hành vi mặc định.
+- Không thuộc Claude Code: `public/robots.txt`, `public/.htaccess`, `index.html`, cấu hình GA4, sitemap/OG của các mục khác.
+
+Khi sửa các script trên, Claude Code chỉ đụng phần công cụ, chạy `npm run build` pass (sinh sitemap + OG đầy đủ) và ghi dòng `Shared: <file> - <lý do>` trong commit.
+
 ## 3. Vùng dùng chung: quy tắc cụ thể
 
 Nguyên tắc chung: file dùng chung vẫn do Antigravity chủ trì về lâu dài, nhưng với toàn quyền đã được giao, **Claude Code được tự sửa file dùng chung khi việc của hai sàn cần**, với điều kiện: sửa tối thiểu, không làm thay đổi hành vi của các mục khác, chạy `npx tsc --noEmit` và `npm run build` pass, và ghi rõ trong commit dòng `Shared: <tên file> - <lý do>` để Antigravity nắm. Bảng dưới là cách làm mặc định cho từng vùng.
@@ -35,7 +47,7 @@ Nguyên tắc chung: file dùng chung vẫn do Antigravity chủ trì về lâu 
 | `src/i18n/` | Antigravity | Claude Code được sửa khối `TOOL_CATEGORIES_EN`, hàm `localizeTool` trong `catalogEnService.ts` và thêm key giao diện cho trang công cụ trong `locales/vi.ts`, `locales/en.ts` (chỉ thêm, không đổi key cũ). |
 | `src/components/ReviewSection.tsx`, `VneUnlockGate.tsx`, `ArticleCard.tsx` | Antigravity | Claude Code dùng trong `ToolDetailPage`; nếu cần đổi thì chỉ thêm prop tùy chọn, không đổi hành vi ở trang khác. |
 | `Navbar.tsx`, `Footer.tsx`, `HomePage.tsx`, `index.css`, `tailwind.config.js`, `index.html` | Antigravity | Claude Code được sửa mục menu/footer trỏ tới hai sàn và khối giới thiệu công cụ trên trang chủ (số liệu "325+ / 191+"); không đổi bố cục chung hay token màu. Class Tailwind trong file của Claude Code thì Claude Code tự quyết, dùng token sẵn có. |
-| `scripts/generate-sitemap.mjs`, `generate-og-pages.mjs`, `validate-catalog.mjs`, `vite.config.ts`, `.github/workflows/`, `public/.htaccess` | Antigravity | Claude Code **được chạy** script (sitemap, validate, typecheck, build) và chỉ sửa đoạn xử lý công cụ trong các script khi cần (ví dụ OG cho `/ai-tools/:slug`). Lưu ý cho Antigravity: sitemap đọc slug công cụ theo mẫu thụt lề 4 dấu cách (`    slug: '...'`); Claude Code giữ đúng định dạng này. |
+| `scripts/generate-sitemap.mjs`, `generate-og-pages.mjs`, `validate-catalog.mjs`, `vite.config.ts`, `.github/workflows/`, `public/.htaccess` | Antigravity | Claude Code **được chạy** script (sitemap, validate, typecheck, build) và chủ trì phần công cụ trong `generate-sitemap.mjs`, `generate-og-pages.mjs`, `validate-catalog.mjs` (xem mục 2b). Phần còn lại của script, `vite.config.ts`, CI và `.htaccess` thuộc Antigravity. Lưu ý cho Antigravity: sitemap đọc slug công cụ theo mẫu thụt lề 4 dấu cách (`    slug: '...'`); Claude Code giữ đúng định dạng này. |
 | `public/sitemap.xml`, `public/robots.txt` | Bên chạy script | Chỉ commit thay đổi phát sinh từ tác vụ của mình. |
 | `relatedArticleSlugs` trong dữ liệu công cụ | Claude Code | Chỉ trỏ tới slug Blog đã xuất bản; không sửa bài Blog của Codex. |
 | `docs/RESPONSIBILITIES.md`, `AGENTS.md`, `GEMINI.md`, `CLAUDE.md` | Theo quyết định chủ dự án | Cập nhật để khớp thông báo này (xem mục 6). |
