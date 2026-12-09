@@ -4296,6 +4296,293 @@
       "pricingDetail": "7-day trial (3 AI engines, 50 prompts/day). In 2026 Profound shifted to custom-priced Enterprise and Agency plans; earlier self-serve tiers (Starter ~$99, Growth ~$399/month) are reported as discontinued. Check the official pricing page before signing up.",
       "studentTip": "Want to practice GEO for free? Build a list of 20 industry questions, ask ChatGPT, Gemini and Perplexity, and log which brands are mentioned. That is exactly what Profound automates, and it makes good research data.",
       "limitations": "Enterprise-level cost, not suited to individuals; pricing and the number of tracked AI engines change fast and sources disagree."
+    },
+    "bing-webmaster-tools": {
+      "tagline": "Microsoft's free site management tool: track Bing indexing, keywords and how often Copilot cites your pages",
+      "excerpt": "Beyond search reports, indexing and IndexNow, Bing Webmaster Tools has an AI Performance report showing which of your pages Copilot and Bing's AI experiences cite, plus the grounding queries behind them.",
+      "pricingDetail": "Free; you only need a Microsoft account and site verification (you can import sites from Google Search Console). The AI Performance report has been in public preview since Feb 2026.",
+      "studentTip": "For a GEO project, screenshot the AI Performance report weekly to compare before and after you optimize content (FAQs, structured data). It is convincing experimental evidence.",
+      "limitations": "Bing's search share in Vietnam is small, so search numbers are usually low; the AI Performance report has no click or traffic data yet and is still a preview that may change."
+    },
+    "se-ranking": {
+      "tagline": "All-in-one SEO suite cheaper than Semrush: rank tracking, site audit, keyword and competitor research",
+      "excerpt": "SE Ranking combines daily rank tracking, technical audits, keyword research, backlinks and client reporting in one platform, a common Semrush or Ahrefs alternative for small agencies.",
+      "pricingDetail": "No free plan; 14-day trial, no card. In 2026 plans became Core / Growth / Enterprise: Core about $129/month or ~$103/month billed annually. AI visibility tracking moved to a separate product, SE Visible (Oct 2026). Prices from aggregator sources; check the official pricing page.",
+      "studentTip": "Before the trial ends, export every audit and ranking report to PDF/CSV. They are your before-optimization evidence for your project defense.",
+      "limitations": "Monthly cost is still high for students; Vietnamese keyword data is thinner than English. Plan structure changed a lot in 2026, so prices drift."
+    },
+    "keywords-everywhere": {
+      "tagline": "Browser extension that shows search volume, CPC and related keywords right on Google and YouTube results",
+      "excerpt": "Keywords Everywhere shows search volume, CPC, competition and trends next to Google, YouTube and Amazon results, so you can research keywords without opening a separate tool.",
+      "pricingDetail": "The official pricing page lists no free plan. Annual plans: Bronze $7/month ($84/year, 100,000 credits/year), Silver $14, Gold $40, Platinum $120/month. Credits expire after one year.",
+      "studentTip": "Turn off auto-display on every page and switch it on only when researching. That way the Bronze plan's 100,000 credits last the whole school year.",
+      "limitations": "No free plan any more; every data display uses credits. Figures are estimates, so cross-check with Google Keyword Planner."
+    },
+    "seobility": {
+      "tagline": "On-page SEO audit tool with a free plan: finds technical errors, duplicate content and tracks basic rankings",
+      "excerpt": "Seobility crawls your site to find technical errors, thin or duplicate content and broken links and scores your on-page SEO, letting students practice real audits for free.",
+      "pricingDetail": "Free Basic plan: 1 project, up to 100 pages per crawl, 10 tracked keywords. Premium $69.90/month (~$55.92/month billed annually) after a price rise on 18 Sep 2026, when the free crawl limit also dropped from 1,000 to 100 pages. 14-day Premium trial (card required). Figures from aggregator sources, not checked directly on seobility.net.",
+      "studentTip": "Pair Seobility (scores and plain-English error explanations) with Google Search Console (real Google data) so your audit has both theory and evidence.",
+      "limitations": "Since Sep 2026 the free plan crawls only 100 pages per run, too few for large sites; Premium has become more expensive."
+    },
+    "exploding-topics": {
+      "tagline": "Spot fast-growing topics and products before they go mainstream",
+      "excerpt": "Exploding Topics (owned by Semrush) tracks search and social signals to list fast-growing topics, brands and products, with growth charts and industry categories.",
+      "pricingDetail": "Free trend library, viewable without login. Pro has a 7-day trial; Entrepreneur $39/month, Investor $99/month, Business $249/month (billed annually).",
+      "studentTip": "Do not cite Exploding Topics as your only evidence. Combine it with Google Trends (set to Vietnam) and Statista data to show the trend exists in the local market.",
+      "limitations": "Data leans toward Western markets; Pro is expensive for students and only annual prices are shown."
+    },
+    "stape-io": {
+      "tagline": "Hosting for server-side Google Tag Manager, for more accurate conversion tracking when cookies are blocked",
+      "excerpt": "Stape spins up a server for server-side GTM in minutes, with ready-made tags for Meta Conversions API, TikTok Events API and GA4, reducing data loss from browser tracking blockers.",
+      "pricingDetail": "Free plan: up to 10,000 requests/month, no card. Pro $20/month ($17 billed annually, 500,000 requests); Business $100/month; Enterprise $200/month. One container equals one website.",
+      "studentTip": "Server-side tracking is a rare skill on a Digital Analytics CV. Document your setup and Preview-mode screenshots for your portfolio.",
+      "limitations": "Requires knowledge of GTM, DNS and data privacy; requests include script loads, so the free plan runs out quickly on sites with traffic."
+    },
+    "umami-analytics": {
+      "tagline": "Lightweight, privacy-friendly open-source web analytics, a GA4 alternative for small sites",
+      "excerpt": "Umami tracks pageviews, referrers, devices and custom events without cookies, with a free cloud plan and an open-source self-hosted version.",
+      "pricingDetail": "Self-hosting is free (open source). Umami Cloud Hobby is free: 100,000 events/month, 1 website, 6-month retention. Pro $20/month (1M events, 20 websites); Business $200/month. Paid prices from an aggregator source.",
+      "studentTip": "Umami is a good example when discussing privacy-first analytics in an essay on data privacy: compare how Umami and GA4 collect data.",
+      "limitations": "No Google Ads integration and lacks GA4's funnels and advanced dimensions; the free cloud plan keeps data for only 6 months."
+    },
+    "windsor-ai": {
+      "tagline": "Pull Facebook Ads, Google Ads, TikTok Ads and GA4 data into Looker Studio, Google Sheets or BigQuery cheaply",
+      "excerpt": "Windsor.ai connects over a hundred marketing data sources to reporting tools, so you can build automated multi-channel dashboards instead of exporting files by hand.",
+      "pricingDetail": "Forever Free plan: 1 user, 1 data source, 1 account, 30-day history (limits are extended in the first 30 days). Basic $19/month billed annually ($23 monthly, 3 sources); Standard $99; Plus $249. All sales are final.",
+      "studentTip": "A self-updating Looker Studio dashboard fed by real ad data is a big plus in a Performance Marketing internship portfolio.",
+      "limitations": "The free plan allows only 1 source and 30 days of history; cost rises quickly with more sources or accounts; no refunds."
+    },
+    "davinci-resolve": {
+      "tagline": "Professional editing, color grading and audio post-production software with a full-featured free version",
+      "excerpt": "Blackmagic Design's DaVinci Resolve combines editing, color, Fusion effects and Fairlight audio in one app; the free version exports up to 4K with no watermark.",
+      "pricingDetail": "Free DaVinci Resolve: export up to 4K/60fps, single GPU. Studio is a $295 one-time purchase (no subscription), unlocking 8K, multiple GPUs and advanced AI tools. Studio price from aggregator sources.",
+      "studentTip": "Start with the Cut page for quick edits, then learn the Color page with built-in LUTs. A before/after grading reel is impressive in a portfolio.",
+      "limitations": "Needs a fairly powerful computer (dedicated GPU, 16GB+ RAM); the multi-page interface takes time to learn."
+    },
+    "clipchamp": {
+      "tagline": "Microsoft's browser-based video editor with free 1080p exports and no watermark",
+      "excerpt": "Clipchamp ships with Windows and Microsoft 365 and offers drag-and-drop editing with templates, auto captions, AI voiceover and stock media; the free version exports 1080p without a watermark.",
+      "pricingDetail": "Free: core editing, free stock, watermark-free exports up to 1080p. Premium (4K, premium stock, brand kit) comes with some Microsoft 365 plans or as a standalone plan, about $11.99/month or $119.99/year per aggregator sources (Microsoft's support page lists no price). Microsoft 365 Education accounts include Clipchamp.",
+      "studentTip": "Use Clipchamp's screen-plus-webcam recording to make product demos or online presentations, much simpler than juggling two apps.",
+      "limitations": "Fewer effects and templates than CapCut; 4K export and premium stock need Premium; Microsoft does not clearly publish the Premium price on its support page."
+    },
+    "adobe-creative-cloud-pro": {
+      "tagline": "Industry-standard design and video apps, with special student pricing",
+      "excerpt": "Creative Cloud Pro includes Photoshop, Illustrator, Premiere Pro, After Effects, InDesign, Acrobat Pro and 20+ apps, plus Firefly generative AI credits. Students get a first-year discount.",
+      "pricingDetail": "Creative Cloud Pro for students and teachers: first year $19.99/month (annual commitment) or $239.88/year prepaid; from year two $39.99/month. Includes 4,000 premium AI credits/month. USD prices from Adobe's global page, excluding tax; Vietnam pricing may differ. Free trial available.",
+      "studentTip": "Before buying, ask your school whether it licenses Adobe for computer labs. Watch big promotions (Back to School, Black Friday), when Adobe often cuts student prices sharply.",
+      "limitations": "High subscription cost that doubles from year two; needs a powerful computer. Adobe's pages disagree on the minimum age for student plans (13+ or 18+)."
+    },
+    "envato": {
+      "tagline": "Subscription for unlimited downloads of templates, stock video, music, fonts and mockups with a commercial license",
+      "excerpt": "Envato offers unlimited downloads from millions of creative assets (Premiere/After Effects templates, music, photos, fonts, mockups) plus AI tools, with a lifetime commercial license for registered projects.",
+      "pricingDetail": "Paid plans from about $16.50/month billed annually; Core / Plus / Ultimate tiers differ in monthly AI credits, with unlimited asset downloads. A student plan exists (18+, full-time at an accredited school) but its terms page shows no price; ~$11.50/month appears only in aggregator sources.",
+      "studentTip": "When using Envato music or templates in a competition video, keep the License Certificate. Organizers or YouTube may ask for proof of rights.",
+      "limitations": "You must keep subscribing to download more; many fonts lack Vietnamese diacritics; licenses must be managed per project."
+    },
+    "edits-instagram": {
+      "tagline": "Instagram's free short-video editing app with 4K export and no watermark, built for Reels",
+      "excerpt": "Edits is Meta's video editor for Reels creators: capture up to 10 minutes, frame-accurate timeline, auto captions, green screen, AI effects and 4K export without a watermark.",
+      "pricingDetail": "Free on the App Store (listed with in-app purchases); Meta has not announced a paid plan. Exports up to 4K with no watermark.",
+      "studentTip": "CapCut exports often carry template branding; using Edits for Reels keeps videos clean and free of another platform's branding.",
+      "limitations": "New app with features changing constantly; some recent reviews report crashes and caption issues. No desktop version."
+    },
+    "pixabay": {
+      "tagline": "Free photos, videos, music and sound effects for commercial use, no attribution required",
+      "excerpt": "Pixabay (owned by Canva) offers millions of free photos, vectors, videos, music tracks and sound effects under the Pixabay Content License, usable commercially.",
+      "pricingDetail": "Completely free under the Pixabay Content License: commercial use and modification allowed, attribution not required. You may not resell content as-is or use content with recognizable trademarks commercially. Summary based on Wikipedia; read the official license page before use.",
+      "studentTip": "Even though it is optional, credit Pixabay in your video description or project references. It looks professional and helps if you face a copyright claim.",
+      "limitations": "Quality varies; content with logos or identifiable people may raise trademark and image-rights issues; some tracks can be falsely flagged by YouTube Content ID."
+    },
+    "publer": {
+      "tagline": "Low-cost social media scheduler with a free plan and a visual content calendar",
+      "excerpt": "Publer schedules posts to Facebook, Instagram, TikTok, LinkedIn, YouTube, Threads and more, with a content calendar, evergreen recycling, an AI assistant and analytics.",
+      "pricingDetail": "Free plan: 1 user, up to 3 social accounts (X excluded), 10 scheduled posts per account, 25 drafts. Professional from $5/month, Business from $10/month (for 1 account and 1 user; price rises per account). Annual billing is discounted (20% or two months free, depending on the page). Trials: Professional 7 days, Business 14 days.",
+      "studentTip": "Scheduling content for the whole exam period keeps a club page active without hurting your studies. Use calendar view to present your content plan in your project.",
+      "limitations": "The free plan caps queued posts at 10 per account with 24-hour history; price grows with every account and team member."
+    },
+    "planable": {
+      "tagline": "Social content collaboration: true-to-life post previews, comments and multi-step approvals",
+      "excerpt": "Planable shows posts exactly as they will look on Facebook, Instagram, LinkedIn and TikTok so teams and clients can comment, approve and schedule, popular with agencies.",
+      "pricingDetail": "Free trial capped at 50 posts in total (does not reset). Basic $39/workspace/month ($390/year); Pro $59/workspace/month ($590/year); Enterprise from $2,500/year.",
+      "studentTip": "Export Planable's comment and approval history as a project appendix: your lecturer can see each member's contribution.",
+      "limitations": "No long-term free plan; per-workspace pricing gets expensive when managing many brands."
+    },
+    "omnisend": {
+      "tagline": "E-commerce email marketing and automation with deep Shopify and WooCommerce integration",
+      "excerpt": "Omnisend includes ready-made abandoned cart, welcome and post-purchase workflows, lead capture popups and segmentation by shopping behavior for online stores.",
+      "pricingDetail": "Free plan: up to 500 emails/month to 250 contacts. Standard from $16/month, Pro from $59/month (priced by billable contacts). Since May 2026 SMS was removed from Standard and is billed as separate credits from $0.007/SMS on Pro.",
+      "studentTip": "In an e-commerce project defense, a diagram of your abandoned cart workflow (timing, copy, discount code) with real open rates and revenue is very persuasive.",
+      "limitations": "The free plan only reaches 250 contacts; price rises with contacts; SMS is billed separately since 2026."
+    },
+    "beehiiv": {
+      "tagline": "Newsletter platform for creators: write, grow subscribers and monetize",
+      "excerpt": "beehiiv lets you run an email newsletter with a website, referral program, ad network and paid subscriptions, used by many large newsletters.",
+      "pricingDetail": "New plan structure from 1 Oct 2026: Free (up to 2,500 subscribers), Lite (up to 100,000), Pro (up to 250,000), Enterprise; annual billing gives up to two months free, and Lite and Pro charge 0% platform fee on paid subscriptions. Lite/Pro USD prices could not be verified (shown only as images); check the official pricing page.",
+      "studentTip": "A newsletter published consistently for six months with a few hundred readers is strong evidence of content, email marketing and community skills on a CV.",
+      "limitations": "Paid plan prices changed significantly in Oct–Nov 2026 and earlier price rises drew complaints; sales automation is weaker than e-commerce email tools."
+    },
+    "substack": {
+      "tagline": "Free newsletter and blogging platform with a reader network and paid subscriptions",
+      "excerpt": "Substack lets you publish posts, podcasts and video via email and web for free, charges 10% on paid subscriptions, and offers an app and cross-recommendations between writers.",
+      "pricingDetail": "Free to use. With paid subscriptions, Substack takes 10% of revenue plus Stripe's 2.9% + $0.30 per transaction (and a 0.7% recurring billing fee for subscribers who joined after July 2024). Based on aggregator sources; Substack's support page was not read directly.",
+      "studentTip": "Aim for 12 posts in a semester. A consistent Substack series is a writing portfolio content recruiters can read right away.",
+      "limitations": "Takes 10% of paid subscription revenue; limited design customization and automation; the Vietnamese reader community is still small."
+    },
+    "salesforce-trailhead": {
+      "tagline": "Salesforce's free learning platform: learn CRM, Marketing Cloud and AI with hands-on practice",
+      "excerpt": "Trailhead offers thousands of modules, hands-on projects in free Salesforce playgrounds, badges and paths toward Salesforce certifications.",
+      "pricingDetail": "Accounts, modules, projects and hands-on playgrounds are free; no Salesforce purchase needed. Students signing up with a .edu email get extra support. Official certification exams carry a separate fee (not stated on the pages read).",
+      "studentTip": "A Ranger-level Trailhead profile (many badges) sets you apart when applying for CRM or Marketing Operations roles at multinational companies.",
+      "limitations": "Mostly in English; official certifications require paid exams; Salesforce is more common in large enterprises than Vietnamese SMEs."
+    },
+    "freshdesk": {
+      "tagline": "Customer support helpdesk: turns email, chat and social messages into tickets and measures support quality",
+      "excerpt": "Freshdesk converts requests from email, website and chat into tickets, assigns agents, tracks SLAs, and offers a self-service knowledge base and the Freddy AI assistant.",
+      "pricingDetail": "The public pricing page shows only a 14-day trial (no card). Growth $19/agent/month billed annually, Pro $55, Enterprise $89 (raised in 2026). AI Copilot is $29/agent on Pro and above. A Free program for 2 agents for 6 months is mentioned in a Freshdesk help article (per aggregator sources) but not on the pricing page.",
+      "studentTip": "When writing about customer experience, use Freshdesk's metrics (First Response Time, Resolution Time, CSAT) to turn theory into measurable KPIs.",
+      "limitations": "Per-agent pricing rose in 2026; the AI assistant costs extra; no built-in Zalo integration."
+    },
+    "wix": {
+      "tagline": "The world's most popular drag-and-drop website builder, with a free plan and AI site building",
+      "excerpt": "Wix lets you build websites, online stores, blogs and booking pages by drag-and-drop or AI, with hosting, basic SEO and hundreds of add-on apps.",
+      "pricingDetail": "Free-forever plan (Wix ads, no custom domain). Annual paid plans: Light $17/month, Core $29, Business $39, Business Elite $159 (USD, paid yearly, per aggregator sources). 14-day money-back guarantee.",
+      "studentTip": "For a job-hunting portfolio, upgrade to a custom domain (yourname.com) when you start applying. It looks far more professional than a wixsite address.",
+      "limitations": "Sites cannot be moved to another platform; the free plan shows Wix ads; Vietnamese local payment options are limited."
+    },
+    "unbounce": {
+      "tagline": "Landing page and A/B testing tool built for paid campaigns, with AI conversion optimization",
+      "excerpt": "Unbounce builds landing pages for ads, runs A/B tests, and its Smart Traffic feature routes visitors to the variant most likely to convert.",
+      "pricingDetail": "No free plan; 14-day trial, no card. Monthly: Starter $29, Build $99, Experiment $149 (adds A/B testing), Optimize $249; annual billing saves about 25%. Prices from aggregator sources, not read directly on unbounce.com.",
+      "studentTip": "Even without buying, read Unbounce's blog and conversion benchmark reports for reference figures in the CRO theory section.",
+      "limitations": "Expensive for students and Vietnamese SMEs; A/B testing starts at $149/month; no built-in local payment or CRM integrations."
+    },
+    "elementor": {
+      "tagline": "The most popular drag-and-drop page builder plugin for WordPress, with free and Pro versions",
+      "excerpt": "Elementor turns WordPress into a visual drag-and-drop designer for landing pages, WooCommerce product pages and full site themes, with templates and AI.",
+      "pricingDetail": "The Elementor plugin is free on WordPress.org. Elementor Pro starts at $60/year for 1 site (official page says \"starting from $60/year\"); other plans (Advanced, Expert, Elementor One) per aggregator sources. 30-day refund on annual plans.",
+      "studentTip": "After building a page with Elementor, test it in PageSpeed Insights. Speeding up an Elementor page is a great exercise for understanding Core Web Vitals.",
+      "limitations": "Overusing widgets makes sites heavy; key features (theme builder, forms, popups) are Pro-only."
+    },
+    "systeme-io": {
+      "tagline": "All-in-one online business platform: funnels, email, courses and websites, with a free plan",
+      "excerpt": "systeme.io combines sales funnels, email marketing, online courses, blogs, affiliates and payments in one tool, free for up to 2,000 contacts.",
+      "pricingDetail": "Free-forever plan, no card: 2,000 contacts, 3 funnels, 1 course, 1 custom domain, 1 automation rule. Startup $17/month, Webinar $47/month, Unlimited $97/month (official FAQ updated Apr 2026); annual billing gives two months free.",
+      "studentTip": "Map your systeme.io funnel onto AIDA or AARRR in your report. Linking theory to real conversion data makes your work stand out.",
+      "limitations": "Templates are less flexible than specialist tools; no built-in Vietnamese local payment gateways."
+    },
+    "bigseller": {
+      "tagline": "Multi-marketplace management for Shopee, TikTok Shop and Lazada with a free plan",
+      "excerpt": "BigSeller syncs products, inventory and orders and prints shipping labels for multiple stores on Shopee, TikTok Shop, Lazada, Tiki and Shopify, popular with Southeast Asian sellers.",
+      "pricingDetail": "Long-term free plan; per BigSeller's Aug 2026 blog it covers 5 stores, 1,500 orders/month and 500 SKUs (a May 2026 post says 3 stores, so check at sign-up). Paid Basic, Pro, Business and Business Plus plans scale by stores and orders; VND prices appear only as images and could not be verified.",
+      "studentTip": "For an e-commerce operations project, compare BigSeller with Vietnamese tools like Sapo and KiotViet on features, price and support. It makes a very practical comparison table.",
+      "limitations": "Free plan details differ between BigSeller's own posts; paid prices are not published as text; depends on marketplace APIs, so it can break when platforms change policies."
+    },
+    "ibm-spss-statistics": {
+      "tagline": "The classic statistics package for economics, marketing and social science research",
+      "excerpt": "SPSS runs descriptive statistics, Cronbach's Alpha, EFA, regression and ANOVA through menus, and is the most widely taught statistics software in Vietnamese business schools.",
+      "pricingDetail": "Free trial available (length not stated). IBM indicative pricing per user: Base from about $99/month; a year-end promotion offers up to 50% off until 14 Dec 2026. Students usually use their school's Campus Edition license or a GradPack from IBM resellers. IBM references version 32 as the latest.",
+      "studentTip": "State your SPSS version in the methodology. Without a license, run the tests in JASP or jamovi (free, equivalent results) and name the software you actually used.",
+      "limitations": "Expensive licenses; unlicensed copies carry security and legal risks. No direct PLS-SEM support."
+    },
+    "rstudio-desktop": {
+      "tagline": "Free R programming environment for data analysis, statistics and research charts",
+      "excerpt": "RStudio Desktop is an open-source IDE for R for cleaning data, running statistics from basics to SEM, plotting with ggplot2 and producing reproducible reports with Quarto.",
+      "pricingDetail": "Free and open source (AGPL v3); Posit says RStudio will remain free. Current version 2026.11.1. Desktop Pro (commercial license, about $1,204/year) and the Posit AI add-on ($20/month) are optional.",
+      "studentTip": "Use ChatGPT or Claude to explain sample R code line by line, but always verify results against package docs. Put your full script in an appendix so the committee sees a transparent analysis.",
+      "limitations": "You need to learn R programming; syntax errors can discourage beginners."
+    },
+    "nvivo": {
+      "tagline": "Leading qualitative data analysis software for coding interviews, focus groups and texts",
+      "excerpt": "NVivo organizes and codes interview transcripts, focus groups, articles and social media data, finds themes, visualizes results and has an AI assistant for summaries and code suggestions.",
+      "pricingDetail": "No free version. Annual licenses per Lumivero's store catalog (Nov 2026, via an aggregator): Student about $130/year, Academic $520/year, Commercial $1,005/year. Current version NVivo 15.",
+      "studentTip": "In your methodology, describe your coding process (open, axial, themes) and attach the codebook exported from NVivo. Committees value that transparency.",
+      "limitations": "No free version; steep learning curve; automated and AI features are less accurate in Vietnamese."
+    },
+    "datareportal": {
+      "tagline": "Free annual Digital reports: internet, social media and e-commerce usage in Vietnam",
+      "excerpt": "DataReportal publishes free annual Digital reports for each country (with We Are Social and Meltwater), the most cited secondary source on digital behavior in Vietnam.",
+      "pricingDetail": "Free to read and download. Example, Digital 2026: Vietnam (late-2025 data): 85.6 million internet users (84.2%), 79.0 million social media user identities (77.6%), 137 million mobile connections.",
+      "studentTip": "Cite it as \"Kemp, S. (year). Digital 20xx: Vietnam. DataReportal.\" and note when the data was collected. Do not confuse social media user identities with actual unique users.",
+      "limitations": "The year-X report uses late year-X-1 data; social media user identities do not equal real people; some figures are estimates from ad platform data."
+    },
+    "kobotoolbox": {
+      "tagline": "Free field survey tool for nonprofits and education, with offline collection on phones",
+      "excerpt": "KoboToolbox builds questionnaires with complex logic, collects data offline via a phone app with GPS, photos and audio, then syncs and exports data for analysis.",
+      "pricingDetail": "The Community plan is free for users affiliated with nonprofits, including students and staff at nonprofit educational institutions (not for commercial or personal use): 5,000 submissions/month, 1 GB storage. Paid plan prices could not be verified.",
+      "studentTip": "Run a pilot survey with 10–20 respondents on KoboToolbox before the full rollout to catch confusing questions and logic errors.",
+      "limitations": "The free plan is only for nonprofit-affiliated users; students at for-profit private schools should check eligibility. Less intuitive than Google Forms."
+    },
+    "linkedin-campaign-manager": {
+      "tagline": "B2B ad platform targeting by job title, industry and company size on LinkedIn",
+      "excerpt": "LinkedIn Campaign Manager runs Sponsored Content, Message Ads and Lead Gen Forms that target decision makers precisely by job title, company and skills.",
+      "pricingDetail": "Free to create an account; you pay for ad spend. Minimum $10/day for any format ($30/day with Dynamic Group Budget) and a $100 lifetime minimum for new campaigns. Estimated CPC $2–3 and CPM $5–8 per aggregator sources (estimates, not minimums).",
+      "studentTip": "Use Campaign Manager's audience size estimates to get real figures for the target market size section of a B2B plan, without spending anything.",
+      "limitations": "Cost per click is far higher than Meta or Google; LinkedIn's user base in Vietnam is smaller than other social networks."
+    },
+    "involve-asia": {
+      "tagline": "Southeast Asian affiliate network with Lazada, Shopee and many brand programs in Vietnam",
+      "excerpt": "Involve Asia connects creators, websites and communities with hundreds of Southeast Asian affiliate programs, including Lazada Vietnam, with link tools and commission reports.",
+      "pricingDetail": "Free publisher sign-up, reviewed in about 2 business days. Monthly payouts; minimum payout is quoted in RM (RM80 by bank or RM40 by PayPal, inconsistent in the blog). Commissions have a 30–60 day validation period.",
+      "studentTip": "When doing affiliate content, always disclose that it contains affiliate links. Transparency protects your credibility and complies with advertising rules.",
+      "limitations": "Slow commission approval (30–60 days); payout thresholds are quoted in RM, so confirm how payments reach Vietnamese accounts."
+    },
+    "google-skillshop": {
+      "tagline": "Google's free learning and certification platform for Google Ads, Analytics and Marketing Platform",
+      "excerpt": "Skillshop offers official courses and certification exams for Google Ads (Search, Display, Video, Shopping), Google Analytics and Google's ad products.",
+      "pricingDetail": "Courses and foundational certifications are free. Google has announced that proctored Professional certifications will carry a fee in the future; 2026 pricing could not be verified.",
+      "studentTip": "Pair a Skillshop certificate with a real project (e.g. running a small Google Ads budget for a friend's shop) and show the results on your CV. Certificate plus results beats a certificate alone.",
+      "limitations": "Certifications expire (usually after 1 year) and must be retaken; they prove knowledge, but employers still want hands-on experience."
+    },
+    "zoom-workplace": {
+      "tagline": "Popular video meeting and webinar platform, with free 40-minute group meetings",
+      "excerpt": "Zoom Workplace includes video meetings, webinars, waiting rooms, breakout rooms, recording and an AI assistant for meeting summaries, widely used for online events and classes.",
+      "pricingDetail": "Free Basic plan: group meetings up to 40 minutes, 100 participants, local recording. Pro $16.99/month billed monthly (annual billing quoted at $13.33–$14.16/month by aggregator sources): meetings up to 30 hours, 10 GB cloud storage. Zoom's own pricing page was not read.",
+      "studentTip": "For club events on the free plan, split sessions into blocks under 40 minutes or borrow your faculty's Zoom account. Always enable the waiting room to keep out disruptors.",
+      "limitations": "The free plan limits group meetings to 40 minutes; large webinars require add-ons."
+    },
+    "restream": {
+      "tagline": "Live stream to YouTube, Facebook, TikTok and LinkedIn at once from your browser",
+      "excerpt": "Restream broadcasts to multiple platforms simultaneously, with a browser studio for guests, logos and banners, and a unified chat that merges comments from every channel.",
+      "pricingDetail": "Free plan: stream to 2 channels, Restream logo in Studio, up to 720p. Paid plan figures differ between sources (e.g. Standard ~$19/month and Professional ~$49/month in one; different tiers in another), so check the official pricing page. Since Feb 2026, streaming pre-recorded video (Upload & Stream) is a paid add-on for new accounts.",
+      "studentTip": "Always run a private (unlisted) test stream the day before the event to check audio, network and graphics.",
+      "limitations": "The free plan shows a Restream logo and caps at 720p; paid pricing changes and sources disagree."
+    },
+    "riverside-fm": {
+      "tagline": "Studio-quality remote podcast and interview recording, with a separate track for each person",
+      "excerpt": "Riverside records each participant locally in up to 4K with separate tracks, then lets you edit by text and create short clips with AI.",
+      "pricingDetail": "Per the official pricing page (Dec 2026): no free plan; 14-day trial (card required) for Pro, Grow and Webinar. Monthly $29 / $39 / $99; annual $24 / $34 / $79 per month. Business is quote-based. Some older pages still mention a 2-hour free plan, which no longer exists.",
+      "studentTip": "Cancel renewal before the 14-day trial ends if you do not plan to pay, and download all original files so you do not lose your recordings.",
+      "limitations": "No free plan; the trial needs a payment card; pricing on Riverside's own pages has been inconsistent."
+    },
+    "meltwater": {
+      "tagline": "Media and social monitoring platform for corporate PR: press, social listening, influencers",
+      "excerpt": "Meltwater tracks brand mentions across news, social media and podcasts, analyzes sentiment, manages media and influencer relations, and co-publishes the global Digital reports.",
+      "pricingDetail": "No list price; quotes are custom. Indicative starting points per Meltwater's blog (Dec 2026): about $10,000/year (Starter), $25,000/year (Pro), $130,000/year (Enterprise). Free demo available.",
+      "studentTip": "When writing about PR measurement, mention the metrics Meltwater uses (Share of Voice, Sentiment, Reach) and compare them with a manual Google Alerts approach to show the value of professional tools.",
+      "limitations": "Very expensive, suited only to large companies; contracts are usually annual."
+    },
+    "snov-io": {
+      "tagline": "Find and verify business emails and send cold outreach sequences, with a trial that never expires",
+      "excerpt": "Snov.io includes a domain email finder, email verifier, LinkedIn extension, tracked automated email sequences and a simple sales CRM.",
+      "pricingDetail": "Free Trial plan with no expiry: 50 credits and 100 recipients per month (no bulk tools, exports or API). Starter $39/month ($29.25 billed annually, 25% off); Pro plans from $99/month. Prices from two matching aggregator sources; snov.io/pricing was not read directly.",
+      "studentTip": "The best sponsorship emails are short, personal and sent to the right person. Use Snov.io to find the right contact, but write each email yourself instead of mass-sending.",
+      "limitations": "Thin contact data for Vietnamese companies; mass cold emailing is easily flagged as spam and must comply with personal data rules."
+    },
+    "cuc-thong-ke-nso": {
+      "tagline": "Official free statistics on Vietnam's population, income, retail and consumption",
+      "excerpt": "The portal of the National Statistics Office (Ministry of Finance, formerly the General Statistics Office, GSO) publishes statistical yearbooks, monthly and quarterly socio-economic reports, and data on population, retail and the consumer price index.",
+      "pricingDetail": "Yearbooks, reports and data are free to browse and download at nso.gov.vn. The 2025 Statistical Yearbook was published in July 2026.",
+      "studentTip": "Since 2025 the General Statistics Office has been reorganized as the National Statistics Office under the Ministry of Finance. Cite the agency name in use when the publication was released to avoid confusion.",
+      "limitations": "Yearbooks are published about half a year late; data is macro-level, not brand-level; the agency name has changed, so cite carefully."
+    },
+    "wipo-global-brand-database": {
+      "tagline": "Free worldwide trademark search to check names and logos before choosing a brand",
+      "excerpt": "The World Intellectual Property Organization's global trademark database lets you search by name, logo image, owner and goods/services class across data from many countries.",
+      "pricingDetail": "Free to search. Results are for reference only; when registering a trademark in Vietnam, search again on the IP Vietnam system or through an industrial property agent.",
+      "studentTip": "In a brand-building project, add a trademark availability section with screenshots of your search and the Nice classes you plan to register. Committees appreciate that professionalism.",
+      "limitations": "National data may be delayed or incomplete; it does not replace an official search at the Intellectual Property Office of Vietnam."
     }
   },
   "books": {
