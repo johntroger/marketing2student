@@ -174,6 +174,63 @@ export const ToolDetailPage: React.FC = () => {
     ? `https://marketing2student.com${hubBasePath}/${tool.slug}`
     : `https://marketing2student.com${isAiRoute ? '/ai-tools' : '/cong-cu'}`;
 
+  const toolJsonLd = useMemo(() => {
+    if (!tool || !rawTool) return [];
+    const pageUrl = `https://marketing2student.com${hubBasePath}/${tool.slug}`;
+    const hasFreeTier =
+      rawTool.pricing === 'Miễn phí 100%' || rawTool.pricing === 'Mã nguồn mở' || rawTool.pricing === 'Freemium';
+    const software: Record<string, any> = {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: tool.name,
+      description: aeoDirectAnswer || tool.excerpt,
+      url: tool.officialUrl,
+      applicationCategory: rawTool.isAiTool ? 'AI Application' : 'BusinessApplication',
+      applicationSubCategory: tool.category,
+      operatingSystem: tool.platforms || 'Web',
+      keywords: tool.tags.join(', '),
+      inLanguage: tool.vietnameseSupport ? ['vi', 'en'] : undefined,
+      mainEntityOfPage: pageUrl,
+      dateModified: rawTool.verifiedAt,
+    };
+    if (hasFreeTier) {
+      software.offers = {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+        description: tool.pricingDetail,
+      };
+    }
+    const breadcrumb = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Trang chủ', item: 'https://marketing2student.com/' },
+        { '@type': 'ListItem', position: 2, name: hubName, item: `https://marketing2student.com${hubBasePath}` },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: tool.category,
+          item: `https://marketing2student.com${hubBasePath}?cat=${tool.categorySlug}`,
+        },
+        { '@type': 'ListItem', position: 4, name: tool.name, item: pageUrl },
+      ],
+    };
+    // FAQ is rendered outside the VNE unlock gate, so it matches visible content.
+    const faqPage = faqList.length
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqList.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        }
+      : null;
+    return [software, breadcrumb, ...(faqPage ? [faqPage] : [])];
+  }, [tool, rawTool, hubBasePath, hubName, isEn, aeoDirectAnswer, faqList]);
+
   useSEO({
     title: tool
       ? isEn
@@ -194,6 +251,7 @@ export const ToolDetailPage: React.FC = () => {
     ogType: 'article',
     publishedTime: tool?.verifiedAt,
     modifiedTime: tool?.verifiedAt,
+    jsonLdSchemas: toolJsonLd,
   });
 
   if (slug && !isAiRoute && !matchedMartech && matchedAi) {

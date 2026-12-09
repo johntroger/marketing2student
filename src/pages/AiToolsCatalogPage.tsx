@@ -61,6 +61,24 @@ export const AiToolsCatalogPage: React.FC = () => {
     setCurrentPage(1);
   }, [searchTerm, selectedCat, selectedPricing, selectedLevel, sortBy]);
 
+  const aiHubJsonLd = useMemo(
+    () => [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: isEn
+          ? 'AI Tools Hub for Students, Academic Research & Creators — Marketing2Student'
+          : 'Sàn AI Tools Cho Sinh Viên, NCKH & Sáng Tạo — Marketing2Student',
+        description: isEn
+          ? `Directory of ${aiTools.length}+ EEAT-verified AI tools for students, researchers and marketers, grouped into ${aiToolCategories.length} categories.`
+          : `Danh mục ${aiTools.length}+ công cụ AI đã thẩm định EEAT cho sinh viên, nhà nghiên cứu và Marketer, chia thành ${aiToolCategories.length} chuyên mục.`,
+        url: 'https://marketing2student.com/ai-tools',
+        inLanguage: isEn ? 'en' : 'vi',
+      },
+    ],
+    [isEn]
+  );
+
   useSEO({
     title: isEn
       ? 'AI Tools Hub for Students, Academic Research & Creators — Marketing2Student'
@@ -70,6 +88,7 @@ export const AiToolsCatalogPage: React.FC = () => {
       : `Khám phá ${aiTools.length}+ công cụ Trí tuệ Nhân tạo (LLM, AI Nghiên cứu khoa học, Tạo ảnh/Video/Nhạc, Làm Slide, Vibe Coding & AI Agents) đã thẩm định EEAT kèm ưu đãi .edu.vn.`,
     canonicalUrl: 'https://marketing2student.com/ai-tools',
     keywords: ['ai tools hub', 'free AI tools for students', 'academic research AI', 'ChatGPT', 'Claude', 'NotebookLM', 'Vibe Coding', 'marketing2student'],
+    jsonLdSchemas: aiHubJsonLd,
   });
 
   const filteredTools = useMemo(() => {

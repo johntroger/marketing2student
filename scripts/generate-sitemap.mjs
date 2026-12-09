@@ -20,6 +20,24 @@ function extractTopLevelToolSlugs(dirPath) {
   return slugs;
 }
 
+// Map each top-level tool slug to its verifiedAt date (YYYY-MM-DD) for accurate <lastmod>.
+function extractToolVerifiedDates(dirPath) {
+  const dates = new Map();
+  if (!fs.existsSync(dirPath)) return dates;
+  for (const file of fs.readdirSync(dirPath)) {
+    if (!file.endsWith('.ts')) continue;
+    const content = fs.readFileSync(path.join(dirPath, file), 'utf8');
+    const slugMatches = [...content.matchAll(/^ {4}slug:\s*'([^']+)'/gm)];
+    slugMatches.forEach((m, i) => {
+      const end = i + 1 < slugMatches.length ? slugMatches[i + 1].index : content.length;
+      const block = content.slice(m.index, end);
+      const v = block.match(/^ {4}verifiedAt:\s*'(\d{4}-\d{2}-\d{2})'/m);
+      if (v && !dates.has(m[1])) dates.set(m[1], v[1]);
+    });
+  }
+  return dates;
+}
+
 function isDraftOrArchived(blockText) {
   return /["']?publicationStatus["']?\s*:\s*["'](draft|archived)["']/i.test(blockText);
 }
@@ -143,6 +161,10 @@ Sitemap: ${BASE_URL}/sitemap.xml
   const categorySlugs = extractCategorySlugs();
   const martechToolSlugs = extractTopLevelToolSlugs(path.resolve('src/data/tools'));
   const aiToolSlugs = extractTopLevelToolSlugs(path.resolve('src/data/ai-tools'));
+  const toolVerifiedDates = new Map([
+    ...extractToolVerifiedDates(path.resolve('src/data/tools')),
+    ...extractToolVerifiedDates(path.resolve('src/data/ai-tools')),
+  ]);
   const caseStudySlugs = extractTopLevelToolSlugs(path.resolve('src/data/case-studies'));
   const bookSlugs = extractMarketingBookSlugs();
 
@@ -185,6 +207,7 @@ Sitemap: ${BASE_URL}/sitemap.xml
       loc: `${BASE_URL}/cong-cu/${slug}`,
       priority: '0.8',
       changefreq: 'weekly',
+      lastmod: toolVerifiedDates.get(slug),
     });
   }
 
@@ -193,6 +216,7 @@ Sitemap: ${BASE_URL}/sitemap.xml
       loc: `${BASE_URL}/ai-tools/${slug}`,
       priority: '0.8',
       changefreq: 'weekly',
+      lastmod: toolVerifiedDates.get(slug),
     });
   }
 
@@ -224,7 +248,7 @@ Sitemap: ${BASE_URL}/sitemap.xml
     .map(
       (u) => `  <url>
     <loc>${u.loc}</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${u.lastmod || TODAY}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`
