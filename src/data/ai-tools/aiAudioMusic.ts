@@ -422,5 +422,46 @@ export const aiAudioMusicTools: MarketingTool[] = [
     limitations: 'Tải file xuống máy yêu cầu gói thuê bao.',
     studentTip: 'Dùng trình xem trước kèm video trên SOUNDRAW để luyện cảm nhận nhịp điệu âm nhạc (Pacing) khi biên tập TVC.',
     verifiedAt: '2026-11-24'
+  },
+  {
+    id: 588,
+    slug: 'otter-ai',
+    name: 'Otter.ai',
+    tagline: 'Trợ lý AI ghi chép cuộc họp: tự vào Zoom, Meet, Teams để ghi âm, chép lời, tóm tắt và giao việc',
+    excerpt: 'Otter tự tham gia cuộc họp trực tuyến, chép lời theo thời gian thực có phân biệt người nói, tóm tắt ý chính, liệt kê việc cần làm và cho phép hỏi đáp lại nội dung cuộc họp bằng AI.',
+    category: 'AI Giọng nói, Âm nhạc & Họp trực tuyến',
+    categorySlug: 'ai-audio-music',
+    pricing: 'Freemium',
+    pricingDetail: 'Gói Basic miễn phí: 300 phút chép lời/tháng, tối đa 30 phút mỗi cuộc họp, 3 lần nhập file trong suốt vòng đời tài khoản. Pro $16,99/tháng (hoặc ~$8,33/tháng trả năm, 1.200 phút, 90 phút/cuộc họp).',
+    level: 'Cơ bản',
+    officialUrl: 'https://otter.ai/',
+    tags: ['Meeting Notes', 'Transcription', 'Zoom & Google Meet', 'AI Summary'],
+    whatIsIt: 'Otter.ai là trợ lý ghi chép cuộc họp bằng AI, có bot tự tham gia Zoom, Google Meet và Microsoft Teams để chép lời theo thời gian thực, phân biệt người nói, tự tạo bản tóm tắt, danh sách việc cần làm và cho phép hỏi đáp (Otter Chat) trên toàn bộ kho cuộc họp đã ghi.',
+    bestFor: 'Sinh viên họp nhóm làm đồ án trực tuyến, phỏng vấn chuyên gia cho nghiên cứu định tính (bằng tiếng Anh), Marketer họp khách hàng cần biên bản nhanh.',
+    platforms: 'Web Browser, iOS & Android App, tích hợp Zoom, Google Meet, Microsoft Teams',
+    vietnameseSupport: 'Chép lời mạnh nhất với tiếng Anh; tiếng Việt chưa được Otter liệt kê là ngôn ngữ hỗ trợ, nên với cuộc họp tiếng Việt hãy dùng TurboScribe hoặc tl;dv.',
+    studentPerk: 'Gói Basic miễn phí 300 phút mỗi tháng, đủ cho các buổi họp nhóm ngắn hoặc phỏng vấn tiếng Anh dưới 30 phút.',
+    useCases: [
+      'Ghi biên bản buổi họp nhóm đồ án trên Google Meet và tự gửi danh sách việc cần làm cho từng thành viên.',
+      'Chép lời phỏng vấn chuyên gia nước ngoài để làm dữ liệu nghiên cứu định tính.',
+      'Hỏi lại AI "Tuần trước khách hàng yêu cầu điều chỉnh gì về ngân sách?" thay vì nghe lại cả bản ghi.'
+    ],
+    quickSteps: [
+      'Đăng ký otter.ai và kết nối Google Calendar hoặc Outlook.',
+      'Bật để Otter tự tham gia các cuộc họp có link Zoom/Meet/Teams.',
+      'Sau buổi họp, xem bản tóm tắt, danh sách việc và chỉnh sửa bản chép lời.',
+      'Chia sẻ link ghi chú cho cả nhóm hoặc xuất file.'
+    ],
+    pros: [
+      'Bot tự vào họp, không cần nhớ bấm ghi âm.',
+      'Hỏi đáp AI trên toàn bộ kho cuộc họp rất tiện để tra lại quyết định.'
+    ],
+    limitations: 'Gói miễn phí giới hạn 30 phút mỗi cuộc họp và chỉ 3 lần nhập file trọn đời; tiếng Việt chưa được hỗ trợ chính thức. Luôn xin phép người tham gia trước khi ghi âm.',
+    studentTip: 'Trước khi ghi âm phỏng vấn cho nghiên cứu, hãy xin sự đồng ý (informed consent) của người được phỏng vấn và ghi rõ trong phần phương pháp nghiên cứu. Đó là yêu cầu đạo đức nghiên cứu bắt buộc.',
+    alternatives: [
+      { name: 'Fireflies.ai', slug: 'fireflies-ai', comparison: 'Fireflies hỗ trợ nhiều ngôn ngữ hơn, có cả tiếng Việt; Otter mạnh ở chép lời tiếng Anh thời gian thực.' },
+      { name: 'tl;dv', slug: 'tldv-meeting', comparison: 'tl;dv có gói miễn phí ghi họp không giới hạn số cuộc và hỗ trợ tiếng Việt; Otter có hỏi đáp AI trên kho cuộc họp tốt hơn.' }
+    ],
+    verifiedAt: '2026-12-09'
   }
 ];

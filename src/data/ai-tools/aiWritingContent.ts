@@ -602,5 +602,128 @@ export const aiWritingContentTools: MarketingTool[] = [
     limitations: 'Giới hạn 5.000 từ/tháng ở gói Free.',
     studentTip: 'Dành 5.000 từ miễn phí hàng tháng trên Trinka để chuốt thật kỹ phần **Abstract** và **Conclusion** của bài nghiên cứu tiếng Anh.',
     verifiedAt: '2026-11-24'
+  },
+  {
+    id: 576,
+    slug: 'predis-ai',
+    name: 'Predis.ai',
+    tagline: 'Tạo bài đăng mạng xã hội, Carousel, Reels và quảng cáo từ một dòng mô tả, kèm lên lịch đăng tự động',
+    excerpt: 'Nhập mô tả sản phẩm hoặc link website, Predis.ai viết caption, chọn hashtag, thiết kế ảnh/carousel/video ngắn theo màu thương hiệu và xếp lịch đăng lên Facebook, Instagram, TikTok, LinkedIn.',
+    category: 'AI Viết lách, Biên tập & Dịch thuật',
+    categorySlug: 'ai-writing-content',
+    pricing: 'Dùng thử / Trả phí',
+    pricingDetail: 'Không có gói miễn phí vĩnh viễn; dùng thử 3 ngày nhưng cần nhập thẻ và sẽ bị trừ tiền khi hết hạn nếu không hủy. Gói Core $19/tháng (trả năm, 1.300 credits), Rise $40/tháng (trả năm, có tự động đăng bài).',
+    level: 'Cơ bản',
+    officialUrl: 'https://predis.ai/',
+    tags: ['Social Media Content', 'Carousel', 'Ad Creative', 'Scheduling'],
+    whatIsIt: 'Predis.ai là nền tảng AI tạo nội dung mạng xã hội trọn gói: từ một câu mô tả, công cụ sinh caption, hashtag, ảnh đơn, carousel nhiều trang, video ngắn và mẫu quảng cáo theo bộ nhận diện thương hiệu, rồi lên lịch đăng trực tiếp lên các nền tảng.',
+    bestFor: 'Sinh viên quản lý fanpage CLB, dự án khởi nghiệp hoặc làm bài tập "xây kênh social 30 ngày"; chủ shop nhỏ cần lượng nội dung đều đặn mà không có designer.',
+    platforms: 'Web Browser, iOS & Android App',
+    vietnameseSupport: 'Hỗ trợ tạo caption và chữ trên thiết kế bằng tiếng Việt; nên rà lại dấu và cách xuống dòng trên carousel trước khi đăng.',
+    studentPerk: 'Tận dụng 3 ngày dùng thử để tạo trọn một lịch nội dung tháng cho đồ án rồi xuất ảnh về máy; nhớ hủy trước khi hết hạn nếu không muốn bị tính phí.',
+    useCases: [
+      'Tạo carousel 7 trang "5 sai lầm khi chạy quảng cáo Facebook" cho fanpage CLB Marketing.',
+      'Sinh 10 mẫu quảng cáo khác nhau cho một sản phẩm để làm bài tập A/B testing.',
+      'Lên lịch đăng 30 bài trong tháng cho kênh Instagram của dự án khởi nghiệp.'
+    ],
+    quickSteps: [
+      'Đăng ký tại predis.ai, khai báo logo, màu và font thương hiệu.',
+      'Nhập mô tả nội dung hoặc dán link sản phẩm, chọn định dạng (ảnh, carousel, video).',
+      'Chỉnh chữ và hình trên trình chỉnh sửa, đổi mẫu nếu chưa ưng.',
+      'Kết nối tài khoản mạng xã hội và xếp lịch đăng.'
+    ],
+    pros: [
+      'Một công cụ làm được cả viết, thiết kế và lên lịch.',
+      'Phân tích bài đăng của đối thủ để gợi ý ý tưởng nội dung.'
+    ],
+    limitations: 'Không có gói miễn phí lâu dài; thiết kế tự động đôi khi rập khuôn nên cần chỉnh thêm để giữ bản sắc thương hiệu.',
+    studentTip: 'Dùng Predis.ai cho khâu sản xuất số lượng, nhưng tự viết phần "big idea" và thông điệp chính của chiến dịch. Đó là phần giảng viên và nhà tuyển dụng muốn thấy tư duy của bạn.',
+    alternatives: [
+      { name: 'Canva', slug: 'canva', comparison: 'Canva miễn phí và linh hoạt hơn về thiết kế; Predis.ai tự động hóa nhiều hơn ở khâu viết caption và lên lịch.' },
+      { name: 'Google Pomelli', slug: 'google-pomelli', comparison: 'Pomelli của Google Labs miễn phí và tạo nội dung theo "DNA thương hiệu" từ website; Predis.ai có thêm lịch đăng và phân tích đối thủ.' }
+    ],
+    verifiedAt: '2026-12-09'
+  },
+  {
+    id: 577,
+    slug: 'taplio',
+    name: 'Taplio',
+    tagline: 'Trợ lý AI xây thương hiệu cá nhân trên LinkedIn: viết bài, lên lịch, phân tích và tìm khách hàng',
+    excerpt: 'Taplio gợi ý ý tưởng từ hàng triệu bài LinkedIn viral, viết bài theo giọng văn của bạn, lên lịch đăng và đo lường tăng trưởng hồ sơ, phù hợp cho người làm B2B và sinh viên chuẩn bị đi làm.',
+    category: 'AI Viết lách, Biên tập & Dịch thuật',
+    categorySlug: 'ai-writing-content',
+    pricing: 'Dùng thử / Trả phí',
+    pricingDetail: 'Dùng thử 7 ngày đầy đủ tính năng Pro; không có gói miễn phí vĩnh viễn nhưng có nhiều công cụ LinkedIn miễn phí trên web. Starter $39/tháng (không có AI viết bài), Growth $69/tháng ($49 trả năm, có AI), Pro $199/tháng.',
+    level: 'Trung bình',
+    officialUrl: 'https://taplio.com/',
+    tags: ['LinkedIn', 'Personal Branding', 'B2B Marketing', 'Content Scheduling'],
+    whatIsIt: 'Taplio là công cụ AI chuyên cho LinkedIn, kết hợp kho bài viết hiệu quả cao làm nguồn cảm hứng, trình viết bài có AI học giọng văn của bạn, lịch đăng bài, thống kê tăng trưởng và các tính năng tìm kiếm khách hàng tiềm năng (lead) trên LinkedIn.',
+    bestFor: 'Sinh viên năm cuối muốn xây hồ sơ LinkedIn chuyên nghiệp trước khi ứng tuyển, Marketer B2B và người làm nghề tự do cần thương hiệu cá nhân. Chưa cần nếu bạn chỉ đăng bài vài lần mỗi tháng.',
+    platforms: 'Web Browser, Chrome Extension',
+    vietnameseSupport: 'AI viết được bài tiếng Việt; tuy nhiên kho bài viral để tham khảo chủ yếu là tiếng Anh.',
+    studentPerk: 'Các công cụ miễn phí trên web của Taplio (tạo bài, tạo carousel, xem trước định dạng) dùng được không cần đăng ký gói; 7 ngày dùng thử đủ để lên kế hoạch nội dung cả tháng.',
+    useCases: [
+      'Viết chuỗi 4 bài chia sẻ bài học từ kỳ thực tập Marketing để thu hút nhà tuyển dụng.',
+      'Biến một bài tiểu luận thành carousel PDF đăng LinkedIn.',
+      'Theo dõi bài nào tăng lượt xem hồ sơ nhiều nhất để điều chỉnh chủ đề.'
+    ],
+    quickSteps: [
+      'Đăng ký Taplio và kết nối tài khoản LinkedIn.',
+      'Xem mục ý tưởng (Inspiration) để chọn chủ đề phù hợp ngành của bạn.',
+      'Dùng AI viết bản nháp, chỉnh lại bằng trải nghiệm thật của bản thân.',
+      'Xếp lịch đăng vào khung giờ gợi ý và theo dõi thống kê sau một tuần.'
+    ],
+    pros: [
+      'Tập trung sâu vào LinkedIn nên định dạng bài, hook mở đầu và carousel rất chuẩn.',
+      'Thống kê tăng trưởng hồ sơ rõ ràng hơn LinkedIn gốc.'
+    ],
+    limitations: 'Giá cao so với túi tiền sinh viên; gói rẻ nhất không có AI viết bài. Lạm dụng bài AI dễ khiến hồ sơ thiếu chân thực.',
+    studentTip: 'Dùng thử 7 ngày để học cấu trúc các bài LinkedIn hiệu quả (hook, câu chuyện, bài học, lời kêu gọi), sau đó tự viết theo công thức đó. Kỹ năng còn ở lại dù bạn không trả phí.',
+    alternatives: [
+      { name: 'Buffer', slug: 'metric-vn-or-buffer', comparison: 'Buffer lên lịch đa kênh và có gói miễn phí; Taplio chỉ cho LinkedIn nhưng sâu hơn về ý tưởng và viết bài.' },
+      { name: 'Grammarly', slug: 'grammarly', comparison: 'Grammarly sửa tiếng Anh cho bài đăng; Taplio giúp chọn chủ đề, viết và đo hiệu quả.' }
+    ],
+    verifiedAt: '2026-12-09'
+  },
+  {
+    id: 578,
+    slug: 'hypotenuse-ai',
+    name: 'Hypotenuse AI',
+    tagline: 'AI viết mô tả sản phẩm hàng loạt và bài blog chuẩn SEO cho thương mại điện tử',
+    excerpt: 'Tải lên file danh sách sản phẩm, Hypotenuse AI viết mô tả, tiêu đề, meta description cho hàng trăm mã hàng cùng lúc theo giọng văn thương hiệu; có thêm trình viết blog SEO có nguồn.',
+    category: 'AI Viết lách, Biên tập & Dịch thuật',
+    categorySlug: 'ai-writing-content',
+    pricing: 'Dùng thử / Trả phí',
+    pricingDetail: 'Có dùng thử 7 ngày theo các trang tổng hợp (chưa xác minh trên trang chính thức). Gói Entry $29/tháng ($19 trả năm, 50.000 từ), Essential $87/tháng; gói E-commerce báo giá riêng.',
+    level: 'Trung bình',
+    officialUrl: 'https://www.hypotenuse.ai/',
+    tags: ['E-commerce Copywriting', 'Product Descriptions', 'SEO Blog', 'Bulk Content'],
+    whatIsIt: 'Hypotenuse AI là nền tảng tạo nội dung bằng AI dành cho thương mại điện tử, nổi bật với khả năng viết mô tả sản phẩm hàng loạt từ file dữ liệu, làm giàu thuộc tính sản phẩm và viết bài blog SEO dài có nghiên cứu nguồn; tích hợp Shopify, WordPress, Webflow.',
+    bestFor: 'Sinh viên chuyên ngành Thương mại điện tử làm đồ án vận hành shop, nhân viên content e-commerce phải viết mô tả cho hàng trăm sản phẩm trên website hoặc sàn.',
+    platforms: 'Web Browser, tích hợp Shopify, WordPress, Webflow',
+    vietnameseSupport: 'Hỗ trợ viết nhiều ngôn ngữ trong đó có tiếng Việt; nên kiểm tra lại thuật ngữ ngành hàng và cách xưng hô phù hợp khách Việt.',
+    studentPerk: 'Dùng thử để tạo bộ mô tả mẫu cho 20–30 sản phẩm của đồ án, so sánh hiệu quả với bản tự viết.',
+    useCases: [
+      'Viết mô tả cho 100 mã sản phẩm thời trang từ file CSV gồm tên, chất liệu, màu sắc.',
+      'Tạo tiêu đề và meta description chuẩn SEO cho toàn bộ trang danh mục website.',
+      'Viết bài blog "Cách chọn kem chống nắng cho da dầu" có cấu trúc heading chuẩn SEO.'
+    ],
+    quickSteps: [
+      'Đăng ký tài khoản và thiết lập giọng văn thương hiệu (brand voice).',
+      'Tải file CSV sản phẩm hoặc kết nối cửa hàng Shopify.',
+      'Chọn mẫu đầu ra (mô tả ngắn, mô tả dài, gạch đầu dòng lợi ích) và chạy hàng loạt.',
+      'Duyệt, sửa rồi xuất file hoặc đồng bộ ngược lên cửa hàng.'
+    ],
+    pros: [
+      'Xử lý hàng loạt nhanh, tiết kiệm nhiều giờ viết lặp lại.',
+      'Giữ giọng văn thương hiệu nhất quán trên toàn bộ danh mục.'
+    ],
+    limitations: 'Không có gói miễn phí lâu dài; các gói E-commerce chuyên sâu phải liên hệ báo giá. Nội dung hàng loạt vẫn cần người duyệt để tránh sai thông số sản phẩm.',
+    studentTip: 'Mô tả sản phẩm tốt bán lợi ích chứ không liệt kê thông số. Hãy đưa cho AI cả insight khách hàng ("da dầu sợ bết dính") thay vì chỉ thông số, kết quả sẽ thuyết phục hơn hẳn.',
+    alternatives: [
+      { name: 'Jasper AI', slug: 'jasper-ai', comparison: 'Jasper đa năng cho mọi loại nội dung marketing; Hypotenuse chuyên sâu hơn cho mô tả sản phẩm hàng loạt.' },
+      { name: 'KoalaWriter', slug: 'koalawriter', comparison: 'KoalaWriter mạnh về bài blog SEO dài; Hypotenuse mạnh hơn ở nội dung danh mục sản phẩm.' }
+    ],
+    verifiedAt: '2026-12-09'
   }
 ];

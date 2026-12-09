@@ -1511,5 +1511,95 @@ export const aiResearchAcademicTools: MarketingTool[] = [
       { name: 'Litmaps', slug: 'litmaps', comparison: 'Litmaps phù hợp vẽ sơ đồ kết nối chi tiết cho nhóm nhỏ 15–30 bài báo hạt nhân, còn VOSviewer chuyên trị bức tranh vĩ mô 500–5.000 bài báo.' }
     ],
     verifiedAt: '2026-11-25'
+  },
+  {
+    id: 574,
+    slug: 'google-scholar-labs',
+    name: 'Google Scholar Labs',
+    tagline: 'Tìm bài báo khoa học bằng câu hỏi nghiên cứu tự nhiên, có AI giải thích vì sao mỗi bài phù hợp',
+    excerpt: 'Tính năng AI thử nghiệm của Google Scholar (ra mắt 11/2025): gõ cả câu hỏi nghiên cứu dài, AI phân tích các khía cạnh, quét kho Scholar và ghi chú ngắn cho từng bài vì sao liên quan.',
+    category: 'AI Nghiên cứu Khoa học & Học tập',
+    categorySlug: 'ai-research-academic',
+    pricing: 'Miễn phí 100%',
+    pricingDetail: 'Miễn phí, cần đăng nhập tài khoản Google. Đang mở dần cho người dùng (nút "Scholar Labs" chỉ hiện khi tài khoản đã được cấp quyền) và có giới hạn lượt dùng mỗi ngày.',
+    level: 'Cơ bản',
+    officialUrl: 'https://scholar.google.com/',
+    featured: true,
+    tags: ['Google Scholar', 'AI Literature Search', 'Research Question', 'Free'],
+    whatIsIt: 'Google Scholar Labs là chế độ tìm kiếm có AI của Google Scholar. Thay vì khớp từ khóa, công cụ đọc câu hỏi nghiên cứu của bạn, tách thành các khía cạnh (biến số, bối cảnh, phương pháp), tìm trên kho Scholar rồi trả về danh sách bài báo kèm câu tóm tắt và các gạch đầu dòng giải thích bài đó trả lời phần nào của câu hỏi.',
+    bestFor: 'Sinh viên làm khóa luận, NCKH và học viên cao học đã quen Google Scholar, muốn tìm tài liệu nhanh hơn mà vẫn ở trong kho học thuật quen thuộc, có link PDF và trích dẫn chuẩn.',
+    platforms: 'Web Browser (scholar.google.com)',
+    vietnameseSupport: 'Nên đặt câu hỏi bằng tiếng Anh vì phần lớn kho bài báo là tiếng Anh; Google chưa công bố danh sách ngôn ngữ hỗ trợ chính thức.',
+    studentPerk: 'Miễn phí hoàn toàn và giữ nguyên các tiện ích quen thuộc của Google Scholar: lưu vào thư viện, trích dẫn APA, liên kết bản PDF.',
+    useCases: [
+      'Gõ câu hỏi "How does influencer credibility affect purchase intention of Gen Z on TikTok?" để có danh sách bài báo kèm giải thích độ liên quan.',
+      'Rà soát nhanh xem một tổ hợp biến số trong mô hình nghiên cứu đã có công trình nào kiểm định chưa.',
+      'Bổ sung nguồn cho phần tổng quan tài liệu sau khi đã có vài bài báo hạt nhân.'
+    ],
+    quickSteps: [
+      'Đăng nhập tài khoản Google rồi vào scholar.google.com.',
+      'Nếu tài khoản đã có quyền, bấm "Scholar Labs" ở trang chủ Scholar.',
+      'Gõ câu hỏi nghiên cứu đầy đủ bằng tiếng Anh, nêu rõ biến số và bối cảnh.',
+      'Đọc ghi chú AI của từng bài, bấm lưu bài phù hợp vào Thư viện của tôi và xuất trích dẫn.'
+    ],
+    samplePromptOrTask: 'What empirical studies examine the effect of short-video live commerce on impulse buying in Southeast Asian markets, and which theoretical frameworks (e.g., S-O-R, flow theory) do they use?',
+    pros: [
+      'Dựa trên kho Google Scholar rộng nhất hiện nay, không bịa tên bài báo vì mỗi kết quả là một bài có thật.',
+      'Ghi chú giải thích độ liên quan giúp lọc bài nhanh hơn đọc từng abstract.'
+    ],
+    limitations: 'Chưa mở cho mọi tài khoản và có giới hạn lượt dùng mỗi ngày; chưa có tính năng tổng hợp thành bài tổng quan như các công cụ chuyên dụng (Elicit, Undermind). Quyền truy cập toàn văn vẫn phụ thuộc nhà xuất bản.',
+    studentTip: 'Nếu chưa thấy nút Scholar Labs, hãy tiếp tục dùng Google Scholar thường kết hợp Ai2 Asta (miễn phí). Khi đã có quyền, dùng Scholar Labs cho bước tìm rộng, rồi đưa các bài tốt nhất sang Litmaps hoặc ResearchRabbit để mở rộng mạng trích dẫn.',
+    alternatives: [
+      { name: 'Ai2 Asta', slug: 'ai2-asta', comparison: 'Asta mở cho mọi người và có tổng hợp báo cáo kèm trích dẫn; Scholar Labs có kho bài báo rộng hơn nhưng đang mở dần.' },
+      { name: 'Consensus', slug: 'consensus-ai', comparison: 'Consensus tổng hợp mức độ đồng thuận của các nghiên cứu; Scholar Labs tập trung vào tìm và giải thích từng bài.' }
+    ],
+    faqs: [
+      {
+        q: 'Vì sao tôi không thấy nút Scholar Labs?',
+        a: 'Google đang mở Scholar Labs dần cho người dùng đã đăng nhập. Nút chỉ hiện khi tài khoản được cấp quyền; hãy thử lại sau hoặc dùng tài khoản Google khác.'
+      }
+    ],
+    verifiedAt: '2026-12-09'
+  },
+  {
+    id: 575,
+    slug: 'stanford-storm',
+    name: 'STORM & Co-STORM (Stanford)',
+    tagline: 'AI của Đại học Stanford viết bài tổng quan kiểu Wikipedia có trích dẫn từ một chủ đề bất kỳ',
+    excerpt: 'Nhập một chủ đề, STORM mô phỏng nhiều góc nhìn chuyên gia đặt câu hỏi, tìm kiếm trên web, lập dàn ý rồi viết bài tổng quan dài có chú thích nguồn; Co-STORM cho bạn cùng tham gia thảo luận.',
+    category: 'AI Nghiên cứu Khoa học & Học tập',
+    categorySlug: 'ai-research-academic',
+    pricing: 'Mã nguồn mở',
+    pricingDetail: 'Bản demo nghiên cứu tại storm.genie.stanford.edu là bản xem trước nghiên cứu (README không công bố phí); thư viện mã nguồn mở knowledge-storm cài qua pip, cần tự cung cấp API key mô hình ngôn ngữ và công cụ tìm kiếm.',
+    level: 'Trung bình',
+    officialUrl: 'https://storm.genie.stanford.edu/',
+    tags: ['Stanford OVAL', 'Open Source', 'Topic Overview', 'Mind Map'],
+    whatIsIt: 'STORM (Synthesis of Topic Outlines through Retrieval and Multi-perspective Question Asking) là hệ thống AI do nhóm Stanford OVAL phát triển và công bố tại hội nghị NAACL 2024. Hệ thống tự đặt câu hỏi từ nhiều góc nhìn, truy xuất nguồn web, dựng dàn ý và viết bài dài kiểu Wikipedia có trích dẫn. Phiên bản Co-STORM (EMNLP 2024) cho người dùng cùng thảo luận với các "chuyên gia AI" và tạo sơ đồ tư duy động.',
+    bestFor: 'Sinh viên bắt đầu tìm hiểu một chủ đề hoàn toàn mới (VD: Marketing trong Metaverse, Kinh tế Creator) cần một bản đồ kiến thức tổng quan có nguồn trước khi đi sâu vào bài báo khoa học.',
+    platforms: 'Web Browser (bản demo), Python Library (GitHub: stanford-oval/storm)',
+    vietnameseSupport: 'Hoạt động tốt nhất với chủ đề và câu hỏi bằng tiếng Anh; bài viết đầu ra bằng tiếng Anh.',
+    studentPerk: 'Dùng thử miễn phí trên bản demo của Stanford; sinh viên CNTT có thể tự cài mã nguồn mở để tùy biến cho dự án.',
+    useCases: [
+      'Tạo bài tổng quan 3.000 từ có trích dẫn về "Retail Media Networks" để nắm nhanh khái niệm, lịch sử và các tranh luận chính.',
+      'Dùng Co-STORM để vừa đọc vừa đặt câu hỏi, xem sơ đồ tư duy các nhánh kiến thức của chủ đề.',
+      'Lấy danh sách nguồn ở cuối bài làm điểm xuất phát tìm tài liệu sâu hơn.'
+    ],
+    quickSteps: [
+      'Truy cập storm.genie.stanford.edu (có thể cần đăng nhập để lưu bài).',
+      'Chọn STORM (tự viết bài) hoặc Co-STORM (cùng thảo luận).',
+      'Nhập chủ đề bằng tiếng Anh, rõ phạm vi (VD: "Retail media networks in Southeast Asia").',
+      'Đọc bài kết quả, mở từng chú thích để kiểm tra nguồn gốc.'
+    ],
+    pros: [
+      'Bài viết có cấu trúc rõ ràng và chú thích nguồn cho từng đoạn.',
+      'Mã nguồn mở, minh bạch phương pháp, được công bố tại hội nghị khoa học uy tín.'
+    ],
+    limitations: 'Chính nhóm phát triển lưu ý bài viết chưa đạt chuẩn xuất bản; nguồn chủ yếu là web phổ thông chứ không phải bài báo học thuật. Bản demo là dự án nghiên cứu nên tốc độ và tính sẵn sàng không được cam kết.',
+    studentTip: 'Đừng trích dẫn bài của STORM trong khóa luận. Hãy dùng nó như "Wikipedia cá nhân" để hiểu chủ đề, rồi đi tìm các nguồn gốc học thuật trong danh sách tham khảo.',
+    alternatives: [
+      { name: 'Google NotebookLM', slug: 'notebooklm', comparison: 'NotebookLM tóm tắt tài liệu bạn tải lên; STORM tự đi tìm nguồn trên web để viết bài tổng quan.' },
+      { name: 'Perplexity AI', slug: 'perplexity-ai', comparison: 'Perplexity trả lời nhanh từng câu hỏi; STORM viết một bài tổng quan dài, có dàn ý nhiều cấp.' }
+    ],
+    verifiedAt: '2026-12-09'
   }
 ];

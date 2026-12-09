@@ -512,5 +512,169 @@ export const aiVideoAvatarTools: MarketingTool[] = [
     limitations: 'Số lượt miễn phí chỉ đủ dùng cho 1–2 sản phẩm trọng tâm.',
     studentTip: 'Khi bảo vệ đồ án E-commerce, chiếu 1 clip ngắn do Product Avatar cầm chính sản phẩm của nhóm review sẽ làm hội đồng vô cùng ấn tượng!',
     verifiedAt: '2026-11-24'
+  },
+  {
+    id: 584,
+    slug: 'higgsfield-ai',
+    name: 'Higgsfield AI',
+    tagline: 'Studio video AI đa mô hình với các chuyển động máy quay điện ảnh làm sẵn cho quảng cáo và mạng xã hội',
+    excerpt: 'Higgsfield gom các mô hình video hàng đầu (Kling, Veo, Seedance...) vào một tài khoản credits, kèm thư viện hiệu ứng máy quay điện ảnh và công cụ tạo ảnh Soul để làm clip quảng cáo ấn tượng.',
+    category: 'AI Tạo Video, Avatar & Cắt Clip',
+    categorySlug: 'ai-video-avatar',
+    pricing: 'Freemium',
+    pricingDetail: 'Gói Free không có credits tháng, chỉ dùng một số mô hình, có thủy vân và không dùng thương mại. Starter $19/tháng (270 credits), Plus $59/tháng (1.200 credits; $47 trả năm). Credits không cộng dồn; clip 5 giây Kling 720p tốn khoảng 7,5 credits.',
+    level: 'Trung bình',
+    officialUrl: 'https://higgsfield.ai/',
+    tags: ['AI Video', 'Cinematic Camera', 'Multi-model', 'Ad Creative'],
+    whatIsIt: 'Higgsfield AI là nền tảng tạo video và ảnh bằng AI cho người làm nội dung, cho phép dùng nhiều mô hình video của bên thứ ba và mô hình riêng trên một số dư credits chung. Điểm khác biệt là thư viện chuyển động máy quay điện ảnh (dolly, crash zoom, orbit...) và các mẫu hiệu ứng làm sẵn giúp clip quảng cáo trông chuyên nghiệp mà không cần kỹ năng quay dựng.',
+    bestFor: 'Content Creator và Marketer làm clip quảng cáo, video viral ngắn cần hiệu ứng điện ảnh; sinh viên muốn so sánh chất lượng nhiều mô hình video trong một nơi.',
+    platforms: 'Web Browser',
+    vietnameseSupport: 'Câu lệnh nên viết bằng tiếng Anh để điều khiển chuyển động và phong cách chính xác hơn.',
+    studentPerk: 'Gói Free cho phép làm quen giao diện và hiệu ứng; nếu cần làm clip cho đồ án, gói Starter theo tháng có thể hủy sau khi xong việc.',
+    useCases: [
+      'Biến ảnh sản phẩm nước hoa thành clip 5 giây với hiệu ứng máy quay xoay vòng sang trọng.',
+      'Tạo nhiều phiên bản hook mở đầu cho video TikTok để thử nghiệm.',
+      'So sánh cùng một câu lệnh trên Kling, Veo và Seedance để chọn mô hình phù hợp ngân sách.'
+    ],
+    quickSteps: [
+      'Đăng ký tại higgsfield.ai và chọn công cụ tạo video.',
+      'Tải ảnh khởi đầu hoặc viết mô tả cảnh, chọn mô hình và hiệu ứng máy quay.',
+      'Chọn độ phân giải và thời lượng (chú ý mức credits hiển thị).',
+      'Tải clip về và dựng tiếp trong CapCut hoặc Premiere.'
+    ],
+    pros: [
+      'Hiệu ứng máy quay điện ảnh làm sẵn, rất hợp video quảng cáo ngắn.',
+      'Một tài khoản dùng được nhiều mô hình video mạnh.'
+    ],
+    limitations: 'Không có credits miễn phí hằng tháng; clip độ phân giải cao tốn credits nhanh (4K gấp khoảng 4 lần 720p). Bản miễn phí có thủy vân và không được dùng thương mại.',
+    studentTip: 'Thử ý tưởng ở 720p trước, chỉ xuất 1080p hoặc 4K cho bản cuối. Cách này có thể giúp bạn làm được gấp 3–4 lần số clip với cùng số credits.',
+    alternatives: [
+      { name: 'Kling AI', slug: 'kling-ai', comparison: 'Kling có credits miễn phí hằng ngày khi dùng trực tiếp; Higgsfield thêm hiệu ứng máy quay và nhiều mô hình khác trong một nơi.' },
+      { name: 'Runway', slug: 'runway-ml', comparison: 'Runway có bộ công cụ dựng và chỉnh sửa video chuyên sâu hơn; Higgsfield thiên về hiệu ứng làm sẵn cho clip mạng xã hội.' }
+    ],
+    verifiedAt: '2026-12-09'
+  },
+  {
+    id: 585,
+    slug: 'arcads-ai',
+    name: 'Arcads',
+    tagline: 'Tạo video quảng cáo kiểu UGC với diễn viên AI chỉ từ kịch bản, đa ngôn ngữ',
+    excerpt: 'Viết kịch bản quảng cáo, chọn diễn viên AI từ thư viện hàng trăm gương mặt, Arcads xuất video người thật nói chuyện tự nhiên như review của khách hàng để chạy quảng cáo TikTok, Meta.',
+    category: 'AI Tạo Video, Avatar & Cắt Clip',
+    categorySlug: 'ai-video-avatar',
+    pricing: 'Dùng thử / Trả phí',
+    pricingDetail: 'Không có gói miễn phí hay dùng thử công khai; bảng giá chỉ hiện sau khi đăng ký. Theo các trang đánh giá cuối 2026: Starter ~$110/tháng (10 video), Creator ~$220/tháng (20 video), Pro báo giá riêng. Mỗi lần sửa phải tạo lại cả video.',
+    level: 'Trung bình',
+    officialUrl: 'https://www.arcads.ai/',
+    tags: ['AI UGC', 'AI Actors', 'Performance Ads', 'Video Ads'],
+    whatIsIt: 'Arcads là nền tảng tạo video quảng cáo theo phong cách UGC (nội dung do người dùng tạo) bằng diễn viên AI. Người dùng nhập kịch bản, chọn diễn viên, bối cảnh và cảm xúc; hệ thống tạo video người nói khớp môi tự nhiên, hỗ trợ hơn 30 ngôn ngữ, giúp đội quảng cáo thử nghiệm nhiều kịch bản mà không cần thuê KOC quay thật.',
+    bestFor: 'Đội Performance Marketing và thương hiệu D2C cần thử hàng chục kịch bản quảng cáo video; sinh viên nghiên cứu xu hướng "AI UGC" và tác động đến niềm tin người tiêu dùng.',
+    platforms: 'Web Browser',
+    vietnameseSupport: 'Hỗ trợ hơn 30 ngôn ngữ cho lồng tiếng; danh sách chính thức chưa được xác minh có tiếng Việt, nên thử trước khi dùng cho chiến dịch tại Việt Nam.',
+    studentPerk: 'Không có ưu đãi sinh viên; phù hợp để nghiên cứu như một tình huống (case) về xu hướng quảng cáo AI hơn là công cụ dùng hằng ngày.',
+    useCases: [
+      'Thử 10 cách mở đầu (hook) khác nhau cho cùng một sản phẩm để tìm kịch bản có tỷ lệ xem cao nhất.',
+      'Bản địa hóa một video quảng cáo sang nhiều ngôn ngữ cho các thị trường khác nhau.',
+      'Làm đề tài nghiên cứu: người xem có nhận ra và còn tin quảng cáo dùng diễn viên AI không?'
+    ],
+    quickSteps: [
+      'Đăng ký tài khoản và chọn gói phù hợp.',
+      'Viết kịch bản ngắn 15–30 giây theo cấu trúc Hook – Vấn đề – Giải pháp – Kêu gọi.',
+      'Chọn diễn viên AI, bối cảnh và ngôn ngữ.',
+      'Xuất video và đưa vào trình quản lý quảng cáo để thử nghiệm.'
+    ],
+    pros: [
+      'Thử nghiệm nhiều kịch bản UGC rất nhanh mà không cần quay thật.',
+      'Thư viện diễn viên đa dạng, hỗ trợ nhiều ngôn ngữ.'
+    ],
+    limitations: 'Chi phí cao, không có bản dùng thử; sửa một chữ cũng phải tạo lại video. Quảng cáo dùng diễn viên AI có rủi ro về minh bạch: nhiều nền tảng yêu cầu gắn nhãn nội dung AI, và giả làm khách hàng thật có thể vi phạm quy định quảng cáo.',
+    studentTip: 'Khi phân tích xu hướng AI UGC, hãy bàn cả mặt đạo đức: quảng cáo dùng diễn viên AI cần gắn nhãn rõ ràng và không được giả làm lời chứng thực của khách hàng thật.',
+    alternatives: [
+      { name: 'Creatify AI', slug: 'creatify-ai', comparison: 'Creatify có gói miễn phí và tạo video quảng cáo từ link sản phẩm; Arcads tập trung vào diễn viên AI chân thực kiểu UGC.' },
+      { name: 'HeyGen', slug: 'heygen', comparison: 'HeyGen đa năng hơn cho video đào tạo, thuyết trình; Arcads chuyên cho quảng cáo hiệu suất.' }
+    ],
+    verifiedAt: '2026-12-09'
+  },
+  {
+    id: 586,
+    slug: 'hedra-ai',
+    name: 'Hedra (Character-3)',
+    tagline: 'Biến một tấm ảnh và một đoạn âm thanh thành nhân vật biết nói, biểu cảm tự nhiên',
+    excerpt: 'Tải ảnh chân dung (người thật, nhân vật hoạt hình hay linh vật thương hiệu) cùng file giọng nói, mô hình Character-3 của Hedra tạo video nhân vật khớp môi, cử chỉ và cảm xúc sống động.',
+    category: 'AI Tạo Video, Avatar & Cắt Clip',
+    categorySlug: 'ai-video-avatar',
+    pricing: 'Freemium',
+    pricingDetail: 'Theo trang gói chính thức: Free 300 credits/tháng (chậm hơn, không dùng thương mại); Lite $10/tháng ($8 trả năm, 1.000 credits, có cộng dồn); Creator $30/tháng (4.000 credits). Character-3 tốn khoảng 3 credits/giây ở 540p. Một số trang đánh giá ghi số liệu khác, nên kiểm tra lại trước khi mua.',
+    level: 'Cơ bản',
+    officialUrl: 'https://www.hedra.com/',
+    tags: ['Talking Avatar', 'Lip Sync', 'Brand Mascot', 'Character Video'],
+    whatIsIt: 'Hedra là studio video AI nổi tiếng với mô hình Character-3, tạo video nhân vật biết nói từ một ảnh tĩnh và một đoạn âm thanh hoặc kịch bản. Mô hình xử lý đồng thời khẩu hình, nét mặt, cử chỉ đầu và cảm xúc, dùng được cho người thật, nhân vật hoạt hình, linh vật thương hiệu hay tranh vẽ.',
+    bestFor: 'Sinh viên làm video thuyết trình có nhân vật dẫn dắt, thương hiệu muốn linh vật (mascot) "biết nói" trên mạng xã hội, Content Creator làm video kể chuyện.',
+    platforms: 'Web Browser',
+    vietnameseSupport: 'Khớp môi theo file âm thanh nên dùng được giọng tiếng Việt (ghi âm thật hoặc tạo bằng Vbee, ElevenLabs).',
+    studentPerk: 'Gói Free có credits làm mới hằng tháng, đủ tạo vài clip ngắn cho bài thuyết trình hoặc bài tập sáng tạo nội dung.',
+    useCases: [
+      'Cho linh vật của dự án khởi nghiệp "lên tiếng" giới thiệu sản phẩm trong video 15 giây.',
+      'Tạo nhân vật lịch sử kể chuyện thương hiệu cho bài tập Storytelling.',
+      'Làm video hướng dẫn có nhân vật dẫn dắt thân thiện thay vì chỉ có chữ.'
+    ],
+    quickSteps: [
+      'Đăng ký tại hedra.com và chọn Character-3.',
+      'Tải ảnh chân dung rõ mặt, nhìn thẳng.',
+      'Tải file giọng nói hoặc nhập kịch bản để tạo giọng.',
+      'Mô tả cảm xúc, cử chỉ mong muốn rồi tạo video và tải về.'
+    ],
+    pros: [
+      'Biểu cảm tự nhiên, dùng được cho cả nhân vật hoạt hình và linh vật.',
+      'Có gói miễn phí hằng tháng và gói trả phí khởi điểm thấp.'
+    ],
+    limitations: 'Bản miễn phí xử lý chậm và không được dùng thương mại. Một số người dùng phản ánh về hỗ trợ khách hàng và thanh toán. Không dùng ảnh người khác khi chưa được đồng ý.',
+    studentTip: 'Ghi âm giọng thật của bạn bằng tiếng Việt rồi đưa vào Hedra sẽ tự nhiên hơn giọng AI. Chỉ dùng ảnh của chính bạn, nhân vật tự vẽ hoặc linh vật có quyền sử dụng.',
+    alternatives: [
+      { name: 'HeyGen', slug: 'heygen', comparison: 'HeyGen mạnh về avatar người thật chuyên nghiệp và dịch video; Hedra linh hoạt hơn với nhân vật hoạt hình, linh vật.' },
+      { name: 'D-ID', slug: 'd-id-studio', comparison: 'D-ID là công cụ ảnh nói lâu đời; Hedra Character-3 biểu cảm và cử chỉ sống động hơn.' }
+    ],
+    verifiedAt: '2026-12-09'
+  },
+  {
+    id: 587,
+    slug: 'submagic',
+    name: 'Submagic',
+    tagline: 'Tự động thêm phụ đề động, emoji, B-roll và hiệu ứng cho video ngắn TikTok, Reels, Shorts',
+    excerpt: 'Tải video nói chuyện lên, Submagic tạo phụ đề kiểu viral có chữ nổi bật, emoji, hiệu ứng zoom, chèn B-roll và cắt khoảng lặng chỉ trong vài phút, giúp tăng tỷ lệ xem hết video.',
+    category: 'AI Tạo Video, Avatar & Cắt Clip',
+    categorySlug: 'ai-video-avatar',
+    pricing: 'Dùng thử / Trả phí',
+    pricingDetail: 'Dùng thử 3 video có thủy vân, không cần thẻ; không có gói miễn phí lâu dài. Starter $19/tháng ($12 trả năm, 15 video tối đa 2 phút), Pro $39/tháng (40 video), Business $69/tháng.',
+    level: 'Cơ bản',
+    officialUrl: 'https://www.submagic.co/',
+    tags: ['AI Captions', 'Short-form Video', 'B-roll', 'TikTok Reels'],
+    whatIsIt: 'Submagic là công cụ chỉnh sửa video ngắn bằng AI, tự nhận diện giọng nói để tạo phụ đề động theo phong cách các creator nổi tiếng, tự chèn emoji, B-roll, hiệu ứng âm thanh, zoom và xóa khoảng lặng; có thêm tính năng cắt video dài thành nhiều clip ngắn (Magic Clips).',
+    bestFor: 'Sinh viên làm kênh TikTok cá nhân hoặc cho CLB, Content Creator đăng video nói chuyện hằng ngày cần phụ đề đẹp nhanh.',
+    platforms: 'Web Browser',
+    vietnameseSupport: 'Nhận diện phụ đề nhiều ngôn ngữ (khoảng 50 ngôn ngữ theo các trang đánh giá); với tiếng Việt nên rà lại dấu và từ chuyên ngành trước khi xuất.',
+    studentPerk: 'Ba video dùng thử miễn phí đủ để thử phong cách phụ đề cho một chiến dịch nội dung mẫu.',
+    useCases: [
+      'Thêm phụ đề động và emoji cho video review sản phẩm 60 giây để tăng tỷ lệ xem hết.',
+      'Cắt buổi livestream dài thành 5 clip ngắn có phụ đề để đăng lại trên TikTok.',
+      'Tạo video giới thiệu CLB có phụ đề song ngữ cho kênh tuyển thành viên.'
+    ],
+    quickSteps: [
+      'Đăng ký tại submagic.co và tải video lên.',
+      'Chọn ngôn ngữ và mẫu phụ đề (template).',
+      'Bật các tùy chọn tự động: emoji, B-roll, zoom, xóa khoảng lặng.',
+      'Sửa lại từng dòng phụ đề nếu cần rồi xuất video.'
+    ],
+    pros: [
+      'Phụ đề đẹp kiểu viral chỉ với vài cú nhấp.',
+      'Tự động hóa nhiều bước dựng lặp lại cho video ngắn.'
+    ],
+    limitations: 'Không có gói miễn phí lâu dài; giới hạn số video và thời lượng theo gói; xuất 4K chỉ có ở gói Business. Chính sách hoàn tiền khá chặt.',
+    studentTip: 'Nếu ngân sách eo hẹp, dùng phụ đề tự động miễn phí của CapCut cho video thường và chỉ dùng Submagic cho các video quan trọng cần hiệu ứng nổi bật.',
+    alternatives: [
+      { name: 'Captions', slug: 'captions-ai', comparison: 'Captions mạnh trên di động với nhiều công cụ AI chỉnh mắt, lồng tiếng; Submagic tập trung tốc độ tạo phụ đề và B-roll trên web.' },
+      { name: 'OpusClip', slug: 'opus-clip', comparison: 'OpusClip chuyên cắt video dài thành clip viral; Submagic chuyên làm đẹp phụ đề và hiệu ứng.' }
+    ],
+    verifiedAt: '2026-12-09'
   }
 ];

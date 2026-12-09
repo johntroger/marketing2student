@@ -574,5 +574,229 @@ export const aiImageDesignTools: MarketingTool[] = [
     limitations: 'Giới hạn 15 lượt tạo AI mới mỗi tháng trên tài khoản miễn phí.',
     studentTip: 'Dùng mục **Sticker Creator** của Microsoft Designer để tạo các biểu tượng 3D độc đáo minh họa cho từng chương trong bộ Slide báo cáo của bạn.',
     verifiedAt: '2026-11-24'
+  },
+  {
+    id: 579,
+    slug: 'nano-banana-pro',
+    name: 'Nano Banana Pro (Gemini 3 Pro Image)',
+    tagline: 'Mô hình tạo và chỉnh sửa ảnh của Google: chữ trên ảnh chính xác, giữ nhân vật nhất quán, xuất 2K/4K',
+    excerpt: 'Ngay trong ứng dụng Gemini, mô tả bằng lời để tạo poster có chữ rõ nét, ghép sản phẩm vào bối cảnh, đổi phông nền hay chỉnh từng chi tiết ảnh mà vẫn giữ nguyên gương mặt và bố cục.',
+    category: 'AI Tạo ảnh, Thiết kế & Đồ họa 3D',
+    categorySlug: 'ai-image-design',
+    pricing: 'Freemium',
+    pricingDetail: 'Tài khoản Gemini miễn phí có lượt tạo ảnh hằng ngày (đầu 2026: khoảng 3 ảnh/ngày với bản Pro, sau đó chuyển sang Nano Banana thường; hạn mức thay đổi theo nhu cầu hệ thống). Gói Google AI Pro được ~100 ảnh Pro/ngày, AI Ultra ~1.000 ảnh/ngày.',
+    level: 'Cơ bản',
+    officialUrl: 'https://gemini.google.com/',
+    featured: true,
+    tags: ['Google Gemini', 'Text Rendering', 'Image Editing', 'Key Visual'],
+    whatIsIt: 'Nano Banana Pro là tên gọi phổ biến của Gemini 3 Pro Image, mô hình tạo và chỉnh sửa ảnh do Google DeepMind ra mắt tháng 11/2025. Mô hình nổi bật nhờ hiển thị chữ trên ảnh chính xác (kể cả nhiều ngôn ngữ), giữ nhân vật và sản phẩm nhất quán qua nhiều ảnh, hiểu bối cảnh nhờ kiến thức của Gemini và xuất ảnh độ phân giải 2K/4K.',
+    bestFor: 'Sinh viên và Marketer cần làm nhanh key visual, poster sự kiện, ảnh sản phẩm trong bối cảnh, infographic minh họa hoặc chỉnh sửa ảnh bằng lời mà không cần Photoshop.',
+    platforms: 'Ứng dụng Gemini (Web, iOS, Android, macOS); tích hợp trong NotebookLM, Google Slides, Google Vids, Flow và Google AI Studio',
+    vietnameseSupport: 'Nhận lệnh tiếng Việt tốt và có thể viết chữ tiếng Việt có dấu lên ảnh; nên kiểm tra kỹ dấu thanh trên các tiêu đề dài.',
+    studentPerk: 'Dùng miễn phí ngay trong Gemini bằng tài khoản Google; chương trình ưu đãi Google AI Pro cho sinh viên (nếu đang áp dụng ở Việt Nam) mở rộng hạn mức đáng kể.',
+    useCases: [
+      'Tạo poster sự kiện Hội thảo Marketing có tiêu đề tiếng Việt, ngày giờ và logo đặt đúng vị trí.',
+      'Tải ảnh chụp sản phẩm bằng điện thoại lên và yêu cầu đặt vào bối cảnh quán cà phê ánh sáng tự nhiên.',
+      'Biến một đoạn số liệu khảo sát thành infographic minh họa cho slide thuyết trình.'
+    ],
+    quickSteps: [
+      'Mở gemini.google.com hoặc ứng dụng Gemini, chọn chế độ tạo ảnh.',
+      'Mô tả rõ chủ thể, bối cảnh, phong cách, tỷ lệ khung hình và chữ cần xuất hiện (đặt trong ngoặc kép).',
+      'Tải ảnh gốc lên nếu muốn chỉnh sửa hoặc ghép, rồi yêu cầu thay đổi từng chi tiết.',
+      'Tải ảnh về và kiểm tra lại chữ, logo trước khi dùng.'
+    ],
+    samplePromptOrTask: 'Tạo poster dọc tỷ lệ 4:5 cho sự kiện "Marketing Day 2026" của CLB Marketing trường đại học. Phong cách tối giản hiện đại, tông xanh dương và cam. Tiêu đề lớn ghi đúng chữ "MARKETING DAY 2026", dòng phụ "Thứ Bảy, 20/12 – Hội trường A". Có hình minh họa sinh viên đang thuyết trình.',
+    pros: [
+      'Hiển thị chữ trên ảnh chính xác hơn hầu hết mô hình tạo ảnh trước đây.',
+      'Chỉnh sửa ảnh bằng hội thoại, giữ được nhân vật và sản phẩm nhất quán.'
+    ],
+    limitations: 'Hạn mức miễn phí bị Google điều chỉnh theo nhu cầu và có thể giảm vào giờ cao điểm; ảnh tạo ra gắn thủy vân số SynthID. Không nên tạo ảnh người thật hoặc logo thương hiệu khác khi chưa được phép.',
+    studentTip: 'Đặt chữ cần hiện trên ảnh trong ngoặc kép và nói rõ vị trí ("tiêu đề ở 1/3 trên"). Nếu chữ tiếng Việt bị lỗi dấu, yêu cầu sửa riêng dòng chữ đó thay vì tạo lại cả ảnh.',
+    alternatives: [
+      { name: 'Ideogram', slug: 'ideogram-ai', comparison: 'Ideogram cũng mạnh về chữ trên ảnh và có kho mẫu phong phú; Nano Banana Pro mạnh hơn ở chỉnh sửa ảnh có sẵn bằng hội thoại.' },
+      { name: 'Adobe Firefly', slug: 'adobe-firefly', comparison: 'Firefly an toàn bản quyền thương mại và tích hợp Photoshop; Nano Banana Pro dùng miễn phí ngay trong Gemini.' }
+    ],
+    faqs: [
+      {
+        q: 'Nano Banana và Nano Banana Pro khác nhau thế nào?',
+        a: 'Nano Banana (Gemini 2.5 Flash Image) nhanh và có hạn mức miễn phí rộng hơn; Nano Banana Pro (Gemini 3 Pro Image) cho chất lượng cao hơn, chữ trên ảnh chính xác hơn và xuất được 2K/4K nhưng hạn mức miễn phí ít hơn.'
+      },
+      {
+        q: 'Ảnh tạo bằng Nano Banana Pro có dùng cho quảng cáo được không?',
+        a: 'Được dùng theo điều khoản của Google, nhưng ảnh có thủy vân SynthID và bạn chịu trách nhiệm không vi phạm bản quyền, hình ảnh cá nhân hay nhãn hiệu của bên khác.'
+      }
+    ],
+    verifiedAt: '2026-12-09'
+  },
+  {
+    id: 580,
+    slug: 'google-pomelli',
+    name: 'Pomelli (Google Labs)',
+    tagline: 'Công cụ AI marketing miễn phí của Google: đọc website để hiểu "DNA thương hiệu" rồi tạo chiến dịch đúng chất thương hiệu',
+    excerpt: 'Dán link website doanh nghiệp, Pomelli tự trích xuất màu sắc, font, giọng văn và hình ảnh thành Business DNA, rồi đề xuất ý tưởng chiến dịch và tạo sẵn bài đăng, ảnh sản phẩm, video ngắn.',
+    category: 'AI Tạo ảnh, Thiết kế & Đồ họa 3D',
+    categorySlug: 'ai-image-design',
+    pricing: 'Miễn phí 100%',
+    pricingDetail: 'Hiện miễn phí (thử nghiệm Google Labs) với hạn mức vài trăm lượt tạo ảnh và video. Đã mở cho hơn 170 quốc gia và vùng lãnh thổ, có Việt Nam; người dùng từ 18 tuổi, giao diện và nội dung hiện chỉ hỗ trợ tiếng Anh.',
+    level: 'Cơ bản',
+    officialUrl: 'https://labs.google.com/pomelli',
+    featured: true,
+    tags: ['Google Labs', 'Brand DNA', 'SMB Marketing', 'Campaign Generator'],
+    whatIsIt: 'Pomelli là thử nghiệm AI marketing của Google Labs và Google DeepMind dành cho doanh nghiệp nhỏ. Công cụ quét website để dựng hồ sơ Business DNA (màu, font, giọng văn, hình ảnh), gợi ý ý tưởng chiến dịch phù hợp và tạo bộ nội dung đúng nhận diện: bài đăng mạng xã hội, ảnh sản phẩm từ ảnh chụp điện thoại (Photoshoot), video quảng cáo ngắn và brand book.',
+    bestFor: 'Sinh viên làm đồ án marketing cho một doanh nghiệp thật hoặc dự án khởi nghiệp có website; chủ shop nhỏ cần nội dung đẹp, đúng thương hiệu mà không có ngân sách thuê agency.',
+    platforms: 'Web Browser (máy tính và di động)',
+    vietnameseSupport: 'Có thể dùng tại Việt Nam nhưng hiện chỉ hỗ trợ tiếng Anh; nội dung tiếng Việt cần tự sửa lại trên công cụ chỉnh sửa hoặc Canva.',
+    studentPerk: 'Miễn phí hoàn toàn trong giai đoạn thử nghiệm, rất hợp để thực hành quy trình "phân tích nhận diện thương hiệu → ý tưởng chiến dịch → sản xuất nội dung".',
+    useCases: [
+      'Dán website một thương hiệu nội địa để xem AI phân tích bộ nhận diện, dùng làm phần phân tích thương hiệu trong đồ án.',
+      'Tạo nhanh bộ 6 bài đăng Instagram cho chiến dịch ra mắt sản phẩm mới đúng màu và font thương hiệu.',
+      'Dùng Photoshoot biến ảnh sản phẩm chụp bằng điện thoại thành ảnh studio chuyên nghiệp.'
+    ],
+    quickSteps: [
+      'Truy cập labs.google.com/pomelli và đăng nhập tài khoản Google.',
+      'Dán URL website doanh nghiệp để Pomelli tạo Business DNA, chỉnh lại màu và font nếu chưa đúng.',
+      'Chọn một ý tưởng chiến dịch được gợi ý hoặc tự nhập mục tiêu chiến dịch.',
+      'Chỉnh sửa từng nội dung rồi tải về để đăng lên Facebook, Instagram, TikTok hoặc LinkedIn.'
+    ],
+    pros: [
+      'Miễn phí và hiểu nhận diện thương hiệu ngay từ website, đỡ phải nhập brand guideline thủ công.',
+      'Một luồng làm việc liền mạch từ ý tưởng đến sản phẩm nội dung.'
+    ],
+    limitations: 'Là thử nghiệm Labs nên tính năng và hạn mức có thể thay đổi; chỉ hỗ trợ tiếng Anh; một số website có captcha hoặc chặn bot không quét được. Tính năng có thể khác nhau theo quốc gia.',
+    studentTip: 'So sánh Business DNA mà Pomelli trích xuất với brand guideline chính thức của doanh nghiệp. Chỗ khác biệt chính là "khoảng cách nhận diện" đáng phân tích trong bài tập Quản trị thương hiệu.',
+    alternatives: [
+      { name: 'Canva', slug: 'canva', comparison: 'Canva có Brand Kit và hỗ trợ tiếng Việt tốt hơn; Pomelli tự hiểu thương hiệu từ website và tự đề xuất chiến dịch.' },
+      { name: 'Predis.ai', slug: 'predis-ai', comparison: 'Predis.ai có lên lịch đăng và phân tích đối thủ nhưng tính phí; Pomelli miễn phí trong giai đoạn thử nghiệm.' }
+    ],
+    faqs: [
+      {
+        q: 'Pomelli có dùng được ở Việt Nam không?',
+        a: 'Có. Danh sách quốc gia chính thức của Google Labs có Việt Nam; yêu cầu tài khoản Google từ 18 tuổi và hiện chỉ hỗ trợ tiếng Anh.'
+      }
+    ],
+    verifiedAt: '2026-12-09'
+  },
+  {
+    id: 581,
+    slug: 'lovart-ai',
+    name: 'Lovart AI (Design Agent)',
+    tagline: 'AI Agent thiết kế: giao brief một lần, nhận trọn bộ logo, bộ nhận diện, poster và ấn phẩm chiến dịch',
+    excerpt: 'Lovart hoạt động như một giám đốc sáng tạo AI trên canvas vô hạn: hiểu brief, lên kế hoạch thiết kế, gọi nhiều mô hình tạo ảnh/video và trả về cả bộ ấn phẩm đồng bộ để chỉnh sửa tiếp.',
+    category: 'AI Tạo ảnh, Thiết kế & Đồ họa 3D',
+    categorySlug: 'ai-image-design',
+    pricing: 'Freemium',
+    pricingDetail: 'Có gói miễn phí để dùng thử (số credits cụ thể không hiển thị công khai trên trang giá khi kiểm tra). Các gói trả phí Basic, Pro, Ultimate, Team tính theo credits tháng (không cộng dồn); xem giá hiện hành tại lovart.ai/pricing.',
+    level: 'Trung bình',
+    officialUrl: 'https://www.lovart.ai/',
+    tags: ['Design Agent', 'Brand Identity', 'Infinite Canvas', 'Multi-model'],
+    whatIsIt: 'Lovart là AI Agent thiết kế (Design Agent) làm việc trên canvas vô hạn. Bạn mô tả brief bằng lời, Agent tự lập kế hoạch sáng tạo, chọn và gọi các mô hình tạo ảnh, video phù hợp rồi xuất ra một bộ thiết kế đồng bộ như logo, bảng màu, poster, banner mạng xã hội, bao bì; từng phần đều chỉnh sửa tiếp được bằng lời hoặc thao tác trực tiếp.',
+    bestFor: 'Sinh viên làm đồ án xây dựng thương hiệu mới cần bộ nhận diện hoàn chỉnh, nhóm khởi nghiệp cần ấn phẩm ra mắt đồng bộ mà chưa có designer.',
+    platforms: 'Web Browser (máy tính và di động)',
+    vietnameseSupport: 'Nhận brief tiếng Việt; chữ tiếng Việt trên thiết kế cần kiểm tra lại dấu.',
+    studentPerk: 'Gói miễn phí đủ để thử dựng một bộ nhận diện mẫu cho đồ án trước khi quyết định có cần nâng cấp hay không.',
+    useCases: [
+      'Giao brief "thương hiệu trà thảo mộc cho Gen Z, phong cách tươi sáng" để nhận logo, bảng màu, mẫu bao bì và 3 poster.',
+      'Tạo trọn bộ banner cho một chiến dịch: Facebook cover, story Instagram, banner website đúng tỷ lệ.',
+      'Thử nhiều hướng sáng tạo khác nhau trên cùng một canvas để trình bày với giảng viên.'
+    ],
+    quickSteps: [
+      'Đăng ký tại lovart.ai và mở một canvas mới.',
+      'Viết brief: tên thương hiệu, đối tượng, cá tính, màu sắc mong muốn và danh sách ấn phẩm cần.',
+      'Xem Agent lập kế hoạch và tạo thiết kế, yêu cầu chỉnh từng phần nếu chưa ưng.',
+      'Xuất từng ấn phẩm theo đúng kích thước sử dụng.'
+    ],
+    pros: [
+      'Tạo cả bộ thiết kế đồng bộ thay vì từng ảnh rời rạc.',
+      'Kết hợp nhiều mô hình AI trong một nơi, chỉnh sửa trực tiếp trên canvas.'
+    ],
+    limitations: 'Credits tháng không cộng dồn; giá gói trả phí không hiển thị rõ khi chưa đăng nhập. Logo do AI tạo cần kiểm tra trùng lặp nhãn hiệu trước khi dùng thương mại.',
+    studentTip: 'Viết brief cho Lovart theo khung "Thương hiệu – Khách hàng – Cảm xúc – Ấn phẩm". Viết brief tốt cũng là kỹ năng Account/Strategist cần có khi đi làm agency.',
+    alternatives: [
+      { name: 'Recraft AI', slug: 'recraft-ai', comparison: 'Recraft mạnh về vector và logo có thể chỉnh từng nét; Lovart mạnh ở việc tự lập kế hoạch và tạo cả bộ ấn phẩm.' },
+      { name: 'Canva', slug: 'canva', comparison: 'Canva cho bạn tự thiết kế với kho mẫu khổng lồ; Lovart để Agent làm thay phần lớn công việc.' }
+    ],
+    verifiedAt: '2026-12-09'
+  },
+  {
+    id: 582,
+    slug: 'dreamina-capcut',
+    name: 'Dreamina (CapCut AI)',
+    tagline: 'Nền tảng tạo ảnh và video AI của CapCut với mô hình Seedream, Seedance và credits miễn phí mỗi ngày',
+    excerpt: 'Dreamina gom các mô hình tạo ảnh Seedream, tạo video Seedance của ByteDance cùng nhiều mô hình bên thứ ba vào một nơi; đăng nhập là có credits miễn phí làm mới hằng ngày.',
+    category: 'AI Tạo ảnh, Thiết kế & Đồ họa 3D',
+    categorySlug: 'ai-image-design',
+    pricing: 'Freemium',
+    pricingDetail: 'Credits miễn phí làm mới mỗi ngày (khoảng 120 credits/ngày tại Mỹ, số lượng khác nhau theo quốc gia). Gói Basic ~$15/tháng (1.575 credits/tháng, giá tại Mỹ); các gói Standard, Advanced cao hơn.',
+    level: 'Cơ bản',
+    officialUrl: 'https://dreamina.capcut.com/',
+    tags: ['CapCut', 'Seedream', 'Seedance', 'AI Video'],
+    whatIsIt: 'Dreamina là nền tảng sáng tạo AI của CapCut (ByteDance), cung cấp tạo ảnh bằng dòng mô hình Seedream, tạo video bằng Seedance, cùng các mô hình bên thứ ba như Veo, Sora, Nano Banana, Flux. Các công cụ gồm tạo ảnh từ chữ, chỉnh sửa ảnh, nâng nét, tạo video từ ảnh/chữ và avatar nói, với credits miễn phí làm mới mỗi ngày.',
+    bestFor: 'Sinh viên và Content Creator đã quen CapCut, cần tạo ảnh minh họa, ảnh sản phẩm và clip ngắn cho TikTok/Reels mà muốn có lượt dùng miễn phí đều đặn mỗi ngày.',
+    platforms: 'Web Browser, ứng dụng di động; đồng bộ với hệ sinh thái CapCut',
+    vietnameseSupport: 'Nhận câu lệnh tiếng Việt khá tốt; câu lệnh tiếng Anh thường cho kết quả ổn định hơn với chi tiết phức tạp.',
+    studentPerk: 'Credits miễn phí làm mới hằng ngày, không cần thẻ thanh toán, đủ để thử nhiều ý tưởng ảnh và một vài clip ngắn mỗi ngày.',
+    useCases: [
+      'Tạo bộ ảnh minh họa sản phẩm mỹ phẩm theo phong cách tối giản cho bài đăng mạng xã hội.',
+      'Biến một ảnh sản phẩm tĩnh thành clip 5 giây chuyển động để làm video quảng cáo TikTok.',
+      'So sánh kết quả cùng một câu lệnh trên nhiều mô hình khác nhau để chọn phong cách phù hợp.'
+    ],
+    quickSteps: [
+      'Đăng nhập dreamina.capcut.com bằng tài khoản CapCut, TikTok hoặc Google.',
+      'Chọn công cụ (AI Image, AI Video, Canvas) và mô hình muốn dùng.',
+      'Nhập câu lệnh hoặc tải ảnh tham chiếu, chọn tỷ lệ khung hình.',
+      'Tải kết quả về hoặc mở tiếp trong CapCut để dựng video hoàn chỉnh.'
+    ],
+    pros: [
+      'Credits miễn phí làm mới mỗi ngày, rất hợp túi tiền sinh viên.',
+      'Nhiều mô hình mạnh trong một nơi và liên thông trực tiếp với CapCut.'
+    ],
+    limitations: 'Credits không đảm bảo số ảnh/video cố định vì mỗi mô hình tốn khác nhau; bản miễn phí có thể có nhãn hoặc giới hạn tải về ở một số tính năng. Cần đọc điều khoản sử dụng thương mại.',
+    studentTip: 'Dùng các mô hình rẻ credits để thử ý tưởng nhanh, chỉ khi đã chốt câu lệnh mới chuyển sang mô hình cao cấp để tạo bản cuối, tránh "đốt" credits miễn phí trong ngày.',
+    alternatives: [
+      { name: 'CapCut', slug: 'capcut', comparison: 'CapCut là trình dựng video; Dreamina là nơi tạo ảnh và clip AI để đưa vào CapCut.' },
+      { name: 'Leonardo.ai', slug: 'leonardo-ai', comparison: 'Leonardo cũng có credits miễn phí hằng ngày và nhiều tùy chỉnh mô hình; Dreamina mạnh hơn về video và liên thông CapCut.' }
+    ],
+    verifiedAt: '2026-12-09'
+  },
+  {
+    id: 583,
+    slug: 'adcreative-ai',
+    name: 'AdCreative.ai',
+    tagline: 'AI tạo hàng loạt mẫu quảng cáo hiển thị kèm điểm dự đoán hiệu quả cho Google Ads và Meta Ads',
+    excerpt: 'Tải logo, ảnh sản phẩm và màu thương hiệu, AdCreative.ai sinh hàng trăm mẫu banner quảng cáo đủ kích thước, viết tiêu đề và chấm điểm dự đoán khả năng chuyển đổi cho từng mẫu.',
+    category: 'AI Tạo ảnh, Thiết kế & Đồ họa 3D',
+    categorySlug: 'ai-image-design',
+    pricing: 'Dùng thử / Trả phí',
+    pricingDetail: 'Không có gói miễn phí; dùng thử 7 ngày với 10 credits (1 credit cho mỗi lượt tải mẫu về). Starter $39/tháng (không có video), Professional $249/tháng (có video quảng cáo); gói cao nhất báo giá khác nhau giữa các nguồn.',
+    level: 'Trung bình',
+    officialUrl: 'https://www.adcreative.ai/',
+    tags: ['Ad Creative', 'Performance Marketing', 'Conversion Score', 'Display Ads'],
+    whatIsIt: 'AdCreative.ai là nền tảng AI tạo quảng cáo (thành lập 2021, được Appier mua lại năm 2025) chuyên sinh hàng loạt banner quảng cáo, ảnh sản phẩm và nội dung quảng cáo theo nhận diện thương hiệu, kèm điểm dự đoán hiệu quả (conversion score) giúp chọn mẫu đáng chạy thử; tích hợp Google Ads và Meta Ads.',
+    bestFor: 'Sinh viên chuyên ngành Digital/Performance Marketing muốn hiểu quy trình sản xuất creative số lượng lớn để A/B test; nhân viên quảng cáo cần nhiều biến thể banner nhanh.',
+    platforms: 'Web Browser, tích hợp Google Ads, Meta Ads, Zapier',
+    vietnameseSupport: 'Có thể nhập nội dung tiếng Việt cho tiêu đề và nút kêu gọi; nên kiểm tra font hiển thị dấu trên từng mẫu.',
+    studentPerk: 'Bản dùng thử 7 ngày đủ để tạo một bộ creative mẫu cho bài tập lập kế hoạch quảng cáo; nhớ hủy trước khi hết hạn.',
+    useCases: [
+      'Tạo 20 biến thể banner cho một chương trình khuyến mãi để làm bài tập thiết kế thử nghiệm A/B.',
+      'Xuất trọn bộ kích thước quảng cáo hiển thị Google (300x250, 728x90, 1080x1080...) từ một bộ tài sản.',
+      'So sánh điểm dự đoán của AI với kết quả chạy thật để thảo luận về độ tin cậy của mô hình dự đoán.'
+    ],
+    quickSteps: [
+      'Đăng ký dùng thử và tải logo, màu, font thương hiệu.',
+      'Tải ảnh sản phẩm, nhập thông điệp chính và nút kêu gọi hành động.',
+      'Chọn kích thước và nền tảng quảng cáo, để AI sinh các biến thể.',
+      'Lọc theo điểm dự đoán, tải các mẫu tốt nhất về để chạy thử.'
+    ],
+    pros: [
+      'Sinh số lượng lớn biến thể creative đúng nhận diện chỉ trong vài phút.',
+      'Điểm dự đoán giúp ưu tiên mẫu để thử nghiệm.'
+    ],
+    limitations: 'Giá cao với cá nhân và sinh viên; video quảng cáo chỉ có từ gói Professional. Điểm dự đoán là mô hình tham khảo, không thay được dữ liệu chạy thật. Đánh giá người dùng trên Capterra phản ánh giá trị chưa tương xứng chi phí với doanh nghiệp nhỏ.',
+    studentTip: 'Đừng tin tuyệt đối điểm dự đoán. Hãy dùng nó làm giả thuyết, rồi kiểm chứng bằng A/B test thật với ngân sách nhỏ. Đó là tư duy Performance Marketer cần có.',
+    alternatives: [
+      { name: 'Canva', slug: 'canva', comparison: 'Canva miễn phí và có Magic Resize đổi kích thước; AdCreative.ai tự sinh hàng loạt biến thể và chấm điểm dự đoán.' },
+      { name: 'Creatify AI', slug: 'creatify-ai', comparison: 'Creatify chuyên video quảng cáo từ link sản phẩm; AdCreative.ai mạnh hơn ở banner tĩnh số lượng lớn.' }
+    ],
+    verifiedAt: '2026-12-09'
   }
 ];

@@ -422,5 +422,46 @@ export const aiSlidesProductivityTools: MarketingTool[] = [
     limitations: 'Chỉ miễn phí trong 7 ngày dùng thử.',
     studentTip: 'Lưu các mẫu Prompt mô tả giọng văn và màu sắc thương hiệu trong tính năng Presets của Plus AI để cả nhóm bấm tạo ra cùng một phong cách.',
     verifiedAt: '2026-11-24'
+  },
+  {
+    id: 589,
+    slug: 'prezi-ai',
+    name: 'Prezi AI',
+    tagline: 'Thuyết trình phi tuyến tính có AI dựng bài, kèm tương tác trực tiếp với khán giả qua bình chọn và câu đố',
+    excerpt: 'Prezi AI biến dàn ý thành bài thuyết trình dạng phóng to, thu nhỏ đặc trưng của Prezi, thêm bình chọn, câu đố, word cloud cho khán giả quét QR tham gia, và chuyển bài thành video có lời dẫn.',
+    category: 'AI Làm Slide, Sơ đồ & Năng suất',
+    categorySlug: 'ai-slides-productivity',
+    pricing: 'Freemium',
+    pricingDetail: 'Dùng thử miễn phí có AI credits, không cần thẻ; gói EDU Plus giảm đến 80% so với giá tiêu chuẩn cho giáo viên và sinh viên đã xác minh. Giới hạn cụ thể của gói Basic miễn phí chưa được nêu trên trang chính thức.',
+    level: 'Cơ bản',
+    officialUrl: 'https://prezi.com/',
+    tags: ['AI Presentation', 'Interactive Presentation', 'Education', 'Live Polls'],
+    whatIsIt: 'Prezi là nền tảng thuyết trình nổi tiếng với cách trình bày phi tuyến tính (phóng to, thu nhỏ trên một khung tổng thể). Prezi AI soạn bài thuyết trình từ dàn ý hoặc tài liệu, gợi ý bố cục và hình ảnh; bản dành cho giáo dục có thêm bình chọn trực tiếp, câu đố, word cloud, hỏi đáp qua mã QR và chuyển bài thành video có lời dẫn hoặc flashcard.',
+    bestFor: 'Sinh viên muốn bài thuyết trình khác biệt so với slide truyền thống, giảng viên cần tương tác với lớp học; phù hợp các bài kể chuyện thương hiệu hoặc trình bày chiến lược có nhiều tầng ý.',
+    platforms: 'Web Browser (máy tính, Chromebook, iPad), tích hợp trong Zoom và các nền tảng họp video',
+    vietnameseSupport: 'Gõ và hiển thị tiếng Việt đầy đủ; nên chọn font hỗ trợ dấu tiếng Việt khi đổi giao diện.',
+    studentPerk: 'Gói EDU Plus giảm đến 80% cho sinh viên xác minh bằng email trường; bản dùng thử có AI credits để làm thử một bài.',
+    useCases: [
+      'Trình bày chiến lược IMC theo dạng bản đồ tổng thể rồi phóng to vào từng kênh truyền thông.',
+      'Thêm câu đố nhanh giữa bài thuyết trình để kiểm tra khán giả nhớ được thông điệp chính.',
+      'Chuyển bài thuyết trình thành video có lời dẫn để nộp bài trực tuyến.'
+    ],
+    quickSteps: [
+      'Đăng ký prezi.com bằng email trường để được xét ưu đãi giáo dục.',
+      'Chọn "Create with AI", dán dàn ý hoặc tải tài liệu lên.',
+      'Chỉnh cấu trúc khung tổng thể và thêm các hoạt động tương tác.',
+      'Trình chiếu trực tiếp, chia sẻ link hoặc xuất video.'
+    ],
+    pros: [
+      'Phong cách trình bày khác biệt, dễ gây ấn tượng với hội đồng.',
+      'Tương tác khán giả tích hợp sẵn, không cần công cụ thứ hai.'
+    ],
+    limitations: 'Hiệu ứng phóng to, thu nhỏ dễ gây chóng mặt nếu lạm dụng; một số tính năng (trò chơi học tập) còn ở dạng thử nghiệm. Gói miễn phí có giới hạn và bài thuyết trình thường để công khai.',
+    studentTip: 'Chỉ dùng hiệu ứng phóng to khi nó thể hiện quan hệ "tổng thể – chi tiết" của nội dung. Mỗi chuyển cảnh nên có lý do, không phải để trang trí.',
+    alternatives: [
+      { name: 'Gamma App', slug: 'gamma-app', comparison: 'Gamma tạo slide dạng thẻ nhanh hơn và xuất PowerPoint dễ; Prezi khác biệt ở trình bày phi tuyến tính và tương tác khán giả.' },
+      { name: 'Beautiful.ai', slug: 'beautiful-ai', comparison: 'Beautiful.ai tự căn chỉnh bố cục slide truyền thống; Prezi phù hợp hơn cho bài kể chuyện nhiều tầng ý.' }
+    ],
+    verifiedAt: '2026-12-09'
   }
 ];

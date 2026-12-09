@@ -513,5 +513,134 @@ export const aiCodingAgentsTools: MarketingTool[] = [
     limitations: 'Tác vụ gọi điện thoại tự động chủ yếu hỗ trợ đầu số Bắc Mỹ.',
     studentTip: 'Khi mới dùng AI Agent cho Email khách hàng, luôn bật chế độ **"Create Draft" (Chỉ tạo thư nháp chờ duyệt)** thay vì cho AI tự động bấm gửi thẳng!',
     verifiedAt: '2026-11-24'
+  },
+  {
+    id: 590,
+    slug: 'google-opal',
+    name: 'Opal (Google Labs)',
+    tagline: 'Tạo ứng dụng AI mini không cần code chỉ bằng mô tả, ghép các bước AI thành quy trình tự động',
+    excerpt: 'Mô tả ứng dụng bạn muốn (VD: "nhập tên sản phẩm, tạo 5 ý tưởng caption và ảnh minh họa"), Opal dựng thành quy trình nhiều bước dùng các mô hình Gemini, chỉnh sửa trực quan và chia sẻ bằng link.',
+    category: 'AI Dựng Web/App, GEO & AI Agents',
+    categorySlug: 'ai-coding-agents',
+    pricing: 'Miễn phí 100%',
+    pricingDetail: 'Thử nghiệm của Google Labs, dùng bằng tài khoản Google; hiện chưa công bố phí (kiểm tra lại khi Google chính thức hóa sản phẩm). Đã mở rộng ra hơn 160 quốc gia từ 11/2025.',
+    level: 'Cơ bản',
+    officialUrl: 'https://opal.google/',
+    tags: ['No-code AI', 'Google Labs', 'AI Workflow', 'Vibe Coding'],
+    whatIsIt: 'Opal là công cụ của Google Labs giúp tạo các ứng dụng AI mini mà không cần lập trình. Người dùng mô tả bằng lời, Opal tự dựng một quy trình gồm các bước nhập liệu, gọi mô hình AI (văn bản, hình ảnh, video), xử lý và xuất kết quả; có thể chỉnh sửa trên trình chỉnh sửa trực quan dạng sơ đồ, lưu kết quả sang Google Docs/Sheets và chia sẻ ứng dụng bằng link.',
+    bestFor: 'Sinh viên Marketing muốn tự làm công cụ AI nhỏ cho nhóm (tạo caption, phân tích đối thủ, tóm tắt tài liệu) mà không biết code; giảng viên muốn tạo ứng dụng luyện tập cho lớp.',
+    platforms: 'Web Browser (opal.google)',
+    vietnameseSupport: 'Nhận mô tả và xử lý nội dung tiếng Việt nhờ các mô hình Gemini; giao diện tiếng Anh.',
+    studentPerk: 'Miễn phí trong giai đoạn thử nghiệm và có thư viện ứng dụng mẫu để sao chép, chỉnh sửa lại.',
+    useCases: [
+      'Tạo ứng dụng "Brief to Caption": nhập thông tin sản phẩm, nhận 5 caption theo giọng thương hiệu và ảnh minh họa.',
+      'Dựng công cụ tóm tắt bài báo nghiên cứu và lưu kết quả thành bảng Google Sheets cho cả nhóm.',
+      'Làm ứng dụng câu đố ôn tập môn Marketing căn bản để chia sẻ cho lớp.'
+    ],
+    quickSteps: [
+      'Truy cập opal.google và đăng nhập tài khoản Google.',
+      'Mô tả ứng dụng muốn tạo, hoặc chọn một ứng dụng mẫu trong thư viện để sửa.',
+      'Kiểm tra các bước trên sơ đồ, chỉnh câu lệnh của từng bước AI.',
+      'Chạy thử, rồi chia sẻ link ứng dụng cho nhóm.'
+    ],
+    pros: [
+      'Không cần code, tạo ứng dụng bằng mô tả tự nhiên.',
+      'Kết nối sẵn hệ sinh thái Google (Docs, Sheets, Drive).'
+    ],
+    limitations: 'Là thử nghiệm Labs nên tính năng và chính sách có thể thay đổi; không phù hợp cho ứng dụng phức tạp cần cơ sở dữ liệu riêng hay đăng nhập người dùng.',
+    studentTip: 'Bắt đầu bằng việc sao chép một ứng dụng mẫu rồi sửa từng bước. Cách này giúp bạn hiểu tư duy "chia nhỏ quy trình thành các bước AI", nền tảng của tự động hóa marketing.',
+    alternatives: [
+      { name: 'Gumloop', slug: 'gumloop', comparison: 'Gumloop mạnh hơn về tự động hóa kết nối nhiều ứng dụng; Opal đơn giản và miễn phí, hợp người mới.' },
+      { name: 'Base44', slug: 'base44', comparison: 'Base44 tạo ứng dụng web hoàn chỉnh có cơ sở dữ liệu và đăng nhập; Opal tạo ứng dụng AI mini dạng quy trình.' }
+    ],
+    verifiedAt: '2026-12-09'
+  },
+  {
+    id: 591,
+    slug: 'base44',
+    name: 'Base44',
+    tagline: 'Vibe Coding: mô tả bằng lời để AI dựng ứng dụng web hoàn chỉnh có cơ sở dữ liệu, đăng nhập và tên miền',
+    excerpt: 'Base44 (thuộc Wix) biến mô tả tiếng Việt hay tiếng Anh thành ứng dụng web chạy được ngay, có sẵn database, đăng nhập người dùng, phân tích truy cập; giảm 50% cho sinh viên xác minh email trường.',
+    category: 'AI Dựng Web/App, GEO & AI Agents',
+    categorySlug: 'ai-coding-agents',
+    pricing: 'Freemium',
+    pricingDetail: 'Gói Free: 25 lượt nhắn/tháng (tối đa 5/ngày), 100 integration credits, tối đa 5 ứng dụng. Starter $16/tháng trả năm ($20 trả tháng), Builder $40/tháng trả năm. Giảm 50% gói Starter hoặc Builder cho sinh viên xác minh email trường.',
+    level: 'Cơ bản',
+    officialUrl: 'https://base44.com/',
+    tags: ['Vibe Coding', 'No-code App Builder', 'Wix', 'Student Discount'],
+    whatIsIt: 'Base44 là nền tảng tạo ứng dụng bằng AI (vibe coding) thuộc Wix. Người dùng mô tả ứng dụng bằng ngôn ngữ tự nhiên, AI tự dựng giao diện, logic, cơ sở dữ liệu, hệ thống đăng nhập và phân tích; ứng dụng chạy ngay trên trình duyệt, có thể chỉnh sửa bằng hội thoại và gắn tên miền riêng.',
+    bestFor: 'Sinh viên Marketing, Kinh doanh cần làm nguyên mẫu (prototype) sản phẩm số cho đồ án khởi nghiệp, công cụ nội bộ cho CLB hay landing page thu đăng ký có lưu dữ liệu.',
+    platforms: 'Web Browser',
+    vietnameseSupport: 'Hiểu mô tả tiếng Việt và tạo được giao diện tiếng Việt; câu lệnh tiếng Anh giúp xử lý yêu cầu kỹ thuật chính xác hơn.',
+    studentPerk: 'Giảm 50% gói Starter hoặc Builder khi xác minh email trường; gói Free đủ để dựng thử nguyên mẫu đơn giản.',
+    useCases: [
+      'Dựng ứng dụng đặt lịch tư vấn cho dự án khởi nghiệp, có form, lưu dữ liệu khách và trang quản trị.',
+      'Tạo công cụ quản lý thành viên và điểm danh sự kiện cho CLB.',
+      'Làm nguyên mẫu ứng dụng tích điểm khách hàng thân thiết để trình bày trong môn Marketing dịch vụ.'
+    ],
+    quickSteps: [
+      'Đăng ký base44.com bằng email (dùng email trường để nhận ưu đãi sinh viên khi nâng cấp).',
+      'Mô tả chi tiết ứng dụng: đối tượng dùng, các màn hình, dữ liệu cần lưu.',
+      'Chạy thử ứng dụng AI tạo, yêu cầu sửa từng phần bằng hội thoại.',
+      'Xuất bản và chia sẻ link, hoặc gắn tên miền riêng ở gói trả phí.'
+    ],
+    pros: [
+      'Có sẵn cơ sở dữ liệu và đăng nhập, không phải ghép nhiều dịch vụ.',
+      'Ưu đãi sinh viên 50% rõ ràng trên trang giá chính thức.'
+    ],
+    limitations: 'Gói miễn phí chỉ 5 lượt nhắn mỗi ngày nên cần chuẩn bị mô tả kỹ; ứng dụng phức tạp có thể phát sinh lỗi cần sửa nhiều lượt. Không nên lưu dữ liệu nhạy cảm của người dùng thật khi chưa hiểu cấu hình bảo mật.',
+    studentTip: 'Viết đặc tả trước khi mở Base44: liệt kê màn hình, trường dữ liệu và vai trò người dùng. Một mô tả đầy đủ tiết kiệm nhiều lượt nhắn hơn mười lần sửa vụn.',
+    alternatives: [
+      { name: 'Lovable', slug: 'lovable-dev', comparison: 'Lovable xuất mã nguồn React đồng bộ GitHub cho người muốn tùy biến sâu; Base44 khép kín và dễ hơn cho người không biết code.' },
+      { name: 'Bolt.new', slug: 'bolt-new', comparison: 'Bolt.new mạnh với lập trình viên muốn chỉnh code trực tiếp; Base44 có sẵn backend, phù hợp người mới.' }
+    ],
+    faqs: [
+      {
+        q: 'Sinh viên được ưu đãi gì khi dùng Base44?',
+        a: 'Base44 giảm 50% gói Starter hoặc Builder cho người dùng xác minh bằng email trường học, theo trang giá chính thức cập nhật 12/2026.'
+      }
+    ],
+    verifiedAt: '2026-12-09'
+  },
+  {
+    id: 592,
+    slug: 'profound-ai',
+    name: 'Profound (AI Visibility / GEO)',
+    tagline: 'Nền tảng đo lường thương hiệu xuất hiện thế nào trong câu trả lời của ChatGPT, Gemini, Perplexity và Google AI Overviews',
+    excerpt: 'Profound theo dõi hàng nghìn câu hỏi người dùng đặt cho các công cụ AI, đo tần suất thương hiệu được nhắc tới, nguồn được trích dẫn và cảm xúc, kèm dữ liệu nhu cầu tìm kiếm trên AI (Prompt Volumes).',
+    category: 'AI Dựng Web/App, GEO & AI Agents',
+    categorySlug: 'ai-coding-agents',
+    pricing: 'Dùng thử / Trả phí',
+    pricingDetail: 'Dùng thử 7 ngày (3 công cụ AI, 50 câu hỏi/ngày). Năm 2026 Profound chuyển trọng tâm sang gói Enterprise và Agency báo giá riêng; các gói tự phục vụ trước đây (Starter ~$99, Growth ~$399/tháng) có nguồn ghi đã ngừng. Kiểm tra trang giá chính thức trước khi đăng ký.',
+    level: 'Nâng cao',
+    officialUrl: 'https://www.tryprofound.com/',
+    tags: ['GEO', 'AEO', 'AI Visibility', 'Brand Monitoring'],
+    whatIsIt: 'Profound là nền tảng tối ưu hiển thị trên công cụ tìm kiếm AI (GEO/AEO) dành cho doanh nghiệp. Hệ thống chạy định kỳ các câu hỏi trên nhiều công cụ trả lời bằng AI để đo tỷ lệ thương hiệu được nhắc tới (share of voice), vị trí so với đối thủ, các trang web được trích dẫn và cảm xúc; kèm dữ liệu Prompt Volumes ước tính người dùng hỏi AI về chủ đề nào nhiều nhất.',
+    bestFor: 'Sinh viên làm đề tài về GEO/AEO và tìm kiếm bằng AI muốn hiểu cách doanh nghiệp đo lường kênh mới này; chuyên viên SEO tại doanh nghiệp lớn hoặc agency.',
+    platforms: 'Web Browser (SaaS)',
+    vietnameseSupport: 'Giao diện tiếng Anh; theo dõi được câu hỏi đa ngôn ngữ nhưng dữ liệu Prompt Volumes chủ yếu cho thị trường quốc tế.',
+    studentPerk: 'Không có gói sinh viên; tận dụng bản dùng thử 7 ngày, blog và báo cáo nghiên cứu công khai của Profound để làm tư liệu cho đề tài GEO.',
+    useCases: [
+      'Đo tỷ lệ một thương hiệu mỹ phẩm được ChatGPT gợi ý khi người dùng hỏi "kem chống nắng nào tốt cho da dầu".',
+      'Tìm các trang web mà công cụ AI hay trích dẫn trong ngành để ưu tiên hợp tác PR, nội dung.',
+      'So sánh khả năng hiển thị trên AI của thương hiệu với 3 đối thủ chính theo thời gian.'
+    ],
+    quickSteps: [
+      'Đăng ký dùng thử tại tryprofound.com.',
+      'Khai báo thương hiệu, đối thủ và bộ câu hỏi mục tiêu.',
+      'Chờ hệ thống chạy câu hỏi trên các công cụ AI và tổng hợp bảng điều khiển.',
+      'Phân tích nguồn được trích dẫn để lên kế hoạch nội dung và PR.'
+    ],
+    pros: [
+      'Một trong những nền tảng GEO được doanh nghiệp lớn sử dụng nhiều, dữ liệu sâu.',
+      'Có dữ liệu nhu cầu câu hỏi trên AI, thứ mà công cụ SEO truyền thống chưa có.'
+    ],
+    limitations: 'Chi phí ở mức doanh nghiệp, không phù hợp cá nhân; bảng giá và số công cụ AI được theo dõi thay đổi nhanh và các nguồn ghi không thống nhất.',
+    studentTip: 'Muốn thực hành GEO miễn phí? Tự lập bảng 20 câu hỏi ngành, hỏi lần lượt ChatGPT, Gemini, Perplexity và ghi lại thương hiệu được nhắc. Đó chính là phương pháp Profound tự động hóa, và là dữ liệu tốt cho bài nghiên cứu.',
+    alternatives: [
+      { name: 'Otterly.ai', slug: 'otterly-ai', comparison: 'Otterly có gói giá thấp phù hợp doanh nghiệp nhỏ và người mới học GEO; Profound hướng tới doanh nghiệp lớn với dữ liệu sâu hơn.' },
+      { name: 'Peec AI', slug: 'peec-ai', comparison: 'Peec AI là nền tảng GEO của châu Âu với giao diện gọn và giá tự phục vụ; Profound có thêm dữ liệu Prompt Volumes.' }
+    ],
+    verifiedAt: '2026-12-09'
   }
 ];

@@ -4142,6 +4142,160 @@
       "pricingDetail": "Free trial access for storefront creation, multi-marketplace sync, and cross-border order automation.",
       "studentTip": "**B2C Cross-border E-commerce**—selling branded Vietnamese coffee, crafts, and fashion directly to overseas consumers at retail margins instead of low-margin OEM—is a prime capstone growth thesis!",
       "limitations": "Designed for cross-border sellers and D2C merchants scaling internationally."
+    },
+    "manus-ai": {
+      "tagline": "Autonomous AI agent that plans and completes multi-step work: market research, slides and websites from one prompt",
+      "excerpt": "Give Manus a multi-step task such as a 10-competitor analysis and the agent browses the web, gathers data, writes the report and delivers finished files while you work on something else.",
+      "pricingDetail": "Free plan with daily refresh credits (about 300 credits/day and 1 concurrent task per 2026 pricing roundups); Standard from ~$20/month (~4,000 credits). Pricing changes often, so check manus.im before upgrading.",
+      "studentTip": "Brief Manus like you would brief an intern: goal, scope, preferred sources and output format. Clearer briefs mean fewer credits spent on reruns.",
+      "limitations": "Long tasks consume many credits and can stop when the quota runs out; data the agent collects can still be wrong or outdated, so verify every source."
+    },
+    "genspark-ai": {
+      "tagline": "All-in-one AI workspace: slides, docs, sheets, images, video and deep research from one Super Agent",
+      "excerpt": "Genspark combines leading AI models in one Super Agent: type a request and get a presentation, an analysis spreadsheet or a sourced document you can edit.",
+      "pricingDetail": "Free plan with about 100 credits/day; Plus $24.99/month ($19.99/month billed yearly, 10,000 credits/month); Pro $249.99/month. Zero-credit chat and images on paid plans is a promotion through Dec 31, 2026.",
+      "studentTip": "Use Genspark for a first slide draft in five minutes, then spend the saved time checking the numbers and rehearsing, which is what examiners grade most.",
+      "limitations": "Credits do not roll over; video and deep research tasks are credit-heavy. Some user reviews complain about billing, so read the terms before upgrading."
+    },
+    "perplexity-comet": {
+      "tagline": "AI-native web browser: summarize pages, compare tabs and let the assistant act on the web for you",
+      "excerpt": "Comet is Perplexity's browser, free for everyone since October 2025: ask AI about the page you are on, summarize several tabs at once and let the assistant fill forms or find products.",
+      "pricingDetail": "Free to download and use (sidecar assistant). Perplexity Pro (~$20/month) raises limits; the background assistant is for Max subscribers. Comet Plus (licensed news) is ~$5/month and included with Pro and Max.",
+      "studentTip": "Create a separate Comet profile for study and research with no payment accounts signed in, so you get the AI benefits safely.",
+      "limitations": "Agentic browsers bring new security risks such as prompt injection from malicious pages; do not let the assistant act on banking or important email accounts. Some advanced features are paid."
+    },
+    "google-scholar-labs": {
+      "tagline": "Search scholarly papers with natural research questions, with AI explaining why each paper fits",
+      "excerpt": "Google Scholar's experimental AI mode (launched November 2025): type a full research question and the AI breaks it into aspects, searches Scholar and notes why each paper is relevant.",
+      "pricingDetail": "Free with a Google account. Access is rolling out gradually (the Scholar Labs button only appears for accounts with access) and daily usage limits apply.",
+      "studentTip": "If you do not see Scholar Labs yet, keep using regular Google Scholar plus the free Ai2 Asta. Once you have access, use it for broad discovery, then expand citation networks in Litmaps or ResearchRabbit.",
+      "limitations": "Not yet available to all accounts and has daily limits; it does not synthesize a literature review like dedicated tools (Elicit, Undermind). Full-text access still depends on publishers."
+    },
+    "stanford-storm": {
+      "tagline": "Stanford's AI that writes cited, Wikipedia-style overview articles on any topic",
+      "excerpt": "Enter a topic and STORM simulates expert perspectives that ask questions, searches the web, builds an outline and writes a long cited overview; Co-STORM lets you join the discussion.",
+      "pricingDetail": "The research preview at storm.genie.stanford.edu has no published fee; the open-source knowledge-storm library installs via pip and needs your own LLM and search API keys.",
+      "studentTip": "Do not cite STORM in your thesis. Use it as a personal Wikipedia to understand the topic, then track down the original academic sources in its references.",
+      "limitations": "The developers note the output is not publication-ready; sources are mostly general web pages, not peer-reviewed papers. The demo is a research project with no availability guarantee."
+    },
+    "predis-ai": {
+      "tagline": "Create social posts, carousels, reels and ads from one line of text, with auto-scheduling",
+      "excerpt": "Enter a product description or website link and Predis.ai writes captions, picks hashtags, designs on-brand images, carousels and short videos, and schedules them to Facebook, Instagram, TikTok and LinkedIn.",
+      "pricingDetail": "No permanent free plan; 3-day trial requires a card and charges at the end unless cancelled. Core $19/month billed yearly (1,300 credits), Rise $40/month billed yearly (includes auto-posting).",
+      "studentTip": "Let Predis.ai handle volume production, but write the campaign's big idea and key message yourself. That is the thinking lecturers and employers want to see.",
+      "limitations": "No long-term free plan; automated designs can look templated and need tweaking to keep a distinct brand identity."
+    },
+    "taplio": {
+      "tagline": "AI assistant for LinkedIn personal branding: write, schedule, analyze and find leads",
+      "excerpt": "Taplio draws ideas from millions of viral LinkedIn posts, writes in your voice, schedules posts and tracks profile growth, ideal for B2B marketers and students preparing for the job market.",
+      "pricingDetail": "7-day trial with full Pro access; no free-forever plan but several free LinkedIn tools on the website. Starter $39/month (no AI writing), Growth $69/month ($49 billed yearly, with AI), Pro $199/month.",
+      "studentTip": "Use the 7-day trial to learn the structure of high-performing LinkedIn posts (hook, story, lesson, call to action), then write your own with that formula. The skill stays even if you never pay.",
+      "limitations": "Expensive for students; the cheapest plan has no AI writing. Overusing AI posts can make a profile feel inauthentic."
+    },
+    "hypotenuse-ai": {
+      "tagline": "AI for bulk product descriptions and SEO blog posts for e-commerce",
+      "excerpt": "Upload a product list and Hypotenuse AI writes descriptions, titles and meta descriptions for hundreds of SKUs in your brand voice, plus a sourced SEO blog writer.",
+      "pricingDetail": "A 7-day trial per pricing roundups (not verified on the official page). Entry $29/month ($19 billed yearly, 50,000 words), Essential $87/month; e-commerce plans are custom-quoted.",
+      "studentTip": "Good product copy sells benefits, not specs. Give the AI a customer insight (for example oily skin hates a greasy feel) instead of only specs, and the result becomes far more persuasive.",
+      "limitations": "No long-term free plan; advanced e-commerce plans require a sales quote. Bulk content still needs human review to avoid wrong product specs."
+    },
+    "nano-banana-pro": {
+      "tagline": "Google's image generation and editing model: accurate text in images, consistent characters, 2K/4K output",
+      "excerpt": "Right inside the Gemini app, describe what you want to create posters with crisp text, place products in scenes, swap backgrounds or edit details while keeping faces and layout intact.",
+      "pricingDetail": "Free Gemini accounts get daily image generations (early 2026: about 3 Pro images/day, then standard Nano Banana; limits change with demand). Google AI Pro gives ~100 Pro images/day, AI Ultra ~1,000/day.",
+      "studentTip": "Put the exact text in quotes and state its position (for example title in the top third). If Vietnamese diacritics break, ask it to fix only that line instead of regenerating the whole image.",
+      "limitations": "Free limits are adjusted by Google and may drop at peak times; generated images carry a SynthID watermark. Avoid generating real people or other brands' logos without permission."
+    },
+    "google-pomelli": {
+      "tagline": "Google's free AI marketing tool: reads your website to learn your Business DNA, then builds on-brand campaigns",
+      "excerpt": "Paste a business website and Pomelli extracts colors, fonts, tone and imagery into a Business DNA, suggests campaign ideas and generates social posts, product photos and short videos.",
+      "pricingDetail": "Currently free (Google Labs experiment) with a cap of several hundred image and video generations. Available in over 170 countries and territories including Vietnam; 18+, English only for now.",
+      "studentTip": "Compare the Business DNA Pomelli extracts with the company's official brand guideline. The differences are the brand identity gap worth analyzing in a brand management assignment.",
+      "limitations": "As a Labs experiment, features and limits may change; English only; websites with captchas or bot blocking may fail. Features can vary by country."
+    },
+    "lovart-ai": {
+      "tagline": "AI design agent: brief once, get a full set of logo, identity, posters and campaign assets",
+      "excerpt": "Lovart acts as an AI creative director on an infinite canvas: it reads your brief, plans the design, calls multiple image and video models and returns a consistent asset set you can keep editing.",
+      "pricingDetail": "A free plan is available to try (exact credits were not shown publicly on the pricing page at check time). Paid Basic, Pro, Ultimate and Team plans use monthly credits that do not roll over; see lovart.ai/pricing.",
+      "studentTip": "Write Lovart briefs with a Brand, Audience, Emotion, Deliverables frame. Briefing well is also a core skill for account and strategy roles at agencies.",
+      "limitations": "Monthly credits do not roll over; paid prices are not clearly shown before sign-in. Check AI-generated logos for trademark conflicts before commercial use."
+    },
+    "dreamina-capcut": {
+      "tagline": "CapCut's AI image and video platform with Seedream, Seedance and free daily credits",
+      "excerpt": "Dreamina brings ByteDance's Seedream image and Seedance video models plus several third-party models into one place, with free credits that refresh every day.",
+      "pricingDetail": "Free credits refresh daily (about 120 credits/day in the US; amounts vary by country). Basic ~$15/month (1,575 credits/month, US pricing); Standard and Advanced cost more.",
+      "studentTip": "Test ideas on credit-cheap models first and switch to premium models only for the final render, so you do not burn your daily free credits.",
+      "limitations": "Credits do not guarantee a fixed number of images or videos since models cost differently; some free features may carry branding or download limits. Read the commercial-use terms."
+    },
+    "adcreative-ai": {
+      "tagline": "AI that generates display ad creatives in bulk with predicted performance scores for Google and Meta Ads",
+      "excerpt": "Upload your logo, product photos and brand colors and AdCreative.ai produces hundreds of ad banners in every size, writes headlines and scores each creative's predicted conversion potential.",
+      "pricingDetail": "No free plan; 7-day trial with 10 credits (1 credit per download). Starter $39/month (no video), Professional $249/month (video ads); top-tier pricing differs between sources.",
+      "studentTip": "Do not fully trust the predicted score. Treat it as a hypothesis and validate it with a small-budget A/B test, which is the mindset a performance marketer needs.",
+      "limitations": "Expensive for individuals and students; video ads start at Professional. Scores are a reference model, not a substitute for live data. Capterra reviews say value for money is weak for small businesses."
+    },
+    "higgsfield-ai": {
+      "tagline": "Multi-model AI video studio with ready-made cinematic camera moves for ads and social",
+      "excerpt": "Higgsfield bundles top video models (Kling, Veo, Seedance and more) under one credit balance, plus a library of cinematic camera effects and the Soul image tool for striking ad clips.",
+      "pricingDetail": "Free plan has no monthly credits, limited models, watermark and no commercial use. Starter $19/month (270 credits), Plus $59/month (1,200 credits; $47 billed yearly). Credits do not roll over; a 5-second Kling 720p clip costs about 7.5 credits.",
+      "studentTip": "Test ideas at 720p and export 1080p or 4K only for the final cut. That can give you 3 to 4 times more clips for the same credits.",
+      "limitations": "No free monthly credits; high-resolution clips burn credits fast (4K costs about 4x 720p). Free output is watermarked and not for commercial use."
+    },
+    "arcads-ai": {
+      "tagline": "Create UGC-style video ads with AI actors from a script, in many languages",
+      "excerpt": "Write an ad script, pick an AI actor from hundreds of faces, and Arcads outputs a natural talking-head video that looks like a customer review for TikTok and Meta ads.",
+      "pricingDetail": "No public free plan or trial; pricing appears only after sign-up. Per late-2026 reviews: Starter ~$110/month (10 videos), Creator ~$220/month (20 videos), Pro custom. Any edit requires regenerating the whole video.",
+      "studentTip": "When analyzing the AI UGC trend, cover the ethics: ads with AI actors should be clearly labeled and must not pose as testimonials from real customers.",
+      "limitations": "High cost and no trial; changing one word means regenerating the video. AI-actor ads carry transparency risks: many platforms require AI labels, and posing as real customers may breach advertising rules."
+    },
+    "hedra-ai": {
+      "tagline": "Turn one image and an audio clip into a talking character with natural expressions",
+      "excerpt": "Upload a portrait (real person, cartoon or brand mascot) and a voice file, and Hedra's Character-3 model creates a lip-synced video with lively gestures and emotion.",
+      "pricingDetail": "Per the official plans page: Free 300 credits/month (slower, no commercial use); Lite $10/month ($8 billed yearly, 1,000 credits with rollover); Creator $30/month (4,000 credits). Character-3 costs about 3 credits/second at 540p. Some reviews list different figures, so check before buying.",
+      "studentTip": "Record your own Vietnamese voice and feed it to Hedra for a more natural result than an AI voice. Only use your own photo, your own characters or mascots you have rights to.",
+      "limitations": "The free plan is slow and non-commercial. Some users report support and billing issues. Never use another person's photo without consent."
+    },
+    "submagic": {
+      "tagline": "Auto-add dynamic captions, emojis, B-roll and effects to TikTok, Reels and Shorts",
+      "excerpt": "Upload a talking video and Submagic adds viral-style captions with highlighted words, emojis, zooms, B-roll and silence removal in minutes to boost watch-through rates.",
+      "pricingDetail": "Trial of 3 watermarked videos with no card; no long-term free plan. Starter $19/month ($12 billed yearly, 15 videos up to 2 minutes), Pro $39/month (40 videos), Business $69/month.",
+      "studentTip": "On a tight budget, use CapCut's free auto-captions for everyday videos and save Submagic for key videos that need standout effects.",
+      "limitations": "No long-term free plan; video count and length are capped by plan; 4K export is Business-only. Refund policy is strict."
+    },
+    "otter-ai": {
+      "tagline": "AI meeting notetaker that joins Zoom, Meet and Teams to record, transcribe, summarize and assign tasks",
+      "excerpt": "Otter joins online meetings, transcribes in real time with speaker labels, summarizes key points, lists action items and lets you query past meetings with AI.",
+      "pricingDetail": "Free Basic: 300 transcription minutes/month, 30 minutes per conversation, 3 lifetime file imports. Pro $16.99/month (or ~$8.33/month billed yearly, 1,200 minutes, 90 minutes per conversation).",
+      "studentTip": "Before recording a research interview, get informed consent from the interviewee and state it in your methodology section. It is a mandatory research ethics requirement.",
+      "limitations": "The free plan caps each meeting at 30 minutes and allows only 3 lifetime imports; Vietnamese is not officially supported. Always ask participants before recording."
+    },
+    "prezi-ai": {
+      "tagline": "Non-linear presentations with AI drafting, plus live audience polls and quizzes",
+      "excerpt": "Prezi AI turns an outline into Prezi's signature zoomable presentation, adds polls, quizzes and word clouds that audiences join by QR code, and converts decks into narrated videos.",
+      "pricingDetail": "Free to try with AI credits, no card needed; EDU Plus is up to 80% off standard pricing for verified teachers and students. Specific limits of the free Basic plan are not stated on the official page.",
+      "studentTip": "Only use zoom transitions when they express a big-picture-to-detail relationship in your content. Every transition should have a reason, not just decoration.",
+      "limitations": "Overused zoom effects can make viewers dizzy; some features (learning games) are still in beta. Free plans have limits and presentations are often public."
+    },
+    "google-opal": {
+      "tagline": "Build no-code AI mini-apps from a description by chaining AI steps into a workflow",
+      "excerpt": "Describe the app you want and Opal builds a multi-step workflow using Gemini models, editable visually and shareable by link.",
+      "pricingDetail": "A Google Labs experiment used with a Google account; no fee announced so far (recheck when Google makes it a full product). Expanded to more than 160 countries in November 2025.",
+      "studentTip": "Start by remixing a template app and editing one step at a time. It teaches you to break a process into AI steps, the foundation of marketing automation.",
+      "limitations": "As a Labs experiment, features and policies may change; not suited to complex apps needing their own database or user login."
+    },
+    "base44": {
+      "tagline": "Vibe coding: describe an app and AI builds a full web app with database, login and custom domain",
+      "excerpt": "Base44 (part of Wix) turns a plain-language description into a working web app with built-in database, user auth and analytics; verified students get 50% off.",
+      "pricingDetail": "Free: 25 message credits/month (max 5/day), 100 integration credits, up to 5 apps. Starter $16/month billed yearly ($20 monthly), Builder $40/month billed yearly. 50% off Starter or Builder for students verified by school email.",
+      "studentTip": "Write a spec before opening Base44: screens, data fields and user roles. One complete description saves more credits than ten piecemeal fixes.",
+      "limitations": "The free plan allows only 5 messages a day, so prepare your description carefully; complex apps may need many fix-up rounds. Do not store real users' sensitive data until you understand the security settings."
+    },
+    "profound-ai": {
+      "tagline": "Measure how your brand appears in ChatGPT, Gemini, Perplexity and Google AI Overviews answers",
+      "excerpt": "Profound runs thousands of user-style prompts across AI answer engines to measure brand mentions, cited sources and sentiment, plus Prompt Volumes data on AI search demand.",
+      "pricingDetail": "7-day trial (3 AI engines, 50 prompts/day). In 2026 Profound shifted to custom-priced Enterprise and Agency plans; earlier self-serve tiers (Starter ~$99, Growth ~$399/month) are reported as discontinued. Check the official pricing page before signing up.",
+      "studentTip": "Want to practice GEO for free? Build a list of 20 industry questions, ask ChatGPT, Gemini and Perplexity, and log which brands are mentioned. That is exactly what Profound automates, and it makes good research data.",
+      "limitations": "Enterprise-level cost, not suited to individuals; pricing and the number of tracked AI engines change fast and sources disagree."
     }
   },
   "books": {

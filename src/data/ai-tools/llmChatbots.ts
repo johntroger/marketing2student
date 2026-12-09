@@ -599,5 +599,151 @@ export const llmChatbotsTools: MarketingTool[] = [
     limitations: 'Không hỗ trợ tải lên file PDF nặng hoặc tạo ảnh.',
     studentTip: 'Hãy nhớ địa chỉ siêu ngắn `duck.ai` mỗi khi bạn ngồi trên máy tính lạ ở phòng Lab trường và cần tra cứu nhanh mà không tiện đăng nhập Google.',
     verifiedAt: '2026-11-24'
+  },
+  {
+    id: 571,
+    slug: 'manus-ai',
+    name: 'Manus (AI Agent tự hành)',
+    tagline: 'AI Agent tự lên kế hoạch và làm trọn việc: nghiên cứu thị trường, dựng slide, làm website từ một câu lệnh',
+    excerpt: 'Giao cho Manus một nhiệm vụ nhiều bước (VD: "Phân tích 10 đối thủ ngành trà sữa và làm bảng so sánh"), Agent tự duyệt web, thu thập dữ liệu, viết báo cáo và xuất file hoàn chỉnh trong khi bạn làm việc khác.',
+    category: 'Mô hình Ngôn ngữ & Chatbot AI',
+    categorySlug: 'llm-chatbots',
+    pricing: 'Freemium',
+    pricingDetail: 'Gói Free có tín dụng làm mới hằng ngày (khoảng 300 credits/ngày, 1 tác vụ cùng lúc theo các trang tổng hợp giá 2026); gói Standard từ ~$20/tháng (~4.000 credits). Manus thay đổi bảng giá thường xuyên, kiểm tra lại tại manus.im trước khi nâng cấp.',
+    level: 'Trung bình',
+    officialUrl: 'https://manus.im/',
+    tags: ['AI Agent', 'Autonomous Research', 'Market Research', 'Meta'],
+    whatIsIt: 'Manus là AI Agent đa năng tự hành (General AI Agent) ra mắt tháng 3/2025 và được Meta mua lại cuối năm 2025. Khác chatbot chỉ trả lời từng câu, Manus tự chia nhỏ nhiệm vụ, mở trình duyệt ảo để tìm kiếm, chạy code, tổng hợp dữ liệu rồi bàn giao sản phẩm cuối như báo cáo, bảng tính, slide hoặc website.',
+    bestFor: 'Sinh viên và Marketer cần giao trọn các việc nghiên cứu tốn thời gian (quét đối thủ, tổng hợp xu hướng, lập danh sách KOL) để tập trung vào phần phân tích và ra quyết định. Chưa cần nếu bạn chỉ hỏi đáp ngắn, khi đó ChatGPT hoặc Gemini nhanh hơn.',
+    platforms: 'Web Browser, iOS & Android App',
+    vietnameseSupport: 'Hiểu yêu cầu tiếng Việt và viết báo cáo tiếng Việt tốt; nguồn tìm kiếm chủ yếu là web quốc tế nên nên chỉ định rõ "ưu tiên nguồn Việt Nam" khi cần dữ liệu trong nước.',
+    studentPerk: 'Tín dụng miễn phí làm mới mỗi ngày đủ chạy thử 1–2 tác vụ nghiên cứu ngắn; nên dùng cho những việc nặng nhất trong đồ án thay vì hỏi vặt.',
+    useCases: [
+      'Lập bảng phân tích đối thủ cạnh tranh (giá, kênh bán, thông điệp chính) cho môn Quản trị Marketing chỉ từ một câu lệnh.',
+      'Tổng hợp 20 chiến dịch Tết nổi bật của các thương hiệu FMCG kèm link nguồn để làm phần tổng quan thực tiễn.',
+      'Dựng nhanh một landing page giới thiệu dự án khởi nghiệp của nhóm để trình bày trước hội đồng.'
+    ],
+    quickSteps: [
+      'Đăng ký tài khoản tại manus.im bằng Google.',
+      'Viết nhiệm vụ cụ thể: mục tiêu, phạm vi, định dạng đầu ra mong muốn (bảng Excel, báo cáo Word, slide).',
+      'Theo dõi Agent làm việc ở cửa sổ bên phải, có thể chen vào để chỉnh hướng giữa chừng.',
+      'Tải file kết quả và kiểm tra lại từng nguồn trích dẫn trước khi đưa vào bài.'
+    ],
+    samplePromptOrTask: 'Nghiên cứu 8 thương hiệu cà phê chuỗi tại TP.HCM (Highlands, Phúc Long, Katinat, The Coffee House, Cộng, Trung Nguyên E-Coffee, Starbucks, Phê La). Lập bảng so sánh: khoảng giá ly best-seller, số cửa hàng ước tính, định vị thương hiệu, kênh mạng xã hội mạnh nhất. Ghi link nguồn cho từng ô dữ liệu và xuất file Excel.',
+    pros: [
+      'Làm được trọn quy trình nhiều bước mà chatbot thông thường phải hỏi đi hỏi lại nhiều lần.',
+      'Xuất sản phẩm hoàn chỉnh (file, slide, website) thay vì chỉ trả lời bằng chữ.'
+    ],
+    limitations: 'Tác vụ dài tiêu tốn nhiều credits và có thể dừng giữa chừng khi hết hạn mức; dữ liệu Agent tự thu thập vẫn có thể sai hoặc lỗi thời nên bắt buộc kiểm chứng nguồn.',
+    studentTip: 'Viết nhiệm vụ cho Manus như viết brief cho một thực tập sinh: nêu rõ mục tiêu, phạm vi, nguồn ưu tiên và định dạng đầu ra. Brief càng rõ, càng ít tốn credits chạy lại.',
+    alternatives: [
+      { name: 'Genspark', slug: 'genspark-ai', comparison: 'Genspark có gói miễn phí hằng ngày và mạnh về tạo slide/tài liệu; Manus mạnh hơn ở các tác vụ nghiên cứu dài nhiều bước.' },
+      { name: 'ChatGPT (Agent mode)', slug: 'chatgpt-openai', comparison: 'Chế độ Agent của ChatGPT cần gói trả phí; Manus cho chạy thử miễn phí bằng credits hằng ngày.' }
+    ],
+    faqs: [
+      {
+        q: 'Manus khác gì ChatGPT?',
+        a: 'ChatGPT chủ yếu trả lời trong khung chat. Manus là Agent tự hành: tự mở web, chạy nhiều bước và bàn giao sản phẩm cuối (file, slide, website) mà bạn không phải nhắc từng bước.'
+      },
+      {
+        q: 'Dữ liệu Manus thu thập có dùng thẳng vào khóa luận được không?',
+        a: 'Không nên dùng thẳng. Hãy mở từng link nguồn Manus đưa ra để kiểm tra, rồi trích dẫn nguồn gốc (báo cáo, bài báo) thay vì trích dẫn Manus.'
+      }
+    ],
+    verifiedAt: '2026-12-09'
+  },
+  {
+    id: 572,
+    slug: 'genspark-ai',
+    name: 'Genspark (AI Super Agent)',
+    tagline: 'Không gian làm việc AI tất cả trong một: tạo Slide, Docs, Sheets, ảnh, video và tìm kiếm chuyên sâu',
+    excerpt: 'Genspark gom nhiều mô hình AI hàng đầu vào một "Super Agent": gõ một yêu cầu là nhận về bộ slide thuyết trình, bảng tính phân tích hay trang tài liệu có nguồn tham khảo.',
+    category: 'Mô hình Ngôn ngữ & Chatbot AI',
+    categorySlug: 'llm-chatbots',
+    pricing: 'Freemium',
+    pricingDetail: 'Gói Free khoảng 100 credits/ngày; Plus $24,99/tháng (hoặc $19,99/tháng trả năm, 10.000 credits/tháng); Pro $249,99/tháng. Ưu đãi chat và tạo ảnh không tốn credits trên gói trả phí là khuyến mãi đến 31/12/2026.',
+    level: 'Cơ bản',
+    officialUrl: 'https://www.genspark.ai/',
+    tags: ['Super Agent', 'AI Slides', 'AI Sheets', 'Deep Research'],
+    whatIsIt: 'Genspark là nền tảng AI Agent do startup MainFunc (Palo Alto) phát triển, kết hợp nhiều mô hình ngôn ngữ, tạo ảnh và video trong một không gian. Các Agent chuyên biệt như AI Slides, AI Sheets, AI Docs và Deep Research nhận một câu lệnh rồi tự tìm dữ liệu, dựng nội dung và xuất file có thể chỉnh sửa.',
+    bestFor: 'Sinh viên cần làm nhanh slide thuyết trình, bảng tổng hợp số liệu hoặc báo cáo có nguồn trích dẫn; Marketer muốn một công cụ thay thế nhiều gói đăng ký riêng lẻ.',
+    platforms: 'Web Browser, ứng dụng di động',
+    vietnameseSupport: 'Nhận lệnh và xuất nội dung tiếng Việt; font chữ trong slide hiển thị đủ dấu.',
+    studentPerk: 'Credits miễn phí làm mới mỗi ngày đủ tạo thử một bộ slide ngắn hoặc một bản nghiên cứu nhanh mà không cần thẻ thanh toán.',
+    useCases: [
+      'Tạo bộ slide 10 trang phân tích SWOT một thương hiệu kèm biểu đồ, xuất sang PowerPoint để nhóm chỉnh sửa tiếp.',
+      'Dùng AI Sheets lập bảng so sánh giá và tính năng của 10 ứng dụng giao đồ ăn tại Việt Nam.',
+      'Chạy Deep Research để có bản tổng quan xu hướng Social Commerce kèm danh sách nguồn.'
+    ],
+    quickSteps: [
+      'Đăng nhập genspark.ai bằng Google.',
+      'Chọn Agent phù hợp (AI Slides, AI Sheets, AI Docs hoặc Super Agent).',
+      'Mô tả yêu cầu, đối tượng người xem và số trang/số dòng mong muốn.',
+      'Chỉnh sửa trực tiếp trên kết quả rồi xuất PowerPoint, PDF hoặc chia sẻ link.'
+    ],
+    pros: [
+      'Một tài khoản dùng được nhiều mô hình và nhiều loại đầu ra (slide, bảng tính, ảnh, video).',
+      'Gói miễn phí làm mới hằng ngày, phù hợp để học và thử nghiệm.'
+    ],
+    limitations: 'Credits không cộng dồn sang tháng sau; các tác vụ tạo video và nghiên cứu sâu tốn nhiều credits. Một số đánh giá người dùng phàn nàn về chính sách thanh toán, nên đọc kỹ điều khoản trước khi nâng cấp.',
+    studentTip: 'Dùng Genspark để có bản nháp slide đầu tiên trong 5 phút, sau đó dành thời gian còn lại kiểm tra số liệu và luyện thuyết trình, phần mà giảng viên chấm điểm nhiều nhất.',
+    alternatives: [
+      { name: 'Gamma App', slug: 'gamma-app', comparison: 'Gamma chuyên sâu về thiết kế slide đẹp; Genspark rộng hơn, tự tìm dữ liệu trên web để đưa vào slide.' },
+      { name: 'Manus', slug: 'manus-ai', comparison: 'Manus mạnh ở tác vụ nghiên cứu nhiều bước; Genspark thân thiện hơn cho người mới và có nhiều Agent làm sẵn.' }
+    ],
+    faqs: [
+      {
+        q: 'Genspark có miễn phí không?',
+        a: 'Có gói Free với khoảng 100 credits làm mới mỗi ngày. Các tác vụ nặng như video hoặc nghiên cứu sâu sẽ cần gói Plus trở lên.'
+      }
+    ],
+    verifiedAt: '2026-12-09'
+  },
+  {
+    id: 573,
+    slug: 'perplexity-comet',
+    name: 'Comet Browser (Perplexity)',
+    tagline: 'Trình duyệt web tích hợp trợ lý AI: tóm tắt trang, so sánh tab và tự thao tác trên web thay bạn',
+    excerpt: 'Comet là trình duyệt do Perplexity phát triển, miễn phí cho mọi người từ 10/2025: hỏi AI ngay trên trang đang xem, tóm tắt nhiều tab cùng lúc và nhờ trợ lý điền form, tìm sản phẩm.',
+    category: 'Mô hình Ngôn ngữ & Chatbot AI',
+    categorySlug: 'llm-chatbots',
+    pricing: 'Freemium',
+    pricingDetail: 'Tải và dùng miễn phí (trợ lý sidecar). Gói Perplexity Pro ~$20/tháng mở rộng hạn mức; trợ lý chạy nền (background assistant) dành cho gói Max. Comet Plus (tin tức có bản quyền) ~$5/tháng, đã gồm trong Pro/Max.',
+    level: 'Cơ bản',
+    officialUrl: 'https://www.perplexity.ai/comet',
+    tags: ['AI Browser', 'Agentic Browsing', 'Perplexity', 'Research'],
+    whatIsIt: 'Comet là trình duyệt web dựa trên Chromium do Perplexity phát triển, có trợ lý AI luôn mở bên cạnh trang web. Trợ lý đọc được nội dung trang và các tab đang mở để tóm tắt, so sánh, trả lời câu hỏi kèm nguồn, đồng thời có thể tự thực hiện một số thao tác như mở trang, điền thông tin hay tìm sản phẩm.',
+    bestFor: 'Sinh viên đọc nhiều tài liệu web mỗi ngày và Marketer phải theo dõi nhiều trang đối thủ, muốn hỏi AI ngay trên trang thay vì copy sang cửa sổ chat khác.',
+    platforms: 'Windows, macOS, Android (bản iOS: kiểm tra App Store tại thời điểm dùng)',
+    vietnameseSupport: 'Trợ lý trả lời bằng tiếng Việt và tóm tắt tốt các trang báo tiếng Việt.',
+    studentPerk: 'Miễn phí tải về; cài đặt nhập được dấu trang và tiện ích từ Chrome nên chuyển sang dùng rất nhanh.',
+    useCases: [
+      'Mở 5 trang sản phẩm của các đối thủ rồi yêu cầu Comet lập bảng so sánh giá, khuyến mãi và thông điệp chính.',
+      'Tóm tắt một bài báo dài trên Harvard Business Review thành 5 ý chính bằng tiếng Việt.',
+      'Nhờ trợ lý tìm và tổng hợp các bài viết mới nhất về một chiến dịch đang viral.'
+    ],
+    quickSteps: [
+      'Tải Comet tại perplexity.ai/comet và đăng nhập tài khoản Perplexity.',
+      'Nhập dấu trang và tiện ích từ Chrome khi được hỏi.',
+      'Mở trang cần đọc, bấm nút Assistant để hỏi AI về chính trang đó.',
+      'Dùng lệnh như "so sánh các tab đang mở" để tổng hợp nhiều nguồn một lúc.'
+    ],
+    pros: [
+      'Trợ lý hiểu ngữ cảnh trang đang mở, không phải copy-paste.',
+      'Câu trả lời có trích nguồn theo phong cách Perplexity, dễ kiểm chứng.'
+    ],
+    limitations: 'Trình duyệt Agent có rủi ro bảo mật mới (như prompt injection từ trang web độc hại); không nên để trợ lý tự thao tác trên tài khoản ngân hàng hay email quan trọng. Một số tính năng nâng cao chỉ có ở gói trả phí.',
+    studentTip: 'Tạo một hồ sơ (profile) Comet riêng cho việc học và nghiên cứu, không đăng nhập tài khoản thanh toán ở đó, để vừa tận dụng AI vừa an toàn.',
+    alternatives: [
+      { name: 'Perplexity AI', slug: 'perplexity-ai', comparison: 'Perplexity web/app là công cụ tìm kiếm hỏi đáp; Comet đưa trợ lý đó vào ngay trình duyệt để làm việc trên trang đang mở.' },
+      { name: 'Monica AI', slug: 'monica-ai', comparison: 'Monica là tiện ích gắn vào Chrome sẵn có; Comet là trình duyệt riêng với khả năng tự thao tác sâu hơn.' }
+    ],
+    faqs: [
+      {
+        q: 'Comet có thay được Chrome không?',
+        a: 'Comet dựa trên Chromium nên dùng được hầu hết tiện ích Chrome. Bạn có thể dùng song song: Comet cho nghiên cứu, Chrome cho các tài khoản quan trọng.'
+      }
+    ],
+    verifiedAt: '2026-12-09'
   }
 ];
