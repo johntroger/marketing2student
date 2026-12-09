@@ -463,5 +463,46 @@ export const aiSlidesProductivityTools: MarketingTool[] = [
       { name: 'Beautiful.ai', slug: 'beautiful-ai', comparison: 'Beautiful.ai tự căn chỉnh bố cục slide truyền thống; Prezi phù hợp hơn cho bài kể chuyện nhiều tầng ý.' }
     ],
     verifiedAt: '2026-12-09'
+  },
+  {
+    id: 641,
+    slug: 'presentations-ai',
+    name: 'Presentations.AI',
+    tagline: 'Tạo slide thuyết trình bằng AI với giá theo sức mua từng nước, có gói Student riêng',
+    excerpt: 'Nhập chủ đề hoặc tài liệu, Presentations.AI dựng bộ slide có bố cục, biểu đồ và hình ảnh theo bộ nhận diện thương hiệu; giá được điều chỉnh theo sức mua, tại Việt Nam rẻ hơn đáng kể.',
+    category: 'AI Làm Slide, Sơ đồ & Năng suất',
+    categorySlug: 'ai-slides-productivity',
+    pricing: 'Freemium',
+    pricingDetail: 'Gói Starter miễn phí, không có dùng thử gói trả phí. Giá theo sức mua: tại Việt Nam Basic ~$5/tháng, Pro ~$12/tháng (giá Mỹ: Basic $11, Pro $30). Có gói Student $15/tháng ($144/năm, giá Mỹ) (theo trang giá công bố 11/2026).',
+    level: 'Cơ bản',
+    officialUrl: 'https://www.presentations.ai/',
+    tags: ['AI Presentation', 'Brand Sync', 'Student Plan', 'Regional Pricing'],
+    whatIsIt: 'Presentations.AI là công cụ tạo bài thuyết trình bằng AI: từ một chủ đề, dàn ý hoặc tài liệu, AI tự dựng bộ slide với bố cục thông minh tự căn chỉnh, biểu đồ, hình ảnh và áp bộ nhận diện thương hiệu; giá các gói được điều chỉnh theo sức mua tại 136 quốc gia.',
+    bestFor: 'Sinh viên cần làm slide nhanh với chi phí thấp, đặc biệt khi muốn nâng cấp gói trả phí với mức giá theo thị trường Việt Nam.',
+    platforms: 'Web Browser',
+    vietnameseSupport: 'Tạo được nội dung tiếng Việt; nên kiểm tra font hiển thị đủ dấu sau khi đổi giao diện.',
+    studentPerk: 'Gói Starter miễn phí; giá theo sức mua giúp gói Basic tại Việt Nam chỉ khoảng $5/tháng.',
+    useCases: [
+      'Tạo slide thuyết trình kế hoạch marketing 12 trang từ dàn ý Word.',
+      'Áp màu và logo của CLB lên toàn bộ slide để báo cáo hoạt động học kỳ.',
+      'Chuyển số liệu khảo sát thành biểu đồ trong slide.'
+    ],
+    quickSteps: [
+      'Đăng ký presentations.ai.',
+      'Nhập chủ đề, dán dàn ý hoặc tải tài liệu.',
+      'Chọn phong cách, thêm logo và màu thương hiệu.',
+      'Chỉnh nội dung từng slide và xuất PowerPoint hoặc PDF.'
+    ],
+    pros: [
+      'Giá theo sức mua rất có lợi cho sinh viên Việt Nam.',
+      'Bố cục tự căn chỉnh khi thêm bớt nội dung.'
+    ],
+    limitations: 'Gói miễn phí giới hạn tính năng và credits AI; không có dùng thử gói trả phí trước khi mua.',
+    studentTip: 'Kiểm tra giá hiển thị khi đăng nhập từ Việt Nam trước khi mua: gói Basic theo giá địa phương rẻ hơn gói Student giá Mỹ.',
+    alternatives: [
+      { name: 'Gamma App', slug: 'gamma-app', comparison: 'Gamma có gói miễn phí hào phóng và cộng đồng lớn; Presentations.AI có lợi thế giá theo sức mua khi nâng cấp.' },
+      { name: 'Beautiful.ai', slug: 'beautiful-ai', comparison: 'Beautiful.ai mạnh về slide doanh nghiệp tự căn chỉnh; Presentations.AI rẻ hơn tại Việt Nam.' }
+    ],
+    verifiedAt: '2026-12-09'
   }
 ];

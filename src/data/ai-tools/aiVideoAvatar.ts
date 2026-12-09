@@ -676,5 +676,128 @@ export const aiVideoAvatarTools: MarketingTool[] = [
       { name: 'OpusClip', slug: 'opus-clip', comparison: 'OpusClip chuyên cắt video dài thành clip viral; Submagic chuyên làm đẹp phụ đề và hiệu ứng.' }
     ],
     verifiedAt: '2026-12-09'
+  },
+  {
+    id: 636,
+    slug: 'pictory-ai',
+    name: 'Pictory',
+    tagline: 'Biến bài blog, kịch bản hoặc link bài viết thành video có cảnh minh họa, phụ đề và giọng đọc AI',
+    excerpt: 'Dán một bài viết hoặc kịch bản, Pictory tự chia cảnh, chọn video minh họa từ kho, thêm phụ đề và giọng đọc AI để ra video giới thiệu, video tóm tắt bài blog hay clip mạng xã hội.',
+    category: 'AI Tạo Video, Avatar & Cắt Clip',
+    categorySlug: 'ai-video-avatar',
+    pricing: 'Dùng thử / Trả phí',
+    pricingDetail: 'Không có gói miễn phí lâu dài; dùng thử 14 ngày với 300 credits (khoảng 10 phút video, tối đa 3 video, có logo Pictory). Starter $25/tháng trả năm ($29 trả tháng, ~30 phút video/tháng), Professional $35/tháng trả năm ($59 trả tháng).',
+    level: 'Cơ bản',
+    officialUrl: 'https://pictory.ai/',
+    tags: ['Text-to-Video', 'Blog to Video', 'Stock Footage', 'AI Voiceover'],
+    whatIsIt: 'Pictory là công cụ tạo video từ văn bản: phân tích kịch bản, bài blog hoặc link bài viết để tự chia thành các cảnh, ghép video và hình ảnh từ kho có bản quyền, thêm phụ đề, nhạc nền và giọng đọc AI. Công cụ cũng cắt highlight từ video dài và có API, máy chủ MCP cho tự động hóa.',
+    bestFor: 'Sinh viên cần làm video thuyết minh cho bài tập mà không có cảnh quay riêng; Content Marketer muốn tái sử dụng bài blog thành video cho YouTube, LinkedIn.',
+    platforms: 'Web Browser, API',
+    vietnameseSupport: 'Có công cụ dịch video sang tiếng Việt; giọng đọc AI tiếng Việt và phụ đề nên được nghe, đọc soát trước khi xuất.',
+    studentPerk: 'Bản dùng thử 14 ngày đủ làm 2–3 video ngắn cho đồ án mà không cần cảnh quay.',
+    useCases: [
+      'Biến bài phân tích thị trường 1.500 chữ thành video tóm tắt 2 phút có phụ đề.',
+      'Làm video giới thiệu sản phẩm cho dự án khởi nghiệp từ kịch bản viết sẵn.',
+      'Cắt các đoạn hay từ buổi webinar dài thành clip ngắn.'
+    ],
+    quickSteps: [
+      'Đăng ký dùng thử tại pictory.ai.',
+      'Chọn "Script to Video" hoặc "Article to Video", dán nội dung.',
+      'Duyệt từng cảnh, đổi cảnh minh họa chưa phù hợp, chọn giọng đọc và nhạc.',
+      'Xuất video và tải về.'
+    ],
+    pros: [
+      'Không cần cảnh quay riêng vẫn có video hoàn chỉnh.',
+      'Kho video minh họa có bản quyền tích hợp sẵn.'
+    ],
+    limitations: 'Không có gói miễn phí lâu dài; cảnh minh họa từ kho đôi khi chung chung, thiếu bối cảnh Việt Nam. Số phút video mỗi tháng khác nhau giữa trang chính thức và một số trang đánh giá.',
+    studentTip: 'Viết kịch bản mỗi câu một ý cụ thể, có danh từ hình ảnh rõ ("sinh viên đang mua cà phê") để AI chọn cảnh minh họa sát nghĩa hơn.',
+    alternatives: [
+      { name: 'InVideo AI', slug: 'invideo-ai', comparison: 'InVideo AI tạo video từ một câu lệnh với nhiều tùy chọn chỉnh bằng lời; Pictory mạnh ở chuyển bài viết dài thành video.' },
+      { name: 'Fliki', slug: 'fliki-ai', comparison: 'Fliki mạnh về giọng đọc đa ngôn ngữ; Pictory mạnh về ghép cảnh minh họa từ kho.' }
+    ],
+    verifiedAt: '2026-12-09'
+  },
+  {
+    id: 637,
+    slug: 'vidu-ai',
+    name: 'Vidu (Shengshu)',
+    tagline: 'Mô hình tạo video AI từ ảnh và chữ, giữ nhân vật và sản phẩm nhất quán qua nhiều ảnh tham chiếu',
+    excerpt: 'Vidu cho tạo clip ngắn từ câu lệnh hoặc ảnh, nổi bật với tính năng ghép nhiều ảnh tham chiếu (nhân vật, sản phẩm, bối cảnh) vào cùng một cảnh, hợp làm video quảng cáo sản phẩm.',
+    category: 'AI Tạo Video, Avatar & Cắt Clip',
+    categorySlug: 'ai-video-avatar',
+    pricing: 'Freemium',
+    pricingDetail: 'Bản miễn phí có credits dùng thử và credits đăng nhập hằng ngày, chỉ xuất 540p, không dùng thương mại. Standard $10/tháng ($99/năm, 800 credits, có quyền thương mại), Premium $43/tháng. Credits gói tháng hết hạn sau 30 ngày (số liệu tổng hợp từ trang giá Vidu tháng 11/2026).',
+    level: 'Cơ bản',
+    officialUrl: 'https://www.vidu.com/',
+    tags: ['AI Video', 'Reference to Video', 'Product Video', 'Image to Video'],
+    whatIsIt: 'Vidu là nền tảng tạo video AI do Shengshu Technology phát triển, tạo clip từ chữ, từ ảnh hoặc từ nhiều ảnh tham chiếu. Tính năng tham chiếu cho phép đưa nhân vật, sản phẩm và bối cảnh từ các ảnh khác nhau vào một cảnh mà vẫn giữ đặc điểm nhận dạng, phù hợp video quảng cáo và kể chuyện thương hiệu.',
+    bestFor: 'Sinh viên và Marketer cần clip sản phẩm, clip giới thiệu nhân vật thương hiệu với chi phí thấp; người muốn thử mô hình video thay thế Kling, Hailuo.',
+    platforms: 'Web Browser (vidu.com), API',
+    vietnameseSupport: 'Nên viết câu lệnh bằng tiếng Anh để điều khiển chuyển động chính xác.',
+    studentPerk: 'Credits đăng nhập hằng ngày đủ thử ý tưởng ở 540p; gói Standard $10/tháng là mức vào cửa thấp nếu cần quyền thương mại.',
+    useCases: [
+      'Ghép ảnh sản phẩm son môi với ảnh người mẫu và bối cảnh studio thành clip quảng cáo 5 giây.',
+      'Tạo chuỗi clip có cùng linh vật thương hiệu ở nhiều bối cảnh khác nhau.',
+      'Biến ảnh minh họa tĩnh trong slide thành đoạn chuyển động ngắn.'
+    ],
+    quickSteps: [
+      'Đăng ký vidu.com và chọn chế độ (Text, Image hoặc Reference to Video).',
+      'Tải các ảnh tham chiếu và viết mô tả hành động, góc máy.',
+      'Tạo ở 540p để thử, chỉnh câu lệnh đến khi ưng.',
+      'Tạo bản độ phân giải cao (gói trả phí) và tải về.'
+    ],
+    pros: [
+      'Tham chiếu nhiều ảnh giữ nhân vật và sản phẩm nhất quán.',
+      'Gói trả phí khởi điểm thấp, có quyền thương mại.'
+    ],
+    limitations: 'Bản miễn phí chỉ 540p, không dùng thương mại; credits gói tháng hết hạn sau 30 ngày, không hoàn tiền. Số liệu giá lấy qua trang tổng hợp, nên kiểm tra lại trên vidu.com.',
+    studentTip: 'Ảnh tham chiếu nên nền sạch, chủ thể rõ. Ảnh càng "sạch", Vidu càng giữ đúng chi tiết sản phẩm như logo, màu bao bì.',
+    alternatives: [
+      { name: 'Kling AI', slug: 'kling-ai', comparison: 'Kling có chất lượng chuyển động hàng đầu và credits miễn phí hằng ngày; Vidu mạnh ở ghép nhiều ảnh tham chiếu.' },
+      { name: 'Hailuo AI', slug: 'hailuo-minimax-video', comparison: 'Hailuo mạnh về hiệu ứng điện ảnh; Vidu phù hợp clip sản phẩm cần giữ đúng chi tiết.' }
+    ],
+    verifiedAt: '2026-12-09'
+  },
+  {
+    id: 638,
+    slug: 'pippit-ai',
+    name: 'Pippit (CapCut)',
+    tagline: 'AI Agent làm video và ảnh bán hàng: dán link sản phẩm, nhận video quảng cáo, avatar và lịch đăng',
+    excerpt: 'Pippit (tên mới của CapCut Commerce Pro) tạo video quảng cáo từ link sản phẩm, ảnh sản phẩm trên nền mới, video avatar giới thiệu, và lên lịch đăng TikTok, Facebook, Instagram.',
+    category: 'AI Tạo Video, Avatar & Cắt Clip',
+    categorySlug: 'ai-video-avatar',
+    pricing: 'Freemium',
+    pricingDetail: 'Dùng miễn phí với credits hằng ngày, không cần thẻ; gói trả phí bỏ thủy vân. Trang giá hiển thị các gói Starter, Plus, Pro nhưng không ghi rõ mức nào là theo tháng hay theo năm, nên xem kỹ trước khi thanh toán.',
+    level: 'Cơ bản',
+    officialUrl: 'https://www.pippit.ai/',
+    tags: ['CapCut', 'Product Video', 'E-commerce', 'AI Avatar'],
+    whatIsIt: 'Pippit là AI Agent sáng tạo của CapCut (ByteDance) dành cho người bán hàng và Marketer, đổi tên từ CapCut Commerce Pro. Công cụ tạo video quảng cáo từ link hoặc ảnh sản phẩm, chụp ảnh sản phẩm bằng AI, tạo avatar nói giới thiệu sản phẩm, dùng mẫu video xu hướng và lên lịch đăng lên các mạng xã hội.',
+    bestFor: 'Sinh viên kinh doanh online trên TikTok Shop, Shopee; nhân viên content thương mại điện tử cần nhiều video sản phẩm mỗi ngày.',
+    platforms: 'Web Browser',
+    vietnameseSupport: 'Hệ sinh thái CapCut hỗ trợ giao diện tiếng Việt; giọng đọc và phụ đề tiếng Việt nên được nghe kiểm tra trước khi đăng.',
+    studentPerk: 'Credits miễn phí hằng ngày, không cần thẻ, đủ làm vài video sản phẩm mỗi ngày (có thủy vân).',
+    useCases: [
+      'Dán link sản phẩm Shopee để tạo 5 video quảng cáo ngắn theo các mẫu đang thịnh hành.',
+      'Đổi nền ảnh sản phẩm chụp ở nhà thành ảnh studio cho gian hàng.',
+      'Tạo video avatar giới thiệu sản phẩm khi chưa có người mẫu quay.'
+    ],
+    quickSteps: [
+      'Đăng nhập pippit.ai bằng tài khoản CapCut hoặc TikTok.',
+      'Dán link sản phẩm hoặc tải ảnh sản phẩm lên.',
+      'Chọn mẫu video, avatar và kịch bản AI đề xuất, chỉnh nội dung.',
+      'Xuất video hoặc lên lịch đăng thẳng lên mạng xã hội.'
+    ],
+    pros: [
+      'Làm video sản phẩm cực nhanh từ một link.',
+      'Liên thông CapCut và TikTok, nắm bắt mẫu video xu hướng.'
+    ],
+    limitations: 'Bản miễn phí có thủy vân; bảng giá dễ gây nhầm giữa trả tháng và trả năm. Video theo mẫu dễ giống đối thủ nếu không tùy biến.',
+    studentTip: 'Dùng mẫu xu hướng để có bản nháp nhanh, nhưng luôn thay câu hook 3 giây đầu bằng insight riêng của khách hàng mục tiêu, phần quyết định người xem có lướt qua hay không.',
+    alternatives: [
+      { name: 'Creatify AI', slug: 'creatify-ai', comparison: 'Creatify cũng tạo video quảng cáo từ link sản phẩm, mạnh về avatar UGC; Pippit gắn với hệ sinh thái CapCut, TikTok.' },
+      { name: 'CapCut', slug: 'capcut', comparison: 'CapCut là trình dựng video tự làm; Pippit để AI tự tạo video bán hàng từ link.' }
+    ],
+    verifiedAt: '2026-12-09'
   }
 ];

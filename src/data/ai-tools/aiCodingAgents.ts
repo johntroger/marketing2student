@@ -642,5 +642,169 @@ export const aiCodingAgentsTools: MarketingTool[] = [
       { name: 'Peec AI', slug: 'peec-ai', comparison: 'Peec AI là nền tảng GEO của châu Âu với giao diện gọn và giá tự phục vụ; Profound có thêm dữ liệu Prompt Volumes.' }
     ],
     verifiedAt: '2026-12-09'
+  },
+  {
+    id: 643,
+    slug: 'claude-code',
+    name: 'Claude Code (Anthropic)',
+    tagline: 'AI Agent lập trình của Anthropic: đọc dự án, viết code, chạy lệnh và tự sửa lỗi theo yêu cầu bằng lời',
+    excerpt: 'Claude Code làm việc trực tiếp trong thư mục dự án: đọc toàn bộ mã nguồn, sửa nhiều file, chạy kiểm thử và lệnh terminal, giúp dựng website, công cụ phân tích dữ liệu hay tự động hóa marketing.',
+    category: 'AI Dựng Web/App, GEO & AI Agents',
+    categorySlug: 'ai-coding-agents',
+    pricing: 'Dùng thử / Trả phí',
+    pricingDetail: 'Không có trong gói Claude miễn phí; đi kèm gói Pro $20/tháng ($17/tháng trả năm), Max $100 hoặc $200/tháng, hoặc trả theo token qua API. Chat và Claude Code dùng chung hạn mức theo khung 5 giờ và giới hạn tuần.',
+    level: 'Trung bình',
+    officialUrl: 'https://claude.com/product/claude-code',
+    tags: ['AI Coding Agent', 'Vibe Coding', 'Automation', 'Anthropic'],
+    whatIsIt: 'Claude Code là AI Agent lập trình do Anthropic phát triển, chạy trong terminal, tiện ích IDE, ứng dụng máy tính và trên web. Agent đọc hiểu cả dự án, lập kế hoạch, sửa nhiều file, chạy lệnh và kiểm thử, rồi báo lại kết quả; người dùng giao việc bằng ngôn ngữ tự nhiên và duyệt từng thay đổi.',
+    bestFor: 'Sinh viên Marketing muốn tự làm website cá nhân, script tự động hóa báo cáo, phân tích dữ liệu bằng Python; người đã quen "vibe coding" và muốn kiểm soát mã nguồn thật thay vì nền tảng khép kín.',
+    platforms: 'Terminal (macOS, Linux, Windows), tiện ích VS Code và JetBrains, ứng dụng Claude Desktop, Web',
+    vietnameseSupport: 'Nhận yêu cầu và trả lời bằng tiếng Việt tốt; tên biến và chú thích code thường viết bằng tiếng Anh.',
+    studentPerk: 'Không có gói sinh viên riêng; gói Pro là mức thấp nhất dùng được Claude Code, phù hợp khi bạn có dự án cụ thể cần làm trong một tháng.',
+    useCases: [
+      'Dựng website portfolio cá nhân bằng HTML/React và hướng dẫn đưa lên hosting.',
+      'Viết script Python tự động gộp dữ liệu quảng cáo từ nhiều file Excel thành báo cáo tuần.',
+      'Phân tích file khảo sát CSV, vẽ biểu đồ và giải thích kết quả.'
+    ],
+    quickSteps: [
+      'Đăng ký gói Claude Pro trở lên, cài Claude Code theo hướng dẫn chính thức hoặc mở bản Web/Desktop.',
+      'Mở thư mục dự án và mô tả việc cần làm bằng lời.',
+      'Đọc kế hoạch Agent đề xuất, cho phép từng thay đổi hoặc lệnh.',
+      'Kiểm tra kết quả, dùng Git để lưu lại các phiên bản.'
+    ],
+    pros: [
+      'Làm việc trên mã nguồn thật, bạn sở hữu và mang đi đâu cũng được.',
+      'Tự chạy lệnh, kiểm thử và sửa lỗi nhiều bước.'
+    ],
+    limitations: 'Cần gói trả phí; hạn mức theo khung thời gian có thể hết khi làm việc nặng. Người chưa biết gì về code vẫn cần học cơ bản về thư mục, terminal và Git để dùng an toàn.',
+    studentTip: 'Luôn dùng Git trước khi giao việc cho Agent: nếu kết quả sai, bạn quay lại phiên bản cũ trong vài giây. Đây cũng là kỹ năng nhà tuyển dụng đánh giá cao.',
+    alternatives: [
+      { name: 'Cursor', slug: 'cursor-ai-editor', comparison: 'Cursor là trình soạn code có AI tích hợp; Claude Code là Agent làm việc nhiều bước, chạy được cả trong terminal lẫn IDE.' },
+      { name: 'GitHub Copilot', slug: 'github-copilot', comparison: 'GitHub Copilot miễn phí cho sinh viên qua GitHub Education; Claude Code cần gói trả phí nhưng mạnh ở tác vụ dài nhiều bước.' }
+    ],
+    verifiedAt: '2026-12-09'
+  },
+  {
+    id: 644,
+    slug: 'google-stitch',
+    name: 'Stitch (Google)',
+    tagline: 'AI thiết kế giao diện web và app từ mô tả hoặc phác thảo, xuất sang Figma và code',
+    excerpt: 'Mô tả màn hình bạn cần hoặc tải ảnh phác thảo, Stitch của Google tạo giao diện nhiều màn hình, cho chỉnh bằng hội thoại, cộng tác nhiều người và xuất sang Figma, HTML/CSS hoặc React.',
+    category: 'AI Dựng Web/App, GEO & AI Agents',
+    categorySlug: 'ai-coding-agents',
+    pricing: 'Miễn phí 100%',
+    pricingDetail: 'Miễn phí, không có gói trả phí, không cần thẻ. Có hạn mức credits thiết kế mỗi ngày (theo một nguồn tổng hợp: khoảng 400 credits thiết kế và 15 lượt thiết kế lại mỗi ngày, làm mới lúc 0h UTC).',
+    level: 'Cơ bản',
+    officialUrl: 'https://stitch.withgoogle.com/',
+    tags: ['AI UI Design', 'Google Labs', 'Figma Export', 'Prototype'],
+    whatIsIt: 'Stitch là công cụ thiết kế giao diện bằng AI của Google (phát triển từ Galileo AI), dùng các mô hình Gemini để tạo giao diện web và ứng dụng di động từ mô tả bằng lời hoặc ảnh phác thảo. Người dùng chỉnh sửa bằng hội thoại, cùng làm việc nhiều người theo thời gian thực và xuất thiết kế sang Figma, mã HTML/CSS hoặc React.',
+    bestFor: 'Sinh viên làm đồ án ứng dụng, landing page cần bản thiết kế giao diện để trình bày; Marketer phác thảo nhanh trang đích trước khi giao cho designer hoặc developer.',
+    platforms: 'Web Browser',
+    vietnameseSupport: 'Nhận mô tả tiếng Việt và hiển thị được chữ tiếng Việt trên giao diện; nên kiểm tra font khi xuất sang Figma.',
+    studentPerk: 'Miễn phí hoàn toàn với hạn mức hằng ngày rộng rãi, xuất được sang Figma để chỉnh tiếp bằng tài khoản Figma Education.',
+    useCases: [
+      'Thiết kế 5 màn hình ứng dụng tích điểm cho đồ án Marketing dịch vụ.',
+      'Phác thảo landing page ra mắt sản phẩm và xuất sang Figma để cả nhóm góp ý.',
+      'Chụp ảnh bản vẽ tay giao diện và nhờ Stitch chuyển thành thiết kế số.'
+    ],
+    quickSteps: [
+      'Truy cập stitch.withgoogle.com và đăng nhập tài khoản Google.',
+      'Mô tả ứng dụng hoặc trang web, hoặc tải ảnh phác thảo.',
+      'Chỉnh từng màn hình bằng hội thoại (đổi màu, thêm nút, sắp xếp lại).',
+      'Xuất sang Figma hoặc tải mã HTML/CSS.'
+    ],
+    pros: [
+      'Miễn phí, chất lượng giao diện tốt cho người không biết thiết kế.',
+      'Xuất sang Figma và code giúp nối tiếp quy trình thật.'
+    ],
+    limitations: 'Hạn mức hằng ngày không mua thêm được; thiết kế AI có thể rập khuôn và chưa tối ưu trải nghiệm người dùng thực tế. Google chưa công bố chi tiết hạn mức chính thức.',
+    studentTip: 'Viết mô tả theo hành trình người dùng ("người dùng mở app, xem điểm, đổi quà") thay vì liệt kê nút bấm. Stitch sẽ tạo luồng màn hình hợp lý hơn.',
+    alternatives: [
+      { name: 'Figma Make', slug: 'figma-make', comparison: 'Figma Make tạo nguyên mẫu tương tác ngay trong Figma nhưng tính credits; Stitch miễn phí và xuất sang Figma được.' },
+      { name: 'v0 by Vercel', slug: 'v0-vercel', comparison: 'v0 hướng tới code React chạy được cho developer; Stitch thân thiện hơn với người làm thiết kế và Marketer.' }
+    ],
+    verifiedAt: '2026-12-09'
+  },
+  {
+    id: 645,
+    slug: 'figma-make',
+    name: 'Figma Make',
+    tagline: 'Tạo nguyên mẫu và ứng dụng tương tác bằng AI ngay trong Figma từ câu lệnh hoặc thiết kế có sẵn',
+    excerpt: 'Figma Make biến câu lệnh hoặc một khung thiết kế Figma thành nguyên mẫu tương tác, web app chạy được; chỉnh tiếp bằng hội thoại hoặc trực tiếp trên code, rồi chia sẻ hay xuất bản.',
+    category: 'AI Dựng Web/App, GEO & AI Agents',
+    categorySlug: 'ai-coding-agents',
+    pricing: 'Freemium',
+    pricingDetail: 'Tính bằng AI credits theo ghế: gói Starter miễn phí 500 credits/tháng (tối đa 150/ngày); Professional 3.000 credits/tháng cho ghế Full. Gói Education có credits riêng theo người, số lượng tùy khu vực. Tạo một ứng dụng từ đầu tốn khoảng 100+ credits.',
+    level: 'Trung bình',
+    officialUrl: 'https://www.figma.com/make/',
+    tags: ['Figma', 'AI Prototype', 'Vibe Coding', 'Education Plan'],
+    whatIsIt: 'Figma Make là tính năng tạo nguyên mẫu và ứng dụng bằng AI của Figma. Người dùng mô tả ý tưởng hoặc chọn một khung thiết kế có sẵn, AI tạo giao diện tương tác kèm code chạy được; có thể chỉnh bằng hội thoại, sửa trực tiếp code, kết nối dữ liệu và xuất bản thành trang web.',
+    bestFor: 'Sinh viên đã dùng Figma muốn biến thiết kế tĩnh thành nguyên mẫu bấm thử được để trình bày; nhóm làm đồ án sản phẩm số cần demo nhanh.',
+    platforms: 'Web Browser, ứng dụng Figma Desktop',
+    vietnameseSupport: 'Nhận câu lệnh tiếng Việt; giao diện Figma bằng tiếng Anh.',
+    studentPerk: 'Gói Figma Education miễn phí cho sinh viên xác minh, kèm AI credits theo tháng (không cộng dồn); gói Starter miễn phí có 500 credits/tháng.',
+    useCases: [
+      'Biến bản thiết kế màn hình đặt hàng thành nguyên mẫu bấm thử để kiểm tra trải nghiệm với bạn bè.',
+      'Tạo trang khảo sát tương tác có hiệu ứng cho dự án nghiên cứu người dùng.',
+      'Demo ý tưởng ứng dụng khởi nghiệp trước hội đồng bằng nguyên mẫu chạy thật.'
+    ],
+    quickSteps: [
+      'Đăng ký Figma (xin gói Education bằng email trường nếu là sinh viên).',
+      'Tạo file Make mới, nhập câu lệnh hoặc đính kèm khung thiết kế.',
+      'Chỉnh nguyên mẫu bằng hội thoại, theo dõi số credits đã dùng.',
+      'Chia sẻ link nguyên mẫu hoặc xuất bản.'
+    ],
+    pros: [
+      'Nằm ngay trong Figma, nối liền thiết kế và nguyên mẫu.',
+      'Gói Education cho sinh viên dùng miễn phí.'
+    ],
+    limitations: 'Credits tiêu hao nhanh (đổi font ~30, làm tương tác ~75, tạo app ~100+ credits) và không cộng dồn; gói Starter giới hạn 150 credits/ngày. Credits gói Education đã bị điều chỉnh trong năm, nên kiểm tra số dư thực tế.',
+    studentTip: 'Thiết kế xong khung chính bằng tay rồi mới dùng Figma Make để thêm tương tác. Cách này tốn ít credits hơn nhiều so với để AI tạo từ đầu.',
+    alternatives: [
+      { name: 'Stitch (Google)', slug: 'google-stitch', comparison: 'Stitch miễn phí và mạnh ở tạo giao diện ban đầu; Figma Make mạnh ở biến thiết kế thành nguyên mẫu tương tác.' },
+      { name: 'Lovable', slug: 'lovable-dev', comparison: 'Lovable tạo web app đầy đủ có backend; Figma Make phù hợp hơn cho nguyên mẫu gắn với quy trình thiết kế.' }
+    ],
+    verifiedAt: '2026-12-09'
+  },
+  {
+    id: 646,
+    slug: 'athenahq',
+    name: 'AthenaHQ (GEO)',
+    tagline: 'Theo dõi và tối ưu thương hiệu trên ChatGPT, Perplexity, Gemini, Google AI Overviews, có gói miễn phí',
+    excerpt: 'AthenaHQ đo tần suất thương hiệu được các công cụ AI nhắc tới, so sánh với đối thủ, chỉ ra nguồn được trích dẫn và gợi ý nội dung cần làm để tăng khả năng hiển thị trên tìm kiếm AI.',
+    category: 'AI Dựng Web/App, GEO & AI Agents',
+    categorySlug: 'ai-coding-agents',
+    pricing: 'Freemium',
+    pricingDetail: 'Gói Essential miễn phí: 300 credits, 5 công cụ AI, không giới hạn người dùng. Starter $295/tháng (3.600 credits, 11 mô hình; khoảng $245/tháng nếu trả năm theo một nguồn tổng hợp). Enterprise báo giá riêng.',
+    level: 'Nâng cao',
+    officialUrl: 'https://www.athenahq.ai/',
+    tags: ['GEO', 'AEO', 'AI Search Visibility', 'Free Plan'],
+    whatIsIt: 'AthenaHQ là nền tảng tối ưu hiển thị trên công cụ tìm kiếm AI (GEO/AEO). Hệ thống chạy các câu hỏi mục tiêu trên ChatGPT, Perplexity, Gemini, Google AI Overviews, AI Mode, Copilot và nhiều mô hình khác, đo tỷ lệ được nhắc tới, vị trí so với đối thủ, nguồn được trích dẫn và đề xuất hành động nội dung.',
+    bestFor: 'Sinh viên làm đề tài GEO/AEO cần công cụ có gói miễn phí để lấy dữ liệu thực tế; chuyên viên SEO muốn bắt đầu đo lường tìm kiếm AI trước khi đầu tư gói lớn.',
+    platforms: 'Web Browser (SaaS), API (tiện ích trả phí)',
+    vietnameseSupport: 'Giao diện tiếng Anh; có thể theo dõi câu hỏi tiếng Việt nhưng nên kiểm tra kết quả trả về theo thị trường.',
+    studentPerk: 'Gói Essential miễn phí với 300 credits đủ chạy một bộ câu hỏi nhỏ cho bài nghiên cứu về GEO.',
+    useCases: [
+      'Đo thương hiệu sữa nào được ChatGPT và Gemini gợi ý nhiều nhất khi hỏi "sữa hạt nào tốt".',
+      'Tìm các trang báo, diễn đàn mà công cụ AI hay trích dẫn trong ngành mỹ phẩm.',
+      'So sánh khả năng hiển thị trên AI của thương hiệu trước và sau một chiến dịch nội dung.'
+    ],
+    quickSteps: [
+      'Đăng ký gói Essential miễn phí tại athenahq.ai.',
+      'Khai báo thương hiệu, đối thủ và bộ câu hỏi mục tiêu.',
+      'Chạy theo dõi và đọc bảng điều khiển về tỷ lệ được nhắc tới và nguồn trích dẫn.',
+      'Dùng đề xuất nội dung để lên kế hoạch tối ưu.'
+    ],
+    pros: [
+      'Có gói miễn phí, hiếm trong nhóm công cụ GEO.',
+      'Theo dõi nhiều công cụ AI trong một bảng điều khiển.'
+    ],
+    limitations: 'Gói trả phí ở mức doanh nghiệp; credits miễn phí không rõ có làm mới hằng tháng hay không. Một số mô hình (Claude, Grok...) tốn gấp 5 lần credits.',
+    studentTip: 'Kết hợp dữ liệu AthenaHQ với một bảng hỏi tự chạy tay trên ChatGPT, Gemini để đối chiếu. Hai nguồn khớp nhau giúp kết luận nghiên cứu của bạn thuyết phục hơn.',
+    alternatives: [
+      { name: 'Profound', slug: 'profound-ai', comparison: 'Profound hướng tới doanh nghiệp lớn, không có gói miễn phí; AthenaHQ có gói Essential miễn phí để bắt đầu.' },
+      { name: 'Otterly.ai', slug: 'otterly-ai', comparison: 'Otterly có gói trả phí khởi điểm thấp hơn nhiều; AthenaHQ có gói miễn phí và nhiều mô hình hơn.' }
+    ],
+    verifiedAt: '2026-12-09'
   }
 ];

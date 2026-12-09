@@ -725,5 +725,46 @@ export const aiWritingContentTools: MarketingTool[] = [
       { name: 'KoalaWriter', slug: 'koalawriter', comparison: 'KoalaWriter mạnh về bài blog SEO dài; Hypotenuse mạnh hơn ở nội dung danh mục sản phẩm.' }
     ],
     verifiedAt: '2026-12-09'
+  },
+  {
+    id: 642,
+    slug: 'blaze-ai',
+    name: 'Blaze AI',
+    tagline: 'Trợ lý AI marketing cho doanh nghiệp nhỏ: lên kế hoạch, viết nội dung đúng giọng thương hiệu và tự đăng bài',
+    excerpt: 'Blaze học giọng văn và thiết kế thương hiệu từ website, rồi lên lịch nội dung, viết bài mạng xã hội, email, blog, tạo ảnh và video ngắn và đăng lên các kênh đã kết nối.',
+    category: 'AI Viết lách, Biên tập & Dịch thuật',
+    categorySlug: 'ai-writing-content',
+    pricing: 'Dùng thử / Trả phí',
+    pricingDetail: 'Không có gói miễn phí; dùng thử 7 ngày không cần thẻ. Giá gói Starter ghi khác nhau giữa các nguồn ($39–$79/tháng); giảm 20% gói năm cho tổ chức giáo dục và phi lợi nhuận đã xác minh.',
+    level: 'Cơ bản',
+    officialUrl: 'https://www.blaze.ai/',
+    tags: ['AI Marketing Assistant', 'Brand Voice', 'Content Calendar', 'SMB'],
+    whatIsIt: 'Blaze là công cụ AI marketing cho doanh nghiệp nhỏ và người làm một mình: phân tích website để học giọng văn, màu sắc thương hiệu, đề xuất kế hoạch nội dung, viết bài mạng xã hội, email, blog, tạo ảnh và video ngắn theo credits, rồi đăng lên các tài khoản đã kết nối.',
+    bestFor: 'Sinh viên đang tự kinh doanh hoặc quản lý kênh cho cửa hàng gia đình, cần một "phòng marketing thu nhỏ" làm đều đặn mỗi tuần.',
+    platforms: 'Web Browser',
+    vietnameseSupport: 'Viết được nội dung tiếng Việt; nên kiểm tra cách xưng hô và văn phong phù hợp khách hàng Việt.',
+    studentPerk: '7 ngày dùng thử không cần thẻ, đủ dựng trọn một lịch nội dung tháng để học cách lập kế hoạch.',
+    useCases: [
+      'Lên kế hoạch nội dung 4 tuần cho tiệm bánh, gồm bài Facebook, email khuyến mãi và bài blog.',
+      'Viết lại một bài blog thành 5 bài đăng mạng xã hội đúng giọng thương hiệu.',
+      'Tự động đăng bài theo lịch lên các kênh đã kết nối.'
+    ],
+    quickSteps: [
+      'Đăng ký dùng thử tại blaze.ai và nhập website để Blaze học thương hiệu.',
+      'Duyệt kế hoạch nội dung AI đề xuất, bỏ những bài không phù hợp.',
+      'Chỉnh từng bài viết, ảnh, video.',
+      'Kết nối tài khoản mạng xã hội và xếp lịch đăng.'
+    ],
+    pros: [
+      'Gộp lập kế hoạch, sản xuất và đăng bài trong một nơi.',
+      'Học giọng văn thương hiệu từ website.'
+    ],
+    limitations: 'Không có gói miễn phí; giá giữa các nguồn chưa thống nhất nên cần xem trực tiếp trên trang. Nội dung tự động dễ chung chung nếu không bổ sung câu chuyện thật của doanh nghiệp.',
+    studentTip: 'AI lên lịch nội dung rất nhanh, nhưng hãy tự kiểm tra kế hoạch đó có bám mục tiêu kinh doanh (tăng đơn, tăng khách quay lại) hay chỉ là đăng cho đủ bài.',
+    alternatives: [
+      { name: 'Predis.ai', slug: 'predis-ai', comparison: 'Predis.ai mạnh về carousel và quảng cáo mạng xã hội; Blaze rộng hơn với cả email và blog.' },
+      { name: 'Jasper AI', slug: 'jasper-ai', comparison: 'Jasper hướng tới đội marketing doanh nghiệp lớn; Blaze dành cho doanh nghiệp nhỏ, người làm một mình.' }
+    ],
+    verifiedAt: '2026-12-09'
   }
 ];

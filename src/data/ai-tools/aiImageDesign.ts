@@ -798,5 +798,87 @@ export const aiImageDesignTools: MarketingTool[] = [
       { name: 'Creatify AI', slug: 'creatify-ai', comparison: 'Creatify chuyên video quảng cáo từ link sản phẩm; AdCreative.ai mạnh hơn ở banner tĩnh số lượng lớn.' }
     ],
     verifiedAt: '2026-12-09'
+  },
+  {
+    id: 639,
+    slug: 'looka-ai',
+    name: 'Looka',
+    tagline: 'AI thiết kế logo và bộ nhận diện thương hiệu: thiết kế, xem trước miễn phí, trả phí khi tải về',
+    excerpt: 'Nhập tên thương hiệu, ngành và phong cách yêu thích, Looka tạo hàng trăm phương án logo, rồi dựng cả bộ nhận diện: danh thiếp, ảnh bìa mạng xã hội, mẫu email và website.',
+    category: 'AI Tạo ảnh, Thiết kế & Đồ họa 3D',
+    categorySlug: 'ai-image-design',
+    pricing: 'Dùng thử / Trả phí',
+    pricingDetail: 'Thiết kế và xem trước miễn phí, chỉ trả tiền khi tải về. Gói logo trả một lần: Basic ~$35, Premium ~$72 (sau đợt tăng giá 9/2026); Brand Kit từ ~$8/tháng trả năm.',
+    level: 'Cơ bản',
+    officialUrl: 'https://looka.com/',
+    tags: ['AI Logo', 'Brand Identity', 'Brand Kit', 'Startup'],
+    whatIsIt: 'Looka là nền tảng thiết kế logo bằng AI (thành lập 2016 tại Toronto). Người dùng chọn phong cách, màu sắc và biểu tượng yêu thích, AI tạo nhiều phương án logo có thể chỉnh sửa, rồi mở rộng thành bộ nhận diện với hàng trăm mẫu ấn phẩm như danh thiếp, bìa mạng xã hội, chữ ký email và website.',
+    bestFor: 'Sinh viên làm đồ án xây dựng thương hiệu mới, nhóm khởi nghiệp cần logo và bộ nhận diện cơ bản nhanh với chi phí thấp.',
+    platforms: 'Web Browser',
+    vietnameseSupport: 'Gõ được tên thương hiệu tiếng Việt; một số font logo không đủ dấu tiếng Việt nên cần chọn font hỗ trợ.',
+    studentPerk: 'Toàn bộ quá trình thiết kế và xem trước miễn phí: đủ để trình bày phương án logo trong bài tập trước khi quyết định có mua file hay không.',
+    useCases: [
+      'Tạo 3 phương án logo cho thương hiệu giả định trong môn Quản trị thương hiệu để so sánh.',
+      'Xem logo áp lên danh thiếp, áo thun, bao bì để đánh giá tính ứng dụng.',
+      'Dựng bộ ảnh bìa mạng xã hội đồng bộ cho dự án khởi nghiệp.'
+    ],
+    quickSteps: [
+      'Vào looka.com, nhập tên thương hiệu và ngành.',
+      'Chọn các mẫu logo, màu và biểu tượng bạn thích để AI hiểu gu.',
+      'Chỉnh sửa phương án ưng ý (font, màu, bố cục).',
+      'Xem trước trên các ấn phẩm; mua gói nếu cần tải file chất lượng cao.'
+    ],
+    pros: [
+      'Xem trước logo trên nhiều ấn phẩm thực tế giúp đánh giá nhanh.',
+      'Bộ nhận diện đồng bộ chỉ trong một nơi.'
+    ],
+    limitations: 'Không tải được file khi chưa trả phí; logo dạng mẫu dễ trùng phong cách với thương hiệu khác. Giá đã tăng trong năm 2026, các bài đánh giá cũ ghi giá thấp hơn.',
+    studentTip: 'Logo từ AI là điểm khởi đầu. Hãy giải thích được vì sao chọn màu, font, biểu tượng đó với định vị thương hiệu, phần lập luận này mới là điểm số.',
+    alternatives: [
+      { name: 'Lovart AI', slug: 'lovart-ai', comparison: 'Lovart là Agent thiết kế tạo cả bộ ấn phẩm chiến dịch; Looka chuyên logo và bộ nhận diện cơ bản, dễ dùng hơn.' },
+      { name: 'Canva', slug: 'canva', comparison: 'Canva có trình tạo logo miễn phí và tải được ngay; Looka tạo nhiều phương án AI và bộ nhận diện đồng bộ hơn.' }
+    ],
+    verifiedAt: '2026-12-09'
+  },
+  {
+    id: 640,
+    slug: 'claid-ai',
+    name: 'Claid.ai',
+    tagline: 'AI chụp ảnh sản phẩm: xóa nền, tạo bối cảnh, nâng nét và chuẩn hóa ảnh hàng loạt cho gian hàng',
+    excerpt: 'Tải ảnh sản phẩm chụp bằng điện thoại, Claid.ai xóa nền, đặt sản phẩm vào bối cảnh do AI tạo (AI Photoshoot), tăng độ nét và xuất đúng kích thước sàn thương mại điện tử.',
+    category: 'AI Tạo ảnh, Thiết kế & Đồ họa 3D',
+    categorySlug: 'ai-image-design',
+    pricing: 'Freemium',
+    pricingDetail: 'Gói Free có 50 credits cho mọi thao tác (kèm 50 credits API). Các gói trả phí Essentials, Pro (2.000 credits/tháng) và Business; giá cụ thể không hiển thị trong bản trang giá đã kiểm tra, xem tại claid.ai/pricing.',
+    level: 'Cơ bản',
+    officialUrl: 'https://claid.ai/',
+    tags: ['Product Photography', 'Background Removal', 'E-commerce', 'Upscale'],
+    whatIsIt: 'Claid.ai là bộ công cụ ảnh sản phẩm bằng AI của Let’s Enhance, gồm xóa và thay nền, AI Photoshoot đặt sản phẩm vào bối cảnh mới, tạo người mẫu ảo, tăng độ phân giải, chỉnh màu và chuẩn hóa hàng loạt ảnh theo yêu cầu của sàn; có API cho xử lý số lượng lớn.',
+    bestFor: 'Sinh viên kinh doanh online, nhân viên vận hành gian hàng Shopee/Lazada/TikTok Shop cần ảnh sản phẩm đẹp, đồng bộ mà không thuê studio.',
+    platforms: 'Web Browser, API',
+    vietnameseSupport: 'Giao diện tiếng Anh; câu mô tả bối cảnh nên viết bằng tiếng Anh.',
+    studentPerk: '50 credits miễn phí đủ xử lý một bộ ảnh sản phẩm nhỏ cho đồ án vận hành gian hàng.',
+    useCases: [
+      'Biến ảnh chai nước hoa chụp trên bàn học thành ảnh trên nền đá cẩm thạch sang trọng.',
+      'Xóa nền và căn chỉnh đồng loạt 30 ảnh sản phẩm về cùng kích thước, cùng lề.',
+      'Nâng nét ảnh sản phẩm cũ độ phân giải thấp để đăng lại.'
+    ],
+    quickSteps: [
+      'Đăng ký claid.ai và chọn công cụ (AI Photoshoot, Remove Background, Upscale).',
+      'Tải ảnh sản phẩm, mô tả bối cảnh mong muốn hoặc chọn mẫu.',
+      'Chọn kích thước xuất theo sàn thương mại điện tử.',
+      'Tải ảnh về và kiểm tra chi tiết logo, chữ trên bao bì.'
+    ],
+    pros: [
+      'Chuyên sâu cho ảnh sản phẩm thương mại điện tử.',
+      'Xử lý hàng loạt và có API cho quy mô lớn.'
+    ],
+    limitations: 'Credits miễn phí ít; giá gói trả phí cần xem trực tiếp trên trang. AI có thể làm sai chữ hoặc logo trên bao bì, phải kiểm tra trước khi đăng bán.',
+    studentTip: 'Chụp ảnh gốc ở ánh sáng tự nhiên, sản phẩm chiếm phần lớn khung hình. Ảnh gốc tốt giúp AI giữ đúng màu và chi tiết sản phẩm.',
+    alternatives: [
+      { name: 'Photoroom', slug: 'photoroom', comparison: 'Photoroom có ứng dụng di động mạnh và gói miễn phí tiện dụng; Claid.ai chuyên sâu hơn về xử lý hàng loạt và API.' },
+      { name: 'Pebblely', slug: 'pebblely', comparison: 'Pebblely đơn giản, tập trung tạo bối cảnh; Claid.ai có thêm nâng nét, chỉnh màu và chuẩn hóa ảnh.' }
+    ],
+    verifiedAt: '2026-12-09'
   }
 ];

@@ -4583,6 +4583,104 @@
       "pricingDetail": "Free to search. Results are for reference only; when registering a trademark in Vietnam, search again on the IP Vietnam system or through an industrial property agent.",
       "studentTip": "In a brand-building project, add a trademark availability section with screenshots of your search and the Nice classes you plan to register. Committees appreciate that professionalism.",
       "limitations": "National data may be delayed or incomplete; it does not replace an official search at the Intellectual Property Office of Vietnam."
+    },
+    "notta-ai": {
+      "tagline": "Multilingual transcription for recordings, videos and meetings, with AI summaries and bilingual translation",
+      "excerpt": "Notta turns recordings, YouTube videos or Zoom/Meet/Teams meetings into speaker-labeled transcripts, summarizes key points and exports to Word, PDF or SRT; available on mobile and as a Chrome extension.",
+      "pricingDetail": "Free: 120 minutes/month but max 3 minutes per recording, 10 AI summaries/month. Pro $8.17/month billed yearly (~$98/year, 1,800 minutes/month, 5 hours per recording). 50% education discount on Pro.",
+      "studentTip": "For research interview data, proofread the transcript against the original audio before coding: AI often mishears names and industry terms.",
+      "limitations": "The free plan caps each recording at 3 minutes, so it is mainly for testing; real-time and bilingual translation are paid add-ons. Always ask permission before recording others."
+    },
+    "wondercraft-ai": {
+      "tagline": "AI studio for podcasts, audio ads and voiced videos from a script or document",
+      "excerpt": "Paste an article, report or idea and Wondercraft writes the script, picks AI voices (including multiple hosts), adds music and effects, and exports a podcast, radio ad or short video.",
+      "pricingDetail": "Free plan: 150 credits, up to 720p export, limited models. Creator $25/month ($21 billed yearly, 1,000 credits, no watermark, commercial rights); Pro from $45/month.",
+      "studentTip": "Write podcast scripts the way people talk, with short sentences and back-and-forth questions between hosts. AI voices reading long written prose sound robotic.",
+      "limitations": "Few free credits; the free tier is watermarked and non-commercial. Vietnamese voice quality needs to be tested in practice."
+    },
+    "mureka-ai": {
+      "tagline": "AI that composes songs with vocals, background music and ad jingles from a description or lyrics",
+      "excerpt": "Mureka (Kunlun Tech) creates complete songs with vocals from your lyrics or a style description, supports reference tracks and stem separation for remixing, with free daily credits.",
+      "pricingDetail": "Free daily credits (about 2-3 songs/day per 2026 reviews); downloads are watermarked and non-commercial. Cheapest paid plan about $8-10/month; plan names, quotas and which tier includes commercial rights differ between sources, so check the official pricing page.",
+      "studentTip": "Effective jingles usually repeat the brand name and a short memorable slogan. Write the lyrics first, then let the AI set them to music.",
+      "limitations": "Free output is watermarked and non-commercial; pricing information is inconsistent across sources. Do not use copyrighted songs as references to create knock-offs."
+    },
+    "pictory-ai": {
+      "tagline": "Turn blog posts, scripts or article links into videos with stock visuals, captions and AI voiceover",
+      "excerpt": "Paste an article or script and Pictory splits it into scenes, picks stock footage, adds captions and an AI voice to produce explainer videos, blog summaries or social clips.",
+      "pricingDetail": "No long-term free plan; 14-day trial with 300 credits (about 10 minutes of video, max 3 videos, Pictory branding). Starter $25/month billed yearly ($29 monthly, ~30 minutes/month), Professional $35/month billed yearly ($59 monthly).",
+      "studentTip": "Write one concrete idea per sentence with visual nouns (for example a student buying coffee) so the AI picks stock scenes that match.",
+      "limitations": "No long-term free plan; stock visuals can feel generic and lack Vietnamese context. Monthly video minutes differ between the official page and some review sites."
+    },
+    "vidu-ai": {
+      "tagline": "AI video model from text and images that keeps characters and products consistent across reference images",
+      "excerpt": "Vidu creates short clips from prompts or images and stands out for combining multiple reference images (character, product, setting) into one scene, ideal for product ads.",
+      "pricingDetail": "Free tier with trial and daily login credits, 540p only, no commercial use. Standard $10/month ($99/year, 800 credits, commercial use), Premium $43/month. Monthly credits expire after 30 days (per Vidu pricing as summarized in November 2026).",
+      "studentTip": "Use clean reference images with a clear subject. The cleaner the image, the better Vidu preserves product details like logos and packaging colors.",
+      "limitations": "Free output is 540p and non-commercial; monthly credits expire after 30 days with no refunds. Prices come from a third-party summary, so recheck on vidu.com."
+    },
+    "pippit-ai": {
+      "tagline": "AI agent for sales videos and images: paste a product link, get ad videos, avatars and a posting schedule",
+      "excerpt": "Pippit (formerly CapCut Commerce Pro) creates ad videos from product links, restyled product photos and avatar presenter videos, and schedules posts to TikTok, Facebook and Instagram.",
+      "pricingDetail": "Free to use with daily credits and no card; paid plans remove the watermark. The pricing page lists Starter, Plus and Pro without clearly labeling monthly versus yearly amounts, so check carefully before paying.",
+      "studentTip": "Use trending templates for a quick draft, but always replace the first 3-second hook with your own customer insight, the part that decides whether viewers keep watching.",
+      "limitations": "Free output is watermarked; the pricing page makes monthly and yearly amounts easy to confuse. Template videos can look like competitors' unless customized."
+    },
+    "looka-ai": {
+      "tagline": "AI logo and brand identity design: design and preview free, pay to download",
+      "excerpt": "Enter your brand name, industry and preferred style and Looka generates hundreds of logo options, then builds a full identity set: business cards, social covers, email signatures and a website.",
+      "pricingDetail": "Design and preview are free; you pay only to download. One-time logo packages: Basic ~$35, Premium ~$72 (after a September 2026 price increase); Brand Kit from ~$8/month billed yearly.",
+      "studentTip": "An AI logo is a starting point. Be ready to explain why the colors, font and symbol fit the brand positioning, because that reasoning is what earns the grade.",
+      "limitations": "Files cannot be downloaded without paying; template-based logos may resemble other brands. Prices rose in 2026, so older reviews show lower figures."
+    },
+    "claid-ai": {
+      "tagline": "AI product photography: background removal, generated scenes, upscaling and bulk normalization for online stores",
+      "excerpt": "Upload phone shots of your product and Claid.ai removes the background, places it in AI-generated scenes (AI Photoshoot), sharpens it and exports to marketplace sizes.",
+      "pricingDetail": "Free plan with 50 credits for any operation (plus 50 API credits). Paid Essentials, Pro (2,000 credits/month) and Business plans; exact prices were not shown in the checked copy of the pricing page, see claid.ai/pricing.",
+      "studentTip": "Shoot the original in natural light with the product filling most of the frame. A good source photo helps the AI keep colors and details accurate.",
+      "limitations": "Few free credits; paid prices must be checked on the site. AI can distort text or logos on packaging, so review before listing."
+    },
+    "presentations-ai": {
+      "tagline": "AI slide maker with purchasing-power pricing by country and a dedicated Student plan",
+      "excerpt": "Enter a topic or document and Presentations.AI builds slides with layouts, charts and images in your brand style; prices are adjusted to local purchasing power and are much lower in Vietnam.",
+      "pricingDetail": "Free Starter plan, no trial of paid plans. Regional pricing: in Vietnam Basic ~$5/month, Pro ~$12/month (US: Basic $11, Pro $30). Student plan $15/month ($144/year, US price) (per pricing page published November 2026).",
+      "studentTip": "Check the price shown when signing in from Vietnam before buying: the local Basic plan is cheaper than the US-priced Student plan.",
+      "limitations": "The free plan limits features and AI credits; there is no trial of paid plans before purchase."
+    },
+    "blaze-ai": {
+      "tagline": "AI marketing assistant for small businesses: plan, write on-brand content and auto-post",
+      "excerpt": "Blaze learns your brand voice and design from your website, then plans content and writes social posts, emails and blogs, creates images and short videos, and publishes to connected channels.",
+      "pricingDetail": "No free plan; 7-day trial with no card. Starter pricing differs between sources ($39-$79/month); 20% off annual plans for verified education and non-profit organizations.",
+      "studentTip": "AI can build a content calendar fast, but check that it serves business goals (more orders, more repeat customers) rather than just filling post slots.",
+      "limitations": "No free plan; prices vary across sources, so check the site directly. Automated content gets generic without the business's real stories."
+    },
+    "claude-code": {
+      "tagline": "Anthropic's AI coding agent: reads your project, writes code, runs commands and fixes errors from plain-language requests",
+      "excerpt": "Claude Code works directly in your project folder: it reads the codebase, edits multiple files, runs tests and terminal commands, helping you build websites, data analysis tools or marketing automations.",
+      "pricingDetail": "Not included in the free Claude plan; included with Pro $20/month ($17/month billed yearly), Max $100 or $200/month, or pay per token via the API. Chat and Claude Code share usage limits over a 5-hour window plus weekly caps.",
+      "studentTip": "Always use Git before handing work to the agent: if the result is wrong, you can roll back in seconds. It is also a skill employers value.",
+      "limitations": "Requires a paid plan; time-window limits can run out during heavy work. Complete beginners still need basics of folders, terminal and Git to use it safely."
+    },
+    "google-stitch": {
+      "tagline": "AI web and app UI design from a description or sketch, with export to Figma and code",
+      "excerpt": "Describe the screens you need or upload a sketch, and Google's Stitch generates multi-screen interfaces, edited through chat with real-time collaboration, exportable to Figma, HTML/CSS or React.",
+      "pricingDetail": "Free, with no paid plans and no card required. Daily design credit limits apply (per one third-party summary: about 400 design credits and 15 redesigns per day, resetting at midnight UTC).",
+      "studentTip": "Describe the user journey (open the app, check points, redeem a reward) instead of listing buttons. Stitch will produce a more logical screen flow.",
+      "limitations": "Daily limits cannot be topped up; AI designs can feel templated and are not tested for real user experience. Google has not published official limit details."
+    },
+    "figma-make": {
+      "tagline": "Build interactive prototypes and apps with AI inside Figma from a prompt or existing design",
+      "excerpt": "Figma Make turns a prompt or a Figma frame into an interactive prototype or working web app; refine it through chat or directly in code, then share or publish.",
+      "pricingDetail": "Metered by AI credits per seat: free Starter plan 500 credits/month (max 150/day); Professional 3,000 credits/month for Full seats. The Education plan has its own per-person credits that vary by region. Generating an app from scratch costs about 100+ credits.",
+      "studentTip": "Design the main frames by hand first, then use Figma Make to add interactivity. It costs far fewer credits than generating everything from scratch.",
+      "limitations": "Credits burn quickly (font change ~30, interactivity ~75, app ~100+) and do not roll over; Starter is capped at 150 credits/day. Education credits were adjusted during the year, so check your actual balance."
+    },
+    "athenahq": {
+      "tagline": "Track and optimize your brand on ChatGPT, Perplexity, Gemini and Google AI Overviews, with a free plan",
+      "excerpt": "AthenaHQ measures how often AI tools mention your brand, benchmarks competitors, shows cited sources and suggests content actions to improve AI search visibility.",
+      "pricingDetail": "Free Essential plan: 300 credits, 5 AI engines, unlimited users. Starter $295/month (3,600 credits, 11 models; about $245/month billed yearly per one third-party summary). Enterprise is custom.",
+      "studentTip": "Combine AthenaHQ data with a manual question set run on ChatGPT and Gemini. When both sources agree, your research conclusions become more convincing.",
+      "limitations": "Paid plans are enterprise-priced; it is unclear whether free credits refresh monthly. Some models (Claude, Grok and others) cost 5x the credits."
     }
   },
   "books": {

@@ -463,5 +463,128 @@ export const aiAudioMusicTools: MarketingTool[] = [
       { name: 'tl;dv', slug: 'tldv-meeting', comparison: 'tl;dv có gói miễn phí ghi họp không giới hạn số cuộc và hỗ trợ tiếng Việt; Otter có hỏi đáp AI trên kho cuộc họp tốt hơn.' }
     ],
     verifiedAt: '2026-12-09'
+  },
+  {
+    id: 634,
+    slug: 'notta-ai',
+    name: 'Notta',
+    tagline: 'Chép lời ghi âm, video và cuộc họp đa ngôn ngữ, kèm tóm tắt AI và dịch song ngữ',
+    excerpt: 'Notta chuyển file ghi âm, video YouTube hay cuộc họp Zoom/Meet/Teams thành văn bản có phân biệt người nói, tóm tắt ý chính và xuất ra Word, PDF, SRT; có ứng dụng điện thoại và tiện ích Chrome.',
+    category: 'AI Giọng nói, Âm nhạc & Họp trực tuyến',
+    categorySlug: 'ai-audio-music',
+    pricing: 'Freemium',
+    pricingDetail: 'Gói Free: 120 phút/tháng nhưng mỗi bản ghi tối đa 3 phút, 10 bản tóm tắt AI/tháng. Pro $8,17/tháng trả năm (~$98/năm, 1.800 phút/tháng, 5 giờ mỗi bản ghi). Notta có ưu đãi giáo dục giảm 50% gói Pro.',
+    level: 'Cơ bản',
+    officialUrl: 'https://www.notta.ai/',
+    tags: ['Transcription', 'Meeting Notes', 'Multilingual', 'Education Discount'],
+    whatIsIt: 'Notta là công cụ chép lời và ghi chú cuộc họp bằng AI, nhận đầu vào từ ghi âm trực tiếp, file âm thanh/video, link YouTube hoặc bot tham gia Zoom, Google Meet, Microsoft Teams, Webex. Kết quả là bản chép lời có phân biệt người nói, tóm tắt AI, dịch song ngữ (tính phí thêm) và xuất nhiều định dạng.',
+    bestFor: 'Sinh viên cần chép lời bài giảng, phỏng vấn định tính hoặc họp nhóm và muốn một công cụ chạy được cả trên điện thoại lẫn máy tính; giảng viên số hóa bài giảng.',
+    platforms: 'Web Browser, iOS & Android App, Chrome Extension, ứng dụng Mac/Windows; tích hợp Zoom, Teams, Google Meet, Webex',
+    vietnameseSupport: 'Giao diện có tiếng Việt; Notta quảng bá hỗ trợ nhiều ngôn ngữ chép lời nhưng trang giá không liệt kê cụ thể, nên thử một đoạn ghi âm tiếng Việt ngắn trước khi dùng cho dữ liệu nghiên cứu.',
+    studentPerk: 'Ưu đãi giáo dục giảm 50% gói Pro; gói Free phù hợp để thử chất lượng với các đoạn ghi ngắn dưới 3 phút.',
+    useCases: [
+      'Chép lời các buổi phỏng vấn sâu khách hàng để mã hóa dữ liệu định tính trong khóa luận.',
+      'Ghi âm buổi giảng bằng điện thoại và nhận bản tóm tắt ý chính sau giờ học.',
+      'Chép lời video case study tiếng Anh trên YouTube rồi dịch song ngữ để đọc lại.'
+    ],
+    quickSteps: [
+      'Đăng ký notta.ai bằng email trường để được xét ưu đãi giáo dục.',
+      'Chọn nguồn: ghi âm trực tiếp, tải file, dán link YouTube hoặc kết nối lịch họp.',
+      'Chọn ngôn ngữ của đoạn ghi âm rồi bắt đầu chép lời.',
+      'Sửa bản chép lời, tạo tóm tắt AI và xuất file Word/PDF.'
+    ],
+    pros: [
+      'Đa nền tảng: điện thoại, máy tính, trình duyệt và bot họp.',
+      'Có ưu đãi giáo dục rõ ràng trên trang giá.'
+    ],
+    limitations: 'Gói Free giới hạn mỗi bản ghi chỉ 3 phút nên gần như chỉ để thử; dịch thời gian thực và dịch song ngữ là tiện ích trả thêm. Luôn xin phép trước khi ghi âm người khác.',
+    studentTip: 'Với dữ liệu phỏng vấn nghiên cứu, hãy đọc soát bản chép lời với file gốc trước khi mã hóa: AI hay nghe nhầm tên riêng và thuật ngữ chuyên ngành.',
+    alternatives: [
+      { name: 'TurboScribe', slug: 'turboscribe-whisper', comparison: 'TurboScribe miễn phí 3 file/ngày (mỗi file tối đa 30 phút); Notta mạnh hơn ở ghi họp, ứng dụng di động và dịch.' },
+      { name: 'Otter.ai', slug: 'otter-ai', comparison: 'Otter mạnh ở tiếng Anh và hỏi đáp trên kho cuộc họp; Notta đa ngôn ngữ hơn và có ưu đãi giáo dục.' }
+    ],
+    verifiedAt: '2026-12-09'
+  },
+  {
+    id: 635,
+    slug: 'wondercraft-ai',
+    name: 'Wondercraft',
+    tagline: 'Studio AI làm podcast, quảng cáo âm thanh và video lồng tiếng chỉ từ kịch bản hoặc tài liệu',
+    excerpt: 'Dán bài viết, báo cáo hoặc ý tưởng, Wondercraft viết kịch bản, chọn giọng AI (có thể nhiều người dẫn), thêm nhạc nền và hiệu ứng để xuất podcast, quảng cáo radio hay video ngắn.',
+    category: 'AI Giọng nói, Âm nhạc & Họp trực tuyến',
+    categorySlug: 'ai-audio-music',
+    pricing: 'Freemium',
+    pricingDetail: 'Gói Free 150 credits, xuất tối đa 720p, giới hạn mô hình. Creator $25/tháng ($21 trả năm, 1.000 credits, bỏ thủy vân và có quyền thương mại); Pro từ $45/tháng.',
+    level: 'Cơ bản',
+    officialUrl: 'https://www.wondercraft.ai/',
+    tags: ['AI Podcast', 'Audio Ads', 'Text-to-Speech', 'Voiceover'],
+    whatIsIt: 'Wondercraft là studio sản xuất âm thanh và video bằng AI: từ một tài liệu hoặc ý tưởng, công cụ viết kịch bản, tạo giọng đọc AI cho một hoặc nhiều người dẫn, ghép nhạc nền và hiệu ứng trên dòng thời gian, rồi xuất podcast, quảng cáo âm thanh, bản lồng tiếng hoặc video có avatar.',
+    bestFor: 'Sinh viên làm bài tập podcast, quảng cáo radio hoặc nội dung âm thanh cho thương hiệu; Content Marketer muốn biến bài blog thành podcast.',
+    platforms: 'Web Browser, API',
+    vietnameseSupport: 'Wondercraft giới thiệu nhiều ngôn ngữ và giọng đọc nhưng không công bố danh sách; nên nghe thử giọng tiếng Việt trước khi làm sản phẩm hoàn chỉnh.',
+    studentPerk: '150 credits miễn phí đủ thử một tập podcast ngắn; bản miễn phí có thủy vân và chưa có quyền thương mại.',
+    useCases: [
+      'Biến bài phân tích chiến dịch thành podcast 5 phút dạng hai người trò chuyện cho bài tập Truyền thông.',
+      'Làm mẫu quảng cáo radio 30 giây có nhạc nền cho dự án thương hiệu.',
+      'Lồng tiếng giới thiệu cho video sản phẩm.'
+    ],
+    quickSteps: [
+      'Đăng ký wondercraft.ai và chọn loại dự án (podcast, quảng cáo, video).',
+      'Dán tài liệu hoặc ý tưởng để AI viết kịch bản, chỉnh lại câu chữ.',
+      'Chọn giọng đọc, thêm nhạc nền và hiệu ứng trên dòng thời gian.',
+      'Nghe lại, chỉnh nhịp và xuất file.'
+    ],
+    pros: [
+      'Làm trọn quy trình podcast từ kịch bản đến âm thanh hoàn chỉnh.',
+      'Hỗ trợ nhiều người dẫn với giọng khác nhau.'
+    ],
+    limitations: 'Credits miễn phí ít, bản Free có thủy vân và không dùng thương mại; chất lượng giọng tiếng Việt cần kiểm tra thực tế.',
+    studentTip: 'Viết kịch bản podcast theo lối nói, câu ngắn, có câu hỏi qua lại giữa hai người dẫn. Giọng AI đọc văn viết dài sẽ nghe rất "máy".',
+    alternatives: [
+      { name: 'ElevenLabs', slug: 'elevenlabs', comparison: 'ElevenLabs chuyên sâu về chất lượng giọng và nhân bản giọng; Wondercraft là studio dựng trọn podcast có nhạc và hiệu ứng.' },
+      { name: 'Google NotebookLM', slug: 'notebooklm', comparison: 'NotebookLM tạo podcast tóm tắt tài liệu miễn phí nhưng ít tùy chỉnh; Wondercraft cho chỉnh kịch bản, giọng và nhạc chi tiết.' }
+    ],
+    verifiedAt: '2026-12-09'
+  },
+  {
+    id: 647,
+    slug: 'mureka-ai',
+    name: 'Mureka',
+    tagline: 'AI sáng tác bài hát có lời, nhạc nền và jingle quảng cáo từ mô tả hoặc lời bài hát',
+    excerpt: 'Mureka (Kunlun Tech) tạo bài hát hoàn chỉnh có giọng hát từ lời bạn viết hoặc mô tả phong cách, cho phép tham chiếu bài mẫu và tách stem để phối lại; có credits miễn phí hằng ngày.',
+    category: 'AI Giọng nói, Âm nhạc & Họp trực tuyến',
+    categorySlug: 'ai-audio-music',
+    pricing: 'Freemium',
+    pricingDetail: 'Bản miễn phí có credits hằng ngày (khoảng 2–3 bài/ngày theo đánh giá 2026), tải về có thủy vân và không dùng thương mại. Gói trả phí rẻ nhất khoảng $8–10/tháng; tên gói, hạn mức và gói nào có quyền thương mại khác nhau giữa các nguồn, nên kiểm tra trang giá chính thức.',
+    level: 'Cơ bản',
+    officialUrl: 'https://www.mureka.ai/',
+    tags: ['AI Music', 'Jingle', 'Song Generator', 'Stems'],
+    whatIsIt: 'Mureka là nền tảng tạo nhạc bằng AI của Kunlun Tech, sáng tác bài hát có giọng hát từ lời bài hát hoặc mô tả thể loại, tâm trạng; hỗ trợ tham chiếu một bài nhạc mẫu để định hướng phong cách, chỉnh sửa từng đoạn, tách stem và có API cho nhà phát triển.',
+    bestFor: 'Sinh viên làm jingle, nhạc nền cho video quảng cáo hoặc bài tập sáng tạo; Content Creator cần nhạc nền riêng không trùng kho nhạc phổ biến.',
+    platforms: 'Web Browser, API',
+    vietnameseSupport: 'Hỗ trợ tốt nhất tiếng Anh và tiếng Trung; lời tiếng Việt có thể hát được nhưng phát âm và dấu thanh cần nghe kiểm tra kỹ.',
+    studentPerk: 'Credits miễn phí hằng ngày đủ để thử vài phiên bản jingle cho bài tập; muốn đăng công khai hoặc dùng thương mại cần gói trả phí có giấy phép.',
+    useCases: [
+      'Sáng tác jingle 20 giây cho thương hiệu trà sữa trong bài tập IMC.',
+      'Tạo nhạc nền không lời cho video giới thiệu dự án khởi nghiệp.',
+      'Thử cùng một lời bài hát ở nhiều thể loại (pop, lo-fi, EDM) để chọn hướng phù hợp thương hiệu.'
+    ],
+    quickSteps: [
+      'Đăng ký mureka.ai.',
+      'Nhập lời bài hát hoặc mô tả phong cách, tâm trạng, nhạc cụ.',
+      'Tạo vài phiên bản, chọn bản tốt nhất và chỉnh đoạn chưa ưng.',
+      'Tải về (lưu ý quyền sử dụng theo gói).'
+    ],
+    pros: [
+      'Tạo bài hát có giọng hát hoàn chỉnh trong vài phút.',
+      'Có credits miễn phí mỗi ngày để thử nghiệm.'
+    ],
+    limitations: 'Bản miễn phí có thủy vân và không được dùng thương mại; thông tin gói giá từ các nguồn không thống nhất. Không tham chiếu bài hát có bản quyền để tạo bản "nhái".',
+    studentTip: 'Jingle hiệu quả thường lặp tên thương hiệu và một câu khẩu hiệu ngắn dễ nhớ. Hãy viết lời trước rồi mới nhờ AI phổ nhạc.',
+    alternatives: [
+      { name: 'Suno AI', slug: 'suno-ai', comparison: 'Suno là nền tảng tạo nhạc phổ biến nhất với cộng đồng lớn; Mureka có tính năng tham chiếu bài mẫu và tách stem đáng thử.' },
+      { name: 'SOUNDRAW', slug: 'soundraw-io', comparison: 'SOUNDRAW tạo nhạc nền không lời bản quyền rõ ràng; Mureka tạo được bài hát có lời.' }
+    ],
+    verifiedAt: '2026-12-09'
   }
 ];
