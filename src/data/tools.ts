@@ -16,6 +16,7 @@ import { prEventInfluencerTools } from './tools/prEventInfluencer';
 import { b2bCdpRetentionTools } from './tools/b2bCdpRetention';
 import { martechDec2026ATools } from './tools/martechDec2026A';
 import { martechDec2026BTools } from './tools/martechDec2026B';
+import { martechDec2026CTools } from './tools/martechDec2026C';
 
 export const toolCategories: ToolCategoryInfo[] = [
   {
@@ -115,4 +116,5 @@ export const marketingTools: MarketingTool[] = [
   ...b2bCdpRetentionTools,
   ...martechDec2026ATools,
   ...martechDec2026BTools,
+  ...martechDec2026CTools,
 ].map((t) => ({ ...t, isAiTool: false })).sort((a, b) => a.id - b.id);

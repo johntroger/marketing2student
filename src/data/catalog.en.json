@@ -4681,6 +4681,181 @@
       "pricingDetail": "Free Essential plan: 300 credits, 5 AI engines, unlimited users. Starter $295/month (3,600 credits, 11 models; about $245/month billed yearly per one third-party summary). Enterprise is custom.",
       "studentTip": "Combine AthenaHQ data with a manual question set run on ChatGPT and Gemini. When both sources agree, your research conclusions become more convincing.",
       "limitations": "Paid plans are enterprise-priced; it is unclear whether free credits refresh monthly. Some models (Claude, Grok and others) cost 5x the credits."
+    },
+    "seoquake": {
+      "tagline": "Free browser extension for quick SEO checks on any web page",
+      "excerpt": "SEOquake, built by Semrush, shows an SEObar with page metrics and runs on-page audits, keyword density checks and domain comparisons right in your browser.",
+      "pricingDetail": "Free on the Chrome Web Store and Firefox Add-ons. The rebuilt version released in 09/2026 brings back the SEObar and 28 audit checks; basic metrics need no account, and a free Semrush account unlocks more data.",
+      "studentTip": "Pair SEOquake with Detailed SEO Extension: one scores on-page factors, the other shows heading structure and schema. Screenshot both as evidence for your audit.",
+      "limitations": "Detailed traffic and keyword data still require a Semrush account; some features (search result overlay) are described inconsistently between the blog and the extension page."
+    },
+    "answersocrates": {
+      "tagline": "Find the questions people actually search on Google and cluster keywords, with a free plan",
+      "excerpt": "AnswerSocrates pulls questions from Google suggestions and People Also Ask by who, what, why and where, helping you plan content and AEO-friendly FAQs.",
+      "pricingDetail": "Free plan: 3 keyword searches/day, 1 recursive search/day, 500 clustering credits/month, 1 CSV export/month. Paid plans start at Socrates Lite $19/month (Seneca $39, Aurelius $69). Prices come from an aggregator citing the official page; some older reviews list lower prices.",
+      "studentTip": "Take questions from AnswerSocrates and search them on Google to see which results answer them. Your article needs a shorter, more direct answer at the top of the paragraph to win a featured snippet.",
+      "limitations": "Low search limits on the free plan; thin Vietnamese data; plan prices differ between newer and older sources."
+    },
+    "mouseflow": {
+      "tagline": "Session recordings, heatmaps and conversion funnels, with a free plan of 500 sessions/month",
+      "excerpt": "Mouseflow records user behavior on your website, builds click and scroll heatmaps, and analyzes funnels and forms to find where visitors drop off.",
+      "pricingDetail": "Free-forever plan: 500 sessions/month, 1 website, 1-month data retention, with replays and heatmaps. 14-day trial, no card. Essential $25/month (billed yearly, 5,000 sessions), Advanced $109, Premium $319.",
+      "studentTip": "Microsoft Clarity is free and unlimited; use Clarity for long-term data and try Mouseflow to learn funnel and form analysis. Comparing the two makes a strong Digital Analytics assignment.",
+      "limitations": "The free plan keeps data for only 1 month and 500 sessions; you need a privacy notice when recording user behavior."
+    },
+    "google-sheets": {
+      "tagline": "Free online spreadsheets with real-time collaboration, the backbone of every marketing report",
+      "excerpt": "Google Sheets handles reports, content calendars and survey data, connects to Looker Studio and automates with Apps Script, free with a Google account.",
+      "pricingDetail": "Free with a personal Google account (shares 15 GB of storage). Gemini in Sheets (AI spreadsheet building, launched 04/2026) is only in paid Google Workspace plans and Google AI Pro/Ultra, and currently supports English only.",
+      "studentTip": "Master five things: VLOOKUP/XLOOKUP, SUMIFS, COUNTIFS, QUERY and Pivot Tables. These are the skills marketing recruiters test most in screening tests.",
+      "limitations": "Slows down with very large data (hundreds of thousands of rows); Gemini AI features are not available on free accounts."
+    },
+    "microsoft-excel": {
+      "tagline": "The enterprise-standard spreadsheet; students use the web version free with a school email",
+      "excerpt": "Excel handles large data, Pivot Tables, Power Query, charts and financial models; students with a school email get Office 365 A1 free, including Excel on the web.",
+      "pricingDetail": "Office 365 A1 is free for students and faculty with a valid school email, including Word, Excel and PowerPoint on the web. Desktop apps need an A3 plan bought by the school. Anyone can use Excel for the web for free. Microsoft also runs a 12-month free Microsoft 365 Premium offer for university emails (conditions apply, end date not stated).",
+      "studentTip": "Before graduating, move important files from your school OneDrive to a personal account, because education accounts get locked.",
+      "limitations": "The web version has fewer features than desktop; education accounts lose editing rights when they expire or you graduate."
+    },
+    "obs-studio": {
+      "tagline": "Free, open-source screen recording and live streaming software",
+      "excerpt": "OBS Studio records your screen, combines multiple sources (webcam, slides, video), switches scenes and streams live to YouTube, Facebook and TikTok; it is the standard for live streamers.",
+      "pricingDetail": "Free and open source. Version 32.1 (03/2026) added a new audio mixer and WebRTC simulcast.",
+      "studentTip": "Set up three scenes in advance: \"Screen + webcam\", \"Webcam only\" and \"Waiting screen\". Smooth transitions make an online presentation look far more professional.",
+      "limitations": "Many technical options, so beginners need time to learn; you need a reasonably powerful computer to record and stream at once."
+    },
+    "pixlr": {
+      "tagline": "Photoshop-like online photo editor that runs in the browser, with a free version",
+      "excerpt": "Pixlr includes Pixlr E (advanced layer editing), Pixlr X (quick edits), background removal and AI image generation, all in the browser with no install.",
+      "pricingDetail": "Free version with ads and limited features. Plus $2.49/month ($1.99/month yearly, 80 AI credits, no ads); Premium $9.99/month ($7.99 yearly); Ultra from $24.99/month. No refunds after payment.",
+      "studentTip": "Use Pixlr E to practice layers and masks before learning Photoshop. The skills transfer almost completely.",
+      "limitations": "The free version has ads and limited AI tools; no refunds once purchased."
+    },
+    "socialbee": {
+      "tagline": "Social media scheduling by content category, with automatic evergreen reposting",
+      "excerpt": "SocialBee organizes posts into categories (tips, promotions, stories) to keep your content mix balanced, schedules across many social networks and includes an AI writing assistant.",
+      "pricingDetail": "No free plan; 14-day trial, no card needed. Bootstrap $29/month or $290/year (~$24/month).",
+      "studentTip": "Present SocialBee's category framework in your project as a \"content pillar framework\" to show a systematic content strategy.",
+      "limitations": "No free plan; reports are not as deep as dedicated analytics tools."
+    },
+    "fanpage-karma": {
+      "tagline": "Analyze and benchmark your Facebook, Instagram and TikTok pages against competitors",
+      "excerpt": "Fanpage Karma measures engagement, growth, best posting times and top posts for any public page, helping you benchmark competitors on social media.",
+      "pricingDetail": "Free-forever plan, no card: 1 user, 1 brand, 5 own pages and 5 competitor pages, 50 posts/month. Professional €29/month billed yearly (3 users, 100 AI credits).",
+      "studentTip": "When comparing competitors, use engagement rate per follower instead of total likes. Big pages always get more likes, but they are not necessarily more effective.",
+      "limitations": "The free plan is limited to 50 posts/month; data for some platforms depends on APIs and may be incomplete."
+    },
+    "tailwind-pinterest": {
+      "tagline": "Pinterest scheduling and optimization tool, with a free plan",
+      "excerpt": "Tailwind schedules Pins, suggests posting times, designs Pins and supports Pinterest SEO; it is popular with handmade shops, fashion brands and Etsy sellers.",
+      "pricingDetail": "Free-forever plan, no card (limits not stated on the pricing page). Pin Scheduling $17.99/month billed yearly ($29.99 monthly); Pinterest SEO or Engagement $11.99/month billed yearly. Priced per Pinterest account.",
+      "studentTip": "If your project sells internationally (Etsy, Shopify), Pinterest is a durable free traffic channel. Write Pin titles and descriptions with English keywords, just like SEO.",
+      "limitations": "Only useful if your target market uses Pinterest; Pinterest has few users in Vietnam."
+    },
+    "bitrix24": {
+      "tagline": "All-in-one CRM, project management, team chat and website platform, with a free plan",
+      "excerpt": "Bitrix24 combines CRM, sales pipelines, tasks and projects, team chat and video meetings, websites and lead forms in one system, and is used by many Vietnamese SMEs.",
+      "pricingDetail": "Free plan for 1–2 users, 5 GB storage (telephony and Market apps only on paid plans). Basic $49/month billed yearly ($69 monthly), per organization, 5 users. New Vibe+ plans were added in 2026.",
+      "studentTip": "When writing a CRM project for a Vietnamese SME, compare Bitrix24 with local CRMs such as Getfly and MISA AMIS on features, price and Vietnamese support.",
+      "limitations": "So many features that it feels cluttered for beginners; the free plan is limited to 2 users and has no telephony."
+    },
+    "sender-net": {
+      "tagline": "Low-cost email marketing with a free plan of 2,500 subscribers and 15,000 emails a month",
+      "excerpt": "Sender.net offers a drag-and-drop email designer, lead popups, automation workflows and SMS, with one of the most generous free plans on the market.",
+      "pricingDetail": "Free Forever plan: up to 2,500 subscribers, 15,000 emails/month, 1 user, Sender branding. 14-day Professional trial, no card. Standard from $9/month (500 subscribers).",
+      "studentTip": "Always verify your sending domain (SPF, DKIM) before sending campaigns so emails don't land in spam. This technical email marketing know-how is worth putting on your CV.",
+      "limitations": "The free plan adds Sender branding to emails; 1 user only."
+    },
+    "bigin-zoho": {
+      "tagline": "Simple pipeline CRM for small businesses, free plan for 1 user",
+      "excerpt": "Bigin is Zoho's lightweight CRM for managing contacts and deals in drag-and-drop pipelines, with email, phone, social integrations and basic automation.",
+      "pricingDetail": "Free plan: 1 user, 500 records, 3 automation rules. 15-day trial, no card, then it reverts to Free. Express $7/user/month billed yearly ($9 monthly).",
+      "studentTip": "Practice CRM with your own job search: each company you apply to is a deal, and the stages are applied, interview, offer. You learn CRM while managing your job hunt.",
+      "limitations": "The free plan allows only 1 user and 500 records; marketing automation is limited."
+    },
+    "mailmeteor": {
+      "tagline": "Send personalized mass emails (mail merge) from Gmail and Google Sheets",
+      "excerpt": "Mailmeteor sends personalized emails to a Google Sheets list from your own Gmail account and tracks opens and clicks; good for invitations, sponsorship requests and customer follow-ups.",
+      "pricingDetail": "Free plan: 500 emails/month, 50 emails/day, 3 campaigns, 1 sender. Paid plans per user/month: Starter $5.99 (250 emails/day), Premium $17.99, Professional $35.99; yearly billing gives 3 months free.",
+      "studentTip": "Always send a test to yourself to check personalization fields. A sponsorship email with the wrong company name ruins the impression instantly.",
+      "limitations": "Sending limits depend on both Mailmeteor and Gmail quotas; not suited to newsletters for thousands of people."
+    },
+    "leadpages": {
+      "tagline": "Fast lead-capture landing page builder for small businesses and creators",
+      "excerpt": "Leadpages offers conversion-focused landing page templates, popups, alert bars, real-time conversion tips and integrations with many email tools.",
+      "pricingDetail": "7-day trial (card required, $1 trial fee). Pro $29/month or $23/month yearly (25 pages, 1 site, 1 domain); Business $49 ($39 yearly); Grow $99 ($79 yearly) with A/B testing. The pricing page mentions a free plan but gives no limits.",
+      "studentTip": "A good lead page needs one clear promise, three benefits and a single call to action. Use Leadmeter to check whether your page offers too many choices.",
+      "limitations": "A/B testing only on the Grow plan; the trial needs a card; no integrations with Vietnamese payment gateways or CRMs."
+    },
+    "prolific": {
+      "tagline": "Recruit high-quality online survey participants for academic research",
+      "excerpt": "Prolific connects researchers with a verified global participant pool, filters by demographics and pays fair rewards, giving cleaner data than social media surveys.",
+      "pricingDetail": "Pay per study, no subscription. A platform fee is added on top of rewards: 33.3% for academic/non-profit accounts (institutional email required), 42.857% for businesses. Minimum reward $8/hour, recommended $12/hour.",
+      "studentTip": "Budget first: 300 participants x 10 minutes x $12/hour = $600 in rewards, plus the 33.3% fee is about $800. Put this figure into your research funding proposal.",
+      "limitations": "Significant cost (rewards plus platform fee); few participants in Vietnam, so it is hard to use for domestic samples."
+    },
+    "world-bank-open-data": {
+      "tagline": "The World Bank's free economic and social data for every country, including Vietnam",
+      "excerpt": "World Bank Open Data provides thousands of yearly indicators such as GDP, income, population, internet use and education for 200+ countries, free to download for comparison and analysis.",
+      "pricingDetail": "Free to browse and download (CSV, Excel, API). Most data is under the open CC BY 4.0 license; check each dataset's terms.",
+      "studentTip": "When comparing countries, use one source (the World Bank) for all of them so the figures are consistent, instead of mixing numbers from different news outlets.",
+      "limitations": "The latest year often lags by 1–2 years; some Vietnam indicators have missing years."
+    },
+    "our-world-in-data": {
+      "tagline": "Free global charts and data under an open license, with clear sourcing",
+      "excerpt": "Our World in Data presents thousands of interactive charts on economics, population, technology and the environment, with downloadable data and explainers, free under CC BY.",
+      "pricingDetail": "Free for everyone. Charts, articles and data processed by Our World in Data are CC BY 4.0; third-party data keeps its original license, so cite both.",
+      "studentTip": "Below each chart is a \"Cite this work\" section. Copy that citation to credit it correctly, and also cite the original data source named in the chart.",
+      "limitations": "No detailed data by product category or brand; some data series update slowly."
+    },
+    "google-dataset-search": {
+      "tagline": "Google's search engine for public datasets on the internet",
+      "excerpt": "Google Dataset Search finds datasets from government, university and research repositories, filtered by format, last update and usage license.",
+      "pricingDetail": "Free to use, no sign-in required. Each dataset comes from its own source with its own terms of use.",
+      "studentTip": "Always check who published a dataset and how it was collected before using it. Data from university and government repositories is more reliable than data uploaded by individuals.",
+      "limitations": "Data quality and freshness depend on the source; the help pages are rarely updated, so check sources carefully."
+    },
+    "openrefine": {
+      "tagline": "Free, open-source tool for cleaning messy data",
+      "excerpt": "OpenRefine standardizes dirty data such as inconsistent names, extra spaces and mixed date formats through clustering and bulk transformations.",
+      "pricingDetail": "Free and open source, runs on your own computer. Version 3.9 is the latest listed on the homepage.",
+      "studentTip": "Record your data-cleaning steps (OpenRefine can export its operation history) in your research methods section. Committees value a transparent data-processing workflow.",
+      "limitations": "The interface feels dated; it takes time to learn; it does not replace statistical analysis tools."
+    },
+    "stata": {
+      "tagline": "Popular statistics and econometrics software in economic research, with student pricing",
+      "excerpt": "Stata excels at regression, panel data, time series and econometrics, combining commands and menus, and is widely used in economics and finance papers.",
+      "pricingDetail": "Student pricing (Stata 19; 6-month and 1-year licenses include StataNow): Stata/BE $48 for 6 months, $94/year, $298 perpetual; Stata/SE $95 for 6 months, $179/year, $485 perpetual. The cart sometimes shows different prices from the price table, so check before buying.",
+      "studentTip": "Always work in a do-file instead of clicking menus. When your committee asks questions, you can rerun the whole analysis with one command.",
+      "limitations": "Paid; you need to learn the command syntax; less used for exploratory factor analysis in marketing."
+    },
+    "vmix": {
+      "tagline": "Professional multi-camera production and live streaming software, popular for events in Vietnam",
+      "excerpt": "vMix mixes multiple cameras, screens, videos, lower-third graphics and remote guests into a live show, and is widely used by event organizers and live-commerce streamers.",
+      "pricingDetail": "60-day free trial. Perpetual licenses: Basic HD $60, HD $350, 4K $700, Pro $1,200 (with 12 months of updates); MAX subscription $50/month.",
+      "studentTip": "vMix operation skills are in demand at event companies. Volunteer as the livestream technician for your faculty's events to gain real experience.",
+      "limitations": "Windows only; needs a powerful machine; many advanced features are in the expensive editions."
+    },
+    "zendesk": {
+      "tagline": "Leading customer service platform: tickets, chat, knowledge base and AI agents",
+      "excerpt": "Zendesk manages omnichannel support requests, automates workflows, hosts self-service help centers and runs AI agents for automatic replies, used by many international companies.",
+      "pricingDetail": "No free plan; 14-day trial, no card. Support Team $19/agent/month billed yearly (tickets only); Suite Team $55; Suite Professional $115. A new AI resolution billing model applies from 05/2026. Prices from aggregator sources.",
+      "studentTip": "Zendesk experience is a plus when applying for Customer Success roles at tech companies. Complete the free courses on Zendesk Training to earn a certificate.",
+      "limitations": "Expensive for large support teams; complex AI billing; no free plan."
+    },
+    "kaspr": {
+      "tagline": "LinkedIn extension to find B2B emails and phone numbers, with a free plan",
+      "excerpt": "Kaspr shows the email and phone number of the people you view on LinkedIn, syncs them to your CRM and supports bulk contact lookup for B2B sales teams.",
+      "pricingDetail": "The free plan has limited monthly credits (about 15 B2B emails and 5 phone numbers per month, per one aggregator). Starter $49/user/month billed yearly ($65 monthly). Sources differ on limits and the top plan; kaspr.io/pricing was not read directly.",
+      "studentTip": "Before sending a cold email, connect and engage with the person on LinkedIn. A greeting with context always works better than a surprise email.",
+      "limitations": "Few free credits; limited contact data in Vietnam; sources disagree on prices and limits."
+    },
+    "cong-dang-ky-doanh-nghiep": {
+      "tagline": "Free lookup of Vietnamese company legal records: name, tax code, legal representative, status",
+      "excerpt": "The dangkykinhdoanh.gov.vn portal lets you look up a company's registration details by name or tax code, useful for competitor research and vetting partners and B2B customers.",
+      "pricingDetail": "Basic lookups are free. Some documents are paid (per a 03/2026 article): registration certificate 20,000 VND, company profile 40,000 VND, financial statements 40,000 VND, summary report 150,000 VND.",
+      "studentTip": "Combine the business registration portal (legal data) with CafeF (financial statements of listed companies) for a complete picture of a competitor.",
+      "limitations": "No revenue or market share data; detailed documents are paid; the site is sometimes slow."
     }
   },
   "books": {
