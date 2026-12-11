@@ -546,7 +546,7 @@ export const ToolsCatalogPage: React.FC = () => {
 
   return (
     <div className="bg-surface-100 min-h-screen pb-16 text-ink-900">
-      <div className="bg-white border-b border-slate-200/90 py-7 shadow-xs">
+      <div className="bg-white border-b border-slate-200/90 py-5 sm:py-7 shadow-xs">
         <div className="w-full px-4 sm:px-6 lg:px-10">
           <div className="flex items-center gap-2 text-xs text-ink-500 mb-3">
             <Link to="/" className="text-brand-600 hover:underline">{isEn ? 'Home' : 'Trang chủ'}</Link>
@@ -567,14 +567,14 @@ export const ToolsCatalogPage: React.FC = () => {
                   ? 'Curated Digital Marketing & Martech Tools Hub'
                   : 'Sàn Công Cụ Digital Marketing & Martech Tuyển Chọn'}
               </h1>
-              <p className="text-xs sm:text-sm text-ink-600 mt-1 max-w-2xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-ink-600 mt-1 max-w-2xl leading-relaxed line-clamp-2 sm:line-clamp-none">
                 {isEn
                   ? `Structured directory of ${marketingTools.length}+ SEO, GA4 Analytics, Design, E-commerce, Ads, PR & CRM platforms — documenting pricing, free-tier caps, and student project tips.`
                   : `Tổng hợp, phân loại và thẩm định ${marketingTools.length}+ nền tảng SEO, Đo lường GA4, Thiết kế, TMĐT, Quảng cáo, PR & CRM — nói rõ chi phí, giới hạn bản miễn phí và mẹo áp dụng vào đồ án.`}
               </p>
             </div>
 
-            <div className="flex items-center gap-3 bg-brand-50/80 p-3.5 rounded-xl border border-brand-200 self-start md:self-auto">
+            <div className="hidden md:flex items-center gap-3 bg-brand-50/80 p-3.5 rounded-xl border border-brand-200 self-start md:self-auto">
               <div className="text-center px-2">
                 <div className="text-lg font-black text-brand-600">{marketingTools.length}+</div>
                 <div className="text-[10px] uppercase text-ink-600 font-bold">
@@ -598,22 +598,6 @@ export const ToolsCatalogPage: React.FC = () => {
           <aside className="hidden lg:block w-72 shrink-0 bg-white border border-slate-200/90 p-4 rounded-xl shadow-soft lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
             {FilterSidebar}
           </aside>
-
-          <div className="lg:hidden w-full flex items-center justify-between bg-white border border-slate-200/90 p-3 rounded-xl shadow-soft">
-            <button
-              onClick={() => setMobileFilterOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand-600 text-white font-bold text-xs rounded-lg"
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>
-                {isEn ? 'TOOL FILTERS' : 'BỘ LỌC CÔNG CỤ'}
-                {hasActiveFilters ? ` (${activeChips.length})` : ''}
-              </span>
-            </button>
-            <span className="text-xs text-ink-600 font-semibold">
-              {isEn ? `${filteredTools.length} tools` : `${filteredTools.length} công cụ`}
-            </span>
-          </div>
 
           {mobileFilterOpen && (
             <div className="fixed inset-0 z-50 bg-black/60 flex justify-end" onClick={() => setMobileFilterOpen(false)}>
@@ -652,7 +636,19 @@ export const ToolsCatalogPage: React.FC = () => {
 
           <section className="flex-1 min-w-0 w-full space-y-3">
             <div className="bg-white border border-slate-200/90 rounded-xl p-3 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-3">
-              <div className="relative w-full sm:w-96">
+              <div className="flex w-full sm:w-auto items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setMobileFilterOpen(true)}
+                className="lg:hidden shrink-0 inline-flex items-center gap-1.5 px-3 py-2 bg-brand-600 text-white font-bold text-xs rounded-lg"
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                <span>
+                  {isEn ? 'Filters' : 'Bộ lọc'}
+                  {hasActiveFilters ? ` (${activeChips.length})` : ''}
+                </span>
+              </button>
+              <div className="relative flex-1 sm:w-96">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="search"
@@ -679,7 +675,8 @@ export const ToolsCatalogPage: React.FC = () => {
                   </button>
                 )}
               </div>
-              <div className="flex items-center gap-3 text-xs text-ink-500 font-medium">
+              </div>
+              <div className="flex w-full sm:w-auto items-center justify-between sm:justify-end gap-3 text-xs text-ink-500 font-medium">
                 <span aria-live="polite">
                   {isEn ? 'Showing ' : 'Hiển thị '}
                   <span className="font-bold text-brand-600">{filteredTools.length}</span>
@@ -703,8 +700,8 @@ export const ToolsCatalogPage: React.FC = () => {
             </div>
 
             {/* Quick filters */}
-            <div className="bg-slate-200/70 p-3 rounded-lg flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-ink-600 font-medium mr-1">{isEn ? 'Quick filters:' : 'Lọc nhanh:'}</span>
+            <div className="bg-slate-200/70 p-2.5 sm:p-3 rounded-lg flex flex-nowrap sm:flex-wrap items-center gap-2 text-xs overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <span className="hidden sm:inline text-ink-600 font-medium mr-1">{isEn ? 'Quick filters:' : 'Lọc nhanh:'}</span>
               {(['picks', 'edu', 'cert', 'vn'] as FlagKey[]).map((k) => (
                 <button
                   key={k}
@@ -712,7 +709,7 @@ export const ToolsCatalogPage: React.FC = () => {
                   aria-pressed={filters[k]}
                   title={isEn ? flagMeta[k].hint[1] : flagMeta[k].hint[0]}
                   onClick={() => toggleFlag(k)}
-                  className={`px-3 py-1.5 rounded font-semibold transition-all flex items-center gap-1 ${
+                  className={`px-3 py-1.5 shrink-0 rounded font-semibold transition-all flex items-center gap-1 ${
                     filters[k] ? 'bg-brand-600 text-white shadow-xs' : 'bg-white text-ink-800 hover:text-brand-600'
                   }`}
                 >
@@ -732,7 +729,7 @@ export const ToolsCatalogPage: React.FC = () => {
                     else p.set('pricing', 'Miễn phí 100%,Mã nguồn mở');
                   })
                 }
-                className={`px-3 py-1.5 rounded font-semibold transition-all ${
+                className={`shrink-0 px-3 py-1.5 rounded font-semibold transition-all ${
                   filters.pricing.length === 2 && filters.pricing.includes('Miễn phí 100%') && filters.pricing.includes('Mã nguồn mở')
                     ? 'bg-emerald-600 text-white shadow-xs'
                     : 'bg-white text-emerald-700 hover:bg-emerald-50'
@@ -749,7 +746,7 @@ export const ToolsCatalogPage: React.FC = () => {
                     else p.set('cat', 'vietnam-martech');
                   })
                 }
-                className={`px-3 py-1.5 rounded font-bold transition-all flex items-center gap-1 sm:ml-auto ${
+                className={`px-3 py-1.5 shrink-0 rounded font-bold transition-all flex items-center gap-1 sm:ml-auto ${
                   vnCatOn ? 'bg-rose-600 text-white shadow-xs' : 'bg-white text-rose-700 border border-rose-200 hover:bg-rose-50'
                 }`}
               >
@@ -794,7 +791,7 @@ export const ToolsCatalogPage: React.FC = () => {
 
             {paginatedTools.length > 0 ? (
               <>
-                <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3.5">
+                <div className="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3">
                   {paginatedTools.map((tool) => (
                     <ToolCard key={tool.id} tool={tool} />
                   ))}

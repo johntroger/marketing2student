@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Sparkles, ArrowUpRight, Wrench, Tag, Bot, Flag } from 'lucide-react';
+import { Sparkles, ArrowUpRight, Flag, GraduationCap, Award, Signal } from 'lucide-react';
 import { MarketingTool } from '../types';
-import { getArticleCover } from '../utils/imageGenerator';
+import { hasEduPerk, hasFreeCert } from '../data/tools/toolFacets';
 import { useTranslation, localizeTool, localizePricingLabel, localizeLevelLabel } from '../i18n';
 
 interface ToolCardProps {
@@ -16,112 +16,137 @@ const pricingBadgeColors: Record<MarketingTool['pricing'], string> = {
   'Dùng thử / Trả phí': 'bg-amber-50 text-amber-800 border-amber-200',
 };
 
+/** Màu nền chữ cái đại diện, cố định theo slug để mỗi công cụ luôn cùng một màu. */
+const monogramColors = [
+  'bg-brand-600',
+  'bg-emerald-600',
+  'bg-indigo-600',
+  'bg-rose-600',
+  'bg-amber-600',
+  'bg-teal-600',
+  'bg-violet-600',
+  'bg-sky-700',
+];
+
+const hashSlug = (s: string) => s.split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+
+const getHost = (url: string) => {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return '';
+  }
+};
+
+const ToolLogo: React.FC<{ name: string; slug: string; url: string }> = ({ name, slug, url }) => {
+  const [failed, setFailed] = useState(false);
+  const host = getHost(url);
+  const initials = name
+    .replace(/\(.*?\)/g, '')
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('')
+    .toUpperCase();
+
+  if (!host || failed) {
+    return (
+      <span
+        aria-hidden="true"
+        className={`w-10 h-10 shrink-0 rounded-lg ${monogramColors[hashSlug(slug) % monogramColors.length]} text-white text-sm font-black flex items-center justify-center`}
+      >
+        {initials || '•'}
+      </span>
+    );
+  }
+  return (
+    <span className="w-10 h-10 shrink-0 rounded-lg bg-white border border-slate-200 flex items-center justify-center overflow-hidden">
+      <img
+        src={`https://www.google.com/s2/favicons?domain=${host}&sz=64`}
+        alt=""
+        width={24}
+        height={24}
+        loading="lazy"
+        decoding="async"
+        onError={() => setFailed(true)}
+        className="w-6 h-6 object-contain"
+      />
+    </span>
+  );
+};
+
 export const ToolCard: React.FC<ToolCardProps> = ({ tool: rawTool }) => {
   const { lang, isEn } = useTranslation();
   const tool = isEn ? localizeTool(rawTool, lang) : rawTool;
   const pricingText = localizePricingLabel(rawTool.pricing, lang);
   const levelText = localizeLevelLabel(rawTool.level, lang);
   const detailPath = tool.isAiTool ? `/ai-tools/${tool.slug}` : `/cong-cu/${tool.slug}`;
-
-  const coverUrl = getArticleCover({
-    title: tool.name,
-    category: tool.category,
-    topic: tool.tagline,
-    readTime: pricingText,
-  });
+  const isVn = tool.categorySlug === 'vietnam-martech' || tool.categorySlug === 'vietnam-ai-tools';
+  const edu = hasEduPerk(rawTool);
+  const cert = hasFreeCert(rawTool);
 
   return (
-    <article className="group relative bg-white border border-slate-200/90 hover:border-brand-600 rounded-xl shadow-soft hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-150 flex flex-col justify-between overflow-hidden">
-      {/* Cover */}
-      <div className="relative aspect-video w-full overflow-hidden bg-slate-100">
-        <Link to={detailPath} className="block w-full h-full">
-          <img
-            src={coverUrl}
-            alt={tool.name}
-            loading="lazy"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-          />
-        </Link>
-
-        <div className="absolute top-2 left-2 z-10 flex items-center gap-1">
-          <span className="bg-ink-900/90 text-white text-[10px] font-semibold px-2 py-0.5 rounded shadow-xs flex items-center gap-1 backdrop-blur-xs">
-            {tool.isAiTool ? (
-              <Bot className="w-2.5 h-2.5 text-indigo-200" />
-            ) : (
-              <Wrench className="w-2.5 h-2.5 text-brand-100" />
-            )}
-            <span>{levelText}</span>
-          </span>
-        </div>
-
-        {(tool.categorySlug === 'vietnam-martech' || tool.categorySlug === 'vietnam-ai-tools') && (
-          <div className="absolute top-2 right-2 z-10">
-            <span className="bg-rose-600/95 text-white text-[9px] font-extrabold px-2 py-0.5 rounded shadow-xs uppercase tracking-wider flex items-center gap-1 backdrop-blur-xs">
-              <Flag className="w-2.5 h-2.5 text-amber-300" />
-              <span>Make-in-VN</span>
-            </span>
-          </div>
-        )}
-
-        <div className="absolute bottom-2 left-2 flex items-center gap-1.5">
-          {tool.featured && (
-            <span className="bg-brand-600/95 text-white text-[9px] font-bold px-2 py-0.5 rounded shadow-xs uppercase tracking-wider flex items-center gap-1">
-              <Sparkles className="w-2.5 h-2.5" />
-              <span>{isEn ? 'Featured' : 'Khuyên dùng'}</span>
-            </span>
-          )}
-          <span className="bg-emerald-700/90 text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow-xs uppercase tracking-wider flex items-center gap-1">
-            <ShieldCheck className="w-2.5 h-2.5" />
-            <span>EEAT</span>
-          </span>
-        </div>
-      </div>
-
-      {/* Body */}
-      <div className="p-3.5 flex-1 flex flex-col justify-between space-y-2.5">
-        <div>
-          <div className="flex items-center justify-between gap-1 text-[10px] mb-1.5">
-            <span className="font-semibold text-brand-600 truncate">
-              {tool.category}
-            </span>
-          </div>
-
-          <Link
-            to={detailPath}
-            className="block text-xs sm:text-sm font-extrabold text-ink-900 group-hover:text-brand-600 transition-colors line-clamp-1"
-            title={tool.name}
-          >
-            {tool.name}
-          </Link>
-
-          <p className="mt-1 text-[11px] text-ink-500 line-clamp-2 leading-relaxed">
-            {tool.excerpt}
+    <article className="group relative bg-white border border-slate-200/90 hover:border-brand-600 focus-within:border-brand-600 rounded-xl shadow-soft hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-150 flex flex-col p-3.5 gap-2.5">
+      {/* Header: logo + name */}
+      <div className="flex items-start gap-2.5">
+        <ToolLogo name={tool.name} slug={tool.slug} url={tool.officialUrl} />
+        <div className="min-w-0 flex-1">
+          <h3 className="text-xs sm:text-sm font-extrabold text-ink-900 leading-snug line-clamp-2 group-hover:text-brand-600 transition-colors">
+            {/* Liên kết phủ toàn thẻ: bấm vào bất kỳ đâu trên thẻ đều mở trang chi tiết */}
+            <Link to={detailPath} className="after:absolute after:inset-0 after:rounded-xl focus:outline-none" title={tool.name}>
+              {tool.name}
+            </Link>
+          </h3>
+          <p className="text-[10px] font-semibold text-brand-600 truncate mt-0.5" title={tool.category}>
+            {tool.category}
           </p>
         </div>
+        <ArrowUpRight className="hidden sm:block w-4 h-4 shrink-0 text-slate-300 group-hover:text-brand-600 transition-colors" />
+      </div>
 
-        {/* Footer Meta */}
-        <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2 text-[10px]">
-          <span className={`font-bold px-2 py-0.5 rounded border truncate ${pricingBadgeColors[rawTool.pricing]}`}>
-            {pricingText}
-          </span>
+      <p className="text-[11px] text-ink-500 line-clamp-3 leading-relaxed flex-1">{tool.excerpt}</p>
 
-          {tool.tags[0] && (
-            <span className="inline-flex items-center gap-1 text-ink-600 bg-slate-100 px-2 py-0.5 rounded font-medium truncate">
-              <Tag className="w-2.5 h-2.5 text-brand-600 shrink-0" />
-              <span className="truncate">{tool.tags[0]}</span>
+      {/* Signals for students */}
+      {(tool.featured || isVn || edu || cert) && (
+        <div className="flex flex-wrap gap-1 text-[9px] font-bold uppercase tracking-wide">
+          {tool.featured && (
+            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-brand-600 text-white">
+              <Sparkles className="w-2.5 h-2.5" />
+              {isEn ? 'Pick' : 'Khuyên dùng'}
+            </span>
+          )}
+          {edu && (
+            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">
+              <GraduationCap className="w-2.5 h-2.5" />
+              {isEn ? 'Student perk' : 'Ưu đãi SV'}
+            </span>
+          )}
+          {cert && (
+            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">
+              <Award className="w-2.5 h-2.5" />
+              {isEn ? 'Free cert' : 'Chứng chỉ'}
+            </span>
+          )}
+          {isVn && (
+            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">
+              <Flag className="w-2.5 h-2.5" />
+              Make-in-VN
             </span>
           )}
         </div>
-      </div>
+      )}
 
-      {/* Hover Action Bar */}
-      <Link
-        to={detailPath}
-        className="bg-ink-900 text-white text-center text-xs font-semibold py-1.5 hidden group-hover:flex items-center justify-center gap-1 transition-all"
-      >
-        <span>{isEn ? 'View review & practical guide' : 'Xem đánh giá & hướng dẫn dùng'}</span>
-        <ArrowUpRight className="w-3.5 h-3.5" />
-      </Link>
+      {/* Footer meta */}
+      <div className="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-1.5 text-[10px]">
+        <span className={`font-bold px-2 py-0.5 rounded border whitespace-nowrap ${pricingBadgeColors[rawTool.pricing]}`}>
+          {pricingText}
+        </span>
+        <span className="inline-flex items-center gap-1 text-ink-500 font-medium whitespace-nowrap">
+          <Signal className="w-3 h-3 text-ink-400" />
+          {levelText}
+        </span>
+      </div>
     </article>
   );
 };
