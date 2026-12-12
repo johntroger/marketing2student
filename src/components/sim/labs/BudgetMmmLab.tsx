@@ -1,137 +1,165 @@
-import React, { useMemo, useState } from 'react';
-import { BarChart3, Calendar, Sliders, TrendingUp } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { BarChart3, BookOpen, CalendarRange, GitCompareArrows, Link2, RotateCcw, Scale, Sliders } from 'lucide-react';
 import {
-  computeHillResponse,
-  computeMultiTouchAttribution,
-  computeUnitEconomicsCohort,
-  INDUSTRY_PRESETS,
-  MARKETING_CHANNELS,
-  MARKETING_CRISIS_SCENARIOS,
-  optimizeBudgetMarginalRoas,
-  simulateMmmPortfolio,
-  type IndustryPresetId,
-  type MarketingChannelId,
-  type MarketingCrisisId,
-} from '../../../services/marketingModelsService';
+  BRAND_SCALES,
+  CHANNEL_IDS,
+  CHANNEL_MAP,
+  EVENT_MAP,
+  INDUSTRIES,
+  INDUSTRY_MAP,
+  MARKET_EVENTS,
+  type BrandScaleId,
+  type ChannelId,
+  type IndustryId,
+} from '../../../services/budgetMmm/presets';
 import {
-  gradeMmmCampaign,
-  simulateMmmMonthStep,
-  type MultiRoundMmmMonth,
-} from '../../../services/simLabsEngine';
+  bestOnFrontier,
+  bestVoucher,
+  buildFrontier,
+  channelLabel,
+  computeAttribution,
+  marginalAnalysis,
+  optimizeAt,
+  spendToWeights,
+  steadyOutcome,
+  unitEconomics,
+  weightsToSpend,
+  type ChannelVector,
+  type FrontierPoint,
+  type ScenarioContext,
+} from '../../../services/budgetMmm/engine';
+import {
+  CAMPAIGN_MONTHS,
+  buildCalendar,
+  computeOracle,
+  gradeCampaign,
+  simulateHorizon,
+  zeroPlanValue,
+} from '../../../services/budgetMmm/campaign';
 import {
   buyMarketResearchIntel,
   buyQuantHint,
   completeSimCampaign,
   enterSimCampaign,
   exportCapstoneAppendix,
-  type SimGrade,
   type SimLabMeta,
 } from '../../../services/simEconomyService';
-import { SimBreadcrumbBar, SimVneActionBar, SvgSimpleLineChart } from '../SimShared';
+import { SimBreadcrumbBar, SimVneActionBar } from '../SimShared';
+import { SandboxPanel, STATUS_LABEL } from '../budget/SandboxPanel';
+import { AttributionPanel } from '../budget/AttributionPanel';
+import { CampaignPanel, type CampaignReport, type CampaignState } from '../budget/CampaignPanel';
+import { TheoryPanel, type Mission } from '../budget/TheoryPanel';
+import { fmtM, fmtPct, fmtVnd, fmtX } from '../budget/format';
 
-const CAMPAIGN_CRISIS_SCHEDULE: MarketingCrisisId[] = [
-  'baseline',
-  'ai_creative_boom',
-  'mega_sale',
-  'ios_cookieless',
-  'marketplace_fee_hike',
-  'consumer_tightening',
+type TabId = 'analysis' | 'attribution' | 'campaign' | 'theory';
+
+const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
+  { id: 'analysis', label: 'Phân tích phân bổ', icon: <BarChart3 className="w-4 h-4" /> },
+  { id: 'attribution', label: 'Attribution', icon: <GitCompareArrows className="w-4 h-4" /> },
+  { id: 'campaign', label: 'Chiến dịch 6 tháng', icon: <CalendarRange className="w-4 h-4" /> },
+  { id: 'theory', label: 'Lý thuyết & bài tập', icon: <BookOpen className="w-4 h-4" /> },
 ];
 
-export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
-  const [industryId, setIndustryId] = useState<IndustryPresetId>('d2c_beauty');
-  const [crisisId, setCrisisId] = useState<MarketingCrisisId>('baseline');
-  const [totalBudgetM, setTotalBudgetM] = useState<number>(120);
-  const [voucherPct, setVoucherPct] = useState<number>(8);
-  const [weights, setWeights] = useState<Record<MarketingChannelId, number>>(
-    () => INDUSTRY_PRESETS[0].recommendedWeights,
-  );
-  const [selectedCurveChannel, setSelectedCurveChannel] = useState<MarketingChannelId>('paid_social');
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
-  // Campaign 6-Month Mode state
-  const [campaignActive, setCampaignActive] = useState(false);
-  const [campaignFinished, setCampaignFinished] = useState(false);
-  const [currentMonth, setCurrentMonth] = useState(1);
-  const [monthHistory, setMonthHistory] = useState<MultiRoundMmmMonth[]>([]);
-  const [carryover, setCarryover] = useState<Record<MarketingChannelId, number>>({
-    sem: 0,
-    paid_social: 0,
-    seo: 0,
-    kol: 0,
-    marketplace: 0,
-    crm: 0,
-  });
+function readInitial(params: URLSearchParams) {
+  const industryId = (INDUSTRY_MAP[params.get('nganh') as IndustryId] ? params.get('nganh') : 'd2c_beauty') as IndustryId;
+  const industry = INDUSTRY_MAP[industryId];
+  const scale = BRAND_SCALES.find((s) => s.id === params.get('quy-mo')) ?? BRAND_SCALES[1];
+  const eventId = EVENT_MAP[params.get('boi-canh') ?? ''] ? (params.get('boi-canh') as string) : 'normal';
+  const budget = Number(params.get('ngan-sach'));
+  const voucher = Number(params.get('voucher'));
+  const weights = { ...industry.defaultWeights };
+  const raw = params.get('phan-bo')?.split('-').map(Number);
+  if (raw && raw.length === CHANNEL_IDS.length && raw.every((x) => Number.isFinite(x) && x >= 0)) {
+    CHANNEL_IDS.forEach((id, i) => {
+      weights[id] = Math.min(100, raw[i]);
+    });
+  }
+  return {
+    industryId,
+    scaleId: scale.id,
+    eventId,
+    budgetM:
+      Number.isFinite(budget) && budget > 0
+        ? clamp(Math.round(budget), 0, scale.maxBudgetM)
+        : Math.round(industry.defaultBudgetM * scale.mult),
+    voucherPct: Number.isFinite(voucher) && params.has('voucher') ? clamp(Math.round(voucher), 0, 30) : industry.defaultVoucherPct,
+    weights,
+  };
+}
+
+export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
+  const [searchParams] = useSearchParams();
+  const initial = useMemo(() => readInitial(searchParams), []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const [industryId, setIndustryId] = useState<IndustryId>(initial.industryId);
+  const [scaleId, setScaleId] = useState<BrandScaleId>(initial.scaleId);
+  const [eventId, setEventId] = useState<string>(initial.eventId);
+  const [budgetM, setBudgetM] = useState<number>(initial.budgetM);
+  const [voucherPct, setVoucherPct] = useState<number>(initial.voucherPct);
+  const [weights, setWeights] = useState<ChannelVector>(initial.weights);
+  const [selectedChannel, setSelectedChannel] = useState<ChannelId>('paid_social');
+  const [tab, setTab] = useState<TabId>('analysis');
+  const [visitedAttribution, setVisitedAttribution] = useState(false);
+
+  const [campaign, setCampaign] = useState<CampaignState | null>(null);
+  const [report, setReport] = useState<CampaignReport | null>(null);
+  const [computing, setComputing] = useState(false);
   const [intelUnlocked, setIntelUnlocked] = useState(false);
   const [notice, setNotice] = useState<{ ok: boolean; msg: string } | null>(null);
-  const [gradeResult, setGradeResult] = useState<{
-    grade: SimGrade;
-    score: number;
-    rewardVne: number;
-  } | null>(null);
 
-  const industry = useMemo(
-    () => INDUSTRY_PRESETS.find((i) => i.id === industryId) || INDUSTRY_PRESETS[0],
-    [industryId],
+  const industry = INDUSTRY_MAP[industryId];
+  const scale = BRAND_SCALES.find((s) => s.id === scaleId) ?? BRAND_SCALES[1];
+  const monthIndex = campaign ? campaign.decisions.length : 0;
+  const campaignActive = campaign !== null && monthIndex < CAMPAIGN_MONTHS;
+  const activeEventId = campaignActive ? campaign.calendar[monthIndex] : eventId;
+  const event = EVENT_MAP[activeEventId] ?? EVENT_MAP.normal;
+
+  const usedPoolM = campaign ? campaign.decisions.reduce((s, d) => s + CHANNEL_IDS.reduce((x, id) => x + d.spend[id], 0), 0) : 0;
+  const remainingPoolM = campaign ? Math.max(0, campaign.poolM - usedPoolM) : 0;
+  const budgetMax = campaignActive ? Math.max(1, Math.round(remainingPoolM)) : scale.maxBudgetM;
+
+  const ctx: ScenarioContext = useMemo(
+    () => ({ industry, scaleMult: scale.mult, voucherPct, event }),
+    [industry, scale.mult, voucherPct, event],
   );
-  const activeCrisisId = campaignActive
-    ? CAMPAIGN_CRISIS_SCHEDULE[Math.min(5, currentMonth - 1)]
-    : crisisId;
-  const crisis = useMemo(
-    () =>
-      MARKETING_CRISIS_SCENARIOS.find((c) => c.id === activeCrisisId) ||
-      MARKETING_CRISIS_SCENARIOS[0],
-    [activeCrisisId],
-  );
+  const spend = useMemo(() => weightsToSpend(industry, weights, budgetM), [industry, weights, budgetM]);
+  const outcome = useMemo(() => steadyOutcome(ctx, spend), [ctx, spend]);
+  const marginal = useMemo(() => marginalAnalysis(ctx, spend), [ctx, spend]);
+  const unit = useMemo(() => unitEconomics(ctx, outcome), [ctx, outcome]);
+  const attribution = useMemo(() => computeAttribution(ctx, spend), [ctx, spend]);
+  const voucherBest = useMemo(() => bestVoucher(ctx, spend), [ctx, spend]);
 
-  const sim = useMemo(
-    () =>
-      simulateMmmPortfolio({
-        totalBudgetM,
-        weights,
-        industry,
-        crisis,
-        cogsPct: industry.cogsPct,
-        voucherPct,
-      }),
-    [totalBudgetM, weights, industry, crisis, voucherPct],
-  );
+  // Heavier optimizations run after the sliders settle, off the input path.
+  const [frontier, setFrontier] = useState<FrontierPoint[] | null>(null);
+  const [optimalAtBudget, setOptimalAtBudget] = useState<{ spend: ChannelVector; contributionM: number } | null>(null);
+  useEffect(() => {
+    setFrontier(null);
+    const t = window.setTimeout(() => setFrontier(buildFrontier(ctx, scale.maxBudgetM, 20)), 250);
+    return () => window.clearTimeout(t);
+  }, [ctx, scale.maxBudgetM]);
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      const s = optimizeAt(ctx, budgetM);
+      setOptimalAtBudget({ spend: s, contributionM: steadyOutcome(ctx, s).contributionM });
+    }, 200);
+    return () => window.clearTimeout(t);
+  }, [ctx, budgetM]);
+  const optimum = useMemo(() => (frontier ? bestOnFrontier(frontier) : null), [frontier]);
 
-  const unitEcon = useMemo(
-    () =>
-      computeUnitEconomicsCohort({
-        aovVnd: industry.aovVnd,
-        cogsPct: industry.cogsPct,
-        voucherPct,
-        monthlyRetentionPct: industry.defaultRetentionPct,
-        cacVnd: sim.blendedCacVnd || 150000,
-        blendedRoas: sim.blendedRoas,
-        blendedPoas: sim.blendedPoas,
-      }),
-    [industry, voucherPct, sim],
-  );
+  useEffect(() => {
+    if (tab === 'attribution') setVisitedAttribution(true);
+  }, [tab]);
 
-  const attribution = useMemo(() => computeMultiTouchAttribution(sim), [sim]);
-
-  // SVG Hill curve for selected channel
-  const hillCurvePoints = useMemo(() => {
-    const ch =
-      MARKETING_CHANNELS.find((c) => c.id === selectedCurveChannel) || MARKETING_CHANNELS[0];
-    const pts = [];
-    for (let spend = 0; spend <= 100; spend += 10) {
-      const rev = computeHillResponse(spend, ch.alphaMultiplier, ch.halfSaturationM, ch.hillSlope);
-      pts.push({ label: `${spend}Tr`, value: Number(rev.toFixed(1)) });
-    }
-    return pts;
-  }, [selectedCurveChannel]);
-
-  const cashflowCurvePoints = useMemo(
-    () =>
-      unitEcon.cashflowSeries.map((c) => ({
-        label: `T${c.month}`,
-        value: Number((c.cumulativeNetVnd / 1000).toFixed(0)),
-      })),
-    [unitEcon],
-  );
+  const resetToIndustry = (id: IndustryId, mult = scale.mult) => {
+    const ind = INDUSTRY_MAP[id];
+    setWeights({ ...ind.defaultWeights });
+    setVoucherPct(ind.defaultVoucherPct);
+    setBudgetM(Math.round(ind.defaultBudgetM * mult));
+    if (!ind.channels[selectedChannel]) setSelectedChannel('sem');
+  };
 
   const handleStartCampaign = () => {
     const res = enterSimCampaign(lab.slug);
@@ -139,48 +167,59 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       setNotice({ ok: false, msg: res.message });
       return;
     }
-    setCampaignActive(true);
-    setCampaignFinished(false);
-    setCurrentMonth(1);
-    setMonthHistory([]);
-    setCarryover({ sem: 0, paid_social: 0, seo: 0, kol: 0, marketplace: 0, crm: 0 });
-    setGradeResult(null);
+    const seed = Math.floor(Math.random() * 1_000_000_000);
+    const poolM = Math.round(budgetM * CAMPAIGN_MONTHS);
+    setCampaign({
+      seed,
+      noiseSeed: seed ^ 0x5f3759df,
+      calendar: buildCalendar(seed),
+      poolM,
+      decisions: [],
+    });
+    setReport(null);
+    setTab('campaign');
     setNotice({
       ok: true,
-      msg: 'Đã khởi chạy Chiến dịch CMO 6 Tháng (-20 VNE)! Hãy phân bổ ngân sách và bấm "Chốt Tháng" qua 6 kỳ.',
+      msg: `Đã khởi chạy chiến dịch 6 tháng (-20 VNE). Quỹ ${fmtM(poolM)} cho cả 6 tháng; mỗi tháng chỉnh ngân sách, phân bổ, voucher rồi bấm Chốt.`,
     });
   };
 
   const handleCommitMonth = () => {
-    const step = simulateMmmMonthStep({
-      month: currentMonth,
-      totalBudgetM,
-      weights,
-      industry,
-      crisisId: activeCrisisId,
-      voucherPct,
-      prevCarryover: carryover,
-    });
-    const nextHistory = [...monthHistory, step.result];
-    setMonthHistory(nextHistory);
-    setCarryover(step.nextCarryover);
-
-    if (currentMonth >= 6) {
-      const totalProfit = nextHistory.reduce((s, m) => s + m.grossProfitM, 0);
-      const totalBud = nextHistory.reduce((s, m) => s + m.budgetM, 0);
-      const { grade, score } = gradeMmmCampaign(totalProfit, totalBud);
-      const reward = completeSimCampaign({ labSlug: lab.slug, grade, score });
-      setCampaignActive(false);
-      setCampaignFinished(true);
-      setGradeResult({ grade, score, rewardVne: reward.rewardVne });
-      setNotice({ ok: true, msg: reward.message });
-    } else {
-      setCurrentMonth((m) => m + 1);
-      setNotice({
-        ok: true,
-        msg: `Đã chốt Tháng ${currentMonth}: Lợi nhuận ròng ${step.result.grossProfitM} Tr • SEO Carryover tích lũy +${step.result.seoCarryoverM} Tr.`,
-      });
+    if (!campaign) return;
+    const decisions = [...campaign.decisions, { spend: { ...spend }, voucherPct }];
+    const next = { ...campaign, decisions };
+    if (decisions.length < CAMPAIGN_MONTHS) {
+      setCampaign(next);
+      const remaining = campaign.poolM - decisions.reduce((s, d) => s + CHANNEL_IDS.reduce((x, id) => x + d.spend[id], 0), 0);
+      if (budgetM > remaining) setBudgetM(Math.max(0, Math.floor(remaining)));
+      setNotice({ ok: true, msg: `Đã chốt tháng ${decisions.length}. Bối cảnh mới: ${EVENT_MAP[campaign.calendar[decisions.length]].titleVi}.` });
+      return;
     }
+    setCampaign(next);
+    setComputing(true);
+    window.setTimeout(() => {
+      const student = simulateHorizon({
+        industry,
+        scaleMult: scale.mult,
+        calendar: next.calendar,
+        decisions,
+        noiseSeed: next.noiseSeed,
+      });
+      const oracle = computeOracle({ industry, scaleMult: scale.mult, calendar: next.calendar, poolM: next.poolM });
+      const oracleHorizon = simulateHorizon({
+        industry,
+        scaleMult: scale.mult,
+        calendar: next.calendar,
+        decisions: oracle.spends.map((s, i) => ({ spend: s, voucherPct: oracle.vouchers[i] })),
+      });
+      const zeroM = zeroPlanValue(industry, scale.mult, next.calendar);
+      const { grade, score } = gradeCampaign(student.expectedContributionM, oracle.expectedContributionM, zeroM);
+      const reward = completeSimCampaign({ labSlug: lab.slug, grade, score });
+      setReport({ student, oracle, oracleHorizon, zeroM, grade, score, rewardVne: reward.rewardVne });
+      setCampaign(null);
+      setComputing(false);
+      setNotice({ ok: true, msg: reward.message });
+    }, 30);
   };
 
   const handleBuyIntel = () => {
@@ -192,7 +231,7 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     setIntelUnlocked(true);
     setNotice({
       ok: true,
-      msg: 'Đã mở khóa Báo cáo Thị trường: Bạn có thể xem trước lịch biến cố 6 tháng & ngưỡng bão hòa K_i của từng kênh!',
+      msg: 'Đã mở Nghiên cứu thị trường: xem toàn bộ lịch biến cố của chiến dịch và tham số thật của từng kênh ở tab Lý thuyết & bài tập.',
     });
   };
 
@@ -202,335 +241,415 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       setNotice({ ok: false, msg: res.message });
       return;
     }
-    const opt = optimizeBudgetMarginalRoas({
-      totalBudgetM,
-      industry,
-      crisis,
-      cogsPct: industry.cogsPct,
-      voucherPct,
-    });
-    setWeights(opt.optimalWeights);
+    const opt = optimizeAt(ctx, budgetM);
+    const before = outcome.contributionM;
+    const after = steadyOutcome(ctx, opt).contributionM;
+    setWeights(spendToWeights(opt));
     setNotice({
       ok: true,
-      msg: `Thuật toán Marginal ROAS đã cân bằng tỷ trọng tối ưu (-10 VNE): ROAS dự kiến tăng từ ${opt.baselineRoas}x lên ${opt.optimizedRoas}x.`,
+      msg: `Đã áp dụng phân bổ tối ưu cho ngân sách ${fmtM(budgetM)} (-10 VNE): lợi nhuận góp dài hạn ${fmtM(before)} → ${fmtM(after)}/tháng. Thử tự lý giải vì sao thuật toán chọn như vậy.`,
     });
   };
 
+  const handleShare = async () => {
+    const params = new URLSearchParams({
+      nganh: industryId,
+      'quy-mo': scaleId,
+      'ngan-sach': String(budgetM),
+      voucher: String(voucherPct),
+      'boi-canh': eventId,
+      'phan-bo': CHANNEL_IDS.map((id) => Math.round(weights[id])).join('-'),
+    });
+    const url = `${window.location.origin}/mo-phong-marketing/${lab.slug}?${params.toString()}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setNotice({ ok: true, msg: 'Đã sao chép link kịch bản. Gửi cho sinh viên để cả lớp bắt đầu từ cùng một phương án.' });
+    } catch {
+      setNotice({ ok: true, msg: `Link kịch bản: ${url}` });
+    }
+  };
+
   const handleExportCapstone = () => {
+    const enabled = CHANNEL_IDS.filter((id) => industry.channels[id]);
     const md = [
       `# PHỤ LỤC ĐỒ ÁN: MÔ PHỎNG NGÂN SÁCH ĐA KÊNH (MMM & ATTRIBUTION)`,
-      `- Ngành hàng: ${industry.titleVi} | Ngân sách: ${totalBudgetM} Tr/tháng | Voucher: ${voucherPct}%`,
-      `- Blended ROAS: ${sim.blendedRoas}x | POAS: ${sim.blendedPoas}x | LTV/CAC: ${unitEcon.ltvCacRatio}x`,
-      `\n## Bảng Hiệu quả Kênh & Shapley Attribution`,
-      `| Kênh | Chi (Tr) | Doanh thu (Tr) | ROAS | mROAS | Shapley % |`,
+      ``,
+      `## 1. Thiết lập`,
+      `- Ngành: ${industry.titleVi} | Quy mô: ${scale.titleVi} | Bối cảnh: ${event.titleVi}`,
+      `- Ngân sách: ${fmtM(budgetM)}/tháng | Voucher: ${voucherPct}%`,
+      ``,
+      `## 2. Kết quả dài hạn (steady state)`,
+      `- Tổng doanh thu: ${fmtM(outcome.totalRevenueM)} (nền ${fmtM(outcome.baseRevenueM)}, tăng thêm ${fmtM(outcome.incrementalRevenueM)})`,
+      `- Lợi nhuận góp: ${fmtM(outcome.contributionM)}/tháng; lợi nhuận nhờ marketing: ${fmtM(outcome.incrementalProfitM)}`,
+      `- ROAS tổng ${fmtX(outcome.totalRevenueM / Math.max(0.01, outcome.totalSpendM))}; ROAS tăng thêm ${fmtX(outcome.incrementalRevenueM / Math.max(0.01, outcome.totalSpendM))}`,
+      `- CAC ${fmtVnd(unit.cacVnd)}; LTV 12 tháng/CAC ${fmtX(unit.ltvCac)}`,
+      optimum ? `- Ngân sách tối ưu theo lợi nhuận: khoảng ${fmtM(optimum.budgetM)}/tháng (lợi nhuận ${fmtM(optimum.contributionM)})` : '',
+      ``,
+      `## 3. Hiệu quả từng kênh`,
+      `| Kênh | Chi | Bão hòa | ROAS TB | mROAS | mPOAS | Gợi ý |`,
+      `|---|---|---|---|---|---|---|`,
+      ...marginal
+        .filter((m) => industry.channels[m.id])
+        .map(
+          (m) =>
+            `| ${channelLabel(industry, m.id)} | ${fmtM(spend[m.id], 1)} | ${fmtPct(outcome.channels[m.id].saturation * 100)} | ${fmtX(m.avgRoas)} | ${fmtX(m.mRoas)} | ${fmtX(m.mPoas)} | ${STATUS_LABEL[m.status].text} |`,
+        ),
+      ``,
+      `## 4. Attribution`,
+      `- Doanh thu các nền tảng tự báo cáo: ${fmtM(attribution.platformTotalM)} so với doanh thu tăng thêm thật ${fmtM(attribution.trueIncrementalM)}`,
+      `| Kênh | ROAS nền tảng | ROAS tăng thêm | Last-click | Linear | Shapley |`,
       `|---|---|---|---|---|---|`,
-      ...sim.channels.map((c) => {
-        const attr = attribution.find((a) => a.id === c.id);
-        return `| ${c.id} | ${c.spendM} | ${c.revenueM} | ${c.roas}x | ${c.marginalRoas}x | ${attr?.shapleyPct ?? 0}% |`;
-      }),
-    ].join('\n');
-
+      ...attribution.rows
+        .filter((r) => enabled.includes(r.id))
+        .map(
+          (r) =>
+            `| ${channelLabel(industry, r.id)} | ${r.spendM > 0 ? fmtX(r.platformReportedM / r.spendM) : '–'} | ${r.spendM > 0 ? fmtX(r.shapleyM / r.spendM) : '–'} | ${fmtPct(r.lastClickPct)} | ${fmtPct(r.linearPct)} | ${fmtPct(r.shapleyPct)} |`,
+        ),
+      ...(report
+        ? [
+            ``,
+            `## 5. Chiến dịch 6 tháng: hạng ${report.grade} (${report.score}/100)`,
+            `| Tháng | Bối cảnh | Chi | Voucher | Lợi nhuận thực tế | Chi tham chiếu |`,
+            `|---|---|---|---|---|---|`,
+            ...report.student.months.slice(0, CAMPAIGN_MONTHS).map(
+              (m, i) =>
+                `| ${m.label} | ${EVENT_MAP[m.eventId].titleVi} | ${fmtM(m.expected.totalSpendM)} | ${m.voucherPct}% | ${fmtM(m.realizedContributionM)} | ${fmtM(CHANNEL_IDS.reduce((s, id) => s + report.oracle.spends[i][id], 0))} |`,
+            ),
+          ]
+        : []),
+      ``,
+      `## Ghi chú phương pháp`,
+      `Mô hình MMM giảng dạy: đường cong Hill, adstock hình học chuẩn hóa, cộng hưởng kênh, Shapley chính xác trên 6 kênh. Tham số là giả định hiệu chỉnh theo mốc công khai 2026 (phí sàn Shopee/TikTok Shop, CPM/CPC Facebook Việt Nam), không phải dữ liệu doanh nghiệp thật.`,
+    ]
+      .filter((l) => l !== null)
+      .join('\n');
     const res = exportCapstoneAppendix(lab.slug, `phu-luc-mmm-${industryId}.md`, md);
     setNotice({ ok: res.ok, msg: res.message });
   };
 
+  const missions: Mission[] = useMemo(() => {
+    const spent = marginal.filter((m) => spend[m.id] > 0.01 && industry.channels[m.id]);
+    const optBudget = optimum?.budgetM ?? null;
+    return [
+      {
+        id: 'mpoas',
+        title: 'Không để kênh nào lỗ ở biên',
+        detail: 'Mọi kênh đang chi có mPOAS ≥ 1 và dùng ít nhất 3 kênh.',
+        done: spent.length >= 3 && spent.every((m) => m.mPoas >= 0.98),
+      },
+      {
+        id: 'equimarginal',
+        title: 'Phân bổ gần tối ưu bằng tay',
+        detail: 'Đạt ít nhất 97% lợi nhuận của phân bổ tối ưu ở cùng ngân sách, không dùng nút Tối ưu.',
+        done:
+          optimalAtBudget !== null &&
+          outcome.contributionM >= optimalAtBudget.contributionM - Math.abs(optimalAtBudget.contributionM) * 0.03,
+      },
+      {
+        id: 'budget',
+        title: 'Tìm ngân sách tối ưu',
+        detail: 'Đặt tổng ngân sách trong khoảng ±10% mức cho lợi nhuận cao nhất (xem đường biên ngân sách).',
+        done: optBudget !== null && optBudget > 0 && Math.abs(budgetM - optBudget) <= optBudget * 0.1,
+      },
+      {
+        id: 'voucher',
+        title: 'Chọn mức voucher có lãi nhất',
+        detail: 'Voucher cách mức tối ưu cho phân bổ hiện tại không quá 2 điểm %.',
+        done: Math.abs(voucherPct - voucherBest.voucherPct) <= 2,
+      },
+      {
+        id: 'attribution',
+        title: 'Phát hiện kênh bị đánh giá sai',
+        detail: 'Mở tab Attribution, so sánh last-click với Shapley và ROAS nền tảng với ROAS tăng thêm.',
+        done: visitedAttribution,
+      },
+      {
+        id: 'campaign',
+        title: 'Hoàn thành chiến dịch 6 tháng hạng A trở lên',
+        detail: 'Đạt từ 75/100: thu được ít nhất 75% giá trị marketing mà kế hoạch tham chiếu đạt được.',
+        done: report !== null && (report.grade === 'A' || report.grade === 'S'),
+      },
+    ];
+  }, [marginal, spend, industry, optimum, optimalAtBudget, outcome, budgetM, voucherPct, voucherBest, visitedAttribution, report]);
+
+  const weightSum = CHANNEL_IDS.filter((id) => industry.channels[id]).reduce((s, id) => s + weights[id], 0);
+  const topRef = useRef<HTMLDivElement>(null);
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" ref={topRef}>
       <SimBreadcrumbBar lab={lab} mode={campaignActive ? 'campaign' : 'sandbox'} />
 
       <SimVneActionBar
-        campaignActive={campaignActive}
-        campaignFinished={campaignFinished}
+        campaignActive={campaignActive || computing}
+        campaignFinished={report !== null}
         intelUnlocked={intelUnlocked}
         onStartCampaign={handleStartCampaign}
         onBuyIntel={handleBuyIntel}
         onBuyQuantHint={handleQuantHint}
         onExportCapstone={handleExportCapstone}
         notice={notice}
-        gradeResult={gradeResult}
+        gradeResult={report ? { grade: report.grade as 'S' | 'A' | 'B' | 'C', score: report.score, rewardVne: report.rewardVne } : null}
       />
 
-      {campaignActive && (
-        <div className="bg-brand-50 border border-brand-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
-          <div className="space-y-0.5">
-            <div className="text-xs font-extrabold text-brand-800 flex items-center gap-1.5">
-              <Calendar className="w-4 h-4" />
-              <span>Tháng {currentMonth} / 6 — Sự kiện hiện tại: {crisis.titleVi}</span>
-            </div>
-            <p className="text-xs text-brand-700">{crisis.descVi}</p>
-          </div>
-          <button
-            type="button"
-            onClick={handleCommitMonth}
-            className="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold shadow-xs"
-          >
-            {currentMonth < 6 ? `Chốt Tháng ${currentMonth} → Sang Tháng ${currentMonth + 1}` : 'Chốt Tháng 6 & Tổng kết Hạng'}
-          </button>
-        </div>
-      )}
-
-      {intelUnlocked && (
-        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 space-y-1">
-          <div className="font-extrabold">Báo cáo Nghiên cứu Thị trường (Market Intel):</div>
-          <p>
-            • Kênh SEO (λ=0.78) và CRM (λ=0.65) tích lũy Adstock sang các tháng sau rất mạnh. Ngược lại Paid Social bão hòa nhanh sau 45 Tr/tháng.
-          </p>
-          <p>
-            • Dự báo lịch biến cố 6 kỳ: T1 Tiêu chuẩn → T2 AI Creative Boom → T3 Mega Sale → T4 iOS Cookieless → T5 Sàn tăng phí → T6 Thắt chặt chi tiêu.
-          </p>
-        </div>
-      )}
-
-      {/* KPI Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-soft">
-          <div className="text-[11px] font-semibold text-ink-500">Doanh thu dự kiến</div>
-          <div className="text-xl font-black text-brand-600 mt-1">{sim.totalRevenueM} Tr</div>
-        </div>
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-soft">
-          <div className="text-[11px] font-semibold text-ink-500">Lợi nhuận ròng sau Ads</div>
-          <div className={`text-xl font-black mt-1 ${sim.totalGrossProfitM >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
-            {sim.totalGrossProfitM} Tr
-          </div>
-        </div>
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-soft">
-          <div className="text-[11px] font-semibold text-ink-500">Blended ROAS / POAS</div>
-          <div className="text-xl font-black text-ink-900 mt-1">
-            {sim.blendedRoas}x / {sim.blendedPoas}x
-          </div>
-        </div>
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-soft">
-          <div className="text-[11px] font-semibold text-ink-500">LTV / CAC Ratio</div>
-          <div className="text-xl font-black text-amber-600 mt-1">{unitEcon.ltvCacRatio}x</div>
-        </div>
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-soft">
-          <div className="text-[11px] font-semibold text-ink-500">Hoàn vốn CAC</div>
-          <div className="text-xl font-black text-ink-900 mt-1">
-            {unitEcon.paybackMonths !== null ? `${unitEcon.paybackMonths} tháng` : '> 12 tháng'}
-          </div>
-        </div>
-      </div>
-
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <section className="lg:col-span-5 bg-white rounded-2xl shadow-soft border border-slate-200 p-6 space-y-4">
+        <aside className="lg:col-span-4 xl:col-span-3 bg-white rounded-2xl shadow-soft border border-slate-200 p-5 space-y-4 lg:sticky lg:top-20">
           <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
             <Sliders className="w-4 h-4 text-brand-600" />
-            <span>Thiết lập Ngân sách & Kịch bản</span>
+            {campaignActive ? `Quyết định tháng ${monthIndex + 1}` : 'Thiết lập kịch bản'}
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label className="text-xs font-semibold text-ink-600 block mb-1">Ngành hàng</label>
+          <div className="space-y-3">
+            <label className="block">
+              <span className="text-xs font-semibold text-ink-600 block mb-1">Ngành hàng</span>
               <select
                 value={industryId}
-                disabled={campaignActive}
+                disabled={campaignActive || computing}
                 onChange={(e) => {
-                  const nextId = e.target.value as IndustryPresetId;
-                  setIndustryId(nextId);
-                  const preset = INDUSTRY_PRESETS.find((p) => p.id === nextId);
-                  if (preset) setWeights(preset.recommendedWeights);
+                  const id = e.target.value as IndustryId;
+                  setIndustryId(id);
+                  resetToIndustry(id);
                 }}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold disabled:opacity-60"
               >
-                {INDUSTRY_PRESETS.map((p) => (
+                {INDUSTRIES.map((p) => (
                   <option key={p.id} value={p.id}>
                     {p.titleVi}
                   </option>
                 ))}
               </select>
+              <span className="text-[11px] text-ink-500 block mt-1 leading-snug">{industry.insightVi}</span>
+            </label>
+
+            <div className="grid grid-cols-2 gap-2">
+              <label className="block">
+                <span className="text-xs font-semibold text-ink-600 block mb-1">Quy mô</span>
+                <select
+                  value={scaleId}
+                  disabled={campaignActive || computing}
+                  onChange={(e) => {
+                    const s = BRAND_SCALES.find((x) => x.id === e.target.value) ?? BRAND_SCALES[1];
+                    setScaleId(s.id);
+                    setBudgetM(Math.round(industry.defaultBudgetM * s.mult));
+                  }}
+                  className="w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold disabled:opacity-60"
+                >
+                  {BRAND_SCALES.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.titleVi}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block">
+                <span className="text-xs font-semibold text-ink-600 block mb-1">Bối cảnh</span>
+                <select
+                  value={activeEventId}
+                  disabled={campaignActive || computing}
+                  onChange={(e) => setEventId(e.target.value)}
+                  className="w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold disabled:opacity-60"
+                >
+                  {MARKET_EVENTS.map((ev) => (
+                    <option key={ev.id} value={ev.id}>
+                      {ev.titleVi}
+                    </option>
+                  ))}
+                </select>
+              </label>
             </div>
-            <div>
-              <label className="text-xs font-semibold text-ink-600 block mb-1">Cú sốc thị trường</label>
-              <select
-                value={activeCrisisId}
-                disabled={campaignActive}
-                onChange={(e) => setCrisisId(e.target.value as MarketingCrisisId)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold"
-              >
-                {MARKETING_CRISIS_SCENARIOS.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.titleVi}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <p className="text-[11px] text-ink-500 leading-snug">
+              <b className="text-ink-700">{event.titleVi}:</b> {event.descVi} <i>{event.lessonVi}</i>
+            </p>
           </div>
 
-          <div className="space-y-1">
+          <div className="space-y-1 pt-2 border-t border-slate-100">
             <div className="flex justify-between text-xs font-semibold">
-              <span>Tổng ngân sách tháng:</span>
-              <span className="text-brand-600 font-bold">{totalBudgetM} Triệu VNĐ</span>
-            </div>
-            <input
-              type="range"
-              min={20}
-              max={500}
-              step={10}
-              value={totalBudgetM}
-              onChange={(e) => setTotalBudgetM(Number(e.target.value))}
-              className="w-full accent-brand-600"
-            />
-          </div>
-
-          <div className="space-y-1">
-            <div className="flex justify-between text-xs font-semibold">
-              <span>Mức giảm giá / Voucher:</span>
-              <span className="text-amber-600 font-bold">{voucherPct}%</span>
+              <span>{campaignActive ? 'Ngân sách tháng này' : 'Tổng ngân sách/tháng'}</span>
+              <span className="text-brand-600 font-bold tabular-nums">{fmtM(budgetM)}</span>
             </div>
             <input
               type="range"
               min={0}
-              max={35}
+              max={budgetMax}
+              step={Math.max(1, Math.round(budgetMax / 200))}
+              value={Math.min(budgetM, budgetMax)}
+              onChange={(e) => setBudgetM(Number(e.target.value))}
+              className="w-full accent-brand-600"
+              aria-label="Tổng ngân sách"
+            />
+            {campaignActive && (
+              <div className="text-[11px] text-ink-500">
+                Quỹ còn {fmtM(remainingPoolM)} cho {CAMPAIGN_MONTHS - monthIndex} tháng (trung bình{' '}
+                {fmtM(remainingPoolM / (CAMPAIGN_MONTHS - monthIndex))}/tháng)
+              </div>
+            )}
+          </div>
+
+          <div className="space-y-1">
+            <div className="flex justify-between text-xs font-semibold">
+              <span>Voucher toàn hệ thống</span>
+              <span className="text-amber-600 font-bold tabular-nums">{voucherPct}%</span>
+            </div>
+            <input
+              type="range"
+              min={0}
+              max={30}
               step={1}
               value={voucherPct}
               onChange={(e) => setVoucherPct(Number(e.target.value))}
               className="w-full accent-amber-500"
+              aria-label="Mức voucher"
             />
           </div>
 
           <div className="pt-2 border-t border-slate-100 space-y-2.5">
-            <div className="text-xs font-bold text-ink-700">Tỷ trọng phân bổ 6 kênh:</div>
-            {MARKETING_CHANNELS.map((ch) => (
-              <div key={ch.id} className="space-y-1">
-                <div className="flex justify-between text-[11px] font-semibold">
-                  <span>{ch.nameVi}</span>
-                  <span>{weights[ch.id]}%</span>
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-ink-700">Phân bổ theo kênh</span>
+              <span className="text-[10.5px] text-ink-500">tự quy về 100%</span>
+            </div>
+            {CHANNEL_IDS.map((id) => {
+              const enabled = industry.channels[id] !== null;
+              const share = enabled && weightSum > 0 ? (weights[id] / weightSum) * 100 : 0;
+              const m = marginal.find((x) => x.id === id);
+              return (
+                <div key={id} className={`space-y-1 ${enabled ? '' : 'opacity-40'}`}>
+                  <div className="flex justify-between items-baseline gap-2 text-[11px] font-semibold">
+                    <span className="truncate">
+                      <span className="inline-block w-2 h-2 rounded-full mr-1.5" style={{ background: CHANNEL_MAP[id].color }} />
+                      {channelLabel(industry, id)}
+                    </span>
+                    <span className="tabular-nums whitespace-nowrap">
+                      {enabled ? `${fmtPct(share)} • ${fmtM(spend[id], 1)}` : 'Không phù hợp ngành'}
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={weights[id]}
+                    disabled={!enabled}
+                    onChange={(e) => setWeights({ ...weights, [id]: Number(e.target.value) })}
+                    className="w-full accent-brand-600"
+                    aria-label={`Tỷ trọng ${channelLabel(industry, id)}`}
+                  />
+                  {enabled && m && spend[id] > 0 && (
+                    <div className="text-[10.5px] text-ink-500">
+                      mPOAS{' '}
+                      <b className={m.mPoas >= 1 ? 'text-emerald-700' : 'text-rose-600'}>{fmtX(m.mPoas)}</b> •{' '}
+                      {STATUS_LABEL[m.status].text}
+                    </div>
+                  )}
                 </div>
-                <input
-                  type="range"
-                  min={0}
-                  max={60}
-                  value={weights[ch.id]}
-                  onChange={(e) => setWeights({ ...weights, [ch.id]: Number(e.target.value) })}
-                  className="w-full accent-brand-600"
-                />
-              </div>
+              );
+            })}
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+            <button
+              type="button"
+              onClick={() => resetToIndustry(industryId)}
+              className="px-3 py-2 rounded-xl border border-slate-200 hover:border-brand-500 text-[11px] font-bold text-ink-700 inline-flex items-center justify-center gap-1"
+            >
+              <RotateCcw className="w-3.5 h-3.5" /> Mặc định ngành
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const w = { ...weights };
+                CHANNEL_IDS.forEach((id) => {
+                  w[id] = industry.channels[id] ? 20 : 0;
+                });
+                setWeights(w);
+              }}
+              className="px-3 py-2 rounded-xl border border-slate-200 hover:border-brand-500 text-[11px] font-bold text-ink-700 inline-flex items-center justify-center gap-1"
+            >
+              <Scale className="w-3.5 h-3.5" /> Chia đều
+            </button>
+            {!campaignActive && (
+              <button
+                type="button"
+                onClick={handleShare}
+                className="col-span-2 px-3 py-2 rounded-xl border border-slate-200 hover:border-brand-500 text-[11px] font-bold text-ink-700 inline-flex items-center justify-center gap-1"
+              >
+                <Link2 className="w-3.5 h-3.5" /> Sao chép link kịch bản (cho giảng viên)
+              </button>
+            )}
+          </div>
+        </aside>
+
+        <div className="lg:col-span-8 xl:col-span-9 space-y-5">
+          <div role="tablist" aria-label="Các phần của phòng lab" className="flex flex-wrap gap-2">
+            {TABS.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                aria-selected={tab === t.id}
+                onClick={() => setTab(t.id)}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 border transition-colors ${
+                  tab === t.id
+                    ? 'bg-ink-900 text-white border-ink-900'
+                    : 'bg-white text-ink-700 border-slate-200 hover:border-brand-500'
+                }`}
+              >
+                {t.icon}
+                {t.label}
+                {t.id === 'campaign' && campaignActive && (
+                  <span className="ml-1 px-1.5 py-0.5 rounded-md bg-emerald-500 text-white text-[10px]">
+                    {monthIndex + 1}/{CAMPAIGN_MONTHS}
+                  </span>
+                )}
+              </button>
             ))}
           </div>
-        </section>
 
-        <div className="lg:col-span-7 space-y-6">
-          {/* Charts */}
-          <section className="bg-white rounded-2xl shadow-soft border border-slate-200 p-6 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
-                <BarChart3 className="w-4 h-4 text-brand-600" />
-                <span>Đồ thị Đường cong Bão hòa Hill & Hoàn vốn Cohort 12T</span>
-              </h2>
-              <select
-                value={selectedCurveChannel}
-                onChange={(e) => setSelectedCurveChannel(e.target.value as MarketingChannelId)}
-                className="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold bg-slate-50"
-              >
-                {MARKETING_CHANNELS.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.shortVi}
-                  </option>
-                ))}
-              </select>
+          {campaignActive && tab !== 'campaign' && (
+            <div className="bg-brand-50 border border-brand-200 rounded-xl px-4 py-2.5 text-xs text-brand-900">
+              Đang trong chiến dịch: phân tích dưới đây dùng bối cảnh tháng {monthIndex + 1} ({event.titleVi}) và giả định duy
+              trì mức chi lâu dài. Dự báo riêng cho tháng này (tính adstock tồn đọng) nằm ở tab Chiến dịch.
             </div>
+          )}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <SvgSimpleLineChart
-                title="Đường cong Bão hòa Hill (Doanh thu theo Chi tiêu)"
-                points={hillCurvePoints}
-                primaryLabel="Doanh thu (Tr)"
-                unit="Tr"
-              />
-              <SvgSimpleLineChart
-                title="Dòng tiền Tích lũy Cohort 12 Tháng (k VNĐ)"
-                points={cashflowCurvePoints}
-                primaryLabel="Lãi/Lỗ tích lũy (k)"
-                unit="k"
-                zeroLine
-              />
-            </div>
-          </section>
-
-          {/* Channel + Attribution Table */}
-          <section className="bg-white rounded-2xl shadow-soft border border-slate-200 p-6 space-y-4">
-            <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-brand-600" />
-              <span>Đối chiếu Hiệu quả & 5 Mô hình Attribution</span>
-            </h2>
-            <div className="overflow-x-auto">
-              <table className="w-full text-xs text-left">
-                <thead>
-                  <tr className="border-b border-slate-200 text-ink-500">
-                    <th className="py-2 pr-2">Kênh</th>
-                    <th className="py-2 px-2">Chi</th>
-                    <th className="py-2 px-2">ROAS</th>
-                    <th className="py-2 px-2">mROAS</th>
-                    <th className="py-2 px-2">Last-Click</th>
-                    <th className="py-2 px-2">Shapley %</th>
-                    <th className="py-2 pl-2">Trạng thái</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {sim.channels.map((ch) => {
-                    const spec = MARKETING_CHANNELS.find((m) => m.id === ch.id);
-                    const attr = attribution.find((a) => a.id === ch.id);
-                    return (
-                      <tr key={ch.id}>
-                        <td className="py-2.5 pr-2 font-bold text-ink-900">{spec?.shortVi}</td>
-                        <td className="py-2.5 px-2">{ch.spendM}Tr</td>
-                        <td className="py-2.5 px-2">{ch.roas}x</td>
-                        <td className="py-2.5 px-2 font-mono">{ch.marginalRoas}x</td>
-                        <td className="py-2.5 px-2 text-ink-500">{attr?.lastClickPct ?? 0}%</td>
-                        <td className="py-2.5 px-2 font-bold text-brand-600">{attr?.shapleyPct ?? 0}%</td>
-                        <td className="py-2.5 pl-2">
-                          <span
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                              ch.status === 'saturated'
-                                ? 'bg-rose-50 text-rose-700'
-                                : ch.status === 'underfunded'
-                                  ? 'bg-amber-50 text-amber-700'
-                                  : 'bg-emerald-50 text-emerald-700'
-                            }`}
-                          >
-                            {ch.status === 'saturated' ? 'Bão hòa' : ch.status === 'underfunded' ? 'Thiếu vốn' : 'Tối ưu'}
-                          </span>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          {monthHistory.length > 0 && (
-            <section className="bg-white rounded-2xl shadow-soft border border-slate-200 p-6 space-y-3">
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-900">
-                Nhật ký Chiến dịch 6 Tháng
-              </h3>
-              <div className="overflow-x-auto">
-                <table className="w-full text-xs text-left">
-                  <thead>
-                    <tr className="border-b border-slate-200 text-ink-500">
-                      <th className="py-1.5">Tháng</th>
-                      <th className="py-1.5">Biến cố</th>
-                      <th className="py-1.5">Doanh thu</th>
-                      <th className="py-1.5">Lợi nhuận</th>
-                      <th className="py-1.5">POAS</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {monthHistory.map((m) => (
-                      <tr key={m.month}>
-                        <td className="py-2 font-bold">Tháng {m.month}</td>
-                        <td className="py-2">{m.crisisTitleVi}</td>
-                        <td className="py-2">{m.revenueM} Tr</td>
-                        <td className={`py-2 font-bold ${m.grossProfitM >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
-                          {m.grossProfitM} Tr
-                        </td>
-                        <td className="py-2">{m.blendedPoas}x</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
+          {tab === 'analysis' && (
+            <SandboxPanel
+              ctx={ctx}
+              spend={spend}
+              outcome={outcome}
+              marginal={marginal}
+              unit={unit}
+              frontier={campaignActive ? null : frontier}
+              optimum={campaignActive ? null : optimum}
+              optimalAtBudget={campaignActive ? null : optimalAtBudget}
+              bestVoucher={voucherBest}
+              selectedChannel={selectedChannel}
+              onSelectChannel={setSelectedChannel}
+              budgetM={budgetM}
+            />
+          )}
+          {tab === 'attribution' && (
+            <AttributionPanel
+              ctx={ctx}
+              rows={attribution.rows}
+              platformTotalM={attribution.platformTotalM}
+              trueIncrementalM={attribution.trueIncrementalM}
+              totalSpendM={outcome.totalSpendM}
+            />
+          )}
+          {tab === 'campaign' && (
+            <CampaignPanel
+              industry={industry}
+              scaleMult={scale.mult}
+              campaign={campaign}
+              currentSpend={spend}
+              currentVoucher={voucherPct}
+              intelUnlocked={intelUnlocked}
+              computing={computing}
+              report={report}
+              onStart={handleStartCampaign}
+              onCommit={handleCommitMonth}
+            />
+          )}
+          {tab === 'theory' && (
+            <TheoryPanel missions={missions} industry={industry} scaleMult={scale.mult} intelUnlocked={intelUnlocked} />
           )}
         </div>
       </div>

@@ -33,13 +33,13 @@ export const SIM_LAB_CATALOG: SimLabMeta[] = [
     track: 'digital',
     badgeVi: 'Digital Lab #1',
     badgeEn: 'Digital Lab #1',
-    titleVi: 'Ngân sách Đa kênh (MMM) & Attribution 6 Vòng',
-    titleEn: 'Omnichannel Budget (MMM) & 6-Round Attribution',
+    titleVi: 'Ngân sách Đa kênh (MMM), Attribution & Chiến dịch 6 Tháng',
+    titleEn: 'Omnichannel Budget (MMM), Attribution & 6-Month Campaign',
     shortDescVi:
-      'Điều hành ngân sách 6 kênh qua 6 tháng với đường cong bão hòa Hill, tích lũy Adstock, đối chiếu Shapley và ứng phó cú sốc thị trường.',
+      'Phân bổ ngân sách 6 kênh theo lợi nhuận biên: đường cong Hill chữ S, adstock, doanh thu nền và tăng thêm, Shapley so với last-click, phí sàn 2026, và chiến dịch tháng 8 đến Tết được chấm điểm so với kế hoạch tối ưu.',
     shortDescEn:
-      'Manage 6-channel budgets across 6 months with Hill saturation curves, Adstock carryover, Shapley attribution, and market shocks.',
-    frameworks: ['Hill Saturation', 'Adstock Decay', 'Marginal ROAS', 'Shapley Attribution'],
+      'Allocate a 6-channel budget by marginal profit: S-shaped Hill curves, adstock, baseline vs incremental sales, Shapley vs last-click, 2026 marketplace fees, and an Aug-to-Tet campaign graded against an optimal plan.',
+    frameworks: ['Hill & Adstock', 'mPOAS cân bằng biên', 'Shapley vs Last-click', 'Pacing & Pulsing'],
     difficultyVi: 'Trung bình – Nâng cao',
     difficultyEn: 'Intermediate – Advanced',
     roundsLabelVi: '6 Tháng (CMO Mode)',
