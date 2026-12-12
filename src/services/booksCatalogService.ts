@@ -198,15 +198,15 @@ export function resolveBookCover(coverImage?: string | null): {
 } {
   const clean = (coverImage || '').trim();
   if (!clean) {
-    return { src: '/logo.jpg', isFallbackLogo: true };
+    return { src: '/logo-vneconomics.png', isFallbackLogo: true };
   }
   return { src: clean, isFallbackLogo: false };
 }
 
 export function handleBookCoverError(e: React.SyntheticEvent<HTMLImageElement>): void {
   const img = e.currentTarget;
-  if (!img.src.endsWith('/logo.jpg')) {
-    img.src = '/logo.jpg';
+  if (!img.src.endsWith('/logo-vneconomics.png')) {
+    img.src = '/logo-vneconomics.png';
     img.classList.add('p-5', 'object-contain');
   }
 }

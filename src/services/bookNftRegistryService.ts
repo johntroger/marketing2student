@@ -216,7 +216,7 @@ export async function mintExclusiveBookNft(params: {
       ? params.coverImage
       : params.coverImage && !params.coverImage.startsWith('data:')
         ? `https://marketing2student.com${params.coverImage.startsWith('/') ? '' : '/'}${params.coverImage}`
-        : 'https://marketing2student.com/logo.jpg';
+        : 'https://marketing2student.com/logo-vneconomics.png';
 
   const metadataJson = {
     name: `${params.bookTitle} (${verifyCode})`,
