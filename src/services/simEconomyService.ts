@@ -70,14 +70,14 @@ export const SIM_LAB_CATALOG: SimLabMeta[] = [
     titleVi: 'Sàn TMĐT Mega Sale & Livestream P&L',
     titleEn: 'Marketplace Mega Sale & Livestream P&L',
     shortDescVi:
-      'Tránh bẫy GMV ảo trên Shopee/TikTok Shop: tính chồng Voucher, phí sàn, hoa hồng Affiliate KOC, chi phí Mega Live và tỷ lệ hoàn hủy.',
+      'Chạy đợt sale trên Shopee Mall hoặc TikTok Shop cho 4 ngành hàng với phí sàn 2026: chồng Flash Sale và voucher, giá so với đối thủ, quảng cáo nội sàn, hoa hồng KOC, livestream in-house hay KOL, hoàn hủy, nhập hàng theo bài toán newsvendor, và mùa sale 9.9 → 12.12 có biến cố.',
     shortDescEn:
-      'Avoid the vanity GMV trap on Shopee/TikTok Shop: stack vouchers, platform take-rates, KOC affiliate fees, livestream costs, and return rates.',
-    frameworks: ['Waterfall P&L', 'Voucher Stacking', 'KOC Affiliate', 'Take-rate Margin'],
-    difficultyVi: 'Đặc sản TMĐT VN',
-    difficultyEn: 'SEA E-commerce',
-    roundsLabelVi: '4 Đợt Mega Sale',
-    roundsLabelEn: '4 Mega Sale Waves',
+      'Run Mega Sales on Shopee Mall or TikTok Shop for 4 categories with 2026 fees: stacked Flash Sale and vouchers, price vs rivals, in-platform ads, KOC commission, in-house vs KOL livestream, returns, newsvendor stocking, and a 9.9 → 12.12 season with shocks.',
+    frameworks: ['Waterfall P&L', 'Take rate', 'Giá hòa vốn', 'Incrementality', 'Newsvendor', 'Live & Affiliate'],
+    difficultyVi: 'Trung bình – Nâng cao',
+    difficultyEn: 'Intermediate – Advanced',
+    roundsLabelVi: '4 Đợt Mega Sale (9.9 → 12.12)',
+    roundsLabelEn: '4 Mega Sale Waves (9.9 → 12.12)',
   },
   {
     slug: 'crm-giu-chan-ab-test',
