@@ -1,12 +1,46 @@
 import React, { useMemo, useState } from 'react';
-import { AlertTriangle, Compass, Sliders } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { BookOpen, CalendarRange, Compass, Layers, Link2, RotateCcw, Sliders, Users } from 'lucide-react';
 import {
-  simulateStp4pQuarter,
-  STP_COMPETITORS,
-  STP_SEGMENTS,
-} from '../../../services/simLabsEngine';
+  CHANNEL_IDS,
+  EVENT_MAP,
+  INDUSTRIES,
+  INDUSTRY_MAP,
+  MEDIA_IDS,
+  TARGET_MODES,
+  eventText,
+  eventsFor,
+  type IndustryId,
+  type TargetMode,
+} from '../../../services/stp4p/presets';
+import {
+  buildMarket,
+  evaluate,
+  legacyPlan,
+  makeEntrant,
+  neutralMarket,
+  optimizePlan,
+  positioningPoints,
+  priceCurve,
+  snapPrice,
+  startState,
+  targetSegments,
+  type Ctx,
+  type Plan,
+  type Pos,
+} from '../../../services/stp4p/engine';
+import {
+  QUARTERS,
+  QUARTER_LABELS,
+  buildCampaign,
+  computeOracle,
+  gradeCampaign,
+  simulateCampaign,
+  statusQuoValue,
+} from '../../../services/stp4p/campaign';
 import {
   buyMarketResearchIntel,
+  buyQuantHint,
   completeSimCampaign,
   enterSimCampaign,
   exportCapstoneAppendix,
@@ -14,37 +48,153 @@ import {
   type SimLabMeta,
 } from '../../../services/simEconomyService';
 import { SimBreadcrumbBar, SimVneActionBar } from '../SimShared';
+import { SegmentPanel, DEFAULT_WEIGHTS, attractiveness, type CriterionId } from '../stp/SegmentPanel';
+import { PositionPanel } from '../stp/PositionPanel';
+import { ConsistencyCard, MixPanel } from '../stp/MixPanel';
+import { StpCampaignPanel, planSummary, type StpCampaignReport, type StpCampaignState } from '../stp/CampaignPanel';
+import { StpTheoryPanel } from '../stp/TheoryPanel';
+import type { Mission } from '../budget/TheoryPanel';
+import { fmtM, fmtPct, fmtVnd } from '../budget/format';
+
+type TabId = 'segment' | 'position' | 'mix' | 'campaign' | 'theory';
+
+const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
+  { id: 'segment', label: 'Phân khúc & mục tiêu', icon: <Users className="w-4 h-4" /> },
+  { id: 'position', label: 'Định vị', icon: <Compass className="w-4 h-4" /> },
+  { id: 'mix', label: 'Phối thức 4P & P&L', icon: <Layers className="w-4 h-4" /> },
+  { id: 'campaign', label: 'Chiến dịch 4 quý', icon: <CalendarRange className="w-4 h-4" /> },
+  { id: 'theory', label: 'Lý thuyết & bài tập', icon: <BookOpen className="w-4 h-4" /> },
+];
+
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+const half = (v: number) => clamp(Math.round(v * 2) / 2, 0, 10);
+
+function templates(id: IndustryId): { id: string; label: string; hint: string; build: () => Plan }[] {
+  const ind = INDUSTRY_MAP[id];
+  const cheapest = ind.segments.reduce((a, s, i) => (s.refPriceVnd < ind.segments[a].refPriceVnd ? i : a), 0);
+  const richest = ind.segments.reduce((a, s, i) => (s.refPriceVnd > ind.segments[a].refPriceVnd ? i : a), 0);
+  return [
+    { id: 'legacy', label: 'Chiến lược cũ', hint: 'Phương án đang chạy: đại trà, vị trí trung bình', build: () => legacyPlan(ind) },
+    {
+      id: 'cheap',
+      label: 'Giá rẻ đại trà',
+      hint: `Đại trà, giá thấp như ${ind.segments[cheapest].titleVi.toLowerCase()}, phủ kênh truyền thống`,
+      build: () => ({
+        ...legacyPlan(ind),
+        pos: [...ind.segments[cheapest].ideal] as Pos,
+        priceVnd: snapPrice(ind, ind.segments[cheapest].refPriceVnd * 0.95),
+        cov: { trad: 90, modern: 60, online: 40 },
+      }),
+    },
+    {
+      id: 'premium',
+      label: 'Ngách cao cấp',
+      hint: `Tập trung ${ind.segments[richest].titleVi.toLowerCase()} ở mức giá cao`,
+      build: () => ({
+        ...legacyPlan(ind),
+        targeting: 'focus',
+        primary: richest,
+        secondary: (richest + 1) % ind.segments.length,
+        pos: [...ind.segments[richest].ideal] as Pos,
+        priceVnd: snapPrice(ind, ind.segments[richest].refPriceVnd * 1.1),
+      }),
+    },
+  ];
+}
+
+function readInitial(params: URLSearchParams) {
+  const industryId = (INDUSTRY_MAP[params.get('nganh') as IndustryId] ? params.get('nganh') : 'rtd_tea') as IndustryId;
+  const ind = INDUSTRY_MAP[industryId];
+  const eventId = EVENT_MAP[params.get('boi-canh') ?? ''] && eventsFor(industryId).some((e) => e.id === params.get('boi-canh')) ? (params.get('boi-canh') as string) : 'normal';
+  const plan = legacyPlan(ind);
+  const n = ind.segments.length;
+  const t = params.get('t');
+  if (t) {
+    const [m, p, s] = t.split('-');
+    if (m && TARGET_MODES[m as TargetMode]) plan.targeting = m as TargetMode;
+    plan.primary = clamp(Math.round(Number(p) || 0), 0, n - 1);
+    plan.secondary = clamp(Math.round(Number(s) || 0), 0, n - 1);
+    if (plan.secondary === plan.primary) plan.secondary = (plan.primary + 1) % n;
+  }
+  const p = params.get('p');
+  if (p) {
+    const [x, y] = p.split('-').map(Number);
+    if (Number.isFinite(x) && Number.isFinite(y)) plan.pos = [half(x), half(y)];
+  }
+  if (params.has('gia')) plan.priceVnd = snapPrice(ind, Number(params.get('gia')) || ind.legacy.priceVnd);
+  const k = params.get('kenh');
+  if (k) {
+    const v = k.split('-').map(Number);
+    CHANNEL_IDS.forEach((c, i) => {
+      if (Number.isFinite(v[i])) plan.cov[c] = clamp(Math.round(v[i] / 5) * 5, 0, 100);
+    });
+  }
+  if (params.has('qc')) plan.promoM = clamp(Math.round((Number(params.get('qc')) || 0) / ind.promoStepM) * ind.promoStepM, 0, ind.promoMaxM);
+  const mx = params.get('mix');
+  if (mx) {
+    const v = mx.split('-').map((x) => clamp(Math.round((Number(x) || 0) / 5) * 5, 0, 100));
+    if (v.length === 3 && v.reduce((a, b) => a + b, 0) === 100) MEDIA_IDS.forEach((m, i) => (plan.mix[m] = v[i]));
+  }
+  return { industryId, eventId, plan };
+}
 
 export const Stp4pLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
-  const [targetSegmentId, setTargetSegmentId] = useState<string>('office_minimal');
-  const [productQuality, setProductQuality] = useState(76);
-  const [pricePositioning, setPricePositioning] = useState(66);
-  const [channelMix, setChannelMix] = useState({ gt: 20, mt: 50, d2c: 30 });
-  const [imcBudgetM, setImcBudgetM] = useState(35);
+  const [searchParams] = useSearchParams();
+  const initial = useMemo(() => readInitial(searchParams), []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const [campaignActive, setCampaignActive] = useState(false);
-  const [campaignFinished, setCampaignFinished] = useState(false);
-  const [quarter, setQuarter] = useState(1);
-  const [quarterScores, setQuarterScores] = useState<number[]>([]);
+  const [industryId, setIndustryId] = useState<IndustryId>(initial.industryId);
+  const [eventId, setEventId] = useState(initial.eventId);
+  const [plan, setPlan] = useState<Plan>(initial.plan);
+  const [tab, setTab] = useState<TabId>('segment');
+  const [weights, setWeights] = useState<Record<CriterionId, number>>(DEFAULT_WEIGHTS);
+  const [quizSolved, setQuizSolved] = useState(false);
+  const [usedOptimizer, setUsedOptimizer] = useState(false);
+
+  const [campaign, setCampaign] = useState<StpCampaignState | null>(null);
+  const [report, setReport] = useState<StpCampaignReport | null>(null);
+  const [computing, setComputing] = useState(false);
   const [intelUnlocked, setIntelUnlocked] = useState(false);
   const [notice, setNotice] = useState<{ ok: boolean; msg: string } | null>(null);
-  const [gradeResult, setGradeResult] = useState<{
-    grade: SimGrade;
-    score: number;
-    rewardVne: number;
-  } | null>(null);
 
-  const sim = useMemo(
-    () =>
-      simulateStp4pQuarter({
-        targetSegmentId,
-        productQuality,
-        pricePositioning,
-        channelMix,
-        imcBudgetM,
-      }),
-    [targetSegmentId, productQuality, pricePositioning, channelMix, imcBudgetM],
+  const ind = INDUSTRY_MAP[industryId];
+  const qIndex = campaign ? campaign.plans.length : 0;
+  const campaignActive = campaign !== null && qIndex < QUARTERS;
+
+  const history = useMemo(
+    () => (campaign && campaign.plans.length > 0 ? simulateCampaign(ind, campaign.setup, campaign.plans, campaign.noiseSeed) : null),
+    [ind, campaign],
   );
+
+  const ctx: Ctx = useMemo(() => {
+    if (campaignActive && campaign) {
+      let state = history?.finalState ?? startState(ind);
+      if (campaign.setup.events[qIndex] === 'entrant' && !state.entrant) {
+        // The copycat enters at the position customers currently perceive.
+        state = { ...state, entrant: makeEntrant(ind, state.perceived, plan.priceVnd) };
+      }
+      return { ind, plan, state, market: buildMarket(ind, campaign.setup.events, qIndex), steady: false };
+    }
+    return { ind, plan, state: startState(ind), market: neutralMarket(ind, eventId), steady: true };
+  }, [campaignActive, campaign, history, ind, plan, qIndex, eventId]);
+
+  const outcome = useMemo(() => evaluate(ctx), [ctx]);
+  const legacyOutcome = useMemo(
+    () => evaluate({ ind, plan: legacyPlan(ind), state: startState(ind), market: neutralMarket(ind, eventId), steady: true }),
+    [ind, eventId],
+  );
+  const optProfit = useMemo(() => (tab === 'theory' ? optimizePlan(ind, neutralMarket(ind, eventId)).profitM : null), [tab, ind, eventId]);
+
+  const att = useMemo(() => attractiveness(ind, weights), [ind, weights]);
+
+  const patchPlan = (patch: Partial<Plan>) => setPlan((p) => ({ ...p, ...patch }));
+
+  const changeIndustry = (id: IndustryId) => {
+    setIndustryId(id);
+    setPlan(legacyPlan(INDUSTRY_MAP[id]));
+    if (!eventsFor(id).some((e) => e.id === eventId)) setEventId('normal');
+    setUsedOptimizer(false);
+    setQuizSolved(false);
+  };
 
   const handleStartCampaign = () => {
     const res = enterSimCampaign(lab.slug);
@@ -52,40 +202,45 @@ export const Stp4pLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       setNotice({ ok: false, msg: res.message });
       return;
     }
-    setCampaignActive(true);
-    setCampaignFinished(false);
-    setQuarter(1);
-    setQuarterScores([]);
-    setGradeResult(null);
+    const seed = Math.floor(Math.random() * 1_000_000_000);
+    setCampaign({ seed, noiseSeed: seed ^ 0x5bd1e995, setup: buildCampaign(ind, seed), plans: [] });
+    setReport(null);
+    setTab('campaign');
     setNotice({
       ok: true,
-      msg: 'Đã khởi chạy Chiến dịch STP & 4Ps 4 Quý (-20 VNE). Hãy định vị sát Ideal Point và tránh bẫy Stuck-in-the-Middle!',
+      msg: `Đã mở chiến dịch 4 quý (-20 VNE) cho ${ind.brandVi}. Thương hiệu xuất phát từ sản phẩm và nhận thức cũ; phương án bạn đang đặt sẽ áp dụng cho quý 1 (đổi sản phẩm tốn chi phí, khách nhận ra dần). Chỉnh ở các tab rồi bấm Chốt quý 1.`,
     });
   };
 
-  const handleCommitQuarter = () => {
-    const qScore = Math.min(
-      100,
-      Math.max(0, Math.round(35 + sim.targetSegmentSharePct * 0.9 + sim.netProfitM * 0.04)),
-    );
-    const nextScores = [...quarterScores, qScore];
-    setQuarterScores(nextScores);
-
-    if (quarter >= 4) {
-      const avgScore = Math.round(nextScores.reduce((a, b) => a + b, 0) / 4);
-      const grade: SimGrade = avgScore >= 85 ? 'S' : avgScore >= 70 ? 'A' : avgScore >= 55 ? 'B' : 'C';
-      const reward = completeSimCampaign({ labSlug: lab.slug, grade, score: avgScore });
-      setCampaignActive(false);
-      setCampaignFinished(true);
-      setGradeResult({ grade, score: avgScore, rewardVne: reward.rewardVne });
-      setNotice({ ok: true, msg: reward.message });
-    } else {
-      setQuarter((q) => q + 1);
+  const handleCommit = () => {
+    if (!campaign) return;
+    const plans = [...campaign.plans, { ...plan, pos: [...plan.pos] as Pos, cov: { ...plan.cov }, mix: { ...plan.mix } }];
+    const next = { ...campaign, plans };
+    setCampaign(next);
+    if (plans.length < QUARTERS) {
+      const realized = simulateCampaign(ind, next.setup, plans, next.noiseSeed);
+      const last = realized.quarters[realized.quarters.length - 1];
       setNotice({
         ok: true,
-        msg: `Đã chốt Quý ${quarter}: Thị phần phân khúc mục tiêu ${sim.targetSegmentSharePct}% • Lợi nhuận ${sim.netProfitM} Tr.`,
+        msg: `Đã chốt ${QUARTER_LABELS[plans.length - 1]}: lợi nhuận thực tế ${fmtM(last.outcome.profitM)}, thị phần giá trị ${fmtPct(last.outcome.valueSharePct, 1)}. ${
+          QUARTER_LABELS[plans.length]
+        }: ${EVENT_MAP[next.setup.events[plans.length]].titleVi}.`,
       });
+      return;
     }
+    setComputing(true);
+    window.setTimeout(() => {
+      const expected = simulateCampaign(ind, next.setup, plans);
+      const realized = simulateCampaign(ind, next.setup, plans, next.noiseSeed);
+      const oracle = computeOracle(ind, next.setup);
+      const baseM = statusQuoValue(ind, next.setup);
+      const { grade, score } = gradeCampaign(expected.valueM, oracle.result.valueM, baseM);
+      const reward = completeSimCampaign({ labSlug: lab.slug, grade, score });
+      setReport({ expected, realized, oracle, baseM, grade, score, rewardVne: reward.rewardVne });
+      setCampaign(null);
+      setComputing(false);
+      setNotice({ ok: true, msg: reward.message });
+    }, 30);
   };
 
   const handleBuyIntel = () => {
@@ -95,306 +250,362 @@ export const Stp4pLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       return;
     }
     setIntelUnlocked(true);
+    setNotice({ ok: true, msg: 'Đã mở Nghiên cứu thị trường: điểm lý tưởng chính xác, bản đồ nhiệt lợi nhuận ở tab Định vị, tham số 4 ngành và lịch biến cố chiến dịch.' });
+  };
+
+  const handleQuantHint = () => {
+    const res = buyQuantHint(lab.slug);
+    if (!res.ok) {
+      setNotice({ ok: false, msg: res.message });
+      return;
+    }
+    const before = outcome.profitM;
+    const opt = optimizePlan(ind, ctx.market, plan);
+    setPlan(opt.plan);
+    setUsedOptimizer(true);
     setNotice({
       ok: true,
-      msg: 'Đã mở khóa Bản đồ Nghiên cứu STP: Hiển thị tọa độ Ideal Point của 4 phân khúc khách hàng trên Bản đồ Nhận thức 2D!',
+      msg: `Đã đặt phương án tham chiếu (-10 VNE): lợi nhuận quý ổn định ${fmtM(before)} → ${fmtM(opt.profitM)}. Hãy giải thích vì sao nó chọn phân khúc và mức giá này.`,
     });
   };
 
+  const handleShare = async () => {
+    const params = new URLSearchParams({
+      nganh: industryId,
+      'boi-canh': eventId,
+      t: `${plan.targeting}-${plan.primary}-${plan.secondary}`,
+      p: `${plan.pos[0]}-${plan.pos[1]}`,
+      gia: String(plan.priceVnd),
+      kenh: CHANNEL_IDS.map((c) => plan.cov[c]).join('-'),
+      qc: String(plan.promoM),
+      mix: MEDIA_IDS.map((m) => plan.mix[m]).join('-'),
+    });
+    const url = `${window.location.origin}/mo-phong-marketing/${lab.slug}?${params.toString()}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setNotice({ ok: true, msg: 'Đã sao chép link phương án. Gửi cho sinh viên để cả lớp bắt đầu từ cùng một điểm.' });
+    } catch {
+      setNotice({ ok: true, msg: `Link phương án: ${url}` });
+    }
+  };
+
   const handleExport = () => {
-    const target = STP_SEGMENTS.find((s) => s.id === targetSegmentId);
+    const o = outcome;
+    const pp = positioningPoints(ind, plan, o.competitors, o.ideals);
     const md = [
-      `# PHỤ LỤC ĐỒ ÁN: CHIẾN LƯỢC STP, ĐỊNH VỊ & PHỐI THỨC 4Ps`,
-      `- Phân khúc mục tiêu: ${target?.nameVi}`,
-      `- Tọa độ Định vị: Chất lượng R&D = ${productQuality}/100 | Mức giá = ${pricePositioning}/100`,
-      `- Phân phối (GT/MT/D2C): ${channelMix.gt}% / ${channelMix.mt}% / ${channelMix.d2c}% | IMC: ${imcBudgetM} Tr`,
-      `- Thị phần toàn thị trường: ${sim.marketSharePct}% | Thị phần phân khúc mục tiêu: ${sim.targetSegmentSharePct}%`,
-      `- Doanh thu: ${sim.revenueM} Tr | Lợi nhuận ròng: ${sim.netProfitM} Tr | Brand Equity: ${sim.brandEquityScore}/100`,
+      `# PHỤ LỤC ĐỒ ÁN: CHIẾN LƯỢC STP VÀ PHỐI THỨC 4P`,
+      ``,
+      `## 1. Bối cảnh`,
+      `- Ngành: ${ind.titleVi} | Thương hiệu: ${ind.brandVi} | Bối cảnh: ${ctx.market.current.titleVi}`,
+      `- ${ind.storyVi}`,
+      ``,
+      `## 2. Phân khúc và mục tiêu`,
+      `| Phân khúc | Nhu cầu/quý | Giá quen trả | Điểm hấp dẫn | Thị phần của bạn |`,
+      `|---|---|---|---|---|`,
+      ...ind.segments.map((s, i) => `| ${s.titleVi} | ${s.potential.toLocaleString('vi-VN')} ${ind.unitVi} | ${fmtVnd(s.refPriceVnd)} | ${att.scores[i].toFixed(0)} | ${fmtPct(o.rows[i].share * 100, 1)} |`),
+      `- Chiến lược mục tiêu: ${TARGET_MODES[plan.targeting].titleVi}${targetSegments(plan).length ? ` (${targetSegments(plan).map((i) => ind.segments[i].titleVi).join(', ')})` : ''}`,
+      ``,
+      `## 3. Định vị`,
+      `- Vị trí: ${ind.attrs[0].titleVi} ${plan.pos[0]}/10, ${ind.attrs[1].titleVi} ${plan.pos[1]}/10 | Đối thủ so sánh: ${pp.rival.titleVi}`,
+      `- POP/POD: ${pp.points.map((p) => `${ind.attrs[p.k].titleVi} = ${p.kind === 'pod' ? 'POD' : p.kind === 'pop' ? 'POP' : 'thua đối thủ'}`).join('; ')}`,
+      ``,
+      `## 4. Phối thức 4P`,
+      `- Product: giá vốn ${fmtVnd(o.unitCostVnd)}/${ind.unitVi}`,
+      `- Price: ${fmtVnd(plan.priceVnd)}`,
+      `- Place: ${CHANNEL_IDS.map((c) => `${ind.channels[c].titleVi} ${plan.cov[c]}%`).join(', ')}`,
+      `- Promotion: ${fmtM(plan.promoM)}/quý (đại chúng ${plan.mix.mass}%, số & KOL ${plan.mix.digital}%, tại điểm bán ${plan.mix.trade}%)`,
+      `- Độ nhất quán: ${o.consistency.score}/100 (Product ${o.consistency.product}, Price ${o.consistency.price}, Place ${o.consistency.place}, Promotion ${o.consistency.promotion})`,
+      ...o.consistency.warnings.map((w) => `  - Cảnh báo: ${w.textVi}`),
+      ``,
+      `## 5. Kết quả quý ${ctx.steady ? '(trạng thái ổn định)' : ''}`,
+      `- Sản lượng ${Math.round(o.units).toLocaleString('vi-VN')} ${ind.unitVi} | Thị phần sản lượng ${fmtPct(o.volumeSharePct, 1)}, giá trị ${fmtPct(o.valueSharePct, 1)}`,
+      `- Doanh thu thuần ${fmtM(o.netSalesM)} | Lợi nhuận gộp ${fmtM(o.grossProfitM)} | Lợi nhuận thương hiệu ${fmtM(o.profitM)} (chiến lược cũ: ${fmtM(legacyOutcome.profitM)})`,
+      ...(report
+        ? [
+            ``,
+            `## 6. Chiến dịch 4 quý: hạng ${report.grade} (${report.score}/100)`,
+            `| Quý | Biến cố | Lợi nhuận | Tham chiếu | Phương án của bạn |`,
+            `|---|---|---|---|---|`,
+            ...report.expected.quarters.map(
+              (q, i) => `| ${q.label} | ${EVENT_MAP[q.eventId].titleVi} | ${fmtM(q.outcome.profitM)} | ${fmtM(report.oracle.result.quarters[i]?.outcome.profitM ?? 0)} | ${planSummary(ind, q.plan)} |`,
+            ),
+            `| Giá trị (lợi nhuận + vị thế cuối kỳ) | | ${fmtM(report.expected.valueM)} | ${fmtM(report.oracle.result.valueM)} | Chiến lược cũ: ${fmtM(report.baseM)} |`,
+          ]
+        : []),
+      ``,
+      `## Ghi chú phương pháp`,
+      `Khách mỗi phân khúc chọn giữa các thương hiệu và phương án không mua theo mô hình logit: U = −0,55 × khoảng cách có trọng số tới điểm lý tưởng − β × ln(giá/giá quen trả), nhân với độ nhận biết và độ phủ kênh. Nhận biết theo đường cong chữ S của ngân sách truyền thông; trong chiến dịch, nhận biết và nhận thức thay đổi dần qua các quý. Khoảng giá và biên kênh theo mức phổ biến 2026; các tham số khác là giả định giảng dạy.`,
     ].join('\n');
-    const res = exportCapstoneAppendix(lab.slug, 'phu-luc-stp-4ps.md', md);
+    const res = exportCapstoneAppendix(lab.slug, `phu-luc-stp-4p-${industryId}.md`, md);
     setNotice({ ok: res.ok, msg: res.message });
   };
 
-  // SVG Perceptual Map coordinates (0..100 -> 30..370)
-  const mapSize = 360;
-  const pad = 36;
-  const toCoord = (v: number) => pad + (v / 100) * (mapSize - pad * 2);
+
+  const missions: Mission[] = useMemo(() => {
+    const targets = targetSegments(plan);
+    const c = outcome.consistency;
+    const curve = tab === 'theory' ? priceCurve(ctx) : null;
+    const bestPrice = curve ? curve.reduce((a, b) => (b.profitM > a.profitM ? b : a)).price : null;
+    const pp = positioningPoints(ind, plan, outcome.competitors, outcome.ideals);
+    const whitespace = targets.find((i) => att.facts[i].nearestRivalDist >= 2.5 && outcome.rows[i].share >= 0.25);
+    return [
+      {
+        id: 'matrix',
+        title: 'Chọn mục tiêu bằng ma trận hấp dẫn',
+        detail: 'Không chọn đại trà, và phân khúc chính đứng top 2 theo ma trận với trọng số của chính bạn (tab Phân khúc).',
+        done: plan.targeting !== 'mass' && att.rank[plan.primary] <= 2,
+      },
+      {
+        id: 'whitespace',
+        title: 'Tìm khoảng trống thị trường',
+        detail: 'Nhắm một phân khúc mà đối thủ gần nhất cách điểm lý tưởng ít nhất 2,5 điểm, và giành từ 25% thị phần ở đó.',
+        done: whitespace !== undefined,
+      },
+      {
+        id: 'pod',
+        title: 'Có ít nhất một điểm khác biệt (POD)',
+        detail: 'Tuyên bố định vị ở tab Định vị có ít nhất một thuộc tính được đánh dấu POD và không thuộc tính nào thua đối thủ.',
+        done: pp.points.some((p) => p.kind === 'pod') && pp.points.every((p) => p.kind !== 'pon'),
+      },
+      {
+        id: 'stuck',
+        title: 'Thoát khỏi thế mắc kẹt ở giữa',
+        detail: 'Không còn cảnh báo mắc kẹt ở giữa và lợi nhuận quý ổn định gấp 3 lần chiến lược cũ trở lên.',
+        done: !c.warnings.some((w) => w.id === 'stuck') && outcome.profitM >= 3 * Math.max(1, legacyOutcome.profitM),
+      },
+      {
+        id: 'consistent',
+        title: '4P nhất quán với STP',
+        detail: 'Độ nhất quán từ 80/100 và không còn cảnh báo nào.',
+        done: c.score >= 80 && c.warnings.length === 0,
+      },
+      {
+        id: 'price',
+        title: 'Định giá theo giá trị',
+        detail: 'Giá nằm trong ±7% mức giá lãi nhất của đường cong lợi nhuận theo giá (tab 4P), với các P khác giữ nguyên.',
+        done: bestPrice !== null && Math.abs(plan.priceVnd / bestPrice - 1) <= 0.07,
+      },
+      {
+        id: 'nearopt',
+        title: 'Tự tìm phương án gần tối ưu',
+        detail: 'Lợi nhuận quý ổn định đạt ít nhất 90% phương án tham chiếu, không dùng nút gợi ý tối ưu.',
+        done: !usedOptimizer && optProfit !== null && optProfit > 0 && outcome.profitM >= 0.9 * optProfit && ctx.steady,
+      },
+      { id: 'quiz', title: 'Tính thị phần logit bằng tay', detail: 'Làm bài tập ở mục bên dưới, sai số tối đa ±1,5 điểm %.', done: quizSolved },
+      {
+        id: 'campaign',
+        title: 'Hoàn thành chiến dịch 4 quý hạng A trở lên',
+        detail: 'Đạt từ 75/100: thu được ít nhất 75% phần giá trị tăng thêm mà kế hoạch tham chiếu tạo ra so với chiến lược cũ.',
+        done: report !== null && (report.grade === 'A' || report.grade === 'S'),
+      },
+    ];
+  }, [plan, outcome, tab, ctx, ind, att, legacyOutcome, usedOptimizer, optProfit, quizSolved, report]);
+
+  const selectCls = 'w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold disabled:opacity-60';
+  const busy = campaignActive || computing;
+  const tpl = templates(industryId);
 
   return (
     <div className="space-y-6">
       <SimBreadcrumbBar lab={lab} mode={campaignActive ? 'campaign' : 'sandbox'} />
       <SimVneActionBar
-        campaignActive={campaignActive}
-        campaignFinished={campaignFinished}
+        campaignActive={busy}
+        campaignFinished={report !== null}
         intelUnlocked={intelUnlocked}
         onStartCampaign={handleStartCampaign}
         onBuyIntel={handleBuyIntel}
+        onBuyQuantHint={campaignActive ? undefined : handleQuantHint}
         onExportCapstone={handleExport}
         notice={notice}
-        gradeResult={gradeResult}
+        gradeResult={report ? { grade: report.grade as SimGrade, score: report.score, rewardVne: report.rewardVne } : null}
       />
 
-      {campaignActive && (
-        <div className="bg-brand-50 border border-brand-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="text-xs font-extrabold text-brand-800">
-            Quý Cạnh tranh {quarter} / 4 • Brand Equity: {sim.brandEquityScore}/100
-          </div>
-          <button
-            type="button"
-            onClick={handleCommitQuarter}
-            className="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold"
-          >
-            {quarter < 4 ? `Chốt Quý ${quarter} → Quý ${quarter + 1}` : 'Chốt Quý 4 & Tổng kết'}
-          </button>
-        </div>
-      )}
-
-      {sim.stuckInMiddleWarning && (
-        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3 text-xs text-amber-900">
-          <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
-          <div>
-            <strong>Cảnh báo "Stuck-in-the-Middle" (Mắc kẹt ở giữa):</strong> Sản phẩm của bạn đang nằm ở vùng trung tính không nổi trội về giá rẻ lẫn cao cấp, trong khi ngân sách IMC còn mỏng. Hãy chọn rõ vị thế khác biệt!
-          </div>
-        </div>
-      )}
-
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-soft">
-          <div className="text-[11px] font-semibold text-ink-500">Thị phần Phân khúc Mục tiêu</div>
-          <div className="text-xl font-black text-brand-600 mt-1">{sim.targetSegmentSharePct}%</div>
-        </div>
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-soft">
-          <div className="text-[11px] font-semibold text-ink-500">Thị phần Toàn ngành</div>
-          <div className="text-xl font-black text-ink-900 mt-1">{sim.marketSharePct}%</div>
-        </div>
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-soft">
-          <div className="text-[11px] font-semibold text-ink-500">Lợi nhuận ròng Quý</div>
-          <div className={`text-xl font-black mt-1 ${sim.netProfitM >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
-            {sim.netProfitM} Tr
-          </div>
-        </div>
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-soft">
-          <div className="text-[11px] font-semibold text-ink-500">Brand Equity Score</div>
-          <div className="text-xl font-black text-amber-600 mt-1">{sim.brandEquityScore}/100</div>
-        </div>
-      </div>
-
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <section className="lg:col-span-5 bg-white rounded-2xl shadow-soft border border-slate-200 p-6 space-y-4">
+        <aside className="lg:col-span-4 xl:col-span-3 bg-white rounded-2xl shadow-soft border border-slate-200 p-5 space-y-4 lg:sticky lg:top-20">
           <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
             <Sliders className="w-4 h-4 text-brand-600" />
-            <span>Quyết định STP & Phối thức 4Ps</span>
+            {campaignActive ? `Quyết định ${QUARTER_LABELS[qIndex]}` : 'Thiết lập'}
           </h2>
 
-          <div>
-            <label className="text-xs font-semibold text-ink-600 block mb-1">1. Phân khúc Mục tiêu (Targeting)</label>
-            <select
-              value={targetSegmentId}
-              onChange={(e) => setTargetSegmentId(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold"
-            >
-              {STP_SEGMENTS.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.nameVi} ({s.sizeUsers.toLocaleString('vi-VN')} KH • Kênh ưa thích: {s.preferredChannel.toUpperCase()})
+          <label className="block">
+            <span className="text-xs font-semibold text-ink-600 block mb-1">Ngành hàng</span>
+            <select value={industryId} disabled={busy} onChange={(e) => changeIndustry(e.target.value as IndustryId)} className={selectCls}>
+              {INDUSTRIES.map((i) => (
+                <option key={i.id} value={i.id}>
+                  {i.titleVi}
                 </option>
               ))}
             </select>
-          </div>
+            <span className="text-[11px] text-ink-500 block mt-1 leading-snug">{ind.insightVi}</span>
+          </label>
 
-          <div className="space-y-2 text-xs">
-            <div>
-              <div className="flex justify-between font-semibold">
-                <span>Product — Chất lượng & R&D:</span>
-                <span className="text-brand-600">{productQuality}/100</span>
-              </div>
-              <input
-                type="range"
-                min={20}
-                max={98}
-                value={productQuality}
-                onChange={(e) => setProductQuality(Number(e.target.value))}
-                className="w-full accent-brand-600"
-              />
-            </div>
-            <div>
-              <div className="flex justify-between font-semibold">
-                <span>Price — Định vị Giá (Thấp → Cao cấp):</span>
-                <span className="text-brand-600">{pricePositioning}/100</span>
-              </div>
-              <input
-                type="range"
-                min={15}
-                max={98}
-                value={pricePositioning}
-                onChange={(e) => setPricePositioning(Number(e.target.value))}
-                className="w-full accent-brand-600"
-              />
-            </div>
-            <div>
-              <div className="flex justify-between font-semibold">
-                <span>Promotion — Ngân sách IMC (Tr):</span>
-                <span className="text-amber-600">{imcBudgetM} Tr</span>
-              </div>
-              <input
-                type="range"
-                min={10}
-                max={120}
-                step={5}
-                value={imcBudgetM}
-                onChange={(e) => setImcBudgetM(Number(e.target.value))}
-                className="w-full accent-amber-500"
-              />
-            </div>
-          </div>
-
-          <div className="pt-2 border-t border-slate-100 space-y-2 text-xs">
-            <div className="font-bold text-ink-700">Place — Phân bổ Kênh & Chiết khấu Thương mại:</div>
-            <div className="grid grid-cols-3 gap-2">
-              <div>
-                <label className="text-[11px] text-ink-500 block">GT Tạp hóa (18%)</label>
-                <input
-                  type="number"
-                  min={0}
-                  max={100}
-                  value={channelMix.gt}
-                  onChange={(e) => setChannelMix({ ...channelMix, gt: Number(e.target.value) })}
-                  className="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-semibold"
-                />
-              </div>
-              <div>
-                <label className="text-[11px] text-ink-500 block">MT Siêu thị (26%)</label>
-                <input
-                  type="number"
-                  min={0}
-                  max={100}
-                  value={channelMix.mt}
-                  onChange={(e) => setChannelMix({ ...channelMix, mt: Number(e.target.value) })}
-                  className="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-semibold"
-                />
-              </div>
-              <div>
-                <label className="text-[11px] text-ink-500 block">D2C Online (6%)</label>
-                <input
-                  type="number"
-                  min={0}
-                  max={100}
-                  value={channelMix.d2c}
-                  onChange={(e) => setChannelMix({ ...channelMix, d2c: Number(e.target.value) })}
-                  className="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-semibold"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="lg:col-span-7 bg-white rounded-2xl shadow-soft border border-slate-200 p-6 space-y-4">
-          <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
-            <Compass className="w-4 h-4 text-brand-600" />
-            <span>Bản đồ Nhận thức Thương hiệu 2D (Perceptual Map)</span>
-          </h2>
-
-          <div className="flex flex-col md:flex-row gap-4 items-center">
-            <svg viewBox={`0 0 ${mapSize} ${mapSize}`} className="w-full max-w-[360px] bg-slate-50 rounded-2xl border border-slate-200">
-              {/* Axes */}
-              <line x1={pad} y1={mapSize / 2} x2={mapSize - pad} y2={mapSize / 2} stroke="#cbd5e1" strokeWidth="1.5" />
-              <line x1={mapSize / 2} y1={pad} x2={mapSize / 2} y2={mapSize - pad} stroke="#cbd5e1" strokeWidth="1.5" />
-              <text x={mapSize / 2} y={20} textAnchor="middle" fontSize="10" fontWeight="bold" fill="#475569">
-                Chất lượng R&amp;D Cao
-              </text>
-              <text x={mapSize / 2} y={mapSize - 10} textAnchor="middle" fontSize="10" fontWeight="bold" fill="#475569">
-                Chất lượng Cơ bản
-              </text>
-              <text x={mapSize - 10} y={mapSize / 2 - 6} textAnchor="end" fontSize="10" fontWeight="bold" fill="#475569">
-                Giá Cao cấp
-              </text>
-              <text x={10} y={mapSize / 2 - 6} textAnchor="start" fontSize="10" fontWeight="bold" fill="#475569">
-                Giá Bình dân
-              </text>
-
-              {/* Ideal Points (if intel unlocked) */}
-              {intelUnlocked &&
-                STP_SEGMENTS.map((seg) => (
-                  <g key={seg.id}>
-                    <circle
-                      cx={toCoord(seg.idealPriceValue)}
-                      cy={mapSize - toCoord(seg.idealQuality)}
-                      r="14"
-                      fill="rgba(16, 185, 129, 0.14)"
-                      stroke="#10b981"
-                      strokeDasharray="3 2"
-                    />
-                    <text
-                      x={toCoord(seg.idealPriceValue)}
-                      y={mapSize - toCoord(seg.idealQuality) + 22}
-                      textAnchor="middle"
-                      fontSize="9"
-                      fill="#047857"
-                    >
-                      {seg.nameVi}
-                    </text>
-                  </g>
+          {!campaignActive ? (
+            <label className="block">
+              <span className="text-xs font-semibold text-ink-600 block mb-1">Bối cảnh thị trường</span>
+              <select value={eventId} disabled={computing} onChange={(e) => setEventId(e.target.value)} className={selectCls}>
+                {eventsFor(industryId).map((e) => (
+                  <option key={e.id} value={e.id}>
+                    {e.titleVi}
+                  </option>
                 ))}
+              </select>
+              <span className="text-[10.5px] text-ink-500 block mt-1 leading-snug">
+                {eventText(ind, ctx.market.current.descVi)} Kết quả tính ở trạng thái ổn định: nhận biết và nhận thức đã bắt kịp phương án.
+              </span>
+            </label>
+          ) : (
+            <div className="rounded-xl bg-brand-50 border border-brand-200 p-2.5 text-[11px] text-brand-900 leading-snug">
+              <b>{ctx.market.current.titleVi}</b>. Khách đang nhận thức {ind.brandVi} ở ({outcome.perceived[0].toFixed(1)}; {outcome.perceived[1].toFixed(1)}), nhận biết trung bình{' '}
+              {fmtPct((ctx.state.awareness.reduce((a, b) => a + b, 0) / ctx.state.awareness.length) * 100)}.
+            </div>
+          )}
 
-              {/* Competitors */}
-              {STP_COMPETITORS.map((comp) => (
-                <g key={comp.name}>
-                  <circle
-                    cx={toCoord(comp.pricePos)}
-                    cy={mapSize - toCoord(comp.quality)}
-                    r="6"
-                    fill={comp.color}
-                  />
-                  <text
-                    x={toCoord(comp.pricePos)}
-                    y={mapSize - toCoord(comp.quality) - 9}
-                    textAnchor="middle"
-                    fontSize="9"
-                    fill="#334155"
-                  >
-                    {comp.name.split(' ')[0]} {comp.name.split(' ')[1]}
-                  </text>
-                </g>
-              ))}
-
-              {/* Player Brand */}
-              <circle
-                cx={toCoord(pricePositioning)}
-                cy={mapSize - toCoord(productQuality)}
-                r="9"
-                fill="#0284c7"
-                stroke="#ffffff"
-                strokeWidth="2.5"
-              />
-              <text
-                x={toCoord(pricePositioning)}
-                y={mapSize - toCoord(productQuality) - 13}
-                textAnchor="middle"
-                fontSize="10.5"
-                fontWeight="bold"
-                fill="#0369a1"
-              >
-                BẠN
-              </text>
-            </svg>
-
-            <div className="space-y-2 text-xs text-ink-600 flex-1">
-              <div className="font-bold text-ink-900">Tóm tắt Tài chính Quý:</div>
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <div>Sản lượng bán: <strong>{sim.unitsSold.toLocaleString('vi-VN')} SP</strong></div>
-                <div>Doanh thu: <strong>{sim.revenueM} Tr</strong></div>
-                <div>Chi phí R&amp;D + COGS: <strong className="text-rose-600">-{sim.cogsAndRdM} Tr</strong></div>
-                <div>Chiết khấu Kênh (Trade Margin): <strong className="text-rose-600">-{sim.tradeMarginCostM} Tr</strong></div>
-                <div>Chi phí IMC: <strong className="text-rose-600">-{imcBudgetM} Tr</strong></div>
+          <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 text-[11px] space-y-1">
+            <div className="flex justify-between">
+              <span className="text-ink-600">Mục tiêu</span>
+              <b className="text-right">
+                {plan.targeting === 'mass' ? 'Đại trà' : targetSegments(plan).map((i) => ind.segments[i].titleVi).join(' + ')}
+              </b>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-ink-600">Vị trí • giá</span>
+              <b className="tabular-nums">
+                ({plan.pos[0]}; {plan.pos[1]}) • {fmtVnd(plan.priceVnd)}
+              </b>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-ink-600">Lợi nhuận quý</span>
+              <b className={`tabular-nums ${outcome.profitM >= 0 ? 'text-emerald-700' : 'text-rose-600'}`}>{fmtM(outcome.profitM)}</b>
+            </div>
+            {!campaignActive && (
+              <div className="flex justify-between">
+                <span className="text-ink-600">Chiến lược cũ</span>
+                <b className="tabular-nums text-ink-700">{fmtM(legacyOutcome.profitM)}</b>
               </div>
-              {!intelUnlocked && (
-                <p className="text-[11px] text-ink-500">
-                  Mẹo: Bấm <strong>"Mua Nghiên cứu Thị trường (-10 VNE)"</strong> ở trên để hiển thị tọa độ Điểm Lý tưởng (Ideal Point) của 4 phân khúc trên bản đồ!
-                </p>
-              )}
+            )}
+            <div className="flex justify-between">
+              <span className="text-ink-600">Thị phần giá trị</span>
+              <b className="tabular-nums">{fmtPct(outcome.valueSharePct, 1)}</b>
             </div>
           </div>
-        </section>
+
+          <div className="rounded-xl border border-slate-200 p-3">
+            <ConsistencyCard outcome={outcome} compact />
+            {outcome.consistency.warnings.length > 0 && (
+              <button type="button" onClick={() => setTab('mix')} className="mt-2 text-[11px] font-bold text-amber-700 hover:underline">
+                {outcome.consistency.warnings.length} cảnh báo: xem ở tab 4P
+              </button>
+            )}
+          </div>
+
+          <div className="pt-2 border-t border-slate-200 space-y-1.5">
+            <span className="text-xs font-bold text-ink-700 block">Phương án mẫu để bắt đầu</span>
+            <div className="grid grid-cols-3 gap-1.5">
+              {tpl.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  title={t.hint}
+                  onClick={() => {
+                    setPlan(t.build());
+                    setUsedOptimizer(false);
+                  }}
+                  className="px-1.5 py-1.5 rounded-lg border border-slate-200 hover:border-brand-500 text-[10.5px] font-bold text-ink-700"
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-2 pt-2 border-t border-slate-200">
+            <button
+              type="button"
+              onClick={() => {
+                setPlan(legacyPlan(ind));
+                setUsedOptimizer(false);
+              }}
+              className="px-3 py-2 rounded-xl border border-slate-200 hover:border-brand-500 text-[11px] font-bold text-ink-700 inline-flex items-center justify-center gap-1"
+            >
+              <RotateCcw className="w-3.5 h-3.5" /> Về chiến lược cũ
+            </button>
+            {!campaignActive && (
+              <button
+                type="button"
+                onClick={handleShare}
+                className="px-3 py-2 rounded-xl border border-slate-200 hover:border-brand-500 text-[11px] font-bold text-ink-700 inline-flex items-center justify-center gap-1"
+              >
+                <Link2 className="w-3.5 h-3.5" /> Sao chép link phương án (cho giảng viên)
+              </button>
+            )}
+          </div>
+        </aside>
+
+        <div className="lg:col-span-8 xl:col-span-9 space-y-5">
+          <div role="tablist" aria-label="Các phần của phòng lab" className="flex flex-wrap gap-2">
+            {TABS.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                aria-selected={tab === t.id}
+                onClick={() => setTab(t.id)}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 border transition-colors ${
+                  tab === t.id ? 'bg-ink-900 text-white border-ink-900' : 'bg-white text-ink-700 border-slate-200 hover:border-brand-500'
+                }`}
+              >
+                {t.icon}
+                {t.label}
+                {t.id === 'campaign' && campaignActive && (
+                  <span className="ml-1 px-1.5 py-0.5 rounded-md bg-emerald-500 text-white text-[10px]">
+                    {qIndex + 1}/{QUARTERS}
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+
+          {campaignActive && tab !== 'campaign' && (
+            <div className="bg-brand-50 border border-brand-200 rounded-xl px-4 py-2.5 text-xs text-brand-900">
+              Đang trong chiến dịch: số liệu dùng bối cảnh {QUARTER_LABELS[qIndex]} ({ctx.market.current.titleVi}), nhận biết và nhận thức tích lũy từ các quý trước. Bấm Chốt ở tab
+              Chiến dịch 4 quý.
+            </div>
+          )}
+
+          {tab === 'segment' && (
+            <SegmentPanel ind={ind} plan={plan} outcome={outcome} weights={weights} onWeights={setWeights} onTargeting={(p) => patchPlan(p)} />
+          )}
+          {tab === 'position' && (
+            <PositionPanel
+              ind={ind}
+              plan={plan}
+              outcome={outcome}
+              ctx={ctx}
+              intelUnlocked={intelUnlocked}
+              campaignActive={campaignActive}
+              onPos={(pos) => patchPlan({ pos })}
+            />
+          )}
+          {tab === 'mix' && <MixPanel ind={ind} plan={plan} outcome={outcome} ctx={ctx} onPlan={patchPlan} />}
+          {tab === 'campaign' && (
+            <StpCampaignPanel
+              ind={ind}
+              campaign={campaign}
+              history={history}
+              preview={campaignActive ? outcome : null}
+              intelUnlocked={intelUnlocked}
+              computing={computing}
+              report={report}
+              onStart={handleStartCampaign}
+              onCommit={handleCommit}
+            />
+          )}
+          {tab === 'theory' && (
+            <StpTheoryPanel missions={missions} ind={ind} quizSolved={quizSolved} onQuizSolved={() => setQuizSolved(true)} intelUnlocked={intelUnlocked} />
+          )}
+        </div>
       </div>
     </div>
   );
 };
+
