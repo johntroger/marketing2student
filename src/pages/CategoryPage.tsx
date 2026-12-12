@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo } from 'react';
 import { useParams, Link, Navigate, useSearchParams } from 'react-router-dom';
 import {
   articleFormats,
@@ -8,6 +8,8 @@ import {
 } from '../data/categories';
 import { articles } from '../data/articles';
 import { ArticleCard } from '../components/ArticleCard';
+import { CategoryTopicMap } from '../components/CategoryTopicMap';
+import { articleMatchesLeaf, findTopicLeaf, getTopicMap, TopicMapLeaf } from '../data/topicMaps';
 import { useSEO } from '../utils/useSEO';
 import { matchArticle } from '../utils/search';
 import {
@@ -97,8 +99,34 @@ export const CategoryPage: React.FC = () => {
     return publishedArticles.filter((a) => matchesCategoryFilter(a, rawCategory.slug));
   }, [rawCategory, publishedArticles]);
 
+  // Bản đồ chủ đề (topic map): chỉ có ở chuyên mục được khai báo trong src/data/topicMaps.ts
+  const topicMap = useMemo(() => getTopicMap(rawCategory?.slug), [rawCategory]);
+  const selectedLeafId = searchParams.get('chu-de');
+  const activeTopic = useMemo(
+    () => (topicMap ? findTopicLeaf(topicMap, selectedLeafId) : undefined),
+    [topicMap, selectedLeafId],
+  );
+  const countForLeaf = useCallback(
+    (leaf: TopicMapLeaf) => publishedArticles.filter((a) => articleMatchesLeaf(a, leaf)).length,
+    [publishedArticles],
+  );
+  const baseArticles = useMemo(
+    () =>
+      activeTopic
+        ? publishedArticles.filter((a) => articleMatchesLeaf(a, activeTopic.leaf))
+        : categoryArticles,
+    [activeTopic, publishedArticles, categoryArticles],
+  );
+  const handleSelectLeaf = (leafId: string | null) => {
+    updateParams({ 'chu-de': leafId });
+  };
+  useEffect(() => {
+    if (!activeTopic) return;
+    document.getElementById('chu-de-dang-chon')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [activeTopic]);
+
   const filteredArticles = useMemo(() => {
-    const filtered = categoryArticles.filter((item) => {
+    const filtered = baseArticles.filter((item) => {
       const localizedItem = isEn ? localizeArticle(item, lang) : item;
       const matchesSearch = matchArticle(item, searchTerm) || (isEn && matchArticle(localizedItem, searchTerm));
       const matchesFormat = matchesFormatFilter(item, selectedFormat);
@@ -107,7 +135,7 @@ export const CategoryPage: React.FC = () => {
       return matchesSearch && matchesFormat && matchesTopic && matchesExercise;
     });
     return sortArticles(filtered, sortBy);
-  }, [categoryArticles, isEn, lang, searchTerm, selectedFormat, selectedTopic, onlyExercise, sortBy]);
+  }, [baseArticles, isEn, lang, searchTerm, selectedFormat, selectedTopic, onlyExercise, sortBy]);
 
   const totalPages = Math.ceil(filteredArticles.length / itemsPerPage) || 1;
   const safePage = Math.min(currentPage, totalPages);
@@ -127,7 +155,7 @@ export const CategoryPage: React.FC = () => {
 
   const rawFormatObj = resolveFormatBySlugOrName(selectedFormat);
   const activeFormatObj = rawFormatObj ? localizeArticleFormatInfo(rawFormatObj, lang) : undefined;
-  const hasActiveFilters = Boolean(searchTerm || selectedFormat || selectedTopic || onlyExercise);
+  const hasActiveFilters = Boolean(searchTerm || selectedFormat || selectedTopic || onlyExercise || selectedLeafId);
   const practicalCount = useMemo(
     () => categoryArticles.filter((a) => a.hasPracticalExercise).length,
     [categoryArticles]
@@ -160,7 +188,19 @@ export const CategoryPage: React.FC = () => {
           { '@type': 'ListItem', 'position': 2, 'name': 'Blog', 'item': 'https://marketing2student.com/blog' },
           { '@type': 'ListItem', 'position': 3, 'name': category.name, 'item': `https://marketing2student.com/category/${category.slug}` }
         ]
-      }
+      },
+      ...(topicMap ? [{
+        '@context': 'https://schema.org',
+        '@type': 'DefinedTermSet',
+        'name': isEn ? topicMap.titleEn : topicMap.title,
+        'url': `https://marketing2student.com/category/${category.slug}`,
+        'hasDefinedTerm': topicMap.branches.flatMap((b) => b.leaves.map((l) => ({
+          '@type': 'DefinedTerm',
+          'name': isEn ? l.nameEn : l.name,
+          'description': isEn ? l.summaryEn : l.summary,
+          'url': `https://marketing2student.com/category/${category.slug}?chu-de=${l.id}`,
+        }))),
+      }] : []),
     ] : []
   });
 
@@ -241,6 +281,17 @@ export const CategoryPage: React.FC = () => {
 
       {/* Main 2-Column Body */}
       <div className="w-full px-4 sm:px-6 lg:px-10 pt-6">
+        {topicMap && (
+          <div className="mb-6">
+            <CategoryTopicMap
+              map={topicMap}
+              isEn={isEn}
+              activeLeafId={activeTopic ? activeTopic.leaf.id : null}
+              countForLeaf={countForLeaf}
+              onSelectLeaf={handleSelectLeaf}
+            />
+          </div>
+        )}
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
           {/* LEFT SIDEBAR */}
           <aside className="lg:col-span-1 hidden lg:block bg-white p-4 rounded-xl shadow-soft border border-slate-200 h-fit space-y-5">
@@ -332,6 +383,21 @@ export const CategoryPage: React.FC = () => {
 
           {/* RIGHT CONTENT */}
           <main className="lg:col-span-4 space-y-4">
+            {activeTopic && (
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-sm sm:text-base font-extrabold text-ink-900">
+                  {isEn
+                    ? `Articles on ${activeTopic.leaf.nameEn} (${baseArticles.length})`
+                    : `Bài viết về ${activeTopic.leaf.name} (${baseArticles.length})`}
+                </h2>
+                <button
+                  onClick={() => handleSelectLeaf(null)}
+                  className="text-xs font-bold text-brand-600 hover:underline"
+                >
+                  {isEn ? `All ${category.name} articles` : `Xem tất cả bài trong ${category.name}`}
+                </button>
+              </div>
+            )}
             <div className="bg-slate-200/70 p-3 rounded-lg flex flex-wrap items-center justify-between gap-3 text-xs">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-ink-600 font-medium">{isEn ? 'Sort by:' : 'Sắp xếp theo:'}</span>
@@ -401,8 +467,21 @@ export const CategoryPage: React.FC = () => {
               <div className="bg-white p-12 text-center rounded-xl border border-slate-200 shadow-soft">
                 <BookOpen className="w-12 h-12 text-slate-300 mx-auto mb-3" />
                 <h3 className="text-sm font-bold text-ink-800">
-                  {isEn ? 'No matching articles found' : 'Không tìm thấy bài viết phù hợp'}
+                  {activeTopic && baseArticles.length === 0
+                    ? isEn
+                      ? 'Articles for this topic are being written'
+                      : 'Chủ đề này đang được biên soạn'
+                    : isEn
+                      ? 'No matching articles found'
+                      : 'Không tìm thấy bài viết phù hợp'}
                 </h3>
+                {activeTopic && baseArticles.length === 0 && (
+                  <p className="text-xs text-ink-600 mt-1">
+                    {isEn
+                      ? 'In the meantime, try the practice tools listed above.'
+                      : 'Trong lúc chờ bài, bạn có thể thử các công cụ thực hành ở phía trên.'}
+                  </p>
+                )}
                 <button
                   onClick={handleClearFilters}
                   className="mt-4 px-4 py-2 bg-brand-600 text-white text-xs font-bold rounded uppercase tracking-wider"

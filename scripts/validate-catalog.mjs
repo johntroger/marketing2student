@@ -37,6 +37,7 @@ async function loadDatasets() {
     export { marketingTools } from './src/data/tools.ts';
     export { aiTools } from './src/data/aiTools.ts';
     export { caseStudies } from './src/data/caseStudies.ts';
+    export { categoryTopicMaps } from './src/data/topicMaps.ts';
   `;
 
   try {
@@ -65,6 +66,7 @@ async function loadDatasets() {
       marketingTools: mod.marketingTools || [],
       aiTools: mod.aiTools || [],
       caseStudies: mod.caseStudies || [],
+      categoryTopicMaps: mod.categoryTopicMaps || [],
       books: Array.isArray(booksRaw?.books) ? booksRaw.books : [],
     };
   } finally {
@@ -122,6 +124,32 @@ async function main() {
     for (const slug of cs.relatedBookSlugs || []) {
       if (!bookSlugs.has(slug)) {
         warnings.push(`[caseStudy:${cs.slug}] relatedBookSlugs missing "${slug}"`);
+      }
+    }
+  }
+
+  // Bản đồ chủ đề trang chuyên mục (src/data/topicMaps.ts)
+  const categorySlugs = new Set(data.categories.map((c) => c.slug));
+  for (const map of data.categoryTopicMaps) {
+    if (!categorySlugs.has(map.categorySlug)) {
+      errors.push(`[topicMap] Unknown categorySlug "${map.categorySlug}"`);
+    }
+    const leafIds = new Set();
+    for (const branch of map.branches) {
+      for (const leaf of branch.leaves) {
+        if (leafIds.has(leaf.id)) errors.push(`[topicMap:${map.categorySlug}] Duplicate leaf id "${leaf.id}"`);
+        leafIds.add(leaf.id);
+        for (const tool of leaf.tools || []) {
+          const pool = tool.section === 'ai-tools' ? aiToolSlugs : martechSlugs;
+          if (!pool.has(tool.slug)) {
+            errors.push(`[topicMap:${leaf.id}] Tool "${tool.slug}" not found on /${tool.section}`);
+          }
+        }
+        for (const slug of leaf.articleSlugs || []) {
+          if (!articleSlugs.has(slug)) {
+            warnings.push(`[topicMap:${leaf.id}] articleSlugs missing "${slug}"`);
+          }
+        }
       }
     }
   }
