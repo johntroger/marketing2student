@@ -21,9 +21,9 @@ export function fmtX(value: number): string {
   return `${nf2.format(value)}x`;
 }
 
-export function fmtPct(value: number, digits: 0 | 1 = 0): string {
+export function fmtPct(value: number, digits: 0 | 1 | 2 = 0): string {
   if (!Number.isFinite(value)) return '–';
-  return `${(digits === 1 ? nf1 : nf0).format(value)}%`;
+  return `${(digits === 2 ? nf2 : digits === 1 ? nf1 : nf0).format(value)}%`;
 }
 
 export function fmtNum(value: number): string {
