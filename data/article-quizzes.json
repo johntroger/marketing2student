@@ -1,0 +1,2626 @@
+{
+  "generatedAt": "2026-12-01T12:19:25.309Z",
+  "count": 132,
+  "items": [
+    {
+      "slug": "chuong-trinh-tich-diem-tien-gan-phan-thuong",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "title": "Chương trình tích điểm: vì sao cần theo dõi tiến độ đến phần thưởng?",
+      "quiz": {
+        "vi": {
+          "prompt": "Khách mua nhanh hơn khi gần đủ dấu nhận quà. Cần xem thêm gì trước khi mở rộng chương trình?",
+          "options": [
+            "Chỉ số điểm đã phát ra",
+            "Chỉ thời gian hoàn thành thẻ đầu",
+            "Chi phí thưởng, hành vi sau đổi quà và lượng mua tăng thêm",
+            "Không cần xem sau đổi vì đã đạt mục tiêu"
+          ],
+          "correctIndex": 2,
+          "explanation": "Tăng tốc trước thưởng chưa chứng minh lợi nhuận hay giữ chân dài hạn. Cần tính chi phí, theo dõi sau thưởng và xem có mua tăng thêm hay chỉ chuyển thời điểm."
+        },
+        "en": {
+          "prompt": "Customers buy faster as they approach a loyalty reward. What should be checked before expanding the program?",
+          "options": [
+            "Only the number of points issued",
+            "Only the time to complete the first card",
+            "Reward costs, post-redemption behavior, and incremental purchases",
+            "Nothing after redemption because the goal was reached"
+          ],
+          "correctIndex": 2,
+          "explanation": "Acceleration before a reward does not establish profit or long-term retention. Check costs, post-reward behavior, and whether purchases are incremental or shifted in time."
+        }
+      }
+    },
+    {
+      "slug": "qua-nhieu-lua-chon-co-lam-khach-kho-mua",
+      "categorySlug": "san-pham-gia-phan-phoi",
+      "title": "Nhiều lựa chọn có luôn khiến khách khó mua hơn?",
+      "quiz": {
+        "vi": {
+          "prompt": "Khách khó so sánh 18 mẫu sản phẩm. Nhóm thử thêm bảng thông số nhưng giữ nguyên số mẫu và giá. Phép thử chủ yếu trả lời điều gì?",
+          "options": [
+            "Cách trình bày thông tin có giúp lựa chọn rõ hơn không",
+            "Ba mẫu luôn tốt hơn 18 mẫu",
+            "Số sản phẩm tối ưu cho mọi cửa hàng",
+            "Giảm danh mục chắc chắn tăng lợi nhuận"
+          ],
+          "correctIndex": 0,
+          "explanation": "Khi giữ danh mục và giá, thay đổi đang kiểm tra là cách trình bày. Muốn kết luận về số lựa chọn cần một phép thử khác phù hợp."
+        },
+        "en": {
+          "prompt": "Customers struggle to compare 18 products. A team adds a specification table but keeps assortment size and prices unchanged. What does this mainly test?",
+          "options": [
+            "Whether information presentation makes selection clearer",
+            "Whether three options are always better than 18",
+            "The optimal assortment size for every store",
+            "Whether cutting products guarantees higher profit"
+          ],
+          "correctIndex": 0,
+          "explanation": "With assortment and prices held constant, the test concerns presentation. A conclusion about the number of options needs a different, appropriate test."
+        }
+      }
+    },
+    {
+      "slug": "phan-hoi-danh-gia-online-do-luong",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "title": "Phản hồi đánh giá online: viết thế nào và đo hiệu quả ra sao?",
+      "quiz": {
+        "vi": {
+          "prompt": "Điểm sao tăng sau khi quán bắt đầu trả lời review. Kết luận nào thận trọng và phù hợp?",
+          "options": [
+            "Mẫu phản hồi chắc chắn gây ra toàn bộ mức tăng",
+            "Cần xem thay đổi dịch vụ, nhóm khách, lượng review và cách so sánh",
+            "Điểm tăng chứng minh doanh thu tăng cùng tỷ lệ",
+            "Chỉ cần trả lời nhanh, không cần giải quyết vấn đề"
+          ],
+          "correctIndex": 1,
+          "explanation": "So trước/sau chưa tách được các thay đổi đồng thời. Cần theo dõi việc xử lý nguyên nhân và điều kiện so sánh, không chỉ điểm sao."
+        },
+        "en": {
+          "prompt": "Star ratings rise after a cafe starts responding to reviews. Which conclusion is appropriate?",
+          "options": [
+            "The response template definitely caused the entire increase",
+            "Check service changes, customer mix, review volume, and comparison design",
+            "The rating increase proves sales rose by the same proportion",
+            "Fast replies are sufficient even if issues remain unresolved"
+          ],
+          "correctIndex": 1,
+          "explanation": "A before-and-after comparison does not isolate concurrent changes. Track issue resolution and comparison conditions as well as star ratings."
+        }
+      }
+    },
+    {
+      "slug": "chon-influencer-ngoai-so-nguoi-theo-doi",
+      "categorySlug": "social-video-marketing",
+      "title": "Chọn influencer: cần xem gì ngoài số người theo dõi?",
+      "quiz": {
+        "vi": {
+          "prompt": "Hai influencer có lượng follower và giá hợp tác khác nhau. Bước chọn nào phù hợp nhất với bài?",
+          "options": [
+            "Luôn chọn người nhiều follower hơn",
+            "Luôn chọn người báo giá thấp hơn",
+            "Mặc định creator nhỏ chân thực hơn",
+            "So mục tiêu, độ phù hợp, bằng chứng nội dung và phạm vi gói trước khi thử"
+          ],
+          "correctIndex": 3,
+          "explanation": "Follower và giá chưa đủ. Cần so bằng chứng phù hợp với mục tiêu, tổng chi và phạm vi hợp tác, rồi kiểm tra bằng một phép thử phù hợp."
+        },
+        "en": {
+          "prompt": "Two influencers differ in follower count and partnership price. Which selection approach fits the article?",
+          "options": [
+            "Always choose the larger following",
+            "Always choose the lower quote",
+            "Assume smaller creators are more authentic",
+            "Compare goals, fit, content evidence, and package scope before piloting"
+          ],
+          "correctIndex": 3,
+          "explanation": "Follower count and price are insufficient. Compare evidence against the goal, total cost, and partnership scope, then run an appropriate pilot."
+        }
+      }
+    },
+    {
+      "slug": "noi-dung-duoc-chia-se-cam-xuc-huu-ich",
+      "categorySlug": "social-video-marketing",
+      "title": "Nội dung được chia sẻ: cảm xúc và tính hữu ích nên kết hợp thế nào?",
+      "quiz": {
+        "vi": {
+          "prompt": "Một bài có nhiều lượt chia sẻ hơn. Điều gì còn cần biết trước khi gọi bài đó hiệu quả hơn?",
+          "options": [
+            "Chỉ cần số chia sẻ tuyệt đối",
+            "Bài càng gây sợ thì càng đúng mục tiêu",
+            "Mẫu số, mục tiêu, điều kiện phân phối và hành động tiếp theo",
+            "Không cần đọc phản hồi của người xem"
+          ],
+          "correctIndex": 2,
+          "explanation": "Số chia sẻ cần đặt trong quy mô tiếp cận, mục tiêu và bối cảnh. Hành động phù hợp và hiểu đúng nội dung cũng cần được kiểm tra."
+        },
+        "en": {
+          "prompt": "A post receives more shares. What else is needed before calling it more effective?",
+          "options": [
+            "Only the absolute share count",
+            "More fear always means better goal alignment",
+            "The denominator, goal, distribution conditions, and subsequent actions",
+            "Audience feedback does not need to be read"
+          ],
+          "correctIndex": 2,
+          "explanation": "Shares need context: audience reach, the campaign goal, and distribution. Check relevant subsequent actions and whether people understood the content."
+        }
+      }
+    },
+    {
+      "slug": "danh-gia-goi-y-ai-truoc-quyet-dinh-marketing",
+      "categorySlug": "ai-marketing",
+      "title": "Gợi ý AI nghe rất hợp lý: kiểm tra gì trước một quyết định Marketing?",
+      "quiz": {
+        "vi": {
+          "prompt": "AI giải thích dự báo rất thuyết phục. Cách nào đánh giá chất lượng dự báo tốt hơn?",
+          "options": [
+            "So với kết quả thật và phương án nền trên dữ liệu phù hợp",
+            "Chọn dự báo có đoạn giải thích dài nhất",
+            "Mặc định nhãn AI bảo đảm chính xác",
+            "Chỉ yêu cầu AI tự chấm điểm câu trả lời"
+          ],
+          "correctIndex": 0,
+          "explanation": "Độ chính xác cần được đối chiếu với kết quả thực tế và một phương án so sánh. Cách diễn đạt hoặc tự đánh giá không thay cho kiểm tra ngoài."
+        },
+        "en": {
+          "prompt": "AI gives a very convincing forecast explanation. Which approach better evaluates forecast quality?",
+          "options": [
+            "Compare it with actual outcomes and a baseline on appropriate data",
+            "Choose the forecast with the longest explanation",
+            "Assume an AI label guarantees accuracy",
+            "Only ask AI to score its own answer"
+          ],
+          "correctIndex": 0,
+          "explanation": "Accuracy should be checked against actual outcomes and a comparison baseline. Wording and self-assessment do not replace external verification."
+        }
+      }
+    },
+    {
+      "slug": "ai-ca-nhan-hoa-thong-diep-thu-nghiem",
+      "categorySlug": "ai-marketing",
+      "title": "AI cá nhân hóa thông điệp: nên thử gì trước khi tăng ngân sách?",
+      "quiz": {
+        "vi": {
+          "prompt": "Một thông điệp cá nhân hóa có CTR cao hơn nhưng ít đăng ký hợp lệ hơn bản chung. Nhóm nên làm gì?",
+          "options": [
+            "Tăng ngân sách ngay vì CTR cao hơn",
+            "Đọc chỉ số mục tiêu, độ bất định và điều kiện thử trước khi kết luận",
+            "Coi mọi lượt nhấp là một khách hàng mới",
+            "Bỏ qua đăng ký vì AI đã viết bản cá nhân hóa"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lượt nhấp và đăng ký là các kết quả khác nhau. Cần theo mục tiêu đã chọn, kiểm tra chất lượng dữ liệu và thiết kế thử, không chọn CTR chỉ vì số đẹp."
+        },
+        "en": {
+          "prompt": "A personalized message has higher CTR but fewer valid sign-ups than a generic message. What should the team do?",
+          "options": [
+            "Increase spend immediately because CTR is higher",
+            "Review the target outcome, uncertainty, and test conditions before concluding",
+            "Count every click as a new customer",
+            "Ignore sign-ups because AI wrote the tailored version"
+          ],
+          "correctIndex": 1,
+          "explanation": "Clicks and sign-ups are different outcomes. Use the preselected goal and check data quality and test design rather than favoring CTR because it looks better."
+        }
+      }
+    },
+    {
+      "slug": "ai-khach-hang-mo-phong-thu-bang-hoi",
+      "categorySlug": "ai-marketing",
+      "title": "Khách hàng mô phỏng bằng AI: dùng để thử bảng hỏi đến đâu?",
+      "quiz": {
+        "vi": {
+          "prompt": "AI tạo 100 phản hồi mô phỏng, trong đó 80 phản hồi nói muốn mua. Kết luận nào phù hợp?",
+          "options": [
+            "80% sinh viên trên thị trường chắc chắn sẽ mua",
+            "Tạo thêm phản hồi AI sẽ tự giải quyết tính đại diện",
+            "Có thể thay hoàn toàn khảo sát người thật",
+            "Đây là kết quả trong tập mô phỏng; chưa phải tỷ lệ nhu cầu thị trường"
+          ],
+          "correctIndex": 3,
+          "explanation": "80/100 mô tả đầu ra mô phỏng. Nó chưa cho biết mẫu đại diện cho ai hoặc hành vi của người thật; cần tách dữ liệu và kiểm tra thực tế."
+        },
+        "en": {
+          "prompt": "AI generates 100 simulated responses, and 80 express purchase interest. Which conclusion is appropriate?",
+          "options": [
+            "80% of students in the market will definitely buy",
+            "Generating more AI responses automatically solves representativeness",
+            "The simulation can completely replace human fieldwork",
+            "This describes the simulated set, not a market-demand estimate"
+          ],
+          "correctIndex": 3,
+          "explanation": "80 out of 100 describes simulated output. It does not establish who is represented or how real people behave; separate the data and validate with people."
+        }
+      }
+    },
+    {
+      "slug": "ai-sang-tao-tranh-y-tuong-giong-nhau",
+      "categorySlug": "ai-marketing",
+      "title": "Dùng AI sáng tạo: làm sao tránh cả nhóm có những ý tưởng giống nhau?",
+      "quiz": {
+        "vi": {
+          "prompt": "Sáu concept được viết trôi chảy nhưng đều dùng cùng một vấn đề và lợi ích chính. Nhóm nên làm gì?",
+          "options": [
+            "Rà độ đa dạng của cả bộ và phát triển thêm góc xuất phát khác",
+            "Chỉ đổi màu cho sáu concept",
+            "Chọn concept dài nhất vì có nhiều chữ",
+            "Kết luận AI đã tạo đủ sáu hướng khác nhau"
+          ],
+          "correctIndex": 0,
+          "explanation": "Chất lượng từng concept và độ đa dạng của cả tập là hai việc khác nhau. Đổi hình thức chưa chắc tạo ra hướng nội dung mới."
+        },
+        "en": {
+          "prompt": "Six fluent concepts share the same problem and main benefit. What should the team do?",
+          "options": [
+            "Review the set's diversity and develop different starting points",
+            "Only change the colors of the six concepts",
+            "Choose the longest concept because it has more words",
+            "Conclude that AI has produced six distinct directions"
+          ],
+          "correctIndex": 0,
+          "explanation": "Individual concept quality and diversity across the set are different criteria. A change in presentation may not create a new content direction."
+        }
+      }
+    },
+    {
+      "slug": "ai-marketing-giao-viec-cho-ai",
+      "categorySlug": "ai-marketing",
+      "title": "AI Marketing: nên giao việc nào cho AI, việc nào cần người quyết định?",
+      "quiz": {
+        "vi": {
+          "prompt": "Một nhóm muốn dùng AI để gắn nhãn phản hồi. Bước nào giúp kiểm tra đầu ra rõ nhất?",
+          "options": [
+            "Chỉ chọn công cụ trả lời nhanh nhất",
+            "Để AI tự đổi nhãn ở mỗi lượt",
+            "Định nghĩa nhãn, chuẩn bị mẫu đối chiếu và chỉ định người duyệt",
+            "Coi mọi bảng đủ cột là đã chính xác"
+          ],
+          "correctIndex": 2,
+          "explanation": "Cần định nghĩa đầu ra và mẫu đối chiếu, rồi có người kiểm tra. Tốc độ hoặc hình thức đầy đủ chưa chứng minh nhãn đúng."
+        },
+        "en": {
+          "prompt": "A team wants AI to label customer feedback. Which step makes the output most verifiable?",
+          "options": [
+            "Choose only the fastest tool",
+            "Let AI change the labels on every run",
+            "Define labels, prepare a reference sample, and assign a reviewer",
+            "Treat every complete-looking table as accurate"
+          ],
+          "correctIndex": 2,
+          "explanation": "Defined outputs, a reference sample, and a responsible reviewer make verification possible. Speed and a complete-looking table do not establish accuracy."
+        }
+      }
+    },
+    {
+      "slug": "giam-gia-20-phan-tram-ban-them-bao-nhieu-giu-loi-nhuan",
+      "categorySlug": "san-pham-gia-phan-phoi",
+      "title": "Giảm giá 20%: phải bán thêm bao nhiêu để giữ lợi nhuận?",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong ví dụ của bài: giá gốc 100.000 đồng, biến phí 60.000 đồng, bán 100 sản phẩm và định phí 1.000.000 đồng. Sau khi giảm giá 20%, cần bán bao nhiêu sản phẩm để giữ lợi nhuận gốc, nếu chi phí không đổi và chưa có chi phí quảng bá thêm?",
+          "options": [
+            "125 sản phẩm, vì giữ doanh thu gốc là đủ để giữ lợi nhuận.",
+            "200 sản phẩm, vì số dư đảm phí đơn vị giảm từ 40.000 xuống 20.000 đồng.",
+            "120 sản phẩm, vì mức giảm giá và mức tăng số lượng đều là 20%.",
+            "100 sản phẩm, vì biến phí trên mỗi sản phẩm không đổi."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lợi nhuận gốc là 3.000.000 đồng. Giá mới 80.000 đồng trừ biến phí 60.000 đồng còn 20.000 đồng đảm phí mỗi sản phẩm. Cần (1.000.000 + 3.000.000) / 20.000 = 200 sản phẩm, khi định phí không đổi và chưa cộng chi phí quảng bá.",
+          "diagnosticTag": "nham-doanh-thu-voi-loi-nhuan"
+        },
+        "en": {
+          "prompt": "In the article example, the original price is VND 100,000, variable cost is VND 60,000, baseline sales are 100 units, and fixed costs are VND 1,000,000. After a 20% price cut, how many units must be sold to preserve the original profit, with costs unchanged and no additional campaign spending?",
+          "options": [
+            "125 units, because maintaining original revenue is enough to preserve profit.",
+            "200 units, because unit contribution margin falls from VND 40,000 to VND 20,000.",
+            "120 units, because the price cut and the volume increase are both 20%.",
+            "100 units, because variable cost per unit is unchanged."
+          ],
+          "correctIndex": 1,
+          "explanation": "Original profit is VND 3,000,000. The new price of VND 80,000 minus variable cost of VND 60,000 leaves VND 20,000 contribution per unit. Required volume is (1,000,000 + 3,000,000) / 20,000 = 200 units, with fixed costs unchanged and no additional campaign costs.",
+          "diagnosticTag": "nham-doanh-thu-voi-loi-nhuan"
+        }
+      }
+    },
+    {
+      "slug": "phong-van-khach-hang-5-cau-hoi-tim-insight",
+      "categorySlug": "nghien-cuu-thi-truong",
+      "title": "Phỏng vấn khách hàng: 5 câu hỏi để tìm insight có căn cứ",
+      "quiz": {
+        "vi": {
+          "prompt": "Sau một cuộc phỏng vấn, P01 kể rằng đã mất thời gian tìm ảnh chụp bài trong nhóm chat. Nhóm nên ghi nhận và xử lý thông tin này thế nào?",
+          "options": [
+            "Kết luận mọi sinh viên đều cần mua sổ có mục lục và đổi toàn bộ thiết kế ngay.",
+            "Ghi đây là bằng chứng chắc chắn rằng khách sẵn sàng mua sản phẩm của nhóm.",
+            "Tách lời kể khỏi suy luận về nhu cầu tìm lại thông tin, rồi xác định điều cần kiểm tra thêm.",
+            "Bỏ qua lời kể vì chỉ dữ liệu khảo sát định lượng mới có giá trị cho Marketing."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lời kể của P01 là dữ liệu trong một bối cảnh cụ thể. Nhu cầu tiện truy xuất là suy luận cần kiểm tra qua những trải nghiệm hoặc trường hợp khác; chưa thể suy rộng thành nhu cầu của mọi sinh viên hay quyết định mua hàng.",
+          "diagnosticTag": "nham-du-lieu-voi-suy-luan"
+        }
+      }
+    },
+    {
+      "slug": "search-console-hien-thi-tang-luot-nhap-giam",
+      "categorySlug": "do-luong-marketing",
+      "title": "Lượt hiển thị tăng nhưng lượt nhấp giảm: đọc Search Console thế nào?",
+      "quiz": {
+        "vi": {
+          "prompt": "Khi Search Console ghi nhận lượt hiển thị tăng nhưng lượt nhấp và CTR tổng thể giảm, bạn nên làm gì trước khi quyết định sửa nội dung?",
+          "options": [
+            "Viết lại ngay tiêu đề của tất cả các trang vì CTR giảm chứng tỏ nội dung kém hấp dẫn.",
+            "Tách dữ liệu theo trang, nhóm truy vấn và thiết bị trên cùng phạm vi so sánh để tìm nguyên nhân.",
+            "Kết luận website đang mất thứ hạng trên toàn bộ thị trường và tăng tần suất đăng bài mới.",
+            "Bỏ qua biến động của lượt nhấp vì lượt hiển thị tăng luôn đồng nghĩa với hiệu quả chuyển đổi cao."
+          ],
+          "correctIndex": 1,
+          "explanation": "Tỷ lệ CTR tổng hợp có thể che khuất sự biến động rất khác nhau giữa các nhóm truy vấn như tìm thương hiệu và tìm kiến thức chung. Do đó, cần đối chiếu cùng khung thời gian rồi tách theo trang, truy vấn và thiết bị trước khi chỉnh sửa tiêu đề hay nội dung.",
+          "diagnosticTag": "sai-lech-do-luong"
+        }
+      }
+    },
+    {
+      "slug": "khoang-cach-hien-thi-quang-cao",
+      "categorySlug": "quang-cao-b2b-tang-truong",
+      "title": "Nên cho khách thấy cùng một quảng cáo ba lần trong một ngày hay rải đều?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, khi thử nghiệm việc hiển thị quảng cáo dồn sát hay rải đều (với cùng số lượt dự kiến), cách thiết lập và đọc kết quả nào là đúng?",
+          "options": [
+            "Loại bỏ những người không nhận đủ số lượt hiển thị thiết kế khỏi nhóm thử nghiệm trước khi tính tỷ lệ đăng ký.",
+            "Đo trên cùng một khoảng thời gian chung, đọc kết quả theo phân nhóm ban đầu và dùng nhật ký thực tế để giải thích sai lệch triển khai.",
+            "Áp dụng ngay lịch rải đều cho mọi chiến dịch mà không cần thử nghiệm lại vì nghiên cứu đã chứng minh cách này luôn tốt hơn.",
+            "Dừng đo lường ở từng nhóm ngay thời điểm nhóm đó vừa chạm mốc số lượt hiển thị dự kiến ban đầu."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết hướng dẫn giữ ổn định số lượt dự kiến và chọn một khoảng thời gian chung để đo đăng ký cho hai lịch phân phối. Khi đánh giá, cần đọc tỷ lệ trên toàn bộ phân nhóm ban đầu và đối chiếu nhật ký thực nhận để giải thích việc triển khai.",
+          "diagnosticTag": "sai-lech-do-luong"
+        }
+      }
+    },
+    {
+      "slug": "ai-huan-luyen-nhan-vien-ban-hang",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "title": "AI huấn luyện đội bán hàng. Một cuộc gọi nên góp ý mấy điểm?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, cách hiệu quả nhất để dùng AI góp ý cho nhân viên bán hàng sau mỗi cuộc gọi là gì?",
+          "options": [
+            "Gửi toàn bộ danh sách lỗi mà AI phân tích được để nhân viên tự chọn điểm cải thiện.",
+            "Chọn một hành vi cụ thể để luyện mỗi lượt, nhờ AI trích ví dụ và quản lý xác nhận lại.",
+            "Để AI tự động gửi nhận xét trực tiếp cho nhân viên nhằm loại bỏ cảm tính của quản lý.",
+            "Tổng hợp ba lỗi lớn nhất về ngắt lời, đặt câu hỏi và độ dài để nhân viên sửa cùng lúc."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết khuyến nghị chỉ chọn một hành vi quan sát được để luyện mỗi lượt nhằm tránh gây quá tải cho người học. Đồng thời, việc kết hợp AI tìm mốc thời gian với quản lý nghe lại đoạn gốc để xác nhận giúp nâng cao hiệu quả huấn luyện.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "ai-doc-tu-khoa-gia-thau",
+      "categorySlug": "quang-cao-b2b-tang-truong",
+      "title": "AI đọc báo cáo quảng cáo tìm kiếm. Từ khóa nhiều nhấp có đáng tăng giá thầu?",
+      "quiz": {
+        "vi": {
+          "prompt": "Trước khi tăng giá thầu cho từ khóa mang lại nhiều lượt nhấp nhất trên quảng cáo tìm kiếm, bước xử lý cốt lõi nào cần thực hiện theo bài viết?",
+          "options": [
+            "Tăng giá thầu ngay cho từ khóa nhiều nhấp nhất vì lượt nhấp cao đồng nghĩa với hiệu quả chuyển đổi tốt nhất.",
+            "Chỉ đối chiếu thứ hạng hiển thị và tỷ lệ nhấp (CTR) của các từ khóa rộng để quyết định phân bổ ngân sách.",
+            "Dùng AI nhóm truy vấn theo nhu cầu, rà soát mẫu phân loại sai và so sánh chi phí trên mỗi đăng ký hợp lệ.",
+            "Để AI tự động loại bỏ toàn bộ từ khóa rộng và dồn ngân sách ngay lập tức cho bất kỳ nhóm truy vấn hẹp nào."
+          ],
+          "correctIndex": 2,
+          "explanation": "Bài viết khuyên không nên tăng giá thầu chỉ dựa vào lượt nhấp, mà cần dùng AI phân nhóm truy vấn theo ý định, rà mẫu để lọc các truy vấn xếp nhầm rồi tính chi phí trên mỗi đăng ký hợp lệ. Cách làm này giúp đánh giá đúng hiệu quả từng nhóm trước khi điều chỉnh giá thầu.",
+          "diagnosticTag": "toi-uu-kenh-ngan-sach"
+        }
+      }
+    },
+    {
+      "slug": "ai-doc-anh-ke-hang",
+      "categorySlug": "san-pham-gia-phan-phoi",
+      "title": "AI đọc ảnh kệ hàng có giúp quyết định đổi vị trí sản phẩm?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, cách sử dụng AI đọc ảnh kệ hàng để quyết định đổi vị trí sản phẩm là gì?",
+          "options": [
+            "Để AI tự dự đoán vị trí bán chạy nhất từ ảnh chụp và áp dụng ngay cho toàn bộ cửa hàng.",
+            "Dùng AI ghi nhận hiện trạng kệ, thử đổi một yếu tố và đo phản ứng thực tế của người mua.",
+            "Thay đổi đồng thời vị trí tầng kệ, giá bán và khuyến mãi rồi so sánh lượng hàng bán ra.",
+            "Dùng AI đánh giá mức độ chú ý trên kệ vì sự chú ý cao luôn đồng nghĩa với quyết định mua."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nêu rõ AI chỉ đóng vai trò ghi nhận hiện trạng kệ, còn quyết định giữ bố trí mới cần thử nghiệm đổi một yếu tố (giữ nguyên giá và số mặt) rồi đo phản ứng mua hàng thực tế. Bên cạnh đó, thu hút sự chú ý trên kệ khác với quyết định mua.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "ai-goi-y-cho-nhan-vien-ho-tro",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "title": "AI gợi ý câu trả lời cho nhân viên chăm sóc khách hàng. Nên đo gì?",
+      "quiz": {
+        "vi": {
+          "prompt": "Khi đánh giá hiệu quả của trợ lý AI gợi ý câu trả lời cho nhân viên chăm sóc khách hàng, doanh nghiệp nên đo lường như thế nào?",
+          "options": [
+            "Ưu tiên đo số yêu cầu giải quyết mỗi giờ và thời gian phản hồi trung bình để đánh giá tốc độ cải thiện từ AI.",
+            "Đo số yêu cầu mỗi giờ cùng chất lượng xử lý, tỷ lệ khách liên hệ lại, lỗi chính sách và tách theo kinh nghiệm nhân viên.",
+            "Chỉ theo dõi tỷ lệ khách hàng hài lòng chung của toàn bộ phận mà không cần phân nhóm theo thâm niên nhân viên.",
+            "Đo tần suất nhân viên bấm chọn gợi ý từ AI và số lượng tài liệu nội bộ được AI truy xuất trong mỗi ca trực."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh cần đo song song tốc độ và chất lượng (lỗi chính sách, tỷ lệ khách liên hệ lại) vì AI có thể trích nhầm quy định cũ. Đồng thời, tác động của AI khác biệt rõ rệt giữa người mới và người giàu kinh nghiệm nên kết quả cần được tách riêng theo nhóm.",
+          "diagnosticTag": "sai-lech-do-luong"
+        }
+      }
+    },
+    {
+      "slug": "du-lieu-theo-doi-quang-cao",
+      "categorySlug": "do-luong-marketing",
+      "title": "Khi dữ liệu theo dõi giảm, AI tối ưu quảng cáo dựa vào đâu?",
+      "quiz": {
+        "vi": {
+          "prompt": "Khi số đơn hàng ghi nhận trên nền tảng quảng cáo giảm sau thay đổi về đo lường, cách xử lý cốt lõi nhất trước khi điều chỉnh ngân sách là gì?",
+          "options": [
+            "Giảm ngay ngân sách chiến dịch vì chi phí thu hút khách hàng chắc chắn đã tăng cao",
+            "Đối chiếu dữ liệu nền tảng, hệ thống bán hàng và phép đo độc lập để phân biệt mất tín hiệu với giảm đơn thật",
+            "Coi các ngày thiếu dữ liệu là 0 đơn hàng và chuyển mục tiêu chiến dịch sang tối ưu lượt hiển thị",
+            "Chỉ dựa vào báo cáo của nền tảng quảng cáo vì AI đã tự động bù trừ hoàn toàn phần dữ liệu bị thiếu"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh cần đối chiếu tín hiệu nền tảng với dữ liệu bán hàng thực tế và phép đo độc lập để xác định thay đổi nằm ở khâu ghi nhận, phân phối quảng cáo hay đơn thật trước khi đổi mục tiêu hoặc ngân sách.",
+          "diagnosticTag": "sai-lech-do-luong"
+        }
+      }
+    },
+    {
+      "slug": "ai-doc-don-hang-tang-them",
+      "categorySlug": "do-luong-marketing",
+      "title": "AI đọc báo cáo quảng cáo. Làm sao biết quảng cáo tạo thêm đơn hàng?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, phương pháp cốt lõi nào giúp ước tính chính xác số đơn hàng thực sự tăng thêm do quảng cáo tạo ra?",
+          "options": [
+            "Dựa vào số đơn ghi công trên báo cáo nền tảng rồi nhờ AI tự động trừ đi các khách hàng đã có ý định mua trước.",
+            "Dùng nhóm đối chứng phân ngẫu nhiên, tính chênh lệch theo nhóm được phân ban đầu và nhờ AI kiểm tra phép tính.",
+            "Áp dụng các mô hình dữ liệu quan sát với nhiều biến hành vi, nhân khẩu học để thay thế cho thử nghiệm ngẫu nhiên.",
+            "Chỉ đếm đơn hàng của những người chắc chắn đã nhìn thấy mẫu quảng cáo trong nhóm thử nghiệm để tính tỷ lệ chuyển đổi."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết chỉ ra rằng số liệu ghi công hay mô hình quan sát thường khác với kết quả thực tế. Để đo lường đơn tăng thêm, cần chia nhóm đối chứng ngẫu nhiên, đếm toàn bộ đơn theo nhóm phân ban đầu và nhờ AI kiểm tra phép tính theo đúng thiết kế thử nghiệm.",
+          "diagnosticTag": "sai-lech-do-luong"
+        }
+      }
+    },
+    {
+      "slug": "ai-va-muc-san-long-chi-tra",
+      "categorySlug": "san-pham-gia-phan-phoi",
+      "title": "Có thể hỏi AI xem khách sẵn lòng trả bao nhiêu không?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, đâu là cách sử dụng AI hợp lý nhất khi định giá sản phẩm?",
+          "options": [
+            "Yêu cầu AI đóng vai khách hàng thật chi tiết để lấy mức giá trung bình làm giá bán chính thức.",
+            "Dùng AI gợi ý các mức giá và tình huống cần thử nghiệm, sau đó đo dữ liệu mua thật để chốt giá.",
+            "Dùng đường cầu và hàm ý lợi nhuận do AI tạo ra để dự báo chính xác tỷ lệ mua mà không cần thử nghiệm.",
+            "Hỏi AI nhiều lần để lấy giá trị trung bình cộng thay cho việc kiểm tra thực tế trên các nhóm khách hàng."
+          ],
+          "correctIndex": 1,
+          "explanation": "Giá trị trung bình do AI gợi ý có thể trông hợp lý nhưng phân phối mức sẵn lòng trả, đường cầu và hàm ý lợi nhuận vẫn có thể khác với thực tế. Vì vậy, người bán chỉ nên dùng AI để tạo phương án thử nghiệm và phải dựa vào dữ liệu mua thật của khách hàng để đánh giá nhu cầu và chốt giá.",
+          "diagnosticTag": "ao-giac-ai-prompt"
+        }
+      }
+    },
+    {
+      "slug": "brief-tao-anh-quang-cao-ai",
+      "categorySlug": "ai-marketing",
+      "title": "Brief tạo ảnh quảng cáo nên mô tả ảnh đẹp hay mục tiêu chiến dịch?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, để viết brief tạo ảnh quảng cáo bằng AI hiệu quả, marketer cần bắt đầu từ yếu tố cốt lõi nào thay vì chỉ yêu cầu 'ảnh đẹp'?",
+          "options": [
+            "Mô tả bối cảnh nghệ thuật thật ấn tượng để gây choáng ngợp thị giác ngay lập tức",
+            "Liên tục thay đổi từ khóa phong cách trong câu lệnh cho đến khi có ảnh bắt mắt",
+            "Xác định rõ người xem, thông điệp họ cần hiểu và chỉ số đo lường mục tiêu chiến dịch",
+            "Thay đổi đồng thời cả tiêu đề và trang đích để thích nghi với mọi ảnh AI tạo ra"
+          ],
+          "correctIndex": 2,
+          "explanation": "Bài viết nhấn mạnh brief cần xuất phát từ đối tượng người xem, điều họ cần hiểu về sản phẩm (như tỷ lệ thật, công dụng) và kết quả cần đo. Tiêu chí này cũng được dùng để kiểm chứng và chọn lọc ảnh trước khi đưa vào thử nghiệm.",
+          "diagnosticTag": "ao-giac-ai-prompt"
+        }
+      }
+    },
+    {
+      "slug": "tro-ly-ai-trong-livestream",
+      "categorySlug": "social-video-marketing",
+      "title": "Trợ lý AI trong livestream nên trả lời câu hỏi nào?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, nguyên tắc cốt lõi khi phân công xử lý câu hỏi cho trợ lý AI trong livestream bán hàng là gì?",
+          "options": [
+            "Để AI trả lời toàn bộ câu hỏi trong khung chat, bao gồm cả tư vấn chọn cỡ theo vóc dáng riêng của từng khách.",
+            "Giao cho AI các câu có dữ liệu đã duyệt (số đo, tồn kho, đổi trả) và chuyển câu cần tư vấn hoặc ngoại lệ cho người phụ trách.",
+            "Chỉ dùng AI để chào hỏi và ghim bình luận, còn mọi thông tin về số đo và tồn kho đều phải chuyển cho người dẫn trả lời.",
+            "Để AI tự suy luận giải pháp cho các tình huống ngoại lệ như hết màu hoặc đổi mẫu giữa phiên để tránh làm gián đoạn người dẫn."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nêu rõ trợ lý AI chỉ nên xử lý các câu hỏi có dữ liệu đã duyệt như số đo, tồn kho và chính sách đổi trả. Những câu cần tư vấn theo bối cảnh cụ thể hoặc trường hợp ngoại lệ phải được chuyển cho người phụ trách giải đáp.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "goi-y-san-pham-theo-thiet-bi",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "title": "Gợi ý sản phẩm trên điện thoại và máy tính nên giống nhau không?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, nhóm thương mại điện tử nên quyết định cách hiển thị gợi ý sản phẩm trên điện thoại và máy tính như thế nào?",
+          "options": [
+            "Áp dụng cùng một bố cục, số lượng thẻ và vị trí hiển thị trên cả hai thiết bị để đảm bảo trải nghiệm đồng nhất.",
+            "Kiểm tra và thử nghiệm riêng trên từng thiết bị để chọn số lượng, vị trí và cách trình bày theo hành vi quan sát được.",
+            "Ưu tiên đầu tư gợi ý trên máy tính và hạn chế trên điện thoại vì hệ thống gợi ý kém hiệu quả hơn ở nhóm di động.",
+            "Áp dụng cố định số lượng thẻ gợi ý chuẩn cho điện thoại theo kết quả nghiên cứu của Lee và cộng sự (2020)."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh cần kiểm tra và thử nghiệm A/B riêng trên từng thiết bị để quyết định số lượng, vị trí và cách trình bày dựa trên dữ liệu hành vi thực tế. Nghiên cứu của Lee và cộng sự (2020) cho thấy hiệu ứng gợi ý lớn hơn trên di động nhưng không xác định sẵn số thẻ cần hiển thị.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "ai-ho-tro-thiet-ke-san-pham",
+      "categorySlug": "san-pham-gia-phan-phoi",
+      "title": "AI có thể giúp chọn phương án thiết kế sản phẩm ra sao?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, cách kết hợp AI hiệu quả nhất để hỗ trợ chọn phương án thiết kế sản phẩm là gì?",
+          "options": [
+            "Giao toàn quyền cho AI dự đoán điểm thẩm mỹ và tự động chốt mẫu thiết kế cuối cùng để sản xuất.",
+            "Đặt tiêu chí rõ ràng, dùng AI tạo và sàng lọc biến thể, xác nhận kỹ thuật rồi mới cho người dùng thử.",
+            "In mẫu thực tế toàn bộ các phương án thô và chỉ giữ lại mẫu được người dùng chấm điểm thẩm mỹ cao nhất.",
+            "Dùng AI để kiểm định tính an toàn và công năng sử dụng thay thế hoàn toàn các phép thử vật lý."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh quy trình đặt tiêu chí ràng buộc trước khi dùng AI tạo biến thể và sàng lọc, sau đó người thiết kế kiểm tra kỹ thuật và đưa các mẫu còn lại cho người dùng thử nghiệm thực tế.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "cong-bo-danh-tinh-chatbot",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "title": "Khách nên biết đang nói chuyện với chatbot từ lúc nào?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, doanh nghiệp nên thiết kế lời chào cho chatbot hỗ trợ khách hàng như thế nào?",
+          "options": [
+            "Dùng tên giống nhân viên thật và chỉ tiết lộ là chatbot sau vài lượt trao đổi",
+            "Báo ngay đây là trợ lý tự động, nêu rõ khả năng xử lý và cách chuyển gặp nhân viên",
+            "Tránh nhắc đến danh tính chatbot để không làm giảm tỷ lệ mua hàng của khách",
+            "Để bot tự động xử lý hết các bước rồi mới hiển thị nút gặp nhân viên ở bước cuối"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh cần cho khách biết ngay trong lời chào rằng đây là trợ lý tự động, đồng thời nói rõ việc bot xử lý được và cách chuyển sang nhân viên hỗ trợ khi cần.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "thu-nghiem-influencer-ao",
+      "categorySlug": "social-video-marketing",
+      "title": "Khi nào nên thử nhân vật ảo trong chiến dịch influencer?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, khi nào nên thử nghiệm nhân vật ảo trong chiến dịch influencer và cần đánh giá hiệu quả như thế nào?",
+          "options": [
+            "Khi muốn tạo cảm giác đồng điệu cá nhân cao nhất với người xem, vì nhân vật ảo luôn tạo ý định làm theo vượt trội hơn người thật.",
+            "Khi chiến dịch cần trình bày rõ công năng sản phẩm, đồng thời đo độ hữu ích, mức độ hiểu tính năng và cảm nhận tin cậy từ người xem mục tiêu.",
+            "Khi muốn thay đổi toàn bộ thông tin sản phẩm và kịch bản dài hơn để nhân vật ảo tự do thể hiện sự thú vị của video.",
+            "Khi ưu tiên tối đa lượt xem tự nhiên trên mạng xã hội và không cần giới thiệu rõ đó là nhân vật ảo với người xem."
+          ],
+          "correctIndex": 1,
+          "explanation": "Nghiên cứu trong bài cho thấy nhân vật ảo được đánh giá hữu ích hơn với sản phẩm thiên về công năng, trong khi người thật tạo cảm giác tương đồng tốt hơn và không có khác biệt tổng thể về ý định làm theo. Do đó, thương hiệu nên thử nhân vật ảo khi cần minh họa rõ tính năng, giữ nguyên thông tin cốt lõi và đo lường độ hữu ích, sự tin cậy cũng như mức độ hiểu sản phẩm.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "ai-va-giong-thuong-hieu",
+      "categorySlug": "seo-content-marketing",
+      "title": "Khi AI viết bài mạng xã hội, thương hiệu dễ mất chất ở đâu?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, thương hiệu cần sử dụng AI như thế nào khi viết bài mạng xã hội để tránh đánh mất tính chân thực?",
+          "options": [
+            "Giao toàn bộ khâu viết lách cho AI với các câu khẩu hiệu hoa mỹ để đảm bảo văn phong mượt mà.",
+            "Chỉ dựa vào lượt tương tác sau khi đăng để đánh giá xem bài viết của AI có giữ được chất riêng hay không.",
+            "Cung cấp trải nghiệm thật và chi tiết có thể kiểm chứng từ sản phẩm, rồi dùng AI hỗ trợ bố cục hoặc biên tập câu chữ.",
+            "Lược bỏ các giải thích chi tiết từ người làm sản phẩm để nội dung ngắn gọn và dễ tiếp cận số đông hơn."
+          ],
+          "correctIndex": 2,
+          "explanation": "Bài viết và nghiên cứu của Brüns và Meißner (2024) chỉ ra rằng nội dung hoàn toàn do AI tạo dễ làm giảm cảm nhận về tính chân thực, còn phản ứng tiêu cực sẽ giảm khi AI chỉ hỗ trợ con người. Vì vậy, người viết cần giữ lại câu chuyện và chi tiết thật có thể xác nhận rồi mới dùng AI hỗ trợ biên tập.",
+          "diagnosticTag": "ao-giac-ai-prompt"
+        }
+      }
+    },
+    {
+      "slug": "ai-doc-dinh-vi-thuong-hieu",
+      "categorySlug": "thuong-hieu-hanh-vi-khach-hang",
+      "title": "Khách hàng nhớ thương hiệu vì điều gì?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, bước cốt lõi để xác định đúng những liên tưởng giúp phân biệt thương hiệu với đối thủ từ đánh giá khách hàng là gì?",
+          "options": [
+            "Dựa vào nhận định của chủ thương hiệu về thế mạnh sản phẩm rồi tìm các bình luận xác nhận điều đó",
+            "Phân tích ngôn ngữ đánh giá của các thương hiệu cùng nhóm, sau đó kiểm chứng các liên tưởng nổi bật bằng câu gốc",
+            "Dùng AI đếm tổng số lần xuất hiện của từng từ khóa nổi bật để xếp hạng trực tiếp giữa các thương hiệu",
+            "Chỉ thu thập các đánh giá 5 sao của riêng thương hiệu mình để rút ra đặc điểm được nhắc đến nhiều nhất"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh cần so sánh ngôn ngữ khách hàng trên nhiều thương hiệu cùng nhóm và mở lại câu gốc để kiểm tra đúng chiều đánh giá (ví dụ phân biệt khen yên tĩnh hay than mất sự yên tĩnh), tránh chỉ tin cảm tính chủ quán hoặc đếm từ khóa thô.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "ai-viet-tieu-de-email-ca-nhan-hoa",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "title": "AI viết tiêu đề email cá nhân hóa. Nên thử biến thể nào?",
+      "quiz": {
+        "vi": {
+          "prompt": "Khi dùng AI viết biến thể tiêu đề email để thử nghiệm cho chiến dịch mời học thử, nguyên tắc cốt lõi nào cần tuân thủ?",
+          "options": [
+            "Tạo hai tiêu đề khác nhau cả về tên riêng lẫn ưu đãi để dễ thấy sự chênh lệch kết quả.",
+            "Thay đổi một yếu tố ở tiêu đề, cố định nội dung và dùng tỷ lệ mở email để chọn bản thắng.",
+            "Chỉ thay đổi một yếu tố cần kiểm tra, giữ nguyên phần còn lại và đo bằng tỷ lệ đăng ký mục tiêu.",
+            "Gửi tiêu đề có tên riêng do AI tạo cho toàn bộ danh sách mà không cần chia nhóm ngẫu nhiên."
+          ],
+          "correctIndex": 2,
+          "explanation": "Bài viết nhấn mạnh cần cô lập duy nhất một yếu tố thay đổi để biết nguyên nhân thực sự tạo ra khác biệt, đồng thời cố định các phần còn lại và đánh giá dựa trên hành động mục tiêu của chiến dịch (tỷ lệ đăng ký) thay vì chỉ nhìn lượt mở.",
+          "diagnosticTag": "sai-lech-do-luong"
+        }
+      }
+    },
+    {
+      "slug": "ai-tao-chan-dung-khach-hang",
+      "categorySlug": "nghien-cuu-thi-truong",
+      "title": "Tạo chân dung khách hàng bằng AI từ dữ liệu phỏng vấn",
+      "quiz": {
+        "vi": {
+          "prompt": "Khi dùng AI tổng hợp chân dung khách hàng từ dữ liệu phỏng vấn, nguyên tắc cốt lõi nhất để đảm bảo độ tin cậy là gì?",
+          "options": [
+            "Giữ lại mọi chi tiết hành vi do AI tự suy diễn thêm để chân dung khách hàng trở nên sinh động và đầy đủ hơn.",
+            "Chỉ giữ những mục tiêu, trở ngại và hành vi có thể đối chiếu, truy ngược được về mã trích đoạn của người tham gia.",
+            "Sử dụng ngay chân dung AI tạo ra từ mẫu phỏng vấn nhỏ để ước lượng chính xác quy mô của từng phân khúc.",
+            "Giữ nguyên thông tin định danh cá nhân trong bản ghi khi đưa vào AI để tăng độ chính xác khi phân nhóm."
+          ],
+          "correctIndex": 1,
+          "explanation": "AI có thể tự bịa ra chi tiết không có trong ghi chép (như thói quen lướt TikTok sau 22 giờ). Do đó, nhóm nghiên cứu phải kiểm tra lại bản ghi và chỉ giữ những đặc điểm có bằng chứng truy ngược được về lời người tham gia.",
+          "diagnosticTag": "ao-giac-ai-prompt"
+        }
+      }
+    },
+    {
+      "slug": "ai-doc-binh-luan-mia-mai",
+      "categorySlug": "nghien-cuu-thi-truong",
+      "title": "AI đọc được lời khen mỉa mai trong bình luận không?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, cách xử lý phù hợp nhất khi dùng AI phân loại bình luận ngắn, mỉa mai hoặc thiếu ngữ cảnh là gì?",
+          "options": [
+            "Để AI tự động gán nhãn khen hoặc chê dựa trên câu gốc mà không cần đưa thêm ngữ cảnh hội thoại.",
+            "Dùng AI phân loại lượt đầu kèm ngữ cảnh, cho phép giữ nhãn \"chưa rõ\" để nhân sự đọc lại trước khi báo cáo.",
+            "Loại bỏ toàn bộ các bình luận ngắn một câu khỏi dữ liệu đánh giá để tránh làm sai lệch kết quả.",
+            "Đưa thẳng kết quả gán nhãn của mô hình ngôn ngữ lớn vào báo cáo sau khi đã ẩn thông tin cá nhân."
+          ],
+          "correctIndex": 1,
+          "explanation": "AI dễ nhận diện nhầm các câu ngắn, mỉa mai hoặc thiếu ngữ cảnh trên mạng xã hội. Vì vậy, cần dùng AI phân loại bước đầu kèm ngữ cảnh, cho phép nhãn \"chưa rõ\" và để người phụ trách kiểm tra lại hội thoại trước khi báo cáo.",
+          "diagnosticTag": "sai-lech-do-luong"
+        }
+      }
+    },
+    {
+      "slug": "ai-viet-mo-ta-san-pham",
+      "categorySlug": "seo-content-marketing",
+      "title": "AI viết mô tả sản phẩm cho hai nhóm khách như thế nào?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, đâu là cách làm đúng khi dùng AI để cá nhân hóa mô tả cho một sản phẩm phục vụ hai nhóm khách hàng khác nhau?",
+          "options": [
+            "Để AI tự suy luận và viết thêm các lợi ích chưa được kiểm chứng nhằm thu hút từng nhóm khách.",
+            "Dùng một bảng thông số đã duyệt để AI thay đổi thứ tự trình bày theo nhu cầu từng nhóm, không thêm dữ kiện ngoài bảng.",
+            "Giữ nguyên một đoạn mô tả dài duy nhất và chỉ nhờ AI thay đổi giá bán, ưu đãi cho từng nhóm.",
+            "Chỉ cần kiểm tra xem các đoạn mô tả do AI viết có khác nhau rõ rệt hay không, không cần đo hành vi trên trang."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh việc dựa vào một bảng thông số đã duyệt để AI ưu tiên trình bày thông tin theo đúng nhu cầu từng nhóm khách và dẫn mã dữ kiện, tuyệt đối không bịa thêm công dụng ngoài thông tin có sẵn.",
+          "diagnosticTag": "ao-giac-ai-prompt"
+        }
+      }
+    },
+    {
+      "slug": "bien-tap-bai-blog-ai",
+      "categorySlug": "seo-content-marketing",
+      "title": "Bài blog do AI hỗ trợ cần được biên tập ở đâu?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, khi biên tập bài blog SEO do AI hỗ trợ, biên tập viên cần tập trung kiểm tra điều cốt lõi nào?",
+          "options": [
+            "Độ trôi chảy tự nhiên của văn phong AI và việc lặp lại từ khóa chính đều đặn ở mọi tiêu đề phụ.",
+            "Câu trả lời đúng nhu cầu tìm kiếm, mọi tuyên bố đều có căn cứ xác thực và người đọc tự áp dụng được hướng dẫn.",
+            "Loại bỏ các bảng thông số kỹ thuật chi tiết để chuyển thành lời khuyên khái quát giúp tăng tốc độ đọc.",
+            "Chỉ cần rà soát lỗi chính tả và gắn liên kết nội bộ vì nội dung AI mặc định xếp hạng cao hơn người viết."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nêu rõ biên tập viên phải xác minh câu trả lời khớp với nhu cầu tìm kiếm, đối chiếu từng tuyên bố hay số liệu với tài liệu gốc để tránh thông tin sai lệch từ AI, đồng thời đảm bảo hướng dẫn đủ thực tế để người đọc tự làm lại.",
+          "diagnosticTag": "ao-giac-ai-prompt"
+        }
+      }
+    },
+    {
+      "slug": "ai-khai-thac-nhu-cau-tu-danh-gia",
+      "categorySlug": "nghien-cuu-thi-truong",
+      "title": "Từ 200 đánh giá đến một nhu cầu sản phẩm",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, cách làm nào đúng nhất khi dùng AI để tìm nhu cầu sản phẩm từ 200 đánh giá khách hàng?",
+          "options": [
+            "Nhờ AI thống kê các từ khen phổ biến như \"đẹp\" và xem đó là tiêu chí thiết kế chính.",
+            "Dùng AI lọc câu trùng và gom nhóm, rồi tự đọc lại câu gốc kèm bối cảnh để xác định vấn đề cụ thể.",
+            "Để AI tự tóm tắt và chốt phương án thiết kế cuối cùng mà không cần đối chiếu lại đánh giá gốc.",
+            "Chỉ phân tích các cụm phàn nàn có tần suất cao nhất và bỏ qua hoàn toàn các cụm nhỏ ít gặp."
+          ],
+          "correctIndex": 1,
+          "explanation": "AI giúp lọc câu lặp và gom cụm vấn đề để giảm chi phí đọc, nhưng người phân tích vẫn phải quay lại câu nguyên văn và bối cảnh để diễn giải đúng nhu cầu của khách. Đồng thời, tần suất chỉ phản ánh tập đánh giá hiện có nên vẫn cần kiểm tra cả cụm nhỏ thay vì phụ thuộc hoàn toàn vào AI.",
+          "diagnosticTag": "ao-giac-ai-prompt"
+        }
+      }
+    },
+    {
+      "slug": "chatbot-ai-cham-soc-khach-hang",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "title": "Chatbot AI chăm sóc khách hàng nên trả lời thế nào để khách thấy được hỗ trợ?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, để khách hàng cảm thấy thực sự được hỗ trợ khi hỏi về một tình huống cụ thể, chatbot AI nên phản hồi như thế nào?",
+          "options": [
+            "Trả lời ngay lập tức bằng chính sách chung của cửa hàng để đảm bảo tốc độ phản hồi nhanh nhất",
+            "Ghi nhận thông tin khách đã nêu, hỏi thêm chi tiết còn thiếu và đưa ra bước tiếp theo rõ ràng",
+            "Chủ động cam kết giao đúng hạn theo thời gian tiêu chuẩn để khách hàng yên tâm đặt đơn",
+            "Chuyển thẳng cuộc trò chuyện cho nhân viên ngay khi khách hỏi về thời gian giao hàng"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết chỉ ra rằng trả lời nhanh bằng chính sách chung dễ khiến khách phải hỏi lại; chatbot cần bám sát nhu cầu cụ thể, hỏi thêm dữ liệu còn thiếu (như mã sản phẩm) để tra cứu và nêu rõ bước tiếp theo.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "thu-anh-quang-cao-ai",
+      "categorySlug": "do-luong-marketing",
+      "title": "Ảnh quảng cáo AI có kéo thêm lượt nhấp? Cách thử trước khi tăng ngân sách",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, khi ảnh quảng cáo AI đạt tỷ lệ nhấp (CTR) cao hơn trong phép thử A/B cho mục tiêu thu hút đăng ký, bạn nên làm gì trước khi tăng ngân sách?",
+          "options": [
+            "Tăng ngay ngân sách cho mẫu ảnh AI vì CTR cao chứng tỏ chiến dịch đã tối ưu chi phí.",
+            "Thay đổi đồng thời cả tiêu đề và trang đích cho mẫu AI để tăng thêm lượt nhấp.",
+            "Đánh giá chi phí trên mỗi lượt đăng ký hợp lệ, kiểm tra lại việc ghi nhận dữ liệu và sự phù hợp với trang đích.",
+            "Lấy trực tiếp tỷ lệ nhấp của DALL·E 3 trong nghiên cứu học thuật làm chuẩn để quyết định mẫu thắng."
+          ],
+          "correctIndex": 2,
+          "explanation": "Bài viết chỉ ra rằng ảnh AI có thể kéo thêm lượt nhấp nhưng vẫn có thể dẫn đến chi phí mỗi lượt đăng ký cao hơn. Vì vậy, trước khi tăng ngân sách, cần đo chi phí trên mỗi lượt đăng ký hợp lệ, kiểm tra độ chính xác của hệ thống ghi nhận và xem ảnh có tạo kỳ vọng lệch với trang đích hay không.",
+          "diagnosticTag": "sai-lech-do-luong"
+        }
+      }
+    },
+    {
+      "slug": "ai-kiem-tra-utm-ga4",
+      "categorySlug": "do-luong-marketing",
+      "title": "Cách dùng AI kiểm tra link UTM trong GA4",
+      "quiz": {
+        "vi": {
+          "prompt": "Để tránh cùng một chiến dịch bị tách thành hai tên trong GA4 và dùng AI kiểm tra link UTM đúng cách, bạn cần thực hiện theo nguyên tắc nào?",
+          "options": [
+            "Giữ nguyên biến thể chữ hoa và chữ thường của utm_campaign, đồng thời thêm utm_content để GA4 tự động gộp chung một chiến dịch.",
+            "Thống nhất quy ước (như dùng chữ thường) cho UTM, yêu cầu AI đối chiếu URL theo bảng quy ước rồi kiểm tra lại kết quả thực tế trong GA4.",
+            "Đưa danh sách URL cho AI để AI tự động xác nhận link đã được GA4 ghi nhận và tự gộp lại các dữ liệu cũ bị sai lệch.",
+            "Thay đổi utm_source và utm_medium theo từng vị trí đặt link trong cùng một email thay vì giữ cố định theo kênh phân phối."
+          ],
+          "correctIndex": 1,
+          "explanation": "GA4 phân biệt chữ hoa, chữ thường ở giá trị UTM nên cần thống nhất quy ước trước khi gắn link để tránh tách dữ liệu chiến dịch. AI chỉ rà soát cấu trúc URL theo quy ước, còn việc xác nhận dữ liệu thực tế vẫn phải kiểm tra trong GA4.",
+          "diagnosticTag": "sai-lech-do-luong"
+        }
+      }
+    },
+    {
+      "slug": "tham-chieu-den-mot-thuong-hieu-doi-thu-co-the-tang-su-tham-gia-cua-nguoi-tieu-dung",
+      "categorySlug": "thuong-hieu-hanh-vi-khach-hang",
+      "title": "Tham chiếu đến một thương hiệu đối thủ có thể tăng sự tham gia của người tiêu dùng",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo nghiên cứu trong bài viết, điều gì tạo nên \"hiệu ứng tham chiếu cạnh tranh\" giúp tăng sự tham gia của người tiêu dùng khi thương hiệu nhắc đến đối thủ trong thông điệp công khai?",
+          "options": [
+            "Nhắc đến bất kỳ đối thủ nào trên thị trường cũng mang lại hiệu quả tương đương, miễn là nhắm vào nhóm khách hàng trung thành.",
+            "Nhắc đến đối thủ có mối quan hệ ganh đua lâu năm khiến thông điệp được nhìn nhận như một phần của câu chuyện đang diễn ra, thu hút cả người dùng trung thành lẫn trung lập.",
+            "Sử dụng thông điệp tích cực và khen ngợi đối thủ lâu năm luôn tạo ra mức độ tương tác cao hơn so với thông điệp mang tính chỉ trích hoặc tiêu cực.",
+            "Người tiêu dùng trung lập thường ít bị ảnh hưởng bởi các màn nhắc tên đối thủ vì họ không quan tâm đến lịch sử cạnh tranh giữa các nhãn hàng."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết chỉ ra rằng việc nhắc đến đối thủ có lịch sử ganh đua đặc biệt (so với đối thủ thông thường) giúp thông điệp mang tính tường thuật cao hơn, từ đó tăng tương tác ở cả nhóm khách hàng trung thành lẫn trung lập, và hiệu ứng này mạnh hơn với thông điệp tiêu cực.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "tai-sao-tang-truong-ben-vung-doi-hoi-su-ket-hop-dung-dan-giua-quang-cao-tra-phi-va-truy-cap-tu-nhien",
+      "categorySlug": "chien-luoc-marketing",
+      "title": "Tại sao tăng trưởng bền vững đòi hỏi sự kết hợp đúng đắn giữa quảng cáo trả phí và truy cập tự nhiên",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, chiến lược nào giúp thương hiệu đạt được tăng trưởng bền vững khi hiệu quả của quảng cáo trả phí truyền thống suy giảm?",
+          "options": [
+            "Tách biệt hoàn toàn đội ngũ hữu cơ (SEO) và trả phí (PPC) để mỗi bên tự tối ưu độc lập.",
+            "Tích hợp hữu cơ và trả phí như hệ số nhân, lấy hữu cơ làm nền tảng (khoảng 70%) và dùng trả phí (khoảng 30%) để khuếch đại.",
+            "Phân bổ ngân sách cố định theo tỷ lệ 50% trả phí và 50% hữu cơ để cân bằng rủi ro phân bổ dữ liệu.",
+            "Tăng cường chi tiêu hoàn toàn cho quảng cáo trả phí nhờ thuật toán AI để bù đắp việc thắt chặt quyền riêng tư."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh cần tích hợp hữu cơ và trả phí làm hệ số nhân thay vì tách rời, trong đó đề xuất mức nền tảng 70% hữu cơ để tạo giá trị dài hạn và 30% trả phí để khuếch đại kết quả hiệu quả.",
+          "diagnosticTag": "toi-uu-kenh-ngan-sach"
+        }
+      }
+    },
+    {
+      "slug": "nhung-dau-hieu-canh-bao-ve-chien-luoc-noi-dung-nhung-dieu-nhom-marketing-b2b-mac-phai-va-cach-khac-phuc",
+      "categorySlug": "seo-content-marketing",
+      "title": "Những dấu hiệu cảnh báo về chiến lược nội dung: Những điều nhóm Marketing B2B mắc phải và cách khắc phục",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo tác giả Devin Reed, đâu là nguyên tắc cốt lõi giúp nhóm Marketing B2B khắc phục tình trạng sản xuất nội dung liên tục nhưng không tạo ra tăng trưởng?",
+          "options": [
+            "Gia tăng tần suất đăng bài của CEO trên LinkedIn để áp đảo sự hiện diện của đối thủ",
+            "Bắt đầu bằng kiểm toán nội dung để tìm điểm khác biệt và chỉ ưu tiên 1–2 chân dung khách hàng lý tưởng (ICP)",
+            "Mở rộng thông điệp cho toàn bộ 5–7 nhóm trong ủy ban mua hàng để không bỏ sót người ra quyết định",
+            "Chuyển toàn bộ nguồn lực sang truyền thông cho các sản phẩm AI mới thay vì đánh giá lại nội dung cũ"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh chiến lược hiệu quả phải bắt đầu từ việc kiểm toán để biết nội dung nào đang hoạt động tốt và khác biệt với đối thủ. Đồng thời, nhóm Marketing cần tránh sai lầm ôm đồm quá nhiều ICP mà phải chọn lọc ưu tiên 1–2 nhóm trọng tâm.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "lam-chu-nghe-thuat-lan-truyen-tren-linkedin-voi-cong-thuc-bon-buoc-cua-hala-taha",
+      "categorySlug": "social-video-marketing",
+      "title": "Làm chủ nghệ thuật lan truyền trên LinkedIn với công thức bốn bước của Hala Taha",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo chiến lược của Hala Taha trong bài viết, cách làm cốt lõi nào giúp tối ưu thuật toán LinkedIn để tăng trưởng lan truyền tự nhiên?",
+          "options": [
+            "Chèn nhiều liên kết ngoài và sử dụng trên 5 hashtag để mở rộng độ phủ tìm kiếm.",
+            "Chia nhỏ văn bản thành từng dòng, hạn chế gắn thẻ/hashtag và thúc đẩy tương tác trong 90 phút vàng.",
+            "Viết các đoạn văn bản dài, dày đặc thông tin chuyên môn và gắn thẻ thật nhiều người dùng.",
+            "Dồn toàn bộ ngân sách chạy quảng cáo trả phí ngay khi vừa đăng bài để vượt qua bộ lọc."
+          ],
+          "correctIndex": 1,
+          "explanation": "Để vượt qua bộ lọc thư rác ở hạng mục cao và được thuật toán phân phối rộng rãi, người sáng tạo cần viết ngắn gọn từng dòng (tránh quá 5 tag/hashtag) và thu hút nhiều lượt thích, bình luận trong 30–90 phút đầu tiên.",
+          "diagnosticTag": "toi-uu-kenh-ngan-sach"
+        }
+      }
+    },
+    {
+      "slug": "truyen-mieng-truoc-khi-mua-anh-huong-den-truyen-mieng-sau-khi-mua-nhu-the-nao",
+      "categorySlug": "thuong-hieu-hanh-vi-khach-hang",
+      "title": "Truyền miệng trước khi mua ảnh hưởng đến truyền miệng sau khi mua như thế nào?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo nghiên cứu trong bài viết, khi sản phẩm không đáp ứng được kỳ vọng, khách hàng mua hàng dựa trên đánh giá tích cực từ người lạ (so với từ bạn bè) sẽ có xu hướng nào sau đây?",
+          "options": [
+            "Họ ít chia sẻ đánh giá tiêu cực hơn vì không muốn tạo ra mâu thuẫn với những người đánh giá vô danh.",
+            "Họ có nhiều khả năng chia sẻ đánh giá tiêu cực hơn để giúp người khác tránh hiểu lầm và vì không ngại phản bác người lạ.",
+            "Hành vi truyền miệng sau khi mua của họ hoàn toàn chỉ phụ thuộc vào chất lượng sản phẩm mà không bị ảnh hưởng bởi người giới thiệu.",
+            "Họ có xu hướng giữ im lặng tương tự như khi được bạn bè giới thiệu nhằm bảo vệ hình ảnh cá nhân."
+          ],
+          "correctIndex": 1,
+          "explanation": "Nghiên cứu cho thấy khách hàng dễ chia sẻ truyền miệng tiêu cực hơn khi nhận khuyến nghị từ người lạ vì họ cho rằng phản hồi của mình giúp ích được nhiều người và họ không bị rào cản tâm lý ngại phản bác như đối với bạn bè.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "bien-khach-hang-thanh-thanh-vien-cong-dong-cach-cong-dong-bien-doi-trai-nghiem-gymshark",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "title": "Biến khách hàng thành thành viên cộng đồng — cách cộng đồng biến đổi trải nghiệm Gymshark",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết về câu chuyện của Gymshark, đâu là yếu tố cốt lõi giúp cộng đồng trở thành lợi thế cạnh tranh không thể sao chép của thương hiệu?",
+          "options": [
+            "Đánh bóng hình ảnh thương hiệu hào nhoáng theo phong cách của các đối thủ lớn như Nike, Adidas để thu hút khách hàng mới.",
+            "Tạo ra kết nối cảm xúc thực sự và cảm giác được thuộc về, chuyển hóa giao dịch mua bán thành mối quan hệ gắn bó.",
+            "Tập trung tối ưu tốc độ xử lý đơn hàng và triển khai các chiến thuật khuyến mãi ngắn hạn trong những dịp cao điểm.",
+            "Chỉ đầu tư vào chất lượng sản phẩm vật lý và hạn chế tương tác trực tiếp để giữ sự chuyên nghiệp cho thương hiệu."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh cộng đồng tạo ra kết nối cảm xúc thực sự và cảm giác được thuộc về, giúp khách hàng đồng hành và trung thành với thương hiệu ngay cả khi gặp khủng hoảng, thay vì chỉ tìm kiếm giao dịch hay quảng cáo hào nhoáng.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "bao-cao-hieu-suat-sau-khi-dang-cac-thuong-hieu-tao-bao-trien-khai-roi-mang-xa-hoi",
+      "categorySlug": "do-luong-marketing",
+      "title": "Báo cáo hiệu suất sau khi đăng: Các thương hiệu táo bạo triển khai ROI mạng xã hội",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, đâu là cách tiếp cận cốt lõi giúp các thương hiệu 'táo bạo' tạo ra ROI hữu hình trên mạng xã hội?",
+          "options": [
+            "Tập trung tối đa vào độ phủ nhận diện (awareness) và chuyển thể lại các quảng cáo truyền thống đã được trau chuốt.",
+            "Trung thực về giá trị sản phẩm, khai thác insight khách hàng và tích hợp mạng xã hội xuyên suốt từ phát triển đến lan tỏa.",
+            "Chỉ ưu tiên tối ưu các chỉ số tương tác bề mặt như lượt thích và lượt xem thay vì gắn với kết quả kinh doanh.",
+            "Cắt giảm chất lượng sản phẩm để hạ giá thành thấp nhất nhằm tạo làn sóng bình luận ngắn hạn trên mạng xã hội."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết chỉ ra rằng các thương hiệu táo bạo tạo ra doanh thu và ROI thực tế (như Chili's) nhờ sự trung thực, lắng nghe insight người tiêu dùng trên mạng xã hội để thiết kế sản phẩm, tạo nội dung gốc và thúc đẩy sự ủng hộ tự nhiên của khách hàng.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "chuyen-doi-cac-chien-dich-thanh-hanh-trinh-ky-nguyen-moi-cua-marketing",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "title": "Chuyển đổi các chiến dịch thành hành trình: Kỷ nguyên mới của Marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, bản chất cốt lõi của việc chuyển đổi từ 'chiến dịch truyền thống' sang 'hành trình khách hàng' là gì?",
+          "options": [
+            "Tăng số lượng chiến dịch ngắn hạn và đo lường riêng lẻ từng sự kiện để tối ưu theo từng kênh.",
+            "Tạo ra trải nghiệm cá nhân hóa liền mạch xuyên suốt vòng đời khách hàng dựa trên dữ liệu hợp nhất.",
+            "Thay thế hoàn toàn các hoạt động tiếp thị sự kiện bằng AI đại lý để tự động hóa quy trình chốt đơn.",
+            "Chỉ tập trung thu thập dữ liệu tại giai đoạn ra quyết định mua hàng nhằm rút ngắn thời gian tiếp thị."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh sự dịch chuyển từ các chiến dịch rời rạc, giới hạn thời gian sang hành trình toàn diện lấy khách hàng làm trung tâm. Việc hợp nhất dữ liệu từ các điểm tiếp xúc (bao gồm cả sự kiện) và ứng dụng công nghệ giúp thương hiệu cá nhân hóa trải nghiệm liên tục theo thời gian thực.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "pinterest-bo-sung-them-anh-ghep-ho-tro-ai-cap-nhat-thong-tin-chi-tiet-ve-xu-huong",
+      "categorySlug": "ai-marketing",
+      "title": "Pinterest bổ sung thêm ảnh ghép hỗ trợ AI, cập nhật thông tin chi tiết về xu hướng",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, hai cập nhật cốt lõi hỗ trợ AI mà Pinterest vừa bổ sung để giúp nhà tiếp thị giới thiệu sản phẩm và khai thác xu hướng là gì?",
+          "options": [
+            "Tạo video quảng cáo ngắn tự động từ danh mục sản phẩm và tích hợp chatbot mua sắm trên ứng dụng Shuffles.",
+            "Tạo ảnh ghép sản phẩm có thể mua sắm tự động bằng AI và bổ sung 3 yếu tố phân tích mới vào Pinterest Trends.",
+            "Tự động đấu thầu ngân sách quảng cáo theo thời gian thực và thay thế hoàn toàn đội ngũ biên tập viên bằng AI.",
+            "Chuyển đổi toàn bộ bảng lưu của người dùng Gen Z thành gian hàng trực tiếp và tự động gửi email tiếp thị."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nêu rõ Pinterest triển khai tính năng ghép ảnh tự động dùng AI để biến danh mục sản phẩm thành ảnh ghép có thể mua sắm, đồng thời nâng cấp Pinterest Trends với 3 yếu tố mới (Xu hướng nổi bật, Xu hướng mua sắm, Lựa chọn của biên tập viên).",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "khi-nao-nguoi-tieu-dung-thich-thuong-hieu-moi-hon-thuong-hieu-da-thanh-danh",
+      "categorySlug": "thuong-hieu-hanh-vi-khach-hang",
+      "title": "Khi nào người tiêu dùng thích thương hiệu mới hơn thương hiệu đã thành danh?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo nghiên cứu trong bài viết, trong trường hợp nào sự ưu ái của người tiêu dùng đối với các thương hiệu lâu đời bị suy giảm?",
+          "options": [
+            "Khi người tiêu dùng đặt nặng tính ổn định và độ tin cậy tuyệt đối khi chọn sản phẩm",
+            "Khi kỳ vọng của người tiêu dùng về tính đổi mới của danh mục sản phẩm tăng lên",
+            "Khi thương hiệu lâu đời đã có hình ảnh rõ nét và mức độ quen thuộc rất cao",
+            "Khi thương hiệu mới áp dụng chiến lược giảm giá sâu để cạnh tranh trực tiếp"
+          ],
+          "correctIndex": 1,
+          "explanation": "Nghiên cứu chỉ ra rằng khi kỳ vọng về tính đổi mới của danh mục tăng cao, người tiêu dùng ít coi trọng tính nhất quán (đặc trưng của thương hiệu cũ) mà ưu tiên sự năng động và phấn khích hơn.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "thoi-diem-tot-nhat-de-dang-bai-tren-mang-xa-hoi-vao-nam-2025",
+      "categorySlug": "social-video-marketing",
+      "title": "Thời điểm tốt nhất để đăng bài trên mạng xã hội vào năm 2025",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, đâu là cách tiếp cận tối ưu nhất khi áp dụng dữ liệu thời điểm đăng bài mạng xã hội năm 2025?",
+          "options": [
+            "Áp dụng cố định khung giờ 10h sáng–1h chiều từ thứ Hai đến thứ Năm cho tất cả các nền tảng.",
+            "Kết hợp khung giờ cao điểm chung với đặc thù từng nền tảng, ngành nghề và liên tục thử nghiệm, tinh chỉnh trên tài khoản riêng.",
+            "Đăng đồng loạt bài viết vào lúc 1h chiều mỗi ngày vì đây là thời điểm tương tác cao nhất của Facebook, TikTok và LinkedIn.",
+            "Không cần quan tâm đến thời điểm đăng bài vì thuật toán mạng xã hội chỉ đánh giá dựa trên chất lượng nội dung."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nêu rõ khung giờ tốt chung thường từ 10h sáng–1h chiều (thứ Hai đến thứ Năm), nhưng mỗi nền tảng và ngành nghề có mức tương tác khác nhau nên cần kết hợp dữ liệu cụ thể và liên tục kiểm tra, tinh chỉnh lịch đăng.",
+          "diagnosticTag": "toi-uu-kenh-ngan-sach"
+        }
+      }
+    },
+    {
+      "slug": "khi-nao-nguoi-tieu-dung-quyet-dinh-doi-diem-thuong-vai-tro-cua-thiet-ke-chuong-trinh-khach-hang-than-thiet",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "title": "Khi nào người tiêu dùng quyết định đổi điểm thưởng? Vai trò của thiết kế chương trình khách hàng thân thiết",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo nghiên cứu trong bài viết, việc áp dụng tỷ giá quy đổi điểm thưởng thay đổi (so với tỷ giá cố định có cùng giá trị trung bình) tác động như thế nào đến khách hàng và doanh nghiệp?",
+          "options": [
+            "Khuyến khích khách hàng đổi điểm nhanh hơn vì lo ngại biến động, giúp doanh nghiệp giảm nghĩa vụ nợ trên bảng cân đối kế toán.",
+            "Làm giảm khả năng khách hàng đổi điểm do tâm lý lạc quan, có thể kéo giảm doanh số tiếp theo và làm tăng khoản nợ phải trả của doanh nghiệp.",
+            "Không làm thay đổi hành vi đổi điểm của thành viên miễn là giá trị trung bình của mỗi điểm thưởng vẫn được giữ nguyên.",
+            "Giúp doanh nghiệp cắt giảm chi phí ngắn hạn mà vẫn duy trì nguyên vẹn mức độ tương tác và doanh thu mua sắm lặp lại của thành viên."
+          ],
+          "correctIndex": 1,
+          "explanation": "Nghiên cứu cho thấy tỷ giá thay đổi tạo ra tâm lý lạc quan nên người tiêu dùng ít đổi điểm hơn so với tỷ giá cố định. Tuy điều này giúp giảm chi phí ngắn hạn, doanh nghiệp có thể bị giảm doanh số sau này và tăng nghĩa vụ nợ phải trả từ số điểm chưa được đổi.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "cach-theo-doi-chung-minh-va-cai-thien-roi-tren-mang-xa-hoi-cua-ban",
+      "categorySlug": "do-luong-marketing",
+      "title": "Cách theo dõi, chứng minh và cải thiện ROI trên mạng xã hội của bạn",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, bản chất cốt lõi và vai trò quan trọng nhất của việc đo lường ROI trên mạng xã hội là gì?",
+          "options": [
+            "Đo lường tổng lượt tương tác bề nổi như lượt thích và bình luận để đánh giá độ phủ thương hiệu.",
+            "So sánh giá trị kinh doanh tạo ra với chi phí đầu tư để chứng minh đóng góp thực tế vào kết quả doanh nghiệp.",
+            "Chỉ tính toán doanh thu trực tiếp từ quảng cáo trả phí mà không phụ thuộc vào mục tiêu ưu tiên của công ty.",
+            "Đảm bảo mọi chiến dịch mạng xã hội đều đạt tốc độ tăng trưởng doanh số cố định 30% mỗi năm."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nêu rõ ROI mạng xã hội đo lường giá trị kinh doanh thu được so với chi phí bỏ ra, từ đó thu hẹp khoảng cách giữa hoạt động truyền thông xã hội và kết quả kinh doanh thực tế.",
+          "diagnosticTag": "sai-lech-do-luong"
+        }
+      }
+    },
+    {
+      "slug": "thu-hut-khan-gia-cua-ban-bang-noi-dung-co-tinh-tuong-tac",
+      "categorySlug": "seo-content-marketing",
+      "title": "Thu hút khán giả của bạn bằng nội dung có tính tương tác",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, lý do cốt lõi khiến nội dung tương tác (interactive content) thu hút người dùng và mang lại hiệu quả cho nhà tiếp thị là gì?",
+          "options": [
+            "Chỉ tập trung vào yếu tố giải trí ngắn hạn và cung cấp dữ liệu nhân khẩu học cơ bản tương tự các biểu đồ truyền thống.",
+            "Cá nhân hóa trải nghiệm và trao quyền chủ động cho người dùng, đồng thời giúp thương hiệu thu thập dữ liệu chiến lược, tạo khách hàng tiềm năng và tăng tương tác.",
+            "Thay thế hoàn toàn nội dung tĩnh để cắt giảm chi phí sản xuất mà không cần quan tâm đến thời gian người dùng ở lại trang web.",
+            "Buộc người dùng phải cung cấp thông tin liên hệ trước khi xem sản phẩm để đẩy nhanh doanh số bán hàng trực tiếp."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết chỉ ra rằng nội dung tương tác hiệu quả vì tạo cảm giác cá nhân hóa, đưa người dùng vào vị trí chủ động và giảm bớt sự mệt mỏi khi ra quyết định. Nhờ mang lại giá trị thực, loại nội dung này giúp nhà tiếp thị thu thập dữ liệu chuyên sâu, tạo khách hàng tiềm năng và tăng thời gian giữ chân người dùng trên trang.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "chien-luoc-tan-dung-ai-trong-trai-nghiem-cua-khach-hang",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "title": "Chiến lược tận dụng AI trong trải nghiệm của khách hàng",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo nội dung bài viết, đâu là nhận định cốt lõi nhất khi ứng dụng AI vào trải nghiệm khách hàng?",
+          "options": [
+            "Chỉ cần tích hợp công nghệ AI vào mọi điểm chạm thì trải nghiệm khách hàng sẽ tự động được cải thiện.",
+            "Doanh nghiệp cần triển khai AI thận trọng về thiết kế giao diện, vai trò thay thế và cách xử lý sai sót, vì ngay cả việc nhân bản hóa AI cũng có thể gây hại trong nhiều tình huống.",
+            "AI được thiết kế càng giống con người thì khách hàng càng dễ chia sẻ thông tin nhạy cảm và hài lòng hơn khi nhận ưu đãi.",
+            "Người tiêu dùng luôn phản ứng tích cực với AI hơn con người khi nhận được những lời khen ngợi trực tiếp."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh công nghệ AI không tự động tạo ra trải nghiệm tốt hơn mà cần chiến lược thận trọng (thiết kế giao diện, thay thế con người, ứng phó sai lầm), đồng thời chỉ ra việc nhân bản hóa AI có thể gây tác dụng ngược như làm tăng lo lắng phán đoán xã hội hoặc nghi ngờ động cơ.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "che-do-ai-cua-google-co-the-dinh-hinh-lai-tim-kiem-nhung-dieu-nguoi-lam-seo-can-biet",
+      "categorySlug": "seo-content-marketing",
+      "title": "Chế độ AI của Google có thể định hình lại tìm kiếm: Những điều người làm SEO cần biết",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, Chế độ AI (AI Mode) mới của Google tác động cốt lõi như thế nào đến tìm kiếm và công việc của người làm SEO?",
+          "options": [
+            "Chỉ hiển thị tóm tắt ngắn tương tự Tổng quan AI cũ và cung cấp báo cáo lượt nhấp chi tiết trong Google Search Console.",
+            "Đưa tương tác AI lên đầu trang đẩy liên kết xanh xuống dưới, đồng thời chưa thể đo lường riêng lưu lượng truy cập từ chế độ này.",
+            "Cho phép nhà xuất bản dễ dàng chặn AI tìm kiếm lấy dữ liệu bằng tùy chọn từ chối AI thông thường mà vẫn giữ nguyên lập chỉ mục.",
+            "Thay thế hoàn toàn kết quả tìm kiếm bằng quy trình thanh toán trực tiếp và yêu cầu trả phí để sử dụng tính năng Deep Search."
+          ],
+          "correctIndex": 1,
+          "explanation": "Chế độ AI đưa các bản tóm tắt và mô-đun tương tác nhiều bước lên phần trên cùng (ATF), đẩy liên kết truyền thống xuống dưới; đồng thời các lượt nhấp từ đây hiện chưa theo dõi riêng được trong Search Console và thường bị ghi nhận nhầm là lưu lượng trực tiếp (direct).",
+          "diagnosticTag": "sai-lech-do-luong"
+        }
+      }
+    },
+    {
+      "slug": "nham-muc-tieu-101-huong-dan-phan-doan-email-cho-nguoi-moi-bat-dau",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "title": "Nhắm mục tiêu 101: Hướng dẫn phân đoạn email cho người mới bắt đầu",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, nhận định nào sau đây phản ánh đúng nhất về bản chất và cách sử dụng phân khúc (segment) cùng thẻ (tag) trong tiếp thị qua email?",
+          "options": [
+            "Người làm tiếp thị luôn phải xây dựng phân khúc thủ công từ con số 0 trước khi có thể phân tích dữ liệu liên hệ.",
+            "Phân khúc thực chất là bộ lọc tìm liên hệ chung đặc điểm (có sẵn các phân khúc dựng sẵn), còn thẻ vừa giúp tổ chức vừa hoạt động như một phân khúc để gửi email mục tiêu.",
+            "Thẻ chỉ dùng để ghi chú và phân loại nội bộ trong danh bạ, không thể sử dụng để nhắm mục tiêu hay kích hoạt tự động hóa chiến dịch.",
+            "Doanh nghiệp nên chia nhỏ dữ liệu liên hệ vào nhiều danh sách đối tượng tách biệt thay vì gom chung một nơi để tránh gây nhầm lẫn khi phân đoạn."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết làm rõ rằng phân khúc chỉ là bộ lọc giúp nhóm các liên hệ chung đặc điểm (kèm nhiều phân khúc dựng sẵn theo vị trí, tương tác, nguồn tăng trưởng), đồng thời thẻ không chỉ để tổ chức nội bộ mà còn hoạt động như phân khúc để gửi và tự động hóa chiến dịch mục tiêu.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "tao-ban-do-hanh-trinh-mua-hang-b2b-trong-8-buoc",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "title": "Tạo bản đồ hành trình mua hàng B2B trong 8 bước",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, bản chất và giá trị cốt lõi của việc lập bản đồ hành trình mua hàng B2B là gì?",
+          "options": [
+            "Mô phỏng lộ trình ra quyết định nhanh gọn của một người mua đơn lẻ tương tự như mô hình B2C truyền thống.",
+            "Trực quan hóa mọi điểm tiếp xúc qua quy trình phức tạp nhiều bên liên quan, giúp gắn kết Marketing - Sales và tối ưu nguồn lực.",
+            "Chỉ tập trung đo lường chi phí quảng cáo ở giai đoạn nhận thức để thay thế hoàn toàn đội ngũ bán hàng trực tiếp.",
+            "Thiết kế thông điệp dựa trên hồ sơ của bộ phận tài chính mà không cần quan tâm đến điểm đau hay người dùng cuối."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nêu rõ hành trình mua hàng B2B phức tạp, kéo dài và có sự tham gia của nhiều bên liên quan hơn so với B2C. Việc lập bản đồ toàn diện các điểm tiếp xúc giúp phá vỡ ngăn cách giữa tiếp thị và bán hàng, xử lý sớm điểm đau và tối ưu hóa phân bổ ngân sách.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "cac-chien-thuat-sang-tao-thuc-day-hieu-suat-quang-cao-b2b-tot-hon-tren-linkedin",
+      "categorySlug": "quang-cao-b2b-tang-truong",
+      "title": "Các chiến thuật sáng tạo thúc đẩy hiệu suất quảng cáo B2B tốt hơn trên LinkedIn",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, yếu tố cốt lõi nào giúp quảng cáo B2B trên LinkedIn cải thiện chỉ số thương hiệu và thúc đẩy cân nhắc mua hàng hiệu quả hơn?",
+          "options": [
+            "Chỉ tập trung mô tả chi tiết chức năng và thông số kỹ thuật của sản phẩm.",
+            "Đưa yếu tố sáng tạo, hài hước và kết nối cảm xúc vào thông điệp quảng cáo.",
+            "Loại bỏ quảng cáo hình ảnh đơn để dồn toàn bộ ngân sách cho định dạng video.",
+            "Cắt giảm ngân sách xây dựng thương hiệu để tối ưu chuyển đổi ngắn hạn."
+          ],
+          "correctIndex": 1,
+          "explanation": "Nghiên cứu của LinkedIn và MAGNA Media Trials chỉ ra rằng chỉ tập trung vào tính năng là chưa đủ; quảng cáo B2B sáng tạo và giàu cảm xúc giúp tăng lượt tương tác và nâng khả năng cân nhắc mua hàng thêm 40%.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "tai-sao-su-khac-biet-ve-noi-dung-lai-danh-bai-su-bat-chuoc-tren-mang-xa-hoi-x",
+      "categorySlug": "social-video-marketing",
+      "title": "Tại sao sự khác biệt về nội dung lại đánh bại sự bắt chước trên mạng xã hội X?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo nghiên cứu về mạng xã hội X trong bài viết, chiến lược nội dung nào giúp thương hiệu vượt trội hơn đối thủ cạnh tranh về mức độ tương tác và tăng trưởng người theo dõi?",
+          "options": [
+            "Sao chép chiến lược quảng bá và cập nhật sản phẩm một chiều từ các đối thủ gần nhất.",
+            "Chỉ tập trung đẩy mạnh các thông điệp khuyến mãi ở cấp độ cơ bản để giữ chân khán giả.",
+            "Tạo sự khác biệt bằng cách tập trung xây dựng cộng đồng và đồng sáng tạo với người dùng.",
+            "Duy trì cách truyền tải cố định và hạn chế thích ứng với các tính năng mới của nền tảng."
+          ],
+          "correctIndex": 2,
+          "explanation": "Nghiên cứu chỉ ra rằng các công ty khác biệt hóa chiến lược nội dung—đặc biệt thông qua việc gắn kết cộng đồng và đồng sáng tạo tương tác thay vì chỉ truyền tin một chiều giống đối thủ—sẽ đạt tương tác cao và tăng trưởng người theo dõi nhanh hơn.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "meme-trong-marketing-hay-hanh-dong-nhanh-chong-neu-khong-chung-se-phan-tac-dung",
+      "categorySlug": "social-video-marketing",
+      "title": "Meme trong Marketing: Hãy hành động nhanh chóng nếu không chúng sẽ phản tác dụng",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, đâu là nguyên tắc cốt lõi giúp thương hiệu sử dụng meme trong marketing hiệu quả mà không bị phản tác dụng?",
+          "options": [
+            "Tái sử dụng liên tục một meme đang nổi trong nhiều tháng để tối đa hóa độ nhận diện thương hiệu.",
+            "Hành động nhanh chóng trong chu kỳ khoảng 1-2 tuần, tránh lạm dụng và đảm bảo phù hợp với khán giả, sản phẩm cũng như giá trị thương hiệu.",
+            "Ưu tiên yếu tố gây cười tối đa của meme mà không cần gắn kết với sản phẩm hoặc thông điệp thương hiệu.",
+            "Chờ đến khi meme bão hòa hoàn toàn trên mạng xã hội để đánh giá rủi ro trước khi triển khai chiến dịch."
+          ],
+          "correctIndex": 1,
+          "explanation": "Nghiên cứu cho thấy sự chú ý dành cho meme thường tan biến chỉ trong 1-2 tuần. Nhà tiếp thị cần nắm bắt kịp thời trước khi meme bão hòa, tránh dùng quá mức và đảm bảo sự liên kết tự nhiên với sản phẩm, đối tượng mục tiêu và giọng điệu thương hiệu.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "lam-the-nao-de-tao-ra-cac-chien-luoc-marketing-hieu-qua-cho-doanh-nghiep-cua-ban",
+      "categorySlug": "chien-luoc-marketing",
+      "title": "Làm thế nào để tạo ra các chiến lược Marketing hiệu quả cho doanh nghiệp của bạn",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, đâu là sự khác biệt và mối quan hệ đúng giữa Chiến lược tiếp thị và Kế hoạch tiếp thị?",
+          "options": [
+            "Chiến lược tập trung giải quyết các vấn đề ngắn hạn, còn kế hoạch phản ánh toàn bộ sứ mệnh dài hạn của công ty.",
+            "Chiến lược là định hướng dài hạn gắn với sứ mệnh để định hình kế hoạch, còn kế hoạch xử lý các hoạt động hậu cần ngắn hạn.",
+            "Chiến lược và kế hoạch tiếp thị là hai khái niệm đồng nhất, đều chỉ tập trung vào việc xác định mức giá sản phẩm.",
+            "Kế hoạch tiếp thị phải được xây dựng trước nhằm định hướng và tạo nền tảng cho chiến lược dài hạn của doanh nghiệp."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nêu rõ chiến lược tiếp thị là ý tưởng dài hạn gắn với sứ mệnh công ty và giúp định hình kế hoạch tiếp thị, trong khi kế hoạch tiếp thị giải quyết các vấn đề ngắn hạn và hoạt động hậu cần của chiến dịch.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "cach-tan-dung-marketing-nguoi-anh-huong-b2b-de-phat-trien-thuong-hieu-cua-ban",
+      "categorySlug": "social-video-marketing",
+      "title": "Cách tận dụng Marketing người ảnh hưởng B2B để phát triển thương hiệu của bạn",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, bản chất cốt lõi của tiếp thị người có sức ảnh hưởng B2B là gì?",
+          "options": [
+            "Thuê người nổi tiếng và blogger làm đẹp trên mạng xã hội để tạo hiệu ứng lan truyền tức thì.",
+            "Hợp tác với những người đi đầu trong tư tưởng và có uy tín trong ngành để xây dựng nhận thức, lòng tin và thúc đẩy mua hàng.",
+            "Chỉ sử dụng các bài đăng được tài trợ ngắn hạn nhằm thay thế hoàn toàn quy trình bán hàng doanh nghiệp.",
+            "Tập trung tổ chức các cuộc thi tặng quà đại trà cho người tiêu dùng cá nhân trên mọi nền tảng."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết định nghĩa tiếp thị người ảnh hưởng B2B là việc doanh nghiệp hợp tác với các chuyên gia uy tín, người đi đầu tư tưởng trong ngành để xây dựng nhận thức thương hiệu, giành được lòng tin và thúc đẩy doanh số với đối tượng khán giả đủ tiêu chuẩn.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "truyen-thong-mang-xa-hoi-cho-doanh-nghiep-huong-dan-thuc-hien",
+      "categorySlug": "social-video-marketing",
+      "title": "Truyền thông mạng xã hội cho doanh nghiệp: Hướng dẫn thực hiện",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, vai trò cốt lõi khiến truyền thông mạng xã hội trở thành công cụ thiết yếu đối với doanh nghiệp là gì?",
+          "options": [
+            "Thay thế hoàn toàn biển quảng cáo và radio để loại bỏ mọi chi phí tiếp thị truyền thống",
+            "Giúp tăng nhận diện thương hiệu, tương tác trực tiếp, quảng bá nội dung, tạo khách hàng tiềm năng và nghiên cứu thị trường",
+            "Chỉ tập trung vào việc chạy quảng cáo bán hàng trực tiếp mà không cần đo lường hay phân tích dữ liệu",
+            "Chỉ đóng vai trò là đường dây nóng giải đáp khiếu nại thay cho email của doanh nghiệp"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh mạng xã hội không còn là tùy chọn mà là công cụ thiết yếu giúp doanh nghiệp tăng nhận diện thương hiệu, tương tác trực tiếp, quảng bá nội dung, tạo khách hàng tiềm năng và thu thập thông tin thị trường.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "co-duoc-cong-thuc-dung-cach-ket-hop-noi-dung-khac-nhau-giup-thuc-day-su-tham-gia-cua-nguoi-dung-tren-mang-xa-hoi",
+      "categorySlug": "seo-content-marketing",
+      "title": "Có được công thức đúng: Cách kết hợp nội dung khác nhau giúp thúc đẩy sự tham gia của người dùng trên mạng xã hội",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, chiến lược thiết kế nội dung nào giúp thúc đẩy sự tương tác trên mạng xã hội hiệu quả nhất?",
+          "options": [
+            "Tập trung tối ưu hóa từng yếu tố nội dung riêng lẻ (như chỉ tập trung vào hình ảnh hoặc chỉ ngôn ngữ) để đạt chất lượng cao nhất.",
+            "Áp dụng thiết kế toàn diện, kết hợp đúng các nhóm yếu tố nội dung theo từng công thức phù hợp và loại bỏ yếu tố xung khắc.",
+            "Đưa đầy đủ tất cả yếu tố từ âm thanh, hình ảnh, văn bản đến biểu tượng cảm xúc vào mọi bài đăng để tăng độ phủ.",
+            "Ưu tiên sử dụng thật nhiều yếu tố ngôn ngữ như văn bản và đề cập (mentions) trong các nội dung thiên về âm thanh ồn ào."
+          ],
+          "correctIndex": 1,
+          "explanation": "Nghiên cứu chỉ ra rằng sự tương tác phụ thuộc vào việc kết hợp toàn diện các yếu tố đúng tỷ lệ theo 4 công thức (ồn ào, thông tin, tình cảm, quan hệ) thay vì tối ưu đơn lẻ hay nhồi nhét mọi thành phần.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "qua-tang-san-pham-khuyen-mai-lieu-co-con-hieu-qua-khong",
+      "categorySlug": "quang-cao-b2b-tang-truong",
+      "title": "Quà tặng/sản phẩm khuyến mại liệu có còn hiệu quả không?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, vì sao quà tặng/sản phẩm khuyến mại vẫn là hình thức quảng cáo hiệu quả và đáng đầu tư trong kỷ nguyên số?",
+          "options": [
+            "Vì chúng có thể thay thế hoàn toàn quảng cáo trên TV và các kênh kỹ thuật số hiện đại",
+            "Vì sản phẩm hữu ích giúp tạo lượt hiển thị lâu dài với chi phí thấp, kích hoạt tâm lý có đi có lại và tăng nhận diện thương hiệu",
+            "Vì mọi khách hàng nhận quà miễn phí đều chắc chắn mua hàng ngay lập tức với tỷ lệ chuyển đổi 100%",
+            "Vì người tiêu dùng chỉ đánh giá cao giá trị vật chất đắt tiền của món quà hơn là tính ứng dụng thực tế"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết chỉ ra rằng các sản phẩm khuyến mại hữu ích được giữ lại lâu dài (trung bình 5 tháng với khoảng 1.000 lượt hiển thị/tháng), giúp duy trì nhận diện thương hiệu và kích hoạt nguyên tắc tâm lý có đi có lại. Nhờ đó, chúng mang lại hiệu quả đầu tư cao hơn mức 1:1 và phát huy tác dụng tốt hơn khi kết hợp với các hình thức quảng cáo mới.",
+          "diagnosticTag": "toi-uu-kenh-ngan-sach"
+        }
+      }
+    },
+    {
+      "slug": "dieu-chinh-chatbots-doi-hoi-tam-ly-hoc-khong-phai-cong-nghe",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "title": "Điều chỉnh Chatbots đòi hỏi tâm lý học, không phải công nghệ",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, đâu là giải pháp cốt lõi để cải thiện sự hài lòng của khách hàng khi tương tác với chatbot AI?",
+          "options": [
+            "Nâng cấp mô hình AI để chatbot giao tiếp tự nhiên và giống hệt con người.",
+            "Tác động vào tâm lý người dùng bằng cách nêu rõ lợi ích, nhấn mạnh tính học hỏi liên tục và chứng minh độ chính xác.",
+            "Giải thích chi tiết cơ chế kỹ thuật và mốc thời gian cập nhật dữ liệu cố định để tạo sự minh bạch.",
+            "Giảm tối đa kênh hỗ trợ từ nhân viên thật để khách hàng buộc phải làm quen với chatbot."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh vấn đề gốc rễ khiến khách hàng không hài lòng nằm ở tâm lý chứ không phải công nghệ. Việc định hướng nhận thức như nêu rõ lợi ích 24/7, gắn nhãn liên tục học hỏi và đưa ra số liệu thực tế sẽ giúp tăng mức độ tin cậy và hài lòng.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "cach-khuech-dai-thuong-hieu-cua-ban-voi-bat-ky-ngan-sach-nao",
+      "categorySlug": "social-video-marketing",
+      "title": "Cách khuếch đại thương hiệu của bạn với bất kỳ ngân sách nào",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, chiến lược cốt lõi để khuếch đại thương hiệu hiệu quả ngay cả khi ngân sách hạn hẹp là gì?",
+          "options": [
+            "Sản xuất thật nhiều chiến dịch nhỏ lẻ để phủ sóng liên tục mọi kênh truyền thông mới",
+            "Tập trung làm ít việc nhưng tạo tác động lớn và đồng bộ thông điệp nhất quán trên đa kênh",
+            "Để các nhóm tiếp thị hoạt động độc lập theo từng kênh nhằm tăng tính sáng tạo riêng biệt",
+            "Chờ đợi đến khi doanh nghiệp có ngân sách lớn và đội ngũ đông đảo mới triển khai"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết khẳng định việc khuếch đại thương hiệu không phụ thuộc vào ngân sách khổng lồ, mà đòi hỏi sự hợp lý hóa chiến lược: làm ít hơn nhưng lớn hơn và đồng bộ cùng một câu chuyện xuyên suốt các kênh.",
+          "diagnosticTag": "toi-uu-kenh-ngan-sach"
+        }
+      }
+    },
+    {
+      "slug": "tai-sao-ca-nhan-hoa-dua-tren-du-lieu-van-con-kho-khan-va-cach-lam-cho-no-de-dang-hon",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "title": "Tại sao Cá nhân hóa dựa trên dữ liệu vẫn còn khó khăn (và cách làm cho nó dễ dàng hơn)",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, rào cản chính khiến cá nhân hóa dựa trên dữ liệu gặp khó khăn và hướng khắc phục cốt lõi cho nhà tiếp thị là gì?",
+          "options": [
+            "Khách hàng ngày càng ít kỳ vọng vào các đề xuất cá nhân hóa, nên doanh nghiệp cần hạn chế thu thập dữ liệu lịch sử tương tác.",
+            "Dữ liệu bị phân mảnh giữa các bộ phận và bỏ sót dữ liệu hành vi, công nghệ, tâm lý; Marketing cần tham gia dẫn dắt chiến lược dữ liệu.",
+            "Doanh nghiệp chỉ nên đo lường tần suất mua hàng và mức chi tiêu, thay vì theo dõi hành trình tiêu thụ nội dung của khách hàng.",
+            "Hạ tầng và chiến lược thu thập dữ liệu hoàn toàn thuộc về đội ngũ kỹ thuật, Marketing chỉ cần tập trung vào các phân khúc chung."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh dữ liệu thường bị chia cắt trong các silo giữa các phòng ban và thiếu các điểm dữ liệu hành vi, công nghệ, tâm lý học. Vì vậy, đội ngũ Marketing cần có tiếng nói trực tiếp trong chiến lược thu thập và hạ tầng dữ liệu để tạo góc nhìn toàn diện về khách hàng.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "6-uu-tien-marketing-ma-cac-nha-lanh-dao-dac-biet-luu-y-vao-nam-2025",
+      "categorySlug": "chien-luoc-marketing",
+      "title": "6 ưu tiên Marketing mà các nhà lãnh đạo đặc biệt lưu ý vào năm 2025",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong bối cảnh ngân sách eo hẹp và các kênh số bão hòa năm 2025, đâu là trọng tâm chiến lược được bài viết nhấn mạnh cho các nhà lãnh đạo Marketing?",
+          "options": [
+            "Mua càng nhiều công cụ AI mới càng tốt và tách riêng thông điệp cho từng nhóm kênh",
+            "Xây dựng văn hóa ứng dụng AI phù hợp quy trình và thống nhất thông điệp lớn xuyên suốt các kênh",
+            "Tăng mạnh ngân sách quảng cáo hiệu suất để bù đắp cho tỷ lệ nhấp chuột email sụt giảm",
+            "Cắt giảm hoàn toàn hoạt động truyền thông xã hội để tập trung vào bán hàng trực tiếp"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh rằng thay vì mua công cụ AI tràn lan hay hoạt động rời rạc (silo), doanh nghiệp cần tích hợp AI gắn liền với con người, quy trình và hợp lý hóa chiến lược bằng cách kể cùng một câu chuyện thống nhất trên các kênh.",
+          "diagnosticTag": "toi-uu-kenh-ngan-sach"
+        }
+      }
+    },
+    {
+      "slug": "google-update-vi-sao-ban-so",
+      "categorySlug": "seo-content-marketing",
+      "title": "Google Update: Vì Sao Bạn Sợ?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, nguyên tắc cốt lõi nào giúp người làm SEO không còn phải lo lắng mỗi khi Google tung ra bản cập nhật mới?",
+          "options": [
+            "Chỉ ưu tiên khai thác các từ khóa có lượng tìm kiếm (volume) cao và đang thịnh hành",
+            "Chú trọng giá trị cho người đọc, xây dựng cụm chủ đề toàn diện và phát triển web dài hạn thay vì lệ thuộc KPI từ khóa",
+            "Tối ưu 100% nội dung theo tiêu chuẩn kỹ thuật của Google và theo dõi thứ hạng liên tục mỗi ngày",
+            "Cam kết thứ hạng TOP cho danh sách từ khóa cố định trong thời gian ngắn để kiểm soát rủi ro"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh việc không phụ thuộc vào Google hay áp lực KPI từ khóa ngắn hạn, mà tập trung giải đáp toàn diện một chủ đề cho người đọc (60% giá trị) và phát triển website bền vững theo thời gian.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "email-marketing-la-gi-huong-dan-chuyen-sau-cho-nguoi-moi-bat-dau",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "title": "Email Marketing là gì? [Hướng dẫn chuyên sâu cho người mới bắt đầu]",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, đâu là lợi thế cốt lõi giúp Email Marketing trở thành kênh tiếp thị hiệu quả và ổn định hơn so với SEO hay mạng xã hội?",
+          "options": [
+            "Chỉ tập trung gửi tin nhắn giảm giá hàng loạt cho bất kỳ địa chỉ email nào mà không cần sự đồng ý trước.",
+            "Tiếp cận trực tiếp hộp thư đến, chủ động kiểm soát đối tượng mà không phụ thuộc vào thuật toán, dễ cá nhân hóa và đo lường.",
+            "Không tốn bất kỳ chi phí hay công cụ hỗ trợ nào nhưng lại không thể theo dõi được tỷ lệ mở và chuyển đổi.",
+            "Phụ thuộc hoàn toàn vào các bản cập nhật thuật toán của nền tảng để quyết định người đăng ký có thấy thông điệp hay không."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nêu rõ Email Marketing cho phép giao tiếp trực tiếp vào hộp thư đến của người đăng ký và kiểm soát chiến lược mà không bị chi phối bởi thay đổi thuật toán như SEO hay mạng xã hội. Nhờ khả năng cá nhân hóa, phân khúc và đo lường chi tiết, kênh này mang lại hiệu quả chi phí và ROI vượt trội.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "thu-nghiem-a-b-trong-marketing-la-gi-cach-thuc-hien-vi-du",
+      "categorySlug": "do-luong-marketing",
+      "title": "Thử nghiệm A/B trong Marketing là gì? Cách thực hiện + Ví dụ",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, bản chất cốt lõi của thử nghiệm A/B (A/B Testing) trong Marketing là gì?",
+          "options": [
+            "Thay đổi toàn bộ chiến dịch theo từng tháng để so sánh hiệu quả giữa giai đoạn trước và sau",
+            "Hiển thị ngẫu nhiên hai phiên bản của một yếu tố cho các nhóm người dùng khác nhau để chọn ra phương án tối ưu dựa trên dữ liệu",
+            "Chia đều ngân sách quảng cáo sang hai kênh truyền thông khác nhau để tìm ra nền tảng có chi phí thấp nhất",
+            "Tổ chức khảo sát ý kiến chủ quan của khách hàng trước khi quyết định thiết kế trang đích hoặc viết quảng cáo"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết định nghĩa thử nghiệm A/B là việc hiển thị ngẫu nhiên hai phiên bản của một phần tử (như hình ảnh, tiêu đề email, CTA) cho hai nhóm đối tượng riêng biệt để theo dõi kết quả thực tế và đưa ra quyết định dựa trên dữ liệu.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "cach-the-he-z-su-dung-ai-de-xay-dung-thuong-hieu-ca-nhan-dau-la-cach-ma-toi-xay-dung-su-hien-dien-tren-linkedin-va-da-tiep-can-hon-140-trieu-nguoi",
+      "categorySlug": "social-video-marketing",
+      "title": "Cách thế hệ Z sử dụng AI để xây dựng thương hiệu cá nhân – đâu là cách mà tôi xây dựng sự hiện diện trên LinkedIn và đã tiếp cận hơn 140 triệu người",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, đâu là chiến lược cốt lõi giúp tác giả Gen Z ứng dụng AI để xây dựng thương hiệu cá nhân thành công trên LinkedIn?",
+          "options": [
+            "Dùng AI viết và đăng tải tự động toàn bộ nội dung mỗi ngày mà không cần định hướng trước",
+            "Sử dụng AI như cộng sự để lập chiến lược thương hiệu, xác định giọng điệu, 3 chủ đề chính và bản sắc trực quan",
+            "Tập trung vào duy nhất một ngách chuyên môn hẹp và chỉ sử dụng LinkedIn như kênh tìm việc làm",
+            "Sao chép hoàn toàn phong cách viết của các doanh nhân nổi tiếng kết hợp chạy quảng cáo trả phí"
+          ],
+          "correctIndex": 1,
+          "explanation": "Tác giả đã dùng ChatGPT để xây dựng tài liệu chiến lược thương hiệu, xác định 3 chủ đề cốt lõi (AI, thương hiệu cá nhân, Gen Z), định hình giọng điệu và kết hợp với bản sắc trực quan nhất quán trên LinkedIn.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "vai-tro-chuyen-doi-cua-marketing-trong-viec-thuc-day-thay-doi-xa-hoi",
+      "categorySlug": "chien-luoc-marketing",
+      "title": "Vai trò chuyển đổi của Marketing trong việc thúc đẩy thay đổi xã hội",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, giải pháp cốt lõi nào giúp doanh nghiệp vừa giải quyết các vấn đề xã hội vừa đảm bảo lợi nhuận bền vững thông qua Marketing?",
+          "options": [
+            "Duy trì các chương trình CSR tách biệt hoàn toàn khỏi hoạt động kinh doanh cốt lõi để tránh xung đột lợi ích.",
+            "Áp dụng định hướng lợi nhuận xã hội (SPO) để tích hợp tác động xã hội trực tiếp vào sứ mệnh và chiến lược kinh doanh.",
+            "Tạm gác kỳ vọng của người tiêu dùng về tính bền vững để ưu tiên tối đa hóa lợi nhuận ngắn hạn cho cổ đông.",
+            "Chỉ triển khai các chiến dịch truyền thông từ thiện mang tính thời điểm thay vì thay đổi quy trình vận hành."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh doanh nghiệp cần vượt ra ngoài CSR truyền thống để áp dụng định hướng lợi nhuận xã hội (SPO), biến tác động xã hội thành trọng tâm chiến lược. Marketing dịch vụ đóng vai trò kết nối các chức năng nội bộ nhằm liên kết đóng góp xã hội với mục tiêu kinh doanh bền vững.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "the-he-z-ai-va-suc-manh-cua-marketing-sang-tao",
+      "categorySlug": "ai-marketing",
+      "title": "Thế hệ Z, AI và sức mạnh của Marketing sáng tạo",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong kỷ nguyên AI đang định hình lại hoạt động tiếp thị, bài viết khẳng định chiến lược cốt lõi nào giúp doanh nghiệp kết nối hiệu quả với thế hệ người ra quyết định mới?",
+          "options": [
+            "Tăng cường ngân sách cho quảng cáo thương hiệu truyền thống và bảng thông số kỹ thuật sản phẩm.",
+            "Ưu tiên tiếp thị do người sáng tạo dẫn dắt để mang lại tiếng nói chân thực, lấy con người làm trung tâm.",
+            "Dùng các công cụ AI sản xuất nội dung hàng loạt để thay thế hoàn toàn vai trò của nhân sự sáng tạo.",
+            "Phó mặc việc truyền thông cho các agency bên ngoài để đánh bóng thông điệp thương hiệu."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh thế hệ người ra quyết định mới tin tưởng người sáng tạo hơn thương hiệu truyền thống, trong khi AI chưa thể thay thế được sự tinh tế và chân thực của con người. Do đó, doanh nghiệp cần tích hợp chiến lược tiếp thị lấy người sáng tạo làm trung tâm như biến chuyên môn nhân viên thành video hoặc tuyển dụng người sáng tạo nội bộ.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "duy-tri-tinh-nhan-sinh-khi-su-dung-cong-cu-ai-tao-sinh-cho-content-marketing",
+      "categorySlug": "seo-content-marketing",
+      "title": "Duy trì tính nhân sinh khi sử dụng công cụ AI tạo sinh cho content marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, đâu là cách tiếp cận tối ưu nhất khi sử dụng công cụ AI tạo sinh trong content marketing?",
+          "options": [
+            "Để AI tự động viết bài hoàn chỉnh từ đầu nhằm tối ưu hóa tốc độ xuất bản.",
+            "Kết hợp hiệu quả của AI tạo sinh với sự giám sát, chuyên môn và kết nối cảm xúc của con người.",
+            "Tuyệt đối không sử dụng AI tạo sinh để bảo vệ hoàn toàn tính nguyên bản và uy tín thương hiệu.",
+            "Giao cho AI đảm nhận phần kiểm chứng dữ liệu sự thật vì máy móc không mắc sai sót."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết khẳng định chiến lược chiến thắng là cân bằng giữa hiệu suất của AI với chuyên môn, khả năng kết nối cảm xúc và sự giám sát của con người. Việc quá phụ thuộc vào AI dễ dẫn đến nội dung chung chung hoặc bịa đặt thông tin, còn việc tránh dùng hoàn toàn lại làm chậm sản xuất và gây kiệt sức.",
+          "diagnosticTag": "ao-giac-ai-prompt"
+        }
+      }
+    },
+    {
+      "slug": "tai-sao-cac-nha-marketing-tiep-tuc-lam-moi-thuong-hieu-thay-vi-dat-cuoc-vao-quang-cao-pho-truong",
+      "categorySlug": "thuong-hieu-hanh-vi-khach-hang",
+      "title": "Tại sao các nhà Marketing tiếp tục làm mới thương hiệu thay vì đặt cược vào quảng cáo phô trương",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, lý do cốt lõi khiến các nhà tiếp thị ưu tiên làm mới thương hiệu thay vì chỉ đặt cược vào quảng cáo phô trương là gì?",
+          "options": [
+            "Để tối đa hóa doanh số ngắn hạn và đạt ROI tức thì trên một kênh quảng cáo duy nhất",
+            "Để tăng sự linh hoạt, thích ứng với hành vi người tiêu dùng mới và giảm phụ thuộc vào tiếp thị hiệu suất ngắn hạn",
+            "Vì việc thay đổi nhận diện thương hiệu giúp doanh nghiệp cắt giảm hoàn toàn ngân sách truyền thông",
+            "Vì khách hàng mục tiêu như Gen Z chỉ quan tâm đến bao bì mới mà không bị ảnh hưởng bởi quảng cáo"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh rằng làm mới thương hiệu giúp doanh nghiệp duy trì sự linh hoạt, kết nối lại với người tiêu dùng đang thay đổi và xây dựng nền tảng tăng trưởng bền vững. Đây cũng là cách giảm sự phụ thuộc quá mức vào tiếp thị hiệu suất ngắn hạn và tạo lợi thế khác biệt ngoài giá cả.",
+          "diagnosticTag": "toi-uu-kenh-ngan-sach"
+        }
+      }
+    },
+    {
+      "slug": "kraft-mang-den-mot-goc-nhin-moi-ve-thuc-pham-cung-voi-google",
+      "categorySlug": "quang-cao-b2b-tang-truong",
+      "title": "Kraft mang đến một góc nhìn mới về thực phẩm cùng với Google",
+      "quiz": {
+        "vi": {
+          "prompt": "Chiến lược cốt lõi nào đã giúp Kraft quảng bá hiệu quả thương hiệu Fresh Take và thúc đẩy khách hàng mua sắm tại cửa hàng của đối tác bán lẻ?",
+          "options": [
+            "Tập trung ngân sách vào quảng cáo tìm kiếm trả phí (SEM) nhằm tiếp cận người dùng đang so sánh giá trực tiếp tại siêu thị",
+            "Sử dụng định dạng Quảng cáo Lightbox tương tác (cung cấp video, công thức, ưu đãi tại cửa hàng) kết hợp nhắm mục tiêu Affinity Segments",
+            "Triển khai chuỗi email marketing tự động để dẫn lưu lượng truy cập về trang thương mại điện tử riêng của Kraft",
+            "Mua quảng cáo hiển thị tĩnh truyền thống theo hình thức tính phí mỗi nghìn lượt hiển thị (CPM) để tối đa hóa độ phủ đại chúng"
+          ],
+          "correctIndex": 1,
+          "explanation": "Kraft đã chọn Quảng cáo Lightbox tương tác (chỉ trả phí khi có tương tác - CPE) để giới thiệu video, công thức nấu ăn và phiếu giảm giá tại cửa hàng đối tác, đồng thời dùng Affinity Segments nhắm tới nhóm người đam mê nấu ăn, đạt gần 600.000 lượt tương tác với CPE chỉ 0,14 USD.",
+          "diagnosticTag": "toi-uu-kenh-ngan-sach"
+        }
+      }
+    },
+    {
+      "slug": "wimbledon-diem-dot-pha-cho-digital-marketing",
+      "categorySlug": "social-video-marketing",
+      "title": "Wimbledon: Điểm đột phá cho Digital Marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, chiến lược cốt lõi nào giúp thương hiệu lâu đời như Wimbledon tránh sự tự mãn và thu hút thế hệ khán giả mới?",
+          "options": [
+            "Chỉ tập trung phục vụ nhóm người hâm mộ quần vợt thuần túy để giữ trọn bản sắc truyền thống.",
+            "Phân khúc rõ ràng các nhóm khán giả, kết hợp trải nghiệm số sáng tạo và chiến dịch tích hợp đa kênh.",
+            "Loại bỏ hoàn toàn kênh ngoại tuyến để dồn toàn bộ ngân sách vào trang thương mại điện tử.",
+            "Chỉ dựa vào sức ảnh hưởng tự nhiên của vận động viên mà không cần đầu tư nội dung trên website."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết chỉ ra nền tảng tiếp thị của Wimbledon là phân khúc 6 nhóm khán giả cụ thể, kết hợp chiến dịch tích hợp trực tuyến - ngoại tuyến cùng trải nghiệm kỹ thuật số (AI, mạng xã hội, website) để tiếp cận người hâm mộ trẻ.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "hyatt-mang-trai-nghiem-thuong-hieu-cua-minh-vao-cuoc-song-voi-cac-giai-phap-cua-google",
+      "categorySlug": "quang-cao-b2b-tang-truong",
+      "title": "Hyatt mang trải nghiệm thương hiệu của mình vào cuộc sống với các giải pháp của Google",
+      "quiz": {
+        "vi": {
+          "prompt": "Đâu là chiến lược cốt lõi giúp Hyatt truyền tải hiệu quả những cải tiến dành cho khách nữ đi công tác thông qua các giải pháp của Google?",
+          "options": [
+            "Chạy chiến dịch Tìm kiếm (Google Search) kết hợp giảm giá phòng sâu để thu hút khách hàng doanh nghiệp đặt phòng ngay lập tức.",
+            "Sử dụng Quảng cáo hộp đèn (Lightbox Ads) tích hợp video giải trí kết hợp YouTube TrueView để truyền tải câu chuyện cải tiến đến đúng khách nữ đi công tác.",
+            "Chuyển toàn bộ ngân sách sang quảng cáo ngoài trời (OOH) tại các sân bay lớn thay vì tiếp cận khách hàng trên các nền tảng kỹ thuật số.",
+            "Chỉ sử dụng tiếp thị qua email cho khách hàng cũ và đo lường hiệu quả hoàn toàn dựa trên lượt nhấp chuột (CPC) thay vì tương tác."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nêu rõ Hyatt đã kết hợp Quảng cáo hộp đèn (Lightbox Ads) đa phương tiện và video YouTube TrueView để nhắm đúng nhóm khách du lịch nữ đi công tác, đạt 500.000 tương tác với CPE thấp hơn 26% mức trung bình.",
+          "diagnosticTag": "toi-uu-kenh-ngan-sach"
+        }
+      }
+    },
+    {
+      "slug": "su-doi-moi-ben-bi-va-phep-mau-cua-disney",
+      "categorySlug": "thuong-hieu-hanh-vi-khach-hang",
+      "title": "Sự đổi mới bền bỉ và phép màu của Disney",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, yếu tố cốt lõi nào giúp thương hiệu Disney duy trì sức hấp dẫn xuyên thế hệ và vị thế dẫn đầu từ năm 1923 đến nay?",
+          "options": [
+            "Chỉ tập trung duy nhất vào sản xuất phim hoạt hình truyền thống với các nhân vật cũ như Mickey và Donald.",
+            "Giữ vững giá trị cốt lõi về giải trí gia đình kết hợp đổi mới không ngừng và mở rộng hệ sinh thái đa kênh.",
+            "Thay thế hoàn toàn di sản kể chuyện truyền thống để tái định vị thành một tập đoàn chuyên về thể thao.",
+            "Cắt giảm toàn bộ hệ thống công viên giải trí và cửa hàng vật lý để chuyển dịch hoàn toàn sang mạng xã hội."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh Disney thành công bền vững nhờ không ngừng đổi mới và mở rộng sang nhiều lĩnh vực giải trí đa kênh, nhưng vẫn luôn giữ vững bản sắc kể chuyện và giá trị cốt lõi mang lại hạnh phúc cho mọi gia đình.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "ehealth-tang-cuong-nhan-dien-thuong-hieu-voi-google-display-ads",
+      "categorySlug": "quang-cao-b2b-tang-truong",
+      "title": "eHealth tăng cường nhận diện thương hiệu với Google Display Ads",
+      "quiz": {
+        "vi": {
+          "prompt": "eHealth đã giải quyết bài toán khó đo lường tác động nhận diện thương hiệu của chiến dịch Google Display Ads bằng cách nào?",
+          "options": [
+            "Chỉ tập trung theo dõi chỉ số tỷ lệ nhấp chuột (CTR) và doanh số chuyển đổi trực tiếp cuối cùng.",
+            "Sử dụng giải pháp Brand Lift để đo lường mức tăng trưởng tìm kiếm thương hiệu thông qua thử nghiệm A/B.",
+            "Chuyển toàn bộ ngân sách từ quảng cáo hiển thị sang quảng cáo tìm kiếm và mạng xã hội truyền thống.",
+            "Gửi khảo sát trực tiếp tới hơn 180 công ty bảo hiểm đối tác để đánh giá mức độ phổ biến thương hiệu."
+          ],
+          "correctIndex": 1,
+          "explanation": "eHealth đã ứng dụng công cụ Brand Lift của Google (so sánh hành vi tìm kiếm giữa nhóm tiếp xúc và chưa tiếp xúc quảng cáo), ghi nhận mức tăng 45% lượt tìm kiếm có thương hiệu.",
+          "diagnosticTag": "sai-lech-do-luong"
+        }
+      }
+    },
+    {
+      "slug": "video-marketing-huong-dan-toan-dien-cho-nam-2025",
+      "categorySlug": "social-video-marketing",
+      "title": "Video Marketing: Hướng dẫn toàn diện cho năm 2025",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, đâu là mô tả chính xác nhất về bản chất và giá trị cốt lõi của Tiếp thị video (Video Marketing)?",
+          "options": [
+            "Ưu tiên đăng tải video trực tiếp lên trang web chính thức thay vì mạng xã hội để kiểm soát hoàn toàn lưu lượng truy cập và liên kết ngược.",
+            "Triển khai chiến lược nội dung video bài bản trên đa kênh nhằm thúc đẩy tương tác, lưu lượng truy cập, tạo khách hàng tiềm năng và xây dựng lòng tin.",
+            "Tập trung sản xuất các video hướng dẫn dài trên 10 phút cho người dùng di động vì video ngắn không đủ thông tin thúc đẩy quyết định mua hàng.",
+            "Sử dụng video như công cụ thay thế hoàn toàn văn bản và SEO truyền thống, giúp thương hiệu đạt thứ hạng cao mà không cần tối ưu từ khóa."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh Tiếp thị video cần được lên chiến lược bài bản và chia sẻ trên nhiều nền tảng để phát huy các lợi ích cốt lõi gồm tăng tương tác, lưu lượng truy cập web, doanh số và uy tín thương hiệu. Các phương án còn lại đều hiểu sai về vai trò đa kênh, thời lượng hoặc cách kết hợp từ khóa SEO cho video.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "gamification-noi-dung-bien-marketing-thanh-san-choi-cho-su-tuong-tac",
+      "categorySlug": "seo-content-marketing",
+      "title": "Gamification nội dung biến Marketing thành sân chơi cho sự tương tác",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, bản chất cốt lõi của Gamification trong tiếp thị nội dung là gì?",
+          "options": [
+            "Biến toàn bộ blog hoặc ứng dụng của thương hiệu thành một trò chơi điện tử hoàn chỉnh.",
+            "Lồng ghép các yếu tố giống trò chơi (thử thách, điểm, huy hiệu) vào nội dung để kích thích tương tác và lòng trung thành.",
+            "Chi trả tiền thưởng trực tiếp để khuyến khích người dùng hoàn thành việc đọc các bài viết dài.",
+            "Loại bỏ hoàn toàn nội dung văn bản truyền thống để thay thế bằng các giải đấu trực tuyến."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nêu rõ Gamification nội dung không nhất thiết phải tạo ra một trò chơi hoàn chỉnh, mà là bổ sung các yếu tố giống trò chơi để khai thác động lực giải trí tự nhiên của con người, giúp chuyển nội dung từ tĩnh sang động và tăng sự gắn kết.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "aviation-american-gin-su-dung-su-hai-huoc-de-nang-cao-tinh-than",
+      "categorySlug": "thuong-hieu-hanh-vi-khach-hang",
+      "title": "Aviation American Gin: Sử dụng sự hài hước để nâng cao tinh thần",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, yếu tố cốt lõi nào giúp Ryan Reynolds tạo nên sự đột phá cho Aviation American Gin khác biệt với các hoạt động đại diện thương hiệu thông thường?",
+          "options": [
+            "Chỉ tập trung gắn tên tuổi cá nhân lên sản phẩm như các chiến dịch quảng cáo nước hoa và chăm sóc da",
+            "Trở thành nguồn sáng tạo đứng sau thương hiệu, kết hợp digital marketing, PR thông minh với tính xác thực và khiếu hài hước tự nhiên",
+            "Thay đổi hoàn toàn công thức chưng cất truyền thống để biến rượu gin thành thức uống rẻ hơn bia",
+            "Chỉ dựa vào sức hút của các sự kiện thể thao như bóng đá Wrexham để bán hàng mà không cần chiến lược nội dung"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết chỉ ra bí quyết của Ryan Reynolds là không chỉ đặt tên lên sản phẩm mà trực tiếp trở thành nguồn sáng tạo, dùng tiếp thị kỹ thuật số và PR khéo léo để xây dựng tính xác thực cùng khiếu hài hước, mỉa mai đặc trưng. Điều này giúp thương hiệu tạo khác biệt trong ngành rượu gin truyền thống và được mua lại với giá hơn 600 triệu USD.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "chevrolet-thuc-day-nhan-thuc-ve-thuong-hieu-cho-mau-xe-traverse-moi-cua-minh",
+      "categorySlug": "quang-cao-b2b-tang-truong",
+      "title": "Chevrolet thúc đẩy nhận thức về thương hiệu cho mẫu xe Traverse mới của mình",
+      "quiz": {
+        "vi": {
+          "prompt": "Chiến lược cốt lõi nào đã giúp Chevrolet thúc đẩy hiệu quả nhận thức thương hiệu và sự tương tác cho mẫu xe Traverse 2014?",
+          "options": [
+            "Tập trung toàn bộ ngân sách vào quảng cáo tìm kiếm trả phí trên máy tính để bàn nhằm tối ưu hóa chuyển đổi trực tiếp.",
+            "Triển khai đa kênh, tái sử dụng video tương tác từ YouTube sang Quảng cáo hộp đèn (Lightbox) và nhắm mục tiêu qua Phân khúc sở thích.",
+            "Chỉ sử dụng quảng cáo chặn trang trên thiết bị di động trong một ngày duy nhất và không mở rộng sang mạng hiển thị.",
+            "Giới hạn đối tượng tiếp cận chỉ trong nhóm khách hàng cũ đã từng mua xe của hãng thông qua các bài đăng trên Google+."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nêu rõ Chevrolet đã triển khai chiến lược đa kênh, đa thiết bị, tái sử dụng nội dung sáng tạo từ tiêu đề trang chủ YouTube sang Quảng cáo hộp đèn (Lightbox) và dùng Phân khúc sở thích (Affinity Segments) để tiếp cận đúng nhóm gia đình năng động.",
+          "diagnosticTag": "toi-uu-kenh-ngan-sach"
+        }
+      }
+    },
+    {
+      "slug": "slack-lam-bung-no-linh-vuc-giao-tiep-trong-kinh-doanh",
+      "categorySlug": "thuong-hieu-hanh-vi-khach-hang",
+      "title": "Slack: Làm bùng nổ lĩnh vực giao tiếp trong kinh doanh",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, yếu tố cốt lõi nào đã giúp Slack tạo nên sự khác biệt và làm bùng nổ lĩnh vực giao tiếp trong kinh doanh?",
+          "options": [
+            "Loại bỏ hoàn toàn các công cụ bên thứ ba như Google Docs hay Asana để người dùng chỉ sử dụng duy nhất một phần mềm.",
+            "Đồng bộ hóa giao tiếp tại một nơi trung tâm nhờ hệ thống kênh riêng biệt, giao diện trực quan và tích hợp rộng rãi với các ứng dụng khác.",
+            "Ra mắt dưới dạng phiên bản beta truyền thống nhằm tận dụng lượng người dùng thành công sẵn có từ tựa game Glitch.",
+            "Chỉ tập trung cải tiến chuỗi email truyền thống và tích hợp độc quyền với nền tảng chia sẻ ảnh Flickr."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nêu rõ Slack trở nên khác biệt nhờ giao diện thân thiện, hệ thống kênh phân loại theo từng dự án và khả năng tích hợp hàng trăm ứng dụng bên thứ ba để tập hợp mọi thông tin liên lạc vào một nhật ký dễ tìm kiếm.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "youtube-va-broadway-cau-chuyen-cinderella",
+      "categorySlug": "social-video-marketing",
+      "title": "YouTube và Broadway: Câu chuyện Cinderella",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong chiến dịch quảng bá vở nhạc kịch \"Cinderella\" trên Broadway, giải pháp cốt lõi nào đã giúp Situation Interactive tiếp cận khán giả địa phương tại New York và tăng 12% doanh số bán vé?",
+          "options": [
+            "Dồn toàn bộ ngân sách truyền thông vào biển quảng cáo tại Quảng trường Thời đại và mui xe taxi để thu hút khách du lịch.",
+            "Phân bổ 10% ngân sách quảng cáo TV sang YouTube TrueView nhằm truyền tải vẻ đẹp vở diễn, kết hợp thử nghiệm A/B để tối ưu nội dung.",
+            "Tập trung truyền thông vào đối tượng trẻ em thông qua phim hoạt hình Disney để giảm sự phụ thuộc vào biến động du lịch theo mùa.",
+            "Sử dụng định dạng quảng cáo video không cho phép bỏ qua trên TV và mạng xã hội để buộc người xem ghi nhớ thương hiệu."
+          ],
+          "correctIndex": 1,
+          "explanation": "Situation Interactive đã chuyển 10% chi tiêu quảng cáo TV sang YouTube TrueView để tiếp cận cả trẻ em lẫn người lớn tại địa phương, dùng cảnh quay lộng lẫy giữ chân người xem và thử nghiệm A/B nội dung, giúp tăng 12% doanh số bán vé chỉ sau 5 tuần.",
+          "diagnosticTag": "toi-uu-kenh-ngan-sach"
+        }
+      }
+    },
+    {
+      "slug": "temu-ke-pha-vo-thuong-mai-dien-tu-giam-gia",
+      "categorySlug": "san-pham-gia-phan-phoi",
+      "title": "Temu: Kẻ phá vỡ thương mại điện tử giảm giá",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, chiến lược cốt lõi nào đã giúp Temu bùng nổ nhanh chóng trên thị trường thương mại điện tử toàn cầu?",
+          "options": [
+            "Tập trung hoàn toàn vào tìm kiếm tự nhiên (SEO) và cắt giảm tối đa chi phí quảng cáo trả phí.",
+            "Bán hàng giảm giá mạnh vận chuyển trực tiếp từ Trung Quốc, cá nhân hóa bằng AI và đổ ngân sách khổng lồ vào quảng cáo trả phí.",
+            "Phát triển hệ thống cửa hàng bán lẻ vật lý cao cấp kết hợp hợp tác độc quyền với Amazon và Shein.",
+            "Chỉ tiếp cận nhóm khách hàng trẻ trên mạng xã hội thông qua các chiến dịch truyền miệng tự nhiên không tốn phí."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nêu rõ Temu tăng trưởng vượt bậc nhờ mô hình hàng giá rẻ vận chuyển trực tiếp từ Trung Quốc, ứng dụng AI để cá nhân hóa mua sắm và chi ngân sách khổng lồ cho quảng cáo trả phí trên Meta, Google cũng như Super Bowl.",
+          "diagnosticTag": "toi-uu-kenh-ngan-sach"
+        }
+      }
+    },
+    {
+      "slug": "food-tube-cua-dau-bep-jamie-oliver-cong-thuc-thanh-cong-tren-youtube",
+      "categorySlug": "social-video-marketing",
+      "title": "Food Tube của đầu bếp Jamie Oliver: Công thức thành công trên YouTube",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, đâu là yếu tố cốt lõi giúp kênh Food Tube của Jamie Oliver bứt phá từ một kênh ít tương tác trở nên thành công trên YouTube?",
+          "options": [
+            "Sử dụng kênh chủ yếu làm nơi lưu trữ video nhúng cho website jamieoliver.com với lịch đăng tải ngẫu hứng.",
+            "Đại tu chiến lược lập trình và phát triển khán giả: ra mắt bùng nổ, hợp tác với YouTuber khác, lăng xê tài năng mới và minh bạch khi tái sử dụng nội dung.",
+            "Dựa hoàn toàn vào danh tiếng sẵn có từ truyền hình truyền thống để thu hút lượt xem tự nhiên mà không cần thay đổi cách làm nội dung.",
+            "Đầu tư toàn bộ ngân sách vào quảng cáo trả phí để kéo lượt xem thay vì xây dựng cộng đồng hay kết nối với khán giả."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh danh tiếng truyền thống hay việc tải video ngẫu hứng để nhúng web không giúp kênh phát triển. Thành công của Food Tube đến từ việc đại tu chiến lược: tổ chức sự kiện ra mắt lớn, hợp tác cùng các YouTuber nổi tiếng (như Epic Meal Time), giới thiệu tài năng mới chân thực và gắn nhãn minh bạch khi dùng lại nội dung truyền hình.",
+          "diagnosticTag": "toi-uu-kenh-ngan-sach"
+        }
+      }
+    },
+    {
+      "slug": "vi-du-ve-marketing-b2b-qua-email-yeu-thich-cua-toi-ma-ban-co-the-hoc-hoi-duoc",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "title": "Ví dụ về Marketing B2B qua Email yêu thích của tôi mà bạn có thể học hỏi được",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, ba thành phần cốt lõi tạo nên một email marketing B2B có giá trị và hiệu quả là gì?",
+          "options": [
+            "Thêm tên người nhận vào lời chào, tập trung quảng bá tính năng sản phẩm và gửi đồng loạt cho toàn bộ danh sách.",
+            "Cá nhân hóa dựa trên phân khúc hoặc tín hiệu, nội dung ngắn gọn giàu giá trị và lời kêu gọi hành động mạnh mẽ.",
+            "Sử dụng mẫu email cố định không phân khúc, viết nội dung dài dòng chi tiết và hạn chế đưa vào câu chuyện khách hàng.",
+            "Tập trung tiếp cận người tiêu dùng cá nhân, ưu tiên các lời sáo rỗng để tạo thiện cảm và bỏ qua dòng tiêu đề phụ."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết khẳng định một email B2B chất lượng cần hội tụ đủ 3 yếu tố: cá nhân hóa sâu qua phân khúc và tín hiệu ý định, nội dung sắc nét tập trung vào giá trị giải quyết vấn đề (thay vì chỉ quảng bá sản phẩm) và lời kêu gọi hành động mạnh mẽ.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "dove-mot-cach-tiep-can-hoan-hao-cho-digital-marketing",
+      "categorySlug": "thuong-hieu-hanh-vi-khach-hang",
+      "title": "Dove: Một cách tiếp cận hoàn hảo cho Digital Marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, đâu là yếu tố cốt lõi tạo nên sự khác biệt và thành công trong chiến lược Digital Marketing của Dove?",
+          "options": [
+            "Tập trung quảng bá tính năng làm sạch vượt trội và mở rộng liên tục các dòng sản phẩm chăm sóc cá nhân giá rẻ.",
+            "Đặt kỹ thuật số làm trọng tâm để xây dựng cộng đồng, tôn vinh vẻ đẹp thực sự và thúc đẩy lòng tự trọng thay vì che giấu khuyết điểm.",
+            "Tiên phong ứng dụng hình ảnh người mẫu chuyên nghiệp và trí tuệ nhân tạo (AI) để định hình các chuẩn mực cái đẹp hoàn hảo.",
+            "Loại bỏ hoàn toàn các hình thức quảng cáo ngoài trời để chuyển toàn bộ ngân sách sang sản xuất video ngắn trên mạng xã hội."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh kỹ thuật số là cốt lõi giúp Dove xây dựng cộng đồng vững mạnh, khởi xướng các cuộc trò chuyện về lòng tự trọng và sự chấp nhận bản thân (qua chiến dịch Real Beauty, Dự án Tự trọng) thay vì đi theo lối mòn quảng cáo khắc phục khuyết điểm.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "moi-tinh-pha-ky-luc-giua-evian-va-youtube",
+      "categorySlug": "social-video-marketing",
+      "title": "Mối tình phá kỷ lục giữa evian® và YouTube",
+      "quiz": {
+        "vi": {
+          "prompt": "Chiến lược cốt lõi nào đã giúp evian® giải quyết bài toán ngân sách và đạt thành công vang dội toàn cầu với chiến dịch Baby&Me trên YouTube?",
+          "options": [
+            "Dồn toàn bộ ngân sách vào quảng cáo truyền hình 30 giây truyền thống tại tất cả 143 quốc gia.",
+            "Sử dụng định dạng quảng cáo ép buộc không thể bỏ qua để tối đa hóa lượt hiển thị đại trà.",
+            "Đặt video sáng tạo mang tính giải trí làm trọng tâm, kết hợp TrueView và YouTube Analytics để tiếp cận đúng đối tượng.",
+            "Chỉ tập trung phát triển ứng dụng tạo ảnh em bé mà không đầu tư vào nền tảng video trực tuyến."
+          ],
+          "correctIndex": 2,
+          "explanation": "Vì ngân sách TV bị giới hạn ở nhiều quốc gia, evian® đã đặt video YouTube mang tính giải trí làm trọng tâm thay cho thông điệp gượng ép, đồng thời dùng TrueView và YouTube Analytics để thu hút đúng người xem tự nguyện tương tác và tối ưu chiến dịch theo thời gian thực.",
+          "diagnosticTag": "toi-uu-kenh-ngan-sach"
+        }
+      }
+    },
+    {
+      "slug": "tieng-noi-cua-khach-hang-voc-thu-thap-du-lieu-phan-tich-hop-ly-de-dua-ra-chien-luoc",
+      "categorySlug": "nghien-cuu-thi-truong",
+      "title": "Tiếng nói của khách hàng (VoC): Thu thập dữ liệu + phân tích hợp lý để đưa ra chiến lược",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, đâu là bản chất cốt lõi của chiến lược Tiếng nói của khách hàng (VoC)?",
+          "options": [
+            "Chỉ giao cho bộ phận hỗ trợ xử lý các đánh giá tiêu cực nhằm giảm thiểu khủng hoảng truyền thông.",
+            "Thu thập, hợp nhất và phân tích phản hồi đa kênh giữa các phòng ban để cải thiện sản phẩm và trải nghiệm khách hàng.",
+            "Triển khai khảo sát hàng loạt nhằm tăng lượng tương tác của người dùng trên các kênh mạng xã hội.",
+            "Theo dõi thảo luận trên diễn đàn cộng đồng để sao chép ý tưởng phát triển sản phẩm từ đối thủ."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh VoC là phương pháp thu thập, hợp nhất phản hồi từ nhiều kênh và chia sẻ giữa mọi phòng ban để cùng tinh chỉnh sản phẩm, dịch vụ và nâng cao trải nghiệm tổng thể của khách hàng.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "guinness-tu-black-stuff-den-vang-ky-thuat-so",
+      "categorySlug": "thuong-hieu-hanh-vi-khach-hang",
+      "title": "Guinness: Từ Black Stuff đến Vàng kỹ thuật số",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, yếu tố cốt lõi nào giúp thương hiệu Guinness duy trì sức hút toàn cầu suốt hơn 250 năm cho đến kỷ nguyên số và thế hệ Z?",
+          "options": [
+            "Liên tục tung ra các chương trình giảm giá mạnh từ khi mới thành lập để chiếm lĩnh thị phần bia đen.",
+            "Tính nhất quán của thương hiệu, quảng cáo sáng tạo giàu cảm xúc kết hợp cùng chất lượng và cải tiến sản phẩm.",
+            "Chỉ tập trung phát triển du lịch trải nghiệm tại Guinness Storehouse và thu hẹp hoạt động xuất khẩu.",
+            "Thay đổi hoàn toàn công thức truyền thống sang đồ uống không cồn để loại bỏ các dòng bia lâu đời."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết chỉ ra thành công bền vững của Guinness đến từ sự tận tâm với tính nhất quán thương hiệu, các chiến dịch quảng cáo giàu cảm xúc, cùng nền tảng chất lượng và cải tiến sản phẩm liên tục (như bia đóng lon có tiện ích tạo bọt và Guinness 0.0).",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "thanh-cong-cua-vice-tren-youtube-tang-luong-nguoi-xem-ben-vung-thong-qua-cac-video-dot-pha",
+      "categorySlug": "social-video-marketing",
+      "title": "Thành công của VICE trên YouTube: Tăng lượng người xem bền vững thông qua các video đột phá",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, chiến lược cốt lõi nào đã giúp VICE đạt được sự tăng trưởng người xem bền vững trên YouTube?",
+          "options": [
+            "Sản xuất video ngắn theo thị hiếu số đông thay vì làm phim tài liệu dài",
+            "Chi ngân sách lớn để mua vị trí quảng cáo độc quyền trên trang chủ YouTube",
+            "Phát huy thế mạnh phim tài liệu dài kết hợp tối ưu chia sẻ ngoài trang, danh sách phát và hình thu nhỏ",
+            "Hạn chế nhúng video lên blog hay mạng xã hội khác để tập trung hoàn toàn vào lượt xem nội bộ"
+          ],
+          "correctIndex": 2,
+          "explanation": "VICE chỉ xây dựng được lượng khán giả ổn định khi quay lại thế mạnh phim tài liệu dài tập hấp dẫn và tối ưu hóa chia sẻ ngoài trang, danh sách phát cũng như hình thu nhỏ để khuếch đại hiệu quả từ các video đột phá.",
+          "diagnosticTag": "toi-uu-kenh-ngan-sach"
+        }
+      }
+    },
+    {
+      "slug": "land-rover-tim-thay-thanh-cong-voi-quang-cao-tuong-tac",
+      "categorySlug": "quang-cao-b2b-tang-truong",
+      "title": "Land Rover tìm thấy thành công với quảng cáo tương tác",
+      "quiz": {
+        "vi": {
+          "prompt": "Điểm cốt lõi nào giúp chiến dịch quảng cáo tương tác cho mẫu Range Rover của Land Rover đạt hiệu quả cao về cả nhận thức thương hiệu lẫn chi phí?",
+          "options": [
+            "Chỉ chạy quảng cáo YouTube Masthead cố định trong 12 ngày với mô hình trả phí theo lượt nhấp (CPC) để tăng lượng truy cập website.",
+            "Kết hợp YouTube Masthead 24 giờ để phủ sóng nhận thức, sau đó dùng Masthead Lightbox tiếp thị lại và trả phí theo tương tác (CPE) để tối ưu ngân sách.",
+            "Tập trung hoàn toàn vào quảng cáo banner tĩnh chuẩn IAB và trả phí theo lượt hiển thị (CPM) nhằm giảm chi phí tiếp cận xuống mức thấp nhất.",
+            "Thiết lập quảng cáo tự động mở rộng ngay lập tức không cần độ trễ di chuột để ép buộc người dùng xem hết nội dung video."
+          ],
+          "correctIndex": 1,
+          "explanation": "Land Rover dùng YouTube Masthead trong 24 giờ để tạo độ phủ lớn (hơn 23 triệu người dùng), sau đó tiếp thị lại bằng Masthead Lightbox theo mô hình CPE (chỉ trả tiền cho tương tác đủ điều kiện sau 2 giây di chuột), giúp tối ưu ngân sách và đạt tỷ lệ tương tác 3,65%.",
+          "diagnosticTag": "toi-uu-kenh-ngan-sach"
+        }
+      }
+    },
+    {
+      "slug": "neu-ban-khong-chon-xanh-toi-se-lam-thay-khi-nao-nguoi-tieu-dung-bu-dap-cho-hanh-vi-khong-ben-vung-cua-doi-tac",
+      "categorySlug": "thuong-hieu-hanh-vi-khach-hang",
+      "title": "Nếu Bạn Không Chọn Xanh, Tôi Sẽ Làm Thay! Khi Nào Người Tiêu Dùng Bù Đắp Cho Hành Vi Không Bền Vững Của Đối Tác?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo nghiên cứu trong bài viết, khi nào một cá nhân có xu hướng hành động bền vững hơn để bù đắp cho hành vi không bền vững của đối tác?",
+          "options": [
+            "Khi cá nhân đó ở vị trí quyền lực thấp trong mối quan hệ và muốn làm hài lòng đối tác.",
+            "Khi cá nhân đó giữ quyền lực cao trong mối quan hệ và có bản sắc xanh rõ nét nhằm duy trì bản sắc bền vững của cặp đôi.",
+            "Trong mọi trường hợp chứng kiến đối tác thiếu bền vững, bất kể mức độ quyền lực hay sự quan tâm đến môi trường.",
+            "Khi cá nhân đó có bản sắc xanh yếu nhưng bị tác động bởi chuẩn mực xã hội ở nơi công cộng."
+          ],
+          "correctIndex": 1,
+          "explanation": "Nghiên cứu cho thấy người có quyền lực cao trong mối quan hệ cảm thấy có trách nhiệm duy trì bản sắc chung của cặp đôi nên sẽ bù đắp cho hành vi không bền vững của đối tác, và hiệu ứng này giảm đi khi bản sắc xanh của họ yếu.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "khi-quang-cao-hieu-qua-phan-tac-dung-rui-ro-cua-viec-theo-doi-quang-cao-tac-dong-den-nguoi-tieu-dung",
+      "categorySlug": "thuong-hieu-hanh-vi-khach-hang",
+      "title": "Khi quảng cáo hiệu quả phản tác dụng: Rủi ro của việc theo dõi quảng cáo [Tác động đến người tiêu dùng]",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, nguyên nhân cốt lõi nào khiến ngay cả những quảng cáo cá nhân hóa đạt hiệu quả cao vẫn có thể phản tác dụng và làm người dùng từ chối theo dõi?",
+          "options": [
+            "Người tiêu dùng lo ngại các quy định như GDPR hay CCPA không đủ sức bảo vệ dữ liệu khi họ tương tác với quảng cáo.",
+            "Tần suất hiển thị lặp lại quá nhiều gây ra sự hao mòn quảng cáo, khiến nhóm khách hàng nhạy cảm chọn tắt theo dõi.",
+            "Các mạng quảng cáo tự động tăng giá đấu thầu khi nhận thấy chiến dịch hiệu quả, làm giảm lợi nhuận của doanh nghiệp.",
+            "Quảng cáo dựa trên dữ liệu theo dõi chỉ phù hợp với giai đoạn cuối phễu mua hàng nên không tạo ra giá trị thông tin mới."
+          ],
+          "correctIndex": 1,
+          "explanation": "Nghiên cứu chỉ ra một nghịch lý là dù quảng cáo hiệu quả và có liên quan, việc hiển thị quá thường xuyên vẫn gây ra sự nhàm chán (hao mòn quảng cáo), thúc đẩy người dùng chọn không tham gia theo dõi để tránh bị làm phiền.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "huong-dan-marketing-giao-duc-cho-truong-dai-hoc",
+      "categorySlug": "chien-luoc-marketing",
+      "title": "Hướng dẫn Marketing giáo dục cho trường đại học",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, đâu là chiến lược cốt lõi giúp trường đại học khắc phục tình trạng nhầm lẫn thương hiệu và trải nghiệm thiếu kết nối?",
+          "options": [
+            "Giao toàn bộ quyền tự chủ về công nghệ và thương hiệu cho từng khoa tự triển khai độc lập.",
+            "Thống nhất và liên kết các hoạt động tiếp thị, truyền thông một cách tập trung trên toàn trường.",
+            "Áp dụng một thông điệp duy nhất giống hệt nhau cho mọi đối tượng mà không cần cá nhân hóa.",
+            "Cắt giảm bộ phận tiếp thị trung tâm và thuê các agency bên ngoài xử lý riêng lẻ từng phòng ban."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết chỉ ra rằng việc phân tán hoạt động tiếp thị về từng khoa dễ gây kém hiệu quả và nhầm lẫn thương hiệu. Do đó, thống nhất tiếp thị và truyền thông một cách tập trung giúp chia sẻ chi phí, dữ liệu và tạo trải nghiệm kết nối trên toàn trường.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "5-cach-ma-cong-cu-phan-tich-ai-co-the-giup-ban-tro-thanh-mot-nha-marketing-gioi-hon",
+      "categorySlug": "ai-marketing",
+      "title": "5 cách mà công cụ phân tích AI có thể giúp bạn trở thành một nhà Marketing giỏi hơn",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, giá trị cốt lõi của các công cụ phân tích tiếp thị AI và nguyên tắc lựa chọn chúng hiệu quả là gì?",
+          "options": [
+            "Cần đầu tư càng nhiều công cụ AI riêng lẻ cho từng bước chiến dịch càng tốt để tối ưu hóa kết quả.",
+            "Giúp tiết kiệm thời gian, khai thác dữ liệu sâu (kênh tối, cảm xúc khách hàng, nhận thức thương hiệu) và chỉ cần chọn công cụ phù hợp nhu cầu.",
+            "Chỉ dùng để tự động hóa việc sản xuất nội dung văn bản và thay thế hoàn toàn đội ngũ dịch vụ khách hàng.",
+            "Chỉ theo dõi được lưu lượng truy cập trên website chính thức mà không phân tích được các cuộc thảo luận trên cộng đồng."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh công cụ phân tích AI giúp tiết kiệm đáng kể thời gian và thu thập thông tin chi tiết từ kênh tối, phân tích tình cảm đến nhận thức thương hiệu. Bạn không cần hàng tá công cụ tách biệt cho từng bước mà chỉ cần chọn giải pháp phù hợp với nhu cầu của mình.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "14-loai-noi-dung-so-ma-ban-co-the-chua-su-dung-du-nhieu-so-voi-tiem-nang-cua-no",
+      "categorySlug": "seo-content-marketing",
+      "title": "14 loại nội dung số mà bạn có thể chưa sử dụng đủ nhiều so với tiềm năng của nó",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, đâu là giá trị cốt lõi khi khai thác các định dạng nội dung số ít phổ biến (như UGC, quay màn hình, mẫu có sẵn) trong Content Marketing?",
+          "options": [
+            "Thay thế hoàn toàn bài viết chuẩn SEO và video truyền thống để cắt giảm toàn bộ ngân sách sản xuất.",
+            "Làm mới ý tưởng sáng tạo, gia tăng niềm tin từ khách hàng và thúc đẩy tương tác, thu hút leads hiệu quả hơn.",
+            "Giúp thương hiệu kiểm soát tuyệt đối mọi thông điệp mà không cần sự tham gia hay phản hồi từ người dùng.",
+            "Đảm bảo nội dung tự động đạt hiệu quả cao trên mọi nền tảng mà không cần hoạt động phân phối hay quảng bá."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh việc áp dụng các định dạng chưa được khai thác đúng mức như UGC, quay màn hình hay mẫu có sẵn giúp tránh cạn kiệt ý tưởng, xây dựng lòng tin (84% người dùng tin UGC hơn influencer trả phí) và thu hút người đăng ký hiệu quả.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "genai-thanh-cong-va-that-bai-o-dau-trong-viec-tao-ra-cac-cau-chuyen-marketing-trai-nghiem",
+      "categorySlug": "ai-marketing",
+      "title": "GenAI thành công và thất bại ở đâu trong việc tạo ra các câu chuyện Marketing trải nghiệm",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo nghiên cứu trong bài viết, nhận định nào phản ánh đúng nhất hiệu quả và hạn chế của GenAI (như ChatGPT) trong Marketing trải nghiệm?",
+          "options": [
+            "GenAI truyền tải các cảm giác vật lý tinh tế tốt hơn con người, nhưng lại hạn chế về tính đa dạng từ vựng ở mọi phiên bản.",
+            "GenAI thúc đẩy ý định mua hàng tốt ở bài đăng không thương hiệu, nhưng yếu về chi tiết giác quan và dễ \"ảo giác\" nên cần con người giám sát.",
+            "GenAI phát huy hiệu quả cao nhất ở các thông điệp gắn thương hiệu cụ thể nhờ khả năng kiểm soát độ chính xác thông tin tuyệt đối.",
+            "Người tiêu dùng luôn dễ dàng nhận ra nội dung do GenAI viết vì AI thường tạo ra văn phong tiêu cực và ít mang lại giá trị hữu ích."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết chỉ ra ChatGPT 4 giúp đa dạng ngôn ngữ và tăng ý định mua hàng (đặc biệt ở nội dung không có thương hiệu). Tuy nhiên, AI khó nắm bắt trải nghiệm giác quan tinh tế, dễ quá tích cực hoặc \"ảo giác\" thông tin nên vẫn cần con người giám sát.",
+          "diagnosticTag": "ao-giac-ai-prompt"
+        }
+      }
+    },
+    {
+      "slug": "50-thuat-ngu-marketing-marketing-buzzwords-can-biet-va-mot-so-thuat-ngu-can-tranh",
+      "categorySlug": "chien-luoc-marketing",
+      "title": "50 thuật ngữ Marketing (Marketing Buzzwords) cần biết và một số thuật ngữ cần tránh",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, nhận định nào phản ánh đúng nhất bản chất và cách sử dụng các thuật ngữ Marketing (Marketing Buzzwords)?",
+          "options": [
+            "Là các từ viết tắt về đo lường như ROI, ROAS dùng để thay thế hoàn toàn ngôn ngữ giao tiếp thông thường.",
+            "Là từ hoặc cụm từ hấp dẫn giúp đơn giản hóa chiến lược, thu hút chú ý, nhưng cần hiểu bản chất và tránh lạm dụng.",
+            "Là các khái niệm chỉ phục vụ việc thiết kế bao bì, logo mà không phản ánh hành vi hay giá trị khách hàng.",
+            "Là những từ ngữ càng phức tạp càng tốt nhằm tạo sự bí ẩn và hạn chế công chúng thảo luận về thương hiệu."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nêu rõ thuật ngữ tiếp thị là những từ hoặc cụm từ hấp dẫn giúp đơn giản hóa chiến lược, thu hút sự chú ý và mô tả hành vi tiêu dùng. Người làm Marketing cần hiểu đúng bản chất đằng sau chúng và biết chọn lọc để tránh những từ gây phản cảm.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "spin-content-sang-tao-noi-dung",
+      "categorySlug": "seo-content-marketing",
+      "title": "Spin Content & Sáng Tạo Nội Dung",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, đâu là cách áp dụng kỹ thuật Spin Content hiệu quả và thân thiện với SEO?",
+          "options": [
+            "Sử dụng phần mềm thay thế từ đồng nghĩa hàng loạt để tối đa hóa số lượng bài viết trong thời gian ngắn.",
+            "Giữ lại ý chính nhưng biên tập lại khéo léo, đổi bố cục, bổ sung ví dụ hoặc giá trị mới và ưu tiên trải nghiệm người đọc.",
+            "Loại bỏ hoàn toàn thông tin gốc và thay đổi bản chất định nghĩa để đạt độ độc nhất (unique) tuyệt đối.",
+            "Tuyệt đối tránh tham khảo bài viết cùng chủ đề vì mọi hình thức viết lại nội dung đều bị Google đánh giá là spam."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh spin content chỉ hiệu quả khi được thực hiện có chiến lược: giữ thông tin cốt lõi, làm mới cách trình bày, bổ sung ví dụ/dữ liệu hữu ích cho người đọc, tránh thay từ máy móc gây kém chất lượng và bị Google phạt.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "giua-luc-thue-quan-tang-cao-cac-nha-marketing-tim-den-cac-giai-phap-ai-de-tang-cuong-suc-sang-tao",
+      "categorySlug": "ai-marketing",
+      "title": "Giữa lúc thuế quan tăng cao, các nhà Marketing tìm đến các giải pháp AI để tăng cường sức sáng tạo",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong bối cảnh ngân sách chịu áp lực từ thuế quan và chi phí tăng cao, các thương hiệu như Mars ứng dụng giải pháp AI của CreativeX nhằm mục tiêu cốt lõi nào?",
+          "options": [
+            "Tự động tạo mới hoàn toàn các video quảng cáo để thay thế vai trò của các agency sáng tạo.",
+            "Đánh giá và tối ưu chất lượng tài sản sáng tạo theo chuẩn thương hiệu và từng nền tảng nhằm giảm lãng phí chi tiêu quảng cáo.",
+            "Thay thế hoàn toàn việc đo lường phạm vi tiếp cận và kiểm soát tần suất trong các chiến dịch trả phí.",
+            "Tự động điều chỉnh giá thầu quảng cáo theo thời gian thực dựa trên biến động giá nguyên liệu thô."
+          ],
+          "correctIndex": 1,
+          "explanation": "Mars sử dụng công cụ AI đánh giá 'trước khi bay' để kiểm tra từng yếu tố sáng tạo theo quy chuẩn thương hiệu và đặc thù từng nền tảng như TikTok, Instagram Reels hay Amazon. Nhờ đó, tỷ lệ quảng cáo đạt chuẩn tăng từ dưới 30% lên 80%, giúp tránh lãng phí hàng triệu USD ngân sách truyền thông và thúc đẩy doanh số.",
+          "diagnosticTag": "toi-uu-kenh-ngan-sach"
+        }
+      }
+    },
+    {
+      "slug": "insight-for-strategy",
+      "categorySlug": "nghien-cuu-thi-truong",
+      "title": "Insight for strategy",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, đâu là nguyên nhân chính khiến nhiều doanh nghiệp lãng phí chi phí và không đạt hiệu quả khi nghiên cứu Customer Insight (CI)?",
+          "options": [
+            "Ngân sách nghiên cứu quá thấp khiến doanh nghiệp không thể thuê các agency chuyên nghiệp.",
+            "Thiết kế đề bài nghiên cứu không rõ ràng, đặt quá nhiều mục tiêu cùng lúc và thiếu tính ưu tiên.",
+            "Báo cáo phân tích dữ liệu thu thập được quá sơ sài, thiếu số liệu từ khảo sát định lượng.",
+            "Doanh nghiệp quy mô vừa và nhỏ không có đủ tệp khách hàng để thực hiện phỏng vấn sâu."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết chỉ ra rằng hiệu quả nghiên cứu CI không phụ thuộc vào ngân sách hay báo cáo công phu, mà thường thất bại do đề bài thiếu rõ ràng và quá nhiều mục tiêu thiếu ưu tiên, khiến quá trình khai thác bị lan man và không đào sâu được insight.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "tam-ly-hoc-cua-noi-dung-dang-ngan-tai-sao-chung-ta-thich-video-ngan-gon",
+      "categorySlug": "thuong-hieu-hanh-vi-khach-hang",
+      "title": "Tâm lý học của nội dung dạng ngắn: Tại sao chúng ta thích video ngắn gọn",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo phân tích tâm lý học trong bài viết, nguyên nhân cốt lõi khiến người tiêu dùng ưa chuộng video dạng ngắn (thường dưới 60 giây) là gì?",
+          "options": [
+            "Các nền tảng như TikTok và Instagram giới hạn thuật toán chỉ phân phối các video dưới 47 giây.",
+            "Khả năng tập trung của con người ngày càng thu hẹp, trung bình chỉ còn khoảng 47 giây trên một màn hình.",
+            "Người xem không muốn tiếp nhận thông tin quan trọng ở phần đầu mà chỉ thích nội dung kéo dài.",
+            "Video ngắn có chi phí sản xuất thấp nên các thương hiệu bắt buộc người dùng phải xem định dạng này."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết dẫn nghiên cứu của Tiến sĩ Gloria Mark cho thấy thời gian tập trung trung bình của con người đã giảm từ 2,5 phút (năm 2004) xuống còn khoảng 47 giây hiện nay, khiến định dạng video ngắn gọn, dễ hiểu trở nên phù hợp hơn.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "11-chien-luoc-tao-khach-hang-tiem-nang-de-co-duoc-khach-hang-tiem-nang-chat-luong-cao",
+      "categorySlug": "quang-cao-b2b-tang-truong",
+      "title": "11 Chiến lược tạo khách hàng tiềm năng để có được khách hàng tiềm năng chất lượng cao",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, mục tiêu cốt lõi của một chiến lược tạo khách hàng tiềm năng chất lượng cao là gì?",
+          "options": [
+            "Yêu cầu khách hàng điền thật nhiều thông tin cá nhân chi tiết trên biểu mẫu để lọc đối tượng ngay lập tức.",
+            "Khuyến khích chia sẻ thông tin liên lạc nhằm xác định nhóm có ý định mua cao và xây dựng lòng tin chuyển đổi.",
+            "Chỉ tập trung tăng lượt truy cập vào trang chủ mà không cần xây dựng trang đích hay lời kêu gọi hành động.",
+            "Loại bỏ hoàn toàn bước tiếp cận qua email để ép khách hàng mua sản phẩm ngay từ lần tương tác đầu tiên."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nêu rõ chiến lược tạo khách hàng tiềm năng nhằm khiến khách hàng chia sẻ thông tin liên lạc, từ đó xác định nhóm có ý định mua cao và xây dựng lòng tin để khuyến khích chuyển đổi. Các chiến thuật như làm trang đích, tối ưu biểu mẫu đơn giản và SEO đều phục vụ mục tiêu lấp đầy phễu bán hàng và danh sách email này.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "huong-dan-toi-uu-de-tao-chien-luoc-content-marketing",
+      "categorySlug": "seo-content-marketing",
+      "title": "Hướng dẫn tối ưu để tạo kế hoạch Content Marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, ở cấp độ tổng quan, một kế hoạch Content Marketing cần bao gồm tối thiểu những yếu tố cốt lõi nào?",
+          "options": [
+            "Ngân sách quảng cáo trả phí, công cụ thiết kế đồ họa, lịch đăng bài và đội ngũ sản xuất.",
+            "Mục tiêu cụ thể, thông tin chi tiết về đối tượng khán giả, các loại nội dung và kế hoạch quảng cáo.",
+            "Danh sách từ khóa tìm kiếm, số lượng liên kết ngược (backlink), tỷ lệ nhấp chuột và doanh số.",
+            "Bộ nhận diện thương hiệu, kịch bản chốt đơn bán hàng, báo cáo doanh thu và phân tích đối thủ."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nêu rõ ở cấp độ cao, một kế hoạch Content Marketing tối thiểu phải có 4 yếu tố: mục tiêu cụ thể, thông tin chi tiết về đối tượng, các loại nội dung sẽ tạo và kế hoạch quảng cáo để phân phối nội dung.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "nghien-cuu-sau-sac-schadenfreude-va-sympathy-cac-thuong-hieu-nen-tiep-can-hanh-vi-xau-cua-khach-hang-trung-thanh-tren-phuong-tien-truyen-thong-xa-hoi-nhu-the-nao",
+      "categorySlug": "thuong-hieu-hanh-vi-khach-hang",
+      "title": "Schadenfreude và Sympathy: Các thương hiệu nên tiếp cận hành vi xấu của khách hàng trung thành trên phương tiện truyền thông xã hội như thế nào",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo nghiên cứu trong bài viết, thương hiệu nên xử lý thế nào khi khách hàng trung thành bình luận thiếu văn minh (chế giễu, hả hê) để bảo vệ thương hiệu trước một khiếu nại trên mạng xã hội?",
+          "options": [
+            "Thụ động bỏ qua cuộc tranh cãi C2C để tránh làm xung đột lan rộng trên mạng xã hội.",
+            "Chỉ can thiệp nếu bình luận ác ý xuất phát từ kẻ phá đám (troll), còn với khách hàng trung thành thì bỏ qua.",
+            "Chủ động lên án hành vi thiếu văn minh đó nhằm bảo vệ hình ảnh thương hiệu và ý định mua hàng của người quan sát.",
+            "Đồng tình với khách hàng trung thành để củng cố mối quan hệ với nhóm khách hàng cốt lõi."
+          ],
+          "correctIndex": 2,
+          "explanation": "Nghiên cứu cho thấy bình luận thiếu văn minh mang thái độ schadenfreude từ khách hàng trung thành khơi gợi sự đồng cảm của người quan sát dành cho nạn nhân, gây tổn hại thương hiệu nhiều hơn cả kẻ phá đám. Do đó, thương hiệu cần tích cực lên án sự thiếu văn minh này thay vì bỏ qua hoặc đồng tình.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "cach-chia-nho-chu-de-content-seo",
+      "categorySlug": "seo-content-marketing",
+      "title": "Cách Chia Nhỏ Chủ Đề Content Seo",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, khi một website nhỏ hoặc mới triển khai content SEO ở chủ đề cạnh tranh cao, giải pháp cốt lõi là gì?",
+          "options": [
+            "Viết một bài tổng hợp lớn giống các trang đầu ngành để kéo lên TOP toàn bộ hàng trăm từ khóa cùng lúc.",
+            "Chia nhỏ chủ đề theo từng ý định tìm kiếm chi tiết, nhắm từ khóa dài/ngách và làm rõ điểm khác biệt của mỗi bài.",
+            "Đăng 2 đến 3 bài có nội dung tương tự nhau cho cùng một từ khóa chính để tăng cơ hội được Google lập chỉ mục.",
+            "Chỉ chọn những từ khóa có lượng tìm kiếm lớn nhất và bỏ qua hoàn toàn các từ khóa ngách để tiết kiệm nguồn lực."
+          ],
+          "correctIndex": 1,
+          "explanation": "Tác giả khuyên các website nhỏ không nên dàn trải viết bài tổng hợp như các trang lớn mà cần tách nhỏ chủ đề theo ý định tìm kiếm riêng, nhắm vào từ khóa dài/ngách (có kiểm tra allintitle) và nhấn mạnh điểm khác biệt giữa các bài.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "22-diem-tiep-xuc-khach-hang-se-toi-uu-hoa-hanh-trinh-khach-hang-cua-ban",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "title": "22 Điểm tiếp xúc khách hàng sẽ tối ưu hóa hành trình khách hàng của bạn",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, mục đích cốt lõi của việc xác định và lập bản đồ các điểm tiếp xúc khách hàng (Customer Touchpoints) là gì?",
+          "options": [
+            "Chỉ tập trung thu hút khách hàng tiềm năng trên mạng xã hội ở giai đoạn trước khi mua",
+            "Nhận diện tương tác xuyên suốt hành trình để loại bỏ cản trở, cải thiện trải nghiệm và thúc đẩy mua lặp lại",
+            "Thay thế hoàn toàn đội ngũ dịch vụ khách hàng bằng các mẫu bản đồ hành trình tự động",
+            "Đo lường chi phí quảng cáo chi tiết trên từng nền tảng truyền thông xã hội"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nêu rõ điểm tiếp xúc diễn ra trong suốt hành trình (trước, trong và sau khi mua) và ảnh hưởng trực tiếp đến nhận thức thương hiệu. Việc lập bản đồ giúp bộ phận Marketing và dịch vụ khách hàng phát hiện điểm gây cản trở để loại bỏ, qua đó nâng cao sự hài lòng và biến khách hàng thành người mua lặp lại.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "cach-tinh-thoi-gian-ra-mat-san-pham-cua-ban-de-dat-duoc-thanh-cong-toi-da",
+      "categorySlug": "san-pham-gia-phan-phoi",
+      "title": "Cách tính thời gian ra mắt sản phẩm của bạn để đạt được thành công tối đa",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo nghiên cứu trong bài viết, nguyên tắc cốt lõi để định thời điểm ra mắt sản phẩm đạt thành công tối đa là gì?",
+          "options": [
+            "Luôn ra mắt sản phẩm càng sớm càng tốt để chiếm lĩnh lợi thế tiên phong trên thị trường.",
+            "Điều chỉnh sự phối hợp nội bộ của công ty đồng bộ với mức độ sẵn sàng của các bên liên quan.",
+            "Chỉ tập trung nâng cấp tính năng công nghệ mà không cần quan tâm đến tiêu chuẩn pháp lý hay văn hóa.",
+            "Đợi thị trường bão hòa hoàn toàn rồi mới tung sản phẩm tương tự nhằm giảm thiểu rủi ro thất bại."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết khẳng định thành công khi ra mắt sản phẩm phụ thuộc vào thời điểm hiệp lực, tức là đồng bộ hóa sự phối hợp nội bộ của doanh nghiệp với mức độ sẵn sàng của các bên liên quan. Việc triển khai quá sớm hoặc quá muộn khi thiếu sự phù hợp này đều có nguy cơ dẫn đến thất bại hoặc bỏ lỡ cơ hội.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "thi-nghiem-lieu-tuong-tac-som-co-lam-tang-pham-vi-tiep-can-tren-instagram-khong",
+      "categorySlug": "social-video-marketing",
+      "title": "Liệu tương tác sớm có làm tăng phạm vi tiếp cận trên Instagram không?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, việc tạo ra tương tác sớm (đặc biệt trong giờ đầu tiên) mang lại tác động cốt lõi nào cho bài đăng trên Instagram?",
+          "options": [
+            "Giúp bài đăng đạt phạm vi tiếp cận 100% tới toàn bộ người theo dõi hiện tại",
+            "Báo hiệu cho thuật toán rằng nội dung có giá trị để mở rộng phạm vi tiếp cận tới nhiều người hơn",
+            "Cho phép bỏ qua yếu tố chất lượng nội dung và khung giờ đăng bài mà vẫn lên xu hướng",
+            "Thay thế hoàn toàn nhu cầu theo dõi dữ liệu trên Instagram Insights"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lượt thích và bình luận nhanh trong giờ đầu tiên báo hiệu cho thuật toán Instagram rằng bài đăng đáng được hiển thị rộng rãi hơn, kể cả với khán giả mới trên trang Khám phá. Dù vậy, hiệu quả này vẫn cần kết hợp với nội dung tốt và thời điểm đăng phù hợp.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "cac-to-chuc-phi-loi-nhuan-to-chuc-cac-su-kien-sang-tao-de-thu-hut-cac-nha-tai-tro-tiem-nang-va-mo-ra-nhieu-co-hoi-cho-di-hon",
+      "categorySlug": "thuong-hieu-hanh-vi-khach-hang",
+      "title": "Các tổ chức phi lợi nhuận: Tổ chức các sự kiện sáng tạo để thu hút các nhà tài trợ tiềm năng và mở ra nhiều cơ hội cho đi hơn",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo nghiên cứu trong bài viết, cách thức tổ chức sự kiện gây quỹ nào giúp các tổ chức phi lợi nhuận thúc đẩy hành vi quyên góp hiệu quả nhất?",
+          "options": [
+            "Cung cấp hướng dẫn chi tiết từng bước để mọi người tạo ra thành phẩm giống nhau",
+            "Khuyến khích nhà hảo tâm tự do tham gia vào quá trình sáng tạo không theo khuôn mẫu",
+            "Đầu tư ngân sách lớn vào các buổi dạ tiệc sang trọng để nâng tầm hình ảnh tổ chức",
+            "Chú trọng đánh giá chất lượng kết quả sáng tạo cuối cùng để phục vụ việc đấu giá"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết chỉ ra rằng việc tham gia vào quá trình sáng tạo tự do giúp nhà hảo tâm cảm thấy tự chủ và hạnh phúc hơn, từ đó gia tăng mức độ quyên góp. Điều quan trọng nằm ở trải nghiệm sáng tạo chứ không phải hướng dẫn rập khuôn hay kết quả cuối cùng.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "cach-nghe-va-doc-tin-tuc-dinh-hinh-cach-nguoi-tieu-dung-hieu-va-cam-nhan-thong-tin",
+      "categorySlug": "thuong-hieu-hanh-vi-khach-hang",
+      "title": "Cách Nghe và Đọc Tin Tức Định Hình Cách Người Tiêu Dùng Hiểu và Cảm Nhận Thông Tin",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo nghiên cứu trong bài viết, sự khác biệt cốt lõi giữa việc nghe và đọc tin tức ảnh hưởng thế nào đến cách người tiêu dùng tiếp nhận thông tin?",
+          "options": [
+            "Người nghe thường tiếp thu cân bằng cả mặt tích cực và tiêu cực hơn nhờ âm thanh truyền tải ngữ điệu tự nhiên",
+            "Người nghe dễ tập trung vào các chi tiết cảm xúc, đặc biệt là yếu tố tiêu cực, trong khi người đọc có cái nhìn cân bằng hơn nhờ chủ động kiểm soát tốc độ",
+            "Người đọc thường có xu hướng đánh giá bi quan hơn về sản phẩm vì phải tự xử lý thông tin mà không có sự dẫn dắt của giọng nói",
+            "Sự thiên kiến tiêu cực chỉ xảy ra với các nền tảng podcast khi người nghe bị phân tâm, hoàn toàn không liên quan đến quyền kiểm soát tốc độ tiếp nhận"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết chỉ ra rằng khi nghe (không thể chủ động tua lại, tạm dừng hay điều chỉnh tốc độ như khi đọc), người tiêu dùng có xu hướng hiểu hời hợt hơn và chú ý nhiều hơn đến các chi tiết cảm xúc mạnh, đặc biệt là rủi ro hoặc thông tin tiêu cực.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "meme-marketing-tan-dung-suc-manh-van-hoa-internet-trong-thoi-dai-so",
+      "categorySlug": "social-video-marketing",
+      "title": "Meme Marketing: Tận Dụng Sức Mạnh Văn Hóa Internet Trong Thời Đại Số",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, nguyên tắc cốt lõi nào giúp thương hiệu triển khai Meme Marketing hiệu quả và tránh làm tổn hại giá trị thương hiệu?",
+          "options": [
+            "Tận dụng mọi meme đang thịnh hành bất kể ngữ cảnh sản phẩm nhằm tối đa hóa độ phủ thương hiệu.",
+            "Hành động kịp thời trong vòng đời ngắn của meme (1–2 tuần), đảm bảo phù hợp với sản phẩm, giá trị thương hiệu và đối tượng mục tiêu.",
+            "Ưu tiên lặp lại các meme đã qua giai đoạn đỉnh cao để tiết kiệm chi phí và duy trì sự an toàn cho thương hiệu.",
+            "Triển khai meme hoàn toàn dựa trên tính hài hước tự phát mà không cần đo lường tương tác hay theo dõi phản ứng cộng đồng."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết chỉ ra meme phát triển theo chu kỳ ngắn (đạt đỉnh trong 1–2 tuần), vì vậy marketer cần nhanh chóng nắm bắt đúng thời điểm, đảm bảo sự liên quan tự nhiên với sản phẩm, giọng điệu thương hiệu và theo dõi sát mức độ tương tác.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "meo-va-du-lieu-ve-video-theo-cac-nha-tiep-thi-qua-video",
+      "categorySlug": "social-video-marketing",
+      "title": "Mẹo và dữ liệu về video theo các nhà Marketing qua video",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, nhận định nào phản ánh đúng nhất vai trò cốt lõi của Marketing video đối với doanh nghiệp hiện nay?",
+          "options": [
+            "Video chủ yếu chỉ phát huy hiệu quả ở giai đoạn nâng cao nhận thức thương hiệu, ít hỗ trợ trực tiếp cho hoạt động bán hàng.",
+            "Video hữu ích trong toàn bộ bánh đà khách hàng, giúp tăng tương tác mạng xã hội, cải thiện SEO, tạo khách hàng tiềm năng và thúc đẩy chuyển đổi.",
+            "Doanh nghiệp bắt buộc phải đầu tư thiết bị quay dựng chuyên nghiệp đắt tiền thì chiến lược Marketing video mới mang lại hiệu quả.",
+            "Marketing video chỉ phù hợp với các nền tảng thuần video như YouTube hay TikTok, không tạo ra tác động trên website hay các mạng xã hội khác."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết khẳng định Marketing video hữu ích trong toàn bộ bánh đà, không chỉ giúp tăng tương tác trên đa dạng nền tảng mạng xã hội mà còn cải thiện SEO, tạo khách hàng tiềm năng và hỗ trợ bán hàng, chăm sóc khách hàng.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "hieu-ung-dai-su-cac-cong-ty-co-the-tang-cuong-hanh-vi-ben-vung-bang-cach-thuc-day-nguoi-tieu-dung-tro-thanh-dai-su-vi-xa-hoi",
+      "categorySlug": "thuong-hieu-hanh-vi-khach-hang",
+      "title": "Hiệu ứng Đại sứ: Các công ty có thể tăng cường hành vi bền vững bằng cách thúc đẩy người tiêu dùng trở thành Đại sứ vì xã hội",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, điểm cốt lõi của \"Hiệu ứng Đại sứ\" giúp gia tăng hành vi bền vững ở chính người tiêu dùng là gì?",
+          "options": [
+            "Trả thù lao cho người có sức ảnh hưởng (influencers) để họ dẫn dắt dư luận trên mạng xã hội.",
+            "Kết hợp cam kết cá nhân với việc khuyến khích người khác cùng làm, giúp tăng bản sắc tập thể.",
+            "Cung cấp các ưu đãi tài chính và phần thưởng hữu hình giống như chương trình giới thiệu (referral).",
+            "Khuyến khích khách hàng tự cam kết cá nhân thầm lặng mà không cần giao tiếp hay lan tỏa tới người khác."
+          ],
+          "correctIndex": 1,
+          "explanation": "Nghiên cứu chỉ ra việc kết hợp cam kết cá nhân và thúc đẩy hành vi giữa các cá nhân giúp nâng cao bản sắc tập thể (từ \"tôi\" thành \"chúng ta\"), từ đó tăng hành vi hướng thiện mà không cần ưu đãi tài chính.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "nhung-nguoi-co-suc-anh-huong-dang-dinh-hinh-lai-cac-hoat-dong-va-su-kien-thuong-hieu-truc-tiep",
+      "categorySlug": "social-video-marketing",
+      "title": "Những người có sức ảnh hưởng đang định hình lại các hoạt động và sự kiện thương hiệu trực tiếp",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, vai trò của những người có sức ảnh hưởng (influencers) đang thay đổi như thế nào trong các chiến dịch thương hiệu hiện nay?",
+          "options": [
+            "Họ chỉ tập trung sản xuất nội dung trực tuyến chuyên biệt để duy trì tương tác trên các nền tảng mạng xã hội.",
+            "Họ mở rộng vượt ra khỏi mạng xã hội, tham gia vào các sự kiện trực tiếp (IRL) và hoạt động kích hoạt thương hiệu với vai trò nhà Marketing trải nghiệm.",
+            "Họ thay thế hoàn toàn các kênh quảng cáo truyền thống và tự vận hành toàn bộ chuỗi cửa hàng bán lẻ của thương hiệu.",
+            "Họ chuyển hẳn sang làm phóng viên thảm đỏ toàn thời gian cho các lễ trao giải và ngừng hợp tác quảng bá sản phẩm."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh người có sức ảnh hưởng không còn bị giới hạn trên mạng xã hội mà đang đóng vai trò là đại sứ thương hiệu và nhà Marketing trải nghiệm tại các sự kiện trực tiếp (IRL). Sự kết hợp này giúp khuếch đại thông điệp thương hiệu, tạo kết nối chân thực và thúc đẩy ROI hiệu quả.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "lam-the-nao-de-tao-ra-mot-chien-luoc-tu-dong-hoa-tiep-thi",
+      "categorySlug": "ai-marketing",
+      "title": "Làm thế nào để tạo ra một chiến lược tự động hóa tiếp thị",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, yếu tố cốt lõi để xây dựng một chiến lược tự động hóa tiếp thị (Marketing Automation) hiệu quả là gì?",
+          "options": [
+            "Tự động hóa 100% mọi tác vụ ngay lập tức bằng các công cụ AI để cắt giảm hoàn toàn nhân sự Marketing.",
+            "Lập kế hoạch có cấu trúc về cách sử dụng và kết nối các quy trình tự động hóa nhằm hỗ trợ mục tiêu, dựa trên điểm chạm và đối tượng cụ thể.",
+            "Triển khai thật nhiều phần mềm độc lập cho từng kênh riêng lẻ mà không cần xem xét sự liên kết giữa các quy trình.",
+            "Chỉ tập trung vào tự động hóa email marketing vì đây là công cụ duy nhất có khả năng theo dõi hành vi khách hàng."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết định nghĩa chiến lược tự động hóa là kế hoạch sử dụng công cụ để hỗ trợ mục tiêu và kết nối các quy trình làm việc. Để có cách tiếp cận có cấu trúc, thương hiệu cần xác định rõ mục tiêu, điểm tiếp xúc, đối tượng, hành động và cách đo lường trước khi triển khai.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "4-loai-email-co-muc-do-tuong-tac-cao-nhat-theo-cac-nha-tiep-thi-4-email-khong-thanh-cong",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "title": "4 loại email có mức độ tương tác cao nhất theo các nhà tiếp thị [+4 email không thành công]",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo kết quả khảo sát được đề cập trong bài viết, 4 loại email Marketing nào mang lại mức độ tương tác cao nhất?",
+          "options": [
+            "Email chào mừng, email giao dịch, email thông báo và email khảo sát khách hàng",
+            "Email đa phương tiện, email cơ bản, email giảm giá và email bài viết",
+            "Email xác nhận mua hàng, email chia tay, email quảng cáo và email quan trọng",
+            "Email bản tin, email yêu cầu xem xét, email nội dung chọn lọc và email giao dịch"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết chỉ ra 4 loại email có mức độ tương tác cao nhất theo khảo sát các nhà Marketing gồm: email đa phương tiện (41%), email cơ bản (38%), email giảm giá và email bài viết.",
+          "diagnosticTag": "toi-uu-kenh-ngan-sach"
+        }
+      }
+    },
+    {
+      "slug": "tu-duy-marketing-yeu-lam-seo-that-bai",
+      "categorySlug": "seo-content-marketing",
+      "title": "Tư Duy Marketing Yếu = Làm Seo Thất Bại",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, bản chất thật sự của một dự án SEO thất bại đối với doanh nghiệp là gì?",
+          "options": [
+            "Từ khóa mãi không lên TOP trong vài tháng đầu do doanh nghiệp không kết hợp chạy Ads song song.",
+            "Không tạo ra doanh thu và lợi nhuận tương xứng với chi phí đầu tư, bắt nguồn từ tư duy marketing yếu kém.",
+            "Hợp đồng với SEO Agency không ràng buộc chặt chẽ KPI về tổng lượng truy cập (traffic) hàng tháng.",
+            "Website đăng quá ít bài viết khẳng định sản phẩm, dịch vụ của doanh nghiệp uy tín và giá rẻ nhất."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết khẳng định thất bại thật sự của SEO là bỏ chi phí nhưng không thu về doanh thu và lợi nhuận (kể cả khi có TOP hay nhiều traffic). Nguyên nhân cốt lõi đến từ tư duy marketing yếu kém như chỉ nhắm từ khóa bán hàng, chạy theo traffic rác hoặc chỉ nói về thứ mình bán thay vì nhu cầu khách hàng.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "source-context-anh-huong-nhu-the-nao-khi-trien-khai-semantic-seo",
+      "categorySlug": "seo-content-marketing",
+      "title": "Source Context ảnh hưởng như thế nào khi triển khai Semantic SEO",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, để bài viết đơn lẻ góp phần gia tăng Trust Authority cho Category khi triển khai Semantic SEO, người viết cần làm gì với internal link?",
+          "options": [
+            "Chỉ cần tập trung viết nội dung đáp ứng đúng Search Intent của bài viết đó, sức mạnh sẽ tự động cộng dồn về Category.",
+            "Đặt internal link trong một đoạn văn đúng ngữ cảnh (tốt nhất ở mở bài) để tạo cầu nối ngữ nghĩa và Contextual Power cho Category.",
+            "Chèn internal link về Category ở cuối bài kèm các câu dẫn chung chung như \"Xem thêm tại chuyên mục\" để điều hướng người đọc.",
+            "Tránh sử dụng các thực thể (entities) liên quan đến chủ đề lớn của Category để bài viết giữ được tính độc lập về ngữ nghĩa."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết nhấn mạnh nếu chỉ đáp ứng Search Intent hoặc đặt link chung chung thì bài viết sẽ bị độc lập. Cần có đoạn văn đúng ngữ cảnh (lý tưởng ở phần mở bài) chứa internal link để tạo Contextual Power, giúp Google hiểu sự chuyên sâu và tăng Trust Authority cho Category.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "hoc-seo-nen-bat-dau-tu-dau",
+      "categorySlug": "seo-content-marketing",
+      "title": "Học SEO nên bắt đầu từ đâu?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo lộ trình đúc kết trong bài viết, người mới học SEO nên bắt đầu từ đâu và phát triển theo trình tự nào?",
+          "options": [
+            "Bắt đầu từ kỹ thuật dựng website và cài đặt Schema, sau đó mới học cách viết Content SEO.",
+            "Bắt đầu với Content SEO, sau khi thuần thục mới học tới Topical Map và Branding Website – Entity Brand.",
+            "Tập trung nghiên cứu các mẹo (tip trick) và xây dựng Google stacking để đưa từ khóa lên top nhanh.",
+            "Bắt đầu bằng việc lập Topical Map và cấu trúc Silo phức tạp trước khi tìm hiểu về Search Intent."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết khuyên người mới nên bắt đầu từ Content SEO vì dễ học, dễ làm và dễ ra kết quả nhất. Sau khi thành thạo mới học tiếp lên Topical Map rồi đến Branding Website – Entity Brand.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "check-source-la-gi-vi-sao-can-xac-thuc-thong-tin-cua-a-i",
+      "categorySlug": "ai-marketing",
+      "title": "Check Source Là Gì? Vì Sao Cần Xác Thực Thông Tin Của A.I?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, vì sao người làm content SEO bắt buộc phải \"check source\" (xác minh nguồn tin) trước khi xuất bản nội dung do AI tạo ra?",
+          "options": [
+            "Vì AI chỉ tạo được nội dung ngắn, không đủ độ dài chuẩn SEO để công cụ tìm kiếm xếp hạng",
+            "Vì AI có thể tổng hợp dữ liệu sai lệch hoặc tự \"bịa\" câu trả lời thiếu chính xác, gây hại cho uy tín và hiệu quả SEO",
+            "Vì Google sẽ tự động phạt tất cả các bài viết sử dụng công cụ AI bất kể thông tin đúng hay sai",
+            "Vì việc check source chỉ dùng để thay thế hoàn toàn bước nghiên cứu từ khóa trong quy trình SEO"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết chỉ ra AI tổng hợp dữ liệu từ internet (vốn lẫn nhiều thông tin sai lệch) và có thể tự \"bịa\" câu trả lời như ví dụ về nguồn gốc gà Hồ. Do đó, cần check source để đảm bảo tính chính xác, giữ uy tín website và nâng cao hiệu quả SEO.",
+          "diagnosticTag": "ao-giac-ai-prompt"
+        }
+      }
+    },
+    {
+      "slug": "silo-topic-cluster-pillar-hub-page-topical-map-khac-nhau-cho-nao",
+      "categorySlug": "seo-content-marketing",
+      "title": "Silo – Topic Cluster – Pillar – Hub page – Topical map...khác nhau chỗ nào",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, bản chất cốt lõi của Topical Map khi triển khai cho một website là gì?",
+          "options": [
+            "Bảng kế hoạch nghiên cứu và gom nhóm từ khóa chỉ dành riêng cho chuyên mục Blog kiến thức",
+            "Bản đồ hoạch định toàn bộ website như một thực thể (Entity) với đầy đủ thuộc tính và mối quan hệ",
+            "Kỹ thuật sao chép cấu trúc bài viết của đối thủ đang đứng top 10 trên trang kết quả tìm kiếm",
+            "Hệ thống bài viết trụ cột (Pillar) có độ dài lớn nhằm dẫn liên kết trực tiếp về trang chủ"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết khẳng định Topical Map là bản đồ phân tích những gì cần có trên toàn bộ website để làm rõ website thành một thực thể (Entity) cho Knowledge Graph với đầy đủ thuộc tính và mối quan hệ, còn blog kiến thức chỉ là một phần trong đó.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "cach-dat-tieu-de-seo-hieu-qua-voi-website-yeu",
+      "categorySlug": "seo-content-marketing",
+      "title": "Cách Đặt Tiêu Đề Seo Hiệu Quả Với Website Yếu",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, chiến lược đặt tiêu đề SEO hiệu quả cho website mới hoặc còn yếu để tránh đối đầu trực diện với các thương hiệu lớn là gì?",
+          "options": [
+            "Đặt từ khóa chính có lượng tìm kiếm cao nhất vào tiêu đề để cạnh tranh lấy traffic lớn",
+            "Ưu tiên các cụm từ khóa dài, ít đối thủ đặt trong tiêu đề (kiểm tra bằng allintitle) để dễ lên TOP",
+            "Sao chép cấu trúc tiêu đề của các brand lớn và viết bài dài hơn để vượt hạng",
+            "Chỉ tập trung tối ưu tiêu đề cho từ khóa chuyển đổi thay vì các bài viết blog thông tin"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết đề xuất cách làm \"SEO du kích\" cho web yếu bằng cách chọn từ khóa dài, ít cạnh tranh khi kiểm tra với toán tử allintitle để đạt tỷ lệ vào TOP 1-3 nhanh hơn, sau đó kéo traffic dần cho các từ khóa khác.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "ban-co-the-tin-tuong-du-lieu-quang-cao-cua-minh-khong-mot-nghien-cuu-moi-vach-tran-mot-lo-hong-an-trong-thu-nghiem-a-b-tren-nen-tang-quang-cao-ky-thuat-so",
+      "categorySlug": "do-luong-marketing",
+      "title": "Bạn có thể tin tưởng dữ liệu quảng cáo của mình không? Một nghiên cứu mới vạch trần một lỗ hổng ẩn trong thử nghiệm A/B trên nền tảng quảng cáo kỹ thuật số",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, lỗ hổng ẩn nào khiến kết quả thử nghiệm A/B (A/B testing) trên các nền tảng quảng cáo như Meta hay Google có thể bị sai lệch?",
+          "options": [
+            "Nhà quảng cáo đặt giá thầu không đồng đều khiến một mẫu quảng cáo bị loại ngay trong phiên đấu giá.",
+            "Thuật toán thực hiện 'phân phối phân kỳ', đưa mỗi mẫu quảng cáo đến các nhóm người dùng khác nhau thay vì ngẫu nhiên.",
+            "Các nền tảng quảng cáo cố tình làm sai lệch dữ liệu chuyển đổi để buộc nhà quảng cáo tăng ngân sách.",
+            "Chi phí thử nghiệm quá thấp khiến thuật toán không thể thu thập đủ dữ liệu về hành vi người dùng."
+          ],
+          "correctIndex": 1,
+          "explanation": "Nghiên cứu chỉ ra rằng các thuật toán tối ưu hóa hiển thị quảng cáo A và B cho những nhóm đối tượng khác nhau dựa trên mức độ liên quan (phân phối phân kỳ). Do đó, một quảng cáo có thể thắng chỉ vì được phân phối tới nhóm người dùng dễ phản hồi hơn, chứ không hẳn do nội dung sáng tạo tốt hơn.",
+          "diagnosticTag": "sai-lech-do-luong"
+        }
+      }
+    },
+    {
+      "slug": "tai-sao-ban-nen-ket-hop-seo-va-tiep-thi-noi-dung",
+      "categorySlug": "seo-content-marketing",
+      "title": "Tại sao bạn nên kết hợp SEO và tiếp thị nội dung?",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, lý do cốt lõi nhất khiến doanh nghiệp nên kết hợp SEO và Content Marketing là gì?",
+          "options": [
+            "Để tách biệt nguồn lực đầu tư, giúp SEO chỉ tập trung vào kỹ thuật còn Content Marketing chỉ tập trung vào mạng xã hội.",
+            "Vì hai kênh bổ trợ lẫn nhau và cùng một lượng đầu tư về công sức, thời gian, tiền bạc có thể tạo ra kết quả cho cả hai.",
+            "Để tận dụng nội dung AI sản xuất hàng loạt mà không cần nghiên cứu từ khóa hay đánh giá tiềm năng kinh doanh.",
+            "Vì SEO không thể tạo ra lưu lượng truy cập có thể dự đoán được nếu không chạy quảng cáo trả phí song song."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết chỉ ra hai lý do chính: SEO và Content Marketing bổ trợ lẫn nhau (từ nghiên cứu từ khóa, phân phối lưu lượng đến tạo liên kết và doanh số), đồng thời cùng một khoản đầu tư công sức, thời gian, tiền bạc sẽ mang lại hiệu quả kép cho cả hai kênh.",
+          "diagnosticTag": "toi-uu-kenh-ngan-sach"
+        }
+      }
+    },
+    {
+      "slug": "huong-dan-lua-chon-mang-xa-hoi-hieu-qua-nhat-cho-thuong-hieu-cua-ban",
+      "categorySlug": "social-video-marketing",
+      "title": "Hướng dẫn lựa chọn mạng xã hội hiệu quả nhất cho thương hiệu của bạn",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, nguyên tắc cốt lõi giúp thương hiệu lựa chọn và ưu tiên mạng xã hội hiệu quả hiện nay là gì?",
+          "options": [
+            "Có mặt trên càng nhiều nền tảng càng tốt để tối đa hóa độ phủ thương hiệu",
+            "Cân bằng giữa mục tiêu kinh doanh và hành vi của đối tượng mục tiêu trên từng nền tảng",
+            "Chỉ tập trung duy nhất vào nền tảng có tỷ lệ người dùng cao nhất mọi lứa tuổi",
+            "Ưu tiên đăng tải nội dung văn bản công khai thay vì sử dụng nguồn cấp dữ liệu thuật toán"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết chỉ ra rằng việc duy trì hiện diện trên mọi nền tảng không còn khả thi; thay vào đó, chiến lược hiệu quả nhất phải tạo sự cân bằng giữa mục tiêu kinh doanh và hành vi của đối tượng mục tiêu để xuất hiện đúng nơi quan trọng nhất.",
+          "diagnosticTag": "toi-uu-kenh-ngan-sach"
+        }
+      }
+    },
+    {
+      "slug": "cach-su-dung-tro-choi-de-xay-dung-moi-quan-he-voi-khach-hang-cua-ban",
+      "categorySlug": "quang-cao-b2b-tang-truong",
+      "title": "Cách sử dụng trò chơi để xây dựng mối quan hệ với khách hàng của bạn",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo bài viết, đâu là lý do cốt lõi khiến các thương hiệu cần coi trọng trò chơi (gaming) như một phương tiện Marketing chiến lược?",
+          "options": [
+            "Trò chơi chỉ tập trung vào một nhóm nhỏ game thủ thanh thiếu niên, giúp thương hiệu thu hẹp mục tiêu để giảm chi phí truyền thông.",
+            "Trò chơi đã trở thành hệ sinh thái truyền thông đại chúng với tệp người chơi đa dạng, giúp thương hiệu kết nối cảm xúc và tiếp cận nhóm khán giả khó chạm tới.",
+            "Trò chơi giúp thương hiệu bỏ qua hoàn toàn bước xây dựng nhận thức để tập trung duy nhất vào việc giữ chân khách hàng cũ.",
+            "Trò chơi điện tử có thể thay thế hoàn toàn mọi kênh mạng xã hội vì chi phí tạo trải nghiệm ảo luôn thấp hơn quảng cáo truyền thống."
+          ],
+          "correctIndex": 1,
+          "explanation": "Bài viết chỉ ra trò chơi đã vượt khỏi định kiến dành cho nhóm nhỏ để trở thành phương tiện truyền thông chính thống với hơn 3 tỷ người chơi đa dạng. Nhờ đó, thương hiệu có thể tạo tương tác sâu sắc và tiếp cận hiệu quả các phân khúc trẻ xuyên suốt phễu Marketing.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    }
+  ]
+}
