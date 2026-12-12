@@ -450,7 +450,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
           {/* Brand Logo */}
           <Link to="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink sm:shrink-0 group">
             <div className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-white border-2 border-brand-200 flex items-center justify-center p-0.5 shadow-2xs group-hover:scale-105 group-hover:border-brand-600 transition-all overflow-hidden">
-              <img src="/logo.jpg" alt="Marketing2Student - Tung Tran MBA" className="w-full h-full object-cover rounded-lg" />
+              <img src="/logo-vneconomics.png" alt="Marketing2Student - vneconomics" className="w-full h-full object-contain rounded-lg" />
             </div>
             <div className="leading-none min-w-0">
               <div className="flex items-center gap-1.5 min-w-0">

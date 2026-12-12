@@ -55,7 +55,7 @@ export const Footer: React.FC = () => {
           <div className="md:col-span-2 space-y-4">
             <Link to="/" className="flex items-center gap-2.5">
               <div className="w-10 h-10 rounded-xl bg-white border-2 border-brand-200 flex items-center justify-center p-0.5 shadow-sm overflow-hidden">
-                <img src="/logo.jpg" alt="Marketing2Student - Tung Tran MBA" className="w-full h-full object-cover rounded-lg" />
+                <img src="/logo-vneconomics.png" alt="Marketing2Student - vneconomics" className="w-full h-full object-contain rounded-lg" />
               </div>
               <div>
                 <span className="text-lg font-black tracking-tight text-ink-900 block leading-none">
