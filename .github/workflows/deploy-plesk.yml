@@ -79,19 +79,30 @@ jobs:
           node scripts/prepare-ftps-delta.mjs ./dist "$PREV_DIR" ./dist-delta
           DELTA_COUNT=$(find ./dist-delta -type f | wc -l)
           echo "Uploading $DELTA_COUNT changed file(s) + index.html to Plesk..."
-          lftp -u "$PLESK_FTP_USERNAME","$PLESK_FTP_PASSWORD" "$PLESK_FTP_SERVER" <<LFTP_EOF
-          set cmd:fail-exit true
-          set ftp:ssl-allow true
-          set ftp:ssl-force true
-          set ftp:ssl-protect-data true
-          set ssl:verify-certificate false
-          set net:timeout 30
-          set net:max-retries 5
-          set net:reconnect-interval-base 3
-          $( [ "$DELTA_COUNT" -gt 0 ] && echo "mirror --reverse --no-perms --parallel=8 --verbose --exclude ^api/config\.php$ --exclude ^\.well-known/ ./dist-delta /" || echo "echo No non-index delta files" )
-          put ./dist/index.html -o /index.html
-          bye
-          LFTP_EOF
+          run_lftp() {
+            local ssl_allow="$1"
+            local ssl_force="$2"
+            local ssl_data="$3"
+            lftp -d -u "$PLESK_FTP_USERNAME","$PLESK_FTP_PASSWORD" "$PLESK_FTP_SERVER" <<LFTP_EOF
+set cmd:fail-exit true
+set ftp:passive-mode true
+set ftp:fix-pasv-address true
+set ftp:ssl-allow $ssl_allow
+set ftp:ssl-force $ssl_force
+set ftp:ssl-protect-data $ssl_data
+set ssl:verify-certificate false
+set net:timeout 12
+set net:max-retries 2
+set net:reconnect-interval-base 2
+$( [ "$DELTA_COUNT" -gt 0 ] && echo "mirror --reverse --no-perms --parallel=4 --verbose --exclude ^api/config\.php$ --exclude ^\.well-known/ ./dist-delta /" || echo "echo No non-index delta files" )
+put ./dist/index.html -o /index.html
+bye
+LFTP_EOF
+          }
+          if ! run_lftp true true true; then
+            echo "Strict FTPS failed, retrying with relaxed TLS data / FTP fallback..."
+            run_lftp true false false || run_lftp false false false
+          fi
 
       - name: 8. Deploy to 'release-production' Branch (Git Release Archive)
         run: |
