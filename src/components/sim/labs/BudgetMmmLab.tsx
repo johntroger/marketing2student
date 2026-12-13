@@ -40,16 +40,13 @@ import {
 import {
   buyMarketResearchIntel,
   buyQuantHint,
-  completeSimCampaign,
   enterSimCampaign,
   exportCapstoneAppendix,
-  applyCampaignRules,
-  processSectionMd,
-  type CampaignFlags,
   type SimLabMeta,
 } from '../../../services/simEconomyService';
 import { SimBreadcrumbBar, SimActionBar } from '../SimShared';
 import { SimAiPanel } from '../ai/SimAiPanel';
+import { useSimAutosave, useSimCore } from '../useSimCore';
 import { SandboxPanel, STATUS_LABEL } from '../budget/SandboxPanel';
 import { AttributionPanel } from '../budget/AttributionPanel';
 import { CampaignPanel, type CampaignReport, type CampaignState } from '../budget/CampaignPanel';
@@ -97,6 +94,8 @@ function readInitial(params: URLSearchParams) {
 export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   const [searchParams] = useSearchParams();
   const initial = useMemo(() => readInitial(searchParams), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const core = useSimCore<CampaignState, CampaignReport>(lab.slug);
+  const { campaign, setCampaign, report, setReport, computing, setComputing, intelUnlocked, ruleNote, setUsedOptimizer, notice, setNotice } = core;
 
   const [industryId, setIndustryId] = useState<IndustryId>(initial.industryId);
   const [scaleId, setScaleId] = useState<BrandScaleId>(initial.scaleId);
@@ -108,14 +107,6 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   const [tab, setTab] = useState<TabId>('analysis');
   const [visitedAttribution, setVisitedAttribution] = useState(false);
 
-  const [campaign, setCampaign] = useState<CampaignState | null>(null);
-  const [report, setReport] = useState<CampaignReport | null>(null);
-  const [computing, setComputing] = useState(false);
-  const [intelUnlocked, setIntelUnlocked] = useState(false);
-  const [campaignFlags, setCampaignFlags] = useState<CampaignFlags | null>(null);
-  const [ruleNote, setRuleNote] = useState('');
-  const [usedOptimizer, setUsedOptimizer] = useState(false);
-  const [notice, setNotice] = useState<{ ok: boolean; msg: string } | null>(null);
 
   const industry = INDUSTRY_MAP[industryId];
   const scale = BRAND_SCALES.find((s) => s.id === scaleId) ?? BRAND_SCALES[1];
@@ -184,9 +175,7 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       poolM,
       decisions: [],
     });
-    setReport(null);
-    setCampaignFlags({ optimizer: usedOptimizer, research: intelUnlocked });
-    setRuleNote('');
+    core.beginCampaign();
     setTab('campaign');
     setNotice({
       ok: true,
@@ -223,14 +212,12 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
         decisions: oracle.spends.map((s, i) => ({ spend: s, voucherPct: oracle.vouchers[i] })),
       });
       const zeroM = zeroPlanValue(industry, scale.mult, next.calendar);
-      const ruled = applyCampaignRules(gradeCampaign, student.expectedContributionM, oracle.expectedContributionM, zeroM, campaignFlags ?? { optimizer: usedOptimizer, research: intelUnlocked });
+      const ruled = core.gradeAndFinish(gradeCampaign, student.expectedContributionM, oracle.expectedContributionM, zeroM);
       const { grade, score } = ruled;
-      const reward = completeSimCampaign({ labSlug: lab.slug, grade, score });
+      const reward = ruled;
       setReport({ student, oracle, oracleHorizon, zeroM, grade, score, rewardVne: reward.rewardVne });
       setCampaign(null);
       setComputing(false);
-      setNotice({ ok: true, msg: [reward.message, ruled.note].filter(Boolean).join(' ') });
-      setRuleNote(ruled.note);
     }, 30);
   };
 
@@ -240,8 +227,7 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       setNotice({ ok: false, msg: res.message });
       return;
     }
-    setIntelUnlocked(true);
-    if (campaignActive) setCampaignFlags((cf) => (cf ? { ...cf, research: true } : cf));
+    core.openResearch(campaignActive);
     setNotice({
       ok: true,
       msg: 'Đã mở Nghiên cứu thị trường: xem toàn bộ lịch biến cố của chiến dịch và tham số thật của từng kênh ở tab Lý thuyết & bài tập.',
@@ -340,13 +326,7 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     return (
       md +
       '\n' +
-      processSectionMd({
-        flags: { optimizer: usedOptimizer, research: intelUnlocked },
-        campaignFlags,
-        missionsDone: missions.filter((m) => m.done).length,
-        missionsTotal: missions.length,
-        ruleNote,
-      })
+      core.processMd(missions)
     );
   };
 
@@ -403,9 +383,28 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   const weightSum = CHANNEL_IDS.filter((id) => industry.channels[id]).reduce((s, id) => s + weights[id], 0);
   const topRef = useRef<HTMLDivElement>(null);
 
+  const { banner: resumeBanner } = useSimAutosave({
+    slug: lab.slug,
+    data: { ...core.coreSave, industryId, scaleId, eventId, budgetM, voucherPct, weights, tab, visitedAttribution },
+    label: campaign ? `chiến dịch đang chạy (đã chốt ${campaign.decisions.length} kỳ)` : report ? `đã có kết quả chiến dịch, hạng ${report.grade}` : 'đang thử ở Sandbox',
+    fromShareLink: [...searchParams.keys()].length > 0,
+    apply: (d) => {
+      if (d.industryId !== undefined) setIndustryId(d.industryId);
+      if (d.scaleId !== undefined) setScaleId(d.scaleId);
+      if (d.eventId !== undefined) setEventId(d.eventId);
+      if (d.budgetM !== undefined) setBudgetM(d.budgetM);
+      if (d.voucherPct !== undefined) setVoucherPct(d.voucherPct);
+      if (d.weights !== undefined) setWeights(d.weights);
+      if (d.tab !== undefined) setTab(d.tab);
+      if (d.visitedAttribution !== undefined) setVisitedAttribution(d.visitedAttribution);
+      core.restoreCore(d);
+    },
+  });
+
   return (
     <div className="space-y-6" ref={topRef}>
       <SimBreadcrumbBar lab={lab} mode={campaignActive ? 'campaign' : 'sandbox'} />
+      {resumeBanner}
 
       <SimActionBar
         campaignActive={campaignActive || computing}

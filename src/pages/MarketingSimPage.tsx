@@ -8,6 +8,7 @@ import {
   Compass,
   DollarSign,
   FlaskConical,
+  History,
   Search,
   ShoppingBag,
   Sparkles,
@@ -16,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useSEO } from '../utils/useSEO';
 import { useTranslation } from '../i18n';
+import { getSimSaveInfo } from '../components/sim/useSimCore';
 import { AI_UPDATED_EVENT, getUserAIConfig } from '../services/userAIService';
 import {
   getDailyCmoChallenge,
@@ -49,11 +51,27 @@ export const MarketingSimPage: React.FC = () => {
   const [hasKey, setHasKey] = useState(() => Boolean(getUserAIConfig().apiKey));
   const dailyChallenge = getDailyCmoChallenge();
   const bestCount = Object.keys(progress.bestGrades).length;
+  const readSaves = () =>
+    Object.fromEntries(
+      SIM_LAB_CATALOG.map((l) => {
+        const info = getSimSaveInfo(l.slug);
+        // Bài đã xong chiến dịch thì không gắn nhãn "Đang làm dở".
+        return [l.slug, info && !info.label.startsWith('đã có kết quả') ? info : null];
+      }),
+    ) as Record<SimLabSlug, ReturnType<typeof getSimSaveInfo>>;
+  const [saves, setSaves] = useState(readSaves);
+  const badgeLabel = (b: string) => {
+    const m = /^Hạng S: (.+)$/.exec(b);
+    const lab = m ? SIM_LAB_CATALOG.find((l) => l.slug === m[1]) : undefined;
+    if (lab) return `${isEn ? 'Grade S' : 'Hạng S'} · ${isEn ? lab.badgeEn : lab.badgeVi}`;
+    return b;
+  };
 
   useEffect(() => {
     const sync = () => {
       setHasKey(Boolean(getUserAIConfig().apiKey));
       setProgress(getSimProgress());
+      setSaves(readSaves());
     };
     window.addEventListener(AI_UPDATED_EVENT, sync);
     window.addEventListener('focus', sync);
@@ -61,7 +79,7 @@ export const MarketingSimPage: React.FC = () => {
       window.removeEventListener(AI_UPDATED_EVENT, sync);
       window.removeEventListener('focus', sync);
     };
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const digitalLabs = SIM_LAB_CATALOG.filter((l) => l.track === 'digital');
   const strategyLabs = SIM_LAB_CATALOG.filter((l) => l.track === 'strategy');
@@ -113,6 +131,25 @@ export const MarketingSimPage: React.FC = () => {
                   {hasKey ? (isEn ? 'AI key connected' : 'Đã kết nối AI key') : isEn ? 'Connect AI key →' : 'Kết nối AI key →'}
                 </Link>
               </div>
+              {progress.badges.length > 0 ? (
+                <div className="flex flex-wrap gap-1.5 pt-1" aria-label={isEn ? 'Your badges' : 'Huy hiệu của bạn'}>
+                  {progress.badges.map((b) => (
+                    <span
+                      key={b}
+                      className="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold inline-flex items-center gap-1"
+                    >
+                      <Award className="w-3 h-3" />
+                      {badgeLabel(b)}
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-[11px] text-ink-500">
+                  {isEn
+                    ? 'Earn a badge by reaching Grade S in a lab campaign, or in the Daily CMO Challenge.'
+                    : 'Đạt hạng S trong chiến dịch của một lab, hoặc ở Thử thách CMO hàng ngày, để nhận huy hiệu.'}
+                </p>
+              )}
             </div>
           </div>
         </section>
@@ -211,11 +248,22 @@ export const MarketingSimPage: React.FC = () => {
                           </div>
                         </div>
                       </div>
-                      {bestGrade && (
-                        <span className="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-extrabold">
-                          Hạng {bestGrade} ({bestScore}/100)
-                        </span>
-                      )}
+                      <div className="flex flex-col items-end gap-1">
+                        {bestGrade && (
+                          <span className="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-extrabold">
+                            {isEn ? 'Grade' : 'Hạng'} {bestGrade} ({bestScore}/100)
+                          </span>
+                        )}
+                        {saves[lab.slug] && (
+                          <span
+                            className="px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-[10px] font-bold inline-flex items-center gap-1"
+                            title={saves[lab.slug]?.label}
+                          >
+                            <History className="w-3 h-3" />
+                            {isEn ? 'In progress' : 'Đang làm dở'}
+                          </span>
+                        )}
+                      </div>
                     </div>
 
                     <h3 className="text-base sm:text-lg font-extrabold text-ink-900 group-hover:text-brand-600 transition-colors">
@@ -284,11 +332,22 @@ export const MarketingSimPage: React.FC = () => {
                           </div>
                         </div>
                       </div>
-                      {bestGrade && (
-                        <span className="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-extrabold">
-                          Hạng {bestGrade} ({bestScore}/100)
-                        </span>
-                      )}
+                      <div className="flex flex-col items-end gap-1">
+                        {bestGrade && (
+                          <span className="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-extrabold">
+                            {isEn ? 'Grade' : 'Hạng'} {bestGrade} ({bestScore}/100)
+                          </span>
+                        )}
+                        {saves[lab.slug] && (
+                          <span
+                            className="px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-[10px] font-bold inline-flex items-center gap-1"
+                            title={saves[lab.slug]?.label}
+                          >
+                            <History className="w-3 h-3" />
+                            {isEn ? 'In progress' : 'Đang làm dở'}
+                          </span>
+                        )}
+                      </div>
                     </div>
 
                     <h3 className="text-base sm:text-lg font-extrabold text-ink-900 group-hover:text-brand-600 transition-colors">

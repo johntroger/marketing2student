@@ -134,7 +134,7 @@ export type CampaignGrade = 'S' | 'A' | 'B' | 'C';
 
 /** Score = share of the reference plan's gain over "do nothing special" that the student captured. */
 export function gradeCampaign(studentM: number, oracleM: number, zeroM: number): { grade: CampaignGrade; score: number } {
-  const span = Math.max(oracleM - zeroM, 0.15 * Math.abs(oracleM) + 20);
+  const span = Math.max(oracleM - zeroM, 0.05 * Math.abs(oracleM) + 10);
   const score = Math.max(0, Math.min(100, Math.round(((studentM - zeroM) / span) * 100)));
   const grade: CampaignGrade = score >= 90 ? 'S' : score >= 75 ? 'A' : score >= 55 ? 'B' : 'C';
   return { grade, score };

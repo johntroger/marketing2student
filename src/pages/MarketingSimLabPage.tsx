@@ -1,14 +1,14 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { useSEO } from '../utils/useSEO';
 import { useTranslation } from '../i18n';
 import { SIM_LAB_CATALOG } from '../services/simEconomyService';
-import { BudgetMmmLab } from '../components/sim/labs/BudgetMmmLab';
-import { SemSeoLab } from '../components/sim/labs/SemSeoLab';
-import { EcommerceLiveLab } from '../components/sim/labs/EcommerceLiveLab';
-import { CrmAbTestLab } from '../components/sim/labs/CrmAbTestLab';
-import { Stp4pLab } from '../components/sim/labs/Stp4pLab';
-import { PricingLab } from '../components/sim/labs/PricingLab';
+import { SIM_LAB_COMPONENTS } from '../components/sim/labs/registry';
+
+const LabView: React.FC<{ lab: (typeof SIM_LAB_CATALOG)[number] }> = ({ lab }) => {
+  const Lab = SIM_LAB_COMPONENTS[lab.slug];
+  return Lab ? <Lab lab={lab} /> : null;
+};
 
 export const MarketingSimLabPage: React.FC = () => {
   const { labSlug } = useParams<{ labSlug: string }>();
@@ -37,12 +37,15 @@ export const MarketingSimLabPage: React.FC = () => {
   return (
     <div className="bg-surface-100 min-h-screen py-8 text-ink-900">
       <div className="w-full px-4 sm:px-6 lg:px-10">
-        {lab.slug === 'ngan-sach-da-kenh' && <BudgetMmmLab lab={lab} />}
-        {lab.slug === 'dau-thau-tim-kiem-seo' && <SemSeoLab lab={lab} />}
-        {lab.slug === 'san-tmdt-livestream' && <EcommerceLiveLab lab={lab} />}
-        {lab.slug === 'crm-giu-chan-ab-test' && <CrmAbTestLab lab={lab} />}
-        {lab.slug === 'chien-luoc-stp-4p' && <Stp4pLab lab={lab} />}
-        {lab.slug === 'dinh-gia-tam-ly' && <PricingLab lab={lab} />}
+        <Suspense
+          fallback={
+            <div className="py-24 text-center text-sm text-ink-500" role="status">
+              {isEn ? 'Loading the lab…' : 'Đang tải phòng lab…'}
+            </div>
+          }
+        >
+          <LabView key={lab.slug} lab={lab} />
+        </Suspense>
       </div>
     </div>
   );

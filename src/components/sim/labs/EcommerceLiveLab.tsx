@@ -29,17 +29,14 @@ import {
 import {
   buyMarketResearchIntel,
   buyQuantHint,
-  completeSimCampaign,
   enterSimCampaign,
   exportCapstoneAppendix,
-  applyCampaignRules,
-  processSectionMd,
-  type CampaignFlags,
   type SimGrade,
   type SimLabMeta,
 } from '../../../services/simEconomyService';
 import { SimBreadcrumbBar, SimActionBar } from '../SimShared';
 import { SimAiPanel } from '../ai/SimAiPanel';
+import { useSimAutosave, useSimCore } from '../useSimCore';
 import { PnlPanel, type SourceView } from '../ecom/PnlPanel';
 import { PricingStockPanel } from '../ecom/PricingStockPanel';
 import { LivePanel } from '../ecom/LivePanel';
@@ -118,6 +115,8 @@ const Slider: React.FC<{
 export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   const [searchParams] = useSearchParams();
   const initial = useMemo(() => readInitial(searchParams), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const core = useSimCore<EcomCampaignState, EcomCampaignReport>(lab.slug);
+  const { campaign, setCampaign, report, setReport, computing, setComputing, intelUnlocked, ruleNote, usedOptimizer, setUsedOptimizer, notice, setNotice } = core;
 
   const [categoryId, setCategoryId] = useState<CategoryId>(initial.categoryId);
   const [eventId, setEventId] = useState(initial.eventId);
@@ -126,16 +125,8 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   const [tab, setTab] = useState<TabId>('pnl');
   const [view, setView] = useState<SourceView>('platform');
   const [visitedIncremental, setVisitedIncremental] = useState(false);
-  const [usedOptimizer, setUsedOptimizer] = useState(false);
   const [quizSolved, setQuizSolved] = useState(false);
 
-  const [campaign, setCampaign] = useState<EcomCampaignState | null>(null);
-  const [report, setReport] = useState<EcomCampaignReport | null>(null);
-  const [computing, setComputing] = useState(false);
-  const [intelUnlocked, setIntelUnlocked] = useState(false);
-  const [campaignFlags, setCampaignFlags] = useState<CampaignFlags | null>(null);
-  const [ruleNote, setRuleNote] = useState('');
-  const [notice, setNotice] = useState<{ ok: boolean; msg: string } | null>(null);
 
   const cat = CATEGORY_MAP[categoryId];
   const wIndex = campaign ? campaign.decisions.length : 0;
@@ -186,9 +177,7 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     }
     const seed = Math.floor(Math.random() * 1_000_000_000);
     setCampaign({ seed, noiseSeed: seed ^ 0x2545f491, shocks: buildShocks(seed), decisions: [] });
-    setReport(null);
-    setCampaignFlags({ optimizer: usedOptimizer, research: intelUnlocked });
-    setRuleNote('');
+    core.beginCampaign();
     setPlan((p) => ({ ...p, stockUnits: cat.defaultStock }));
     setTab('campaign');
     setNotice({
@@ -217,14 +206,12 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       const realized = simulateCampaign({ cat, shocks: next.shocks, decisions, noiseSeed: next.noiseSeed });
       const oracle = computeOracle(cat, next.shocks, decisions[0]);
       const zeroM = zeroPlanValue(cat, next.shocks);
-      const ruled = applyCampaignRules(gradeCampaign, expected.totalM, oracle.result.totalM, zeroM, campaignFlags ?? { optimizer: usedOptimizer, research: intelUnlocked });
+      const ruled = core.gradeAndFinish(gradeCampaign, expected.totalM, oracle.result.totalM, zeroM);
       const { grade, score } = ruled;
-      const reward = completeSimCampaign({ labSlug: lab.slug, grade, score });
+      const reward = ruled;
       setReport({ expected, realized, oracle, zeroM, grade, score, rewardVne: reward.rewardVne });
       setCampaign(null);
       setComputing(false);
-      setNotice({ ok: true, msg: [reward.message, ruled.note].filter(Boolean).join(' ') });
-      setRuleNote(ruled.note);
     }, 30);
   };
 
@@ -234,8 +221,7 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       setNotice({ ok: false, msg: res.message });
       return;
     }
-    setIntelUnlocked(true);
-    if (campaignActive) setCampaignFlags((cf) => (cf ? { ...cf, research: true } : cf));
+    core.openResearch(campaignActive);
     setNotice({
       ok: true,
       msg: 'Đã mở Nghiên cứu thị trường: tham số của cả 4 ngành ở tab Lý thuyết và toàn bộ lịch biến cố mùa sale.',
@@ -348,13 +334,7 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     return (
       md +
       '\n' +
-      processSectionMd({
-        flags: { optimizer: usedOptimizer, research: intelUnlocked },
-        campaignFlags,
-        missionsDone: missions.filter((m) => m.done).length,
-        missionsTotal: missions.length, quizSolved,
-        ruleNote,
-      })
+      core.processMd(missions, quizSolved)
     );
   };
 
@@ -432,9 +412,27 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   const leftoverNote =
     ctx.leftover === 'clearance' ? `Xả ${fmtNum(outcome.leftoverUnits)} sản phẩm tồn (thu về 50% giá vốn)` : `Lưu kho ${fmtNum(outcome.leftoverUnits)} sản phẩm sang đợt sau (3%)`;
 
+  const { banner: resumeBanner } = useSimAutosave({
+    slug: lab.slug,
+    data: { ...core.coreSave, categoryId, eventId, shockId, plan, tab, visitedIncremental, quizSolved },
+    label: campaign ? `chiến dịch đang chạy (đã chốt ${campaign.decisions.length} kỳ)` : report ? `đã có kết quả chiến dịch, hạng ${report.grade}` : 'đang thử ở Sandbox',
+    fromShareLink: [...searchParams.keys()].length > 0,
+    apply: (d) => {
+      if (d.categoryId !== undefined) setCategoryId(d.categoryId);
+      if (d.eventId !== undefined) setEventId(d.eventId);
+      if (d.shockId !== undefined) setShockId(d.shockId);
+      if (d.plan !== undefined) setPlan(d.plan);
+      if (d.tab !== undefined) setTab(d.tab);
+      if (d.visitedIncremental !== undefined) setVisitedIncremental(d.visitedIncremental);
+      if (d.quizSolved !== undefined) setQuizSolved(d.quizSolved);
+      core.restoreCore(d);
+    },
+  });
+
   return (
     <div className="space-y-6">
       <SimBreadcrumbBar lab={lab} mode={campaignActive ? 'campaign' : 'sandbox'} />
+      {resumeBanner}
       <SimActionBar
         campaignActive={campaignActive || computing}
         campaignFinished={report !== null}
