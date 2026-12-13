@@ -135,6 +135,17 @@ function extractMarketingBookSlugs() {
   }
 }
 
+function extractMarketingNewsItems() {
+  const catalogPath = path.resolve('src/data/marketingNewsCatalog.json');
+  if (!fs.existsSync(catalogPath)) return [];
+  try {
+    const raw = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+    return Array.isArray(raw?.items) ? raw.items : [];
+  } catch {
+    return [];
+  }
+}
+
 async function main() {
   console.log('Generating sitemap.xml and robots.txt for marketing2student.com...');
 
@@ -167,9 +178,10 @@ Sitemap: ${BASE_URL}/sitemap.xml
   ]);
   const caseStudySlugs = extractTopLevelToolSlugs(path.resolve('src/data/case-studies'));
   const bookSlugs = extractMarketingBookSlugs();
+  const marketingNewsItems = extractMarketingNewsItems();
 
   console.log(
-    `Found ${martechToolSlugs.length} Martech tools, ${aiToolSlugs.length} AI tools, ${caseStudySlugs.length} Case studies, ${bookSlugs.length} Marketing books, ${articleSlugs.length} published articles, ${categorySlugs.length} categories.`
+    `Found ${martechToolSlugs.length} Martech tools, ${aiToolSlugs.length} AI tools, ${caseStudySlugs.length} Case studies, ${bookSlugs.length} Marketing books, ${marketingNewsItems.length} Marketing news briefings, ${articleSlugs.length} published articles, ${categorySlugs.length} categories.`
   );
 
   const urls = [
@@ -180,6 +192,11 @@ Sitemap: ${BASE_URL}/sitemap.xml
     { loc: `${BASE_URL}/cong-cu`, priority: '0.9', changefreq: 'daily' },
     { loc: `${BASE_URL}/ai-tools`, priority: '0.9', changefreq: 'daily' },
     { loc: `${BASE_URL}/case-study`, priority: '0.9', changefreq: 'daily' },
+    { loc: `${BASE_URL}/tin-tuc-marketing`, priority: '0.9', changefreq: 'daily' },
+    { loc: `${BASE_URL}/tin-tuc-marketing/theo-ngay`, priority: '0.8', changefreq: 'daily' },
+    { loc: `${BASE_URL}/tin-tuc-marketing/theo-tuan`, priority: '0.8', changefreq: 'weekly' },
+    { loc: `${BASE_URL}/tin-tuc-marketing/theo-thang`, priority: '0.8', changefreq: 'monthly' },
+    { loc: `${BASE_URL}/tin-tuc-marketing/theo-nam`, priority: '0.8', changefreq: 'yearly' },
     { loc: `${BASE_URL}/blog`, priority: '0.9', changefreq: 'daily' },
     { loc: `${BASE_URL}/luyen-tap`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${BASE_URL}/ai-lab`, priority: '0.9', changefreq: 'weekly' },
@@ -225,6 +242,16 @@ Sitemap: ${BASE_URL}/sitemap.xml
       loc: `${BASE_URL}/case-study/${slug}`,
       priority: '0.8',
       changefreq: 'weekly',
+    });
+  }
+
+  for (const item of marketingNewsItems) {
+    if (!item?.slug) continue;
+    urls.push({
+      loc: `${BASE_URL}/tin-tuc-marketing/${item.slug}`,
+      priority: '0.8',
+      changefreq: 'weekly',
+      lastmod: typeof item.published_at === 'string' ? item.published_at.slice(0, 10) : undefined,
     });
   }
 

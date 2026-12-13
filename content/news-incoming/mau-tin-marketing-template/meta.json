@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "slug": "mau-tin-marketing-template",
+  "published_at": "2026-12-13T08:00:00+07:00",
+  "reading_minutes": 5,
+  "author_name": "Ban Biên tập Marketing2Student",
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-01",
+    "period_range": {
+      "from": "2026-12-01",
+      "to": "2026-12-01"
+    },
+    "focus_tags": [
+      "quang-cao-truyen-thong",
+      "ai-martech"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Tăng trưởng Digital Ad Spend",
+          "en": "Digital Ad Spend Growth"
+        },
+        "value": "+14.2%",
+        "change": {
+          "vi": "So với cùng kỳ năm trước",
+          "en": "Year-over-year"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Tỷ trọng Video ngắn",
+          "en": "Short-Form Video Share"
+        },
+        "value": "41.5%",
+        "change": {
+          "vi": "Trong ngân sách Paid Social",
+          "en": "Of Paid Social budgets"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "mau-phan-bo-ngan-sach-kenh",
+      "type": "bar",
+      "title": {
+        "vi": "Biểu đồ mẫu: Tỷ trọng phân bổ ngân sách Digital Marketing",
+        "en": "Sample Chart: Digital Marketing Budget Allocation Share"
+      },
+      "subtitle": {
+        "vi": "Số liệu minh họa cho gói mẫu chuẩn",
+        "en": "Illustrative figures for the starter template package"
+      },
+      "unit": {
+        "vi": "% Ngân sách",
+        "en": "% of Budget"
+      },
+      "x_labels": {
+        "vi": ["Paid Social", "Paid Search", "Social Commerce", "SEO & Content"],
+        "en": ["Paid Social", "Paid Search", "Social Commerce", "SEO & Content"]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Tỷ trọng phân bổ",
+            "en": "Budget Share"
+          },
+          "values": [34, 26, 22, 18]
+        }
+      ],
+      "source": {
+        "vi": "Gói mẫu chuẩn Marketing2Student (minh họa).",
+        "en": "Marketing2Student starter template (illustrative)."
+      },
+      "as_of": "2026-12-01"
+    }
+  ],
+  "title": {
+    "vi": "Gói mẫu chuẩn bản tin Tin tức Marketing (Draft)",
+    "en": "Standard Marketing News Briefing Template (Draft)"
+  },
+  "excerpt": {
+    "vi": "Gói mẫu chuẩn dùng làm khung tham chiếu khi sản xuất bản tin Tin tức Marketing theo chu kỳ Ngày, Tuần, Tháng, Năm.",
+    "en": "Starter reference package for producing Daily, Weekly, Monthly, and Annual Marketing News briefings."
+  },
+  "tldr": {
+    "vi": "Đây là gói mẫu (status: draft) minh họa cấu trúc chuẩn của meta.json, body.vi.html, body.en.html và thẻ neo biểu đồ tương tác cho chuyên mục /tin-tuc-marketing.",
+    "en": "This draft template demonstrates the standard structure of meta.json, body.vi.html, body.en.html, and interactive chart anchors for the /tin-tuc-marketing hub."
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "Làm sao để xuất bản một gói bản tin mới?",
+        "a": "Sao chép thư mục mẫu, cập nhật slug/meta.json/body HTML, đổi status sang ready và chạy node scripts/publish-marketing-news.mjs --apply."
+      }
+    ],
+    "en": [
+      {
+        "q": "How do I publish a new marketing news package?",
+        "a": "Copy the template folder, update slug, meta.json, and HTML bodies, set status to ready, and run node scripts/publish-marketing-news.mjs --apply."
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://marketing2student.com/tin-tuc-marketing",
+        "title": "Quy chuẩn Tin tức Marketing — Marketing2Student",
+        "publisher": "Marketing2Student",
+        "accessed_at": "2026-12-01"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://marketing2student.com/tin-tuc-marketing",
+        "title": "Marketing News Editorial Standard — Marketing2Student",
+        "publisher": "Marketing2Student",
+        "accessed_at": "2026-12-01"
+      }
+    ]
+  }
+}

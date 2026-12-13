@@ -1,0 +1,484 @@
+import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  ArrowRight,
+  BarChart3,
+  Calendar,
+  ChevronRight,
+  Clock,
+  Newspaper,
+  Search,
+  TrendingDown,
+  TrendingUp,
+} from 'lucide-react';
+import { useTranslation } from '../i18n';
+import { useSEO } from '../utils/useSEO';
+import type { LocalizedMarketingNewsItem, MarketingNewsFocusTag, NewsCadence } from '../types/news';
+import {
+  CADENCE_META,
+  FOCUS_TAG_ORDER,
+  MARKETING_FOCUS_TAGS,
+  getCadenceLabel,
+  getMarketingNewsList,
+} from '../services/marketingNewsService';
+import { NewsSidebarShell, type SidebarNavGroup } from '../components/news/NewsSidebarShell';
+
+export const MarketingNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ cadenceFilter }) => {
+  const { lang, isEn } = useTranslation();
+  const [query, setQuery] = useState('');
+  const [selectedTag, setSelectedTag] = useState<MarketingNewsFocusTag | 'all'>('all');
+  const [selectedYear, setSelectedYear] = useState<string>('all');
+
+  const allNewsPosts = useMemo(() => getMarketingNewsList(lang), [lang]);
+
+  const latestByCadence = useMemo(() => {
+    const map: Partial<Record<NewsCadence, LocalizedMarketingNewsItem>> = {};
+    for (const p of allNewsPosts) {
+      if (p.cadence && !map[p.cadence]) map[p.cadence] = p;
+    }
+    return map;
+  }, [allNewsPosts]);
+
+  const availableYears = useMemo(() => {
+    const set = new Set<string>();
+    for (const p of allNewsPosts) {
+      const y = p.period_key?.slice(0, 4) || p.published_at.slice(0, 4);
+      if (y) set.add(y);
+    }
+    return Array.from(set).sort((a, b) => b.localeCompare(a));
+  }, [allNewsPosts]);
+
+  const filteredPosts = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return allNewsPosts.filter((p) => {
+      if (cadenceFilter && p.cadence !== cadenceFilter) return false;
+      if (selectedTag !== 'all' && !(p.focus_tags || []).includes(selectedTag)) return false;
+      if (selectedYear !== 'all') {
+        const y = p.period_key?.slice(0, 4) || p.published_at.slice(0, 4);
+        if (y !== selectedYear) return false;
+      }
+      if (q) {
+        const hay = `${p.title} ${p.tldr} ${p.excerpt} ${p.period_key}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [allNewsPosts, cadenceFilter, selectedTag, selectedYear, query]);
+
+  const pageTitle = cadenceFilter
+    ? `${getCadenceLabel(cadenceFilter, lang)} — ${isEn ? 'Marketing News' : 'Tin tức Marketing'}`
+    : isEn
+      ? 'Marketing News — Daily, Weekly, Monthly & Annual Briefings'
+      : 'Tin tức Marketing — Tổng hợp Ngày, Tuần, Tháng, Năm';
+
+  const canonicalPath = cadenceFilter ? CADENCE_META[cadenceFilter].path : '/tin-tuc-marketing';
+
+  useSEO({
+    title: `${pageTitle} | Marketing2Student`,
+    description: isEn
+      ? 'Structured synthesis of Vietnam and global Marketing, Paid Media, Social Commerce, and AI MarTech trends across Daily, Weekly, Monthly, and Annual cadences with interactive charts.'
+      : 'Tổng hợp và phân tích Tin tức Marketing theo chu kỳ Ngày, Tuần, Tháng, Năm: hành vi tiêu dùng, Paid Media, Social Commerce, Thương hiệu và AI MarTech kèm biểu đồ tương tác.',
+    canonicalUrl: `https://marketing2student.com${canonicalPath}`,
+    keywords: [
+      'tin tức marketing',
+      'marketing news vietnam',
+      'bản tin marketing',
+      'social commerce',
+      'ai martech',
+      'marketing2student',
+    ],
+    jsonLdSchemas: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: pageTitle,
+        url: `https://marketing2student.com${canonicalPath}`,
+        publisher: { '@type': 'Organization', name: 'Marketing2Student' },
+      },
+    ],
+  });
+
+  const heroLead = latestByCadence.daily || allNewsPosts[0];
+  const pinnedCadences: NewsCadence[] = ['weekly', 'monthly', 'yearly'];
+
+  const cadenceCounts = useMemo(() => {
+    const counts: Record<NewsCadence, number> = { daily: 0, weekly: 0, monthly: 0, yearly: 0 };
+    for (const p of allNewsPosts) {
+      if (p.cadence in counts) counts[p.cadence] += 1;
+    }
+    return counts;
+  }, [allNewsPosts]);
+
+  const tagCounts = useMemo(() => {
+    const counts: Partial<Record<MarketingNewsFocusTag, number>> = {};
+    for (const p of allNewsPosts) {
+      if (cadenceFilter && p.cadence !== cadenceFilter) continue;
+      for (const t of p.focus_tags || []) {
+        if (t in MARKETING_FOCUS_TAGS) {
+          counts[t] = (counts[t] || 0) + 1;
+        }
+      }
+    }
+    return counts;
+  }, [allNewsPosts, cadenceFilter]);
+
+  const sidebarGroups: SidebarNavGroup[] = [
+    {
+      label: isEn ? 'Reporting Cadence' : 'Chu kỳ tổng hợp',
+      items: [
+        {
+          id: 'all-cadences',
+          to: '/tin-tuc-marketing',
+          title: isEn ? 'All Cadences' : 'Tất cả chu kỳ',
+          accentColor: '#146EBE',
+          active: !cadenceFilter,
+          count: allNewsPosts.length,
+        },
+        (['daily', 'weekly', 'monthly', 'yearly'] as NewsCadence[]).map((cad) => ({
+          id: cad,
+          to: CADENCE_META[cad].path,
+          title: getCadenceLabel(cad, lang),
+          accentColor: CADENCE_META[cad].accentColor,
+          active: cadenceFilter === cad,
+          count: cadenceCounts[cad],
+        })),
+      ].flat(),
+    },
+    {
+      label: isEn ? 'Marketing Focus Topics' : 'Chủ đề Marketing',
+      items: [
+        {
+          id: 'tag-all',
+          onClick: () => setSelectedTag('all'),
+          title: isEn ? 'All Marketing Topics' : 'Mọi chủ đề Marketing',
+          accentColor: '#64748B',
+          active: selectedTag === 'all',
+        },
+        ...FOCUS_TAG_ORDER.map((tag) => ({
+          id: `tag-${tag}`,
+          onClick: () => setSelectedTag(tag),
+          title: isEn ? MARKETING_FOCUS_TAGS[tag].en : MARKETING_FOCUS_TAGS[tag].vi,
+          accentColor: MARKETING_FOCUS_TAGS[tag].color,
+          active: selectedTag === tag,
+          count: tagCounts[tag] || 0,
+        })),
+      ],
+    },
+  ];
+
+  const heroBanner = (
+    <section className="rounded-2xl bg-gradient-to-r from-[#1c244b] via-[#1e3a8a] to-[#0F766E] text-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-sm">
+      <div className="space-y-2.5 max-w-3xl">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-200">
+          <Link to="/" className="hover:underline">
+            {isEn ? 'Home' : 'Trang chủ'}
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5" />
+          <Link to="/tin-tuc-marketing" className="hover:underline">
+            {isEn ? 'Marketing News' : 'Tin tức Marketing'}
+          </Link>
+          {cadenceFilter && (
+            <>
+              <ChevronRight className="w-3.5 h-3.5" />
+              <span className="font-semibold text-white">{getCadenceLabel(cadenceFilter, lang)}</span>
+            </>
+          )}
+        </nav>
+
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold uppercase tracking-wider">
+          <BarChart3 className="w-3.5 h-3.5 text-amber-300" />
+          {isEn
+            ? 'Standardized Data • Interactive Charts • 4 Cadences'
+            : 'Dữ liệu chuẩn hóa • Biểu đồ tương tác • 4 Chu kỳ'}
+        </div>
+
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight leading-snug">
+          {pageTitle}
+        </h1>
+
+        <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-2xl">
+          {isEn
+            ? 'Structured synthesis of Vietnam and regional marketing shifts across Daily, Weekly, Monthly, and Annual cadences — covering consumer trends, Paid Media, Social Commerce, Brand campaigns, and AI MarTech.'
+            : 'Hệ thống bản tin tổng hợp Marketing theo cấu trúc Ngày – Tuần – Tháng – Năm, cập nhật hành vi tiêu dùng, Paid Media, Social Commerce, chiến dịch thương hiệu và AI MarTech kèm biểu đồ dữ liệu trực quan.'}
+        </p>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+        <Link
+          to="/case-study"
+          className="px-4 py-2.5 rounded-xl bg-white text-[#1c244b] hover:bg-sky-50 text-xs font-bold inline-flex items-center gap-1.5 transition-colors shadow-xs"
+        >
+          {isEn ? 'Classic Case Studies' : 'Case Study Kinh điển'}
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
+        <Link
+          to="/ai-lab"
+          className="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
+        >
+          {isEn ? 'AI Marketing Lab' : 'Phòng Lab AI Marketing'}
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
+      </div>
+    </section>
+  );
+
+  return (
+    <NewsSidebarShell
+      sidebarTitle={isEn ? 'Marketing News' : 'Tin tức Marketing'}
+      groups={sidebarGroups}
+      topBanner={heroBanner}
+    >
+      {/* Tier 1: Multi-Cadence Spotlight Bento */}
+      {!cadenceFilter && allNewsPosts.length > 0 && (
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          {heroLead && (
+            <Link
+              to={`/tin-tuc-marketing/${heroLead.slug}`}
+              className="lg:col-span-8 group rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 flex flex-col justify-between gap-4 hover:border-[#146EBE] hover:shadow-card-hover transition-all"
+            >
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${CADENCE_META[heroLead.cadence].badgeClass}`}
+                  >
+                    {getCadenceLabel(heroLead.cadence, lang, true)} • {heroLead.period_key}
+                  </span>
+                  <span className="text-ink-500 tabular-nums">{heroLead.published_at.slice(0, 10)}</span>
+                  {heroLead.chart_count > 0 && (
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-support-700 bg-support-50 px-2 py-0.5 rounded-full">
+                      <BarChart3 className="w-3 h-3" />
+                      {heroLead.chart_count} {isEn ? 'charts' : 'biểu đồ'}
+                    </span>
+                  )}
+                </div>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-ink-900 group-hover:text-[#146EBE] transition-colors leading-snug">
+                  {heroLead.title}
+                </h2>
+                <p className="text-xs sm:text-sm text-ink-600 leading-relaxed line-clamp-3">
+                  {heroLead.tldr || heroLead.excerpt}
+                </p>
+              </div>
+
+              {heroLead.kpi_strip.length > 0 && (
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-3 border-t border-slate-100">
+                  {heroLead.kpi_strip.slice(0, 4).map((kpi) => (
+                    <div key={kpi.label} className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                      <div className="text-[10px] text-ink-500 truncate">{kpi.label}</div>
+                      <div className="font-mono text-sm font-bold text-ink-900 tabular-nums mt-0.5">{kpi.value}</div>
+                      {kpi.change && (
+                        <div
+                          className={`text-[10px] font-semibold inline-flex items-center gap-0.5 mt-0.5 ${
+                            kpi.trend === 'down'
+                              ? 'text-rose-600'
+                              : kpi.trend === 'up'
+                                ? 'text-emerald-600'
+                                : 'text-ink-500'
+                          }`}
+                        >
+                          {kpi.trend === 'up' && <TrendingUp className="w-3 h-3 shrink-0" />}
+                          {kpi.trend === 'down' && <TrendingDown className="w-3 h-3 shrink-0" />}
+                          <span className="truncate">{kpi.change}</span>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </Link>
+          )}
+
+          <div className="lg:col-span-4 flex flex-col gap-3">
+            {pinnedCadences.map((cad) => {
+              const item = latestByCadence[cad];
+              const meta = CADENCE_META[cad];
+              return item ? (
+                <Link
+                  key={cad}
+                  to={`/tin-tuc-marketing/${item.slug}`}
+                  className="flex-1 rounded-xl border border-slate-200 bg-white p-4 hover:border-[#146EBE] transition-colors flex flex-col justify-between gap-2"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={`px-2 py-0.5 rounded-full border text-[10px] font-bold ${meta.badgeClass}`}>
+                      {getCadenceLabel(cad, lang, true)} • {item.period_key}
+                    </span>
+                    <span className="text-[11px] text-ink-500 tabular-nums">{item.published_at.slice(0, 10)}</span>
+                  </div>
+                  <h3 className="text-sm font-bold text-ink-900 line-clamp-2 leading-snug hover:text-[#146EBE]">
+                    {item.title}
+                  </h3>
+                </Link>
+              ) : (
+                <Link
+                  key={cad}
+                  to={meta.path}
+                  className="flex-1 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 p-4 flex flex-col justify-center gap-1 hover:border-[#146EBE] transition-colors"
+                >
+                  <span className={`self-start px-2 py-0.5 rounded-full border text-[10px] font-bold ${meta.badgeClass}`}>
+                    {getCadenceLabel(cad, lang)}
+                  </span>
+                  <span className="text-xs text-ink-500">
+                    {isEn ? 'Ready for first scheduled edition' : 'Sẵn sàng đón bản tin định kỳ đầu tiên'}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Tier 2: Compact Search & Year Filter Bar */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-ink-600">
+          <span className="font-bold text-ink-900">
+            {cadenceFilter ? getCadenceLabel(cadenceFilter, lang) : isEn ? 'All Cadences' : 'Tất cả chu kỳ'}
+          </span>
+          {selectedTag !== 'all' && (
+            <>
+              <span>•</span>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#146EBE]/10 text-[#146EBE] font-semibold inline-flex items-center gap-1.5">
+                {isEn ? MARKETING_FOCUS_TAGS[selectedTag].en : MARKETING_FOCUS_TAGS[selectedTag].vi}
+                <button
+                  type="button"
+                  onClick={() => setSelectedTag('all')}
+                  aria-label={isEn ? 'Clear topic filter' : 'Bỏ lọc chủ đề'}
+                  className="hover:text-rose-600 font-bold cursor-pointer"
+                >
+                  ×
+                </button>
+              </span>
+            </>
+          )}
+          <span>•</span>
+          <span className="font-mono tabular-nums">
+            {filteredPosts.length} {isEn ? 'briefings' : 'bản tin'}
+          </span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          {availableYears.length > 0 && (
+            <select
+              value={selectedYear}
+              onChange={(e) => setSelectedYear(e.target.value)}
+              aria-label={isEn ? 'Filter by year' : 'Lọc theo năm'}
+              className="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-ink-800"
+            >
+              <option value="all">{isEn ? 'All years' : 'Mọi năm'}</option>
+              {availableYears.map((y) => (
+                <option key={y} value={y}>
+                  {y}
+                </option>
+              ))}
+            </select>
+          )}
+
+          <div className="relative flex-1 sm:w-64">
+            <Search className="w-3.5 h-3.5 text-ink-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={isEn ? 'Search period or keyword...' : 'Tìm theo kỳ hoặc từ khóa...'}
+              className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs text-ink-900 placeholder:text-ink-400 focus:outline-none focus:border-[#146EBE]"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Tier 3: Briefings Grid */}
+      {filteredPosts.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center space-y-3">
+          <Calendar className="w-8 h-8 text-[#146EBE] mx-auto opacity-80" />
+          <h2 className="text-lg font-extrabold text-ink-900">
+            {isEn ? 'No matching marketing briefings found' : 'Chưa có bản tin phù hợp trong bộ lọc hiện tại'}
+          </h2>
+          <p className="text-xs text-ink-500 max-w-md mx-auto">
+            {isEn
+              ? 'The Marketing News framework is active. Daily, Weekly, Monthly, and Annual synthesis reports with interactive charts will appear here once published.'
+              : 'Khung chuyên mục Tin tức Marketing đã sẵn sàng. Các bản tin tổng hợp Ngày, Tuần, Tháng, Năm có kèm biểu đồ sẽ xuất hiện tại đây ngay sau khi xuất bản.'}
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {filteredPosts.map((post) => {
+            const cadMeta = CADENCE_META[post.cadence];
+            return (
+              <Link
+                key={post.slug}
+                to={`/tin-tuc-marketing/${post.slug}`}
+                className="group rounded-2xl border border-slate-200 bg-white overflow-hidden hover:border-[#146EBE] hover:shadow-card-hover flex flex-col transition-all"
+              >
+                {post.featured_image ? (
+                  <div className="h-44 bg-slate-100 overflow-hidden">
+                    <img
+                      src={post.featured_image}
+                      alt={post.featured_image_alt || post.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                ) : (
+                  <div className="h-28 bg-gradient-to-br from-[#1c244b] via-[#1e3a8a] to-[#0F766E] p-4 flex items-end justify-between text-white">
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-bold bg-white/15 px-2.5 py-1 rounded-full">
+                      <Newspaper className="w-3.5 h-3.5 text-amber-300" />
+                      <span>{post.period_key}</span>
+                    </div>
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-sky-200">
+                      Marketing2Student
+                    </span>
+                  </div>
+                )}
+
+                <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-500 tabular-nums">
+                      <span className={`px-2 py-0.5 rounded-full border text-[10px] font-bold ${cadMeta.badgeClass}`}>
+                        {getCadenceLabel(post.cadence, lang, true)} • {post.period_key}
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <Clock className="w-3 h-3" /> {post.reading_minutes} {isEn ? 'min' : 'phút'}
+                      </span>
+                    </div>
+
+                    <h2 className="text-base font-extrabold text-ink-900 group-hover:text-[#146EBE] line-clamp-2 leading-snug">
+                      {post.title}
+                    </h2>
+
+                    <p className="text-xs text-ink-600 line-clamp-3 leading-relaxed">
+                      {post.tldr || post.excerpt}
+                    </p>
+
+                    {post.kpi_strip.length > 0 && (
+                      <div className="grid grid-cols-2 gap-2 pt-2">
+                        {post.kpi_strip.slice(0, 2).map((k) => (
+                          <div
+                            key={k.label}
+                            className="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-100"
+                          >
+                            <div className="text-[10px] text-ink-500 truncate">{k.label}</div>
+                            <div className="font-mono text-xs font-bold text-ink-900 tabular-nums">{k.value}</div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <span className="font-bold text-[#146EBE] inline-flex items-center gap-1">
+                      {isEn ? 'Read briefing' : 'Đọc phân tích'} <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                    {post.chart_count > 0 && (
+                      <span className="text-[11px] font-semibold text-ink-500 inline-flex items-center gap-1">
+                        <BarChart3 className="w-3.5 h-3.5 text-support-600" />
+                        {post.chart_count} {isEn ? 'charts' : 'biểu đồ'}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </NewsSidebarShell>
+  );
+};

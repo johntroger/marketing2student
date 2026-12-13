@@ -87,6 +87,10 @@ async function loadPlatformDatasets() {
     const booksRaw = JSON.parse(
       fs.readFileSync(path.resolve('src/data/booksCatalog.json'), 'utf8')
     );
+    const newsCatalogPath = path.resolve('src/data/marketingNewsCatalog.json');
+    const newsRaw = fs.existsSync(newsCatalogPath)
+      ? JSON.parse(fs.readFileSync(newsCatalogPath, 'utf8'))
+      : { items: [] };
 
     return {
       articles: mod.articles || [],
@@ -95,6 +99,7 @@ async function loadPlatformDatasets() {
       aiTools: mod.aiTools || [],
       caseStudies: mod.caseStudies || [],
       books: Array.isArray(booksRaw?.books) ? booksRaw.books : [],
+      marketingNews: Array.isArray(newsRaw?.items) ? newsRaw.items : [],
     };
   } finally {
     if (fs.existsSync(tmpFile)) {
@@ -627,6 +632,51 @@ async function main() {
       footerTag: 'ThS. Trần Thanh Tùng • NTTU',
       theme: 'brand',
     },
+    {
+      route: '/tin-tuc-marketing',
+      ogFile: 'og/hub/tin-tuc-marketing.png',
+      title: 'Tin tức Marketing — Tổng hợp Ngày, Tuần, Tháng, Năm',
+      description: 'Hệ thống bản tin tổng hợp thị trường Marketing, Paid Media, Social Commerce và AI MarTech kèm biểu đồ tương tác.',
+      badge: 'TIN TỨC MARKETING • 4 CHU KỲ',
+      footerTag: 'Dữ liệu chuẩn hóa • Biểu đồ tương tác',
+      theme: 'brand',
+    },
+    {
+      route: '/tin-tuc-marketing/theo-ngay',
+      ogFile: 'og/hub/tin-tuc-marketing-theo-ngay.png',
+      title: 'Tin tức Marketing Theo Ngày — Daily Briefs',
+      description: 'Bản tin tổng hợp nhanh diễn biến thị trường Marketing và MarTech hàng ngày kèm KPI nổi bật.',
+      badge: 'TIN TỨC MARKETING • THEO NGÀY',
+      footerTag: 'Daily Marketing Briefings',
+      theme: 'brand',
+    },
+    {
+      route: '/tin-tuc-marketing/theo-tuan',
+      ogFile: 'og/hub/tin-tuc-marketing-theo-tuan.png',
+      title: 'Tin tức Marketing Theo Tuần — Weekly Digests',
+      description: 'Tổng hợp chuyên sâu các xu hướng Paid Media, Social Commerce và Thương hiệu nổi bật hàng tuần.',
+      badge: 'TIN TỨC MARKETING • THEO TUẦN',
+      footerTag: 'Weekly Marketing Digests',
+      theme: 'brand',
+    },
+    {
+      route: '/tin-tuc-marketing/theo-thang',
+      ogFile: 'og/hub/tin-tuc-marketing-theo-thang.png',
+      title: 'Tin tức Marketing Theo Tháng — Monthly Reports',
+      description: 'Báo cáo tổng hợp số liệu và chuyển động ngành Marketing theo từng tháng kèm biểu đồ tương tác.',
+      badge: 'TIN TỨC MARKETING • THEO THÁNG',
+      footerTag: 'Monthly Marketing Reports',
+      theme: 'brand',
+    },
+    {
+      route: '/tin-tuc-marketing/theo-nam',
+      ogFile: 'og/hub/tin-tuc-marketing-theo-nam.png',
+      title: 'Tin tức Marketing Theo Năm — Annual Yearbooks',
+      description: 'Toàn cảnh thị trường Marketing, hành vi tiêu dùng và công nghệ MarTech theo từng năm.',
+      badge: 'TIN TỨC MARKETING • THEO NĂM',
+      footerTag: 'Annual Marketing Yearbooks',
+      theme: 'brand',
+    },
   ];
 
   for (const page of hubPages) {
@@ -799,6 +849,31 @@ async function main() {
         subtitle: book.short_description,
         footerTag: `${book.author || 'Tác giả'} • ${book.points_cost === 0 ? 'Mở khóa 0đ' : `${book.points_cost} VNE`}`,
         theme: 'book',
+      },
+    });
+  }
+
+  // 8. Marketing News Briefings
+  for (const item of data.marketingNews || []) {
+    if (!item?.slug) continue;
+    const vi = item.vi || {};
+    const ogFile = `og/news/${item.slug}.png`;
+    tasks.push({
+      route: `/tin-tuc-marketing/${item.slug}`,
+      ogFile,
+      meta: {
+        title: vi.seo_title || vi.title || item.slug,
+        description: vi.seo_description || vi.excerpt || vi.tldr || vi.title,
+        canonicalUrl: `${BASE_URL}/tin-tuc-marketing/${item.slug}`,
+        ogImage: `${BASE_URL}/${ogFile}`,
+        ogType: 'article',
+      },
+      card: {
+        badge: `TIN TỨC MARKETING • ${(item.cadence || 'daily').toUpperCase()} ${item.period_key || ''}`.trim(),
+        title: vi.title || item.slug,
+        subtitle: vi.excerpt || vi.tldr || '',
+        footerTag: `${item.chart_count || 0} biểu đồ tương tác • Marketing2Student`,
+        theme: 'brand',
       },
     });
   }

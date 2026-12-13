@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-marketing-ngay-2026-12-13",
+  "published_at": "2026-12-13T09:00:00+07:00",
+  "reading_minutes": 6,
+  "author_name": "Ban Biên tập Marketing2Student",
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-13",
+    "period_range": {
+      "from": "2026-12-13",
+      "to": "2026-12-13"
+    },
+    "focus_tags": [
+      "thuong-mai-dien-tu-social",
+      "quang-cao-truyen-thong",
+      "ai-martech",
+      "thi-truong-tieu-dung"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Tỷ trọng Social & Shoppertainment",
+          "en": "Social & Shoppertainment Share"
+        },
+        "value": "38.0%",
+        "change": {
+          "vi": "+5.4 đ% mùa cao điểm cuối năm",
+          "en": "+5.4 pp in year-end peak season"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Chi phí CPM Paid Social sau 12.12",
+          "en": "Post-12.12 Paid Social CPM"
+        },
+        "value": "-14.5%",
+        "change": {
+          "vi": "Hạ nhiệt ngắn trước sóng Tết",
+          "en": "Brief cooldown before Tet wave"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Tỷ lệ dùng AI tạo biến thể Creative",
+          "en": "AI Creative Variant Adoption"
+        },
+        "value": "64.0%",
+        "change": {
+          "vi": "Nhóm đội ngũ Performance tại VN",
+          "en": "Among Vietnam performance teams"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Tỷ lệ chốt đơn từ Video ngắn",
+          "en": "Short-Video Assisted Conversion"
+        },
+        "value": "3.8%",
+        "change": {
+          "vi": "Cao hơn 1.6x banner tĩnh",
+          "en": "1.6x higher than static banners"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "phan-bo-ngan-sach-mua-cao-diem-q4-2026",
+      "type": "bar",
+      "title": {
+        "vi": "Phân bổ ngân sách Digital Marketing trọng tâm giai đoạn sau 12.12 – tiền Tết",
+        "en": "Digital Marketing Budget Allocation Focus: Post-12.12 to Pre-Tet Window"
+      },
+      "subtitle": {
+        "vi": "Tỷ trọng tham chiếu (%) theo 5 nhóm kênh triển khai phổ biến tại thị trường Việt Nam",
+        "en": "Reference budget share (%) across five primary digital execution channels in Vietnam"
+      },
+      "unit": {
+        "vi": "% Ngân sách",
+        "en": "% of Budget"
+      },
+      "x_labels": {
+        "vi": [
+          "Social & Shoppertainment",
+          "Paid Search & Shopping",
+          "Retail Media (Sàn TMĐT)",
+          "KOL / KOC & Affiliate",
+          "CRM & Owned Media"
+        ],
+        "en": [
+          "Social & Shoppertainment",
+          "Paid Search & Shopping",
+          "E-commerce Retail Media",
+          "KOL / KOC & Affiliate",
+          "CRM & Owned Media"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Tỷ trọng phân bổ tham chiếu",
+            "en": "Reference Budget Share"
+          },
+          "values": [38, 22, 18, 13, 9]
+        }
+      ],
+      "source": {
+        "vi": "Tổng hợp khung tham chiếu Marketing2Student từ báo cáo ngành Digital & TMĐT Đông Nam Á.",
+        "en": "Marketing2Student benchmark synthesis from Southeast Asia Digital and E-commerce industry reports."
+      },
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "muc-do-ung-dung-ai-trong-quy-trinh-marketing-2026",
+      "type": "horizontal_bar",
+      "title": {
+        "vi": "Mức độ ứng dụng AI theo từng khâu vận hành chiến dịch cuối năm",
+        "en": "AI Adoption Across Year-End Campaign Operations"
+      },
+      "subtitle": {
+        "vi": "Tỷ lệ đội ngũ Marketing ứng dụng công cụ AI thường xuyên ở từng nhóm tác vụ",
+        "en": "Share of marketing teams regularly using AI tools across operational workflows"
+      },
+      "unit": {
+        "vi": "% Đội ngũ",
+        "en": "% of Teams"
+      },
+      "x_labels": {
+        "vi": [
+          "Tạo biến thể hình ảnh & video ngắn",
+          "Viết kịch bản & tối ưu copy quảng cáo",
+          "Phân tích dữ liệu & báo cáo tự động",
+          "Cá nhân hóa CRM & kịch bản Chatbot",
+          "Nghiên cứu insight & dự báo nhu cầu"
+        ],
+        "en": [
+          "Image & short-video creative variants",
+          "Ad copywriting & script optimization",
+          "Automated reporting & data analysis",
+          "CRM personalization & chatbot flows",
+          "Insight research & demand forecasting"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Tỷ lệ ứng dụng",
+            "en": "Adoption Rate"
+          },
+          "values": [64, 58, 49, 41, 35]
+        }
+      ],
+      "source": {
+        "vi": "Tổng hợp khung tham chiếu MarTech & AI Marketing — Marketing2Student.",
+        "en": "MarTech and AI Marketing benchmark synthesis by Marketing2Student."
+      },
+      "as_of": "2026-12-13"
+    }
+  ],
+  "title": {
+    "vi": "Tin Marketing 13/12: Cửa sổ vàng CPM sau 12.12, sóng Shoppertainment và làn sóng AI Creative",
+    "en": "Marketing Briefing, 13 Dec: Post-12.12 CPM Window, Shoppertainment Momentum and AI Creative Ops"
+  },
+  "excerpt": {
+    "vi": "Bản tin ngày 13/12/2026 phân tích khoảng lặng CPM ngay sau mega-sale 12.12, dịch chuyển ngân sách sang Retail Media – Video ngắn và cách đội ngũ Performance dùng AI chuẩn bị cho chiến dịch Tết.",
+    "en": "Daily briefing for 13 December 2026 analyzing the post-12.12 CPM cooldown window, budget shifts toward Retail Media and short-form video, and how performance teams deploy AI ahead of Tet."
+  },
+  "tldr": {
+    "vi": "Ngay sau cao điểm 12.12, giá đấu thầu CPM trên các nền tảng Paid Social thường hạ nhiệt ngắn khoảng 10–15% trong 5–7 ngày trước khi bước vào làn sóng đấu thầu mùa Giáng sinh – Tết. Đây là cửa sổ tối ưu để chạy chiến dịch thu lead, thử nghiệm creative bằng AI và nuôi tệp retargeting có chi phí thấp cho giai đoạn chốt đơn cuối năm.",
+    "en": "Immediately after the 12.12 mega-sale peak, Paid Social CPM typically cools by 10 to 15 percent for five to seven days before Christmas and Tet bidding intensifies. This creates a tactical window to test AI-generated creative variants, capture first-party leads, and warm retargeting pools at lower acquisition costs."
+  },
+  "seo": {
+    "title": {
+      "vi": "Tin Marketing 13/12/2026: Cửa sổ CPM sau 12.12, Shoppertainment & AI Creative",
+      "en": "Marketing Briefing 13 Dec 2026: Post-12.12 CPM Window, Shoppertainment & AI Creative"
+    },
+    "description": {
+      "vi": "Bản tin tổng hợp Tin tức Marketing ngày 13/12/2026 kèm 2 biểu đồ tương tác về phân bổ ngân sách hậu 12.12 và mức độ ứng dụng AI trong vận hành chiến dịch.",
+      "en": "Daily Marketing News briefing for 13 December 2026 with two interactive charts on post-12.12 budget allocation and AI adoption across campaign operations."
+    }
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "Vì sao giai đoạn ngay sau 12.12 được xem là cửa sổ tối ưu cho đội ngũ Performance Marketing?",
+        "a": "Sau ngày mega-sale 12.12, nhiều nhà bán hàng tạm giảm ngân sách đấu thầu để xử lý đơn tồn kho, khiến áp lực đấu giá quảng cáo (CPM) hạ nhiệt ngắn trong khi nhu cầu tìm mua quà Giáng sinh và Tết bắt đầu hình thành."
+      },
+      {
+        "q": "Nên ưu tiên mục tiêu chiến dịch nào trong khoảng lặng 5–7 ngày sau 12.12?",
+        "a": "Nên ưu tiên Creative Testing (kiểm thử góc nội dung Tết), thu thập First-Party Data (lead/Zalo OA/email) và mở rộng tệp View Content / Add-to-Cart để retargeting khi bước vào cao điểm cuối tháng 12 và tháng 1."
+      }
+    ],
+    "en": [
+      {
+        "q": "Why is the period right after 12.12 considered a tactical window for performance marketers?",
+        "a": "Right after the 12.12 mega-sale, many merchants briefly pause aggressive bidding to fulfill order backlogs, easing auction CPM while Christmas and Tet gifting intent is already rising."
+      },
+      {
+        "q": "Which campaign objectives work best during the five-to-seven-day cooldown after 12.12?",
+        "a": "Prioritize creative testing for Tet angles, first-party data capture via CRM or messaging channels, and building warm View Content and Add-to-Cart retargeting pools ahead of late-December peak bidding."
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://www.thinkwithgoogle.com/intl/en-apac/",
+        "title": "Hành vi mua sắm mùa lễ hội & tìm kiếm đa kênh tại APAC",
+        "publisher": "Think with Google APAC",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "url": "https://datareportal.com/reports/digital-2025-vietnam",
+        "title": "Báo cáo Digital Vietnam — Thói quen tiêu dùng nội dung số & Social",
+        "publisher": "DataReportal",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "url": "https://www.decisionlab.co/library",
+        "title": "The Connected Consumer — Xu hướng nền tảng số tại Việt Nam",
+        "publisher": "Decision Lab",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "url": "https://metric.vn/",
+        "title": "Dữ liệu thị trường Thương mại điện tử & mùa cao điểm Q4",
+        "publisher": "Metric.vn",
+        "accessed_at": "2026-12-13"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://www.thinkwithgoogle.com/intl/en-apac/",
+        "title": "Seasonal Shopping Behavior and Omnichannel Search in APAC",
+        "publisher": "Think with Google APAC",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "url": "https://datareportal.com/reports/digital-2025-vietnam",
+        "title": "Digital Vietnam Report — Social Media and Digital Consumption",
+        "publisher": "DataReportal",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "url": "https://www.decisionlab.co/library",
+        "title": "The Connected Consumer — Vietnam Digital Platform Trends",
+        "publisher": "Decision Lab",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "url": "https://metric.vn/",
+        "title": "Vietnam E-commerce Market Intelligence and Q4 Peak Dynamics",
+        "publisher": "Metric.vn",
+        "accessed_at": "2026-12-13"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong cửa sổ hạ nhiệt CPM 5–7 ngày ngay sau mega-sale 12.12, hoạt động nào giúp tối ưu hiệu quả ngân sách cho sóng Tết sắp tới?",
+      "options": [
+        "Tắt toàn bộ chiến dịch quảng cáo cho đến sát tuần cuối trước Tết",
+        "Kiểm thử Creative bằng AI, thu First-Party Data và nuôi tệp Retargeting",
+        "Chỉ chạy một mẫu banner tĩnh duy nhất để giữ nguyên chi phí sản xuất",
+        "Tăng giá thầu tối đa ngay ngày 13/12 dù chưa có thông điệp mùa Tết"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tận dụng nhịp CPM hạ nhiệt để test góc sáng tạo Tết, thu dữ liệu khách hàng trực tiếp và nuôi tệp Retargeting giúp giảm mạnh CPA khi thị trường bước vào giai đoạn đấu giá cao điểm.",
+      "diagnosticTag": "chien-luoc-ngan-sach"
+    },
+    "en": {
+      "prompt": "During the five-to-seven-day CPM cooldown right after the 12.12 mega-sale, which action best prepares a brand for the upcoming Tet peak?",
+      "options": [
+        "Pause all marketing campaigns until the final week before Tet",
+        "Run AI-assisted creative tests, capture first-party data, and warm retargeting pools",
+        "Keep only one static banner running to avoid production effort",
+        "Maximize bids on December 13 before testing seasonal messaging"
+      ],
+      "correctIndex": 1,
+      "explanation": "Using the post-12.12 auction dip to test Tet creative angles, collect first-party data, and warm retargeting audiences lowers acquisition costs once peak holiday bidding resumes.",
+      "diagnosticTag": "budget-strategy"
+    }
+  }
+}

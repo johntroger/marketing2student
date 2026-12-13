@@ -1,0 +1,91 @@
+{
+  "generated_at": "2026-12-13T12:42:56.093Z",
+  "count": 1,
+  "items": [
+    {
+      "slug": "tin-marketing-ngay-2026-12-13",
+      "published_at": "2026-12-13T09:00:00+07:00",
+      "reading_minutes": 6,
+      "author_name": "Ban Biên tập Marketing2Student",
+      "cadence": "daily",
+      "period_key": "2026-12-13",
+      "period_range": {
+        "from": "2026-12-13",
+        "to": "2026-12-13"
+      },
+      "focus_tags": [
+        "thuong-mai-dien-tu-social",
+        "quang-cao-truyen-thong",
+        "ai-martech",
+        "thi-truong-tieu-dung"
+      ],
+      "chart_count": 2,
+      "vi": {
+        "title": "Tin Marketing 13/12: Cửa sổ vàng CPM sau 12.12, sóng Shoppertainment và làn sóng AI Creative",
+        "excerpt": "Bản tin ngày 13/12/2026 phân tích khoảng lặng CPM ngay sau mega-sale 12.12, dịch chuyển ngân sách sang Retail Media – Video ngắn và cách đội ngũ Performance dùng AI chuẩn bị cho chiến dịch Tết.",
+        "tldr": "Ngay sau cao điểm 12.12, giá đấu thầu CPM trên các nền tảng Paid Social thường hạ nhiệt ngắn khoảng 10–15% trong 5–7 ngày trước khi bước vào làn sóng đấu thầu mùa Giáng sinh – Tết. Đây là cửa sổ tối ưu để chạy chiến dịch thu lead, thử nghiệm creative bằng AI và nuôi tệp retargeting có chi phí thấp cho giai đoạn chốt đơn cuối năm.",
+        "seo_title": "Tin Marketing 13/12/2026: Cửa sổ CPM sau 12.12, Shoppertainment & AI Creative",
+        "seo_description": "Bản tin tổng hợp Tin tức Marketing ngày 13/12/2026 kèm 2 biểu đồ tương tác về phân bổ ngân sách hậu 12.12 và mức độ ứng dụng AI trong vận hành chiến dịch.",
+        "kpi_strip": [
+          {
+            "label": "Tỷ trọng Social & Shoppertainment",
+            "value": "38.0%",
+            "change": "+5.4 đ% mùa cao điểm cuối năm",
+            "trend": "up"
+          },
+          {
+            "label": "Chi phí CPM Paid Social sau 12.12",
+            "value": "-14.5%",
+            "change": "Hạ nhiệt ngắn trước sóng Tết",
+            "trend": "down"
+          },
+          {
+            "label": "Tỷ lệ dùng AI tạo biến thể Creative",
+            "value": "64.0%",
+            "change": "Nhóm đội ngũ Performance tại VN",
+            "trend": "up"
+          },
+          {
+            "label": "Tỷ lệ chốt đơn từ Video ngắn",
+            "value": "3.8%",
+            "change": "Cao hơn 1.6x banner tĩnh",
+            "trend": "up"
+          }
+        ]
+      },
+      "en": {
+        "title": "Marketing Briefing, 13 Dec: Post-12.12 CPM Window, Shoppertainment Momentum and AI Creative Ops",
+        "excerpt": "Daily briefing for 13 December 2026 analyzing the post-12.12 CPM cooldown window, budget shifts toward Retail Media and short-form video, and how performance teams deploy AI ahead of Tet.",
+        "tldr": "Immediately after the 12.12 mega-sale peak, Paid Social CPM typically cools by 10 to 15 percent for five to seven days before Christmas and Tet bidding intensifies. This creates a tactical window to test AI-generated creative variants, capture first-party leads, and warm retargeting pools at lower acquisition costs.",
+        "seo_title": "Marketing Briefing 13 Dec 2026: Post-12.12 CPM Window, Shoppertainment & AI Creative",
+        "seo_description": "Daily Marketing News briefing for 13 December 2026 with two interactive charts on post-12.12 budget allocation and AI adoption across campaign operations.",
+        "kpi_strip": [
+          {
+            "label": "Social & Shoppertainment Share",
+            "value": "38.0%",
+            "change": "+5.4 pp in year-end peak season",
+            "trend": "up"
+          },
+          {
+            "label": "Post-12.12 Paid Social CPM",
+            "value": "-14.5%",
+            "change": "Brief cooldown before Tet wave",
+            "trend": "down"
+          },
+          {
+            "label": "AI Creative Variant Adoption",
+            "value": "64.0%",
+            "change": "Among Vietnam performance teams",
+            "trend": "up"
+          },
+          {
+            "label": "Short-Video Assisted Conversion",
+            "value": "3.8%",
+            "change": "1.6x higher than static banners",
+            "trend": "up"
+          }
+        ]
+      }
+    }
+  ]
+}

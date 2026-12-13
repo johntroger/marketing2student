@@ -4,11 +4,12 @@ import { AuthProvider } from './context/AuthContext';
 import { LanguageProvider, useTranslation, localizeArticle, localizeTool, localizeBook } from './i18n';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { Search, X, Clock, Wrench, BookMarked } from 'lucide-react';
+import { Search, X, Clock, Wrench, BookMarked, Newspaper } from 'lucide-react';
 import { articles } from './data/articles';
 import { caseStudies } from './data/caseStudies';
 import { allPlatformTools } from './data/aiTools';
 import { getStaticMarketingBooks } from './services/booksCatalogService';
+import { getMarketingNewsList, searchMarketingNews, getCadenceLabel } from './services/marketingNewsService';
 import { searchArticles, searchCaseStudies, searchTools } from './utils/search';
 import { getPublishedArticles } from './utils/blog';
 
@@ -32,6 +33,8 @@ const MyBookshelfPage = lazy(() => import('./pages/MyBookshelfPage').then((m) =>
 const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
 const CaseStudiesCatalogPage = lazy(() => import('./pages/CaseStudiesCatalogPage').then((m) => ({ default: m.CaseStudiesCatalogPage })));
 const CaseStudyDetailPage = lazy(() => import('./pages/CaseStudyDetailPage').then((m) => ({ default: m.CaseStudyDetailPage })));
+const MarketingNewsPage = lazy(() => import('./pages/MarketingNewsPage').then((m) => ({ default: m.MarketingNewsPage })));
+const MarketingNewsDetailPage = lazy(() => import('./pages/MarketingNewsDetailPage').then((m) => ({ default: m.MarketingNewsDetailPage })));
 
 function PageLoader() {
   return (
@@ -93,10 +96,12 @@ function QuickSearchDialog({
     () => (isEn ? staticBooks.map((b) => localizeBook(b, lang)) : staticBooks),
     [isEn, lang, staticBooks],
   );
+  const localizedNewsPool = useMemo(() => getMarketingNewsList(lang), [lang]);
 
   if (!isOpen) return null;
 
   const trimmed = query.trim();
+  const filteredNews = trimmed ? searchMarketingNews(localizedNewsPool, trimmed, 3) : [];
   const filteredTools = trimmed ? searchTools(localizedToolsPool, trimmed, 4) : [];
   const filteredCases = trimmed ? searchCaseStudies(caseStudies, trimmed, 3) : [];
   const filteredBooks = trimmed
@@ -106,7 +111,12 @@ function QuickSearchDialog({
     : [];
   const filtered = trimmed ? searchArticles(localizedPool, trimmed, 5) : [];
 
-  const hasAny = filtered.length > 0 || filteredCases.length > 0 || filteredTools.length > 0 || filteredBooks.length > 0;
+  const hasAny =
+    filteredNews.length > 0 ||
+    filtered.length > 0 ||
+    filteredCases.length > 0 ||
+    filteredTools.length > 0 ||
+    filteredBooks.length > 0;
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-ink-900/60 backdrop-blur-sm" onClick={onClose}>
@@ -140,6 +150,27 @@ function QuickSearchDialog({
 
         {hasAny ? (
           <div className="max-h-96 overflow-y-auto divide-y divide-slate-100">
+            {filteredNews.map((nw) => (
+              <div
+                key={`qs-news-${nw.slug}`}
+                onClick={() => {
+                  navigate(`/tin-tuc-marketing/${nw.slug}`);
+                  onClose();
+                }}
+                className="p-3.5 hover:bg-brand-50/40 cursor-pointer flex items-center justify-between transition-colors"
+              >
+                <div className="min-w-0">
+                  <h4 className="text-xs font-bold text-ink-900 line-clamp-1 flex items-center gap-1.5">
+                    <Newspaper className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+                    <span className="truncate">{nw.title}</span>
+                  </h4>
+                  <p className="text-[11px] text-ink-500 line-clamp-1 mt-0.5">{nw.tldr || nw.excerpt}</p>
+                </div>
+                <span className="text-[10px] font-semibold text-sky-700 bg-sky-50 px-2 py-0.5 rounded shrink-0 ml-3">
+                  {getCadenceLabel(nw.cadence, lang, true)} • {nw.period_key}
+                </span>
+              </div>
+            ))}
             {filteredTools.map((tl) => (
               <div
                 key={`qs-tool-${tl.id}-${tl.slug}`}
@@ -272,6 +303,12 @@ export function App() {
                 <Route path="/ai-tools/:slug" element={<ToolDetailPage />} />
                 <Route path="/case-study" element={<CaseStudiesCatalogPage />} />
                 <Route path="/case-study/:slug" element={<CaseStudyDetailPage />} />
+                <Route path="/tin-tuc-marketing" element={<MarketingNewsPage />} />
+                <Route path="/tin-tuc-marketing/theo-ngay" element={<MarketingNewsPage cadenceFilter="daily" />} />
+                <Route path="/tin-tuc-marketing/theo-tuan" element={<MarketingNewsPage cadenceFilter="weekly" />} />
+                <Route path="/tin-tuc-marketing/theo-thang" element={<MarketingNewsPage cadenceFilter="monthly" />} />
+                <Route path="/tin-tuc-marketing/theo-nam" element={<MarketingNewsPage cadenceFilter="yearly" />} />
+                <Route path="/tin-tuc-marketing/:slug" element={<MarketingNewsDetailPage />} />
                 <Route path="/blog" element={<BlogCatalogPage />} />
                 <Route path="/tai-nguyen" element={<ToolsCatalogPage />} />
 

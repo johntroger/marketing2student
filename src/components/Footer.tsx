@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Heart, ExternalLink, Youtube, Linkedin, Facebook, Wrench, Bot, BookOpen, Award, BookMarked } from 'lucide-react';
+import { ShieldCheck, Heart, ExternalLink, Youtube, Linkedin, Facebook, Wrench, Bot, BookOpen, Award, BookMarked, Newspaper } from 'lucide-react';
 import { marketingTools } from '../data/tools';
 import { aiTools } from '../data/aiTools';
 import { categories } from '../data/categories';
@@ -139,6 +139,12 @@ export const Footer: React.FC = () => {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link to="/tin-tuc-marketing" className="text-sky-700 font-bold hover:underline flex items-center gap-1.5">
+                  <Newspaper className="w-4 h-4 shrink-0" />
+                  <span>{isEn ? 'Marketing News (Daily–Annual)' : 'Tin tức Marketing (4 Chu kỳ)'}</span>
+                </Link>
+              </li>
               <li>
                 <Link to="/blog" className="text-ink-700 font-semibold hover:text-brand-600 transition-colors">
                   {t('footer.viewAllCategories', { count: categories.length })}

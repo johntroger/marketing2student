@@ -25,7 +25,8 @@ import {
   Briefcase,
   Globe2,
   MapPin,
-  AlertTriangle
+  AlertTriangle,
+  Newspaper
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -48,6 +49,13 @@ import { aiTools, allPlatformTools } from '../data/aiTools';
 import { caseStudies } from '../data/caseStudies';
 import { searchArticles, searchCaseStudies, searchTools } from '../utils/search';
 import { getPublishedArticles } from '../utils/blog';
+import {
+  CADENCE_META,
+  getCadenceLabel,
+  getMarketingNewsList,
+  searchMarketingNews,
+} from '../services/marketingNewsService';
+import type { NewsCadence } from '../types/news';
 
 interface NavbarProps {
   onOpenSearch?: () => void;
@@ -102,7 +110,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
   const [topSearchOpen, setTopSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
-  const [openNavDropdown, setOpenNavDropdown] = useState<'books' | 'caseStudies' | 'categories' | 'labs' | null>(null);
+  const [openNavDropdown, setOpenNavDropdown] = useState<'news' | 'books' | 'caseStudies' | 'categories' | 'labs' | null>(null);
   const [pointsState, setPointsState] = useState(() => getPointsState());
   const [hasAiKey, setHasAiKey] = useState(() => Boolean(getUserAIConfig().apiKey));
   const [walletAddress, setWalletAddress] = useState<string>('');
@@ -210,7 +218,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
     () => (isEn ? categories.map((c) => localizeCategory(c, lang)) : categories),
     [isEn, lang],
   );
+  const localizedNewsPool = React.useMemo(() => getMarketingNewsList(lang), [lang]);
 
+  const topSearchNews = topSearchQuery.trim().length >= 2 ? searchMarketingNews(localizedNewsPool, topSearchQuery, 3) : [];
   const topSearchArticles = topSearchQuery.trim().length >= 2 ? searchArticles(localizedArticlesPool, topSearchQuery, 4) : [];
   const topSearchTools = topSearchQuery.trim().length >= 2 ? searchTools(localizedToolsPool, topSearchQuery, 4) : [];
   const topSearchCaseStudies = topSearchQuery.trim().length >= 2 ? searchCaseStudies(caseStudies, topSearchQuery, 3) : [];
@@ -243,6 +253,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
   const isSimActive = pathname === '/mo-phong-marketing' || pathname.startsWith('/mo-phong-marketing/');
   const isWeb3Active = pathname === '/web3' || pathname === '/vne-points' || pathname.startsWith('/verify/');
   const isCaseStudyActive = pathname === '/case-study' || pathname.startsWith('/case-study/');
+  const isNewsActive = pathname === '/tin-tuc-marketing' || pathname.startsWith('/tin-tuc-marketing/');
   const isBlogActive =
     pathname === '/blog' ||
     pathname.startsWith('/bai-viet/') ||
@@ -252,6 +263,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
       !isAiToolsActive &&
       !isBooksActive &&
       !isCaseStudyActive &&
+      !isNewsActive &&
       !isAboutActive &&
       !isPracticeActive &&
       !isAiLabActive &&
@@ -351,7 +363,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
 
               {topSearchOpen && topSearchQuery.trim().length >= 2 && (
                 <div className="absolute right-0 mt-1.5 w-full sm:w-96 rounded-xl border border-slate-200 bg-white text-ink-900 shadow-xl overflow-hidden z-50">
-                  {topSearchTools.length === 0 &&
+                  {topSearchNews.length === 0 &&
+                  topSearchTools.length === 0 &&
                   topSearchArticles.length === 0 &&
                   topSearchBooks.length === 0 &&
                   topSearchCaseStudies.length === 0 ? (
@@ -362,6 +375,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                     </div>
                   ) : (
                     <ul className="max-h-80 overflow-y-auto divide-y divide-slate-100">
+                      {topSearchNews.map((nw) => (
+                        <li key={`top-news-${nw.slug}`}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              navigate(`/tin-tuc-marketing/${nw.slug}`);
+                              setTopSearchOpen(false);
+                              setTopSearchQuery('');
+                            }}
+                            className="w-full text-left px-3.5 py-2.5 hover:bg-brand-50/60 transition-colors cursor-pointer"
+                          >
+                            <div className="text-[10px] font-bold uppercase text-sky-700">
+                              {isEn ? 'Marketing News' : 'Tin tức Marketing'} • {getCadenceLabel(nw.cadence, lang, true)} {nw.period_key}
+                            </div>
+                            <div className="text-xs font-semibold line-clamp-1">{nw.title}</div>
+                          </button>
+                        </li>
+                      ))}
                       {topSearchCaseStudies.map((cs) => (
                         <li key={`top-case-${cs.slug}`}>
                           <button
@@ -764,6 +795,65 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               )}
             </div>
 
+            {/* Dropdown: Tin tức Marketing (4 Chu kỳ) */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setOpenNavDropdown(openNavDropdown === 'news' ? null : 'news')}
+                className={`flex items-center gap-1 cursor-pointer ${
+                  isNewsActive
+                    ? activePillClass
+                    : 'font-extrabold text-ink-900 hover:text-brand-600 transition-colors'
+                }`}
+              >
+                <Newspaper className="w-3.5 h-3.5 text-sky-600" />
+                <span>{isEn ? 'NEWS' : 'TIN MARKETING'}</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openNavDropdown === 'news' ? 'rotate-180' : ''}`} />
+              </button>
+
+              {openNavDropdown === 'news' && (
+                <div className="absolute left-0 top-full mt-2 w-72 bg-white rounded-xl shadow-xl border border-slate-200 p-2 z-50 whitespace-normal space-y-1">
+                  <Link
+                    to="/tin-tuc-marketing"
+                    onClick={() => setOpenNavDropdown(null)}
+                    className={`flex items-start gap-2.5 p-2.5 rounded-lg transition-colors ${
+                      pathname === '/tin-tuc-marketing' ? 'bg-brand-50 text-brand-700' : 'hover:bg-slate-50 text-ink-800'
+                    }`}
+                  >
+                    <Newspaper className="w-4 h-4 text-[#146EBE] mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold">
+                        {isEn ? 'All Marketing News' : 'Tất cả Tin tức Marketing'}
+                      </div>
+                      <div className="text-[11px] text-ink-500">
+                        {isEn ? 'Daily, Weekly, Monthly & Annual Charts' : 'Tổng hợp Ngày – Tuần – Tháng – Năm'}
+                      </div>
+                    </div>
+                  </Link>
+                  <div className="grid grid-cols-2 gap-1 pt-1 border-t border-slate-100">
+                    {(['daily', 'weekly', 'monthly', 'yearly'] as NewsCadence[]).map((cad) => (
+                      <Link
+                        key={cad}
+                        to={CADENCE_META[cad].path}
+                        onClick={() => setOpenNavDropdown(null)}
+                        className={`px-2.5 py-2 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 ${
+                          pathname === CADENCE_META[cad].path
+                            ? 'bg-brand-50 text-brand-700 font-bold'
+                            : 'text-ink-700 hover:bg-slate-50 hover:text-brand-600'
+                        }`}
+                      >
+                        <span
+                          className="w-2 h-2 rounded-full shrink-0"
+                          style={{ backgroundColor: CADENCE_META[cad].accentColor }}
+                        />
+                        <span>{getCadenceLabel(cad, lang)}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
             {/* Dropdown: Case Study Kinh điển */}
             <div className="relative">
               <button
@@ -1102,6 +1192,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               </Link>
             </div>
           </div>
+          <Link
+            to="/tin-tuc-marketing"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`flex items-center gap-1.5 py-1.5 font-extrabold ${isNewsActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
+          >
+            <Newspaper className="w-4 h-4 text-sky-600" />
+            <span>{isEn ? 'Marketing News (4 Cadences)' : 'Tin tức Marketing (Ngày • Tuần • Tháng • Năm)'}</span>
+          </Link>
           <Link
             to="/case-study"
             onClick={() => setMobileMenuOpen(false)}
