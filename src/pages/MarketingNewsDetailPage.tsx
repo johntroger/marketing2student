@@ -1,3 +1,4 @@
+import './MarketingNewsDetailPage.css';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
@@ -46,7 +47,7 @@ function renderHtmlWithCharts(html: string, charts: LocalizedArticleChartSpec[])
       nodes.push(
         <div
           key={`html-${partIdx++}`}
-          className="prose prose-slate max-w-none prose-headings:font-extrabold prose-headings:text-ink-900 prose-p:text-ink-700 prose-p:leading-relaxed prose-li:text-ink-700 prose-strong:text-ink-900"
+          className="article-prose news-copy"
           dangerouslySetInnerHTML={{ __html: sanitizeHtml(before) }}
         />,
       );
@@ -64,7 +65,7 @@ function renderHtmlWithCharts(html: string, charts: LocalizedArticleChartSpec[])
     nodes.push(
       <div
         key={`html-${partIdx++}`}
-        className="prose prose-slate max-w-none prose-headings:font-extrabold prose-headings:text-ink-900 prose-p:text-ink-700 prose-p:leading-relaxed prose-li:text-ink-700 prose-strong:text-ink-900"
+        className="article-prose news-copy"
         dangerouslySetInnerHTML={{ __html: sanitizeHtml(tail) }}
       />,
     );
@@ -262,8 +263,8 @@ export const MarketingNewsDetailPage: React.FC = () => {
         <div className="h-full bg-[#146EBE] transition-all duration-150" style={{ width: `${progress}%` }} />
       </div>
 
-      <div className="w-full px-4 sm:px-6 lg:px-10 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <article className="lg:col-span-8 space-y-6 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
+      <div className="mx-auto w-full max-w-[1240px] sm:px-6 py-3 sm:py-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_350px] gap-6 items-start">
+        <article className="min-w-0 space-y-5 sm:space-y-6 sm:rounded-2xl sm:border border-slate-200 bg-white px-5 py-6 sm:p-8 lg:px-9">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-ink-500">
             <Link to="/" className="hover:text-[#146EBE]">
@@ -280,90 +281,24 @@ export const MarketingNewsDetailPage: React.FC = () => {
           </nav>
 
           {/* Header */}
-          <header className="space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className={`px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${cadMeta.badgeClass}`}>
-                {getCadenceLabel(post.cadence, lang, true)} • {post.period_key}
-              </span>
-              {post.focus_tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="px-2.5 py-0.5 rounded-full bg-slate-100 text-ink-700 text-[11px] font-semibold"
-                >
-                  {isEn ? MARKETING_FOCUS_TAGS[tag]?.en : MARKETING_FOCUS_TAGS[tag]?.vi}
-                </span>
-              ))}
-            </div>
-
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-ink-900 leading-tight">
+          <header className="space-y-4">
+            <h1 className="text-[1.7rem] sm:text-[2.15rem] xl:text-[2.4rem] font-extrabold text-ink-900 leading-[1.2] tracking-[-0.025em] text-balance">
               {post.title}
             </h1>
-
-            <div className="flex flex-wrap items-center gap-3 text-xs text-ink-500 tabular-nums">
-              <span>
-                {isEn ? 'Author:' : 'Biên tập:'}{' '}
-                <strong className="text-ink-800">{post.author_name}</strong>
-              </span>
-              <span>•</span>
-              <span>
-                {isEn ? 'Published:' : 'Ngày đăng:'} {post.published_at.slice(0, 10)}
-              </span>
-              <span>•</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-slate-200 pb-4 text-[13px] text-slate-600">
+              <strong className="text-ink-800">{post.author_name}</strong>
+              <time dateTime={post.published_at}>
+                {new Date(post.published_at).toLocaleDateString(isEn ? 'en-GB' : 'vi-VN', {
+                  day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh',
+                })}
+              </time>
               <span className="inline-flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5" />
                 {post.reading_minutes} {isEn ? 'min read' : 'phút đọc'}
               </span>
-              {post.chart_count > 0 && (
-                <>
-                  <span>•</span>
-                  <span className="inline-flex items-center gap-1 text-support-700 font-semibold">
-                    <BarChart3 className="w-3.5 h-3.5" />
-                    {post.chart_count} {isEn ? 'interactive charts' : 'biểu đồ tương tác'}
-                  </span>
-                </>
-              )}
             </div>
           </header>
 
-          {/* AEO Executive Summary Box */}
-          <section className="rounded-xl border border-[#146EBE]/30 bg-[#146EBE]/5 p-5 space-y-1.5">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#146EBE]">
-              {isEn ? 'Executive Summary (AEO Answer Box)' : 'Tóm tắt cốt lõi (AEO Answer Box)'}
-            </div>
-            <p className="text-sm text-ink-800 leading-relaxed">{post.tldr || post.excerpt}</p>
-          </section>
-
-          {/* KPI Strip */}
-          {post.kpi_strip.length > 0 && (
-            <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {post.kpi_strip.map((kpi) => (
-                <div
-                  key={kpi.label}
-                  className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1"
-                >
-                  <div className="text-[11px] font-medium text-ink-500 truncate">{kpi.label}</div>
-                  <div className="font-mono text-lg font-bold text-ink-900 tabular-nums">{kpi.value}</div>
-                  {kpi.change && (
-                    <div
-                      className={`text-[11px] font-semibold inline-flex items-center gap-1 ${
-                        kpi.trend === 'down'
-                          ? 'text-rose-600'
-                          : kpi.trend === 'up'
-                            ? 'text-emerald-600'
-                            : 'text-ink-500'
-                      }`}
-                    >
-                      {kpi.trend === 'up' && <TrendingUp className="w-3 h-3 shrink-0" />}
-                      {kpi.trend === 'down' && <TrendingDown className="w-3 h-3 shrink-0" />}
-                      <span>{kpi.change}</span>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </section>
-          )}
-
-          {/* Optional Cover Image */}
           {post.featured_image && (
             <figure className="space-y-1.5">
               <img
@@ -385,12 +320,23 @@ export const MarketingNewsDetailPage: React.FC = () => {
               <div className="h-4 bg-slate-200 rounded w-4/6" />
             </div>
           ) : bodyData ? (
-            <div className="space-y-5">{renderHtmlWithCharts(bodyData.body_html, bodyData.charts || [])}</div>
+            <div className="news-story">{renderHtmlWithCharts(bodyData.body_html, bodyData.charts || [])}</div>
           ) : (
             <p className="text-sm text-ink-500">
               {isEn ? 'Unable to load briefing content.' : 'Không thể tải nội dung chi tiết bản tin.'}
             </p>
           )}
+
+          <div className="flex flex-wrap gap-2">
+              {post.focus_tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="px-2.5 py-0.5 rounded-full bg-slate-100 text-ink-700 text-[11px] font-semibold"
+                >
+                  {isEn ? MARKETING_FOCUS_TAGS[tag]?.en : MARKETING_FOCUS_TAGS[tag]?.vi}
+                </span>
+              ))}
+          </div>
 
           {/* Previous / Next Period Navigation */}
           {(periodSiblings.prev || periodSiblings.next) && (
@@ -562,10 +508,29 @@ export const MarketingNewsDetailPage: React.FC = () => {
         </article>
 
         {/* Right Sidebar */}
-        <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-28">
+        <aside className="min-w-0 space-y-5 px-4 sm:px-0">
+          <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+            <h2 className="flex items-center gap-2 text-lg font-extrabold text-ink-900">
+              <BarChart3 className="w-5 h-5 text-[#146EBE]" />
+              {isEn ? 'At a glance' : 'Điểm tin nhanh'}
+            </h2>
+            <p className="mt-3 text-[15px] text-slate-700 leading-[1.7]">{post.tldr || post.excerpt}</p>
+            {post.kpi_strip.map((kpi) => (
+              <div key={kpi.label} className="mt-4 border-t border-slate-200 pt-4">
+                <div className="text-sm font-semibold text-slate-700">{kpi.label}</div>
+                <div className="flex items-center gap-2 my-1 text-2xl font-extrabold tabular-nums text-ink-900">
+                  {isEn ? kpi.value : kpi.value.replace(/^(.*\d)\.(\d+%)$/, '$1,$2')}
+                  {kpi.trend === 'up' && <TrendingUp className="w-5 h-5 text-emerald-700" />}
+                  {kpi.trend === 'down' && <TrendingDown className="w-5 h-5 text-rose-700" />}
+                </div>
+                {kpi.change && <div className="text-xs text-slate-600">{kpi.change}</div>}
+              </div>
+            ))}
+          </section>
+
           <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3 shadow-xs">
             <h2 className="text-xs font-extrabold uppercase tracking-wider text-ink-500">
-              {isEn ? 'Reporting Cadences' : '4 Chu kỳ Tin tức Marketing'}
+              {isEn ? 'Browse editions' : 'Xem bản tin theo kỳ'}
             </h2>
             <div className="grid grid-cols-2 gap-2">
               {(['daily', 'weekly', 'monthly', 'yearly'] as NewsCadence[]).map((cad) => (
