@@ -113,6 +113,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
   useEffect(() => {
     setOpenNavDropdown(null);
     setTopSearchOpen(false);
+    setMobileMenuOpen(false);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -1031,7 +1032,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-2.5 text-sm">
+        <div className="md:hidden bg-white border-t border-slate-200 px-4 pt-4 pb-8 space-y-2.5 text-sm max-h-[calc(100dvh-108px)] overflow-y-auto overscroll-contain shadow-xl">
           {!user ? (
             <button
               onClick={() => {
