@@ -6,6 +6,25 @@ Gói mẫu chuẩn có sẵn tại: `content/news-incoming/mau-tin-marketing-tem
 
 ---
 
+## Quy chuẩn biên tập từ 13/12/2026
+
+Codex phụ trách nội dung và xuất bản theo [phân công chung](../docs/RESPONSIBILITIES.md). Mỗi số ngày, tuần, tháng và năm đều có **Việt Nam** và **Quốc tế** trong cả hai bản ngữ. Xem [số 13/12](news-incoming/tin-marketing-ngay-2026-12-13/) để tham khảo cách trình bày. Gói mẫu là bản nháp có số liệu giả định. Thay toàn bộ nội dung, chỉ số và nguồn trước khi chuyển trạng thái.
+
+### Chọn tin và viết bài
+
+- **Tin ngày** ưu tiên sự kiện vừa xảy ra hoặc có hiệu lực trong ngày. Chọn ít nhất một diễn biến có thể kiểm chứng cho mỗi khu vực. Nếu dùng thông tin công bố trước đó, ghi ngày và giải thích giá trị thời sự. Không đưa số liệu nền lên thành tin mới.
+- **Tin tuần** nối các diễn biến quan trọng trong tuần và chỉ ra điều gì đã thay đổi. **Tin tháng** so sánh với tháng trước hoặc cùng kỳ, lưu ý mùa vụ. **Tin năm** tổng hợp xu hướng qua các quý và tách riêng triển vọng năm sau. Không cộng dồn các báo cáo trùng kỳ.
+- Chọn tin theo mức ảnh hưởng đến người tiêu dùng, thương hiệu, truyền thông hoặc người làm marketing. Luân phiên theo dõi chiến dịch, thị trường, nền tảng, công nghệ và chính sách. Với tin quốc tế, nêu thị trường áp dụng và chỉ liên hệ Việt Nam khi có căn cứ.
+- Đặt tít bằng chủ thể và hành động cụ thể. Sapo gồm một đến hai câu nêu điểm mới của hai khu vực. Dùng h2 cho khu vực, h3 cho từng tin. Đoạn đầu nêu sự kiện, mốc thời gian và nguồn. Đoạn tiếp bổ sung chi tiết, bối cảnh hoặc hệ quả. Mỗi đoạn tập trung một ý.
+- Viết câu ngắn, dùng động từ cụ thể, giải nghĩa thuật ngữ khi xuất hiện lần đầu. Tránh khẩu hiệu, lời quảng bá, dự đoán chắc chắn và mệnh lệnh tăng ngân sách. Ghi rõ đâu là nhận định của doanh nghiệp, phép tính của tòa soạn hay ví dụ giả định.
+
+### Phiếu kiểm tra trước khi xuất bản
+
+1. Với mỗi tin, đối chiếu tên chủ thể, địa bàn, ngày sự kiện, ngày công bố và URL trực tiếp của tài liệu gốc. Dẫn nguồn trong đoạn và trong citations của cả hai ngôn ngữ. Không dẫn trang chủ thay cho báo cáo. Nếu nguồn mâu thuẫn, làm rõ cách đo hoặc bỏ chi tiết chưa xác minh.
+2. Đối chiếu từng số ở tiêu đề, sapo, tóm tắt, KPI, biểu đồ và thân bài với bảng gốc. Kiểm tra đơn vị, mẫu số, kỳ so sánh, phạm vi và ngày chốt. Ghi rõ dự báo, ước tính, công thức và cách làm tròn. Phân biệt phần trăm với điểm phần trăm, đơn hàng với sản phẩm. Không suy ra quan hệ nhân quả từ tương quan.
+3. Đọc lại tiếng Anh như một bản tin độc lập. Hai bản phải khớp sự kiện, con số, nguồn, mức độ chắc chắn và đáp án quiz. FAQ giải đáp thắc mắc thực tế. Quiz có một đáp án đúng, giải thích được từ bài.
+4. Chạy kiểm định ở mục 5, sinh dữ liệu, kiểm tra cả hai bản đầu ra và thực hiện các bước trong GEMINI.md. Sau khi đẩy main, xác nhận phiên bản triển khai, trang chi tiết và dữ liệu VI/EN trên website. Khi sửa sai nội dung trọng yếu, giữ slug, ghi đính chính có ngày và đồng bộ tất cả vị trí liên quan.
+
 ## 1. Cấu trúc Thư mục Gói Bản tin
 
 Mỗi bản tin là một thư mục độc lập trong `content/news-incoming/<slug>/`:

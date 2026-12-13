@@ -3,7 +3,7 @@
   "status": "ready",
   "slug": "tin-marketing-ngay-2026-12-13",
   "published_at": "2026-12-13T09:00:00+07:00",
-  "reading_minutes": 6,
+  "reading_minutes": 4,
   "author_name": "Ban Biên tập Marketing2Student",
   "news_meta": {
     "cadence": "daily",
@@ -15,55 +15,30 @@
     "focus_tags": [
       "thuong-mai-dien-tu-social",
       "quang-cao-truyen-thong",
-      "ai-martech",
       "thi-truong-tieu-dung"
     ],
     "kpi_strip": [
       {
         "label": {
-          "vi": "Tỷ trọng Social & Shoppertainment",
-          "en": "Social & Shoppertainment Share"
+          "vi": "Doanh số 4 sàn Việt Nam",
+          "en": "Sales on 4 Vietnamese marketplaces"
         },
-        "value": "38.0%",
+        "value": "+44.47%",
         "change": {
-          "vi": "+5.4 đ% mùa cao điểm cuối năm",
-          "en": "+5.4 pp in year-end peak season"
+          "vi": "9 tháng 2026 so với cùng kỳ",
+          "en": "Jan-Sep 2026, year on year"
         },
         "trend": "up"
       },
       {
         "label": {
-          "vi": "Chi phí CPM Paid Social sau 12.12",
-          "en": "Post-12.12 Paid Social CPM"
+          "vi": "Số sản phẩm bán ra trên 4 sàn",
+          "en": "Units sold on the 4 marketplaces"
         },
-        "value": "-14.5%",
+        "value": "+12.46%",
         "change": {
-          "vi": "Hạ nhiệt ngắn trước sóng Tết",
-          "en": "Brief cooldown before Tet wave"
-        },
-        "trend": "down"
-      },
-      {
-        "label": {
-          "vi": "Tỷ lệ dùng AI tạo biến thể Creative",
-          "en": "AI Creative Variant Adoption"
-        },
-        "value": "64.0%",
-        "change": {
-          "vi": "Nhóm đội ngũ Performance tại VN",
-          "en": "Among Vietnam performance teams"
-        },
-        "trend": "up"
-      },
-      {
-        "label": {
-          "vi": "Tỷ lệ chốt đơn từ Video ngắn",
-          "en": "Short-Video Assisted Conversion"
-        },
-        "value": "3.8%",
-        "change": {
-          "vi": "Cao hơn 1.6x banner tĩnh",
-          "en": "1.6x higher than static banners"
+          "vi": "9 tháng 2026 so với cùng kỳ",
+          "en": "Jan-Sep 2026, year on year"
         },
         "trend": "up"
       }
@@ -71,220 +46,248 @@
   },
   "charts": [
     {
-      "id": "phan-bo-ngan-sach-mua-cao-diem-q4-2026",
+      "id": "tang-truong-bon-san-9-thang-2026",
       "type": "bar",
       "title": {
-        "vi": "Phân bổ ngân sách Digital Marketing trọng tâm giai đoạn sau 12.12 – tiền Tết",
-        "en": "Digital Marketing Budget Allocation Focus: Post-12.12 to Pre-Tet Window"
+        "vi": "Tăng trưởng trên bốn sàn tại Việt Nam",
+        "en": "Growth on four marketplaces in Vietnam"
       },
       "subtitle": {
-        "vi": "Tỷ trọng tham chiếu (%) theo 5 nhóm kênh triển khai phổ biến tại thị trường Việt Nam",
-        "en": "Reference budget share (%) across five primary digital execution channels in Vietnam"
+        "vi": "9 tháng đầu năm 2026 so với cùng kỳ 2025",
+        "en": "January to September 2026 vs the same period in 2025"
       },
       "unit": {
-        "vi": "% Ngân sách",
-        "en": "% of Budget"
+        "vi": "%",
+        "en": "%"
       },
       "x_labels": {
         "vi": [
-          "Social & Shoppertainment",
-          "Paid Search & Shopping",
-          "Retail Media (Sàn TMĐT)",
-          "KOL / KOC & Affiliate",
-          "CRM & Owned Media"
+          "Doanh số",
+          "Số sản phẩm"
         ],
         "en": [
-          "Social & Shoppertainment",
-          "Paid Search & Shopping",
-          "E-commerce Retail Media",
-          "KOL / KOC & Affiliate",
-          "CRM & Owned Media"
+          "Sales",
+          "Units sold"
         ]
       },
       "series": [
         {
           "name": {
-            "vi": "Tỷ trọng phân bổ tham chiếu",
-            "en": "Reference Budget Share"
+            "vi": "Mức tăng",
+            "en": "Growth"
           },
-          "values": [38, 22, 18, 13, 9]
+          "values": [
+            44.47,
+            12.46
+          ]
         }
       ],
       "source": {
-        "vi": "Tổng hợp khung tham chiếu Marketing2Student từ báo cáo ngành Digital & TMĐT Đông Nam Á.",
-        "en": "Marketing2Student benchmark synthesis from Southeast Asia Digital and E-commerce industry reports."
+        "vi": "Metric, báo cáo quý III và 9 tháng 2026, công bố ngày 28/10",
+        "en": "Metric, Q3 and nine-month report, October 28, 2026"
       },
-      "as_of": "2026-12-13"
+      "as_of": "2026-09-30"
     },
     {
-      "id": "muc-do-ung-dung-ai-trong-quy-trinh-marketing-2026",
-      "type": "horizontal_bar",
+      "id": "du-bao-quang-cao-wpp-2026",
+      "type": "grouped_bar",
       "title": {
-        "vi": "Mức độ ứng dụng AI theo từng khâu vận hành chiến dịch cuối năm",
-        "en": "AI Adoption Across Year-End Campaign Operations"
+        "vi": "Dự báo tăng trưởng doanh thu quảng cáo toàn cầu",
+        "en": "Global ad revenue growth forecasts"
       },
       "subtitle": {
-        "vi": "Tỷ lệ đội ngũ Marketing ứng dụng công cụ AI thường xuyên ở từng nhóm tác vụ",
-        "en": "Share of marketing teams regularly using AI tools across operational workflows"
+        "vi": "So với năm trước, loại trừ quảng cáo chính trị tại Mỹ",
+        "en": "Year on year, excluding US political advertising"
       },
       "unit": {
-        "vi": "% Đội ngũ",
-        "en": "% of Teams"
+        "vi": "%",
+        "en": "%"
       },
       "x_labels": {
         "vi": [
-          "Tạo biến thể hình ảnh & video ngắn",
-          "Viết kịch bản & tối ưu copy quảng cáo",
-          "Phân tích dữ liệu & báo cáo tự động",
-          "Cá nhân hóa CRM & kịch bản Chatbot",
-          "Nghiên cứu insight & dự báo nhu cầu"
+          "2026",
+          "2027"
         ],
         "en": [
-          "Image & short-video creative variants",
-          "Ad copywriting & script optimization",
-          "Automated reporting & data analysis",
-          "CRM personalization & chatbot flows",
-          "Insight research & demand forecasting"
+          "2026",
+          "2027"
         ]
       },
       "series": [
         {
           "name": {
-            "vi": "Tỷ lệ ứng dụng",
-            "en": "Adoption Rate"
+            "vi": "Dự báo trước",
+            "en": "Previous forecast"
           },
-          "values": [64, 58, 49, 41, 35]
+          "values": [
+            8.9,
+            7.1
+          ]
+        },
+        {
+          "name": {
+            "vi": "Dự báo tháng 12",
+            "en": "December forecast"
+          },
+          "values": [
+            11,
+            8.5
+          ]
         }
       ],
       "source": {
-        "vi": "Tổng hợp khung tham chiếu MarTech & AI Marketing — Marketing2Student.",
-        "en": "MarTech and AI Marketing benchmark synthesis by Marketing2Student."
+        "vi": "WPP Media, This Year Next Year, ngày 7/12/2026",
+        "en": "WPP Media, This Year Next Year, December 7, 2026"
       },
-      "as_of": "2026-12-13"
+      "as_of": "2026-12-07"
     }
   ],
   "title": {
-    "vi": "Tin Marketing 13/12: Cửa sổ vàng CPM sau 12.12, sóng Shoppertainment và làn sóng AI Creative",
-    "en": "Marketing Briefing, 13 Dec: Post-12.12 CPM Window, Shoppertainment Momentum and AI Creative Ops"
+    "vi": "Tin Marketing 13/12: Online Friday tiếp diễn, YouTube mở thanh toán qua quảng cáo tại Mỹ",
+    "en": "Marketing news, Dec 13: Online Friday continues in Vietnam as YouTube rolls out ad checkout in the US"
   },
   "excerpt": {
-    "vi": "Bản tin ngày 13/12/2026 phân tích khoảng lặng CPM ngay sau mega-sale 12.12, dịch chuyển ngân sách sang Retail Media – Video ngắn và cách đội ngũ Performance dùng AI chuẩn bị cho chiến dịch Tết.",
-    "en": "Daily briefing for 13 December 2026 analyzing the post-12.12 CPM cooldown window, budget shifts toward Retail Media and short-form video, and how performance teams deploy AI ahead of Tet."
+    "vi": "Online Friday còn bốn ngày mua sắm trực tuyến tại Việt Nam. Tại Mỹ, người xem YouTube có thể mua hàng từ quảng cáo. WPP Media nâng dự báo tăng trưởng quảng cáo toàn cầu.",
+    "en": "Vietnam has four days of Online Friday shopping left. YouTube brings checkout to US ads and WPP Media raises its global ad growth forecasts."
   },
   "tldr": {
-    "vi": "Ngay sau cao điểm 12.12, giá đấu thầu CPM trên các nền tảng Paid Social thường hạ nhiệt ngắn khoảng 10–15% trong 5–7 ngày trước khi bước vào làn sóng đấu thầu mùa Giáng sinh – Tết. Đây là cửa sổ tối ưu để chạy chiến dịch thu lead, thử nghiệm creative bằng AI và nuôi tệp retargeting có chi phí thấp cho giai đoạn chốt đơn cuối năm.",
-    "en": "Immediately after the 12.12 mega-sale peak, Paid Social CPM typically cools by 10 to 15 percent for five to seven days before Christmas and Tet bidding intensifies. This creates a tactical window to test AI-generated creative variants, capture first-party leads, and warm retargeting pools at lower acquisition costs."
+    "vi": "Online Friday kéo dài đến 16/12. Google triển khai thanh toán qua quảng cáo YouTube trên điện thoại và tivi tại Mỹ. WPP Media dự báo doanh thu quảng cáo toàn cầu tăng 11% năm 2026 và 8,5% năm 2027, không tính quảng cáo chính trị tại Mỹ.",
+    "en": "Online Friday runs through December 16. Google is bringing checkout to YouTube ads on phones and TVs in the US. WPP Media forecasts global ad revenue growth of 11% in 2026 and 8.5% in 2027, excluding US political advertising."
   },
   "seo": {
     "title": {
-      "vi": "Tin Marketing 13/12/2026: Cửa sổ CPM sau 12.12, Shoppertainment & AI Creative",
-      "en": "Marketing Briefing 13 Dec 2026: Post-12.12 CPM Window, Shoppertainment & AI Creative"
+      "vi": "Tin Marketing 13/12/2026 | Online Friday và quảng cáo YouTube",
+      "en": "Marketing news, Dec 13, 2026 | Online Friday and YouTube ads"
     },
     "description": {
-      "vi": "Bản tin tổng hợp Tin tức Marketing ngày 13/12/2026 kèm 2 biểu đồ tương tác về phân bổ ngân sách hậu 12.12 và mức độ ứng dụng AI trong vận hành chiến dịch.",
-      "en": "Daily Marketing News briefing for 13 December 2026 with two interactive charts on post-12.12 budget allocation and AI adoption across campaign operations."
+      "vi": "Online Friday còn bốn ngày mua sắm trực tuyến tại Việt Nam. Tại Mỹ, người xem YouTube có thể mua hàng từ quảng cáo. WPP Media nâng dự báo tăng trưởng quảng cáo toàn cầu.",
+      "en": "Vietnam has four days of Online Friday shopping left. YouTube brings checkout to US ads and WPP Media raises its global ad growth forecasts."
     }
   },
   "faq": {
     "vi": [
       {
-        "q": "Vì sao giai đoạn ngay sau 12.12 được xem là cửa sổ tối ưu cho đội ngũ Performance Marketing?",
-        "a": "Sau ngày mega-sale 12.12, nhiều nhà bán hàng tạm giảm ngân sách đấu thầu để xử lý đơn tồn kho, khiến áp lực đấu giá quảng cáo (CPM) hạ nhiệt ngắn trong khi nhu cầu tìm mua quà Giáng sinh và Tết bắt đầu hình thành."
+        "q": "Online Friday kết thúc khi nào?",
+        "a": "Theo ban tổ chức, hoạt động mua sắm trực tuyến diễn ra từ 13 đến hết 16/12/2026."
       },
       {
-        "q": "Nên ưu tiên mục tiêu chiến dịch nào trong khoảng lặng 5–7 ngày sau 12.12?",
-        "a": "Nên ưu tiên Creative Testing (kiểm thử góc nội dung Tết), thu thập First-Party Data (lead/Zalo OA/email) và mở rộng tệp View Content / Add-to-Cart để retargeting khi bước vào cao điểm cuối tháng 12 và tháng 1."
+        "q": "Google đã công bố thời điểm áp dụng tại Việt Nam chưa?",
+        "a": "Thông báo ngày 10/12 về thanh toán từ quảng cáo YouTube chỉ nêu lịch triển khai tại Mỹ."
       }
     ],
     "en": [
       {
-        "q": "Why is the period right after 12.12 considered a tactical window for performance marketers?",
-        "a": "Right after the 12.12 mega-sale, many merchants briefly pause aggressive bidding to fulfill order backlogs, easing auction CPM while Christmas and Tet gifting intent is already rising."
+        "q": "When does Online Friday end?",
+        "a": "Organisers scheduled online shopping for December 13 through 16, 2026."
       },
       {
-        "q": "Which campaign objectives work best during the five-to-seven-day cooldown after 12.12?",
-        "a": "Prioritize creative testing for Tet angles, first-party data capture via CRM or messaging channels, and building warm View Content and Add-to-Cart retargeting pools ahead of late-December peak bidding."
+        "q": "Has Google announced a launch date for Vietnam?",
+        "a": "The December 10 announcement gives a rollout schedule for YouTube ad checkout in the US only."
       }
     ]
   },
   "citations": {
     "vi": [
       {
-        "url": "https://www.thinkwithgoogle.com/intl/en-apac/",
-        "title": "Hành vi mua sắm mùa lễ hội & tìm kiếm đa kênh tại APAC",
-        "publisher": "Think with Google APAC",
+        "publisher": "Online Friday",
+        "url": "https://www.onlinefriday.vn/khong-khoang-cach/",
+        "title": "Lịch hoạt động Online Friday 2026",
         "accessed_at": "2026-12-13"
       },
       {
-        "url": "https://datareportal.com/reports/digital-2025-vietnam",
-        "title": "Báo cáo Digital Vietnam — Thói quen tiêu dùng nội dung số & Social",
-        "publisher": "DataReportal",
+        "publisher": "Bộ Công Thương",
+        "url": "https://moit.gov.vn/tin-tuc/le-khai-truong-gian-hang-tuan-le-thuong-mai-dien-tu-viet-nam-online-friday-2026.html",
+        "title": "Khai trương gian hàng Tuần lễ Thương mại điện tử Việt Nam 2026",
         "accessed_at": "2026-12-13"
       },
       {
-        "url": "https://www.decisionlab.co/library",
-        "title": "The Connected Consumer — Xu hướng nền tảng số tại Việt Nam",
-        "publisher": "Decision Lab",
+        "publisher": "Metric",
+        "url": "https://metric.vn/blog/metric-bao-cao-toan-canh-thi-truong-san-ban-le-truc-tuyen-quy-iii-2026-du-bao-quy-iv-2026",
+        "title": "Báo cáo thị trường sàn bán lẻ trực tuyến quý III/2026 và dự báo quý IV",
         "accessed_at": "2026-12-13"
       },
       {
-        "url": "https://metric.vn/",
-        "title": "Dữ liệu thị trường Thương mại điện tử & mùa cao điểm Q4",
-        "publisher": "Metric.vn",
+        "publisher": "Google",
+        "url": "https://blog.google/products-and-platforms/products/shopping/ucp-checkout-expansion/",
+        "title": "Google mở rộng thanh toán trực tiếp sang quảng cáo YouTube",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "publisher": "WPP Media",
+        "url": "https://www.wppmedia.com/news/report-this-year-next-year-end-of-year-2026",
+        "title": "Dự báo quảng cáo toàn cầu cuối năm 2026",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "publisher": "Axios",
+        "url": "https://www.axios.com/newsletters/axios-media-trends-9b49e400-f345-11f1-a7a7-c580f5ee8247",
+        "title": "Phạm vi dự báo của WPP Media, mục 4",
         "accessed_at": "2026-12-13"
       }
     ],
     "en": [
       {
-        "url": "https://www.thinkwithgoogle.com/intl/en-apac/",
-        "title": "Seasonal Shopping Behavior and Omnichannel Search in APAC",
-        "publisher": "Think with Google APAC",
+        "publisher": "Online Friday",
+        "url": "https://www.onlinefriday.vn/khong-khoang-cach/",
+        "title": "Online Friday 2026 programme",
         "accessed_at": "2026-12-13"
       },
       {
-        "url": "https://datareportal.com/reports/digital-2025-vietnam",
-        "title": "Digital Vietnam Report — Social Media and Digital Consumption",
-        "publisher": "DataReportal",
+        "publisher": "Ministry of Industry and Trade",
+        "url": "https://moit.gov.vn/tin-tuc/le-khai-truong-gian-hang-tuan-le-thuong-mai-dien-tu-viet-nam-online-friday-2026.html",
+        "title": "Vietnam E-commerce Week opens at the Hanoi Museum",
         "accessed_at": "2026-12-13"
       },
       {
-        "url": "https://www.decisionlab.co/library",
-        "title": "The Connected Consumer — Vietnam Digital Platform Trends",
-        "publisher": "Decision Lab",
+        "publisher": "Metric",
+        "url": "https://metric.vn/blog/metric-bao-cao-toan-canh-thi-truong-san-ban-le-truc-tuyen-quy-iii-2026-du-bao-quy-iv-2026",
+        "title": "Vietnam online retail market, Q3 2026 and Q4 outlook",
         "accessed_at": "2026-12-13"
       },
       {
-        "url": "https://metric.vn/",
-        "title": "Vietnam E-commerce Market Intelligence and Q4 Peak Dynamics",
-        "publisher": "Metric.vn",
+        "publisher": "Google",
+        "url": "https://blog.google/products-and-platforms/products/shopping/ucp-checkout-expansion/",
+        "title": "Bringing UCP direct checkout to YouTube Ads and beyond",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "publisher": "WPP Media",
+        "url": "https://www.wppmedia.com/news/report-this-year-next-year-end-of-year-2026",
+        "title": "This Year Next Year, end of 2026",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "publisher": "Axios",
+        "url": "https://www.axios.com/newsletters/axios-media-trends-9b49e400-f345-11f1-a7a7-c580f5ee8247",
+        "title": "Axios Media Trends, section 4: Ad growth slowdown hits TV",
         "accessed_at": "2026-12-13"
       }
     ]
   },
   "quiz": {
     "vi": {
-      "prompt": "Trong cửa sổ hạ nhiệt CPM 5–7 ngày ngay sau mega-sale 12.12, hoạt động nào giúp tối ưu hiệu quả ngân sách cho sóng Tết sắp tới?",
+      "prompt": "WPP Media nâng dự báo tăng trưởng năm 2027 từ 7,1% lên 8,5%. Mức điều chỉnh là bao nhiêu?",
       "options": [
-        "Tắt toàn bộ chiến dịch quảng cáo cho đến sát tuần cuối trước Tết",
-        "Kiểm thử Creative bằng AI, thu First-Party Data và nuôi tệp Retargeting",
-        "Chỉ chạy một mẫu banner tĩnh duy nhất để giữ nguyên chi phí sản xuất",
-        "Tăng giá thầu tối đa ngay ngày 13/12 dù chưa có thông điệp mùa Tết"
+        "0,8 điểm phần trăm",
+        "2,5 điểm phần trăm",
+        "1,4 điểm phần trăm",
+        "8,5 điểm phần trăm"
       ],
-      "correctIndex": 1,
-      "explanation": "Tận dụng nhịp CPM hạ nhiệt để test góc sáng tạo Tết, thu dữ liệu khách hàng trực tiếp và nuôi tệp Retargeting giúp giảm mạnh CPA khi thị trường bước vào giai đoạn đấu giá cao điểm.",
-      "diagnosticTag": "chien-luoc-ngan-sach"
+      "correctIndex": 2,
+      "explanation": "Lấy 8,5 trừ 7,1 được 1,4 điểm phần trăm. Chênh lệch 2,5 điểm là giữa hai năm trong dự báo mới.",
+      "diagnosticTag": "forecast-revision"
     },
     "en": {
-      "prompt": "During the five-to-seven-day CPM cooldown right after the 12.12 mega-sale, which action best prepares a brand for the upcoming Tet peak?",
+      "prompt": "WPP Media raised its 2027 growth forecast from 7.1% to 8.5%. How large was the revision?",
       "options": [
-        "Pause all marketing campaigns until the final week before Tet",
-        "Run AI-assisted creative tests, capture first-party data, and warm retargeting pools",
-        "Keep only one static banner running to avoid production effort",
-        "Maximize bids on December 13 before testing seasonal messaging"
+        "0.8 percentage points",
+        "2.5 percentage points",
+        "1.4 percentage points",
+        "8.5 percentage points"
       ],
-      "correctIndex": 1,
-      "explanation": "Using the post-12.12 auction dip to test Tet creative angles, collect first-party data, and warm retargeting audiences lowers acquisition costs once peak holiday bidding resumes.",
-      "diagnosticTag": "budget-strategy"
+      "correctIndex": 2,
+      "explanation": "Subtracting 7.1 from 8.5 gives 1.4 percentage points. The 2.5-point gap compares the two years in the new forecast.",
+      "diagnosticTag": "forecast-revision"
     }
   }
 }
