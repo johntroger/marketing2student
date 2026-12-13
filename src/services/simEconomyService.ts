@@ -118,17 +118,17 @@ export const SIM_LAB_CATALOG: SimLabMeta[] = [
     track: 'strategy',
     badgeVi: 'Strategy Lab #6',
     badgeEn: 'Strategy Lab #6',
-    titleVi: 'Định giá Co giãn, Chim mồi (Decoy) & Price War',
-    titleEn: 'Price Elasticity, Decoy Effect & Price War',
+    titleVi: 'Định giá Tâm lý: Giá lẻ, Chim mồi, Mỏ neo & Giá tham chiếu',
+    titleEn: 'Psychological Pricing: Charm Prices, Decoys, Anchors & Reference Prices',
     shortDescVi:
-      'Tìm mức giá cực đại lợi nhuận (MR = MC), thiết kế bảng giá 3 gói hiệu ứng Chim mồi và đấu trí Lý thuyết trò chơi tránh chiến tranh giá.',
+      'Tái cấu trúc bảng giá 3 gói đang đặt theo kiểu giá vốn × hệ số và khuyến mãi quanh năm trong 4 ngành (chuỗi cà phê, app học tiếng Anh, data 5G, phòng gym): mô hình lựa chọn logit có giá tham chiếu và ngại mất (λ), giá lẻ chữ số bên trái, chim mồi, hiệu ứng thỏa hiệp, mỏ neo giá cao, khảo sát Van Westendorp, đường cầu và hòa vốn khi giảm giá, chiến dịch 6 tháng với chi phí tăng, thuế GTGT và đối thủ ăn miếng trả miếng.',
     shortDescEn:
-      'Find profit-maximizing price (MR = MC), engineer 3-tier Decoy pricing, and play 5-round Oligopoly Price War game theory.',
-    frameworks: ['Price Elasticity', 'MR = MC Solver', 'Decoy Effect', 'Oligopoly Game'],
+      'Restructure a cost-plus, always-on-sale 3-tier price list across 4 industries (coffee chain, English-learning app, 5G data plans, gym): a logit choice model with reference prices and loss aversion (λ), left-digit charm prices, decoys, the compromise effect, high-price anchors, a Van Westendorp survey, demand curves and break-even volume for price cuts, and a 6-month campaign with cost inflation, VAT changes and a tit-for-tat rival.',
+    frameworks: ['Reference Price & Loss Aversion', 'Left-digit Effect', 'Decoy (Asymmetric Dominance)', 'Compromise & Anchoring', 'Van Westendorp PSM', 'Elasticity & Break-even'],
     difficultyVi: 'Định giá & Hành vi',
     difficultyEn: 'Pricing & Behavioral',
-    roundsLabelVi: '3 Module + 5 Vòng Đấu',
-    roundsLabelEn: '3 Modules + 5 Rounds',
+    roundsLabelVi: '6 Tháng tái cấu trúc giá',
+    roundsLabelEn: '6 Repricing Months',
   },
 ];
 
