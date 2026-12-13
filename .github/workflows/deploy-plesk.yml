@@ -48,6 +48,14 @@ jobs:
           npm run typecheck
           npm test
 
+      - name: 4b. Cache OG Thumbnails (.cache/og)
+        uses: actions/cache@v4
+        with:
+          path: .cache/og
+          key: og-cache-${{ github.run_id }}
+          restore-keys: |
+            og-cache-
+
       - name: 5. Build Vite SPA & OG pages
         run: npm run build
 
