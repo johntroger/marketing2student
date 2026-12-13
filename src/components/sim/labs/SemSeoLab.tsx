@@ -40,17 +40,14 @@ import {
 import {
   buyMarketResearchIntel,
   buyQuantHint,
-  completeSimCampaign,
   enterSimCampaign,
   exportCapstoneAppendix,
-  applyCampaignRules,
-  processSectionMd,
-  type CampaignFlags,
   type SimGrade,
   type SimLabMeta,
 } from '../../../services/simEconomyService';
 import { SimBreadcrumbBar, SimActionBar } from '../SimShared';
 import { SimAiPanel } from '../ai/SimAiPanel';
+import { useSimAutosave, useSimCore } from '../useSimCore';
 import { AuctionPanel, type ReportView } from '../semseo/AuctionPanel';
 import { SeoPanel } from '../semseo/SeoPanel';
 import { SemCampaignPanel, type SemCampaignReport, type SemCampaignState } from '../semseo/CampaignPanel';
@@ -129,6 +126,8 @@ const cloneSeo = (s: SeoPlan): SeoPlan => ({ ...s, contentM: { ...s.contentM } }
 export const SemSeoLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   const [searchParams] = useSearchParams();
   const initial = useMemo(() => readInitial(searchParams), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const core = useSimCore<SemCampaignState, SemCampaignReport>(lab.slug);
+  const { campaign, setCampaign, report, setReport, computing, setComputing, intelUnlocked, ruleNote, usedOptimizer, setUsedOptimizer, notice, setNotice } = core;
 
   const [industryId, setIndustryId] = useState<IndustryId>(initial.industryId);
   const [eventId, setEventId] = useState<string>(initial.eventId);
@@ -139,15 +138,7 @@ export const SemSeoLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   const [selectedKw, setSelectedKw] = useState<string>(INDUSTRY_MAP[initial.industryId].keywords[1].id);
   const [view, setView] = useState<ReportView>('platform');
   const [visitedIncremental, setVisitedIncremental] = useState(false);
-  const [usedOptimizer, setUsedOptimizer] = useState(false);
 
-  const [campaign, setCampaign] = useState<SemCampaignState | null>(null);
-  const [report, setReport] = useState<SemCampaignReport | null>(null);
-  const [computing, setComputing] = useState(false);
-  const [intelUnlocked, setIntelUnlocked] = useState(false);
-  const [campaignFlags, setCampaignFlags] = useState<CampaignFlags | null>(null);
-  const [ruleNote, setRuleNote] = useState('');
-  const [notice, setNotice] = useState<{ ok: boolean; msg: string } | null>(null);
 
   const ind = INDUSTRY_MAP[industryId];
   const qIndex = campaign ? campaign.decisions.length : 0;
@@ -226,9 +217,7 @@ export const SemSeoLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     }
     const seed = Math.floor(Math.random() * 1_000_000_000);
     setCampaign({ seed, noiseSeed: seed ^ 0x2545f491, calendar: buildCalendar(seed), decisions: [] });
-    setReport(null);
-    setCampaignFlags({ optimizer: usedOptimizer, research: intelUnlocked });
-    setRuleNote('');
+    core.beginCampaign();
     setTab('campaign');
     setNotice({
       ok: true,
@@ -251,14 +240,12 @@ export const SemSeoLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       const realized = simulateCampaign({ ind, calendar: next.calendar, decisions, noiseSeed: next.noiseSeed });
       const oracle = computeOracle(ind, next.calendar);
       const zeroM = zeroPlanValue(ind, next.calendar);
-      const ruled = applyCampaignRules(gradeCampaign, expected.totalM, oracle.result.totalM, zeroM, campaignFlags ?? { optimizer: usedOptimizer, research: intelUnlocked });
+      const ruled = core.gradeAndFinish(gradeCampaign, expected.totalM, oracle.result.totalM, zeroM);
       const { grade, score } = ruled;
-      const reward = completeSimCampaign({ labSlug: lab.slug, grade, score });
+      const reward = ruled;
       setReport({ expected, realized, oracle, zeroM, grade, score, rewardVne: reward.rewardVne });
       setCampaign(null);
       setComputing(false);
-      setNotice({ ok: true, msg: [reward.message, ruled.note].filter(Boolean).join(' ') });
-      setRuleNote(ruled.note);
     }, 30);
   };
 
@@ -268,8 +255,7 @@ export const SemSeoLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       setNotice({ ok: false, msg: res.message });
       return;
     }
-    setIntelUnlocked(true);
-    if (campaignActive) setCampaignFlags((cf) => (cf ? { ...cf, research: true } : cf));
+    core.openResearch(campaignActive);
     setNotice({
       ok: true,
       msg: 'Đã mở Nghiên cứu thị trường: giá thầu và QS của đối thủ ở từng phiên đấu giá, tham số từ khóa ở tab Lý thuyết, và toàn bộ lịch biến cố chiến dịch.',
@@ -364,13 +350,7 @@ export const SemSeoLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     return (
       md +
       '\n' +
-      processSectionMd({
-        flags: { optimizer: usedOptimizer, research: intelUnlocked },
-        campaignFlags,
-        missionsDone: missions.filter((m) => m.done).length,
-        missionsTotal: missions.length,
-        ruleNote,
-      })
+      core.processMd(missions)
     );
   };
 
@@ -431,9 +411,28 @@ export const SemSeoLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
 
   const selectCls = 'w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold disabled:opacity-60';
 
+  const { banner: resumeBanner } = useSimAutosave({
+    slug: lab.slug,
+    data: { ...core.coreSave, industryId, eventId, paid, seo, evalMonth, tab, selectedKw, visitedIncremental },
+    label: campaign ? `chiến dịch đang chạy (đã chốt ${campaign.decisions.length} kỳ)` : report ? `đã có kết quả chiến dịch, hạng ${report.grade}` : 'đang thử ở Sandbox',
+    fromShareLink: [...searchParams.keys()].length > 0,
+    apply: (d) => {
+      if (d.industryId !== undefined) setIndustryId(d.industryId);
+      if (d.eventId !== undefined) setEventId(d.eventId);
+      if (d.paid !== undefined) setPaid(d.paid);
+      if (d.seo !== undefined) setSeo(d.seo);
+      if (d.evalMonth !== undefined) setEvalMonth(d.evalMonth);
+      if (d.tab !== undefined) setTab(d.tab);
+      if (d.selectedKw !== undefined) setSelectedKw(d.selectedKw);
+      if (d.visitedIncremental !== undefined) setVisitedIncremental(d.visitedIncremental);
+      core.restoreCore(d);
+    },
+  });
+
   return (
     <div className="space-y-6">
       <SimBreadcrumbBar lab={lab} mode={campaignActive ? 'campaign' : 'sandbox'} />
+      {resumeBanner}
       <SimActionBar
         campaignActive={campaignActive || computing}
         campaignFinished={report !== null}

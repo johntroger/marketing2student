@@ -26,17 +26,14 @@ import { MONTHS, MONTH_LABELS, buildCampaign, computeOracle, gradeCampaign, mont
 import {
   buyMarketResearchIntel,
   buyQuantHint,
-  completeSimCampaign,
   enterSimCampaign,
   exportCapstoneAppendix,
-  applyCampaignRules,
-  processSectionMd,
-  type CampaignFlags,
   type SimGrade,
   type SimLabMeta,
 } from '../../../services/simEconomyService';
 import { SimBreadcrumbBar, SimActionBar } from '../SimShared';
 import { SimAiPanel } from '../ai/SimAiPanel';
+import { useSimAutosave, useSimCore } from '../useSimCore';
 import { LineupPanel } from '../pricing/LineupPanel';
 import { SurveyPanel, type SurveyState } from '../pricing/SurveyPanel';
 import { DemandPanel } from '../pricing/DemandPanel';
@@ -118,6 +115,8 @@ function readInitial(params: URLSearchParams) {
 export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   const [searchParams] = useSearchParams();
   const initial = useMemo(() => readInitial(searchParams), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const core = useSimCore<PricingCampaignState, PricingCampaignReport>(lab.slug);
+  const { campaign, setCampaign, report, setReport, computing, setComputing, intelUnlocked, ruleNote, usedOptimizer, setUsedOptimizer, notice, setNotice } = core;
 
   const [industryId, setIndustryId] = useState<IndustryId>(initial.industryId);
   const [eventId, setEventId] = useState(initial.eventId);
@@ -125,15 +124,7 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   const [tab, setTab] = useState<TabId>('lineup');
   const [survey, setSurvey] = useState<SurveyState | null>(null);
   const [quizSolved, setQuizSolved] = useState(false);
-  const [usedOptimizer, setUsedOptimizer] = useState(false);
 
-  const [campaign, setCampaign] = useState<PricingCampaignState | null>(null);
-  const [report, setReport] = useState<PricingCampaignReport | null>(null);
-  const [computing, setComputing] = useState(false);
-  const [intelUnlocked, setIntelUnlocked] = useState(false);
-  const [campaignFlags, setCampaignFlags] = useState<CampaignFlags | null>(null);
-  const [ruleNote, setRuleNote] = useState('');
-  const [notice, setNotice] = useState<{ ok: boolean; msg: string } | null>(null);
 
   const ind = INDUSTRY_MAP[industryId];
   const mIndex = campaign ? campaign.plans.length : 0;
@@ -173,9 +164,7 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     }
     const seed = Math.floor(Math.random() * 1_000_000_000);
     setCampaign({ seed, noiseSeed: seed ^ 0x5bd1e995, setup: buildCampaign(seed), plans: [] });
-    setReport(null);
-    setCampaignFlags({ optimizer: usedOptimizer, research: intelUnlocked });
-    setRuleNote('');
+    core.beginCampaign();
     setPlan(legacyPlan(ind));
     setTab('campaign');
     setNotice({
@@ -206,15 +195,13 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       const realized = simulateCampaign(ind, next.setup, plans, next.noiseSeed);
       const oracle = computeOracle(ind, next.setup);
       const baseM = statusQuoValue(ind, next.setup);
-      const ruled = applyCampaignRules(gradeCampaign, expected.valueM, oracle.result.valueM, baseM, campaignFlags ?? { optimizer: usedOptimizer, research: intelUnlocked });
+      const ruled = core.gradeAndFinish(gradeCampaign, expected.valueM, oracle.result.valueM, baseM);
       const { grade, score, capped } = ruled;
       const raw = { score: ruled.rawScore };
-      const reward = completeSimCampaign({ labSlug: lab.slug, grade, score });
+      const reward = ruled;
       setReport({ expected, realized, oracle, baseM, grade, score, rawScore: raw.score, capped, rewardVne: reward.rewardVne });
       setCampaign(null);
       setComputing(false);
-      setNotice({ ok: true, msg: [reward.message, ruled.note].filter(Boolean).join(' ') });
-      setRuleNote(ruled.note);
     }, 30);
   };
 
@@ -224,8 +211,7 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       setNotice({ ok: false, msg: res.message });
       return;
     }
-    setIntelUnlocked(true);
-    if (campaignActive) setCampaignFlags((cf) => (cf ? { ...cf, research: true } : cf));
+    core.openResearch(campaignActive);
     setNotice({ ok: true, msg: 'Đã mở Nghiên cứu thị trường: tham số độ nhạy giá và cường độ từng hiệu ứng của 4 ngành (tab Lý thuyết) và lịch biến cố chiến dịch.' });
   };
 
@@ -311,13 +297,7 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     return (
       md +
       '\n' +
-      processSectionMd({
-        flags: { optimizer: usedOptimizer, research: intelUnlocked },
-        campaignFlags,
-        missionsDone: missions.filter((m) => m.done).length,
-        missionsTotal: missions.length, quizSolved,
-        ruleNote,
-      })
+      core.processMd(missions, quizSolved)
     );
   };
 
@@ -397,9 +377,26 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   const busy = campaignActive || computing;
   const tpl = templates(industryId);
 
+  const { banner: resumeBanner } = useSimAutosave({
+    slug: lab.slug,
+    data: { ...core.coreSave, industryId, eventId, plan, tab, survey, quizSolved },
+    label: campaign ? `chiến dịch đang chạy (đã chốt ${campaign.plans.length} kỳ)` : report ? `đã có kết quả chiến dịch, hạng ${report.grade}` : 'đang thử ở Sandbox',
+    fromShareLink: [...searchParams.keys()].length > 0,
+    apply: (d) => {
+      if (d.industryId !== undefined) setIndustryId(d.industryId);
+      if (d.eventId !== undefined) setEventId(d.eventId);
+      if (d.plan !== undefined) setPlan(d.plan);
+      if (d.tab !== undefined) setTab(d.tab);
+      if (d.survey !== undefined) setSurvey(d.survey);
+      if (d.quizSolved !== undefined) setQuizSolved(d.quizSolved);
+      core.restoreCore(d);
+    },
+  });
+
   return (
     <div className="space-y-6">
       <SimBreadcrumbBar lab={lab} mode={campaignActive ? 'campaign' : 'sandbox'} />
+      {resumeBanner}
       <SimActionBar
         campaignActive={busy}
         campaignFinished={report !== null}
