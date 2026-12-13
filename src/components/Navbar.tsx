@@ -641,18 +641,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               </span>
             </Link>
 
-            {/* Tools Directory Counter Button (visible on small screens where nav ribbon is hidden) */}
-            <Link 
-              to="/cong-cu" 
-              className="relative p-2.5 hover:bg-brand-50 rounded-xl transition-colors border border-slate-200/80 bg-white md:hidden"
-              title={`Sàn ${marketingTools.length}+ Công cụ Marketing & Martech`}
-            >
-              <Wrench className="w-5 h-5 text-ink-900" />
-              <span className="absolute -top-1.5 -right-1.5 bg-brand-600 text-white text-[9px] font-black px-1 min-w-[20px] h-5 rounded-full flex items-center justify-center border-2 border-white shadow-2xs">
-                {marketingTools.length}
-              </span>
-            </Link>
-
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden p-2 rounded-lg hover:bg-slate-100 text-ink-900 border border-slate-200"
