@@ -83,6 +83,12 @@ export const SimBreadcrumbBar: React.FC<{
           <p className="text-xs sm:text-sm text-ink-600 max-w-3xl">
             {isEn ? lab.shortDescEn : lab.shortDescVi}
           </p>
+          {isEn && (
+            <p className="text-[11px] text-sky-900 bg-sky-50 border border-sky-200 rounded-lg px-3 py-2 max-w-3xl">
+              This lab’s controls, theory and quiz are in Vietnamese for now, and money is in VND (Tr = million, tỷ = billion).
+              The AI Report section at the bottom can write your report, review or slide outline in English from your numbers.
+            </p>
+          )}
         </div>
       </div>
     </div>
