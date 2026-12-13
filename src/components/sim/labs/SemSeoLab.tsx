@@ -43,6 +43,9 @@ import {
   completeSimCampaign,
   enterSimCampaign,
   exportCapstoneAppendix,
+  applyCampaignRules,
+  processSectionMd,
+  type CampaignFlags,
   type SimGrade,
   type SimLabMeta,
 } from '../../../services/simEconomyService';
@@ -142,6 +145,8 @@ export const SemSeoLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   const [report, setReport] = useState<SemCampaignReport | null>(null);
   const [computing, setComputing] = useState(false);
   const [intelUnlocked, setIntelUnlocked] = useState(false);
+  const [campaignFlags, setCampaignFlags] = useState<CampaignFlags | null>(null);
+  const [ruleNote, setRuleNote] = useState('');
   const [notice, setNotice] = useState<{ ok: boolean; msg: string } | null>(null);
 
   const ind = INDUSTRY_MAP[industryId];
@@ -222,6 +227,8 @@ export const SemSeoLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     const seed = Math.floor(Math.random() * 1_000_000_000);
     setCampaign({ seed, noiseSeed: seed ^ 0x2545f491, calendar: buildCalendar(seed), decisions: [] });
     setReport(null);
+    setCampaignFlags({ optimizer: usedOptimizer, research: intelUnlocked });
+    setRuleNote('');
     setTab('campaign');
     setNotice({
       ok: true,
@@ -244,12 +251,14 @@ export const SemSeoLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       const realized = simulateCampaign({ ind, calendar: next.calendar, decisions, noiseSeed: next.noiseSeed });
       const oracle = computeOracle(ind, next.calendar);
       const zeroM = zeroPlanValue(ind, next.calendar);
-      const { grade, score } = gradeCampaign(expected.totalM, oracle.result.totalM, zeroM);
+      const ruled = applyCampaignRules(gradeCampaign, expected.totalM, oracle.result.totalM, zeroM, campaignFlags ?? { optimizer: usedOptimizer, research: intelUnlocked });
+      const { grade, score } = ruled;
       const reward = completeSimCampaign({ labSlug: lab.slug, grade, score });
       setReport({ expected, realized, oracle, zeroM, grade, score, rewardVne: reward.rewardVne });
       setCampaign(null);
       setComputing(false);
-      setNotice({ ok: true, msg: reward.message });
+      setNotice({ ok: true, msg: [reward.message, ruled.note].filter(Boolean).join(' ') });
+      setRuleNote(ruled.note);
     }, 30);
   };
 
@@ -260,6 +269,7 @@ export const SemSeoLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       return;
     }
     setIntelUnlocked(true);
+    if (campaignActive) setCampaignFlags((cf) => (cf ? { ...cf, research: true } : cf));
     setNotice({
       ok: true,
       msg: 'Đã mở Nghiên cứu thị trường: giá thầu và QS của đối thủ ở từng phiên đấu giá, tham số từ khóa ở tab Lý thuyết, và toàn bộ lịch biến cố chiến dịch.',
@@ -351,7 +361,17 @@ export const SemSeoLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       `## Ghi chú phương pháp`,
       `Đấu giá giá thứ hai tổng quát với nhiễu bối cảnh, Quality Score 3 thành phần, ngưỡng Ad Rank; CTR tự nhiên theo vị trí, AI Overviews giảm CTR khoảng 58% (Ahrefs 2025); tỷ lệ tăng thêm của quảng cáo theo vị trí tự nhiên (Google Research 2012). Tham số là giả định giảng dạy, không phải dữ liệu doanh nghiệp thật.`,
     ].join('\n');
-    return md;
+    return (
+      md +
+      '\n' +
+      processSectionMd({
+        flags: { optimizer: usedOptimizer, research: intelUnlocked },
+        campaignFlags,
+        missionsDone: missions.filter((m) => m.done).length,
+        missionsTotal: missions.length,
+        ruleNote,
+      })
+    );
   };
 
   const handleExport = () => {
@@ -420,10 +440,10 @@ export const SemSeoLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
         intelUnlocked={intelUnlocked}
         onStartCampaign={handleStartCampaign}
         onBuyIntel={handleBuyIntel}
-        onBuyQuantHint={handleQuantHint}
+        onBuyQuantHint={campaignActive ? undefined : handleQuantHint}
         onExportCapstone={handleExport}
         notice={notice}
-        gradeResult={report ? { grade: report.grade as SimGrade, score: report.score, rewardVne: report.rewardVne } : null}
+        gradeResult={report ? { grade: report.grade as SimGrade, score: report.score, note: ruleNote } : null}
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

@@ -44,6 +44,9 @@ import {
   completeSimCampaign,
   enterSimCampaign,
   exportCapstoneAppendix,
+  applyCampaignRules,
+  processSectionMd,
+  type CampaignFlags,
   type SimGrade,
   type SimLabMeta,
 } from '../../../services/simEconomyService';
@@ -155,6 +158,8 @@ export const Stp4pLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   const [report, setReport] = useState<StpCampaignReport | null>(null);
   const [computing, setComputing] = useState(false);
   const [intelUnlocked, setIntelUnlocked] = useState(false);
+  const [campaignFlags, setCampaignFlags] = useState<CampaignFlags | null>(null);
+  const [ruleNote, setRuleNote] = useState('');
   const [notice, setNotice] = useState<{ ok: boolean; msg: string } | null>(null);
 
   const ind = INDUSTRY_MAP[industryId];
@@ -206,6 +211,8 @@ export const Stp4pLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     const seed = Math.floor(Math.random() * 1_000_000_000);
     setCampaign({ seed, noiseSeed: seed ^ 0x5bd1e995, setup: buildCampaign(ind, seed), plans: [] });
     setReport(null);
+    setCampaignFlags({ optimizer: usedOptimizer, research: intelUnlocked });
+    setRuleNote('');
     setTab('campaign');
     setNotice({
       ok: true,
@@ -235,12 +242,14 @@ export const Stp4pLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       const realized = simulateCampaign(ind, next.setup, plans, next.noiseSeed);
       const oracle = computeOracle(ind, next.setup);
       const baseM = statusQuoValue(ind, next.setup);
-      const { grade, score } = gradeCampaign(expected.valueM, oracle.result.valueM, baseM);
+      const ruled = applyCampaignRules(gradeCampaign, expected.valueM, oracle.result.valueM, baseM, campaignFlags ?? { optimizer: usedOptimizer, research: intelUnlocked });
+      const { grade, score } = ruled;
       const reward = completeSimCampaign({ labSlug: lab.slug, grade, score });
       setReport({ expected, realized, oracle, baseM, grade, score, rewardVne: reward.rewardVne });
       setCampaign(null);
       setComputing(false);
-      setNotice({ ok: true, msg: reward.message });
+      setNotice({ ok: true, msg: [reward.message, ruled.note].filter(Boolean).join(' ') });
+      setRuleNote(ruled.note);
     }, 30);
   };
 
@@ -251,6 +260,7 @@ export const Stp4pLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       return;
     }
     setIntelUnlocked(true);
+    if (campaignActive) setCampaignFlags((cf) => (cf ? { ...cf, research: true } : cf));
     setNotice({ ok: true, msg: 'Đã mở Nghiên cứu thị trường: điểm lý tưởng chính xác, bản đồ nhiệt lợi nhuận ở tab Định vị, tham số 4 ngành và lịch biến cố chiến dịch.' });
   };
 
@@ -337,7 +347,17 @@ export const Stp4pLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       `## Ghi chú phương pháp`,
       `Khách mỗi phân khúc chọn giữa các thương hiệu và phương án không mua theo mô hình logit: U = −0,55 × khoảng cách có trọng số tới điểm lý tưởng − β × ln(giá/giá quen trả), nhân với độ nhận biết và độ phủ kênh. Nhận biết theo đường cong chữ S của ngân sách truyền thông; trong chiến dịch, nhận biết và nhận thức thay đổi dần qua các quý. Khoảng giá và biên kênh theo mức phổ biến 2026; các tham số khác là giả định giảng dạy.`,
     ].join('\n');
-    return md;
+    return (
+      md +
+      '\n' +
+      processSectionMd({
+        flags: { optimizer: usedOptimizer, research: intelUnlocked },
+        campaignFlags,
+        missionsDone: missions.filter((m) => m.done).length,
+        missionsTotal: missions.length, quizSolved,
+        ruleNote,
+      })
+    );
   };
 
   const handleExport = () => {
@@ -422,7 +442,7 @@ export const Stp4pLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
         onBuyQuantHint={campaignActive ? undefined : handleQuantHint}
         onExportCapstone={handleExport}
         notice={notice}
-        gradeResult={report ? { grade: report.grade as SimGrade, score: report.score, rewardVne: report.rewardVne } : null}
+        gradeResult={report ? { grade: report.grade as SimGrade, score: report.score, note: ruleNote } : null}
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

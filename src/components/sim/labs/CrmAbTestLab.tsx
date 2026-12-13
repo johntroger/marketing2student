@@ -44,6 +44,9 @@ import {
   completeSimCampaign,
   enterSimCampaign,
   exportCapstoneAppendix,
+  applyCampaignRules,
+  processSectionMd,
+  type CampaignFlags,
   type SimGrade,
   type SimLabMeta,
 } from '../../../services/simEconomyService';
@@ -141,6 +144,8 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   const [report, setReport] = useState<CrmCampaignReport | null>(null);
   const [computing, setComputing] = useState(false);
   const [intelUnlocked, setIntelUnlocked] = useState(false);
+  const [campaignFlags, setCampaignFlags] = useState<CampaignFlags | null>(null);
+  const [ruleNote, setRuleNote] = useState('');
   const [notice, setNotice] = useState<{ ok: boolean; msg: string } | null>(null);
 
   const ind = INDUSTRY_MAP[industryId];
@@ -193,6 +198,8 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     setCampaign({ seed, noiseSeed: seed ^ 0x2545f491, setup: buildCampaign(seed), decisions: [] });
     setPendingShip(null);
     setReport(null);
+    setCampaignFlags({ optimizer: usedOptimizer, research: intelUnlocked });
+    setRuleNote('');
     setTab('campaign');
     setNotice({
       ok: true,
@@ -230,12 +237,14 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       const graded = simulateCampaign({ ind, setup: next.setup, decisions, noHoldout: true });
       const oracle = computeOracle(ind, next.setup, decisions[0].plan);
       const zeroM = zeroValue(ind, next.setup);
-      const { grade, score } = gradeCampaign(graded.valueM, oracle.result.valueM, zeroM);
+      const ruled = applyCampaignRules(gradeCampaign, graded.valueM, oracle.result.valueM, zeroM, campaignFlags ?? { optimizer: usedOptimizer, research: intelUnlocked });
+      const { grade, score } = ruled;
       const reward = completeSimCampaign({ labSlug: lab.slug, grade, score });
       setReport({ expected, realized, graded, oracle, zeroM, grade, score, rewardVne: reward.rewardVne });
       setCampaign(null);
       setComputing(false);
-      setNotice({ ok: true, msg: reward.message });
+      setNotice({ ok: true, msg: [reward.message, ruled.note].filter(Boolean).join(' ') });
+      setRuleNote(ruled.note);
     }, 30);
   };
 
@@ -246,6 +255,7 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       return;
     }
     setIntelUnlocked(true);
+    if (campaignActive) setCampaignFlags((cf) => (cf ? { ...cf, research: true } : cf));
     setNotice({ ok: true, msg: 'Đã mở Nghiên cứu thị trường: tham số của cả 4 ngành ở tab Lý thuyết và toàn bộ lịch bối cảnh của chiến dịch.' });
   };
 
@@ -341,7 +351,17 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       `## Ghi chú phương pháp`,
       `Xác suất mua mỗi tháng theo nhóm RFM; phản hồi với tin nhắn theo đường bão hòa 1 − e^(−số tin hiệu quả/1,5), khuếch đại bởi voucher; vượt ngưỡng chịu đựng thì khách mua ít đi và chặn kênh nhiều hơn. Khách dịch chuyển giữa các nhóm theo ma trận Markov tùy việc có mua hay không. Giá ZNS theo bảng giá công khai 2025; các tham số khác là giả định giảng dạy.`,
     ].join('\n');
-    return md;
+    return (
+      md +
+      '\n' +
+      processSectionMd({
+        flags: { optimizer: usedOptimizer, research: intelUnlocked },
+        campaignFlags,
+        missionsDone: missions.filter((m) => m.done).length,
+        missionsTotal: missions.length, quizSolved,
+        ruleNote,
+      })
+    );
   };
 
   const handleExport = () => {
@@ -436,7 +456,7 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
         onBuyQuantHint={campaignActive ? undefined : handleQuantHint}
         onExportCapstone={handleExport}
         notice={notice}
-        gradeResult={report ? { grade: report.grade as SimGrade, score: report.score, rewardVne: report.rewardVne } : null}
+        gradeResult={report ? { grade: report.grade as SimGrade, score: report.score, note: ruleNote } : null}
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

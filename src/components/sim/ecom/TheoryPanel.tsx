@@ -223,7 +223,7 @@ export const EcomTheoryPanel: React.FC<{
         ) : (
           <p className="text-xs text-ink-500 inline-flex items-center gap-1.5">
             <Lock className="w-3.5 h-3.5" />
-            Mua Nghiên cứu thị trường để xem tham số của cả 4 ngành và toàn bộ lịch biến cố mùa sale.
+            Mở Nghiên cứu thị trường (miễn phí ở Sandbox, tính phí nếu dùng cho chiến dịch) để xem tham số của cả 4 ngành và toàn bộ lịch biến cố mùa sale.
           </p>
         )}
       </section>

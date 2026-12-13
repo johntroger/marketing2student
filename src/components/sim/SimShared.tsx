@@ -89,6 +89,9 @@ export const SimBreadcrumbBar: React.FC<{
   );
 };
 
+/** Sự kiện để nút trong lab chọn sẵn loại tài liệu ở mục AI Báo cáo. */
+export const SIM_AI_PRESET_EVENT = 'm2s:sim-ai-preset';
+
 export const SimActionBar: React.FC<{
   campaignActive: boolean;
   campaignFinished: boolean;
@@ -98,7 +101,7 @@ export const SimActionBar: React.FC<{
   onBuyQuantHint?: () => void;
   onExportCapstone: () => void;
   notice?: { ok: boolean; msg: string } | null;
-  gradeResult?: { grade: SimGrade; score: number; rewardVne?: number } | null;
+  gradeResult?: { grade: SimGrade; score: number; note?: string } | null;
 }> = ({
   campaignActive,
   campaignFinished,
@@ -146,9 +149,13 @@ export const SimActionBar: React.FC<{
                 ? isEn
                   ? 'Market Intel Unlocked'
                   : 'Đã mở Báo cáo Thị trường'
-                : isEn
-                  ? 'Open Market Research'
-                  : 'Mở Nghiên cứu Thị trường'}
+                : campaignActive
+                  ? isEn
+                    ? 'Market Research (cost charged to campaign)'
+                    : 'Mở Nghiên cứu Thị trường (tính phí chiến dịch)'
+                  : isEn
+                    ? 'Open Market Research'
+                    : 'Mở Nghiên cứu Thị trường'}
             </span>
           </button>
 
@@ -182,14 +189,37 @@ export const SimActionBar: React.FC<{
         </div>
 
         {campaignFinished && gradeResult && (
-          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs font-extrabold text-amber-900">
-            <Trophy className="w-4 h-4 text-amber-600" />
-            <span>
-              {isEn ? 'Grade' : 'Hạng'} {gradeResult.grade} ({gradeResult.score}/100)
-            </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs font-extrabold text-amber-900">
+              <Trophy className="w-4 h-4 text-amber-600" />
+              <span>
+                {isEn ? 'Grade' : 'Hạng'} {gradeResult.grade} ({gradeResult.score}/100)
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                window.dispatchEvent(new CustomEvent(SIM_AI_PRESET_EVENT, { detail: 'report' }));
+                document.getElementById('ai-bao-cao')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              className="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold inline-flex items-center gap-1.5"
+            >
+              <Bot className="w-3.5 h-3.5" />
+              {isEn ? 'Ask AI to write the report' : 'Nhờ AI viết báo cáo'}
+            </button>
           </div>
         )}
       </div>
+
+      {campaignFinished && gradeResult?.note && (
+        <p className="text-[11px] font-semibold text-amber-800">{gradeResult.note}</p>
+      )}
+
+      <p className="text-[10.5px] text-ink-500">
+        {isEn
+          ? 'Campaign rules: Quant Optimizer works in Sandbox only, and using it before a campaign caps the grade at B. Market Research is free in Sandbox; if it is open before or during a campaign, its cost is deducted when the campaign is graded.'
+          : 'Luật chiến dịch: Tối ưu tham chiếu chỉ dùng ở Sandbox, đã dùng rồi mới chạy chiến dịch thì hạng tối đa B. Nghiên cứu thị trường xem miễn phí ở Sandbox; nếu đã mở trước hoặc trong chiến dịch thì chi phí nghiên cứu bị trừ khi chấm điểm.'}
+      </p>
 
       {notice && (
         <div

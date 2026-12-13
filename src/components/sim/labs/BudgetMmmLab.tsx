@@ -43,6 +43,9 @@ import {
   completeSimCampaign,
   enterSimCampaign,
   exportCapstoneAppendix,
+  applyCampaignRules,
+  processSectionMd,
+  type CampaignFlags,
   type SimLabMeta,
 } from '../../../services/simEconomyService';
 import { SimBreadcrumbBar, SimActionBar } from '../SimShared';
@@ -109,6 +112,9 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   const [report, setReport] = useState<CampaignReport | null>(null);
   const [computing, setComputing] = useState(false);
   const [intelUnlocked, setIntelUnlocked] = useState(false);
+  const [campaignFlags, setCampaignFlags] = useState<CampaignFlags | null>(null);
+  const [ruleNote, setRuleNote] = useState('');
+  const [usedOptimizer, setUsedOptimizer] = useState(false);
   const [notice, setNotice] = useState<{ ok: boolean; msg: string } | null>(null);
 
   const industry = INDUSTRY_MAP[industryId];
@@ -157,6 +163,7 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   const resetToIndustry = (id: IndustryId, mult = scale.mult) => {
     const ind = INDUSTRY_MAP[id];
     setWeights({ ...ind.defaultWeights });
+    setUsedOptimizer(false);
     setVoucherPct(ind.defaultVoucherPct);
     setBudgetM(Math.round(ind.defaultBudgetM * mult));
     if (!ind.channels[selectedChannel]) setSelectedChannel('sem');
@@ -178,6 +185,8 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       decisions: [],
     });
     setReport(null);
+    setCampaignFlags({ optimizer: usedOptimizer, research: intelUnlocked });
+    setRuleNote('');
     setTab('campaign');
     setNotice({
       ok: true,
@@ -214,12 +223,14 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
         decisions: oracle.spends.map((s, i) => ({ spend: s, voucherPct: oracle.vouchers[i] })),
       });
       const zeroM = zeroPlanValue(industry, scale.mult, next.calendar);
-      const { grade, score } = gradeCampaign(student.expectedContributionM, oracle.expectedContributionM, zeroM);
+      const ruled = applyCampaignRules(gradeCampaign, student.expectedContributionM, oracle.expectedContributionM, zeroM, campaignFlags ?? { optimizer: usedOptimizer, research: intelUnlocked });
+      const { grade, score } = ruled;
       const reward = completeSimCampaign({ labSlug: lab.slug, grade, score });
       setReport({ student, oracle, oracleHorizon, zeroM, grade, score, rewardVne: reward.rewardVne });
       setCampaign(null);
       setComputing(false);
-      setNotice({ ok: true, msg: reward.message });
+      setNotice({ ok: true, msg: [reward.message, ruled.note].filter(Boolean).join(' ') });
+      setRuleNote(ruled.note);
     }, 30);
   };
 
@@ -230,6 +241,7 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       return;
     }
     setIntelUnlocked(true);
+    if (campaignActive) setCampaignFlags((cf) => (cf ? { ...cf, research: true } : cf));
     setNotice({
       ok: true,
       msg: 'Đã mở Nghiên cứu thị trường: xem toàn bộ lịch biến cố của chiến dịch và tham số thật của từng kênh ở tab Lý thuyết & bài tập.',
@@ -246,6 +258,7 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     const before = outcome.contributionM;
     const after = steadyOutcome(ctx, opt).contributionM;
     setWeights(spendToWeights(opt));
+    setUsedOptimizer(true);
     setNotice({
       ok: true,
       msg: `Đã áp dụng phân bổ tối ưu cho ngân sách ${fmtM(budgetM)}: lợi nhuận góp dài hạn ${fmtM(before)} → ${fmtM(after)}/tháng. Thử tự lý giải vì sao thuật toán chọn như vậy.`,
@@ -324,7 +337,17 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     ]
       .filter((l) => l !== null)
       .join('\n');
-    return md;
+    return (
+      md +
+      '\n' +
+      processSectionMd({
+        flags: { optimizer: usedOptimizer, research: intelUnlocked },
+        campaignFlags,
+        missionsDone: missions.filter((m) => m.done).length,
+        missionsTotal: missions.length,
+        ruleNote,
+      })
+    );
   };
 
   const handleExportCapstone = () => {
@@ -390,10 +413,10 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
         intelUnlocked={intelUnlocked}
         onStartCampaign={handleStartCampaign}
         onBuyIntel={handleBuyIntel}
-        onBuyQuantHint={handleQuantHint}
+        onBuyQuantHint={campaignActive ? undefined : handleQuantHint}
         onExportCapstone={handleExportCapstone}
         notice={notice}
-        gradeResult={report ? { grade: report.grade as 'S' | 'A' | 'B' | 'C', score: report.score, rewardVne: report.rewardVne } : null}
+        gradeResult={report ? { grade: report.grade as 'S' | 'A' | 'B' | 'C', score: report.score, note: ruleNote } : null}
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

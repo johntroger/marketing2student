@@ -94,7 +94,7 @@ export const CampaignPanel: React.FC<{
           </li>
           <li>
             Lịch có các mùa cố định (9.9, 11.11, Tết) và <b>2 biến cố ngẫu nhiên</b>. Chỉ thấy biến cố của tháng hiện tại,
-            trừ khi mua Nghiên cứu thị trường.
+            trừ khi mở Nghiên cứu thị trường (chiến dịch sẽ bị trừ chi phí nghiên cứu).
           </li>
           <li>
             Hiệu ứng quảng cáo <b>tồn đọng sang tháng sau</b> (adstock), và còn kéo dài 3 tháng sau chiến dịch: phần này cũng

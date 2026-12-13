@@ -141,7 +141,7 @@ export const SemCampaignPanel: React.FC<{
                 {QUARTER_LABELS[i]}: {i <= qIndex || intelUnlocked ? EVENT_MAP[id].titleVi : <Lock className="inline w-3 h-3" />}
               </span>
             ))}
-            {!intelUnlocked && <span>(mua Nghiên cứu thị trường để xem trước)</span>}
+            {!intelUnlocked && <span>(mở Nghiên cứu thị trường để xem trước; chiến dịch sẽ bị trừ chi phí nghiên cứu)</span>}
           </div>
         </section>
         {history && history.quarters.length > 0 && (
