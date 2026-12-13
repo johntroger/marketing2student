@@ -29,6 +29,9 @@ import {
   completeSimCampaign,
   enterSimCampaign,
   exportCapstoneAppendix,
+  applyCampaignRules,
+  processSectionMd,
+  type CampaignFlags,
   type SimGrade,
   type SimLabMeta,
 } from '../../../services/simEconomyService';
@@ -128,6 +131,8 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   const [report, setReport] = useState<PricingCampaignReport | null>(null);
   const [computing, setComputing] = useState(false);
   const [intelUnlocked, setIntelUnlocked] = useState(false);
+  const [campaignFlags, setCampaignFlags] = useState<CampaignFlags | null>(null);
+  const [ruleNote, setRuleNote] = useState('');
   const [notice, setNotice] = useState<{ ok: boolean; msg: string } | null>(null);
 
   const ind = INDUSTRY_MAP[industryId];
@@ -169,6 +174,8 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     const seed = Math.floor(Math.random() * 1_000_000_000);
     setCampaign({ seed, noiseSeed: seed ^ 0x5bd1e995, setup: buildCampaign(seed), plans: [] });
     setReport(null);
+    setCampaignFlags({ optimizer: usedOptimizer, research: intelUnlocked });
+    setRuleNote('');
     setPlan(legacyPlan(ind));
     setTab('campaign');
     setNotice({
@@ -199,15 +206,15 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       const realized = simulateCampaign(ind, next.setup, plans, next.noiseSeed);
       const oracle = computeOracle(ind, next.setup);
       const baseM = statusQuoValue(ind, next.setup);
-      const raw = gradeCampaign(expected.valueM, oracle.result.valueM, baseM);
-      const capped = usedOptimizer && raw.score > 74;
-      const score = capped ? 74 : raw.score;
-      const grade = capped ? 'B' : raw.grade;
+      const ruled = applyCampaignRules(gradeCampaign, expected.valueM, oracle.result.valueM, baseM, campaignFlags ?? { optimizer: usedOptimizer, research: intelUnlocked });
+      const { grade, score, capped } = ruled;
+      const raw = { score: ruled.rawScore };
       const reward = completeSimCampaign({ labSlug: lab.slug, grade, score });
       setReport({ expected, realized, oracle, baseM, grade, score, rawScore: raw.score, capped, rewardVne: reward.rewardVne });
       setCampaign(null);
       setComputing(false);
-      setNotice({ ok: true, msg: reward.message });
+      setNotice({ ok: true, msg: [reward.message, ruled.note].filter(Boolean).join(' ') });
+      setRuleNote(ruled.note);
     }, 30);
   };
 
@@ -218,6 +225,7 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       return;
     }
     setIntelUnlocked(true);
+    if (campaignActive) setCampaignFlags((cf) => (cf ? { ...cf, research: true } : cf));
     setNotice({ ok: true, msg: 'Đã mở Nghiên cứu thị trường: tham số độ nhạy giá và cường độ từng hiệu ứng của 4 ngành (tab Lý thuyết) và lịch biến cố chiến dịch.' });
   };
 
@@ -300,7 +308,17 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       `## Ghi chú phương pháp`,
       `Khách mỗi phân khúc chọn giữa các gói, đối thủ và không mua theo mô hình logit: U = α + w·chất lượng − β·ln(giá/giá quen trả) − η·L(ln(giá/giá tham chiếu)), trong đó L nhân λ khi giá cao hơn tham chiếu (ngại mất). Cộng thêm hiệu ứng giá lẻ (chữ số bên trái), chim mồi, thỏa hiệp và mỏ neo. Giá tham chiếu dịch dần về giá khách đã trả và giá đối thủ. Mốc giá và thuế GTGT theo năm 2026; các tham số khác là giả định giảng dạy.`,
     ].join('\n');
-    return md;
+    return (
+      md +
+      '\n' +
+      processSectionMd({
+        flags: { optimizer: usedOptimizer, research: intelUnlocked },
+        campaignFlags,
+        missionsDone: missions.filter((m) => m.done).length,
+        missionsTotal: missions.length, quizSolved,
+        ruleNote,
+      })
+    );
   };
 
   const handleExport = () => {
@@ -391,7 +409,7 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
         onBuyQuantHint={campaignActive ? undefined : handleQuantHint}
         onExportCapstone={handleExport}
         notice={notice}
-        gradeResult={report ? { grade: report.grade as SimGrade, score: report.score, rewardVne: report.rewardVne } : null}
+        gradeResult={report ? { grade: report.grade as SimGrade, score: report.score, note: ruleNote } : null}
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

@@ -35,6 +35,7 @@ import {
   type SimReportKind,
 } from '../../../services/simAI/simReport';
 import { AiMarkdown } from '../../ai-lab/AiMarkdown';
+import { SIM_AI_PRESET_EVENT } from '../SimShared';
 import { AnswerActions } from '../../ai-lab/AnswerActions';
 
 const PROVIDERS: { id: AIProvider; label: string; keyUrl: string }[] = [
@@ -188,6 +189,15 @@ export const SimAiPanel: React.FC<{
   useEffect(() => {
     if (!campaignDone && kind === 'report') setKind('review');
   }, [campaignDone, kind]);
+
+  useEffect(() => {
+    const onPreset = (e: Event) => {
+      const k = (e as CustomEvent<SimReportKind>).detail;
+      if (SIM_REPORT_TYPES.some((t) => t.id === k)) setKind(k);
+    };
+    window.addEventListener(SIM_AI_PRESET_EVENT, onPreset);
+    return () => window.removeEventListener(SIM_AI_PRESET_EVENT, onPreset);
+  }, []);
 
   const hasKey = Boolean(config.apiKey.trim());
   const type = SIM_REPORT_TYPES.find((t) => t.id === kind) ?? SIM_REPORT_TYPES[1];

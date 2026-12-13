@@ -224,7 +224,7 @@ export const StpTheoryPanel: React.FC<{
         ) : (
           <p className="text-xs text-ink-500 inline-flex items-center gap-1.5">
             <Lock className="w-3.5 h-3.5" />
-            Mua Nghiên cứu thị trường để xem điểm lý tưởng chính xác, độ nhạy giá của cả 4 ngành, bản đồ nhiệt lợi nhuận và lịch biến cố của chiến dịch.
+            Mở Nghiên cứu thị trường (miễn phí ở Sandbox, tính phí nếu dùng cho chiến dịch) để xem điểm lý tưởng chính xác, độ nhạy giá của cả 4 ngành, bản đồ nhiệt lợi nhuận và lịch biến cố của chiến dịch.
           </p>
         )}
       </section>

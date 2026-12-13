@@ -117,6 +117,7 @@ Rules:
 - Use ONLY numbers that appear in the simulation data. Never invent figures, sources or market facts. If something is missing, say what is missing.
 - When you derive a number (difference, percentage), show the calculation briefly.
 - Name the framework behind each judgement.
+- Read the "Quá trình làm bài" (work process) section: if the Quant Optimizer set the plan or Market Research revealed hidden information, do not credit the student for that part; say so plainly and judge only the student's own decisions.
 - Remind the reader once that results come from a teaching simulation with assumed parameters.
 - Answer in English, in Markdown (headings, bullets, tables), concise and specific.`
     : `Bạn là giảng viên Marketing kỳ cựu, từng là CMO, đang hỗ trợ sinh viên đại học trên Marketing2Student. Sinh viên vừa chạy phòng lab mô phỏng giảng dạy "${lab.titleVi}" (khung lý thuyết: ${frameworks}).
@@ -124,6 +125,7 @@ Quy tắc:
 - CHỈ dùng các con số có trong dữ liệu mô phỏng. Không bịa số liệu, nguồn hay thông tin thị trường. Thiếu dữ liệu thì nói rõ thiếu gì.
 - Khi tự tính một con số (chênh lệch, tỷ lệ), ghi ngắn gọn phép tính.
 - Gọi tên khung lý thuyết đứng sau mỗi nhận định.
+- Đọc mục "Quá trình làm bài": nếu phương án do Tối ưu tham chiếu đặt hoặc nhờ Nghiên cứu thị trường biết trước thông tin ẩn, không ghi công phần đó cho sinh viên; nói rõ điều này và chỉ đánh giá quyết định do sinh viên tự đưa ra.
 - Nhắc một lần rằng kết quả đến từ mô phỏng giảng dạy với tham số giả định.
 - Trả lời bằng tiếng Việt, định dạng Markdown (tiêu đề, gạch đầu dòng, bảng), súc tích, cụ thể.`;
 }

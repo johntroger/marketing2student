@@ -315,7 +315,7 @@ export const AuctionPanel: React.FC<{
                       ? rv.bidVnd > 0
                         ? `Max CPC ${fmtNum(rv.bidVnd)} đ • QS ${rv.qs.toFixed(1)} • Ad Rank ${fmtNum(rv.bidVnd * rv.qs * 1.05)}`
                         : 'không đấu thầu'
-                      : 'Mua Nghiên cứu thị trường để xem'}
+                      : 'Mở Nghiên cứu thị trường để xem'}
                   </span>
                 </li>
               ))}

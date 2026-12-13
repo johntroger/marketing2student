@@ -291,3 +291,84 @@ export function completeSimCampaign(params: {
       : `${base}. Mở mục AI Báo cáo để viết báo cáo từ kết quả.`;
   return { rewardVne: 0, message, progress };
 }
+
+// ---------------------------------------------------------------------------
+// Luật chơi chung của Chiến dịch CMO (áp dụng như nhau cho cả 6 lab).
+// - Tối ưu tham chiếu: chỉ dùng ở Sandbox; nếu đã dùng rồi mới chạy chiến dịch
+//   thì hạng tối đa là B (điểm tối đa 74).
+// - Nghiên cứu thị trường: xem miễn phí ở Sandbox; nếu đã mở trước hoặc trong
+//   chiến dịch thì chiến dịch chịu chi phí nghiên cứu bằng 6% mức lợi nhuận có thể
+//   cải thiện (từ phương án gốc tới kế hoạch tối ưu), trừ vào kết quả khi chấm.
+// ---------------------------------------------------------------------------
+export const OPTIMIZER_CAP_SCORE = 74;
+export const RESEARCH_COST_SHARE = 0.06;
+
+export interface CampaignFlags {
+  optimizer: boolean;
+  research: boolean;
+}
+
+export interface RuledGrade {
+  grade: SimGrade;
+  score: number;
+  rawScore: number;
+  capped: boolean;
+  researchCostM: number;
+  note: string;
+}
+
+export function applyCampaignRules(
+  gradeFn: (studentM: number, oracleM: number, baseM: number) => { grade: string; score: number },
+  studentM: number,
+  oracleM: number,
+  baseM: number,
+  flags: CampaignFlags,
+): RuledGrade {
+  const researchCostM = flags.research ? Math.max(0, oracleM - baseM) * RESEARCH_COST_SHARE : 0;
+  const raw = gradeFn(studentM - researchCostM, oracleM, baseM);
+  const capped = flags.optimizer && raw.score > OPTIMIZER_CAP_SCORE;
+  const score = capped ? OPTIMIZER_CAP_SCORE : raw.score;
+  const grade = (capped ? 'B' : raw.grade) as SimGrade;
+  const parts: string[] = [];
+  if (researchCostM > 0) {
+    parts.push(`đã trừ chi phí Nghiên cứu thị trường ${formatMillions(researchCostM)}`);
+  }
+  if (capped) {
+    parts.push(`đã dùng Tối ưu tham chiếu nên hạng tối đa B (điểm gốc ${raw.score}/100)`);
+  }
+  const note = parts.length ? `Luật chiến dịch: ${parts.join('; ')}.` : '';
+  return { grade, score, rawScore: raw.score, capped, researchCostM, note };
+}
+
+function formatMillions(m: number): string {
+  const abs = Math.abs(m);
+  if (abs >= 1000) return `${(m / 1000).toLocaleString('vi-VN', { maximumFractionDigits: 2 })} tỷ`;
+  return `${m.toLocaleString('vi-VN', { maximumFractionDigits: abs < 10 ? 1 : 0 })} Tr`;
+}
+
+/** Mục "Quá trình làm bài" cuối phụ lục: để giảng viên và AI biết phần nào do máy gợi ý. */
+export function processSectionMd(params: {
+  flags: CampaignFlags;
+  campaignFlags: CampaignFlags | null;
+  missionsDone: number;
+  missionsTotal: number;
+  quizSolved?: boolean;
+  ruleNote?: string;
+}): string {
+  const { flags, campaignFlags, missionsDone, missionsTotal, quizSolved, ruleNote } = params;
+  const yn = (v: boolean) => (v ? 'có' : 'không');
+  const lines = [
+    ``,
+    `## Quá trình làm bài`,
+    `- Đã dùng Tối ưu tham chiếu (máy đặt phương án) ở Sandbox: ${yn(flags.optimizer)}`,
+    `- Đã mở Nghiên cứu thị trường: ${yn(flags.research)}`,
+  ];
+  if (campaignFlags) {
+    lines.push(
+      `- Trong chiến dịch: bắt đầu sau khi đã dùng Tối ưu tham chiếu: ${yn(campaignFlags.optimizer)}; có Nghiên cứu thị trường: ${yn(campaignFlags.research)}`,
+    );
+  }
+  lines.push(`- Nhiệm vụ lý thuyết đạt: ${missionsDone}/${missionsTotal}${quizSolved === undefined ? '' : `; bài tính tay: ${quizSolved ? 'đã giải' : 'chưa giải'}`}`);
+  if (ruleNote) lines.push(`- ${ruleNote}`);
+  return lines.join('\n');
+}

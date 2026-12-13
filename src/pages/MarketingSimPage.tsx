@@ -160,7 +160,7 @@ export const MarketingSimPage: React.FC = () => {
               <span>{isEn ? 'AI report from your numbers' : 'AI Báo cáo từ số liệu của bạn'}</span>
             </h2>
             <ul className="space-y-2 text-xs text-ink-600">
-              <li>{isEn ? '• Every button in every lab is free: campaigns, market research, optimizer, capstone export.' : '• Mọi nút trong 6 lab đều miễn phí: chiến dịch, nghiên cứu thị trường, tối ưu tham chiếu, xuất phụ lục.'}</li>
+              <li>{isEn ? '• No points needed: everything is free in Sandbox. In ranked campaigns, Market Research costs part of the result and the Optimizer caps the grade at B.' : '• Không cần điểm: ở Sandbox mọi thứ miễn phí. Trong Chiến dịch có xếp hạng, Nghiên cứu thị trường bị trừ chi phí và Tối ưu tham chiếu giới hạn hạng B.'}</li>
               <li>{isEn ? '• Each lab has an AI Report section: campaign report, CMO review, written appendix, slide outline, and follow-up Q&A.' : '• Mỗi lab có mục AI Báo cáo: báo cáo chiến dịch, nhận xét của CMO, phụ lục viết thành văn, dàn ý slide và hỏi đáp tiếp.'}</li>
               <li>{isEn ? '• AI runs on your own key (Gemini has a free tier). The key stays in your browser and is sent only to the AI provider.' : '• AI chạy bằng key của bạn (Gemini có gói miễn phí). Key chỉ nằm trong trình duyệt và chỉ gửi tới nhà cung cấp AI.'}</li>
             </ul>
