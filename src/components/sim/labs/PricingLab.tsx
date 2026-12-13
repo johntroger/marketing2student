@@ -32,7 +32,8 @@ import {
   type SimGrade,
   type SimLabMeta,
 } from '../../../services/simEconomyService';
-import { SimBreadcrumbBar, SimVneActionBar } from '../SimShared';
+import { SimBreadcrumbBar, SimActionBar } from '../SimShared';
+import { SimAiPanel } from '../ai/SimAiPanel';
 import { LineupPanel } from '../pricing/LineupPanel';
 import { SurveyPanel, type SurveyState } from '../pricing/SurveyPanel';
 import { DemandPanel } from '../pricing/DemandPanel';
@@ -172,7 +173,7 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     setTab('campaign');
     setNotice({
       ok: true,
-      msg: `Đã mở chiến dịch 6 tháng (-20 VNE) cho ${ind.brandVi}. Bạn bắt đầu từ bảng giá cũ và giá tham chiếu khách đã quen với khuyến mãi ${ind.legacy.promoPct}%. Chỉnh ở tab Bảng giá rồi bấm Chốt tháng 1.`,
+      msg: `Đã mở chiến dịch 6 tháng cho ${ind.brandVi}. Bạn bắt đầu từ bảng giá cũ và giá tham chiếu khách đã quen với khuyến mãi ${ind.legacy.promoPct}%. Chỉnh ở tab Bảng giá rồi bấm Chốt tháng 1.`,
     });
   };
 
@@ -232,7 +233,7 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     setUsedOptimizer(true);
     setNotice({
       ok: true,
-      msg: `Đã đặt bảng giá tham chiếu (-10 VNE): lợi nhuận tháng ổn định ${fmtM(before)} → ${fmtM(opt.profitM)}. Hãy giải thích vì sao nó chọn từng mức giá. Lưu ý: dùng gợi ý thì chiến dịch tối đa hạng B.`,
+      msg: `Đã đặt bảng giá tham chiếu: lợi nhuận tháng ổn định ${fmtM(before)} → ${fmtM(opt.profitM)}. Hãy giải thích vì sao nó chọn từng mức giá. Lưu ý: dùng gợi ý thì chiến dịch tối đa hạng B.`,
     });
   };
 
@@ -254,7 +255,7 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     }
   };
 
-  const handleExport = () => {
+  const buildAppendixMd = (): string => {
     const o = outcome;
     const md = [
       `# PHỤ LỤC ĐỒ ÁN: CHIẾN LƯỢC GIÁ VÀ ĐỊNH GIÁ TÂM LÝ`,
@@ -299,7 +300,11 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       `## Ghi chú phương pháp`,
       `Khách mỗi phân khúc chọn giữa các gói, đối thủ và không mua theo mô hình logit: U = α + w·chất lượng − β·ln(giá/giá quen trả) − η·L(ln(giá/giá tham chiếu)), trong đó L nhân λ khi giá cao hơn tham chiếu (ngại mất). Cộng thêm hiệu ứng giá lẻ (chữ số bên trái), chim mồi, thỏa hiệp và mỏ neo. Giá tham chiếu dịch dần về giá khách đã trả và giá đối thủ. Mốc giá và thuế GTGT theo năm 2026; các tham số khác là giả định giảng dạy.`,
     ].join('\n');
-    const res = exportCapstoneAppendix(lab.slug, `phu-luc-dinh-gia-${industryId}.md`, md);
+    return md;
+  };
+
+  const handleExport = () => {
+    const res = exportCapstoneAppendix(lab.slug, `phu-luc-dinh-gia-${industryId}.md`, buildAppendixMd());
     setNotice({ ok: res.ok, msg: res.message });
   };
 
@@ -377,7 +382,7 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   return (
     <div className="space-y-6">
       <SimBreadcrumbBar lab={lab} mode={campaignActive ? 'campaign' : 'sandbox'} />
-      <SimVneActionBar
+      <SimActionBar
         campaignActive={busy}
         campaignFinished={report !== null}
         intelUnlocked={intelUnlocked}
@@ -566,6 +571,7 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
           )}
         </div>
       </div>
+      <SimAiPanel lab={lab} getSnapshot={buildAppendixMd} campaignDone={Boolean(report)} />
     </div>
   );
 };

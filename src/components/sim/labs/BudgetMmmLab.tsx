@@ -45,7 +45,8 @@ import {
   exportCapstoneAppendix,
   type SimLabMeta,
 } from '../../../services/simEconomyService';
-import { SimBreadcrumbBar, SimVneActionBar } from '../SimShared';
+import { SimBreadcrumbBar, SimActionBar } from '../SimShared';
+import { SimAiPanel } from '../ai/SimAiPanel';
 import { SandboxPanel, STATUS_LABEL } from '../budget/SandboxPanel';
 import { AttributionPanel } from '../budget/AttributionPanel';
 import { CampaignPanel, type CampaignReport, type CampaignState } from '../budget/CampaignPanel';
@@ -180,7 +181,7 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     setTab('campaign');
     setNotice({
       ok: true,
-      msg: `Đã khởi chạy chiến dịch 6 tháng (-20 VNE). Quỹ ${fmtM(poolM)} cho cả 6 tháng; mỗi tháng chỉnh ngân sách, phân bổ, voucher rồi bấm Chốt.`,
+      msg: `Đã khởi chạy chiến dịch 6 tháng. Quỹ ${fmtM(poolM)} cho cả 6 tháng; mỗi tháng chỉnh ngân sách, phân bổ, voucher rồi bấm Chốt.`,
     });
   };
 
@@ -247,7 +248,7 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     setWeights(spendToWeights(opt));
     setNotice({
       ok: true,
-      msg: `Đã áp dụng phân bổ tối ưu cho ngân sách ${fmtM(budgetM)} (-10 VNE): lợi nhuận góp dài hạn ${fmtM(before)} → ${fmtM(after)}/tháng. Thử tự lý giải vì sao thuật toán chọn như vậy.`,
+      msg: `Đã áp dụng phân bổ tối ưu cho ngân sách ${fmtM(budgetM)}: lợi nhuận góp dài hạn ${fmtM(before)} → ${fmtM(after)}/tháng. Thử tự lý giải vì sao thuật toán chọn như vậy.`,
     });
   };
 
@@ -269,7 +270,7 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     }
   };
 
-  const handleExportCapstone = () => {
+  const buildAppendixMd = (): string => {
     const enabled = CHANNEL_IDS.filter((id) => industry.channels[id]);
     const md = [
       `# PHỤ LỤC ĐỒ ÁN: MÔ PHỎNG NGÂN SÁCH ĐA KÊNH (MMM & ATTRIBUTION)`,
@@ -323,7 +324,11 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     ]
       .filter((l) => l !== null)
       .join('\n');
-    const res = exportCapstoneAppendix(lab.slug, `phu-luc-mmm-${industryId}.md`, md);
+    return md;
+  };
+
+  const handleExportCapstone = () => {
+    const res = exportCapstoneAppendix(lab.slug, `phu-luc-mmm-${industryId}.md`, buildAppendixMd());
     setNotice({ ok: res.ok, msg: res.message });
   };
 
@@ -379,7 +384,7 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     <div className="space-y-6" ref={topRef}>
       <SimBreadcrumbBar lab={lab} mode={campaignActive ? 'campaign' : 'sandbox'} />
 
-      <SimVneActionBar
+      <SimActionBar
         campaignActive={campaignActive || computing}
         campaignFinished={report !== null}
         intelUnlocked={intelUnlocked}
@@ -653,6 +658,7 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
           )}
         </div>
       </div>
+      <SimAiPanel lab={lab} getSnapshot={buildAppendixMd} campaignDone={Boolean(report)} />
     </div>
   );
 };

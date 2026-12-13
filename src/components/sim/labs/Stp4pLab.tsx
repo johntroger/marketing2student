@@ -47,7 +47,8 @@ import {
   type SimGrade,
   type SimLabMeta,
 } from '../../../services/simEconomyService';
-import { SimBreadcrumbBar, SimVneActionBar } from '../SimShared';
+import { SimBreadcrumbBar, SimActionBar } from '../SimShared';
+import { SimAiPanel } from '../ai/SimAiPanel';
 import { SegmentPanel, DEFAULT_WEIGHTS, attractiveness, type CriterionId } from '../stp/SegmentPanel';
 import { PositionPanel } from '../stp/PositionPanel';
 import { ConsistencyCard, MixPanel } from '../stp/MixPanel';
@@ -208,7 +209,7 @@ export const Stp4pLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     setTab('campaign');
     setNotice({
       ok: true,
-      msg: `Đã mở chiến dịch 4 quý (-20 VNE) cho ${ind.brandVi}. Thương hiệu xuất phát từ sản phẩm và nhận thức cũ; phương án bạn đang đặt sẽ áp dụng cho quý 1 (đổi sản phẩm tốn chi phí, khách nhận ra dần). Chỉnh ở các tab rồi bấm Chốt quý 1.`,
+      msg: `Đã mở chiến dịch 4 quý cho ${ind.brandVi}. Thương hiệu xuất phát từ sản phẩm và nhận thức cũ; phương án bạn đang đặt sẽ áp dụng cho quý 1 (đổi sản phẩm tốn chi phí, khách nhận ra dần). Chỉnh ở các tab rồi bấm Chốt quý 1.`,
     });
   };
 
@@ -265,7 +266,7 @@ export const Stp4pLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     setUsedOptimizer(true);
     setNotice({
       ok: true,
-      msg: `Đã đặt phương án tham chiếu (-10 VNE): lợi nhuận quý ổn định ${fmtM(before)} → ${fmtM(opt.profitM)}. Hãy giải thích vì sao nó chọn phân khúc và mức giá này.`,
+      msg: `Đã đặt phương án tham chiếu: lợi nhuận quý ổn định ${fmtM(before)} → ${fmtM(opt.profitM)}. Hãy giải thích vì sao nó chọn phân khúc và mức giá này.`,
     });
   };
 
@@ -289,7 +290,7 @@ export const Stp4pLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     }
   };
 
-  const handleExport = () => {
+  const buildAppendixMd = (): string => {
     const o = outcome;
     const pp = positioningPoints(ind, plan, o.competitors, o.ideals);
     const md = [
@@ -336,7 +337,11 @@ export const Stp4pLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       `## Ghi chú phương pháp`,
       `Khách mỗi phân khúc chọn giữa các thương hiệu và phương án không mua theo mô hình logit: U = −0,55 × khoảng cách có trọng số tới điểm lý tưởng − β × ln(giá/giá quen trả), nhân với độ nhận biết và độ phủ kênh. Nhận biết theo đường cong chữ S của ngân sách truyền thông; trong chiến dịch, nhận biết và nhận thức thay đổi dần qua các quý. Khoảng giá và biên kênh theo mức phổ biến 2026; các tham số khác là giả định giảng dạy.`,
     ].join('\n');
-    const res = exportCapstoneAppendix(lab.slug, `phu-luc-stp-4p-${industryId}.md`, md);
+    return md;
+  };
+
+  const handleExport = () => {
+    const res = exportCapstoneAppendix(lab.slug, `phu-luc-stp-4p-${industryId}.md`, buildAppendixMd());
     setNotice({ ok: res.ok, msg: res.message });
   };
 
@@ -408,7 +413,7 @@ export const Stp4pLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   return (
     <div className="space-y-6">
       <SimBreadcrumbBar lab={lab} mode={campaignActive ? 'campaign' : 'sandbox'} />
-      <SimVneActionBar
+      <SimActionBar
         campaignActive={busy}
         campaignFinished={report !== null}
         intelUnlocked={intelUnlocked}
@@ -605,6 +610,7 @@ export const Stp4pLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
           )}
         </div>
       </div>
+      <SimAiPanel lab={lab} getSnapshot={buildAppendixMd} campaignDone={Boolean(report)} />
     </div>
   );
 };

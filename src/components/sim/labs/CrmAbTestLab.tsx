@@ -47,7 +47,8 @@ import {
   type SimGrade,
   type SimLabMeta,
 } from '../../../services/simEconomyService';
-import { SimBreadcrumbBar, SimVneActionBar } from '../SimShared';
+import { SimBreadcrumbBar, SimActionBar } from '../SimShared';
+import { SimAiPanel } from '../ai/SimAiPanel';
 import { RfmPanel } from '../crm/RfmPanel';
 import { ClvPanel } from '../crm/ClvPanel';
 import { AbTestPanel, type CampaignAbTest } from '../crm/AbTestPanel';
@@ -195,7 +196,7 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     setTab('campaign');
     setNotice({
       ok: true,
-      msg: `Đã mở chiến dịch 6 tháng (-20 VNE) cho ${ind.titleVi}: ${fmtNum(ind.customers)} khách, ${fmtNum(ind.newPerMonth)} khách mới mỗi tháng. Đặt kịch bản tháng 1 ở tab Kịch bản RFM rồi bấm Chốt.`,
+      msg: `Đã mở chiến dịch 6 tháng cho ${ind.titleVi}: ${fmtNum(ind.customers)} khách, ${fmtNum(ind.newPerMonth)} khách mới mỗi tháng. Đặt kịch bản tháng 1 ở tab Kịch bản RFM rồi bấm Chốt.`,
     });
   };
 
@@ -260,7 +261,7 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     setUsedOptimizer(true);
     setNotice({
       ok: true,
-      msg: `Đã đặt kịch bản tham chiếu (-10 VNE): giá trị tạo thêm 12 tháng ${fmtM(before)} → ${fmtM(opt.valueM - zeroProj.valueM)}. Thử giải thích vì sao nó không phát voucher cho Champions.`,
+      msg: `Đã đặt kịch bản tham chiếu: giá trị tạo thêm 12 tháng ${fmtM(before)} → ${fmtM(opt.valueM - zeroProj.valueM)}. Thử giải thích vì sao nó không phát voucher cho Champions.`,
     });
   };
 
@@ -281,7 +282,7 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     }
   };
 
-  const handleExport = () => {
+  const buildAppendixMd = (): string => {
     const o = outcome;
     const m = o.measurement;
     const md = [
@@ -340,7 +341,11 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       `## Ghi chú phương pháp`,
       `Xác suất mua mỗi tháng theo nhóm RFM; phản hồi với tin nhắn theo đường bão hòa 1 − e^(−số tin hiệu quả/1,5), khuếch đại bởi voucher; vượt ngưỡng chịu đựng thì khách mua ít đi và chặn kênh nhiều hơn. Khách dịch chuyển giữa các nhóm theo ma trận Markov tùy việc có mua hay không. Giá ZNS theo bảng giá công khai 2025; các tham số khác là giả định giảng dạy.`,
     ].join('\n');
-    const res = exportCapstoneAppendix(lab.slug, `phu-luc-crm-${industryId}.md`, md);
+    return md;
+  };
+
+  const handleExport = () => {
+    const res = exportCapstoneAppendix(lab.slug, `phu-luc-crm-${industryId}.md`, buildAppendixMd());
     setNotice({ ok: res.ok, msg: res.message });
   };
 
@@ -422,7 +427,7 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   return (
     <div className="space-y-6">
       <SimBreadcrumbBar lab={lab} mode={campaignActive ? 'campaign' : 'sandbox'} />
-      <SimVneActionBar
+      <SimActionBar
         campaignActive={busy}
         campaignFinished={report !== null}
         intelUnlocked={intelUnlocked}
@@ -648,6 +653,7 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
           )}
         </div>
       </div>
+      <SimAiPanel lab={lab} getSnapshot={buildAppendixMd} campaignDone={Boolean(report)} />
     </div>
   );
 };

@@ -4,26 +4,23 @@ import {
   ArrowRight,
   Award,
   BarChart3,
-  Coins,
+  Bot,
   Compass,
   DollarSign,
   FlaskConical,
   Search,
   ShoppingBag,
   Sparkles,
-  Swords,
   Trophy,
   Users,
 } from 'lucide-react';
 import { useSEO } from '../utils/useSEO';
 import { useTranslation } from '../i18n';
-import { getPointsState, POINTS_UPDATED_EVENT } from '../services/vnePointsService';
+import { AI_UPDATED_EVENT, getUserAIConfig } from '../services/userAIService';
 import {
   getDailyCmoChallenge,
   getSimProgress,
-  SIM_COSTS,
   SIM_LAB_CATALOG,
-  SIM_REWARDS,
   type SimLabSlug,
 } from '../services/simEconomyService';
 
@@ -44,21 +41,26 @@ export const MarketingSimPage: React.FC = () => {
       : 'Trung tâm Mô phỏng Marketing & Digital Marketing (6 Phòng Lab) | Marketing2Student',
     description: isEn
       ? 'Practice Digital Marketing & Marketing Strategy across 6 interactive Simternship labs: MMM Budget, SEM/SEO Auction, Shopee/TikTok Mega Sale P&L, CRM RFM, STP 4Ps, and Pricing.'
-      : 'Hệ sinh thái 6 Phòng Lab Mô phỏng Marketing thực chiến dùng VNE Points: Ngân sách MMM, Đấu thầu SEM/SEO, Sàn TMĐT Mega Sale, CRM & A/B Test, Chiến lược STP 4Ps và Định giá.',
+      : '6 phòng Lab mô phỏng Marketing thực chiến, miễn phí: Ngân sách MMM, Đấu thầu SEM/SEO, Sàn TMĐT Mega Sale, CRM & A/B Test, Chiến lược STP 4Ps và Định giá. Tự tạo báo cáo AI từ số liệu bằng API key của bạn.',
     canonicalUrl: 'https://marketing2student.com/mo-phong-marketing',
   });
 
-  const [points, setPoints] = useState(() => getPointsState());
   const [progress, setProgress] = useState(() => getSimProgress());
+  const [hasKey, setHasKey] = useState(() => Boolean(getUserAIConfig().apiKey));
   const dailyChallenge = getDailyCmoChallenge();
+  const bestCount = Object.keys(progress.bestGrades).length;
 
   useEffect(() => {
     const sync = () => {
-      setPoints(getPointsState());
+      setHasKey(Boolean(getUserAIConfig().apiKey));
       setProgress(getSimProgress());
     };
-    window.addEventListener(POINTS_UPDATED_EVENT, sync);
-    return () => window.removeEventListener(POINTS_UPDATED_EVENT, sync);
+    window.addEventListener(AI_UPDATED_EVENT, sync);
+    window.addEventListener('focus', sync);
+    return () => {
+      window.removeEventListener(AI_UPDATED_EVENT, sync);
+      window.removeEventListener('focus', sync);
+    };
   }, []);
 
   const digitalLabs = SIM_LAB_CATALOG.filter((l) => l.track === 'digital');
@@ -67,7 +69,7 @@ export const MarketingSimPage: React.FC = () => {
   return (
     <div className="bg-surface-100 min-h-screen py-8 text-ink-900">
       <div className="w-full px-4 sm:px-6 lg:px-10 space-y-8">
-        {/* Hub Hero + VNE Wallet */}
+        {/* Hub Hero + tiến độ */}
         <section className="bg-white rounded-2xl shadow-soft border border-slate-200 p-6 sm:p-8">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             <div className="space-y-2.5 max-w-3xl">
@@ -82,37 +84,40 @@ export const MarketingSimPage: React.FC = () => {
               </h1>
               <p className="text-xs sm:text-sm text-ink-600 leading-relaxed">
                 {isEn
-                  ? 'Run multi-round CMO campaigns powered by VNE Points. Experiment freely in Sandbox Mode (0 VNE) or enter Ranked CMO Campaigns (-20 VNE) to win up to +50 VNE, unlock Market Research Intel, and export Capstone Appendices.'
-                  : 'Trải nghiệm nhập vai Giám đốc Marketing (CMO) qua 6 phòng Lab chuyên biệt. Thử nghiệm miễn phí ở chế độ Sandbox (0 VNE) hoặc dùng VNE Points khởi chạy Chiến dịch đa vòng (-20 VNE), mua Báo cáo Thị trường (-10 VNE), thắng thưởng tới +50 VNE và xuất Phụ lục Đồ án.'}
+                  ? 'Play the CMO across 6 labs, all free: experiment in Sandbox Mode, run ranked multi-round campaigns, open market research, export a capstone appendix, then let AI write your report from your own numbers using your own API key.'
+                  : 'Nhập vai Giám đốc Marketing (CMO) qua 6 phòng Lab, tất cả miễn phí: thử nghiệm ở chế độ Sandbox, chạy Chiến dịch đa vòng có xếp hạng, mở Nghiên cứu Thị trường, xuất Phụ lục Đồ án, rồi để AI viết báo cáo từ chính số liệu của bạn bằng API key cá nhân.'}
               </p>
             </div>
 
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 min-w-[280px] space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-ink-500 uppercase tracking-wider">
-                  {isEn ? 'Your VNE Wallet' : 'Ví VNE Points'}
+                  {isEn ? 'Your progress' : 'Tiến độ của bạn'}
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs font-extrabold text-brand-700">
                   <Award className="w-3.5 h-3.5" />
-                  <span>{points.tierTitle}</span>
+                  <span>{isEn ? `${progress.badges.length} badges` : `${progress.badges.length} huy hiệu`}</span>
                 </span>
               </div>
               <div className="flex items-baseline gap-2">
-                <Coins className="w-6 h-6 text-amber-500 self-center" />
-                <span className="text-3xl font-black text-ink-900">{points.totalPoints}</span>
-                <span className="text-xs font-bold text-ink-500">VNE Points</span>
+                <Trophy className="w-6 h-6 text-amber-500 self-center" />
+                <span className="text-3xl font-black text-ink-900">{progress.completedCampaigns}</span>
+                <span className="text-xs font-bold text-ink-500">{isEn ? 'campaigns completed' : 'chiến dịch đã hoàn thành'}</span>
               </div>
-              <div className="flex items-center justify-between text-[11px] text-ink-600 pt-1 border-t border-slate-200">
-                <span>Chiến dịch đã hoàn thành: <strong>{progress.completedCampaigns}</strong></span>
-                <Link to="/web3" className="font-bold text-brand-600 hover:underline">
-                  Ví &amp; NFT →
+              <div className="flex items-center justify-between gap-3 text-[11px] text-ink-600 pt-1 border-t border-slate-200">
+                <span>
+                  {isEn ? 'Labs with a grade:' : 'Lab đã có hạng:'} <strong>{bestCount}/6</strong>
+                </span>
+                <Link to="/ai-lab" className="inline-flex items-center gap-1 font-bold text-violet-700 hover:underline">
+                  <Bot className="w-3.5 h-3.5" />
+                  {hasKey ? (isEn ? 'AI key connected' : 'Đã kết nối AI key') : isEn ? 'Connect AI key →' : 'Kết nối AI key →'}
                 </Link>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Daily CMO Challenge + VNE Tokenomics Strip */}
+        {/* Daily CMO Challenge + AI báo cáo */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-7 bg-gradient-to-br from-brand-600 to-indigo-700 text-white rounded-2xl p-6 shadow-soft flex flex-col justify-between gap-4">
             <div className="space-y-2">
@@ -131,7 +136,11 @@ export const MarketingSimPage: React.FC = () => {
                 {isEn ? dailyChallenge.lab.titleEn : dailyChallenge.lab.titleVi}
               </h2>
               <p className="text-xs sm:text-sm text-white/85">
-                Đạt Hạng S trong chế độ Chiến dịch CMO hôm nay để nhận ngay <strong>+{SIM_REWARDS.S} VNE Points</strong> và Huy hiệu <strong>CMO Daily Champion</strong>.
+                {isEn ? (
+                  <>Reach Grade S in today’s CMO Campaign to earn the <strong>CMO Daily Champion</strong> badge.</>
+                ) : (
+                  <>Đạt Hạng S trong chế độ Chiến dịch CMO hôm nay để nhận Huy hiệu <strong>CMO Daily Champion</strong>.</>
+                )}
               </p>
             </div>
             <div>
@@ -147,38 +156,18 @@ export const MarketingSimPage: React.FC = () => {
 
           <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-soft p-6 space-y-3">
             <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-amber-500" />
-              <span>Cơ chế VNE Points trong Mô phỏng</span>
+              <Sparkles className="w-4 h-4 text-violet-500" />
+              <span>{isEn ? 'AI report from your numbers' : 'AI Báo cáo từ số liệu của bạn'}</span>
             </h2>
             <ul className="space-y-2 text-xs text-ink-600">
-              <li className="flex justify-between">
-                <span>• Chế độ Sandbox 1 kỳ (thử nghiệm):</span>
-                <strong className="text-emerald-600">0 VNE (Miễn phí)</strong>
-              </li>
-              <li className="flex justify-between">
-                <span>• Vé Chiến dịch CMO đa vòng:</span>
-                <strong>-{SIM_COSTS.CAMPAIGN_ENTRY} VNE</strong>
-              </li>
-              <li className="flex justify-between">
-                <span>• Mua Báo cáo Thị trường / Tối ưu Toán:</span>
-                <strong>-{SIM_COSTS.MARKET_RESEARCH} VNE</strong>
-              </li>
-              <li className="flex justify-between">
-                <span>• Xuất Phụ lục Đồ án (.md):</span>
-                <strong>-{SIM_COSTS.CAPSTONE_EXPORT} VNE</strong>
-              </li>
-              <li className="flex justify-between pt-2 border-t border-slate-100">
-                <span>• Thưởng Hạng B / A / S:</span>
-                <strong className="text-brand-600">+{SIM_REWARDS.B} / +{SIM_REWARDS.A} / +{SIM_REWARDS.S} VNE</strong>
-              </li>
+              <li>{isEn ? '• Every button in every lab is free: campaigns, market research, optimizer, capstone export.' : '• Mọi nút trong 6 lab đều miễn phí: chiến dịch, nghiên cứu thị trường, tối ưu tham chiếu, xuất phụ lục.'}</li>
+              <li>{isEn ? '• Each lab has an AI Report section: campaign report, CMO review, written appendix, slide outline, and follow-up Q&A.' : '• Mỗi lab có mục AI Báo cáo: báo cáo chiến dịch, nhận xét của CMO, phụ lục viết thành văn, dàn ý slide và hỏi đáp tiếp.'}</li>
+              <li>{isEn ? '• AI runs on your own key (Gemini has a free tier). The key stays in your browser and is sent only to the AI provider.' : '• AI chạy bằng key của bạn (Gemini có gói miễn phí). Key chỉ nằm trong trình duyệt và chỉ gửi tới nhà cung cấp AI.'}</li>
             </ul>
             <div className="pt-1">
-              <Link
-                to="/luyen-tap"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 hover:underline"
-              >
-                <Swords className="w-3.5 h-3.5" />
-                <span>Thiếu VNE? Qua Đấu trường Luyện tập kiếm thêm →</span>
+              <Link to="/ai-lab" className="inline-flex items-center gap-1.5 text-xs font-bold text-violet-700 hover:underline">
+                <Bot className="w-3.5 h-3.5" />
+                <span>{hasKey ? (isEn ? 'Manage your AI key in AI Lab →' : 'Quản lý AI key tại AI Lab →') : isEn ? 'Get a free Gemini key in 2 minutes →' : 'Tạo key Gemini miễn phí trong 2 phút →'}</span>
               </Link>
             </div>
           </div>

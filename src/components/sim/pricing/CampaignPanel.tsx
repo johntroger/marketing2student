@@ -84,7 +84,7 @@ export const PricingCampaignPanel: React.FC<{
           </li>
         </ul>
         <button type="button" onClick={onStart} className="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold inline-flex items-center gap-1.5">
-          <Play className="w-3.5 h-3.5" /> Khởi chạy chiến dịch (-20 VNE)
+          <Play className="w-3.5 h-3.5" /> Khởi chạy chiến dịch
         </button>
       </div>
     );
@@ -192,7 +192,6 @@ export const PricingCampaignPanel: React.FC<{
         <h3 className="text-sm font-extrabold text-ink-900 flex items-center gap-2">
           <Trophy className="w-4 h-4 text-amber-500" />
           Tổng kết chiến dịch: hạng {report.grade} ({report.score}/100)
-          {report.rewardVne > 0 ? ` • +${report.rewardVne} VNE` : ''}
         </h3>
         {report.capped && (
           <p className="text-xs text-amber-800">
@@ -264,7 +263,7 @@ export const PricingCampaignPanel: React.FC<{
           onClick={onStart}
           className="px-4 py-2 rounded-xl border border-slate-200 hover:border-brand-500 text-xs font-bold text-ink-700 inline-flex items-center gap-1.5"
         >
-          <Play className="w-3.5 h-3.5" /> Chơi lại chiến dịch mới (-20 VNE)
+          <Play className="w-3.5 h-3.5" /> Chơi lại chiến dịch mới
         </button>
       </section>
     </div>
