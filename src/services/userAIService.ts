@@ -32,11 +32,11 @@ const KEY_MODEL = 'm2s_ai_model';
 const KEY_API = 'm2s_ai_key';
 const KEY_STORAGE_MODE = 'm2s_ai_storage_mode';
 
-// Mã model kiểm tra trên ai.google.dev/gemini-api/docs/models (12/2026).
+// Mã model kiểm tra trên ai.google.dev/gemini-api/docs/models và developers.openai.com (12/2026).
 // Các model 2.5 chỉ còn mở cho tài khoản đã từng dùng, nên key mới cần model 3.x.
 export const DEFAULT_MODELS: Record<AIProvider, string> = {
   gemini: 'gemini-3.6-flash',
-  openai: 'gpt-5-mini',
+  openai: 'gpt-6-luna',
   openrouter: 'openrouter/auto',
 };
 
@@ -48,6 +48,7 @@ export const MODEL_OPTIONS: Record<AIProvider, AIModelOption[]> = {
     { id: 'gemini-3.1-flash-lite', label: 'Gemini 3.1 Flash-Lite', labelEn: 'Gemini 3.1 Flash-Lite', note: 'Dự phòng khi model khác hết hạn mức', noteEn: 'Fallback when other models hit quota' },
   ],
   openai: [
+    { id: 'gpt-6-luna', label: 'GPT-6 Luna', labelEn: 'GPT-6 Luna', note: 'Khuyên dùng, rẻ nhất ($0,10/$0,50 mỗi 1M token)', noteEn: 'Recommended, lowest cost ($0.10/$0.50 per 1M tokens)' },
     { id: 'gpt-5-mini', label: 'GPT-5 mini', labelEn: 'GPT-5 mini', note: 'Rẻ, đủ tốt cho hỏi đáp và chấm bài', noteEn: 'Low cost, good for Q&A and reviews' },
     { id: 'gpt-4o-mini', label: 'GPT-4o mini', labelEn: 'GPT-4o mini', note: 'Model cũ, phản hồi nhanh', noteEn: 'Older model, fast replies' },
   ],
@@ -210,7 +211,7 @@ function classifyHttp(status: number, msg: string): AIErrorKind {
   return 'other';
 }
 
-const isOpenAIReasoningModel = (model: string) => /^(gpt-5|o\d)/i.test(model);
+const isOpenAIReasoningModel = (model: string) => /^(gpt-([5-9]|\d{2})|o\d)/i.test(model);
 
 async function requestOnce(
   cfg: UserAIConfig,

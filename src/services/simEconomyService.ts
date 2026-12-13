@@ -1,4 +1,3 @@
-import { awardSimulationPoints, getPointsState, spendVnePoints, type VnePointsState } from './vnePointsService';
 
 export type SimLabSlug =
   | 'ngan-sach-da-kenh'
@@ -132,22 +131,6 @@ export const SIM_LAB_CATALOG: SimLabMeta[] = [
   },
 ];
 
-export const SIM_COSTS = {
-  CAMPAIGN_ENTRY: 20,
-  MARKET_RESEARCH: 10,
-  QUANT_HINT: 10,
-  CAPSTONE_EXPORT: 15,
-} as const;
-
-export const SIM_REWARDS: Record<SimGrade, number> = {
-  S: 50,
-  A: 35,
-  B: 20,
-  C: 0,
-};
-
-export const MAX_DAILY_PROFIT_WINS_PER_LAB = 2;
-
 export interface SimProgressState {
   bestGrades: Partial<Record<SimLabSlug, SimGrade>>;
   bestScores: Partial<Record<SimLabSlug, number>>;
@@ -225,58 +208,25 @@ export function getDailyCmoChallenge(): {
   };
 }
 
-export function enterSimCampaign(labSlug: SimLabSlug): {
-  ok: boolean;
-  message: string;
-  pointsState: VnePointsState;
-} {
-  const meta = SIM_LAB_CATALOG.find((l) => l.slug === labSlug);
-  const res = spendVnePoints(
-    SIM_COSTS.CAMPAIGN_ENTRY,
-    `Khởi chạy Chiến dịch CMO: ${meta?.titleVi || labSlug}`,
-  );
-  return { ok: res.ok, message: res.message, pointsState: res.state };
+// Từ 12/2026 mô phỏng không còn dùng VNE Points: mọi thao tác miễn phí,
+// hạng S/A/B/C và huy hiệu vẫn được ghi lại để làm động lực.
+export function enterSimCampaign(_labSlug: SimLabSlug): { ok: boolean; message: string } {
+  return { ok: true, message: '' };
 }
 
-export function buyMarketResearchIntel(labSlug: SimLabSlug): {
-  ok: boolean;
-  message: string;
-  pointsState: VnePointsState;
-} {
-  const meta = SIM_LAB_CATALOG.find((l) => l.slug === labSlug);
-  const res = spendVnePoints(
-    SIM_COSTS.MARKET_RESEARCH,
-    `Mua Báo cáo Nghiên cứu Thị trường (${meta?.badgeVi || labSlug})`,
-  );
-  return { ok: res.ok, message: res.message, pointsState: res.state };
+export function buyMarketResearchIntel(_labSlug: SimLabSlug): { ok: boolean; message: string } {
+  return { ok: true, message: '' };
 }
 
-export function buyQuantHint(labSlug: SimLabSlug): {
-  ok: boolean;
-  message: string;
-  pointsState: VnePointsState;
-} {
-  const meta = SIM_LAB_CATALOG.find((l) => l.slug === labSlug);
-  const res = spendVnePoints(
-    SIM_COSTS.QUANT_HINT,
-    `Chạy Thuật toán Tối ưu Tham chiếu (${meta?.badgeVi || labSlug})`,
-  );
-  return { ok: res.ok, message: res.message, pointsState: res.state };
+export function buyQuantHint(_labSlug: SimLabSlug): { ok: boolean; message: string } {
+  return { ok: true, message: '' };
 }
 
 export function exportCapstoneAppendix(
-  labSlug: SimLabSlug,
+  _labSlug: SimLabSlug,
   filename: string,
   markdownContent: string,
-): { ok: boolean; message: string; pointsState: VnePointsState } {
-  const meta = SIM_LAB_CATALOG.find((l) => l.slug === labSlug);
-  const res = spendVnePoints(
-    SIM_COSTS.CAPSTONE_EXPORT,
-    `Xuất Phụ lục Đồ án (${meta?.badgeVi || labSlug})`,
-  );
-  if (!res.ok) {
-    return { ok: false, message: res.message, pointsState: res.state };
-  }
+): { ok: boolean; message: string } {
   try {
     const blob = new Blob([markdownContent], { type: 'text/markdown;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -288,13 +238,9 @@ export function exportCapstoneAppendix(
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
   } catch {
-    // Ignore download fallback
+    return { ok: false, message: 'Trình duyệt chặn tải file. Hãy thử lại hoặc dùng trình duyệt khác.' };
   }
-  return {
-    ok: true,
-    message: `Đã xuất file ${filename} (-${SIM_COSTS.CAPSTONE_EXPORT} VNE Points).`,
-    pointsState: res.state,
-  };
+  return { ok: true, message: `Đã xuất file ${filename}.` };
 }
 
 export function completeSimCampaign(params: {
@@ -305,34 +251,20 @@ export function completeSimCampaign(params: {
   rewardVne: number;
   message: string;
   progress: SimProgressState;
-  pointsState: VnePointsState;
 } {
   const { labSlug, grade, score } = params;
   const today = getTodayKey();
   const progress = getSimProgress();
 
   const prevGrade = progress.bestGrades[labSlug];
-  if (!prevGrade || GRADE_RANK[grade] > GRADE_RANK[prevGrade]) {
+  const improved = !prevGrade || GRADE_RANK[grade] > GRADE_RANK[prevGrade];
+  if (improved) {
     progress.bestGrades[labSlug] = grade;
   }
   if ((progress.bestScores[labSlug] || 0) < score) {
     progress.bestScores[labSlug] = Math.round(score);
   }
   progress.completedCampaigns += 1;
-
-  const todayMap = progress.dailyProfitWins[today] || {};
-  const winsForLabToday = todayMap[labSlug] || 0;
-
-  let rewardVne = SIM_REWARDS[grade];
-  let antiFarmNote = '';
-
-  if ((grade === 'A' || grade === 'S') && winsForLabToday >= MAX_DAILY_PROFIT_WINS_PER_LAB) {
-    rewardVne = SIM_REWARDS.B; // Hoàn vốn 20 VNE
-    antiFarmNote = ' (Đã đạt giới hạn 2 lượt nhận thưởng lãi/ngày cho Lab này — hoàn lại 20 VNE vốn)';
-  } else if (grade === 'A' || grade === 'S') {
-    todayMap[labSlug] = winsForLabToday + 1;
-    progress.dailyProfitWins = { [today]: todayMap };
-  }
 
   const dailyChallenge = getDailyCmoChallenge();
   if (dailyChallenge.lab.slug === labSlug && grade === 'S' && progress.dailyChallengeCompletedDate !== today) {
@@ -351,23 +283,11 @@ export function completeSimCampaign(params: {
 
   saveSimProgress(progress);
 
-  if (rewardVne > 0) {
-    const res = awardSimulationPoints(
-      rewardVne,
-      `Hoàn thành Chiến dịch ${labSlug} (Hạng ${grade} • ${Math.round(score)}/100)${antiFarmNote}`,
-    );
-    return {
-      rewardVne,
-      message: res.message,
-      progress,
-      pointsState: res.state,
-    };
-  }
-
-  return {
-    rewardVne: 0,
-    message: `Chiến dịch kết thúc ở Hạng C (${Math.round(score)}/100). Hãy thử điều chỉnh chiến lược để đạt Hạng B trở lên và hoàn vốn VNE!`,
-    progress,
-    pointsState: getPointsState(),
-  };
+  const base = `Chiến dịch kết thúc: Hạng ${grade} (${Math.round(score)}/100)`;
+  const message = improved && prevGrade
+    ? `${base}, hạng tốt nhất mới của bạn ở lab này. Mở mục AI Báo cáo để viết báo cáo từ kết quả.`
+    : grade === 'C'
+      ? `${base}. Hãy điều chỉnh chiến lược để đạt hạng B trở lên, hoặc nhờ AI nhận xét chỗ chưa ổn.`
+      : `${base}. Mở mục AI Báo cáo để viết báo cáo từ kết quả.`;
+  return { rewardVne: 0, message, progress };
 }

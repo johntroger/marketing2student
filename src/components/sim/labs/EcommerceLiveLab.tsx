@@ -35,7 +35,8 @@ import {
   type SimGrade,
   type SimLabMeta,
 } from '../../../services/simEconomyService';
-import { SimBreadcrumbBar, SimVneActionBar } from '../SimShared';
+import { SimBreadcrumbBar, SimActionBar } from '../SimShared';
+import { SimAiPanel } from '../ai/SimAiPanel';
 import { PnlPanel, type SourceView } from '../ecom/PnlPanel';
 import { PricingStockPanel } from '../ecom/PricingStockPanel';
 import { LivePanel } from '../ecom/LivePanel';
@@ -185,7 +186,7 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     setTab('campaign');
     setNotice({
       ok: true,
-      msg: 'Đã mở mùa sale 4 đợt (-20 VNE). Shop bắt đầu với 4,7★, chưa có tồn kho và người theo dõi. Chỉnh phương án cho đợt 9.9 rồi bấm Chốt.',
+      msg: 'Đã mở mùa sale 4 đợt. Shop bắt đầu với 4,7★, chưa có tồn kho và người theo dõi. Chỉnh phương án cho đợt 9.9 rồi bấm Chốt.',
     });
   };
 
@@ -243,7 +244,7 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     setUsedOptimizer(true);
     setNotice({
       ok: true,
-      msg: `Đã đặt phương án tham chiếu trên ${PLATFORMS[plan.platform].titleVi} (-10 VNE): lợi nhuận đợt ${fmtM(before, 1)} → ${fmtM(opt.profitM, 1)}. Thử giải thích vì sao nó chọn mức giảm giá và livestream như vậy.`,
+      msg: `Đã đặt phương án tham chiếu trên ${PLATFORMS[plan.platform].titleVi}: lợi nhuận đợt ${fmtM(before, 1)} → ${fmtM(opt.profitM, 1)}. Thử giải thích vì sao nó chọn mức giảm giá và livestream như vậy.`,
     });
   };
 
@@ -272,7 +273,7 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     }
   };
 
-  const handleExport = () => {
+  const buildAppendixMd = (): string => {
     const o = outcome;
     const md = [
       `# PHỤ LỤC ĐỒ ÁN: P&L ĐỢT SALE SÀN TMĐT VÀ LIVESTREAM`,
@@ -334,7 +335,11 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       `## Ghi chú phương pháp`,
       `Phí sàn theo mốc công khai 2026 (Shopee Mall phí giao dịch 6%, TikTok Shop hoa hồng 14–19,8% + 6% + 3.000đ/đơn). Chuyển đổi phụ thuộc giá tương đối với đối thủ (độ co giãn), traffic theo đường cong bão hòa; một phần đơn từ quảng cáo, KOC, livestream là khách đằng nào cũng mua. Tồn kho theo bài toán newsvendor với cầu lognormal σ = 0,25. Tham số là giả định giảng dạy, không phải dữ liệu doanh nghiệp thật.`,
     ].join('\n');
-    const res = exportCapstoneAppendix(lab.slug, `phu-luc-tmdt-${categoryId}-${plan.platform}.md`, md);
+    return md;
+  };
+
+  const handleExport = () => {
+    const res = exportCapstoneAppendix(lab.slug, `phu-luc-tmdt-${categoryId}-${plan.platform}.md`, buildAppendixMd());
     setNotice({ ok: res.ok, msg: res.message });
   };
 
@@ -410,7 +415,7 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   return (
     <div className="space-y-6">
       <SimBreadcrumbBar lab={lab} mode={campaignActive ? 'campaign' : 'sandbox'} />
-      <SimVneActionBar
+      <SimActionBar
         campaignActive={campaignActive || computing}
         campaignFinished={report !== null}
         intelUnlocked={intelUnlocked}
@@ -698,6 +703,7 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
           )}
         </div>
       </div>
+      <SimAiPanel lab={lab} getSnapshot={buildAppendixMd} campaignDone={Boolean(report)} />
     </div>
   );
 };

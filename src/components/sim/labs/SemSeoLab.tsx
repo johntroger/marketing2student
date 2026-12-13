@@ -46,7 +46,8 @@ import {
   type SimGrade,
   type SimLabMeta,
 } from '../../../services/simEconomyService';
-import { SimBreadcrumbBar, SimVneActionBar } from '../SimShared';
+import { SimBreadcrumbBar, SimActionBar } from '../SimShared';
+import { SimAiPanel } from '../ai/SimAiPanel';
 import { AuctionPanel, type ReportView } from '../semseo/AuctionPanel';
 import { SeoPanel } from '../semseo/SeoPanel';
 import { SemCampaignPanel, type SemCampaignReport, type SemCampaignState } from '../semseo/CampaignPanel';
@@ -224,7 +225,7 @@ export const SemSeoLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     setTab('campaign');
     setNotice({
       ok: true,
-      msg: 'Đã khởi chạy chiến dịch 4 quý (-20 VNE). SEO bắt đầu từ độ uy tín ban đầu; mỗi quý chỉnh kế hoạch rồi bấm Chốt.',
+      msg: 'Đã khởi chạy chiến dịch 4 quý. SEO bắt đầu từ độ uy tín ban đầu; mỗi quý chỉnh kế hoạch rồi bấm Chốt.',
     });
   };
 
@@ -279,7 +280,7 @@ export const SemSeoLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     setUsedOptimizer(true);
     setNotice({
       ok: true,
-      msg: `Đã đặt giá thầu và kiểu đối sánh tối ưu theo lợi nhuận biên (-10 VNE): lợi nhuận tháng ${fmtM(before, 1)} → ${fmtM(after, 1)}. Thử giải thích vì sao có từ khóa bị tắt.`,
+      msg: `Đã đặt giá thầu và kiểu đối sánh tối ưu theo lợi nhuận biên: lợi nhuận tháng ${fmtM(before, 1)} → ${fmtM(after, 1)}. Thử giải thích vì sao có từ khóa bị tắt.`,
     });
   };
 
@@ -309,7 +310,7 @@ export const SemSeoLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     }
   };
 
-  const handleExport = () => {
+  const buildAppendixMd = (): string => {
     const breakEven = trajectory.find((p) => p.cumNetM >= 0)?.month;
     const md = [
       `# PHỤ LỤC ĐỒ ÁN: ĐẤU THẦU TỪ KHÓA (SEM) VÀ SEO/GEO`,
@@ -350,7 +351,11 @@ export const SemSeoLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       `## Ghi chú phương pháp`,
       `Đấu giá giá thứ hai tổng quát với nhiễu bối cảnh, Quality Score 3 thành phần, ngưỡng Ad Rank; CTR tự nhiên theo vị trí, AI Overviews giảm CTR khoảng 58% (Ahrefs 2025); tỷ lệ tăng thêm của quảng cáo theo vị trí tự nhiên (Google Research 2012). Tham số là giả định giảng dạy, không phải dữ liệu doanh nghiệp thật.`,
     ].join('\n');
-    const res = exportCapstoneAppendix(lab.slug, `phu-luc-sem-seo-${industryId}.md`, md);
+    return md;
+  };
+
+  const handleExport = () => {
+    const res = exportCapstoneAppendix(lab.slug, `phu-luc-sem-seo-${industryId}.md`, buildAppendixMd());
     setNotice({ ok: res.ok, msg: res.message });
   };
 
@@ -409,7 +414,7 @@ export const SemSeoLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   return (
     <div className="space-y-6">
       <SimBreadcrumbBar lab={lab} mode={campaignActive ? 'campaign' : 'sandbox'} />
-      <SimVneActionBar
+      <SimActionBar
         campaignActive={campaignActive || computing}
         campaignFinished={report !== null}
         intelUnlocked={intelUnlocked}
@@ -662,6 +667,7 @@ export const SemSeoLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
           {tab === 'theory' && <SemTheoryPanel missions={missions} ind={ind} intelUnlocked={intelUnlocked} />}
         </div>
       </div>
+      <SimAiPanel lab={lab} getSnapshot={buildAppendixMd} campaignDone={Boolean(report)} />
     </div>
   );
 };

@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
-  Award,
-  Coins,
+  Bot,
   Download,
   Eye,
   FlaskConical,
@@ -12,8 +11,7 @@ import {
   Swords,
   Trophy,
 } from 'lucide-react';
-import { getPointsState, POINTS_UPDATED_EVENT } from '../../services/vnePointsService';
-import { SIM_COSTS, type SimGrade, type SimLabMeta } from '../../services/simEconomyService';
+import { type SimGrade, type SimLabMeta } from '../../services/simEconomyService';
 import { useTranslation } from '../../i18n';
 
 export const SimBreadcrumbBar: React.FC<{
@@ -22,13 +20,6 @@ export const SimBreadcrumbBar: React.FC<{
   onModeChange?: (m: 'sandbox' | 'campaign') => void;
 }> = ({ lab, mode }) => {
   const { isEn } = useTranslation();
-  const [points, setPoints] = useState(() => getPointsState());
-
-  useEffect(() => {
-    const sync = () => setPoints(getPointsState());
-    window.addEventListener(POINTS_UPDATED_EVENT, sync);
-    return () => window.removeEventListener(POINTS_UPDATED_EVENT, sync);
-  }, []);
 
   return (
     <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-5 sm:p-6 space-y-4">
@@ -42,20 +33,23 @@ export const SimBreadcrumbBar: React.FC<{
         </Link>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
-            <Coins className="w-3.5 h-3.5 text-amber-500" />
-            <span>{points.totalPoints} VNE Points</span>
-          </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-ink-700 text-xs font-semibold">
-            <Award className="w-3.5 h-3.5 text-brand-600" />
-            <span>{points.tierTitle}</span>
-          </span>
+          <a
+            href="#ai-bao-cao"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById('ai-bao-cao')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-violet-50 border border-violet-200 text-violet-800 text-xs font-bold hover:border-violet-400"
+          >
+            <Bot className="w-3.5 h-3.5 text-violet-600" />
+            <span>{isEn ? 'AI report with your key' : 'AI Báo cáo bằng key của bạn'}</span>
+          </a>
           <Link
             to="/luyen-tap"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 hover:border-brand-500 text-xs font-bold text-ink-700"
           >
             <Swords className="w-3.5 h-3.5 text-brand-600" />
-            <span>{isEn ? 'Earn VNE' : 'Kiếm VNE'}</span>
+            <span>{isEn ? 'Practice' : 'Luyện tập'}</span>
           </Link>
         </div>
       </div>
@@ -77,10 +71,10 @@ export const SimBreadcrumbBar: React.FC<{
               {mode === 'campaign'
                 ? isEn
                   ? 'CMO Campaign Mode (Ranked)'
-                  : 'Chế độ Chiến dịch CMO (Tính Hạng & Thưởng VNE)'
+                  : 'Chế độ Chiến dịch CMO (Tính hạng)'
                 : isEn
                   ? 'Sandbox Mode (Free)'
-                  : 'Chế độ Sandbox Tự do (0 VNE)'}
+                  : 'Chế độ Sandbox Tự do'}
             </span>
           </div>
           <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-ink-900">
@@ -95,7 +89,7 @@ export const SimBreadcrumbBar: React.FC<{
   );
 };
 
-export const SimVneActionBar: React.FC<{
+export const SimActionBar: React.FC<{
   campaignActive: boolean;
   campaignFinished: boolean;
   intelUnlocked: boolean;
@@ -104,7 +98,7 @@ export const SimVneActionBar: React.FC<{
   onBuyQuantHint?: () => void;
   onExportCapstone: () => void;
   notice?: { ok: boolean; msg: string } | null;
-  gradeResult?: { grade: SimGrade; score: number; rewardVne: number } | null;
+  gradeResult?: { grade: SimGrade; score: number; rewardVne?: number } | null;
 }> = ({
   campaignActive,
   campaignFinished,
@@ -130,8 +124,8 @@ export const SimVneActionBar: React.FC<{
               <Play className="w-3.5 h-3.5" />
               <span>
                 {isEn
-                  ? `Start CMO Campaign (-${SIM_COSTS.CAMPAIGN_ENTRY} VNE)`
-                  : `Khởi chạy Chiến dịch CMO (-${SIM_COSTS.CAMPAIGN_ENTRY} VNE)`}
+                  ? 'Start CMO Campaign'
+                  : 'Khởi chạy Chiến dịch CMO'}
               </span>
             </button>
           )}
@@ -153,8 +147,8 @@ export const SimVneActionBar: React.FC<{
                   ? 'Market Intel Unlocked'
                   : 'Đã mở Báo cáo Thị trường'
                 : isEn
-                  ? `Market Research (-${SIM_COSTS.MARKET_RESEARCH} VNE)`
-                  : `Mua Nghiên cứu Thị trường (-${SIM_COSTS.MARKET_RESEARCH} VNE)`}
+                  ? 'Open Market Research'
+                  : 'Mở Nghiên cứu Thị trường'}
             </span>
           </button>
 
@@ -167,8 +161,8 @@ export const SimVneActionBar: React.FC<{
               <Sparkles className="w-3.5 h-3.5 text-brand-600" />
               <span>
                 {isEn
-                  ? `Quant Optimizer (-${SIM_COSTS.QUANT_HINT} VNE)`
-                  : `Tối ưu Tham chiếu (-${SIM_COSTS.QUANT_HINT} VNE)`}
+                  ? 'Quant Optimizer'
+                  : 'Tối ưu Tham chiếu'}
               </span>
             </button>
           )}
@@ -181,8 +175,8 @@ export const SimVneActionBar: React.FC<{
             <Download className="w-3.5 h-3.5 text-amber-300" />
             <span>
               {isEn
-                ? `Export Capstone Appendix (-${SIM_COSTS.CAPSTONE_EXPORT} VNE)`
-                : `Xuất Phụ lục Đồ án (-${SIM_COSTS.CAPSTONE_EXPORT} VNE)`}
+                ? 'Export Capstone Appendix'
+                : 'Xuất Phụ lục Đồ án'}
             </span>
           </button>
         </div>
@@ -191,8 +185,7 @@ export const SimVneActionBar: React.FC<{
           <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs font-extrabold text-amber-900">
             <Trophy className="w-4 h-4 text-amber-600" />
             <span>
-              Hạng {gradeResult.grade} ({gradeResult.score}/100) •{' '}
-              {gradeResult.rewardVne > 0 ? `+${gradeResult.rewardVne} VNE` : '0 VNE'}
+              {isEn ? 'Grade' : 'Hạng'} {gradeResult.grade} ({gradeResult.score}/100)
             </span>
           </div>
         )}

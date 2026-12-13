@@ -10,7 +10,6 @@ import {
   type MonthDecision,
   type OraclePlan,
 } from '../../../services/budgetMmm/campaign';
-import { SIM_COSTS } from '../../../services/simEconomyService';
 import { XYChart } from './charts';
 import { fmtM } from './format';
 
@@ -112,7 +111,7 @@ export const CampaignPanel: React.FC<{
           className="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5"
         >
           <Play className="w-3.5 h-3.5" />
-          Bắt đầu chiến dịch (-{SIM_COSTS.CAMPAIGN_ENTRY} VNE)
+          Bắt đầu chiến dịch
         </button>
       </section>
     );
@@ -311,7 +310,7 @@ const ReportView: React.FC<{ industry: IndustryModel; report: CampaignReport }> 
         <div className="space-y-1">
           <div className="text-sm font-extrabold text-ink-900 flex items-center gap-2">
             <Trophy className="w-4 h-4 text-amber-500" />
-            Điểm {report.score}/100 {report.rewardVne > 0 ? `• +${report.rewardVne} VNE` : ''}
+            Điểm {report.score}/100
           </div>
           <p className="text-xs text-ink-600 max-w-2xl">
             Bạn thu được {report.score}% giá trị marketing có thể đạt (lợi nhuận kỳ vọng {fmtM(report.student.expectedContributionM)} so với
