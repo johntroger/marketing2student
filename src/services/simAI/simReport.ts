@@ -119,6 +119,7 @@ Rules:
 - Name the framework behind each judgement.
 - Read the "Quá trình làm bài" (work process) section: if the Quant Optimizer set the plan or Market Research revealed hidden information, do not credit the student for that part; say so plainly and judge only the student's own decisions.
 - Remind the reader once that results come from a teaching simulation with assumed parameters.
+- The simulation data is written in Vietnamese: translate its labels into English (Tr = million VND, tỷ = billion VND) and keep every number unchanged.
 - Answer in English, in Markdown (headings, bullets, tables), concise and specific.`
     : `Bạn là giảng viên Marketing kỳ cựu, từng là CMO, đang hỗ trợ sinh viên đại học trên Marketing2Student. Sinh viên vừa chạy phòng lab mô phỏng giảng dạy "${lab.titleVi}" (khung lý thuyết: ${frameworks}).
 Quy tắc:

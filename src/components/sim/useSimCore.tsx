@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { History, RotateCcw } from 'lucide-react';
+import { useTranslation } from '../../i18n';
 import {
   applyCampaignRules,
   completeSimCampaign,
@@ -29,6 +30,7 @@ export function useSimCore<TCampaign, TReport>(labSlug: SimLabSlug) {
   const [ruleNote, setRuleNote] = useState('');
   const [usedOptimizer, setUsedOptimizer] = useState(false);
   const [notice, setNotice] = useState<SimNotice | null>(null);
+  const { isEn } = useTranslation();
 
   /** Gọi khi bắt đầu chiến dịch: ghi lại những gì sinh viên đã dùng ở Sandbox. */
   const beginCampaign = () => {
@@ -52,7 +54,17 @@ export function useSimCore<TCampaign, TReport>(labSlug: SimLabSlug) {
   ): RuledGrade & { rewardVne: number } => {
     const ruled = applyCampaignRules(gradeFn, studentM, oracleM, baseM, campaignFlags ?? { optimizer: usedOptimizer, research: intelUnlocked });
     const reward = completeSimCampaign({ labSlug, grade: ruled.grade as SimGrade, score: ruled.score });
-    setNotice({ ok: true, msg: [reward.message, ruled.note].filter(Boolean).join(' ') });
+    // ruleNote (tiếng Việt) đi vào phụ lục; thông báo trên màn hình theo ngôn ngữ đang chọn.
+    const msg = isEn
+      ? [
+          `Campaign finished: Grade ${ruled.grade} (${Math.round(ruled.score)}/100). Open the AI Report section to write it up.`,
+          ruled.researchCostM > 0 ? `Market Research cost deducted: ${Math.round(ruled.researchCostM).toLocaleString('en-US')}M VND.` : '',
+          ruled.capped ? `Quant Optimizer was used, so the grade is capped at B (raw score ${ruled.rawScore}/100).` : '',
+        ]
+          .filter(Boolean)
+          .join(' ')
+      : [reward.message, ruled.note].filter(Boolean).join(' ');
+    setNotice({ ok: true, msg });
     setRuleNote(ruled.note);
     return { ...ruled, rewardVne: reward.rewardVne };
   };
@@ -192,34 +204,42 @@ export function useSimAutosave<T>(params: {
     setPending(null);
   };
 
-  const banner = pending ? <SimResumeBanner saved={pending} onResume={resume} onDiscard={discard} /> : null;
+  const { isEn } = useTranslation();
+  const banner = pending ? <SimResumeBanner saved={pending} isEn={isEn} onResume={resume} onDiscard={discard} /> : null;
   return { banner };
 }
 
-const SimResumeBanner: React.FC<{ saved: SavedWork<unknown>; onResume: () => void; onDiscard: () => void }> = ({
+const SimResumeBanner: React.FC<{ saved: SavedWork<unknown>; isEn: boolean; onResume: () => void; onDiscard: () => void }> = ({
   saved,
+  isEn,
   onResume,
   onDiscard,
 }) => {
-  const when = new Date(saved.savedAt).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+  const when = new Date(saved.savedAt).toLocaleString(isEn ? 'en-GB' : 'vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
   return (
     <div className="bg-sky-50 border border-sky-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
       <div className="flex items-start gap-2 text-xs text-sky-900">
         <History className="w-4 h-4 mt-0.5 text-sky-600 shrink-0" />
-        <span>
-          Bạn có bài đang làm dở, lưu lúc <b>{when}</b>: {saved.label}. Tiếp tục từ chỗ đó?
-        </span>
+        {isEn ? (
+          <span>
+            You have unfinished work in this lab, saved at <b>{when}</b>. Continue where you left off?
+          </span>
+        ) : (
+          <span>
+            Bạn có bài đang làm dở, lưu lúc <b>{when}</b>: {saved.label}. Tiếp tục từ chỗ đó?
+          </span>
+        )}
       </div>
       <div className="flex gap-2">
         <button type="button" onClick={onResume} className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">
-          Tiếp tục bài đang làm
+          {isEn ? 'Continue my work' : 'Tiếp tục bài đang làm'}
         </button>
         <button
           type="button"
           onClick={onDiscard}
           className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-ink-700 inline-flex items-center gap-1"
         >
-          <RotateCcw className="w-3.5 h-3.5" /> Bắt đầu mới
+          <RotateCcw className="w-3.5 h-3.5" /> {isEn ? 'Start over' : 'Bắt đầu mới'}
         </button>
       </div>
     </div>
