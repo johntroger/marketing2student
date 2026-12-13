@@ -84,6 +84,40 @@ function validateHtml(html, label, errors) {
   }
 }
 
+function registrationLinks(html, lang, errors) {
+  const title = lang === 'vi' ? 'Sự kiện Marketing sắp diễn ra' : 'Upcoming marketing events';
+  const empty = lang === 'vi'
+    ? 'Chưa có sự kiện nào được xác minh là đang mở đăng ký.'
+    : 'No upcoming events with open registration could be verified.';
+  const sections = html.split(/<h2\b[^>]*>/i).slice(1)
+    .filter(s => s.split(/<\/h2>/i)[0].trim() === title);
+  if (sections.length !== 1) {
+    errors.push(`body.${lang} cần đúng một mục ${title}`);
+    return [];
+  }
+  const body = sections[0].split(/<\/h2>/i)[1]?.trim() || '';
+  if (body === `<p>${empty}</p>`) return [];
+  const events = body.split(/<h3\b[^>]*>/i).slice(1);
+  if (!events.length) errors.push(`body.${lang} thiếu sự kiện hoặc thông báo trống`);
+  const links = [];
+  for (const event of events) {
+    const anchors = [...event.matchAll(/<a\b[^>]*>.*?<\/a>/gis)];
+    const anchor = anchors[0]?.[0] || '';
+    const href = anchor.match(/^<a\b[^>]*?\shref=["']([^"']+)["']/i)?.[1].replaceAll('&amp;', '&');
+    const url = href && URL.canParse(href) ? new URL(href) : null;
+    const label = anchor.replace(/<[^>]+>/g, '').trim();
+    if (anchors.length !== 1 || !url || url.protocol !== 'https:' || url.username || url.password ||
+        (url.pathname === '/' && !url.search) || !label.startsWith(lang === 'vi' ? 'Đăng ký ' : 'Register ') ||
+        !event.split(/<\/h3>/i)[0].trim() || !/<\/h3>/i.test(event)) {
+      errors.push(`body.${lang} cần tên sự kiện và một liên kết đăng ký HTTPS trực tiếp cho mỗi sự kiện`);
+    } else {
+      links.push(url.href);
+    }
+  }
+  if (new Set(links).size !== links.length) errors.push(`body.${lang} trùng liên kết đăng ký`);
+  return links;
+}
+
 function validateEditorial(meta, bodies, errors) {
   const nm = meta.news_meta;
   if (nm?.cadence === 'daily') {
@@ -93,6 +127,14 @@ function validateEditorial(meta, bodies, errors) {
         nm.period_range?.to !== day || !Number.isFinite(published.getTime()) ||
         published.toLocaleDateString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' }) !== day) {
       errors.push('Slug, ngày đăng tại Việt Nam và khoảng thời gian phải khớp kỳ ngày');
+    }
+    // Earlier editions predate the event section and remain reproducible.
+    if (day >= '2026-12-13') {
+      const vi = registrationLinks(bodies.vi || '', 'vi', errors);
+      const en = registrationLinks(bodies.en || '', 'en', errors);
+      if (vi.length !== en.length || vi.some((link, i) => link !== en[i])) {
+        errors.push('Liên kết đăng ký VI và EN phải khớp từng sự kiện');
+      }
     }
   }
   for (const lang of REQUIRED_LANGS) {

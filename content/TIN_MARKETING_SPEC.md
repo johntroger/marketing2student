@@ -34,6 +34,15 @@ Codex chạy trên thiết bị đã đặt lịch theo giờ Việt Nam. Lượ
 - Dùng `--slug=<slug>` khi kiểm tra riêng. Trước khi đăng, kiểm tra toàn bộ gói ready rồi chạy `node scripts/publish-marketing-news.mjs --apply` không lọc slug. Đối chiếu danh mục cũ và mới. Chỉ chuyển bài sang archived khi chủ động lưu trữ. Chạy kiểm thử bằng `npm test -- scripts/publish-marketing-news.test.mjs`.
 - Chỉ xác nhận hoàn tất sau khi kiểm tra GitHub Actions, bản dựng thực tế, trang bài, nội dung JSON VI/EN, biểu đồ, ảnh nếu có và sitemap. Lưu tiến độ và biên nhận tại `.cache/marketing-news/<slug>.json` trên máy chạy lịch. Nếu thiếu biên nhận, đối chiếu bài công khai và lần triển khai trước khi viết hoặc đẩy lại.
 
+### Sự kiện Marketing sắp diễn ra
+
+Từ số ngày 13/12/2026, sau phần Quốc tế thêm h2 **Sự kiện Marketing sắp diễn ra** và **Upcoming marketing events**. Dùng mẫu trong hai tệp body của gói mẫu. Mục này bổ sung cho tin thời sự, không thay thế tin Việt Nam hay quốc tế.
+
+- Tìm hội nghị, hội thảo, workshop, seminar, webinar và tọa đàm liên quan trực tiếp đến Marketing. Chỉ chọn sự kiện diễn ra tại Việt Nam hoặc webinar do đơn vị tại Việt Nam tổ chức cho thị trường Việt Nam. Ưu tiên 2–4 sự kiện trong 30 ngày tới. Xét ngày diễn ra thay vì giới hạn ngày đăng thông báo trong 24 giờ. Ưu tiên tin mới hoặc sắp đóng đăng ký. Sắp theo hạn đăng ký hoặc ngày diễn ra.
+- Đối chiếu trang của ban tổ chức với trang đăng ký tại thời điểm chốt. Loại sự kiện đã bắt đầu, hết hạn, hết chỗ, bị hủy, chỉ nhận danh sách chờ hoặc chưa xác minh được. Không điền biểu mẫu. Không dùng URL cá nhân, đường dẫn rút gọn hay trang chủ. Nếu đăng ký phải đăng nhập hoặc có điều kiện, ghi rõ.
+- Mỗi sự kiện có một h3, tên đơn vị tổ chức, chủ đề, đối tượng phù hợp, ngày giờ Việt Nam (UTC+7, chú ý đổi ngày và giờ mùa hè), địa điểm hoặc nền tảng, phí và hạn đăng ký nếu công bố. Không suy đoán miễn phí. Dùng đúng một thẻ a có href HTTPS trực tiếp do ban tổ chức cung cấp, ghi Đăng ký hoặc Register kèm tên sự kiện. Hai bản cùng thứ tự và URL. Kiểm tra liên kết trong dữ liệu công khai sau triển khai.
+- Khi chưa có sự kiện đủ căn cứ, chỉ đặt một đoạn dưới h2 tương ứng. Bản Việt dùng “Chưa có sự kiện nào được xác minh là đang mở đăng ký.” Bản Anh dùng “No upcoming events with open registration could be verified.” Vẫn đăng phần tin chính.
+
 ## 1. Cấu trúc Thư mục Gói Bản tin
 
 Mỗi bản tin là một thư mục độc lập trong `content/news-incoming/<slug>/`:

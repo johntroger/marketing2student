@@ -48,6 +48,28 @@ test('full publication is repeatable and partial runs cannot erase the archive',
   expect(read()).toEqual(before);
 });
 
+test('daily event links must match and an explicit no-events notice is allowed', ctx => {
+  const { add, run } = sandbox(ctx);
+  const date = '2026-12-14';
+  add(date, (_, dir) => {
+    const file = path.join(dir, 'body.en.html');
+    const html = fs.readFileSync(file, 'utf8');
+    fs.writeFileSync(file, html.replace(/href="[^"]+"(?=>Register )/, 'href="https://example.org/other"'));
+  });
+  expect(run('--check').stderr).toContain('Liên kết đăng ký VI và EN');
+  add(date, (_, dir) => {
+    for (const lang of ['vi', 'en']) {
+      const file = path.join(dir, 'body.' + lang + '.html');
+      const html = fs.readFileSync(file, 'utf8');
+      const empty = lang === 'vi'
+        ? 'Chưa có sự kiện nào được xác minh là đang mở đăng ký.'
+        : 'No upcoming events with open registration could be verified.';
+      fs.writeFileSync(file, html.slice(0, html.lastIndexOf('</h2>') + 5) + '<p>' + empty + '</p>');
+    }
+  });
+  expect(run('--check').status).toBe(0);
+});
+
 test('rejects incomplete bilingual editions before publishing', ctx => {
   const { add, run } = sandbox(ctx);
   add('2026-12-13', (m, dir) => {

@@ -3,7 +3,7 @@
   "status": "ready",
   "slug": "tin-marketing-ngay-2026-12-13",
   "published_at": "2026-12-13T09:00:00+07:00",
-  "reading_minutes": 4,
+  "reading_minutes": 6,
   "author_name": "Ban Biên tập Marketing2Student",
   "news_meta": {
     "cadence": "daily",
@@ -147,8 +147,8 @@
     "en": "Marketing news, Dec 13: Online Friday continues in Vietnam as YouTube rolls out ad checkout in the US"
   },
   "excerpt": {
-    "vi": "Online Friday còn bốn ngày mua sắm trực tuyến tại Việt Nam. Tại Mỹ, người xem YouTube có thể mua hàng từ quảng cáo. WPP Media nâng dự báo tăng trưởng quảng cáo toàn cầu.",
-    "en": "Vietnam has four days of Online Friday shopping left. YouTube brings checkout to US ads and WPP Media raises its global ad growth forecasts."
+    "vi": "Online Friday tiếp tục đến 16/12. YouTube triển khai thanh toán qua quảng cáo tại Mỹ. Ba sự kiện Marketing tại Việt Nam diễn ra vào ngày 15, 17 và 19/12.",
+    "en": "Online Friday runs through December 16. YouTube rolls out ad checkout in the US. Registration is open for three marketing events in Vietnam on December 15, 17 and 19."
   },
   "tldr": {
     "vi": "Online Friday kéo dài đến 16/12. Google triển khai thanh toán qua quảng cáo YouTube trên điện thoại và tivi tại Mỹ. WPP Media dự báo doanh thu quảng cáo toàn cầu tăng 11% năm 2026 và 8,5% năm 2027, không tính quảng cáo chính trị tại Mỹ.",
@@ -160,8 +160,8 @@
       "en": "Marketing news, Dec 13, 2026 | Online Friday and YouTube ads"
     },
     "description": {
-      "vi": "Online Friday còn bốn ngày mua sắm trực tuyến tại Việt Nam. Tại Mỹ, người xem YouTube có thể mua hàng từ quảng cáo. WPP Media nâng dự báo tăng trưởng quảng cáo toàn cầu.",
-      "en": "Vietnam has four days of Online Friday shopping left. YouTube brings checkout to US ads and WPP Media raises its global ad growth forecasts."
+      "vi": "Online Friday tiếp tục đến 16/12. YouTube triển khai thanh toán qua quảng cáo tại Mỹ. Ba sự kiện Marketing tại Việt Nam diễn ra vào ngày 15, 17 và 19/12.",
+      "en": "Online Friday runs through December 16. YouTube rolls out ad checkout in the US. Registration is open for three marketing events in Vietnam on December 15, 17 and 19."
     }
   },
   "faq": {
@@ -223,6 +223,24 @@
         "url": "https://www.axios.com/newsletters/axios-media-trends-9b49e400-f345-11f1-a7a7-c580f5ee8247",
         "title": "Phạm vi dự báo của WPP Media, mục 4",
         "accessed_at": "2026-12-13"
+      },
+      {
+        "publisher": "INTAGE Vietnam",
+        "url": "https://intage.com.vn/vi/webinar-tet-2027-cau-chuyen-chua-ke-ve-gio-hang-tet/",
+        "title": "Câu chuyện chưa kể về giỏ hàng Tết",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "publisher": "VDCA",
+        "url": "https://svdca.org.vn/vdca-conference-2026/",
+        "title": "Hội nghị truyền thông số VDCA 2026",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "publisher": "Athena Consulting",
+        "url": "https://athenaconsulting.vn/marketrallydemo/",
+        "title": "Chương trình và phí tham dự CELEMI Market Rally",
+        "accessed_at": "2026-12-13"
       }
     ],
     "en": [
@@ -260,6 +278,24 @@
         "publisher": "Axios",
         "url": "https://www.axios.com/newsletters/axios-media-trends-9b49e400-f345-11f1-a7a7-c580f5ee8247",
         "title": "Axios Media Trends, section 4: Ad growth slowdown hits TV",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "publisher": "INTAGE Vietnam",
+        "url": "https://intage.com.vn/vi/webinar-tet-2027-cau-chuyen-chua-ke-ve-gio-hang-tet/",
+        "title": "The Untold Story of the Tet Basket",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "publisher": "VDCA",
+        "url": "https://svdca.org.vn/vdca-conference-2026/",
+        "title": "VDCA Conference 2026",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "publisher": "Athena Consulting",
+        "url": "https://athenaconsulting.vn/marketrallydemo/",
+        "title": "CELEMI Market Rally programme and fees",
         "accessed_at": "2026-12-13"
       }
     ]
