@@ -732,7 +732,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                 }`}
               >
                 <BookOpen className="w-3.5 h-3.5 text-amber-600" />
-                <span>{isEn ? `BOOKS (${staticBooks.length}+)` : `SÁCH MARKETING (${staticBooks.length}+)`}</span>
+                <span>{isEn ? 'BOOKS' : 'SÁCH MARKETING'}</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openNavDropdown === 'books' ? 'rotate-180' : ''}`} />
               </button>
 
@@ -866,7 +866,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                 }`}
               >
                 <Briefcase className="w-3.5 h-3.5 text-rose-600" />
-                <span>{isEn ? `CASE STUDY (${caseStudies.length})` : `CASE STUDY (${caseStudies.length})`}</span>
+                <span>CASE STUDY</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openNavDropdown === 'caseStudies' ? 'rotate-180' : ''}`} />
               </button>
 
@@ -1154,7 +1154,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             onClick={() => setMobileMenuOpen(false)}
             className={`block py-1.5 font-extrabold ${isToolsActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-brand-600'}`}
           >
-            {isEn ? `Marketing Tools Hub (${marketingTools.length}+)` : `Sàn Công Cụ Marketing (${marketingTools.length}+)`}
+            {isEn ? 'Marketing Tools Hub' : 'Sàn Công Cụ Marketing'}
           </Link>
           <Link
             to="/ai-tools"
@@ -1162,7 +1162,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             className={`flex items-center gap-1.5 py-1.5 font-extrabold ${isAiToolsActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
           >
             <Bot className="w-4 h-4 text-brand-600" />
-            <span>{isEn ? `AI Tools Hub (${aiTools.length}+)` : `Sàn AI Tools (${aiTools.length}+)`}</span>
+            <span>{isEn ? 'AI Tools Hub' : 'Sàn AI Tools'}</span>
           </Link>
           <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-1.5">
             <Link
@@ -1171,7 +1171,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               className="flex items-center gap-1.5 font-extrabold text-ink-900"
             >
               <BookOpen className="w-4 h-4 text-brand-600" />
-              <span>{isEn ? `Marketing Book Library (${staticBooks.length}+)` : `Thư viện Sách Marketing (${staticBooks.length}+)`}</span>
+              <span>{isEn ? 'Marketing Book Library' : 'Thư viện Sách Marketing'}</span>
             </Link>
             <div className="pl-5 space-y-1 text-xs">
               <Link
@@ -1206,14 +1206,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             className={`flex items-center gap-1.5 py-1.5 font-extrabold ${isCaseStudyActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
           >
             <Briefcase className="w-4 h-4 text-rose-600" />
-            <span>{isEn ? `Case Studies (${caseStudies.length})` : `Case Study Kinh điển (${caseStudies.length})`}</span>
+            <span>{isEn ? 'Case Studies' : 'Case Study Kinh điển'}</span>
           </Link>
           <Link
             to="/blog"
             onClick={() => setMobileMenuOpen(false)}
             className={`block py-1.5 font-bold ${isBlogActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
           >
-            {isEn ? `Articles Library (${publishedArticles.length})` : `Thư viện Bài viết (${publishedArticles.length})`}
+            {isEn ? 'Articles Library' : 'Thư viện Bài viết'}
           </Link>
           <div className="pl-2 space-y-1 border-l-2 border-slate-100">
             {localizedCategories.map((cat) => (
