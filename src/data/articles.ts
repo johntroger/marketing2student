@@ -1,4 +1,13 @@
 import { Article } from '../types';
+import { digitalStrategyGoalsArticle } from './blog/digitalStrategyGoals';
+import { digitalStrategyStpArticle } from './blog/digitalStrategyStp';
+import { digitalStrategyRaceArticle } from './blog/digitalStrategyRace';
+import { digitalStrategyMixArticle } from './blog/digitalStrategyMix';
+import { digitalStrategyGtmArticle } from './blog/digitalStrategyGtm';
+import { digitalStrategyPmfArticle } from './blog/digitalStrategyPmf';
+import { digitalStrategyValueArticle } from './blog/digitalStrategyValue';
+import { digitalStrategyOfferArticle } from './blog/digitalStrategyOffer';
+import { digitalStrategyLifecycleArticle } from './blog/digitalStrategyLifecycle';
 import { aiTaskDelegationArticle } from './blog/aiTaskDelegation';
 import { aiCreativeDiversityArticle } from './blog/aiCreativeDiversity';
 import { aiSyntheticPretestArticle } from './blog/aiSyntheticPretest';
@@ -14,6 +23,15 @@ import { customerInterviewInsightArticle } from './blog/customerInterviewInsight
 import { discountProfitArticle } from './blog/discountProfit';
 
 export const articles: Article[] = [
+  digitalStrategyGoalsArticle,
+  digitalStrategyStpArticle,
+  digitalStrategyRaceArticle,
+  digitalStrategyMixArticle,
+  digitalStrategyGtmArticle,
+  digitalStrategyPmfArticle,
+  digitalStrategyValueArticle,
+  digitalStrategyOfferArticle,
+  digitalStrategyLifecycleArticle,
   loyaltyGoalProgressArticle,
   choiceOverloadArticle,
   onlineReviewResponsesArticle,

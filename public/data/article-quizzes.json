@@ -1,7 +1,268 @@
 {
-  "generatedAt": "2026-12-01T12:19:25.309Z",
-  "count": 132,
+  "generatedAt": "2026-12-13T03:13:24.000Z",
+  "count": 141,
   "items": [
+    {
+      "slug": "chien-luoc-digital-marketing-tu-muc-tieu-den-do-luong",
+      "categorySlug": "chien-luoc-marketing",
+      "title": "Chiến lược Digital Marketing từ mục tiêu đến đo lường",
+      "quiz": {
+        "vi": {
+          "prompt": "Khi 1.000 phiên cần tạo 50 vé, tỷ lệ mua giả định là bao nhiêu?",
+          "options": [
+            "2%",
+            "5%",
+            "10%",
+            "20%"
+          ],
+          "correctIndex": 1,
+          "explanation": "50 vé chia cho 1.000 phiên bằng 5%."
+        },
+        "en": {
+          "prompt": "If 1,000 sessions need to generate 50 tickets, what purchase rate is assumed?",
+          "options": [
+            "2%",
+            "5%",
+            "10%",
+            "20%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Divide 50 tickets by 1,000 sessions to get 5%."
+        }
+      }
+    },
+    {
+      "slug": "stp-marketing-chon-phan-khuc-va-dinh-vi",
+      "categorySlug": "chien-luoc-marketing",
+      "title": "Cách dùng STP để chọn phân khúc và định vị sản phẩm",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong STP, tuyên bố định vị được viết dựa trên điều gì?",
+          "options": [
+            "Số lượt hiển thị của đối thủ",
+            "Màu nhận diện của đội",
+            "Nhóm mục tiêu, lựa chọn thay thế và lợi ích có bằng chứng",
+            "Kênh có CPM thấp nhất"
+          ],
+          "correctIndex": 2,
+          "explanation": "Định vị đặt sản phẩm trong tương quan với lựa chọn của nhóm mục tiêu, trên cơ sở lợi ích đội có thể chứng minh."
+        },
+        "en": {
+          "prompt": "What should an STP positioning statement be based on?",
+          "options": [
+            "Competitors’ impressions",
+            "The team's brand colours",
+            "The target group, alternatives and a supported benefit",
+            "The channel with the lowest CPM"
+          ],
+          "correctIndex": 2,
+          "explanation": "Positioning sets the product against the target group’s alternatives around a benefit the team can substantiate."
+        }
+      }
+    },
+    {
+      "slug": "lap-ke-hoach-digital-marketing-30-ngay-race",
+      "categorySlug": "chien-luoc-marketing",
+      "title": "Lập kế hoạch Digital Marketing 30 ngày bằng RACE",
+      "quiz": {
+        "vi": {
+          "prompt": "Chỉ số nào thuộc Engage trong tình huống này?",
+          "options": [
+            "Số phiên trang đích theo nguồn",
+            "Số phiên xem bài mẫu",
+            "Số vé thanh toán thành công",
+            "Tỷ lệ người tham dự nộp bài sau workshop"
+          ],
+          "correctIndex": 3,
+          "explanation": "Engage theo dõi mức gắn kết sau chuyển đổi, ở đây là hành vi thực hành sau khi tham dự."
+        },
+        "en": {
+          "prompt": "Which metric measures Engage in this example?",
+          "options": [
+            "Landing-page sessions by source",
+            "Sessions that view the sample",
+            "Successfully paid tickets",
+            "Attendees who submit the follow-up exercise as a share of attendees"
+          ],
+          "correctIndex": 3,
+          "explanation": "Engage tracks post-conversion participation, here through practice after attending."
+        }
+      }
+    },
+    {
+      "slug": "marketing-mix-4p-7p-workshop-dich-vu",
+      "categorySlug": "chien-luoc-marketing",
+      "title": "Áp dụng Marketing Mix 4P và 7P cho workshop trả phí",
+      "quiz": {
+        "vi": {
+          "prompt": "Bài mẫu cho sinh viên xem trước khi mua thuộc yếu tố nào khi nó giúp họ đánh giá lời hứa dịch vụ?",
+          "options": [
+            "Physical Evidence",
+            "Price",
+            "People",
+            "Place"
+          ],
+          "correctIndex": 0,
+          "explanation": "Bài mẫu là bằng chứng hữu hình mà người mua có thể kiểm tra trước khi trải nghiệm dịch vụ."
+        },
+        "en": {
+          "prompt": "Which element does a sample assignment represent when it helps buyers judge the service promise?",
+          "options": [
+            "Physical Evidence",
+            "Price",
+            "People",
+            "Place"
+          ],
+          "correctIndex": 0,
+          "explanation": "A sample gives buyers tangible evidence they can inspect before experiencing the service."
+        }
+      }
+    },
+    {
+      "slug": "go-to-market-lap-ke-hoach-ra-mat",
+      "categorySlug": "chien-luoc-marketing",
+      "title": "Lập kế hoạch Go-to-Market cho lần ra mắt đầu tiên",
+      "quiz": {
+        "vi": {
+          "prompt": "Nhóm bán 14 vé, 11 người có mặt và 5 người hoàn thành. Ngưỡng hoàn thành là 7. Bước hợp lý tiếp theo là gì?",
+          "options": [
+            "Mở rộng vì bán được trên 12 vé",
+            "Kiểm tra nguyên nhân khó hoàn thành và sửa buổi thử",
+            "Tăng giá vé ngay",
+            "Đổi kênh vì có 3 người vắng"
+          ],
+          "correctIndex": 1,
+          "explanation": "Tín hiệu hoàn thành hụt ngưỡng. Đội cần hiểu và xử lý trở ngại khi học trước khi mở rộng."
+        },
+        "en": {
+          "prompt": "The pilot sold 14 tickets, 11 attended and five completed the exercise. The completion target was seven. What should the team do next?",
+          "options": [
+            "Expand because more than 12 tickets sold",
+            "Investigate completion problems and revise the pilot",
+            "Raise the price immediately",
+            "Switch channels because three buyers missed the pilot"
+          ],
+          "correctIndex": 1,
+          "explanation": "Completion missed the agreed target. Investigate and address learning barriers before expanding."
+        }
+      }
+    },
+    {
+      "slug": "product-market-fit-bang-chung-hanh-vi",
+      "categorySlug": "san-pham-gia-phan-phoi",
+      "title": "Nhận biết Product–Market Fit qua hành vi khách hàng",
+      "quiz": {
+        "vi": {
+          "prompt": "Với workshop một lần, tín hiệu nào cho thấy người học đem kỹ năng sang công việc thật?",
+          "options": [
+            "Bài đăng có nhiều lượt thích",
+            "Trang đích có nhiều phiên",
+            "Người học gửi ví dụ áp dụng trên dữ liệu của họ sau buổi",
+            "Email xác nhận được gửi thành công"
+          ],
+          "correctIndex": 2,
+          "explanation": "Ví dụ áp dụng cho thấy hành vi sau buổi, bổ sung bằng chứng cho dữ liệu mua và hoàn thành."
+        },
+        "en": {
+          "prompt": "For a one-off workshop, what signal shows participants transferred a skill to their own work?",
+          "options": [
+            "The post received many likes",
+            "The landing page had many sessions",
+            "Participants submitted examples using their own data afterwards",
+            "The confirmation email was delivered"
+          ],
+          "correctIndex": 2,
+          "explanation": "A submitted application example records post-workshop behaviour and complements purchase and completion data."
+        }
+      }
+    },
+    {
+      "slug": "value-proposition-va-usp-tu-bang-chung-khach-hang",
+      "categorySlug": "san-pham-gia-phan-phoi",
+      "title": "Viết Value Proposition và USP từ bằng chứng khách hàng",
+      "quiz": {
+        "vi": {
+          "prompt": "Căn cứ nào giúp nhận định một USP thực sự khác biệt?",
+          "options": [
+            "Câu viết ngắn hơn của đối thủ",
+            "Có từ 'độc quyền'",
+            "Có nhiều lượt thích",
+            "So với lựa chọn mà nhóm khách cân nhắc và kiểm tra khả năng thực hiện"
+          ],
+          "correctIndex": 3,
+          "explanation": "Điểm khác biệt phải có ý nghĩa so với các lựa chọn thực tế và có thể kiểm chứng bằng cách đội thực hiện."
+        },
+        "en": {
+          "prompt": "What supports the claim that a USP is genuinely distinctive?",
+          "options": [
+            "The wording is shorter than a competitor's",
+            "It uses the word 'exclusive'",
+            "It receives many likes",
+            "It is compared with real customer alternatives and checked against delivery capacity"
+          ],
+          "correctIndex": 3,
+          "explanation": "A point of difference needs to matter relative to real alternatives and be supported by delivery evidence."
+        }
+      }
+    },
+    {
+      "slug": "thiet-ke-offer-b2c-cho-workshop",
+      "categorySlug": "san-pham-gia-phan-phoi",
+      "title": "Thiết kế Offer B2C có mức giá và điều kiện rõ ràng",
+      "quiz": {
+        "vi": {
+          "prompt": "Nếu giảm phần đóng góp mỗi vé từ 120.000 xuống 100.000 đồng, cần bán bao nhiêu vé để giữ mức đóng góp của 30 vé cũ?",
+          "options": [
+            "30 vé",
+            "32 vé",
+            "36 vé",
+            "40 vé"
+          ],
+          "correctIndex": 2,
+          "explanation": "30 vé cũ tạo 3.600.000 đồng. Chia cho 100.000 đồng mỗi vé mới được 36 vé."
+        },
+        "en": {
+          "prompt": "If contribution per ticket falls from VND 120,000 to VND 100,000, how many tickets preserve the contribution from 30 original tickets?",
+          "options": [
+            "30 tickets",
+            "32 tickets",
+            "36 tickets",
+            "40 tickets"
+          ],
+          "correctIndex": 2,
+          "explanation": "The original 30 tickets contribute VND 3,600,000. At VND 100,000 each, 36 tickets are needed."
+        }
+      }
+    },
+    {
+      "slug": "dieu-chinh-marketing-theo-vong-doi-san-pham",
+      "categorySlug": "san-pham-gia-phan-phoi",
+      "title": "Điều chỉnh Marketing theo vòng đời sản phẩm",
+      "quiz": {
+        "vi": {
+          "prompt": "Doanh số luôn dừng ở 40 vé, bằng đúng số ghế. Dữ liệu nào giúp kiểm tra liệu nhu cầu có thể tăng?",
+          "options": [
+            "Màu vé được in",
+            "Số người trong danh sách chờ và tốc độ hết vé",
+            "Số biểu mẫu đã tạo",
+            "Số ảnh trên trang"
+          ],
+          "correctIndex": 1,
+          "explanation": "Danh sách chờ và tốc độ hết vé giúp đọc nhu cầu khi lượng bán bị giới hạn bởi sức chứa."
+        },
+        "en": {
+          "prompt": "Sales always stop at 40 tickets, the room's capacity. Which data can help assess whether demand might be rising?",
+          "options": [
+            "Ticket colour",
+            "Waitlist size and time to sell out",
+            "Number of forms created",
+            "Number of photos on the page"
+          ],
+          "correctIndex": 1,
+          "explanation": "Waitlist and sell-out data help assess demand when capacity caps sales."
+        }
+      }
+    },
     {
       "slug": "chuong-trinh-tich-diem-tien-gan-phan-thuong",
       "categorySlug": "crm-trai-nghiem-khach-hang",
