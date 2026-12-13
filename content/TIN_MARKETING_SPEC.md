@@ -25,6 +25,15 @@ Codex phụ trách nội dung và xuất bản theo [phân công chung](../docs/
 3. Đọc lại tiếng Anh như một bản tin độc lập. Hai bản phải khớp sự kiện, con số, nguồn, mức độ chắc chắn và đáp án quiz. FAQ giải đáp thắc mắc thực tế. Quiz có một đáp án đúng, giải thích được từ bài.
 4. Chạy kiểm định ở mục 5, sinh dữ liệu, kiểm tra cả hai bản đầu ra và thực hiện các bước trong GEMINI.md. Sau khi đẩy main, xác nhận phiên bản triển khai, trang chi tiết và dữ liệu VI/EN trên website. Khi sửa sai nội dung trọng yếu, giữ slug, ghi đính chính có ngày và đồng bộ tất cả vị trí liên quan.
 
+### Lịch tự động của bản tin ngày
+
+Codex chạy trên thiết bị đã đặt lịch theo giờ Việt Nam. Lượt 08:00 bắt đầu nghiên cứu. Bài lên trang sau khi vượt qua kiểm định và triển khai. Các lượt 08:30, 10:30, 15:00 và 20:00 chỉ tiếp tục kỳ hôm nay nếu còn dở. Không đăng bù ngày cũ, không tạo bài thứ hai và không chạy đồng thời. Giữ máy thức, có mạng và Codex hoạt động vào giờ chạy.
+
+- Ưu tiên tin trong 24 giờ tính đến thời điểm chốt. Hướng tới 2–4 tin mỗi khu vực, 3–5 điểm chính, 1–2 biểu đồ và phần phân tích ứng dụng. Nếu chưa đủ dữ liệu có nguồn cho cả hai khu vực và biểu đồ, giữ nháp cho lượt sau.
+- Dùng đúng tiêu đề h2 Việt Nam và Quốc tế, tương ứng Vietnam và International. Mỗi mục có h3 và đoạn tin. Mỗi ngôn ngữ có tối thiểu hai URL nguồn trực tiếp, FAQ và quiz cùng vị trí đáp án đúng. Kiểm tra tự động chỉ xác nhận cấu trúc, người biên tập phải đọc nguồn và đối chiếu dữ liệu.
+- Dùng `--slug=<slug>` khi kiểm tra riêng. Trước khi đăng, kiểm tra toàn bộ gói ready rồi chạy `node scripts/publish-marketing-news.mjs --apply` không lọc slug. Đối chiếu danh mục cũ và mới. Chỉ chuyển bài sang archived khi chủ động lưu trữ. Chạy kiểm thử bằng `npm test -- scripts/publish-marketing-news.test.mjs`.
+- Chỉ xác nhận hoàn tất sau khi kiểm tra GitHub Actions, bản dựng thực tế, trang bài, nội dung JSON VI/EN, biểu đồ, ảnh nếu có và sitemap. Lưu tiến độ và biên nhận tại `.cache/marketing-news/<slug>.json` trên máy chạy lịch. Nếu thiếu biên nhận, đối chiếu bài công khai và lần triển khai trước khi viết hoặc đẩy lại.
+
 ## 1. Cấu trúc Thư mục Gói Bản tin
 
 Mỗi bản tin là một thư mục độc lập trong `content/news-incoming/<slug>/`:

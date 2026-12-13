@@ -7,7 +7,7 @@
  *   node scripts/publish-marketing-news.mjs --check --include-drafts Kiểm tra cả bản nháp
  *   node scripts/publish-marketing-news.mjs --apply                  Ghi public/news-content/<slug>.json
  *                                                                    và cập nhật src/data/marketingNewsCatalog.json
- *   Tùy chọn: --slug=<chỉ một bản tin>
+ *   Chỉ dùng --slug=<slug> với --check. --apply luôn dựng toàn bộ danh mục.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -81,6 +81,51 @@ function validateHtml(html, label, errors) {
   if (!/<p[\s>]/i.test(html)) errors.push(`${label}: thiếu đoạn <p>`);
   if (label.endsWith('.en.html') && VN_RE.test(html)) {
     errors.push(`${label}: phát hiện ký tự tiếng Việt có dấu trong bản tiếng Anh`);
+  }
+}
+
+function validateEditorial(meta, bodies, errors) {
+  const nm = meta.news_meta;
+  if (nm?.cadence === 'daily') {
+    const day = nm.period_key;
+    const published = new Date(meta.published_at);
+    if (meta.slug !== `tin-marketing-ngay-${day}` || nm.period_range?.from !== day ||
+        nm.period_range?.to !== day || !Number.isFinite(published.getTime()) ||
+        published.toLocaleDateString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' }) !== day) {
+      errors.push('Slug, ngày đăng tại Việt Nam và khoảng thời gian phải khớp kỳ ngày');
+    }
+  }
+  for (const lang of REQUIRED_LANGS) {
+    const headings = lang === 'vi' ? ['Việt Nam', 'Quốc tế'] : ['Vietnam', 'International'];
+    const sections = (bodies[lang] || '').split(/<h2\b[^>]*>/i).slice(1);
+    for (const heading of headings) {
+      const section = sections.find(s => s.split(/<\/h2>/i)[0].trim() === heading);
+      const text = part => part?.replace(/<[^>]+>/g, '').trim();
+      const story = section?.match(/<h3\b[^>]*>(.*?)<\/h3>.*?<p\b[^>]*>(.*?)<\/p>/is);
+      if (!text(story?.[1]) || !text(story?.[2])) {
+        errors.push(`body.${lang} thiếu tin trong mục ${heading}`);
+      }
+    }
+    const refs = meta.citations?.[lang];
+    if (!Array.isArray(refs) || new Set(refs.map(r => r?.url)).size < 2 ||
+        refs.some(r => !str(r?.publisher) || !str(r.title) || !YMD_RE.test(r.accessed_at) ||
+          !URL.canParse(r.url) || !/^https?:$/.test(new URL(r.url).protocol) ||
+          new URL(r.url).pathname === '/')) {
+      errors.push(`citations.${lang} cần ít nhất hai nguồn trực tiếp có tên, đơn vị và ngày truy cập`);
+    }
+    const faq = meta.faq?.[lang];
+    if (!Array.isArray(faq) || !faq.length || faq.some(f => !str(f?.q) || !str(f.a))) {
+      errors.push(`faq.${lang} thiếu câu hỏi hoặc câu trả lời`);
+    }
+    const q = meta.quiz?.[lang];
+    if (!str(q?.prompt) || !str(q.explanation) || !Array.isArray(q.options) ||
+        q.options.length < 2 || !q.options.every(str) || !Number.isInteger(q.correctIndex) ||
+        !str(q.options[q.correctIndex])) {
+      errors.push(`quiz.${lang} thiếu nội dung hoặc đáp án không hợp lệ`);
+    }
+  }
+  if (meta.quiz?.vi?.correctIndex !== meta.quiz?.en?.correctIndex) {
+    errors.push('Đáp án quiz VI và EN không cùng vị trí');
   }
 }
 
@@ -227,6 +272,10 @@ function validatePackage(pkgDir) {
     }
   }
 
+  if (dirName !== 'mau-tin-marketing-template' || meta.status !== 'draft') {
+    validateEditorial(meta, bodies, errors);
+  }
+
   // Charts validation
   const charts = Array.isArray(meta.charts) ? meta.charts : [];
   const minCharts = nm?.cadence ? MIN_CHARTS_BY_CADENCE[nm.cadence] || 1 : 1;
@@ -323,6 +372,9 @@ function main() {
   const doApply = args.includes('--apply');
   const includeDrafts = args.includes('--include-drafts');
   const slugArg = args.find((a) => a.startsWith('--slug='))?.split('=')[1];
+  if (doApply && (args.includes('--check') || args.some(a => a === '--slug' || a.startsWith('--slug=')))) {
+    throw new Error('--apply phải chạy riêng cho toàn bộ danh mục, không kèm --slug hoặc --check');
+  }
 
   const rootDir = process.cwd();
   const incomingRoot = path.join(rootDir, 'content', 'news-incoming');
@@ -342,7 +394,9 @@ function main() {
     .filter((name) => !slugArg || name === slugArg)
     .sort();
 
+  if (slugArg && !dirs.length) throw new Error(`Không tìm thấy gói ${slugArg}`);
   const results = [];
+  const archived = new Set();
   const seenPeriodKeys = new Map();
   let hasErrors = false;
 
@@ -358,6 +412,7 @@ function main() {
       rawStatus = 'ready';
     }
 
+    if (rawStatus === 'archived') archived.add(name);
     if (!includeDrafts && rawStatus !== 'ready') {
       continue;
     }
@@ -387,6 +442,7 @@ function main() {
     }
   }
 
+  if (slugArg && !results.length) throw new Error('Gói chưa ready, dùng --include-drafts để kiểm tra');
   if (hasErrors) {
     console.error('\nKiểm định thất bại. Vui lòng sửa các lỗi trên trước khi xuất bản.');
     process.exit(1);
@@ -401,6 +457,14 @@ function main() {
   fs.mkdirSync(imgOutDir, { recursive: true });
 
   const readyPackages = results.filter((r) => r.meta?.status === 'ready');
+  if (fs.existsSync(catalogPath)) {
+    const previous = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+    const nextSlugs = new Set(readyPackages.map(pkg => pkg.meta.slug));
+    const missing = previous.items.filter(item => !nextSlugs.has(item.slug) && !archived.has(item.slug));
+    if (missing.length) {
+      throw new Error(`Dừng xuất bản vì danh mục sẽ mất bài: ${missing.map(item => item.slug).join(', ')}`);
+    }
+  }
   const catalogItems = [];
 
   for (const pkg of readyPackages) {
