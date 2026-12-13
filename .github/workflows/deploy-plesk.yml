@@ -85,9 +85,9 @@ jobs:
             local ssl_data="$3"
             local mirror_cmd="echo No non-index delta files"
             if [ "$DELTA_COUNT" -gt 0 ]; then
-              mirror_cmd="mirror --reverse --no-perms --parallel=4 --verbose --exclude ^api/config\\.php$ --exclude ^\\.well-known/ ./dist-delta /"
+              mirror_cmd="mirror --reverse --no-perms --no-umask --no-symlinks --ignore-time --parallel=10 --exclude ^api/config\\.php$ --exclude ^\\.well-known/ ./dist-delta /"
             fi
-            lftp -d -u "$PLESK_FTP_USERNAME","$PLESK_FTP_PASSWORD" "$PLESK_FTP_SERVER" -e "set cmd:fail-exit true; set ftp:passive-mode true; set ftp:fix-pasv-address true; set ftp:ssl-allow $ssl_allow; set ftp:ssl-force $ssl_force; set ftp:ssl-protect-data $ssl_data; set ssl:verify-certificate false; set net:timeout 12; set net:max-retries 2; set net:reconnect-interval-base 2; $mirror_cmd; put ./dist/index.html -o /index.html; bye"
+            lftp -u "$PLESK_FTP_USERNAME","$PLESK_FTP_PASSWORD" "$PLESK_FTP_SERVER" -e "set cmd:fail-exit true; set ftp:passive-mode true; set ftp:fix-pasv-address true; set ftp:use-mfmt off; set ftp:use-mdtm off; set xfer:clobber on; set ftp:ssl-allow $ssl_allow; set ftp:ssl-force $ssl_force; set ftp:ssl-protect-data $ssl_data; set ssl:verify-certificate false; set net:timeout 15; set net:max-retries 2; set net:reconnect-interval-base 2; $mirror_cmd; put ./dist/index.html -o /index.html; bye"
           }
           if ! run_lftp true true true; then
             echo "Strict FTPS failed, retrying with relaxed TLS data / FTP fallback..."
