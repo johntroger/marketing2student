@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Heart, ExternalLink, Youtube, Linkedin, Facebook, Wrench, Bot, BookOpen, Award, BookMarked, Newspaper } from 'lucide-react';
+import { ShieldCheck, Heart, ExternalLink, Youtube, Linkedin, Facebook, Wrench, Bot, BookOpen, Award, BookMarked, Newspaper, Building2 } from 'lucide-react';
 import { marketingTools } from '../data/tools';
 import { aiTools } from '../data/aiTools';
+import { agencies } from '../data/agencies';
 import { categories } from '../data/categories';
 import { getStaticMarketingBooks } from '../services/booksCatalogService';
 import { useTranslation, localizeCategory } from '../i18n';
@@ -155,6 +156,14 @@ export const Footer: React.FC = () => {
                   <Wrench className="w-4 h-4 shrink-0" />
                   <span>
                     {isEn ? `Marketing Tools Hub (${marketingTools.length}+)` : `Sàn Công Cụ Marketing (${marketingTools.length}+)`}
+                  </span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/san-agency" className="text-indigo-700 font-semibold hover:underline flex items-center gap-1.5">
+                  <Building2 className="w-4 h-4 shrink-0" />
+                  <span>
+                    {isEn ? `Vietnam Agency Hub (${agencies.length}+)` : `Sàn Agency Việt Nam (${agencies.length}+)`}
                   </span>
                 </Link>
               </li>

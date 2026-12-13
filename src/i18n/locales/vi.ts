@@ -39,6 +39,7 @@ export interface LocaleDictionary {
     home: string;
     toolsHub: string;
     aiToolsHub: string;
+    agenciesHub: string;
     articles: string;
     categories: string;
     allCategoriesHeading: string;
@@ -116,6 +117,7 @@ export const vi: LocaleDictionary = {
     home: 'TRANG CHỦ',
     toolsHub: 'SÀN CÔNG CỤ',
     aiToolsHub: 'SÀN AI TOOLS',
+    agenciesHub: 'SÀN AGENCY',
     articles: 'BÀI VIẾT',
     categories: 'Chuyên mục ({count})',
     allCategoriesHeading: '{count} Chuyên mục Kiến thức',

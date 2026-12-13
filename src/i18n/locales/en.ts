@@ -41,6 +41,7 @@ export const en: LocaleDictionary = {
     home: 'HOME',
     toolsHub: 'MARTECH HUB',
     aiToolsHub: 'AI TOOLS',
+    agenciesHub: 'AGENCY HUB',
     articles: 'ARTICLES',
     categories: 'Topics ({count})',
     allCategoriesHeading: '{count} Marketing Knowledge Pillars',

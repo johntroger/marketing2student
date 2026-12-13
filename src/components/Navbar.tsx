@@ -26,7 +26,8 @@ import {
   Globe2,
   MapPin,
   AlertTriangle,
-  Newspaper
+  Newspaper,
+  Building2
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -47,7 +48,8 @@ import { categories } from '../data/categories';
 import { marketingTools } from '../data/tools';
 import { aiTools, allPlatformTools } from '../data/aiTools';
 import { caseStudies } from '../data/caseStudies';
-import { searchArticles, searchCaseStudies, searchTools } from '../utils/search';
+import { agencies } from '../data/agencies';
+import { searchAgencies, searchArticles, searchCaseStudies, searchTools } from '../utils/search';
 import { getPublishedArticles } from '../utils/blog';
 import {
   CADENCE_META,
@@ -223,6 +225,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
   const topSearchNews = topSearchQuery.trim().length >= 2 ? searchMarketingNews(localizedNewsPool, topSearchQuery, 3) : [];
   const topSearchArticles = topSearchQuery.trim().length >= 2 ? searchArticles(localizedArticlesPool, topSearchQuery, 4) : [];
   const topSearchTools = topSearchQuery.trim().length >= 2 ? searchTools(localizedToolsPool, topSearchQuery, 4) : [];
+  const topSearchAgencies = topSearchQuery.trim().length >= 2 ? searchAgencies(agencies, topSearchQuery, 3) : [];
   const topSearchCaseStudies = topSearchQuery.trim().length >= 2 ? searchCaseStudies(caseStudies, topSearchQuery, 3) : [];
   const topSearchBooks =
     topSearchQuery.trim().length >= 2
@@ -238,6 +241,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
   const isHomeActive = pathname === '/';
   const isToolsActive = pathname === '/cong-cu' || pathname.startsWith('/cong-cu/') || pathname === '/tai-nguyen';
   const isAiToolsActive = pathname === '/ai-tools' || pathname.startsWith('/ai-tools/');
+  const isAgenciesActive = pathname === '/san-agency' || pathname.startsWith('/san-agency/');
   const isBooksActive =
     pathname === '/thu-vien-sach' ||
     pathname.startsWith('/sach/') ||
@@ -365,6 +369,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                 <div className="absolute right-0 mt-1.5 w-full sm:w-96 rounded-xl border border-slate-200 bg-white text-ink-900 shadow-xl overflow-hidden z-50">
                   {topSearchNews.length === 0 &&
                   topSearchTools.length === 0 &&
+                  topSearchAgencies.length === 0 &&
                   topSearchArticles.length === 0 &&
                   topSearchBooks.length === 0 &&
                   topSearchCaseStudies.length === 0 ? (
@@ -446,6 +451,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                               {tool.isAiTool ? 'AI Tool' : 'Martech Tool'}
                             </div>
                             <div className="text-xs font-semibold line-clamp-1">{tool.name}</div>
+                          </button>
+                        </li>
+                      ))}
+                      {topSearchAgencies.map((ag) => (
+                        <li key={`top-agency-${ag.slug}`}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              navigate(`/san-agency/${ag.slug}`);
+                              setTopSearchOpen(false);
+                              setTopSearchQuery('');
+                            }}
+                            className="w-full text-left px-3.5 py-2.5 hover:bg-brand-50/60 transition-colors cursor-pointer"
+                          >
+                            <div className="text-[10px] font-bold uppercase text-indigo-700">
+                              Agency • {isEn ? ag.categoryEn : ag.category}
+                            </div>
+                            <div className="text-xs font-semibold line-clamp-1">{ag.name}</div>
                           </button>
                         </li>
                       ))}
@@ -718,6 +741,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             >
               <Bot className={`w-3.5 h-3.5 ${isAiToolsActive ? 'text-brand-700' : 'text-brand-600'}`} />
               <span>{t('nav.aiToolsHub', { count: aiTools.length })}</span>
+            </Link>
+            <Link
+              to="/san-agency"
+              className={`flex items-center gap-1 ${
+                isAgenciesActive
+                  ? activePillClass
+                  : 'font-extrabold text-ink-800 hover:text-brand-600 transition-colors'
+              }`}
+            >
+              <Building2 className={`w-3.5 h-3.5 ${isAgenciesActive ? 'text-brand-700' : 'text-indigo-600'}`} />
+              <span>{t('nav.agenciesHub')}</span>
             </Link>
 
             {/* Dropdown: Sách Marketing (Thư viện / Tủ sách Công cộng NFT / Tủ sách Cá nhân) */}
@@ -1163,6 +1197,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
           >
             <Bot className="w-4 h-4 text-brand-600" />
             <span>{isEn ? 'AI Tools Hub' : 'Sàn AI Tools'}</span>
+          </Link>
+          <Link
+            to="/san-agency"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`flex items-center gap-1.5 py-1.5 font-extrabold ${isAgenciesActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
+          >
+            <Building2 className="w-4 h-4 text-indigo-600" />
+            <span>{isEn ? `Vietnam Agency Hub (${agencies.length}+)` : `Sàn Agency Việt Nam (${agencies.length}+)`}</span>
           </Link>
           <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-1.5">
             <Link

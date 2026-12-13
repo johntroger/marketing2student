@@ -177,11 +177,24 @@ Sitemap: ${BASE_URL}/sitemap.xml
     ...extractToolVerifiedDates(path.resolve('src/data/ai-tools')),
   ]);
   const caseStudySlugs = extractTopLevelToolSlugs(path.resolve('src/data/case-studies'));
+  const agencySlugs = (() => {
+    const dirPath = path.resolve('src/data/agencies');
+    const slugs = [];
+    if (!fs.existsSync(dirPath)) return slugs;
+    for (const file of fs.readdirSync(dirPath)) {
+      if (!file.endsWith('.ts') || file === 'categories.ts') continue;
+      const content = fs.readFileSync(path.join(dirPath, file), 'utf8');
+      for (const match of content.matchAll(/^ {4}slug:\s*'([^']+)'/gm)) {
+        if (!slugs.includes(match[1])) slugs.push(match[1]);
+      }
+    }
+    return slugs;
+  })();
   const bookSlugs = extractMarketingBookSlugs();
   const marketingNewsItems = extractMarketingNewsItems();
 
   console.log(
-    `Found ${martechToolSlugs.length} Martech tools, ${aiToolSlugs.length} AI tools, ${caseStudySlugs.length} Case studies, ${bookSlugs.length} Marketing books, ${marketingNewsItems.length} Marketing news briefings, ${articleSlugs.length} published articles, ${categorySlugs.length} categories.`
+    `Found ${martechToolSlugs.length} Martech tools, ${aiToolSlugs.length} AI tools, ${agencySlugs.length} Agencies, ${caseStudySlugs.length} Case studies, ${bookSlugs.length} Marketing books, ${marketingNewsItems.length} Marketing news briefings, ${articleSlugs.length} published articles, ${categorySlugs.length} categories.`
   );
 
   const urls = [
@@ -191,6 +204,7 @@ Sitemap: ${BASE_URL}/sitemap.xml
     { loc: `${BASE_URL}/tu-sach-cua-toi`, priority: '0.8', changefreq: 'daily' },
     { loc: `${BASE_URL}/cong-cu`, priority: '0.9', changefreq: 'daily' },
     { loc: `${BASE_URL}/ai-tools`, priority: '0.9', changefreq: 'daily' },
+    { loc: `${BASE_URL}/san-agency`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${BASE_URL}/case-study`, priority: '0.9', changefreq: 'daily' },
     { loc: `${BASE_URL}/tin-tuc-marketing`, priority: '0.9', changefreq: 'daily' },
     { loc: `${BASE_URL}/tin-tuc-marketing/theo-ngay`, priority: '0.8', changefreq: 'daily' },
@@ -240,6 +254,14 @@ Sitemap: ${BASE_URL}/sitemap.xml
   for (const slug of caseStudySlugs) {
     urls.push({
       loc: `${BASE_URL}/case-study/${slug}`,
+      priority: '0.8',
+      changefreq: 'weekly',
+    });
+  }
+
+  for (const slug of agencySlugs) {
+    urls.push({
+      loc: `${BASE_URL}/san-agency/${slug}`,
       priority: '0.8',
       changefreq: 'weekly',
     });

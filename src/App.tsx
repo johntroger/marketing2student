@@ -4,13 +4,14 @@ import { AuthProvider } from './context/AuthContext';
 import { LanguageProvider, useTranslation, localizeArticle, localizeTool, localizeBook } from './i18n';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { Search, X, Clock, Wrench, BookMarked, Newspaper } from 'lucide-react';
+import { Search, X, Clock, Wrench, BookMarked, Newspaper, Building2 } from 'lucide-react';
 import { articles } from './data/articles';
 import { caseStudies } from './data/caseStudies';
 import { allPlatformTools } from './data/aiTools';
+import { agencies } from './data/agencies';
 import { getStaticMarketingBooks } from './services/booksCatalogService';
 import { getMarketingNewsList, searchMarketingNews, getCadenceLabel } from './services/marketingNewsService';
-import { searchArticles, searchCaseStudies, searchTools } from './utils/search';
+import { searchAgencies, searchArticles, searchCaseStudies, searchTools } from './utils/search';
 import { getPublishedArticles } from './utils/blog';
 
 const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
@@ -35,6 +36,8 @@ const CaseStudiesCatalogPage = lazy(() => import('./pages/CaseStudiesCatalogPage
 const CaseStudyDetailPage = lazy(() => import('./pages/CaseStudyDetailPage').then((m) => ({ default: m.CaseStudyDetailPage })));
 const MarketingNewsPage = lazy(() => import('./pages/MarketingNewsPage').then((m) => ({ default: m.MarketingNewsPage })));
 const MarketingNewsDetailPage = lazy(() => import('./pages/MarketingNewsDetailPage').then((m) => ({ default: m.MarketingNewsDetailPage })));
+const AgencyCatalogPage = lazy(() => import('./pages/AgencyCatalogPage').then((m) => ({ default: m.AgencyCatalogPage })));
+const AgencyDetailPage = lazy(() => import('./pages/AgencyDetailPage').then((m) => ({ default: m.AgencyDetailPage })));
 
 function PageLoader() {
   return (
@@ -103,6 +106,7 @@ function QuickSearchDialog({
   const trimmed = query.trim();
   const filteredNews = trimmed ? searchMarketingNews(localizedNewsPool, trimmed, 3) : [];
   const filteredTools = trimmed ? searchTools(localizedToolsPool, trimmed, 4) : [];
+  const filteredAgencies = trimmed ? searchAgencies(agencies, trimmed, 4) : [];
   const filteredCases = trimmed ? searchCaseStudies(caseStudies, trimmed, 3) : [];
   const filteredBooks = trimmed
     ? localizedBooksPool
@@ -116,6 +120,7 @@ function QuickSearchDialog({
     filtered.length > 0 ||
     filteredCases.length > 0 ||
     filteredTools.length > 0 ||
+    filteredAgencies.length > 0 ||
     filteredBooks.length > 0;
 
   return (
@@ -189,6 +194,29 @@ function QuickSearchDialog({
                 </div>
                 <span className="text-[10px] font-semibold text-brand-700 bg-brand-50 px-2 py-0.5 rounded shrink-0 ml-3">
                   {tl.isAiTool ? 'AI Tool' : 'MarTech'}
+                </span>
+              </div>
+            ))}
+            {filteredAgencies.map((ag) => (
+              <div
+                key={`qs-agency-${ag.slug}`}
+                onClick={() => {
+                  navigate(`/san-agency/${ag.slug}`);
+                  onClose();
+                }}
+                className="p-3.5 hover:bg-brand-50/40 cursor-pointer flex items-center justify-between transition-colors"
+              >
+                <div className="min-w-0">
+                  <h4 className="text-xs font-bold text-ink-900 line-clamp-1 flex items-center gap-1.5">
+                    <Building2 className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                    <span className="truncate">{ag.name}</span>
+                  </h4>
+                  <p className="text-[11px] text-ink-500 line-clamp-1 mt-0.5">
+                    {isEn ? ag.taglineEn : ag.tagline}
+                  </p>
+                </div>
+                <span className="text-[10px] font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded shrink-0 ml-3">
+                  Agency
                 </span>
               </div>
             ))}
@@ -301,6 +329,8 @@ export function App() {
                 <Route path="/cong-cu/:slug" element={<ToolDetailPage />} />
                 <Route path="/ai-tools" element={<AiToolsCatalogPage />} />
                 <Route path="/ai-tools/:slug" element={<ToolDetailPage />} />
+                <Route path="/san-agency" element={<AgencyCatalogPage />} />
+                <Route path="/san-agency/:slug" element={<AgencyDetailPage />} />
                 <Route path="/case-study" element={<CaseStudiesCatalogPage />} />
                 <Route path="/case-study/:slug" element={<CaseStudyDetailPage />} />
                 <Route path="/tin-tuc-marketing" element={<MarketingNewsPage />} />

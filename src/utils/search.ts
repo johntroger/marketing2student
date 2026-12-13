@@ -1,4 +1,4 @@
-import { Article, MarketingCaseStudy, MarketingTool } from '../types';
+import { Agency, Article, MarketingCaseStudy, MarketingTool } from '../types';
 
 /**
  * Remove Vietnamese accents and normalize for flexible search
@@ -214,6 +214,52 @@ export function searchCaseStudies(
 
     if (score > 0) {
       scored.push({ item, score });
+    }
+  }
+
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, limit).map((s) => s.item);
+}
+
+export function matchAgency(agency: Agency, query: string): boolean {
+  if (!query || !query.trim()) return true;
+  const normQuery = normalizeVietnamese(query);
+  const full = normalizeVietnamese(
+    `${agency.name} ${agency.tagline} ${agency.taglineEn} ${agency.excerpt} ${agency.excerptEn} ${agency.category} ${agency.categoryEn} ${agency.agencyType} ${agency.cities.join(' ')} ${agency.services.join(' ')} ${agency.servicesEn.join(' ')} ${agency.notableClients.join(' ')} ${agency.parentGroup || ''} ${agency.tags.join(' ')} ${agency.slug}`
+  );
+  if (full.includes(normQuery)) return true;
+  const tokens = normQuery.split(/\s+/).filter(Boolean);
+  return tokens.length > 1 && tokens.every((t) => full.includes(t));
+}
+
+export function searchAgencies(items: Agency[], query: string, limit = 6): Agency[] {
+  if (!query || !query.trim()) return [];
+  const normQuery = normalizeVietnamese(query);
+  const tokens = normQuery.split(/\s+/).filter(Boolean);
+  const scored: { item: Agency; score: number }[] = [];
+
+  for (const item of items) {
+    const normName = normalizeVietnamese(item.name);
+    const normTagline = normalizeVietnamese(`${item.tagline} ${item.taglineEn}`);
+    const normCat = normalizeVietnamese(`${item.category} ${item.categoryEn}`);
+    const normServices = normalizeVietnamese(`${item.services.join(' ')} ${item.servicesEn.join(' ')}`);
+    const normTags = normalizeVietnamese(`${item.tags.join(' ')} ${item.cities.join(' ')} ${item.parentGroup || ''}`);
+    const full = `${normName} ${normTagline} ${normCat} ${normServices} ${normTags} ${item.slug}`;
+
+    let score = 0;
+    if (normName === normQuery) score += 100;
+    else if (normName.startsWith(normQuery)) score += 65;
+    else if (normName.includes(normQuery)) score += 45;
+
+    if (normTags.includes(normQuery) || item.slug.includes(normQuery)) score += 30;
+    if (normCat.includes(normQuery) || normServices.includes(normQuery) || normTagline.includes(normQuery)) score += 20;
+
+    if (score === 0 && tokens.length > 1 && tokens.every((t) => full.includes(t))) {
+      score += 18;
+    }
+
+    if (score > 0) {
+      scored.push({ item, score: score + (item.featured ? 8 : 0) });
     }
   }
 

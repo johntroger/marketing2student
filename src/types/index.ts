@@ -247,3 +247,71 @@ export interface CaseStudyEraInfo {
   subLabelEn: string;
 }
 
+export type AgencyCategorySlug =
+  | 'creative-integrated'
+  | 'digital-performance'
+  | 'pr-communications'
+  | 'media-ooh'
+  | 'branding-design'
+  | 'seo-content'
+  | 'social-kol-influencer'
+  | 'event-activation'
+  | 'production-video';
+
+export type AgencyType =
+  | 'Global Network'
+  | 'Regional Network'
+  | 'Holding Group'
+  | 'Local Independent';
+
+export type AgencyCity = 'TP.HCM' | 'Hà Nội' | 'Đà Nẵng' | 'Toàn quốc';
+
+export type AgencySize = 'Boutique (< 50)' | 'Mid-size (50–200)' | 'Large (200+)';
+
+export interface AgencyCategoryInfo {
+  id: AgencyCategorySlug;
+  slug: AgencyCategorySlug;
+  name: string;
+  nameEn: string;
+  shortName: string;
+  shortNameEn: string;
+  description: string;
+  descriptionEn: string;
+}
+
+export interface Agency {
+  id: number;
+  slug: string;
+  name: string;
+  tagline: string;
+  taglineEn: string;
+  excerpt: string;
+  excerptEn: string;
+  description: string;
+  descriptionEn: string;
+  category: string;
+  categoryEn: string;
+  categorySlug: AgencyCategorySlug;
+  secondaryCategories?: AgencyCategorySlug[];
+  agencyType: AgencyType;
+  cities: AgencyCity[];
+  headquarters: string;
+  headquartersEn: string;
+  companySize: AgencySize;
+  foundedYear?: number;
+  parentGroup?: string;
+  officialUrl: string;
+  services: string[];
+  servicesEn: string[];
+  notableClients: string[];
+  strengths: string[];
+  strengthsEn: string[];
+  studentOpportunity: string;
+  studentOpportunityEn: string;
+  hiringInterns: boolean;
+  featured?: boolean;
+  tags: string[];
+  verifiedAt: string;
+}
+
+

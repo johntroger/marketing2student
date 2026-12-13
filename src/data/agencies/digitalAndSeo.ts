@@ -1,0 +1,926 @@
+import { Agency } from '../../types';
+
+export const digitalAndSeoAgencies: Agency[] = [
+  {
+    id: 21,
+    slug: 'cleverads',
+    name: 'CleverAds (Clever Group)',
+    tagline: 'Google Premier Partner & hệ sinh thái Digital Marketing đa nền tảng',
+    taglineEn: 'Google Premier Partner & multi-platform digital marketing ecosystem',
+    excerpt:
+      'Một trong những digital agency tiên phong và có quy mô lớn nhất Việt Nam (niêm yết HOSE: ADG), đối tác cao cấp của Google, Meta và TikTok.',
+    excerptEn:
+      'One of Vietnam’s pioneering and largest digital agencies (HOSE: ADG), serving as a premier partner for Google, Meta, and TikTok.',
+    description:
+      'CleverAds (trực thuộc Clever Group) hoạt động từ năm 2008 với mạng lưới văn phòng tại Hà Nội, TP.HCM, Đà Nẵng và khu vực Đông Nam Á. Agency cung cấp trọn gói quảng cáo tìm kiếm, mạng xã hội, influencer (REVU), sáng tạo nội dung và giải pháp chuyển đổi số cho hàng nghìn doanh nghiệp.',
+    descriptionEn:
+      'Founded in 2008 under Clever Group, CleverAds operates across Hanoi, HCMC, Da Nang, and Southeast Asia, delivering full-funnel search, social, influencer (REVU), creative, and digital transformation solutions.',
+    category: 'Digital & Performance Marketing',
+    categoryEn: 'Digital & Performance',
+    categorySlug: 'digital-performance',
+    secondaryCategories: ['social-kol-influencer', 'seo-content'],
+    agencyType: 'Holding Group',
+    cities: ['Hà Nội', 'TP.HCM', 'Đà Nẵng', 'Toàn quốc'],
+    headquarters: 'Hà Nội',
+    headquartersEn: 'Hanoi',
+    companySize: 'Large (200+)',
+    foundedYear: 2008,
+    parentGroup: 'Clever Group',
+    officialUrl: 'https://cleverads.vn/',
+    services: ['Google Ads', 'Meta & TikTok Ads', 'Digital Strategy', 'Influencer Marketing', 'Content & Creative'],
+    servicesEn: ['Google Ads', 'Meta & TikTok Ads', 'Digital Strategy', 'Influencer Marketing', 'Content & Creative'],
+    notableClients: ['Vinamilk', 'Viettel', 'Bamboo Airways', 'MB Bank', 'Sun Group'],
+    strengths: [
+      'Đối tác chính thức cấp cao (Premier Partner) của Google, Meta, TikTok',
+      'Mạng lưới phủ khắp 3 miền Bắc – Trung – Nam và mở rộng Đông Nam Á',
+      'Hệ sinh thái dịch vụ digital khép kín cho cả SME lẫn doanh nghiệp lớn',
+    ],
+    strengthsEn: [
+      'Premier partner status with Google, Meta, and TikTok',
+      'Nationwide presence across Hanoi, HCMC, Da Nang, and SEA',
+      'End-to-end digital ecosystem serving both SMEs and enterprises',
+    ],
+    studentOpportunity:
+      'Thường xuyên tuyển Performance Intern, Account Intern, Content Intern tại cả Hà Nội, TP.HCM và Đà Nẵng.',
+    studentOpportunityEn:
+      'Actively recruits Performance, Account, and Content interns across Hanoi, HCMC, and Da Nang.',
+    hiringInterns: true,
+    featured: true,
+    tags: ['CleverAds', 'Clever Group', 'Google Partner', 'Performance', 'Digital'],
+    verifiedAt: '2026-12-13',
+  },
+  {
+    id: 22,
+    slug: 'pmax',
+    name: 'PMAX',
+    tagline: 'Total Performance Marketing Agency dẫn đầu về tăng trưởng số',
+    taglineEn: 'Leading Total Performance Marketing agency focused on measurable growth',
+    excerpt:
+      'Chuyên sâu về Total Performance Marketing, kết hợp dữ liệu, công nghệ, tối ưu phễu chuyển đổi và thương mại điện tử cho các nhãn hàng lớn.',
+    excerptEn:
+      'Specializing in Total Performance Marketing, blending data, tech, full-funnel optimization, and e-commerce growth for top brands.',
+    description:
+      'PMAX nổi tiếng tại thị trường Việt Nam với định vị Total Performance Marketing – không chỉ chạy quảng cáo thuần túy mà tối ưu toàn bộ hành trình khách hàng từ Media, Creative, E-commerce đến Data & Analytics nhằm tối đa hóa ROAS và doanh thu thực tế.',
+    descriptionEn:
+      'PMAX pioneers Total Performance Marketing in Vietnam—optimizing the entire customer funnel across Media, Creative, E-commerce, and Data Analytics to maximize ROAS and sustainable revenue.',
+    category: 'Digital & Performance Marketing',
+    categoryEn: 'Digital & Performance',
+    categorySlug: 'digital-performance',
+    agencyType: 'Local Independent',
+    cities: ['TP.HCM', 'Hà Nội'],
+    headquarters: 'TP. Hồ Chí Minh',
+    headquartersEn: 'Ho Chi Minh City',
+    companySize: 'Large (200+)',
+    foundedYear: 2016,
+    officialUrl: 'https://pmax.com.vn/',
+    services: ['Total Performance Marketing', 'E-commerce Enabler', 'Performance Creative', 'Data & Tracking', 'Growth Strategy'],
+    servicesEn: ['Total Performance Marketing', 'E-commerce Enabler', 'Performance Creative', 'Data & Tracking', 'Growth Strategy'],
+    notableClients: ['Lazada', 'Watsons', 'Uniqlo', 'FE Credit', 'Vingroup'],
+    strengths: [
+      'Tư duy dựa trên dữ liệu và KPI kinh doanh (ROAS, CAC, LTV) rất chặt chẽ',
+      'Kinh nghiệm dày dặn trong mảng E-commerce, Fintech và Bán lẻ',
+      'Chương trình đào tạo chuyên môn Performance Marketing bài bản',
+    ],
+    strengthsEn: [
+      'Rigorous data-driven discipline anchored in ROAS, CAC, and LTV',
+      'Deep vertical expertise in E-commerce, Fintech, and Retail',
+      'Structured internal training for performance marketing talent',
+    ],
+    studentOpportunity:
+      'Rất phù hợp cho sinh viên thích số liệu, tối ưu quảng cáo, E-commerce và Data Analytics (thường có chương trình Fresher/Intern).',
+    studentOpportunityEn:
+      'Top choice for analytical students interested in paid media optimization, E-commerce, and Data Analytics.',
+    hiringInterns: true,
+    featured: true,
+    tags: ['PMAX', 'Performance Marketing', 'E-commerce', 'Growth', 'Data'],
+    verifiedAt: '2026-12-13',
+  },
+  {
+    id: 23,
+    slug: 'novaon-digital',
+    name: 'NOVAON Digital',
+    tagline: 'Hệ sinh thái Digital Marketing & Martech quy mô lớn tại Việt Nam',
+    taglineEn: 'Large-scale Vietnamese Digital Marketing & Martech ecosystem',
+    excerpt:
+      'Thuộc NOVAON Group, kết hợp năng lực Performance Ads, giải pháp Martech/CRM và tư vấn tăng trưởng số cho doanh nghiệp Việt.',
+    excerptEn:
+      'Part of NOVAON Group, combining performance advertising, Martech/CRM platforms, and digital growth consulting.',
+    description:
+      'NOVAON Digital (thành lập từ 2006) là một trong những đơn vị tiên phong về tiếp thị số và công nghệ quảng cáo tại Việt Nam. Bên cạnh dịch vụ quảng cáo đa nền tảng, hệ sinh thái NOVAON còn phát triển các giải pháp Martech như OnCustomer, NovaonX hỗ trợ quản trị trải nghiệm khách hàng.',
+    descriptionEn:
+      'Founded in 2006, NOVAON Digital is a pioneer in Vietnam’s digital marketing and adtech landscape, pairing multi-channel performance services with proprietary Martech solutions.',
+    category: 'Digital & Performance Marketing',
+    categoryEn: 'Digital & Performance',
+    categorySlug: 'digital-performance',
+    agencyType: 'Holding Group',
+    cities: ['Hà Nội', 'TP.HCM'],
+    headquarters: 'Hà Nội',
+    headquartersEn: 'Hanoi',
+    companySize: 'Large (200+)',
+    foundedYear: 2006,
+    parentGroup: 'NOVAON Group',
+    officialUrl: 'https://novaon.vn/',
+    services: ['Digital Performance', 'Martech & CRM', 'Branding Digital', 'E-commerce Growth', 'Data Analytics'],
+    servicesEn: ['Digital Performance', 'Martech & CRM', 'Digital Branding', 'E-commerce Growth', 'Data Analytics'],
+    notableClients: ['Techcombank', 'VPBank', 'Vinhomes', 'Vietnam Airlines', 'FPT'],
+    strengths: [
+      'Kết hợp giữa dịch vụ Agency và năng lực phát triển sản phẩm công nghệ Martech',
+      'Kinh nghiệm lâu năm phục vụ các ngành tài chính, bất động sản và giáo dục',
+      'Quy mô đội ngũ lớn tại cả hai đầu cầu Hà Nội và TP.HCM',
+    ],
+    strengthsEn: [
+      'Combines agency services with in-house Martech product development',
+      'Extensive experience in finance, real estate, and education',
+      'Strong operational presence in both Hanoi and HCMC',
+    ],
+    studentOpportunity:
+      'Thường xuyên có vị trí Digital Marketing Intern, Business Development và Account Executive cho sinh viên mới ra trường.',
+    studentOpportunityEn:
+      'Regularly opens Digital Marketing Intern, Business Development, and Account Executive roles for graduates.',
+    hiringInterns: true,
+    tags: ['NOVAON', 'Martech', 'Digital', 'Performance', 'Hanoi'],
+    verifiedAt: '2026-12-13',
+  },
+  {
+    id: 24,
+    slug: 'time-universal',
+    name: 'Time Universal',
+    tagline: 'Digital Marketing Agency giàu kinh nghiệm về chiến lược & sáng tạo số',
+    taglineEn: 'Seasoned Vietnamese digital marketing agency bridging strategy & creative',
+    excerpt:
+      'Hoạt động từ năm 2007, nổi bật ở các chiến dịch Digital tích hợp, Social Media, Content Marketing và tư vấn chuyển đổi số thương hiệu.',
+    excerptEn:
+      'Operating since 2007, specializing in integrated digital campaigns, social media, content strategy, and brand transformation.',
+    description:
+      'Time Universal là một trong những digital agency độc lập đầu tiên tại Việt Nam, nổi tiếng với phong cách làm việc chỉn chu, tư duy chiến lược bài bản và năng lực sản xuất nội dung số có chiều sâu cho nhiều thương hiệu hàng đầu trong ngành ngân hàng, bảo hiểm và tiêu dùng.',
+    descriptionEn:
+      'Time Universal is one of Vietnam’s earliest independent digital agencies, respected for strategic rigor and high-quality digital content execution across banking, insurance, and consumer brands.',
+    category: 'Digital & Performance Marketing',
+    categoryEn: 'Digital & Performance',
+    categorySlug: 'digital-performance',
+    secondaryCategories: ['creative-integrated', 'social-kol-influencer'],
+    agencyType: 'Local Independent',
+    cities: ['Hà Nội', 'TP.HCM'],
+    headquarters: 'Hà Nội',
+    headquartersEn: 'Hanoi',
+    companySize: 'Mid-size (50–200)',
+    foundedYear: 2007,
+    officialUrl: 'https://timeuniversal.vn/',
+    services: ['Digital Strategy', 'Integrated Digital Campaigns', 'Social Media & Content', 'Performance Media', 'Web & UX'],
+    servicesEn: ['Digital Strategy', 'Integrated Digital Campaigns', 'Social Media & Content', 'Performance Media', 'Web & UX'],
+    notableClients: ['BIDV', 'Vietcombank', 'Manulife', 'Vinamilk', 'Toyota'],
+    strengths: [
+      'Bề dày kinh nghiệm hơn 15 năm trong mảng Digital tại thị trường Việt Nam',
+      'Cân bằng tốt giữa chiến lược nội dung, sáng tạo và tối ưu hiệu quả media',
+      'Uy tín cao với nhóm khách hàng doanh nghiệp lớn và định chế tài chính',
+    ],
+    strengthsEn: [
+      'Over 15 years of digital marketing heritage in Vietnam',
+      'Well-balanced blend of content strategy, creative, and paid media',
+      'Trusted partner for large enterprises and financial institutions',
+    ],
+    studentOpportunity:
+      'Môi trường học việc bài bản cho sinh viên Hà Nội và TP.HCM muốn rèn kỹ năng Digital Account, Content và Planning.',
+    studentOpportunityEn:
+      'Structured learning ground in Hanoi and HCMC for students targeting Digital Account, Content, and Planning.',
+    hiringInterns: true,
+    tags: ['Time Universal', 'Digital Agency', 'Strategy', 'Social', 'Hanoi'],
+    verifiedAt: '2026-12-13',
+  },
+  {
+    id: 25,
+    slug: 'ureka-media',
+    name: 'Ureka Media',
+    tagline: 'Data-driven Digital Media & Programmatic Advertising Agency',
+    taglineEn: 'Data-driven digital media & programmatic advertising specialist',
+    excerpt:
+      'Nổi bật với thế mạnh Programmatic Ads, Digital Media Buying, tối ưu dữ liệu và xây dựng hạ tầng đo lường quảng cáo hiện đại.',
+    excerptEn:
+      'Distinguished by Programmatic Advertising, Digital Media Buying, data optimization, and modern ad measurement.',
+    description:
+      'Ureka Media là digital media agency hàng đầu tại Việt Nam tập trung vào sức mạnh của dữ liệu và công nghệ quảng cáo (AdTech/Programmatic). Agency giúp nhãn hàng tiếp cận đúng tệp khách hàng mục tiêu với chi phí tối ưu và minh bạch dữ liệu.',
+    descriptionEn:
+      'Ureka Media is a leading Vietnamese digital media agency focused on data-driven advertising and programmatic technology, helping brands reach precise audiences with transparent performance metrics.',
+    category: 'Digital & Performance Marketing',
+    categoryEn: 'Digital & Performance',
+    categorySlug: 'digital-performance',
+    secondaryCategories: ['media-ooh'],
+    agencyType: 'Local Independent',
+    cities: ['TP.HCM', 'Hà Nội'],
+    headquarters: 'TP. Hồ Chí Minh',
+    headquartersEn: 'Ho Chi Minh City',
+    companySize: 'Mid-size (50–200)',
+    foundedYear: 2014,
+    officialUrl: 'https://urekamedia.com/',
+    services: ['Programmatic Advertising', 'Digital Media Planning', 'Performance Marketing', 'Data & DMP', 'AdTech Consulting'],
+    servicesEn: ['Programmatic Advertising', 'Digital Media Planning', 'Performance Marketing', 'Data & DMP', 'AdTech Consulting'],
+    notableClients: ['Samsung', 'Shopee', 'Grab', 'Unilever', 'VPBank'],
+    strengths: [
+      'Chuyên môn sâu về Programmatic (DV360, Trade Desk) và công nghệ AdTech',
+      'Tư duy đo lường minh bạch, tối ưu từng điểm chạm kỹ thuật số',
+      'Đội ngũ trẻ, am hiểu công nghệ quảng cáo mới',
+    ],
+    strengthsEn: [
+      'Deep technical mastery of Programmatic (DV360, The Trade Desk) and AdTech',
+      'Transparent attribution and full-funnel media optimization',
+      'Tech-savvy team adopting emerging ad formats quickly',
+    ],
+    studentOpportunity:
+      'Cơ hội rất tốt cho sinh viên muốn đi sâu vào mảng Media Buying, Programmatic và AdTech.',
+    studentOpportunityEn:
+      'Strong entry point for students aiming to specialize in Media Buying, Programmatic, and AdTech.',
+    hiringInterns: true,
+    tags: ['Ureka Media', 'Programmatic', 'AdTech', 'Digital Media', 'Performance'],
+    verifiedAt: '2026-12-13',
+  },
+  {
+    id: 26,
+    slug: 'digipencil-mvv',
+    name: 'DigiPencil MVV',
+    tagline: 'Digital Creative & Marketing Agency thuộc hệ sinh thái MVV Group',
+    taglineEn: 'Digital creative & marketing agency within MVV Group',
+    excerpt:
+      'Chuyên về Digital Strategy, Social Media, Creative Content và Performance cho nhiều tập đoàn đa quốc gia và doanh nghiệp Việt.',
+    excerptEn:
+      'Specializing in Digital Strategy, Social Media, Creative Content, and Performance for multinational and Vietnamese brands.',
+    description:
+      'DigiPencil MVV kết hợp tư duy sáng tạo nội dung số với năng lực hoạch định truyền thông và công nghệ, giúp các thương hiệu kết nối hiệu quả với người tiêu dùng Việt trên nền tảng mạng xã hội, tìm kiếm và thương mại điện tử.',
+    descriptionEn:
+      'DigiPencil MVV unites digital creative storytelling with strategic planning and marketing technology to help brands engage Vietnamese consumers across social, search, and e-commerce.',
+    category: 'Digital & Performance Marketing',
+    categoryEn: 'Digital & Performance',
+    categorySlug: 'digital-performance',
+    secondaryCategories: ['creative-integrated'],
+    agencyType: 'Local Independent',
+    cities: ['TP.HCM', 'Hà Nội'],
+    headquarters: 'TP. Hồ Chí Minh',
+    headquartersEn: 'Ho Chi Minh City',
+    companySize: 'Mid-size (50–200)',
+    parentGroup: 'MVV Group',
+    officialUrl: 'https://digipencil.vn/',
+    services: ['Digital Creative', 'Social Media Marketing', 'Performance Ads', 'Website & App UX', 'Content Strategy'],
+    servicesEn: ['Digital Creative', 'Social Media Marketing', 'Performance Ads', 'Website & App UX', 'Content Strategy'],
+    notableClients: ['Nestlé', 'Unilever', 'Bayer', 'Novaland', 'TH True Milk'],
+    strengths: [
+      'Sự giao thoa tốt giữa sáng tạo nội dung và tối ưu hiệu suất số',
+      'Hậu thuẫn từ hệ sinh thái tư vấn quản trị & truyền thông MVV Group',
+      'Kinh nghiệm đa ngành từ FMCG, dược phẩm đến bất động sản',
+    ],
+    strengthsEn: [
+      'Effective blend of digital creativity and performance optimization',
+      'Backed by MVV Group’s management and communications ecosystem',
+      'Cross-industry experience in FMCG, pharma, and real estate',
+    ],
+    studentOpportunity:
+      'Phù hợp cho sinh viên yêu thích Digital Account, Social Content và Digital Creative.',
+    studentOpportunityEn:
+      'Well suited for students interested in Digital Account, Social Content, and Digital Creative.',
+    hiringInterns: true,
+    tags: ['DigiPencil', 'MVV', 'Digital Creative', 'Social Media'],
+    verifiedAt: '2026-12-13',
+  },
+  {
+    id: 27,
+    slug: 'mango-digital',
+    name: 'Mango Digital',
+    tagline: 'Creative Digital Agency năng động chuyên Social & Interactive',
+    taglineEn: 'Agile creative digital agency specializing in Social & Interactive campaigns',
+    excerpt:
+      'Nổi bật với các chiến dịch Social Media sáng tạo, trải nghiệm tương tác (Interactive/Mini-game) và nội dung bắt trend dành cho giới trẻ.',
+    excerptEn:
+      'Known for creative social campaigns, interactive brand experiences, and youth-focused digital storytelling.',
+    description:
+      'Mango Digital là digital creative agency độc lập tại TP.HCM, được nhiều thương hiệu FMCG, bán lẻ và công nghệ lựa chọn nhờ khả năng triển khai nhanh các chiến dịch tương tác trên mạng xã hội, microsite, social commerce và sản xuất nội dung số.',
+    descriptionEn:
+      'Mango Digital is an independent Ho Chi Minh City digital creative agency favored by FMCG, retail, and tech brands for agile social campaigns, interactive microsites, and digital content.',
+    category: 'Digital & Performance Marketing',
+    categoryEn: 'Digital & Performance',
+    categorySlug: 'digital-performance',
+    secondaryCategories: ['social-kol-influencer'],
+    agencyType: 'Local Independent',
+    cities: ['TP.HCM'],
+    headquarters: 'TP. Hồ Chí Minh',
+    headquartersEn: 'Ho Chi Minh City',
+    companySize: 'Mid-size (50–200)',
+    foundedYear: 2012,
+    officialUrl: 'https://mangodigital.vn/',
+    services: ['Social Media Campaigns', 'Digital Creative', 'Interactive & Gamification', 'Performance Media', 'Always-on Content'],
+    servicesEn: ['Social Media Campaigns', 'Digital Creative', 'Interactive & Gamification', 'Performance Media', 'Always-on Content'],
+    notableClients: ['Suntory PepsiCo', 'Unilever', 'FrieslandCampina', 'Oppo'],
+    strengths: [
+      'Nhạy bén với xu hướng mạng xã hội và hành vi tương tác của người trẻ',
+      'Kết hợp tốt giữa Creative Content và Gamification/Interactive',
+      'Môi trường năng động, cởi mở với nhân sự trẻ',
+    ],
+    strengthsEn: [
+      'Fast pulse on social trends and youth engagement mechanics',
+      'Strong pairing of creative content with gamification/interactive tech',
+      'Youthful, collaborative agency culture',
+    ],
+    studentOpportunity:
+      'Lựa chọn rất tốt cho sinh viên thực tập mảng Social Content, Digital Account và Graphic Design.',
+    studentOpportunityEn:
+      'Great internship option for Social Content, Digital Account, and Graphic Design students.',
+    hiringInterns: true,
+    tags: ['Mango Digital', 'Social Media', 'Interactive', 'Digital Creative'],
+    verifiedAt: '2026-12-13',
+  },
+  {
+    id: 28,
+    slug: 'mediaz',
+    name: 'MediaZ',
+    tagline: 'Digital Marketing Agency & cộng đồng chia sẻ kiến thức Marketing',
+    taglineEn: 'Digital marketing agency & active marketing knowledge publisher',
+    excerpt:
+      'Cung cấp giải pháp Digital Marketing tổng thể cho doanh nghiệp vừa và lớn, đồng thời nổi tiếng với hệ thống sách và tài liệu đào tạo Marketing.',
+    excerptEn:
+      'Delivers comprehensive digital marketing services alongside widely read Vietnamese marketing books and training resources.',
+    description:
+      'MediaZ hoạt động mạnh tại cả Hà Nội và TP.HCM, cung cấp dịch vụ quảng cáo đa kênh (Facebook, Google, TikTok), tư vấn chiến lược số, xây dựng thương hiệu và xuất bản nhiều đầu sách thực chiến về Digital Marketing quen thuộc với sinh viên Việt Nam.',
+    descriptionEn:
+      'Operating in Hanoi and HCMC, MediaZ provides multi-channel performance ads, digital strategy, and brand building while publishing practical Vietnamese marketing books popular among students.',
+    category: 'Digital & Performance Marketing',
+    categoryEn: 'Digital & Performance',
+    categorySlug: 'digital-performance',
+    agencyType: 'Local Independent',
+    cities: ['Hà Nội', 'TP.HCM'],
+    headquarters: 'Hà Nội',
+    headquartersEn: 'Hanoi',
+    companySize: 'Mid-size (50–200)',
+    foundedYear: 2014,
+    officialUrl: 'https://mediaz.vn/',
+    services: ['Performance Ads', 'Digital Strategy', 'Content & Social', 'Brand Building', 'Training & Publishing'],
+    servicesEn: ['Performance Ads', 'Digital Strategy', 'Content & Social', 'Brand Building', 'Training & Publishing'],
+    notableClients: ['Vingroup', 'FPT', 'Viettel', 'Ngân hàng & SME đa ngành'],
+    strengths: [
+      'Thế mạnh thực chiến cho nhóm doanh nghiệp vừa và lớn (SME & Enterprise)',
+      'Hệ thống học liệu và đào tạo nội bộ phong phú cho người mới vào nghề',
+      'Đội ngũ tư vấn sát sao theo mục tiêu doanh số',
+    ],
+    strengthsEn: [
+      'Practical growth execution for SMEs and mid-market enterprises',
+      'Rich internal learning materials for junior marketers',
+      'Sales-oriented consulting and campaign management',
+    ],
+    studentOpportunity:
+      'Rất thân thiện với sinh viên thực tập ở các vị trí Content, Ads Executive và Account.',
+    studentOpportunityEn:
+      'Very welcoming to student interns across Content, Paid Ads, and Account roles.',
+    hiringInterns: true,
+    tags: ['MediaZ', 'Digital Marketing', 'SME', 'Performance', 'Hanoi'],
+    verifiedAt: '2026-12-13',
+  },
+  {
+    id: 29,
+    slug: 'on-digitals',
+    name: 'On Digitals',
+    tagline: 'Digital Marketing Agency phục vụ cả doanh nghiệp Việt & quốc tế',
+    taglineEn: 'Full-service digital marketing agency serving Vietnamese & global clients',
+    excerpt:
+      'Chuyên sâu về SEO, Paid Media, Social Media và Web Design, mạnh trong việc giúp các thương hiệu quốc tế thâm nhập thị trường Việt Nam.',
+    excerptEn:
+      'Specializing in SEO, Paid Media, Social Media, and Web Design, with strong expertise helping international brands enter Vietnam.',
+    description:
+      'On Digitals là digital agency độc lập có trụ sở tại TP.HCM với thế mạnh giao tiếp song ngữ và triển khai chiến dịch số toàn diện cho khách hàng trong nước lẫn quốc tế đang mở rộng kinh doanh tại Việt Nam và Đông Nam Á.',
+    descriptionEn:
+      'On Digitals is an independent HCMC digital agency known for bilingual execution across SEO, Paid Media, Social, and Web Design for both local companies and international brands entering Vietnam.',
+    category: 'Digital & Performance Marketing',
+    categoryEn: 'Digital & Performance',
+    categorySlug: 'digital-performance',
+    secondaryCategories: ['seo-content'],
+    agencyType: 'Local Independent',
+    cities: ['TP.HCM'],
+    headquarters: 'TP. Hồ Chí Minh',
+    headquartersEn: 'Ho Chi Minh City',
+    companySize: 'Boutique (< 50)',
+    foundedYear: 2019,
+    officialUrl: 'https://ondigitals.com/',
+    services: ['SEO & Content', 'PPC & Paid Social', 'Social Media Management', 'Website Design', 'Market Entry Digital'],
+    servicesEn: ['SEO & Content', 'PPC & Paid Social', 'Social Media Management', 'Website Design', 'Market Entry Digital'],
+    notableClients: ['Các doanh nghiệp B2B, F&B, Công nghệ và Thương hiệu quốc tế tại VN'],
+    strengths: [
+      'Năng lực làm việc song ngữ Anh – Việt tốt với khách hàng quốc tế',
+      'Kết hợp chặt chẽ giữa SEO, Paid Media và tối ưu giao diện website',
+      'Quy trình báo cáo minh bạch, linh hoạt theo quy mô dự án',
+    ],
+    strengthsEn: [
+      'Strong bilingual English–Vietnamese client servicing for global clients',
+      'Integrated SEO, Paid Media, and conversion-focused web design',
+      'Transparent reporting and agile project delivery',
+    ],
+    studentOpportunity:
+      'Phù hợp cho sinh viên có tiếng Anh tốt muốn trải nghiệm đa dạng công việc Digital (SEO, Content, Ads).',
+    studentOpportunityEn:
+      'Great fit for English-proficient students seeking hands-on exposure across SEO, Content, and Paid Ads.',
+    hiringInterns: true,
+    tags: ['On Digitals', 'Digital', 'SEO', 'Bilingual', 'HCMC'],
+    verifiedAt: '2026-12-13',
+  },
+  {
+    id: 30,
+    slug: 'accesstrade-vietnam',
+    name: 'ACCESSTRADE Vietnam',
+    tagline: 'Nền tảng & mạng lưới Affiliate / Growth Marketing số 1 Việt Nam',
+    taglineEn: 'Vietnam’s #1 Affiliate Marketing & Performance Growth network',
+    excerpt:
+      'Thuộc Interspace (Nhật Bản), kết nối hàng nghìn nhãn hàng thương mại điện tử, tài chính, du lịch với cộng đồng Publisher và KOC khổng lồ.',
+    excerptEn:
+      'Backed by Interspace (Japan), connecting thousands of e-commerce, finance, and travel brands with Vietnam’s largest Publisher & KOC network.',
+    description:
+      'ACCESSTRADE Vietnam là nền tảng tiếp thị liên kết (Affiliate Marketing) và tăng trưởng dựa trên hiệu quả (CPA/CPS) dẫn đầu thị trường Việt Nam. Bên cạnh nền tảng công nghệ, đội ngũ còn cung cấp giải pháp KOC/Social Commerce và tối ưu chuyển đổi toàn phễu.',
+    descriptionEn:
+      'ACCESSTRADE Vietnam leads the country’s Affiliate and CPA/CPS performance growth ecosystem, pairing scalable tracking technology with massive Publisher and KOC social commerce networks.',
+    category: 'Digital & Performance Marketing',
+    categoryEn: 'Digital & Performance',
+    categorySlug: 'digital-performance',
+    secondaryCategories: ['social-kol-influencer'],
+    agencyType: 'Regional Network',
+    cities: ['TP.HCM', 'Hà Nội'],
+    headquarters: 'TP. Hồ Chí Minh',
+    headquartersEn: 'Ho Chi Minh City',
+    companySize: 'Large (200+)',
+    foundedYear: 2015,
+    parentGroup: 'Interspace Co., Ltd.',
+    officialUrl: 'https://accesstrade.vn/',
+    services: ['Affiliate Marketing (CPS/CPA)', 'KOC & Social Commerce', 'App Install Growth', 'Finance Lead Gen', 'E-commerce Solutions'],
+    servicesEn: ['Affiliate Marketing (CPS/CPA)', 'KOC & Social Commerce', 'App Install Growth', 'Finance Lead Gen', 'E-commerce Solutions'],
+    notableClients: ['Shopee', 'Lazada', 'TikTok Shop', 'VPBank', 'Traveloka'],
+    strengths: [
+      'Quy mô mạng lưới Publisher và KOC lớn nhất thị trường Việt Nam',
+      'Mô hình tính phí theo kết quả thực tế (Performance-based CPA/CPS)',
+      'Hệ sinh thái công nghệ đo lường và tự động hóa mạnh mẽ',
+    ],
+    strengthsEn: [
+      'Largest Publisher and KOC ecosystem in Vietnam',
+      'Pure outcome-based CPA/CPS performance model',
+      'Robust tracking and automation infrastructure',
+    ],
+    studentOpportunity:
+      'Sinh viên có thể vừa thực tập tại công ty (Account, Growth, Partner) vừa tự thực hành kiếm thu nhập & học KPI với tư cách Publisher.',
+    studentOpportunityEn:
+      'Students can intern in Growth/Account roles or practice performance metrics firsthand as independent Publishers.',
+    hiringInterns: true,
+    featured: true,
+    tags: ['ACCESSTRADE', 'Affiliate', 'KOC', 'Performance', 'Growth'],
+    verifiedAt: '2026-12-13',
+  },
+  {
+    id: 31,
+    slug: 'seongon',
+    name: 'SEONGON',
+    tagline: 'Google Marketing Agency dẫn đầu về SEO tổng thể PPP & Google Ads',
+    taglineEn: 'Leading Vietnamese Google Marketing agency specializing in holistic SEO & Ads',
+    excerpt:
+      'Tiên phong phương pháp SEO tổng thể PPP (Perfect Planning Process) tại Việt Nam, nổi tiếng với năng lực Google Ads, SEO và đào tạo chuyên sâu.',
+    excerptEn:
+      'Pioneer of the PPP holistic SEO methodology in Vietnam, renowned for Google Ads mastery, technical SEO, and industry training.',
+    description:
+      'SEONGON (thành lập năm 2012) là một trong những agency chuyên sâu về hệ sinh thái Google uy tín nhất tại Việt Nam. Với phương pháp SEO tổng thể PPP tuân thủ nghiêm ngặt hướng dẫn của Google, SEONGON đã đồng hành cùng hàng trăm doanh nghiệp lớn nhỏ xây dựng tăng trưởng organic bền vững.',
+    descriptionEn:
+      'Founded in 2012, SEONGON is one of Vietnam’s most respected Google-focused agencies. Its PPP holistic SEO methodology strictly follows white-hat Google guidelines to build durable organic growth.',
+    category: 'SEO & Content Marketing',
+    categoryEn: 'SEO & Content Marketing',
+    categorySlug: 'seo-content',
+    secondaryCategories: ['digital-performance'],
+    agencyType: 'Local Independent',
+    cities: ['Hà Nội', 'TP.HCM'],
+    headquarters: 'Hà Nội',
+    headquartersEn: 'Hanoi',
+    companySize: 'Mid-size (50–200)',
+    foundedYear: 2012,
+    officialUrl: 'https://seongon.com/',
+    services: ['SEO Tổng thể (PPP)', 'Google Ads Premier', 'Content Marketing', 'Digital Branding', 'SEO & Google Ads Training'],
+    servicesEn: ['Holistic SEO (PPP)', 'Google Ads', 'Content Marketing', 'Digital Branding', 'SEO & Google Ads Training'],
+    notableClients: ['Bệnh viện Thu Cúc', 'Vua Nệm', 'Việt Á', 'Tập đoàn Hoa Sen', 'Sức Khỏe & BĐS'],
+    strengths: [
+      'Phương pháp SEO mũ trắng (White-hat) bài bản, tập trung giá trị dài hạn',
+      'Đội ngũ chuyên gia Google Ads và SEO giàu kinh nghiệm thực chiến',
+      'Kho tài liệu và chia sẻ kiến thức cộng đồng rất hữu ích cho sinh viên',
+    ],
+    strengthsEn: [
+      'Disciplined white-hat SEO methodology focused on long-term equity',
+      'Experienced Google Ads and Technical SEO specialists',
+      'Generous educational resources widely used by Vietnamese students',
+    ],
+    studentOpportunity:
+      'Môi trường học nghề lý tưởng cho sinh viên định hướng SEO Specialist, Content SEO và Google Ads Executive tại Hà Nội & TP.HCM.',
+    studentOpportunityEn:
+      'Ideal training ground for aspiring SEO Specialists, Content Strategists, and Google Ads Executives in Hanoi & HCMC.',
+    hiringInterns: true,
+    featured: true,
+    tags: ['SEONGON', 'SEO', 'Google Ads', 'Content Marketing', 'PPP'],
+    verifiedAt: '2026-12-13',
+  },
+  {
+    id: 32,
+    slug: 'gtv-seo',
+    name: 'GTV SEO',
+    tagline: 'Inbound Marketing & SEO Agency nổi bật về Semantic SEO & Entity',
+    taglineEn: 'Inbound Marketing & SEO agency recognized for Semantic SEO & Entity building',
+    excerpt:
+      'Chuyên sâu về SEO tổng thể, Entity Building, Inbound Marketing và chuyển đổi traffic tìm kiếm thành doanh thu cho doanh nghiệp.',
+    excerptEn:
+      'Specializing in holistic SEO, Entity Building, Inbound Marketing, and turning organic search traffic into measurable revenue.',
+    description:
+      'GTV SEO là một trong những agency SEO tiên phong phổ cập tư duy Semantic SEO, Entity và Inbound Marketing tại Việt Nam. Agency tập trung xây dựng chiến lược nội dung chuyên sâu theo hành trình khách hàng giúp doanh nghiệp chiếm lĩnh vị trí cao trên công cụ tìm kiếm.',
+    descriptionEn:
+      'GTV SEO helped popularize Semantic SEO, Entity optimization, and Inbound Marketing in Vietnam, crafting deep funnel-aligned content strategies that drive sustainable organic rankings and leads.',
+    category: 'SEO & Content Marketing',
+    categoryEn: 'SEO & Content Marketing',
+    categorySlug: 'seo-content',
+    agencyType: 'Local Independent',
+    cities: ['TP.HCM'],
+    headquarters: 'TP. Hồ Chí Minh',
+    headquartersEn: 'Ho Chi Minh City',
+    companySize: 'Mid-size (50–200)',
+    foundedYear: 2016,
+    officialUrl: 'https://gtvseo.com/',
+    services: ['SEO Tổng thể', 'Entity & Semantic SEO', 'Inbound Marketing', 'Content Strategy', 'SEO Audit'],
+    servicesEn: ['Holistic SEO', 'Entity & Semantic SEO', 'Inbound Marketing', 'Content Strategy', 'SEO Audit'],
+    notableClients: ['Các doanh nghiệp B2B, Thẩm mỹ, Nội thất, Giáo dục & Thương mại điện tử'],
+    strengths: [
+      'Chuyên môn kỹ thuật sâu về Semantic SEO, Entity và cấu trúc website',
+      'Gắn chặt mục tiêu SEO với tỷ lệ chuyển đổi (Conversion) của doanh nghiệp',
+      'Cộng đồng chia sẻ kiến thức SEO lớn mạnh tại Việt Nam',
+    ],
+    strengthsEn: [
+      'Deep technical focus on Semantic SEO, Entity graphs, and site architecture',
+      'Ties organic search rankings directly to business conversions',
+      'Strong SEO learning community across Vietnam',
+    ],
+    studentOpportunity:
+      'Tuyển dụng thường xuyên SEO Intern, Content Writer và Inbound Marketing Executive tại TP.HCM.',
+    studentOpportunityEn:
+      'Regularly recruits SEO Interns, Content Writers, and Inbound Marketing Executives in HCMC.',
+    hiringInterns: true,
+    featured: true,
+    tags: ['GTV SEO', 'Semantic SEO', 'Entity', 'Inbound Marketing', 'HCMC'],
+    verifiedAt: '2026-12-13',
+  },
+  {
+    id: 33,
+    slug: 'toponseek',
+    name: 'TOS (TopOnSeek)',
+    tagline: 'SEO & Search Marketing Agency chuyên dự án quy mô lớn & đa quốc gia',
+    taglineEn: 'Enterprise SEO & Search Marketing agency serving regional & global clients',
+    excerpt:
+      'Chuyên cung cấp dịch vụ SEO tổng thể, Technical SEO, Content đa ngôn ngữ và AI Search Optimization (GEO) với văn phòng tại 3 thành phố lớn.',
+    excerptEn:
+      'Delivering enterprise SEO, Technical SEO, multilingual content, and AI Search Optimization (GEO) across 3 major Vietnamese cities.',
+    description:
+      'TOS (TopOnSeek) là agency chuyên sâu về Search Marketing được tin tưởng bởi nhiều tập đoàn ngân hàng, bảo hiểm, y tế, thương mại điện tử và SaaS tại Việt Nam cũng như quốc tế. TOS nổi bật với quy trình quản trị dự án chặt chẽ và năng lực Technical SEO vững vàng.',
+    descriptionEn:
+      'TOS (TopOnSeek) is a specialized Search Marketing agency trusted by major banking, insurance, healthcare, e-commerce, and SaaS brands in Vietnam and abroad, known for rigorous Technical SEO and scalable content operations.',
+    category: 'SEO & Content Marketing',
+    categoryEn: 'SEO & Content Marketing',
+    categorySlug: 'seo-content',
+    agencyType: 'Local Independent',
+    cities: ['TP.HCM', 'Hà Nội', 'Đà Nẵng'],
+    headquarters: 'TP. Hồ Chí Minh',
+    headquartersEn: 'Ho Chi Minh City',
+    companySize: 'Mid-size (50–200)',
+    foundedYear: 2016,
+    officialUrl: 'https://www.toponseek.com/',
+    services: ['Enterprise SEO', 'Technical SEO Audit', 'AI Search / GEO', 'Multilingual Content', 'Conversion Rate Optimization'],
+    servicesEn: ['Enterprise SEO', 'Technical SEO Audit', 'AI Search / GEO', 'Multilingual Content', 'Conversion Rate Optimization'],
+    notableClients: ['Prudential', 'FWD', 'Nguyễn Kim', 'Bệnh viện Hoàn Mỹ', 'Các tập đoàn tài chính'],
+    strengths: [
+      'Năng lực xử lý các website quy mô lớn (Enterprise & E-commerce)',
+      'Đón đầu xu hướng AI Search / GEO và SEO đa ngôn ngữ',
+      'Hiện diện tại cả TP.HCM, Hà Nội và Đà Nẵng',
+    ],
+    strengthsEn: [
+      'Proven capability handling large-scale enterprise and e-commerce sites',
+      'Early mover in AI Search / GEO and multilingual SEO',
+      'Offices across HCMC, Hanoi, and Da Nang',
+    ],
+    studentOpportunity:
+      'Cơ hội thực tập SEO & Content chuyên nghiệp tại TP.HCM, Hà Nội và Đà Nẵng với lộ trình thăng tiến rõ ràng.',
+    studentOpportunityEn:
+      'Structured SEO & Content internships across HCMC, Hanoi, and Da Nang with clear career progression.',
+    hiringInterns: true,
+    tags: ['TOS', 'TopOnSeek', 'Enterprise SEO', 'Technical SEO', 'GEO', 'Da Nang'],
+    verifiedAt: '2026-12-13',
+  },
+  {
+    id: 34,
+    slug: 'foogleseo',
+    name: 'FOOGLESEO',
+    tagline: 'SEO Agency thực chiến tập trung tăng trưởng lưu lượng & chuyển đổi',
+    taglineEn: 'Practical SEO agency focused on organic traffic & lead conversion',
+    excerpt:
+      'Cung cấp dịch vụ SEO tổng thể, đào tạo SEO và tư vấn cấu trúc website chuẩn tìm kiếm cho doanh nghiệp SME và thương mại điện tử.',
+    excerptEn:
+      'Provides holistic SEO services, search-friendly site architecture consulting, and SEO training for SMEs and e-commerce.',
+    description:
+      'FOOGLESEO hoạt động tại TP.HCM, tập trung giải quyết bài toán tăng trưởng organic bền vững thông qua tối ưu kỹ thuật, chiến lược từ khóa theo ý định tìm kiếm (Search Intent) và xây dựng hệ thống nội dung chuẩn E-E-A-T.',
+    descriptionEn:
+      'Based in HCMC, FOOGLESEO drives durable organic growth through technical optimization, search-intent keyword strategies, and E-E-A-T compliant content systems.',
+    category: 'SEO & Content Marketing',
+    categoryEn: 'SEO & Content Marketing',
+    categorySlug: 'seo-content',
+    agencyType: 'Local Independent',
+    cities: ['TP.HCM'],
+    headquarters: 'TP. Hồ Chí Minh',
+    headquartersEn: 'Ho Chi Minh City',
+    companySize: 'Boutique (< 50)',
+    foundedYear: 2018,
+    officialUrl: 'https://foogleseo.com/',
+    services: ['SEO Tổng thể', 'SEO E-commerce', 'Audit & Phục hồi SEO', 'Content Chuẩn E-E-A-T', 'Tư vấn SEO In-house'],
+    servicesEn: ['Holistic SEO', 'E-commerce SEO', 'SEO Audit & Recovery', 'E-E-A-T Content', 'In-house SEO Consulting'],
+    notableClients: ['Các thương hiệu bán lẻ, nha khoa, nội thất và dịch vụ B2B tại TP.HCM'],
+    strengths: [
+      'Quy trình tối ưu rõ ràng, bám sát Search Intent và chuyển đổi khách hàng',
+      'Kinh nghiệm xử lý các dự án phục hồi traffic và tối ưu SEO E-commerce',
+      'Môi trường gọn nhẹ, dễ tiếp cận kiến thức thực tế từ đầu đến cuối dự án',
+    ],
+    strengthsEn: [
+      'Clear workflow anchored in search intent and lead conversion',
+      'Hands-on expertise in traffic recovery and e-commerce SEO',
+      'Lean team offering end-to-end project visibility for juniors',
+    ],
+    studentOpportunity:
+      'Phù hợp với sinh viên muốn học thực chiến toàn bộ quy trình SEO từ nghiên cứu từ khóa đến On-page và Audit.',
+    studentOpportunityEn:
+      'Great for students wanting hands-on practice from keyword research to on-page optimization and audits.',
+    hiringInterns: true,
+    tags: ['FOOGLESEO', 'SEO', 'Content', 'E-E-A-T', 'HCMC'],
+    verifiedAt: '2026-12-13',
+  },
+  {
+    id: 35,
+    slug: 'metub-network',
+    name: 'METUB Network',
+    tagline: 'Mạng lưới đa kênh (MCN) & Influencer Marketing hàng đầu Việt Nam',
+    taglineEn: 'Vietnam’s leading Multi-Channel Network (MCN) & Creator Economy hub',
+    excerpt:
+      'Đối tác chính thức của YouTube tại Việt Nam, quản lý hàng nghìn nhà sáng tạo nội dung hàng đầu và triển khai chiến dịch Influencer/Creator quy mô lớn.',
+    excerptEn:
+      'Official YouTube partner in Vietnam managing thousands of top creators and executing large-scale influencer & branded entertainment campaigns.',
+    description:
+      'METUB Network là một trong những công ty giải trí số và mạng lưới sáng tạo nội dung (MCN) lớn nhất Việt Nam. METUB kết nối thương hiệu với hàng nghìn YouTuber, TikToker và nghệ sĩ hàng đầu thông qua các chiến dịch Influencer Marketing, Music Marketing và nội dung giải trí số.',
+    descriptionEn:
+      'METUB Network is one of Vietnam’s largest digital entertainment and creator networks, connecting brands with thousands of top YouTubers, TikTokers, and artists via influencer and music marketing campaigns.',
+    category: 'Social Media & KOL / Influencer',
+    categoryEn: 'Social & Influencer Marketing',
+    categorySlug: 'social-kol-influencer',
+    secondaryCategories: ['production-video'],
+    agencyType: 'Local Independent',
+    cities: ['TP.HCM', 'Hà Nội'],
+    headquarters: 'TP. Hồ Chí Minh',
+    headquartersEn: 'Ho Chi Minh City',
+    companySize: 'Large (200+)',
+    foundedYear: 2014,
+    officialUrl: 'https://metub.net/',
+    services: ['Influencer & Creator Marketing', 'YouTube MCN & Rights', 'TikTok Shop & Social Commerce', 'Branded Content', 'Talent Management'],
+    servicesEn: ['Influencer & Creator Marketing', 'YouTube MCN & Rights', 'TikTok Shop & Social Commerce', 'Branded Content', 'Talent Management'],
+    notableClients: ['Shopee', 'Samsung', 'PepsiCo', 'Unilever', 'Garena'],
+    strengths: [
+      'Mạng lưới Creator, YouTuber và nghệ sĩ thuộc nhóm lớn nhất Việt Nam',
+      'Am hiểu sâu thuật toán nền tảng video (YouTube, TikTok) và kinh tế sáng tạo',
+      'Năng lực sản xuất và phân phối nội dung giải trí thương hiệu quy mô lớn',
+    ],
+    strengthsEn: [
+      'One of Vietnam’s largest networks of creators, YouTubers, and artists',
+      'Deep mastery of video platform algorithms (YouTube, TikTok) and creator monetization',
+      'High-scale branded entertainment production and distribution',
+    ],
+    studentOpportunity:
+      'Môi trường siêu hấp dẫn cho sinh viên Gen Z yêu thích Creator Economy, Booking KOL, Social Media và Content Production.',
+    studentOpportunityEn:
+      'Exciting workplace for Gen Z students passionate about the Creator Economy, KOL Management, and Social Video.',
+    hiringInterns: true,
+    featured: true,
+    tags: ['METUB', 'MCN', 'YouTube', 'KOL', 'Influencer', 'Creator Economy'],
+    verifiedAt: '2026-12-13',
+  },
+  {
+    id: 36,
+    slug: 'yeah1-group',
+    name: 'Yeah1 Group',
+    tagline: 'Tập đoàn truyền thông giải trí số, Social Media & sản xuất Show lớn',
+    taglineEn: 'Digital media, social ecosystem & blockbuster entertainment production group',
+    excerpt:
+      'Sở hữu hệ sinh thái kênh mạng xã hội phủ sóng rộng, năng lực sản xuất các show giải trí đình đám và giải pháp Social Commerce.',
+    excerptEn:
+      'Owns a massive social media channel ecosystem, blockbuster entertainment IP production, and social commerce capabilities.',
+    description:
+      'Yeah1 Group (niêm yết HOSE: YEG) là một trong những tập đoàn truyền thông đa nền tảng nổi tiếng nhất Việt Nam, kết hợp sản xuất các chương trình truyền hình/giải trí quy mô lớn, quản trị hệ thống kênh số và triển khai thương mại xã hội (Livestream/Social Commerce).',
+    descriptionEn:
+      'Yeah1 Group (HOSE: YEG) is a prominent Vietnamese multi-platform media group combining mega-scale entertainment show production, digital channel networks, and livestream social commerce.',
+    category: 'Social Media & KOL / Influencer',
+    categoryEn: 'Social & Influencer Marketing',
+    categorySlug: 'social-kol-influencer',
+    secondaryCategories: ['production-video', 'media-ooh'],
+    agencyType: 'Holding Group',
+    cities: ['TP.HCM', 'Hà Nội'],
+    headquarters: 'TP. Hồ Chí Minh',
+    headquartersEn: 'Ho Chi Minh City',
+    companySize: 'Large (200+)',
+    foundedYear: 2006,
+    officialUrl: 'https://yeah1group.com/',
+    services: ['Social Media Ecosystem', 'Entertainment Show Production', 'Branded Content', 'Livestream & Social Commerce', 'KOL & Artist Marketing'],
+    servicesEn: ['Social Media Ecosystem', 'Entertainment Show Production', 'Branded Content', 'Livestream & Social Commerce', 'KOL & Artist Marketing'],
+    notableClients: ['Các nhãn hàng FMCG, Ngân hàng, Điện tử & Thương mại điện tử lớn'],
+    strengths: [
+      'Sức lan tỏa mạnh mẽ trên mạng xã hội và truyền thông giải trí đại chúng',
+      'Năng lực sản xuất các chương trình giải trí có lượng xem kỷ lục',
+      'Tiên phong kết hợp giải trí với bán hàng trực tiếp (Shoppertainment)',
+    ],
+    strengthsEn: [
+      'Massive reach across social channels and mainstream entertainment',
+      'Proven production muscle behind record-breaking entertainment shows',
+      'Early leader in blending entertainment with live social commerce',
+    ],
+    studentOpportunity:
+      'Cơ hội thực tập cho sinh viên ngành Truyền thông đa phương tiện, Marketing giải trí, Social Content và Livestream Commerce.',
+    studentOpportunityEn:
+      'Internship pathways for Multimedia, Entertainment Marketing, Social Content, and Livestream Commerce students.',
+    hiringInterns: true,
+    tags: ['Yeah1', 'Social Media', 'Entertainment', 'Shoppertainment', 'KOL'],
+    verifiedAt: '2026-12-13',
+  },
+  {
+    id: 37,
+    slug: 'revu-vietnam',
+    name: 'REVU Vietnam',
+    tagline: 'Nền tảng Influencer & Content Marketing dẫn đầu từ Hàn Quốc tại VN',
+    taglineEn: 'Leading Korean-backed Influencer & KOC Content Marketing platform in Vietnam',
+    excerpt:
+      'Trực thuộc Clever Group và REVU Corporation (Hàn Quốc), chuyên triển khai chiến dịch Micro-Influencer, KOC Review và Seeding quy mô lớn.',
+    excerptEn:
+      'Joint venture of Clever Group and REVU Corporation (Korea), powering scalable Micro-Influencer, KOC review, and seeding campaigns.',
+    description:
+      'REVU Vietnam là nền tảng kết nối thương hiệu với hàng chục nghìn Reviewer, KOC và Influencer trên TikTok, Facebook, Instagram và YouTube. REVU đặc biệt mạnh ở các chiến dịch đánh giá sản phẩm thực tế (Review), mở bán sản phẩm mới và tối ưu nhận diện tự nhiên.',
+    descriptionEn:
+      'REVU Vietnam connects brands with tens of thousands of Reviewers, KOCs, and Influencers across TikTok, Facebook, Instagram, and YouTube—excelling in authentic product reviews, launches, and organic buzz.',
+    category: 'Social Media & KOL / Influencer',
+    categoryEn: 'Social & Influencer Marketing',
+    categorySlug: 'social-kol-influencer',
+    agencyType: 'Regional Network',
+    cities: ['TP.HCM', 'Hà Nội'],
+    headquarters: 'TP. Hồ Chí Minh',
+    headquartersEn: 'Ho Chi Minh City',
+    companySize: 'Mid-size (50–200)',
+    parentGroup: 'Clever Group / REVU Corp',
+    officialUrl: 'https://vn.revu.net/',
+    services: ['KOC & Micro-Influencer', 'Product Review Campaigns', 'TikTok & Social Seeding', 'Influencer Analytics', 'Social Commerce'],
+    servicesEn: ['KOC & Micro-Influencer', 'Product Review Campaigns', 'TikTok & Social Seeding', 'Influencer Analytics', 'Social Commerce'],
+    notableClients: ['L’Oréal', 'Samsung', 'Unilever', 'Shopee', 'Các thương hiệu Mỹ phẩm & F&B'],
+    strengths: [
+      'Nền tảng công nghệ quản lý hàng trăm đến hàng nghìn KOC cùng lúc',
+      'Tối ưu chi phí trên từng nội dung review chân thực (UGC)',
+      'Đo lường hiệu quả chiến dịch Influencer minh bạch theo dữ liệu',
+    ],
+    strengthsEn: [
+      'Platform-enabled management of hundreds to thousands of KOCs simultaneously',
+      'Cost-efficient generation of authentic user-generated reviews',
+      'Data-backed influencer campaign analytics and reporting',
+    ],
+    studentOpportunity:
+      'Phù hợp cho sinh viên yêu thích Influencer/KOC Marketing, Account Executive và Social Media.',
+    studentOpportunityEn:
+      'Great fit for students interested in Influencer/KOC Marketing, Account Management, and Social Media.',
+    hiringInterns: true,
+    tags: ['REVU', 'KOC', 'Influencer', 'Micro-Influencer', 'UGC'],
+    verifiedAt: '2026-12-13',
+  },
+  {
+    id: 38,
+    slug: 'gup-media-schannel',
+    name: 'Schannel Network',
+    tagline: 'Hệ sinh thái truyền thông công nghệ – giải trí hàng đầu cho Gen Z',
+    taglineEn: 'Vietnam’s premier tech & lifestyle youth creator network for Gen Z',
+    excerpt:
+      'Mạng lưới sáng tạo nội dung công nghệ, đời sống và giải trí với hàng chục triệu người theo dõi trên YouTube, TikTok và Facebook.',
+    excerptEn:
+      'Tech, lifestyle, and entertainment creator ecosystem reaching tens of millions of Vietnamese Gen Z viewers on YouTube and TikTok.',
+    description:
+      'Schannel Network khởi đầu từ kênh review công nghệ và mở rộng thành hệ sinh thái truyền thông đa kênh trẻ trung hàng đầu Việt Nam tại cả Hà Nội và TP.HCM. Đơn vị là cầu nối đắc lực cho các hãng công nghệ, điện tử, FMCG và thương mại điện tử tiếp cận thế hệ trẻ.',
+    descriptionEn:
+      'Born as a tech review channel, Schannel Network has evolved into one of Vietnam’s most influential youth media ecosystems in Hanoi and HCMC, bridging tech, FMCG, and e-commerce brands with Gen Z.',
+    category: 'Social Media & KOL / Influencer',
+    categoryEn: 'Social & Influencer Marketing',
+    categorySlug: 'social-kol-influencer',
+    agencyType: 'Local Independent',
+    cities: ['Hà Nội', 'TP.HCM'],
+    headquarters: 'Hà Nội',
+    headquartersEn: 'Hanoi',
+    companySize: 'Mid-size (50–200)',
+    foundedYear: 2012,
+    officialUrl: 'https://schannel.vn/',
+    services: ['Tech & Lifestyle Reviews', 'Branded Short-form Video', 'Creator Partnerships', 'Social Campaigns', 'Youth Media'],
+    servicesEn: ['Tech & Lifestyle Reviews', 'Branded Short-form Video', 'Creator Partnerships', 'Social Campaigns', 'Youth Media'],
+    notableClients: ['Samsung', 'Apple Retailers', 'Xiaomi', 'Oppo', 'Shopee'],
+    strengths: [
+      'Độ phủ và mức độ tin cậy cực cao với tệp khán giả Gen Z và yêu công nghệ',
+      'Tốc độ sản xuất nội dung video ngắn và dài cực nhanh, bắt trend tự nhiên',
+      'Đội ngũ VJ/Creator sở hữu cộng đồng người hâm mộ trung thành',
+    ],
+    strengthsEn: [
+      'Exceptional reach and trust among Gen Z and tech-savvy audiences',
+      'High-velocity short-form and long-form video production',
+      'In-house roster of beloved hosts and creators',
+    ],
+    studentOpportunity:
+      'Cơ hội thực tập cực tốt cho sinh viên sáng tạo nội dung video, biên tập, quay dựng và truyền thông mạng xã hội.',
+    studentOpportunityEn:
+      'Fun, fast-paced internship option for students in video creation, editing, scriptwriting, and social media.',
+    hiringInterns: true,
+    tags: ['Schannel', 'Gen Z', 'Tech Review', 'TikTok', 'YouTube'],
+    verifiedAt: '2026-12-13',
+  },
+  {
+    id: 39,
+    slug: 'fpt-online',
+    name: 'FPT Online',
+    tagline: 'Đơn vị truyền thông số, báo chí (VnExpress) & tổ chức giải chạy/sự kiện',
+    taglineEn: 'Leading digital media, publishing (VnExpress) & experiential events powerhouse',
+    excerpt:
+      'Vận hành hệ thống báo điện tử lớn nhất Việt Nam (VnExpress) cùng giải pháp quảng cáo số, Native Content và hệ thống sự kiện thể thao quy mô lớn.',
+    excerptEn:
+      'Operates Vietnam’s largest digital news network (VnExpress) alongside digital ad solutions, native content, and flagship events.',
+    description:
+      'FPT Online (thuộc Tập đoàn FPT) giữ vai trò trung tâm trong hệ sinh thái truyền thông trực tuyến Việt Nam. Ngoài khai thác quảng cáo hiển thị và bài PR/Native trên VnExpress, Ngoisao, FPT Online còn tổ chức hàng loạt sự kiện tầm cỡ quốc gia như VnExpress Marathon, Tech Awards.',
+    descriptionEn:
+      'Part of FPT Corporation, FPT Online anchors Vietnam’s digital publishing landscape via VnExpress and Ngoisao, offering display, native PR, programmatic solutions, and nationwide events like VnExpress Marathon and Tech Awards.',
+    category: 'Hoạch định Media & OOH',
+    categoryEn: 'Media Buying & OOH',
+    categorySlug: 'media-ooh',
+    secondaryCategories: ['pr-communications', 'event-activation'],
+    agencyType: 'Holding Group',
+    cities: ['Hà Nội', 'TP.HCM', 'Đà Nẵng'],
+    headquarters: 'TP. Hồ Chí Minh',
+    headquartersEn: 'Ho Chi Minh City',
+    companySize: 'Large (200+)',
+    foundedYear: 2007,
+    parentGroup: 'FPT Corporation',
+    officialUrl: 'https://fptonline.net/',
+    services: ['Digital Publishing & PR', 'Native & Branded Content', 'Display & Programmatic Ads', 'Event & Marathon IP', 'B2B Sponsorship'],
+    servicesEn: ['Digital Publishing & PR', 'Native & Branded Content', 'Display & Programmatic Ads', 'Event & Marathon IP', 'B2B Sponsorship'],
+    notableClients: ['Các ngân hàng, hãng xe, tập đoàn công nghệ và bất động sản hàng đầu'],
+    strengths: [
+      'Sở hữu nền tảng báo chí trực tuyến có lượng độc giả lớn nhất Việt Nam',
+      'Độ uy tín cao, phù hợp cho truyền thông thương hiệu và PR doanh nghiệp',
+      'Năng lực kết hợp giữa truyền thông báo chí số và sự kiện cộng đồng quy mô lớn',
+    ],
+    strengthsEn: [
+      'Operates Vietnam’s highest-traffic digital news ecosystem',
+      'High editorial credibility ideal for corporate PR and brand trust',
+      'Unique synergy between digital media reach and mass community events',
+    ],
+    studentOpportunity:
+      'Cơ hội thực tập ở mảng Media Sales, Content Marketing, PR và Event Operations tại Hà Nội & TP.HCM.',
+    studentOpportunityEn:
+      'Internships across Media Sales, Content Marketing, PR, and Event Operations in Hanoi & HCMC.',
+    hiringInterns: true,
+    tags: ['FPT Online', 'VnExpress', 'Digital Media', 'PR', 'Marathon'],
+    verifiedAt: '2026-12-13',
+  },
+  {
+    id: 40,
+    slug: 'mcv-group',
+    name: 'MCV Group',
+    tagline: 'Mạng lưới sản xuất nội dung số, MCN & truyền thông đa nền tảng',
+    taglineEn: 'Multi-platform digital content studio, MCN & social commerce network',
+    excerpt:
+      'Nổi tiếng với hệ thống chương trình truyền hình – số ăn khách, mạng lưới đối tác TikTok/YouTube/Facebook và giải pháp thương mại xã hội.',
+    excerptEn:
+      'Known for hit TV-to-digital shows, official TikTok/YouTube/Facebook MCN partnerships, and social commerce solutions.',
+    description:
+      'MCV Group là một trong những nhà sản xuất nội dung số và mạng lưới đa kênh (MCN) có độ phủ lớn tại Việt Nam, nổi tiếng với các chương trình thực tế, talkshow cộng đồng và hệ sinh thái kênh truyền thông phủ rộng nhiều tệp khán giả.',
+    descriptionEn:
+      'MCV Group is a major Vietnamese digital content studio and multi-channel network, recognized for popular reality shows, community talkshows, and multi-platform social commerce.',
+    category: 'Social Media & KOL / Influencer',
+    categoryEn: 'Social & Influencer Marketing',
+    categorySlug: 'social-kol-influencer',
+    secondaryCategories: ['production-video'],
+    agencyType: 'Local Independent',
+    cities: ['TP.HCM', 'Hà Nội'],
+    headquarters: 'TP. Hồ Chí Minh',
+    headquartersEn: 'Ho Chi Minh City',
+    companySize: 'Large (200+)',
+    foundedYear: 2007,
+    officialUrl: 'https://mcv.com.vn/',
+    services: ['Digital Content Production', 'MCN (TikTok/YouTube)', 'Branded Reality Shows', 'Livestream & Social Commerce', 'KOL Booking'],
+    servicesEn: ['Digital Content Production', 'MCN (TikTok/YouTube)', 'Branded Reality Shows', 'Livestream & Social Commerce', 'KOL Booking'],
+    notableClients: ['Các thương hiệu FMCG, Thương mại điện tử, Chăm sóc sức khỏe & Gia dụng'],
+    strengths: [
+      'Hệ thống hàng trăm kênh nội dung đa nền tảng với lượng xem ổn định',
+      'Thế mạnh sản xuất các chương trình giải trí – cộng đồng gần gũi khán giả Việt',
+      'Đẩy mạnh tích hợp nội dung giải trí với TikTok Shop và Livestream',
+    ],
+    strengthsEn: [
+      'Hundreds of multi-platform channels delivering consistent mass viewership',
+      'Strong craft in relatable Vietnamese reality and community formats',
+      'Active integration of entertainment content with TikTok Shop',
+    ],
+    studentOpportunity:
+      'Phù hợp cho sinh viên yêu thích sản xuất nội dung số, quản trị kênh TikTok/YouTube và Social Commerce.',
+    studentOpportunityEn:
+      'Great match for students pursuing digital content production, TikTok/YouTube channel growth, and social commerce.',
+    hiringInterns: true,
+    tags: ['MCV', 'MCN', 'Content Studio', 'TikTok', 'Social Commerce'],
+    verifiedAt: '2026-12-13',
+  },
+];
