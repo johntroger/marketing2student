@@ -1,6 +1,42 @@
 {
   "generatedAt": "2026-12-01T09:12:18.218Z",
   "articles": {
+    "full-funnel-marketing-tofu-mofu-bofu": {
+      "title": "Design a Full Funnel with TOFU, MOFU and BOFU",
+      "excerpt": "Choose content, signals and next steps for every funnel stage, then measure whether buyers receive the promised value."
+    },
+    "aida-bien-tap-thong-diep-quang-cao": {
+      "title": "Edit an Advertising Message with AIDA",
+      "excerpt": "Use Attention, Interest, Desire and Action to write, review and test a message for the same audience."
+    },
+    "aarrr-tim-diem-nghen-tang-truong": {
+      "title": "Find Growth Bottlenecks with AARRR",
+      "excerpt": "Define five events by user cohort to identify which growth step to investigate first."
+    },
+    "multi-channel-omnichannel-noi-diem-cham": {
+      "title": "Plan Multiple Channels and Connect Omnichannel Touchpoints",
+      "excerpt": "Assign roles to the website, email and check-in desk, then design a handoff that preserves the registration journey."
+    },
+    "peso-paid-earned-shared-owned-media": {
+      "title": "Coordinate Paid, Earned, Shared and Owned Media with PESO",
+      "excerpt": "Build activities and metrics for four media types around one workshop sample, from the landing page to communities and advertising."
+    },
+    "ke-hoach-marketing-nam-quy-thang": {
+      "title": "Turn an Annual Marketing Plan into Quarterly Goals and Monthly Work",
+      "excerpt": "Break an annual goal into quarterly milestones and a monthly schedule, with owners and review criteria."
+    },
+    "du-bao-kich-ban-phan-bo-ngan-sach-roas": {
+      "title": "Forecast Three Scenarios and Allocate Budget When ROAS Is High",
+      "excerpt": "Build low, base and high forecasts, then calculate the incremental contribution needed before raising ad spend."
+    },
+    "kpi-okr-cho-chien-dich-marketing": {
+      "title": "Set KPIs and OKRs for a Marketing Campaign",
+      "excerpt": "Write objectives, key results and monitoring metrics for a hypothetical enrolment campaign."
+    },
+    "marketing-audit-phan-tich-hieu-suat": {
+      "title": "Run a Marketing Audit and Choose What to Improve First",
+      "excerpt": "Audit goals, data, channels and touchpoints to choose a hypothesis to test before changing strategy."
+    },
     "chien-luoc-digital-marketing-tu-muc-tieu-den-do-luong": {
       "title": "Digital Marketing Strategy From Objectives to Measurement",
       "excerpt": "Build a one-page strategy for a workshop. Connect business and marketing objectives to conversion assumptions and rules for changing course."

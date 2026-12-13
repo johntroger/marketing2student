@@ -1,4 +1,13 @@
 import { Article } from '../types';
+import { digitalStrategyFullFunnelArticle } from './blog/digitalStrategyFullFunnel';
+import { digitalStrategyAidaArticle } from './blog/digitalStrategyAida';
+import { digitalStrategyAarrrArticle } from './blog/digitalStrategyAarrr';
+import { digitalStrategyOmnichannelArticle } from './blog/digitalStrategyOmnichannel';
+import { digitalStrategyPesoArticle } from './blog/digitalStrategyPeso';
+import { digitalStrategyAnnualPlanArticle } from './blog/digitalStrategyAnnualPlan';
+import { digitalStrategyBudgetScenariosArticle } from './blog/digitalStrategyBudgetScenarios';
+import { digitalStrategyKpiOkrArticle } from './blog/digitalStrategyKpiOkr';
+import { digitalStrategyAuditArticle } from './blog/digitalStrategyAudit';
 import { digitalStrategyGoalsArticle } from './blog/digitalStrategyGoals';
 import { digitalStrategyStpArticle } from './blog/digitalStrategyStp';
 import { digitalStrategyRaceArticle } from './blog/digitalStrategyRace';
@@ -23,6 +32,15 @@ import { customerInterviewInsightArticle } from './blog/customerInterviewInsight
 import { discountProfitArticle } from './blog/discountProfit';
 
 export const articles: Article[] = [
+  digitalStrategyFullFunnelArticle,
+  digitalStrategyAidaArticle,
+  digitalStrategyAarrrArticle,
+  digitalStrategyOmnichannelArticle,
+  digitalStrategyPesoArticle,
+  digitalStrategyAnnualPlanArticle,
+  digitalStrategyBudgetScenariosArticle,
+  digitalStrategyKpiOkrArticle,
+  digitalStrategyAuditArticle,
   digitalStrategyGoalsArticle,
   digitalStrategyStpArticle,
   digitalStrategyRaceArticle,

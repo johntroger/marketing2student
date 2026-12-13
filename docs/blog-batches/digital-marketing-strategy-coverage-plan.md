@@ -50,3 +50,17 @@ Nguồn khởi điểm cho biên tập gồm OpenStax về kế hoạch và STP,
 - Mỗi bài xuất bản có ảnh bìa, metadata EN, quiz VI/EN và đúng chuyên mục theo quy trình Blog.
 - Bản đồ liên kết đúng slug bài cho từng đề mục. Một bài được gắn vào nhiều đề mục khi từng mục có phần nội dung thực chất riêng.
 - Sau mỗi đợt xuất bản, đối chiếu số mục có bài với mốc kế hoạch. Khi kết thúc, mở lần lượt 39 bộ lọc trên website và kiểm tra mỗi kết quả có ít nhất một bài đã xuất bản, mở được ở VI và EN.
+
+## Tích hợp đợt 2
+
+Đợt 2 thêm chín bài và phủ 14 đề mục còn trống. Đối chiếu dữ liệu Blog bằng logic lọc của website, cả 39 đề mục đều có ít nhất một bài đã đăng ký xuất bản. Mỗi bài có ảnh bìa, metadata EN và quiz VI/EN.
+
+- Thiết kế Full Funnel với TOFU, MOFU và BOFU. [Đọc bài](https://marketing2student.com/full-funnel-marketing-tofu-mofu-bofu)
+- Biên tập thông điệp quảng cáo bằng AIDA. [Đọc bài](https://marketing2student.com/aida-bien-tap-thong-diep-quang-cao)
+- Tìm điểm nghẽn tăng trưởng bằng AARRR. [Đọc bài](https://marketing2student.com/aarrr-tim-diem-nghen-tang-truong)
+- Lập kế hoạch đa kênh và nối điểm chạm omnichannel. [Đọc bài](https://marketing2student.com/multi-channel-omnichannel-noi-diem-cham)
+- Phối hợp Paid, Earned, Shared và Owned bằng PESO. [Đọc bài](https://marketing2student.com/peso-paid-earned-shared-owned-media)
+- Từ kế hoạch Marketing năm đến mục tiêu quý và công việc tháng. [Đọc bài](https://marketing2student.com/ke-hoach-marketing-nam-quy-thang)
+- Dự báo ba kịch bản và phân bổ ngân sách khi ROAS cao. [Đọc bài](https://marketing2student.com/du-bao-kich-ban-phan-bo-ngan-sach-roas)
+- Thiết lập KPI và OKR cho một chiến dịch Marketing. [Đọc bài](https://marketing2student.com/kpi-okr-cho-chien-dich-marketing)
+- Thực hiện Marketing Audit và chọn ưu tiên tối ưu. [Đọc bài](https://marketing2student.com/marketing-audit-phan-tich-hieu-suat)

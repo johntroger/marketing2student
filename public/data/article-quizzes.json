@@ -1,7 +1,268 @@
 {
-  "generatedAt": "2026-12-13T03:13:24.000Z",
-  "count": 141,
+  "generatedAt": "2026-12-13T03:24:52.000Z",
+  "count": 150,
   "items": [
+    {
+      "slug": "full-funnel-marketing-tofu-mofu-bofu",
+      "title": "Thiết kế Full Funnel với TOFU, MOFU và BOFU",
+      "categorySlug": "quang-cao-b2b-tang-truong",
+      "quiz": {
+        "vi": {
+          "prompt": "BOFU có nhiều người bắt đầu thanh toán nhưng ít người trả tiền. Nên kiểm tra gì trước?",
+          "options": [
+            "Số lượt hiển thị toàn kênh",
+            "Luồng thanh toán và lỗi giao dịch",
+            "Số lượt chia sẻ bài đầu phễu",
+            "Số email sau buổi học"
+          ],
+          "correctIndex": 1,
+          "explanation": "Dữ liệu khoanh vùng sự sụt giảm ở bước thanh toán. Kiểm tra luồng đó trước khi đổi kênh tiếp cận."
+        },
+        "en": {
+          "prompt": "Many people start checkout at BOFU but few pay. What should the team check first?",
+          "options": [
+            "Total impressions across channels",
+            "The checkout flow and payment errors",
+            "Shares of the awareness post",
+            "The number of post-workshop emails"
+          ],
+          "correctIndex": 1,
+          "explanation": "The drop is at checkout. Inspect that flow before changing acquisition channels."
+        }
+      }
+    },
+    {
+      "slug": "aida-bien-tap-thong-diep-quang-cao",
+      "title": "Biên tập thông điệp quảng cáo bằng AIDA",
+      "categorySlug": "seo-content-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Nếu mục tiêu của quảng cáo là mở bài tập mẫu, CTA nào phù hợp nhất?",
+          "options": [
+            "Tìm hiểu thương hiệu",
+            "Xem bài tập mẫu",
+            "Đăng ký nhận ưu đãi",
+            "Mua vé ngay"
+          ],
+          "correctIndex": 1,
+          "explanation": "Nút gọi đúng hành động mà đội cần đo và cho người đọc biết nội dung họ sẽ thấy."
+        },
+        "en": {
+          "prompt": "Which CTA best fits an ad designed to get users to open a sample exercise?",
+          "options": [
+            "Meet the brand",
+            "Open the sample exercise",
+            "Sign up for offers",
+            "Buy your ticket now"
+          ],
+          "correctIndex": 1,
+          "explanation": "The CTA names the action being measured and tells readers what they will see."
+        }
+      }
+    },
+    {
+      "slug": "aarrr-tim-diem-nghen-tang-truong",
+      "title": "Tìm điểm nghẽn tăng trưởng bằng AARRR",
+      "categorySlug": "quang-cao-b2b-tang-truong",
+      "quiz": {
+        "vi": {
+          "prompt": "Theo ví dụ có 120 người kích hoạt và 36 người dùng lại, tỷ lệ giữ chân là bao nhiêu?",
+          "options": [
+            "12%",
+            "15%",
+            "30%",
+            "50%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Tỷ lệ dùng mẫu số là nhóm đã kích hoạt. 36 chia 120 bằng 30%."
+        },
+        "en": {
+          "prompt": "If 120 users activated and 36 returned as defined, what is the retention rate?",
+          "options": [
+            "12%",
+            "15%",
+            "30%",
+            "50%"
+          ],
+          "correctIndex": 2,
+          "explanation": "The denominator is the activated cohort. 36 divided by 120 is 30%."
+        }
+      }
+    },
+    {
+      "slug": "multi-channel-omnichannel-noi-diem-cham",
+      "title": "Lập kế hoạch đa kênh và nối điểm chạm omnichannel",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "quiz": {
+        "vi": {
+          "prompt": "Điều gì giúp khách mua vé trên web tiếp tục check-in tại trường?",
+          "options": [
+            "Thêm quảng cáo trên một mạng xã hội",
+            "Dùng cùng mã vé và trạng thái giao dịch qua các điểm chạm",
+            "Gửi thêm một bản tin chung",
+            "Thay đổi màu thẻ vé"
+          ],
+          "correctIndex": 1,
+          "explanation": "Mã và trạng thái chung giúp người hỗ trợ xử lý đúng giao dịch ở điểm chạm mới."
+        },
+        "en": {
+          "prompt": "What lets an attendee who bought online continue at the campus check-in desk?",
+          "options": [
+            "Add ads on another social platform",
+            "Use the same ticket ID and transaction status across touchpoints",
+            "Send another general newsletter",
+            "Change the ticket colour"
+          ],
+          "correctIndex": 1,
+          "explanation": "A shared ID and status let staff handle the same transaction at the new touchpoint."
+        }
+      }
+    },
+    {
+      "slug": "peso-paid-earned-shared-owned-media",
+      "title": "Phối hợp Paid, Earned, Shared và Owned bằng PESO",
+      "categorySlug": "chien-luoc-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Báo sinh viên tự chọn đưa tin sau khi nhận bài mẫu. Lượt đề cập thuộc nhóm nào?",
+          "options": [
+            "Paid",
+            "Earned",
+            "Shared",
+            "Owned"
+          ],
+          "correctIndex": 1,
+          "explanation": "Quyết định xuất bản độc lập của ban biên tập làm đây trở thành Earned Media."
+        },
+        "en": {
+          "prompt": "The student newspaper independently chooses to cover the workshop. Which media type is this?",
+          "options": [
+            "Paid",
+            "Earned",
+            "Shared",
+            "Owned"
+          ],
+          "correctIndex": 1,
+          "explanation": "Independent editorial coverage is Earned Media."
+        }
+      }
+    },
+    {
+      "slug": "ke-hoach-marketing-nam-quy-thang",
+      "title": "Từ kế hoạch Marketing năm đến mục tiêu quý và công việc tháng",
+      "categorySlug": "chien-luoc-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Nếu quý cuối cần bán 120 vé và một buổi có tối đa 50 chỗ, ít nhất cần bao nhiêu buổi?",
+          "options": [
+            "1 buổi",
+            "2 buổi",
+            "3 buổi",
+            "4 buổi"
+          ],
+          "correctIndex": 2,
+          "explanation": "Hai buổi chỉ có 100 chỗ. Ba buổi cung cấp đủ sức chứa cho mục tiêu 120 vé."
+        },
+        "en": {
+          "prompt": "If the final quarter needs 120 sales and a session seats at most 50, how many sessions are required at minimum?",
+          "options": [
+            "1 session",
+            "2 sessions",
+            "3 sessions",
+            "4 sessions"
+          ],
+          "correctIndex": 2,
+          "explanation": "Two sessions offer only 100 seats. Three can accommodate 120 sales."
+        }
+      }
+    },
+    {
+      "slug": "du-bao-kich-ban-phan-bo-ngan-sach-roas",
+      "title": "Dự báo ba kịch bản và phân bổ ngân sách khi ROAS cao",
+      "categorySlug": "do-luong-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Chi thêm 3 triệu đồng, mỗi vé đóng góp 120.000 đồng. Cần ít nhất bao nhiêu vé thực sự tăng thêm để hòa vốn?",
+          "options": [
+            "20 vé",
+            "25 vé",
+            "30 vé",
+            "40 vé"
+          ],
+          "correctIndex": 1,
+          "explanation": "Chia chi phí tăng thêm cho phần đóng góp mỗi vé: 3.000.000 ÷ 120.000 = 25."
+        },
+        "en": {
+          "prompt": "How many incremental tickets are needed to break even on VND 3 million of spending at VND 120,000 contribution per ticket?",
+          "options": [
+            "20 tickets",
+            "25 tickets",
+            "30 tickets",
+            "40 tickets"
+          ],
+          "correctIndex": 1,
+          "explanation": "Divide incremental spending by contribution per ticket: 3,000,000 ÷ 120,000 = 25."
+        }
+      }
+    },
+    {
+      "slug": "kpi-okr-cho-chien-dich-marketing",
+      "title": "Thiết lập KPI và OKR cho một chiến dịch Marketing",
+      "categorySlug": "chien-luoc-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Phát biểu nào là kết quả then chốt (KR) có thể kiểm tra?",
+          "options": [
+            "Thiết kế trang mới",
+            "Gửi email mỗi thứ Sáu",
+            "Đăng 10 bài lên nhóm",
+            "Đến ngày 30, tăng tỷ lệ hoàn tất thanh toán từ 50% lên 65%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Phát biểu có chỉ số, số nền, đích và thời hạn để kiểm tra kết quả."
+        },
+        "en": {
+          "prompt": "Which statement is a verifiable key result?",
+          "options": [
+            "Design a new page",
+            "Send an email every Friday",
+            "Post ten times in the group",
+            "By day 30, raise checkout completion from 50% to 65%"
+          ],
+          "correctIndex": 3,
+          "explanation": "It specifies a metric, a baseline, a target and a deadline."
+        }
+      }
+    },
+    {
+      "slug": "marketing-audit-phan-tich-hieu-suat",
+      "title": "Thực hiện Marketing Audit và chọn ưu tiên tối ưu",
+      "categorySlug": "do-luong-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Từ 800 phiên và 40 vé sang 1.000 phiên và 35 vé, tỷ lệ vé trên phiên thay đổi thế nào?",
+          "options": [
+            "Tăng 1,5 điểm phần trăm",
+            "Giảm 1,5 điểm phần trăm",
+            "Giảm 0,5 điểm phần trăm",
+            "Không đổi"
+          ],
+          "correctIndex": 1,
+          "explanation": "40/800 là 5%, 35/1.000 là 3,5%, chênh lệch giảm 1,5 điểm phần trăm."
+        },
+        "en": {
+          "prompt": "From 800 sessions and 40 tickets to 1,000 sessions and 35 tickets, how did tickets per session change?",
+          "options": [
+            "Up 1.5 percentage points",
+            "Down 1.5 percentage points",
+            "Down 0.5 percentage points",
+            "Unchanged"
+          ],
+          "correctIndex": 1,
+          "explanation": "40/800 is 5% and 35/1,000 is 3.5%, a decline of 1.5 percentage points."
+        }
+      }
+    },
     {
       "slug": "chien-luoc-digital-marketing-tu-muc-tieu-den-do-luong",
       "categorySlug": "chien-luoc-marketing",
