@@ -1,4 +1,5 @@
 import type { Article } from '../types';
+import { digitalMarketingStrategyMap } from './digitalMarketingStrategyMap';
 
 /**
  * Bản đồ chủ đề (topic map) cho trang chuyên mục Blog `/category/:slug`.
@@ -616,7 +617,7 @@ const marketCustomerResearch: CategoryTopicMap = {
   ],
 };
 
-export const categoryTopicMaps: CategoryTopicMap[] = [marketCustomerResearch];
+export const categoryTopicMaps: CategoryTopicMap[] = [marketCustomerResearch, digitalMarketingStrategyMap];
 
 export function getTopicMap(categorySlug?: string): CategoryTopicMap | undefined {
   if (!categorySlug) return undefined;

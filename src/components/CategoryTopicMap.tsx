@@ -104,7 +104,7 @@ export const CategoryTopicMap: React.FC<CategoryTopicMapProps> = ({
             <li
               key={branch.id}
               id={`nhanh-${branch.id}`}
-              className={`rounded-xl border p-4 transition-colors ${
+              className={`scroll-mt-44 rounded-xl border p-4 transition-colors ${
                 isActiveBranch ? 'border-brand-300 bg-brand-50/40' : 'border-slate-200 bg-white'
               }`}
             >
@@ -167,7 +167,7 @@ export const CategoryTopicMap: React.FC<CategoryTopicMapProps> = ({
         </span>
         <span className="inline-flex items-center gap-1">
           <span className="w-2.5 h-2.5 rounded-full bg-slate-50 border border-dashed border-slate-400" />
-          {isEn ? 'Dashed = coming soon' : 'Viền đứt = đang biên soạn'}
+          {isEn ? 'Dashed = no articles yet' : 'Viền đứt = chưa có bài'}
         </span>
       </p>
 

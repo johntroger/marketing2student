@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { ArticleCard } from '../components/ArticleCard';
 import { articles } from '../data/articles';
+import { digitalMarketingStrategyMap } from '../data/digitalMarketingStrategyMap';
 import {
   articleFormats,
   categories,
@@ -293,6 +294,41 @@ export const BlogCatalogPage: React.FC = () => {
             </>
           )}
         </div>
+
+        <section aria-labelledby="digital-strategy-title" className="mb-5 rounded-xl border border-brand-200 bg-white p-4 sm:p-5 shadow-soft">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 id="digital-strategy-title" className="text-lg font-extrabold text-ink-900">
+                Digital Marketing Strategy
+              </h2>
+              <p className="mt-1 text-sm text-ink-600 max-w-3xl">
+                {isEn
+                  ? 'Explore 39 topics, from business objectives to strategy evaluation.'
+                  : 'Khám phá 39 chủ đề, từ mục tiêu kinh doanh đến đánh giá chiến lược.'}
+              </p>
+            </div>
+            <Link
+              to="/category/chien-luoc-marketing"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-brand-600 px-4 py-2 text-sm font-bold text-white hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+            >
+              {isEn ? 'Explore topic map' : 'Xem bản đồ chủ đề'}
+              <ChevronRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+          </div>
+          <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-2">
+            {digitalMarketingStrategyMap.branches.map((branch) => (
+              <li key={branch.id}>
+                <Link
+                  to={`/category/chien-luoc-marketing#nhanh-${branch.id}`}
+                  className="inline-flex items-center gap-1 py-1 text-sm font-semibold text-brand-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"
+                >
+                  {isEn ? branch.nameEn : branch.name}
+                  <ChevronRight aria-hidden="true" className="h-3.5 w-3.5" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {/* 2-COLUMN LAYOUT */}
         <div className="flex flex-col lg:flex-row items-start gap-4 sm:gap-6">

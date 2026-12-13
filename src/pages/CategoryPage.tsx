@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo } from 'react';
-import { useParams, Link, Navigate, useSearchParams } from 'react-router-dom';
+import { useParams, Link, Navigate, useSearchParams, useLocation } from 'react-router-dom';
 import {
   articleFormats,
   categories,
@@ -42,6 +42,7 @@ import {
 export const CategoryPage: React.FC = () => {
   const { lang, isEn } = useTranslation();
   const { slug } = useParams<{ slug: string }>();
+  const { hash } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const itemsPerPage = 16;
 
@@ -101,6 +102,14 @@ export const CategoryPage: React.FC = () => {
 
   // Bản đồ chủ đề (topic map): chỉ có ở chuyên mục được khai báo trong src/data/topicMaps.ts
   const topicMap = useMemo(() => getTopicMap(rawCategory?.slug), [rawCategory]);
+  useEffect(() => {
+    const branch = topicMap?.branches.find((item) => hash === `#nhanh-${item.id}`);
+    if (!branch) return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(`nhanh-${branch.id}`)?.scrollIntoView({ block: 'start' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [hash, topicMap]);
   const selectedLeafId = searchParams.get('chu-de');
   const activeTopic = useMemo(
     () => (topicMap ? findTopicLeaf(topicMap, selectedLeafId) : undefined),
@@ -469,17 +478,24 @@ export const CategoryPage: React.FC = () => {
                 <h3 className="text-sm font-bold text-ink-800">
                   {activeTopic && baseArticles.length === 0
                     ? isEn
-                      ? 'Articles for this topic are being written'
-                      : 'Chủ đề này đang được biên soạn'
+                      ? 'No articles for this topic yet'
+                      : 'Chưa có bài viết cho chủ đề này'
                     : isEn
                       ? 'No matching articles found'
                       : 'Không tìm thấy bài viết phù hợp'}
                 </h3>
-                {activeTopic && baseArticles.length === 0 && (
+                {activeTopic && baseArticles.length === 0 && Boolean(activeTopic.leaf.tools?.length) && (
                   <p className="text-xs text-ink-600 mt-1">
                     {isEn
                       ? 'In the meantime, try the practice tools listed above.'
                       : 'Trong lúc chờ bài, bạn có thể thử các công cụ thực hành ở phía trên.'}
+                  </p>
+                )}
+                {activeTopic && baseArticles.length === 0 && !activeTopic.leaf.tools?.length && (
+                  <p className="text-xs text-ink-600 mt-1">
+                    {isEn
+                      ? 'Read the topic introduction above or choose a topic with an article count.'
+                      : 'Đọc phần giới thiệu phía trên hoặc chọn chủ đề có hiển thị số bài.'}
                   </p>
                 )}
                 <button
