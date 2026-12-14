@@ -1,7 +1,79 @@
 {
-  "generated_at": "2026-12-14T01:06:54.120Z",
-  "count": 2,
+  "generated_at": "2026-12-14T03:15:42.313Z",
+  "count": 3,
   "items": [
+    {
+      "slug": "tin-marketing-tuan-50-2026",
+      "published_at": "2026-12-14T10:15:00+07:00",
+      "reading_minutes": 7,
+      "author_name": "Ban Biên tập Marketing2Student",
+      "cadence": "weekly",
+      "period_key": "2026-W50",
+      "period_range": {
+        "from": "2026-12-07",
+        "to": "2026-12-13"
+      },
+      "focus_tags": [
+        "thuong-mai-dien-tu-social",
+        "thuong-hieu-chien-dich",
+        "quang-cao-truyen-thong"
+      ],
+      "chart_count": 2,
+      "vi": {
+        "title": "Marketing tuần 7–13/12: Sau phiên bán hàng 12/12, làm sao để khách quay lại?",
+        "excerpt": "Shopee dành riêng một khu mua sắm cho hàng Việt. SPX đưa đại sứ lên xe giao hàng. Tại Ấn Độ, Instagram để khán giả góp ý cho diễn biến phim.",
+        "tldr": "Bán lẻ trực tuyến Việt Nam năm 2026 ước đạt 37,2–37,8 tỷ USD. SPX kết hợp quảng cáo với ưu đãi cho người mới. Instagram thử phim tương tác ở Ấn Độ, còn YouTube triển khai thanh toán trong quảng cáo tại Mỹ.",
+        "seo_title": "Marketing tuần 50/2026 | Từ livestream 12/12 đến đơn hàng",
+        "seo_description": "Shopee dành riêng một khu mua sắm cho hàng Việt. SPX đưa đại sứ lên xe giao hàng. Tại Ấn Độ, Instagram để khán giả góp ý cho diễn biến phim.",
+        "kpi_strip": [
+          {
+            "label": "Bán lẻ trực tuyến Việt Nam",
+            "value": "37.2–37.8",
+            "change": "Tỷ USD, ước tính năm 2026",
+            "trend": "up"
+          },
+          {
+            "label": "Quảng cáo trên mạng xã hội",
+            "value": "+21.5%",
+            "change": "Dự báo toàn cầu 2026 so với 2025",
+            "trend": "up"
+          },
+          {
+            "label": "Quảng cáo thương mại",
+            "value": "+11.9%",
+            "change": "Dự báo toàn cầu 2026 so với 2025",
+            "trend": "up"
+          }
+        ]
+      },
+      "en": {
+        "title": "Marketing week, Dec 7–13: What brings shoppers back after the December 12 livestream?",
+        "excerpt": "Shopee keeps a storefront for Vietnamese goods, SPX puts its ambassador on delivery vehicles and Instagram lets viewers shape a story in India.",
+        "tldr": "Vietnam estimates online retail at $37.2–37.8 billion in 2026. SPX pairs advertising with new customer offers. Instagram tests interactive storytelling in India, while YouTube rolls out ad checkout in the US.",
+        "seo_title": "Marketing week 50, 2026 | From livestreams to orders",
+        "seo_description": "Shopee keeps a storefront for Vietnamese goods, SPX puts its ambassador on delivery vehicles and Instagram lets viewers shape a story in India.",
+        "kpi_strip": [
+          {
+            "label": "Vietnam online retail",
+            "value": "37.2–37.8",
+            "change": "USD billion, 2026 estimate",
+            "trend": "up"
+          },
+          {
+            "label": "Social ad revenue",
+            "value": "+21.5%",
+            "change": "Global forecast, 2026 vs 2025",
+            "trend": "up"
+          },
+          {
+            "label": "Commerce ad revenue",
+            "value": "+11.9%",
+            "change": "Global forecast, 2026 vs 2025",
+            "trend": "up"
+          }
+        ]
+      }
+    },
     {
       "slug": "tin-marketing-ngay-2026-12-14",
       "published_at": "2026-12-14T08:06:40+07:00",

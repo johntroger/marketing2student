@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-marketing-tuan-50-2026",
+  "published_at": "2026-12-14T10:15:00+07:00",
+  "reading_minutes": 7,
+  "author_name": "Ban Biên tập Marketing2Student",
+  "news_meta": {
+    "cadence": "weekly",
+    "period_key": "2026-W50",
+    "period_range": {
+      "from": "2026-12-07",
+      "to": "2026-12-13"
+    },
+    "focus_tags": [
+      "thuong-mai-dien-tu-social",
+      "thuong-hieu-chien-dich",
+      "quang-cao-truyen-thong"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Bán lẻ trực tuyến Việt Nam",
+          "en": "Vietnam online retail"
+        },
+        "value": "37.2–37.8",
+        "change": {
+          "vi": "Tỷ USD, ước tính năm 2026",
+          "en": "USD billion, 2026 estimate"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Quảng cáo trên mạng xã hội",
+          "en": "Social ad revenue"
+        },
+        "value": "+21.5%",
+        "change": {
+          "vi": "Dự báo toàn cầu 2026 so với 2025",
+          "en": "Global forecast, 2026 vs 2025"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Quảng cáo thương mại",
+          "en": "Commerce ad revenue"
+        },
+        "value": "+11.9%",
+        "change": {
+          "vi": "Dự báo toàn cầu 2026 so với 2025",
+          "en": "Global forecast, 2026 vs 2025"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "ban-le-truc-tuyen-viet-nam",
+      "type": "bar",
+      "title": {
+        "vi": "Quy mô bán lẻ trực tuyến Việt Nam",
+        "en": "Online retail market in Vietnam"
+      },
+      "subtitle": {
+        "vi": "Mốc 2025 và hai cận của khoảng ước tính năm 2026",
+        "en": "2025 baseline and the lower and upper estimates for 2026"
+      },
+      "unit": {
+        "vi": "Tỷ USD",
+        "en": "USD billion"
+      },
+      "x_labels": {
+        "vi": [
+          "2025",
+          "2026 thấp",
+          "2026 cao"
+        ],
+        "en": [
+          "2025",
+          "2026 low",
+          "2026 high"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Quy mô thị trường",
+            "en": "Market size"
+          },
+          "values": [
+            31,
+            37.2,
+            37.8
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Bộ Công Thương, ngày 11/12/2026",
+        "en": "Ministry of Industry and Trade, December 11, 2026"
+      },
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "du-bao-wpp-theo-kenh",
+      "type": "horizontal_bar",
+      "title": {
+        "vi": "Tăng trưởng doanh thu quảng cáo toàn cầu theo kênh",
+        "en": "Global advertising revenue growth by channel"
+      },
+      "subtitle": {
+        "vi": "Dự báo năm 2026 so với 2025, các kênh chọn lọc",
+        "en": "2026 forecast vs 2025, selected channels"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%"
+      },
+      "x_labels": {
+        "vi": [
+          "Mạng xã hội",
+          "Thương mại",
+          "Tìm kiếm và tìm kiếm tạo sinh",
+          "Truyền hình"
+        ],
+        "en": [
+          "Social",
+          "Commerce",
+          "Search and generative search",
+          "Television"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Tăng trưởng dự báo",
+            "en": "Forecast growth"
+          },
+          "values": [
+            21.5,
+            11.9,
+            10.8,
+            0.1
+          ]
+        }
+      ],
+      "source": {
+        "vi": "WPP Media, This Year Next Year, 7/12/2026",
+        "en": "WPP Media, This Year Next Year, December 7, 2026"
+      },
+      "as_of": "2026-12-07"
+    }
+  ],
+  "title": {
+    "vi": "Marketing tuần 7–13/12: Sau phiên bán hàng 12/12, làm sao để khách quay lại?",
+    "en": "Marketing week, Dec 7–13: What brings shoppers back after the December 12 livestream?"
+  },
+  "excerpt": {
+    "vi": "Shopee dành riêng một khu mua sắm cho hàng Việt. SPX đưa đại sứ lên xe giao hàng. Tại Ấn Độ, Instagram để khán giả góp ý cho diễn biến phim.",
+    "en": "Shopee keeps a storefront for Vietnamese goods, SPX puts its ambassador on delivery vehicles and Instagram lets viewers shape a story in India."
+  },
+  "tldr": {
+    "vi": "Bán lẻ trực tuyến Việt Nam năm 2026 ước đạt 37,2–37,8 tỷ USD. SPX kết hợp quảng cáo với ưu đãi cho người mới. Instagram thử phim tương tác ở Ấn Độ, còn YouTube triển khai thanh toán trong quảng cáo tại Mỹ.",
+    "en": "Vietnam estimates online retail at $37.2–37.8 billion in 2026. SPX pairs advertising with new customer offers. Instagram tests interactive storytelling in India, while YouTube rolls out ad checkout in the US."
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "Hai cột năm 2026 có cộng lại được không?",
+        "a": "Hai cột biểu thị hai đầu của một khoảng ước tính cho cùng thị trường và cùng năm."
+      },
+      {
+        "q": "Có thể quy toàn bộ đơn mua sau buổi phát cho livestream không?",
+        "a": "Cần kiểm tra nguồn từng đơn. Thời điểm mua chưa đủ để xác định khách đến từ đâu."
+      }
+    ],
+    "en": [
+      {
+        "q": "Should the two 2026 bars be added together?",
+        "a": "They mark the ends of a single estimated range for the same market and year."
+      },
+      {
+        "q": "Should all later purchases be attributed to a livestream?",
+        "a": "Check each order source. The time of purchase alone cannot identify the source."
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Hai mức tăng dự báo 21,5% và 11,9% chênh nhau bao nhiêu?",
+      "options": [
+        "11,9 điểm phần trăm",
+        "9,6 điểm phần trăm",
+        "33,4 điểm phần trăm"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lấy 21,5 trừ 11,9 được 9,6 điểm phần trăm. Đây là chênh lệch tốc độ tăng, không phải thị phần.",
+      "diagnosticTag": "growth-comparison"
+    },
+    "en": {
+      "prompt": "What is the gap between the forecast growth rates of 21.5% and 11.9%?",
+      "options": [
+        "11.9 percentage points",
+        "9.6 percentage points",
+        "33.4 percentage points"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtracting 11.9 from 21.5 gives 9.6 percentage points, a difference in growth rates.",
+      "diagnosticTag": "growth-comparison"
+    }
+  },
+  "citations": {
+    "vi": [
+      {
+        "publisher": "Tuổi Trẻ",
+        "url": "https://tuoitre.vn/shopee-day-manh-hoat-dong-gioi-thieu-hang-viet-dip-cuoi-nam-100261211153515205.htm",
+        "title": "Shopee giới thiệu hàng Việt dịp cuối năm",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "Online Friday",
+        "url": "https://www.onlinefriday.vn/khong-khoang-cach/",
+        "title": "Hoạt động tại Tuần lễ Thương mại điện tử Việt Nam",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "Báo Điện tử Chính phủ",
+        "url": "https://baochinhphu.vn/thuong-mai-dien-tu-khong-khoang-cach-mo-rong-co-hoi-phat-trien-cho-moi-nguoi-102261211132506915.htm",
+        "title": "Lễ kích hoạt Ngày Thương mại điện tử quốc gia",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "Bộ Công Thương",
+        "url": "https://moit.gov.vn/tin-tuc/thuong-mai-dien-tu-viet-nam-buoc-vao-ky-nguyen-khong-khoang-cach.html",
+        "title": "Kích hoạt Ngày Thương mại điện tử quốc gia và Online Friday 2026",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "Tuổi Trẻ",
+        "url": "https://tuoitre.vn/spx-express-cong-bo-bui-cong-nam-lam-dai-su-thuong-hieu-tai-viet-nam-100261211204312034.htm",
+        "title": "SPX Express công bố đại sứ thương hiệu tại Việt Nam",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "Meta",
+        "url": "https://about.fb.com/news/2026/12/instagram-launches-a-real-time-microdrama-celebrating-the-connections-behind-creative-collaboration/",
+        "title": "Instagram ra mắt loạt phim tương tác tại Ấn Độ",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "Google",
+        "url": "https://blog.google/products-and-platforms/products/shopping/ucp-checkout-expansion/",
+        "title": "Thanh toán trực tiếp qua quảng cáo YouTube tại Mỹ",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "WPP Media",
+        "url": "https://www.wppmedia.com/news/report-this-year-next-year-end-of-year-2026",
+        "title": "Dự báo doanh thu quảng cáo toàn cầu theo kênh",
+        "accessed_at": "2026-12-14"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "Tuoi Tre",
+        "url": "https://tuoitre.vn/shopee-day-manh-hoat-dong-gioi-thieu-hang-viet-dip-cuoi-nam-100261211153515205.htm",
+        "title": "Shopee promotes Vietnamese products at year-end",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "Online Friday",
+        "url": "https://www.onlinefriday.vn/khong-khoang-cach/",
+        "title": "Vietnam E-commerce Week activities",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "Government News",
+        "url": "https://baochinhphu.vn/thuong-mai-dien-tu-khong-khoang-cach-mo-rong-co-hoi-phat-trien-cho-moi-nguoi-102261211132506915.htm",
+        "title": "National E-commerce Day launch",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "Ministry of Industry and Trade",
+        "url": "https://moit.gov.vn/tin-tuc/thuong-mai-dien-tu-viet-nam-buoc-vao-ky-nguyen-khong-khoang-cach.html",
+        "title": "National E-commerce Day and Online Friday 2026",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "Tuoi Tre",
+        "url": "https://tuoitre.vn/spx-express-cong-bo-bui-cong-nam-lam-dai-su-thuong-hieu-tai-viet-nam-100261211204312034.htm",
+        "title": "SPX Express announces its first brand ambassador in Vietnam",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "Meta",
+        "url": "https://about.fb.com/news/2026/12/instagram-launches-a-real-time-microdrama-celebrating-the-connections-behind-creative-collaboration/",
+        "title": "Instagram launches a real-time microdrama in India",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "Google",
+        "url": "https://blog.google/products-and-platforms/products/shopping/ucp-checkout-expansion/",
+        "title": "Bringing UCP direct checkout to YouTube Ads and beyond",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "WPP Media",
+        "url": "https://www.wppmedia.com/news/report-this-year-next-year-end-of-year-2026",
+        "title": "This Year Next Year, December 2026",
+        "accessed_at": "2026-12-14"
+      }
+    ]
+  },
+  "seo": {
+    "title": {
+      "vi": "Marketing tuần 50/2026 | Từ livestream 12/12 đến đơn hàng",
+      "en": "Marketing week 50, 2026 | From livestreams to orders"
+    },
+    "description": {
+      "vi": "Shopee dành riêng một khu mua sắm cho hàng Việt. SPX đưa đại sứ lên xe giao hàng. Tại Ấn Độ, Instagram để khán giả góp ý cho diễn biến phim.",
+      "en": "Shopee keeps a storefront for Vietnamese goods, SPX puts its ambassador on delivery vehicles and Instagram lets viewers shape a story in India."
+    }
+  }
+}
