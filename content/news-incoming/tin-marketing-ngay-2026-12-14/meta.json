@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-marketing-ngay-2026-12-14",
+  "published_at": "2026-12-14T08:06:40+07:00",
+  "reading_minutes": 5,
+  "author_name": "Ban Biên tập Marketing2Student",
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-14",
+    "period_range": {
+      "from": "2026-12-14",
+      "to": "2026-12-14"
+    },
+    "focus_tags": [
+      "thuong-hieu-chien-dich",
+      "thi-truong-tieu-dung",
+      "quang-cao-truyen-thong"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Lượt đến Ngày của Phở",
+          "en": "Pho Day visits"
+        },
+        "value": "≈150 000",
+        "change": {
+          "vi": "TP.HCM, ngày 12–13/12",
+          "en": "Ho Chi Minh City, Dec 12–13"
+        },
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "Giá trị hàng Tết Satra dự kiến dự trữ",
+          "en": "Satra planned Tet inventory value"
+        },
+        "value": "+10.8%",
+        "change": {
+          "vi": "So với Tết 2026",
+          "en": "Compared with Tet 2026"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "phong-ve-my-canada-1113",
+      "type": "horizontal_bar",
+      "title": {
+        "vi": "Năm phim dẫn đầu phòng vé Mỹ và Canada",
+        "en": "Top five films at the US and Canadian box office"
+      },
+      "subtitle": {
+        "vi": "Ước tính ngày 11–13/12/2026, làm tròn theo AP",
+        "en": "December 11–13, 2026 estimates, rounded as reported by AP"
+      },
+      "unit": {
+        "vi": "Triệu USD",
+        "en": "USD millions"
+      },
+      "x_labels": {
+        "vi": [
+          "Zero A.D.",
+          "Hunger Games",
+          "Focker In-Law",
+          "Hexed",
+          "Ebenezer"
+        ],
+        "en": [
+          "Zero A.D.",
+          "Hunger Games",
+          "Focker In-Law",
+          "Hexed",
+          "Ebenezer"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Doanh thu vé ước tính",
+            "en": "Estimated ticket sales"
+          },
+          "values": [
+            14,
+            13.2,
+            6,
+            4.5,
+            3.6
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Rentrak, theo AP ngày 13/12/2026",
+        "en": "Rentrak via AP, December 13, 2026"
+      },
+      "as_of": "2026-12-13"
+    }
+  ],
+  "title": {
+    "vi": "Tin Marketing 14/12: Ngày của Phở đón khoảng 150.000 lượt khách, Satra chuẩn bị sáu đợt khuyến mại",
+    "en": "Marketing news, Dec 14: Pho Day draws about 150,000 visits as Satra plans six promotions"
+  },
+  "excerpt": {
+    "vi": "Ngày của Phở ghi nhận khoảng 150.000 lượt khách tại TP.HCM. Satra chuẩn bị hàng Tết, Zero A.D. dẫn đầu phòng vé Bắc Mỹ theo ước tính.",
+    "en": "Pho Day draws about 150,000 visits in Ho Chi Minh City, Satra prepares for Tet and Zero A.D. leads North American box office estimates."
+  },
+  "tldr": {
+    "vi": "Ngày của Phở quy tụ 30 thương hiệu. Satra dự kiến dự trữ khoảng 400 tỷ đồng hàng Tết. Zero A.D. có thể dẫn đầu phòng vé Mỹ và Canada với 14 triệu USD. IMAX đóng góp 80% doanh thu cuối tuần của đợt chiếu lại The Odyssey tại hai thị trường này.",
+    "en": "Pho Day featured 30 brands. Satra plans VND 400 billion in Tet inventory. Zero A.D. is projected to lead the US and Canada with $14 million. IMAX accounts for 80% of weekend revenue for The Odyssey rerelease there."
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "Có thể tính tỷ lệ khách mua phở từ số tô đã bán không?",
+        "a": "Cần số người mua và số khách riêng biệt. Một lượt đến có thể gắn với nhiều tô, còn một người có thể đến nhiều lần."
+      },
+      {
+        "q": "Doanh thu phòng vé đã chốt chưa?",
+        "a": "Bảng dùng ước tính cuối tuần công bố ngày 13/12 tại Mỹ. Kết quả chính thức có thể thay đổi."
+      }
+    ],
+    "en": [
+      {
+        "q": "Can bowls served tell us the share of visitors who bought pho?",
+        "a": "That requires unique buyers and unique visitors. A person can buy multiple bowls or visit repeatedly."
+      },
+      {
+        "q": "Are box office figures final?",
+        "a": "The chart uses weekend estimates released in the US on December 13. Final figures may differ."
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "publisher": "Tuoi Tre",
+        "url": "https://tuoitre.vn/cong-bo-sang-kien-ban-do-pho-toan-cau-ngay-cua-pho-2026-don-gan-150000-luot-khach-hen-gap-nam-sau-100261213210053877.htm",
+        "title": "Ngày của Phở 2026 và sáng kiến bản đồ phở toàn cầu",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "HCMCPV",
+        "url": "https://www.hcmcpv.org.vn/tin-tuc/tphcm-binh-on-thi-truong-cham-lo-an-sinh-dip-tet-dinh-mui-2027-1491946187",
+        "title": "TP.HCM chuẩn bị hàng Tết Đinh Mùi 2027",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "Associated Press",
+        "url": "https://apnews.com/article/8fba3f81d81f5d8bc26acfedf1820378",
+        "title": "Ước tính phòng vé Mỹ và Canada ngày 13/12",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "The Numbers",
+        "url": "https://www.the-numbers.com/news/261930830-Weekend-projections-Zero-A-D-set-to-take-first-place-with-14-million",
+        "title": "Dự báo cuối tuần của các hãng phim ngày 13/12",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "INTAGE Vietnam",
+        "url": "https://intage.com.vn/vi/webinar-tet-2027-cau-chuyen-chua-ke-ve-gio-hang-tet/",
+        "title": "Câu chuyện chưa kể về giỏ hàng Tết",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "VDCA",
+        "url": "https://svdca.org.vn/vdca-conference-2026/",
+        "title": "Chương trình VDCA Conference 2026",
+        "accessed_at": "2026-12-14"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "Tuoi Tre",
+        "url": "https://tuoitre.vn/cong-bo-sang-kien-ban-do-pho-toan-cau-ngay-cua-pho-2026-don-gan-150000-luot-khach-hen-gap-nam-sau-100261213210053877.htm",
+        "title": "Pho Day 2026 and the global pho map initiative",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "HCMCPV",
+        "url": "https://www.hcmcpv.org.vn/tin-tuc/tphcm-binh-on-thi-truong-cham-lo-an-sinh-dip-tet-dinh-mui-2027-1491946187",
+        "title": "Ho Chi Minh City prepares for Tet 2027",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "Associated Press",
+        "url": "https://apnews.com/article/8fba3f81d81f5d8bc26acfedf1820378",
+        "title": "Weekend box office estimates in the US and Canada, December 13",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "The Numbers",
+        "url": "https://www.the-numbers.com/news/261930830-Weekend-projections-Zero-A-D-set-to-take-first-place-with-14-million",
+        "title": "Weekend projections, December 13",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "INTAGE Vietnam",
+        "url": "https://intage.com.vn/vi/webinar-tet-2027-cau-chuyen-chua-ke-ve-gio-hang-tet/",
+        "title": "The Untold Story of the Tet Basket",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "VDCA",
+        "url": "https://svdca.org.vn/vdca-conference-2026/",
+        "title": "VDCA Conference 2026 programme",
+        "accessed_at": "2026-12-14"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Chỉ số nào trực tiếp cho biết khách đã sử dụng ưu đãi của lễ hội tại quán?",
+      "options": [
+        "Lượt đến công viên",
+        "Số mã riêng của lễ hội được đổi tại quán",
+        "Số thương hiệu tham gia",
+        "Số lượt xem bài giới thiệu"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mã riêng được đổi ghi nhận việc sử dụng ưu đãi tại quán. Muốn biết số khách riêng biệt còn phải loại các lượt trùng.",
+      "diagnosticTag": "do-luong-su-kien"
+    },
+    "en": {
+      "prompt": "Which measure directly tracks use of the festival offer at a restaurant?",
+      "options": [
+        "Park visits",
+        "Festival-specific codes redeemed at the restaurant",
+        "Participating brands",
+        "Article views"
+      ],
+      "correctIndex": 1,
+      "explanation": "Code redemptions show use of the offer. Counting individual customers also requires removing repeat users.",
+      "diagnosticTag": "do-luong-su-kien"
+    }
+  },
+  "seo": {
+    "title": {
+      "vi": "Tin Marketing 14/12/2026 | Ngày của Phở và bán lẻ Tết",
+      "en": "Marketing news, Dec 14, 2026 | Pho Day and Tet retail"
+    },
+    "description": {
+      "vi": "Ngày của Phở ghi nhận khoảng 150.000 lượt khách tại TP.HCM. Satra chuẩn bị hàng Tết, Zero A.D. dẫn đầu phòng vé Bắc Mỹ theo ước tính.",
+      "en": "Pho Day draws about 150,000 visits in Ho Chi Minh City, Satra prepares for Tet and Zero A.D. leads North American box office estimates."
+    }
+  }
+}

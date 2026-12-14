@@ -1,7 +1,67 @@
 {
-  "generated_at": "2026-12-13T13:38:14.550Z",
-  "count": 1,
+  "generated_at": "2026-12-14T01:06:54.120Z",
+  "count": 2,
   "items": [
+    {
+      "slug": "tin-marketing-ngay-2026-12-14",
+      "published_at": "2026-12-14T08:06:40+07:00",
+      "reading_minutes": 5,
+      "author_name": "Ban Biên tập Marketing2Student",
+      "cadence": "daily",
+      "period_key": "2026-12-14",
+      "period_range": {
+        "from": "2026-12-14",
+        "to": "2026-12-14"
+      },
+      "focus_tags": [
+        "thuong-hieu-chien-dich",
+        "thi-truong-tieu-dung",
+        "quang-cao-truyen-thong"
+      ],
+      "chart_count": 1,
+      "vi": {
+        "title": "Tin Marketing 14/12: Ngày của Phở đón khoảng 150.000 lượt khách, Satra chuẩn bị sáu đợt khuyến mại",
+        "excerpt": "Ngày của Phở ghi nhận khoảng 150.000 lượt khách tại TP.HCM. Satra chuẩn bị hàng Tết, Zero A.D. dẫn đầu phòng vé Bắc Mỹ theo ước tính.",
+        "tldr": "Ngày của Phở quy tụ 30 thương hiệu. Satra dự kiến dự trữ khoảng 400 tỷ đồng hàng Tết. Zero A.D. có thể dẫn đầu phòng vé Mỹ và Canada với 14 triệu USD. IMAX đóng góp 80% doanh thu cuối tuần của đợt chiếu lại The Odyssey tại hai thị trường này.",
+        "seo_title": "Tin Marketing 14/12/2026 | Ngày của Phở và bán lẻ Tết",
+        "seo_description": "Ngày của Phở ghi nhận khoảng 150.000 lượt khách tại TP.HCM. Satra chuẩn bị hàng Tết, Zero A.D. dẫn đầu phòng vé Bắc Mỹ theo ước tính.",
+        "kpi_strip": [
+          {
+            "label": "Lượt đến Ngày của Phở",
+            "value": "≈150 000",
+            "change": "TP.HCM, ngày 12–13/12",
+            "trend": "neutral"
+          },
+          {
+            "label": "Giá trị hàng Tết Satra dự kiến dự trữ",
+            "value": "+10.8%",
+            "change": "So với Tết 2026",
+            "trend": "up"
+          }
+        ]
+      },
+      "en": {
+        "title": "Marketing news, Dec 14: Pho Day draws about 150,000 visits as Satra plans six promotions",
+        "excerpt": "Pho Day draws about 150,000 visits in Ho Chi Minh City, Satra prepares for Tet and Zero A.D. leads North American box office estimates.",
+        "tldr": "Pho Day featured 30 brands. Satra plans VND 400 billion in Tet inventory. Zero A.D. is projected to lead the US and Canada with $14 million. IMAX accounts for 80% of weekend revenue for The Odyssey rerelease there.",
+        "seo_title": "Marketing news, Dec 14, 2026 | Pho Day and Tet retail",
+        "seo_description": "Pho Day draws about 150,000 visits in Ho Chi Minh City, Satra prepares for Tet and Zero A.D. leads North American box office estimates.",
+        "kpi_strip": [
+          {
+            "label": "Pho Day visits",
+            "value": "≈150 000",
+            "change": "Ho Chi Minh City, Dec 12–13",
+            "trend": "neutral"
+          },
+          {
+            "label": "Satra planned Tet inventory value",
+            "value": "+10.8%",
+            "change": "Compared with Tet 2026",
+            "trend": "up"
+          }
+        ]
+      }
+    },
     {
       "slug": "tin-marketing-ngay-2026-12-13",
       "published_at": "2026-12-13T09:00:00+07:00",
