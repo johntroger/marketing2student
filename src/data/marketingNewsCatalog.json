@@ -1,7 +1,67 @@
 {
-  "generated_at": "2026-12-14T03:15:42.313Z",
-  "count": 3,
+  "generated_at": "2026-12-15T02:11:42.608Z",
+  "count": 4,
   "items": [
+    {
+      "slug": "tin-marketing-ngay-2026-12-15",
+      "published_at": "2026-12-15T09:10:51+07:00",
+      "reading_minutes": 5,
+      "author_name": "Ban Biên tập Marketing2Student",
+      "cadence": "daily",
+      "period_key": "2026-12-15",
+      "period_range": {
+        "from": "2026-12-15",
+        "to": "2026-12-15"
+      },
+      "focus_tags": [
+        "thi-truong-tieu-dung",
+        "thuong-hieu-chien-dich",
+        "thuong-mai-dien-tu-social"
+      ],
+      "chart_count": 1,
+      "vi": {
+        "title": "Tin Marketing 15/12: TP.HCM tiếp cận khách hội nghị Mỹ, siêu thị bán kẹo Tết theo cân",
+        "excerpt": "TP.HCM ký biên bản ghi nhớ với EVINTRA. GO! bán bánh kẹo theo cân. Tại Mỹ, 80,3 triệu người dự định mua cả trực tuyến và tại cửa hàng ngày 19/12.",
+        "tldr": "TP.HCM kết nối với EVINTRA ở Miami và đề xuất hợp tác với Meta. Siêu thị GO! bán kẹo theo cân. NRF dự báo 173,8 triệu người mua sắm tại Mỹ ngày 19/12. YouTube phát độc quyền màn trình diễn của Rosalía.",
+        "seo_title": "Tin Marketing 15/12/2026 | Du lịch TP.HCM và bán lẻ Tết",
+        "seo_description": "TP.HCM ký biên bản ghi nhớ với EVINTRA. GO! bán bánh kẹo theo cân. Tại Mỹ, 80,3 triệu người dự định mua cả trực tuyến và tại cửa hàng ngày 19/12.",
+        "kpi_strip": [
+          {
+            "label": "Lượt khách từ Mỹ đến TP.HCM",
+            "value": "529 796",
+            "change": "11 tháng đầu năm 2026",
+            "trend": "neutral"
+          },
+          {
+            "label": "Mua sắm qua cả hai kênh tại Mỹ",
+            "value": "46%",
+            "change": "Trong số người dự định mua ngày 19/12",
+            "trend": "neutral"
+          }
+        ]
+      },
+      "en": {
+        "title": "Marketing news, Dec 15: Ho Chi Minh City courts US conference groups as stores sell Tet treats by weight",
+        "excerpt": "Ho Chi Minh City signs an agreement with EVINTRA. GO! sells sweets by weight. In the US, 80.3 million plan to use both shopping channels on December 19.",
+        "tldr": "Ho Chi Minh City connects with EVINTRA and proposes working with Meta. GO! sells sweets by weight. NRF expects 173.8 million US shoppers on December 19. YouTube exclusively hosts a Rosalia performance.",
+        "seo_title": "Marketing news, Dec 15, 2026 | Tourism and Tet retail",
+        "seo_description": "Ho Chi Minh City signs an agreement with EVINTRA. GO! sells sweets by weight. In the US, 80.3 million plan to use both shopping channels on December 19.",
+        "kpi_strip": [
+          {
+            "label": "US visits to Ho Chi Minh City",
+            "value": "529 796",
+            "change": "January to November 2026",
+            "trend": "neutral"
+          },
+          {
+            "label": "US shoppers planning to use both channels",
+            "value": "46%",
+            "change": "Of prospective December 19 shoppers",
+            "trend": "neutral"
+          }
+        ]
+      }
+    },
     {
       "slug": "tin-marketing-tuan-50-2026",
       "published_at": "2026-12-14T10:15:00+07:00",

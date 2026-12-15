@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-marketing-ngay-2026-12-15",
+  "published_at": "2026-12-15T09:10:51+07:00",
+  "reading_minutes": 5,
+  "author_name": "Ban Biên tập Marketing2Student",
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-15",
+    "period_range": {
+      "from": "2026-12-15",
+      "to": "2026-12-15"
+    },
+    "focus_tags": [
+      "thi-truong-tieu-dung",
+      "thuong-hieu-chien-dich",
+      "thuong-mai-dien-tu-social"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Lượt khách từ Mỹ đến TP.HCM",
+          "en": "US visits to Ho Chi Minh City"
+        },
+        "value": "529 796",
+        "change": {
+          "vi": "11 tháng đầu năm 2026",
+          "en": "January to November 2026"
+        },
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "Mua sắm qua cả hai kênh tại Mỹ",
+          "en": "US shoppers planning to use both channels"
+        },
+        "value": "46%",
+        "change": {
+          "vi": "Trong số người dự định mua ngày 19/12",
+          "en": "Of prospective December 19 shoppers"
+        },
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "super-saturday-2026",
+      "type": "bar",
+      "title": {
+        "vi": "Người Mỹ dự định mua sắm ở đâu ngày 19/12?",
+        "en": "Where do US consumers plan to shop on December 19?"
+      },
+      "subtitle": {
+        "vi": "Dự báo Super Saturday 2026, mỗi người chỉ thuộc một nhóm",
+        "en": "Super Saturday 2026 forecast, one group per person"
+      },
+      "unit": {
+        "vi": "Triệu người",
+        "en": "Million people"
+      },
+      "x_labels": {
+        "vi": [
+          "Cả hai kênh",
+          "Chỉ tại cửa hàng",
+          "Chỉ trực tuyến"
+        ],
+        "en": [
+          "Both channels",
+          "In store only",
+          "Online only"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Số người dự kiến",
+            "en": "Projected shoppers"
+          },
+          "values": [
+            80.3,
+            50.6,
+            42.9
+          ]
+        }
+      ],
+      "source": {
+        "vi": "NRF và Prosper Insights & Analytics, công bố ngày 14/12/2026",
+        "en": "NRF and Prosper Insights & Analytics, released December 14, 2026"
+      },
+      "as_of": "2026-12-08"
+    }
+  ],
+  "title": {
+    "vi": "Tin Marketing 15/12: TP.HCM tiếp cận khách hội nghị Mỹ, siêu thị bán kẹo Tết theo cân",
+    "en": "Marketing news, Dec 15: Ho Chi Minh City courts US conference groups as stores sell Tet treats by weight"
+  },
+  "excerpt": {
+    "vi": "TP.HCM ký biên bản ghi nhớ với EVINTRA. GO! bán bánh kẹo theo cân. Tại Mỹ, 80,3 triệu người dự định mua cả trực tuyến và tại cửa hàng ngày 19/12.",
+    "en": "Ho Chi Minh City signs an agreement with EVINTRA. GO! sells sweets by weight. In the US, 80.3 million plan to use both shopping channels on December 19."
+  },
+  "tldr": {
+    "vi": "TP.HCM kết nối với EVINTRA ở Miami và đề xuất hợp tác với Meta. Siêu thị GO! bán kẹo theo cân. NRF dự báo 173,8 triệu người mua sắm tại Mỹ ngày 19/12. YouTube phát độc quyền màn trình diễn của Rosalía.",
+    "en": "Ho Chi Minh City connects with EVINTRA and proposes working with Meta. GO! sells sweets by weight. NRF expects 173.8 million US shoppers on December 19. YouTube exclusively hosts a Rosalia performance."
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "173,8 triệu có phải số người đã mua hàng?",
+        "a": "Đây là dự báo dựa trên khảo sát kế hoạch mua sắm ngày 19/12."
+      },
+      {
+        "q": "529.796 lượt khách từ Mỹ có phải đều là khách hội nghị?",
+        "a": "Số liệu bao gồm nhiều mục đích chuyến đi và tính theo lượt."
+      }
+    ],
+    "en": [
+      {
+        "q": "Have 173.8 million people already shopped?",
+        "a": "The estimate is based on shopping plans for December 19."
+      },
+      {
+        "q": "Were all 529,796 visits for conferences?",
+        "a": "The figure counts visits for a range of purposes."
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Cộng tổng người mua qua mạng với tổng người mua tại cửa hàng sẽ tính trùng nhóm nào?",
+      "options": [
+        "Chỉ mua trực tuyến",
+        "Mua qua cả hai kênh",
+        "Chỉ mua tại cửa hàng"
+      ],
+      "correctIndex": 1,
+      "explanation": "80,3 triệu người dự định mua qua cả hai kênh nên xuất hiện trong cả hai tổng.",
+      "diagnosticTag": "omnichannel"
+    },
+    "en": {
+      "prompt": "Which group appears twice if you add all online shoppers to all store shoppers?",
+      "options": [
+        "Online only",
+        "Both channels",
+        "In store only"
+      ],
+      "correctIndex": 1,
+      "explanation": "The 80.3 million people planning to use both channels appear in both totals.",
+      "diagnosticTag": "omnichannel"
+    }
+  },
+  "citations": {
+    "vi": [
+      {
+        "publisher": "Tuoi Tre",
+        "url": "https://tuoitre.vn/tphcm-muon-hop-tac-voi-meta-dung-ai-de-quang-ba-du-lich-100261214101128281.htm",
+        "title": "TP.HCM đề xuất hợp tác với Meta quảng bá du lịch",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "publisher": "VnEconomy",
+        "url": "https://vneconomy.vn/doanh-nghiep-ban-le-chu-dong-don-dau-suc-mua-dip-tet.htm",
+        "title": "Doanh nghiệp bán lẻ đón đầu sức mua dịp Tết",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "publisher": "National Retail Federation",
+        "url": "https://nrf.com/media-center/press-releases/record-174-million-consumers-plan-to-shop-on-super-saturday",
+        "title": "Khảo sát kế hoạch mua sắm Super Saturday 2026",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "publisher": "YouTube",
+        "url": "https://blog.youtube/culture-and-trends/watch-rosalia-popcast-set-exclusively-youtube/",
+        "title": "Rosalía mở màn Popcast: Encore",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "publisher": "VDCA",
+        "url": "https://svdca.org.vn/vdca-conference-2026/",
+        "title": "Chương trình VDCA Conference 2026",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "publisher": "Athena Consulting",
+        "url": "https://athenaconsulting.vn/marketrallydemo/",
+        "title": "Workshop chiến lược CELEMI Market Rally",
+        "accessed_at": "2026-12-15"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "Tuoi Tre",
+        "url": "https://tuoitre.vn/tphcm-muon-hop-tac-voi-meta-dung-ai-de-quang-ba-du-lich-100261214101128281.htm",
+        "title": "Ho Chi Minh City proposes tourism collaboration with Meta",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "publisher": "VnEconomy",
+        "url": "https://vneconomy.vn/doanh-nghiep-ban-le-chu-dong-don-dau-suc-mua-dip-tet.htm",
+        "title": "Retailers prepare for Tet demand",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "publisher": "National Retail Federation",
+        "url": "https://nrf.com/media-center/press-releases/record-174-million-consumers-plan-to-shop-on-super-saturday",
+        "title": "Record 174 Million Consumers Plan to Shop on Super Saturday",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "publisher": "YouTube",
+        "url": "https://blog.youtube/culture-and-trends/watch-rosalia-popcast-set-exclusively-youtube/",
+        "title": "Rosalia debuts Popcast: Encore",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "publisher": "VDCA",
+        "url": "https://svdca.org.vn/vdca-conference-2026/",
+        "title": "VDCA Conference 2026 agenda",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "publisher": "Athena Consulting",
+        "url": "https://athenaconsulting.vn/marketrallydemo/",
+        "title": "CELEMI Market Rally workshop",
+        "accessed_at": "2026-12-15"
+      }
+    ]
+  },
+  "seo": {
+    "title": {
+      "vi": "Tin Marketing 15/12/2026 | Du lịch TP.HCM và bán lẻ Tết",
+      "en": "Marketing news, Dec 15, 2026 | Tourism and Tet retail"
+    },
+    "description": {
+      "vi": "TP.HCM ký biên bản ghi nhớ với EVINTRA. GO! bán bánh kẹo theo cân. Tại Mỹ, 80,3 triệu người dự định mua cả trực tuyến và tại cửa hàng ngày 19/12.",
+      "en": "Ho Chi Minh City signs an agreement with EVINTRA. GO! sells sweets by weight. In the US, 80.3 million plan to use both shopping channels on December 19."
+    }
+  }
+}
