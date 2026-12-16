@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-marketing-ngay-2026-12-16",
+  "published_at": "2026-12-16T08:03:08+07:00",
+  "reading_minutes": 5,
+  "author_name": "Ban Biên tập Marketing2Student",
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-16",
+    "period_range": {
+      "from": "2026-12-16",
+      "to": "2026-12-16"
+    },
+    "focus_tags": [
+      "thi-truong-tieu-dung",
+      "thuong-mai-dien-tu-social"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Doanh số bán lẻ Mỹ",
+          "en": "US retail dollar sales"
+        },
+        "value": "+1.7%",
+        "change": {
+          "vi": "4 tuần đến 28/11 so với cùng kỳ",
+          "en": "4 weeks to Nov 28, year on year"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Số sản phẩm bán ra tại Mỹ",
+          "en": "US retail units sold"
+        },
+        "value": "-0.8%",
+        "change": {
+          "vi": "4 tuần đến 28/11 so với cùng kỳ",
+          "en": "4 weeks to Nov 28, year on year"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "icsc-chon-noi-mua-2026",
+      "type": "bar",
+      "title": {
+        "vi": "Tỷ lệ khách Mỹ cho biết ưu đãi ảnh hưởng đến lựa chọn nơi mua",
+        "en": "US consumers who say deals influence where they shop"
+      },
+      "subtitle": {
+        "vi": "Hai tuần trước Giáng sinh, theo khảo sát ICSC",
+        "en": "Two weeks before Christmas, ICSC survey"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%"
+      },
+      "x_labels": {
+        "vi": [
+          "2025",
+          "2026"
+        ],
+        "en": [
+          "2025",
+          "2026"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Tỷ lệ người trả lời",
+            "en": "Share of respondents"
+          },
+          "values": [
+            45,
+            55
+          ]
+        }
+      ],
+      "source": {
+        "vi": "ICSC, khảo sát Super Saturday công bố ngày 15/12/2026",
+        "en": "ICSC Super Saturday survey, December 15, 2026"
+      },
+      "as_of": "2026-12-06"
+    }
+  ],
+  "title": {
+    "vi": "Tin Marketing 16/12: Đắk Lắk đề xuất giữ gian hàng trực tuyến ba tháng sau hội chợ cà phê",
+    "en": "Marketing news, Dec 16: Dak Lak proposes keeping online coffee stalls open for three months after fair"
+  },
+  "excerpt": {
+    "vi": "Đắk Lắk lên kế hoạch cho hội chợ cà phê 2027. WinCommerce chuẩn bị hàng cuối năm. Khách Mỹ cân nhắc cả ưu đãi và khả năng nhận hàng ngay.",
+    "en": "Dak Lak plans its 2027 coffee fair, WinCommerce prepares holiday stock and US shoppers weigh discounts and immediate availability."
+  },
+  "tldr": {
+    "vi": "Hội chợ cà phê dự kiến diễn ra từ 7 đến 13/3/2027. WinCommerce lên kế hoạch dự trữ trước hai đến ba tháng. Tại Mỹ, 55% người được ICSC khảo sát cho biết ưu đãi ảnh hưởng đến việc chọn nơi mua.",
+    "en": "The coffee fair is planned for March 7–13, 2027. WinCommerce plans inventory two to three months ahead. In the US, 55% of ICSC respondents say deals influence their choice of shopping destination."
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "Gian hàng trực tuyến sau hội chợ đã được chốt chưa?",
+        "a": "Đây là đề xuất trong dự thảo được thảo luận ngày 15/12."
+      },
+      {
+        "q": "Doanh số bình quân mỗi sản phẩm tăng khoảng 2,5% được tính thế nào?",
+        "a": "Lấy 1,017 chia cho 0,992 rồi trừ 1 và đổi sang phần trăm."
+      }
+    ],
+    "en": [
+      {
+        "q": "Are the online stalls confirmed?",
+        "a": "They are part of the proposal discussed on December 15."
+      },
+      {
+        "q": "How was the 2.5% increase per item calculated?",
+        "a": "Divide 1.017 by 0.992, subtract one and convert to a percentage."
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Từ 45% lên 55% là tăng bao nhiêu điểm phần trăm?",
+      "options": [
+        "5",
+        "22,2",
+        "10"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lấy 55 trừ 45 được 10 điểm phần trăm.",
+      "diagnosticTag": "retail-measurement"
+    },
+    "en": {
+      "prompt": "How many percentage points separate 45% and 55%?",
+      "options": [
+        "5",
+        "22.2",
+        "10"
+      ],
+      "correctIndex": 2,
+      "explanation": "Subtracting 45 from 55 gives 10 percentage points.",
+      "diagnosticTag": "retail-measurement"
+    }
+  },
+  "citations": {
+    "vi": [
+      {
+        "publisher": "Báo Công Thương",
+        "url": "https://congthuong.vn/dak-lak-dua-thuong-mai-dien-tu-thanh-diem-nhan-moi-cua-hoi-cho-ca-phe-485282.html",
+        "title": "Đắk Lắk dự kiến mở gian hàng ảo tại hội chợ cà phê",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "publisher": "TTXVN",
+        "url": "https://baotintuc.vn/suc-bat-mua-khuyen-mai-cuoi-nam-post1411086.html",
+        "title": "Sức bật mùa khuyến mại cuối năm",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "publisher": "ICSC",
+        "url": "https://www.icsc.com/news-and-views/icsc-exchange/227-million-consumers-plan-to-shop-in-the-two-weeks-before-december-25-new-icsc-survey-finds",
+        "title": "Khảo sát mua sắm hai tuần trước Giáng sinh",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "publisher": "Circana",
+        "url": "https://www.circana.com/post/holiday-opportunity-remains-as-selective-consumers-reserve-spending-for-season-s-final-weeks-report",
+        "title": "Doanh số bán lẻ Mỹ trong bốn tuần đến 28/11",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "publisher": "VDCA",
+        "url": "https://svdca.org.vn/vdca-conference-2026/",
+        "title": "Chương trình VDCA Conference 2026",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "publisher": "Athena Consulting",
+        "url": "https://athenaconsulting.vn/marketrallydemo/",
+        "title": "Workshop CELEMI Market Rally",
+        "accessed_at": "2026-12-16"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "Industry and Trade",
+        "url": "https://congthuong.vn/dak-lak-dua-thuong-mai-dien-tu-thanh-diem-nhan-moi-cua-hoi-cho-ca-phe-485282.html",
+        "title": "Online stalls proposed for the Dak Lak coffee fair",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "publisher": "TTXVN",
+        "url": "https://baotintuc.vn/suc-bat-mua-khuyen-mai-cuoi-nam-post1411086.html",
+        "title": "Year-end retail promotions in Vietnam",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "publisher": "ICSC",
+        "url": "https://www.icsc.com/news-and-views/icsc-exchange/227-million-consumers-plan-to-shop-in-the-two-weeks-before-december-25-new-icsc-survey-finds",
+        "title": "US shopping plans in the two weeks before Christmas",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "publisher": "Circana",
+        "url": "https://www.circana.com/post/holiday-opportunity-remains-as-selective-consumers-reserve-spending-for-season-s-final-weeks-report",
+        "title": "US retail sales in the four weeks ending November 28",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "publisher": "VDCA",
+        "url": "https://svdca.org.vn/vdca-conference-2026/",
+        "title": "VDCA Conference 2026 agenda",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "publisher": "Athena Consulting",
+        "url": "https://athenaconsulting.vn/marketrallydemo/",
+        "title": "CELEMI Market Rally workshop",
+        "accessed_at": "2026-12-16"
+      }
+    ]
+  },
+  "seo": {
+    "title": {
+      "vi": "Tin Marketing 16/12/2026 | Hội chợ cà phê và bán lẻ cuối năm",
+      "en": "Marketing news, Dec 16, 2026 | Coffee fair and holiday retail"
+    },
+    "description": {
+      "vi": "Đắk Lắk lên kế hoạch cho hội chợ cà phê 2027. WinCommerce chuẩn bị hàng cuối năm. Khách Mỹ cân nhắc cả ưu đãi và khả năng nhận hàng ngay.",
+      "en": "Dak Lak plans its 2027 coffee fair, WinCommerce prepares holiday stock and US shoppers weigh discounts and immediate availability."
+    }
+  }
+}

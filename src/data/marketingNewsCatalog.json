@@ -1,7 +1,66 @@
 {
-  "generated_at": "2026-12-15T02:11:42.608Z",
-  "count": 4,
+  "generated_at": "2026-12-16T01:04:05.947Z",
+  "count": 5,
   "items": [
+    {
+      "slug": "tin-marketing-ngay-2026-12-16",
+      "published_at": "2026-12-16T08:03:08+07:00",
+      "reading_minutes": 5,
+      "author_name": "Ban Biên tập Marketing2Student",
+      "cadence": "daily",
+      "period_key": "2026-12-16",
+      "period_range": {
+        "from": "2026-12-16",
+        "to": "2026-12-16"
+      },
+      "focus_tags": [
+        "thi-truong-tieu-dung",
+        "thuong-mai-dien-tu-social"
+      ],
+      "chart_count": 1,
+      "vi": {
+        "title": "Tin Marketing 16/12: Đắk Lắk đề xuất giữ gian hàng trực tuyến ba tháng sau hội chợ cà phê",
+        "excerpt": "Đắk Lắk lên kế hoạch cho hội chợ cà phê 2027. WinCommerce chuẩn bị hàng cuối năm. Khách Mỹ cân nhắc cả ưu đãi và khả năng nhận hàng ngay.",
+        "tldr": "Hội chợ cà phê dự kiến diễn ra từ 7 đến 13/3/2027. WinCommerce lên kế hoạch dự trữ trước hai đến ba tháng. Tại Mỹ, 55% người được ICSC khảo sát cho biết ưu đãi ảnh hưởng đến việc chọn nơi mua.",
+        "seo_title": "Tin Marketing 16/12/2026 | Hội chợ cà phê và bán lẻ cuối năm",
+        "seo_description": "Đắk Lắk lên kế hoạch cho hội chợ cà phê 2027. WinCommerce chuẩn bị hàng cuối năm. Khách Mỹ cân nhắc cả ưu đãi và khả năng nhận hàng ngay.",
+        "kpi_strip": [
+          {
+            "label": "Doanh số bán lẻ Mỹ",
+            "value": "+1.7%",
+            "change": "4 tuần đến 28/11 so với cùng kỳ",
+            "trend": "up"
+          },
+          {
+            "label": "Số sản phẩm bán ra tại Mỹ",
+            "value": "-0.8%",
+            "change": "4 tuần đến 28/11 so với cùng kỳ",
+            "trend": "down"
+          }
+        ]
+      },
+      "en": {
+        "title": "Marketing news, Dec 16: Dak Lak proposes keeping online coffee stalls open for three months after fair",
+        "excerpt": "Dak Lak plans its 2027 coffee fair, WinCommerce prepares holiday stock and US shoppers weigh discounts and immediate availability.",
+        "tldr": "The coffee fair is planned for March 7–13, 2027. WinCommerce plans inventory two to three months ahead. In the US, 55% of ICSC respondents say deals influence their choice of shopping destination.",
+        "seo_title": "Marketing news, Dec 16, 2026 | Coffee fair and holiday retail",
+        "seo_description": "Dak Lak plans its 2027 coffee fair, WinCommerce prepares holiday stock and US shoppers weigh discounts and immediate availability.",
+        "kpi_strip": [
+          {
+            "label": "US retail dollar sales",
+            "value": "+1.7%",
+            "change": "4 weeks to Nov 28, year on year",
+            "trend": "up"
+          },
+          {
+            "label": "US retail units sold",
+            "value": "-0.8%",
+            "change": "4 weeks to Nov 28, year on year",
+            "trend": "down"
+          }
+        ]
+      }
+    },
     {
       "slug": "tin-marketing-ngay-2026-12-15",
       "published_at": "2026-12-15T09:10:51+07:00",
