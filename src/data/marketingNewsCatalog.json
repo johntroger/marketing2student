@@ -1,7 +1,66 @@
 {
-  "generated_at": "2026-12-16T01:04:05.947Z",
-  "count": 5,
+  "generated_at": "2026-12-17T02:10:18.143Z",
+  "count": 6,
   "items": [
+    {
+      "slug": "tin-marketing-ngay-2026-12-17",
+      "published_at": "2026-12-17T09:10:17+07:00",
+      "reading_minutes": 5,
+      "author_name": "Ban Biên tập Marketing2Student",
+      "cadence": "daily",
+      "period_key": "2026-12-17",
+      "period_range": {
+        "from": "2026-12-17",
+        "to": "2026-12-17"
+      },
+      "focus_tags": [
+        "thi-truong-tieu-dung",
+        "thuong-mai-dien-tu-social"
+      ],
+      "chart_count": 1,
+      "vi": {
+        "title": "Tin Marketing 17/12: Doanh nghiệp TP.HCM tìm đối tác phân phối hàng Tết",
+        "excerpt": "Doanh nghiệp TP.HCM tìm đối tác phân phối trước Tết, Online Friday kết thúc đợt ưu đãi và doanh số bán lẻ, dịch vụ ăn uống Mỹ gần như đi ngang trong tháng 11.",
+        "tldr": "Buổi giao thương Tết tại TP.HCM có 49 gian hàng. Online Friday kết thúc đợt ưu đãi trên sàn ngày 16/12. Doanh số bán lẻ và dịch vụ ăn uống Mỹ tháng 11 ước gần như không đổi so với tháng 10.",
+        "seo_title": "Tin Marketing 17/12/2026 | Giao thương Tết và bán lẻ Mỹ",
+        "seo_description": "Doanh nghiệp TP.HCM tìm đối tác phân phối trước Tết, Online Friday kết thúc đợt ưu đãi và doanh số bán lẻ, dịch vụ ăn uống Mỹ gần như đi ngang trong tháng 11.",
+        "kpi_strip": [
+          {
+            "label": "Gian hàng giao thương Tết",
+            "value": "49",
+            "change": "TP.HCM, ngày 16/12",
+            "trend": "neutral"
+          },
+          {
+            "label": "Bán lẻ và dịch vụ ăn uống Mỹ",
+            "value": "+6.2%",
+            "change": "Tháng 11, so với cùng kỳ",
+            "trend": "up"
+          }
+        ]
+      },
+      "en": {
+        "title": "Marketing news, Dec 17: Ho Chi Minh City businesses seek Tet distributors",
+        "excerpt": "Ho Chi Minh City businesses seek Tet distributors, Online Friday promotions end and US retail and food services sales are virtually flat in November.",
+        "tldr": "The Tet trade event in Ho Chi Minh City featured 49 booths. Online Friday's marketplace promotions ended December 16. US retail and food services sales were virtually unchanged in November from October.",
+        "seo_title": "Marketing news, Dec 17, 2026 | Tet trade and US retail",
+        "seo_description": "Ho Chi Minh City businesses seek Tet distributors, Online Friday promotions end and US retail and food services sales are virtually flat in November.",
+        "kpi_strip": [
+          {
+            "label": "Tet trade event booths",
+            "value": "49",
+            "change": "Ho Chi Minh City, Dec 16",
+            "trend": "neutral"
+          },
+          {
+            "label": "US retail and food services",
+            "value": "+6.2%",
+            "change": "November, year over year",
+            "trend": "up"
+          }
+        ]
+      }
+    },
     {
       "slug": "tin-marketing-ngay-2026-12-16",
       "published_at": "2026-12-16T08:03:08+07:00",

@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-marketing-ngay-2026-12-17",
+  "published_at": "2026-12-17T09:10:17+07:00",
+  "reading_minutes": 5,
+  "author_name": "Ban Biên tập Marketing2Student",
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-17",
+    "period_range": {
+      "from": "2026-12-17",
+      "to": "2026-12-17"
+    },
+    "focus_tags": [
+      "thi-truong-tieu-dung",
+      "thuong-mai-dien-tu-social"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Gian hàng giao thương Tết",
+          "en": "Tet trade event booths"
+        },
+        "value": "49",
+        "change": {
+          "vi": "TP.HCM, ngày 16/12",
+          "en": "Ho Chi Minh City, Dec 16"
+        },
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "Bán lẻ và dịch vụ ăn uống Mỹ",
+          "en": "US retail and food services"
+        },
+        "value": "+6.2%",
+        "change": {
+          "vi": "Tháng 11, so với cùng kỳ",
+          "en": "November, year over year"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "us-retail-sales-nov-2026",
+      "type": "bar",
+      "title": {
+        "vi": "Doanh số bán lẻ và dịch vụ ăn uống Mỹ so với tháng trước",
+        "en": "US retail and food services sales versus the previous month"
+      },
+      "subtitle": {
+        "vi": "Đã điều chỉnh theo mùa vụ, ngày lễ và ngày giao dịch. Ước tính tổng doanh số tháng 11 có khoảng tin cậy 90% bao gồm 0%.",
+        "en": "Adjusted for seasonal, holiday and trading-day effects. The 90% confidence interval for November's total includes zero."
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%"
+      },
+      "x_labels": {
+        "vi": [
+          "Tháng 9",
+          "Tháng 10",
+          "Tháng 11"
+        ],
+        "en": [
+          "Sep",
+          "Oct",
+          "Nov"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Tổng doanh số",
+            "en": "Total sales"
+          },
+          "values": [
+            0.8,
+            0.3,
+            0
+          ]
+        },
+        {
+          "name": {
+            "vi": "Không gồm đại lý ô tô và trạm xăng",
+            "en": "Excluding motor vehicle dealers and gasoline stations"
+          },
+          "values": [
+            0.6,
+            0.4,
+            0.7
+          ]
+        }
+      ],
+      "source": {
+        "vi": "U.S. Census Bureau, báo cáo CB26-203 ngày 16/12/2026",
+        "en": "U.S. Census Bureau, release CB26-203, December 16, 2026"
+      },
+      "as_of": "2026-11-30"
+    }
+  ],
+  "title": {
+    "vi": "Tin Marketing 17/12: Doanh nghiệp TP.HCM tìm đối tác phân phối hàng Tết",
+    "en": "Marketing news, Dec 17: Ho Chi Minh City businesses seek Tet distributors"
+  },
+  "excerpt": {
+    "vi": "Doanh nghiệp TP.HCM tìm đối tác phân phối trước Tết, Online Friday kết thúc đợt ưu đãi và doanh số bán lẻ, dịch vụ ăn uống Mỹ gần như đi ngang trong tháng 11.",
+    "en": "Ho Chi Minh City businesses seek Tet distributors, Online Friday promotions end and US retail and food services sales are virtually flat in November."
+  },
+  "tldr": {
+    "vi": "Buổi giao thương Tết tại TP.HCM có 49 gian hàng. Online Friday kết thúc đợt ưu đãi trên sàn ngày 16/12. Doanh số bán lẻ và dịch vụ ăn uống Mỹ tháng 11 ước gần như không đổi so với tháng 10.",
+    "en": "The Tet trade event in Ho Chi Minh City featured 49 booths. Online Friday's marketplace promotions ended December 16. US retail and food services sales were virtually unchanged in November from October."
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "Mức tăng 6,2% của Mỹ so với kỳ nào?",
+        "a": "So với tháng 11/2025. So với tháng 10/2026, doanh số tháng 11 gần như không đổi."
+      },
+      {
+        "q": "Lịch Online Friday có cho biết số đơn đến từ mã ưu đãi không?",
+        "a": "Lịch công bố thời gian sử dụng mã. Cần dữ liệu bán hàng để xác định số đơn đã dùng mã và hoàn tất."
+      }
+    ],
+    "en": [
+      {
+        "q": "What period does the 6.2% US increase compare with?",
+        "a": "November 2025. Compared with October 2026, November sales were virtually unchanged."
+      },
+      {
+        "q": "Does the Online Friday schedule show how many orders used promo codes?",
+        "a": "The schedule states when codes could be redeemed. Sales data would be needed to count completed orders placed with those codes."
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Theo ước tính, doanh số bán lẻ và dịch vụ ăn uống Mỹ tăng bao nhiêu so với tháng 10 nếu loại đại lý ô tô và trạm xăng?",
+      "options": [
+        "0,3%",
+        "0,7%",
+        "6,2%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Biểu đồ của Cục Điều tra Dân số Mỹ cho thấy mức tăng 0,7% so với tháng trước sau khi loại hai nhóm này.",
+      "diagnosticTag": "retail-measurement"
+    },
+    "en": {
+      "prompt": "How much did US retail and food services sales grow from October after excluding motor vehicle dealers and gasoline stations?",
+      "options": [
+        "0.3%",
+        "0.7%",
+        "6.2%"
+      ],
+      "correctIndex": 1,
+      "explanation": "The US Census Bureau chart shows an estimated 0.7% monthly increase after excluding those two categories.",
+      "diagnosticTag": "retail-measurement"
+    }
+  },
+  "citations": {
+    "vi": [
+      {
+        "publisher": "Hội Doanh nghiệp phường Tân Hưng",
+        "url": "https://tahuba.vn/hoat-dong-hoi/tahuba-b2b-connect-02-dang-ky-quay-hang-giao-thuong-tet",
+        "title": "Chương trình gian hàng tại TAHUBA B2B Connect lần 2",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "Báo Sài Gòn Giải Phóng",
+        "url": "https://www.sggp.org.vn/ket-noi-giao-thuong-mo-rong-co-hoi-hop-tac-dip-tet-dinh-mui-2027-post887086.html",
+        "title": "Kết nối giao thương dịp Tết Đinh Mùi 2027",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "Online Friday",
+        "url": "https://onlinefriday.vn/khong-khoang-cach/",
+        "title": "Lịch hoạt động Online Friday 2026",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "U.S. Census Bureau",
+        "url": "https://www.census.gov/retail/sales.html?release=CB26-203",
+        "title": "Ước tính sơ bộ doanh số bán lẻ và dịch vụ ăn uống tháng 11/2026",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "U.S. Census Bureau",
+        "url": "https://www.census.gov/retail/marts/www/marts_current.pdf?os=httpwww.bing.com#page=1",
+        "title": "Báo cáo và biểu đồ doanh số bán lẻ tháng 11/2026",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "Mintel",
+        "url": "https://www.mintel.com/insights/retail/christmas-2026-reassurance-festive-value/",
+        "title": "Nghiên cứu mua sắm Giáng sinh 2026 tại Anh",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "Athena Consulting",
+        "url": "https://athenaconsulting.vn/marketrallydemo/#dang-ky",
+        "title": "Chương trình và đăng ký CELEMI Market Rally",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "iEIT, Trường Đại học Ngoại thương",
+        "url": "https://ieit.vn/workshop-hoc-cach-doc-hieu-va-phan-tich-so-lieu-cung-ai-trong-digital-marketing/",
+        "title": "Chương trình workshop phân tích số liệu Digital Marketing cùng AI",
+        "accessed_at": "2026-12-17"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "Tan Hung Ward Business Association",
+        "url": "https://tahuba.vn/hoat-dong-hoi/tahuba-b2b-connect-02-dang-ky-quay-hang-giao-thuong-tet",
+        "title": "TAHUBA B2B Connect booth program",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "Sai Gon Giai Phong",
+        "url": "https://www.sggp.org.vn/ket-noi-giao-thuong-mo-rong-co-hoi-hop-tac-dip-tet-dinh-mui-2027-post887086.html",
+        "title": "Trade event ahead of Lunar New Year 2027",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "Online Friday",
+        "url": "https://onlinefriday.vn/khong-khoang-cach/",
+        "title": "Official Online Friday 2026 schedule",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "U.S. Census Bureau",
+        "url": "https://www.census.gov/retail/sales.html?release=CB26-203",
+        "title": "Advance estimates of November 2026 retail and food services sales",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "U.S. Census Bureau",
+        "url": "https://www.census.gov/retail/marts/www/marts_current.pdf?os=httpwww.bing.com#page=1",
+        "title": "November 2026 retail sales report and chart",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "Mintel",
+        "url": "https://www.mintel.com/insights/retail/christmas-2026-reassurance-festive-value/",
+        "title": "UK Christmas shopping research for 2026",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "Athena Consulting",
+        "url": "https://athenaconsulting.vn/marketrallydemo/#dang-ky",
+        "title": "CELEMI Market Rally details and registration",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "iEIT, Foreign Trade University",
+        "url": "https://ieit.vn/workshop-hoc-cach-doc-hieu-va-phan-tich-so-lieu-cung-ai-trong-digital-marketing/",
+        "title": "Workshop agenda for analyzing digital marketing data with AI",
+        "accessed_at": "2026-12-17"
+      }
+    ]
+  },
+  "seo": {
+    "title": {
+      "vi": "Tin Marketing 17/12/2026 | Giao thương Tết và bán lẻ Mỹ",
+      "en": "Marketing news, Dec 17, 2026 | Tet trade and US retail"
+    },
+    "description": {
+      "vi": "Doanh nghiệp TP.HCM tìm đối tác phân phối trước Tết, Online Friday kết thúc đợt ưu đãi và doanh số bán lẻ, dịch vụ ăn uống Mỹ gần như đi ngang trong tháng 11.",
+      "en": "Ho Chi Minh City businesses seek Tet distributors, Online Friday promotions end and US retail and food services sales are virtually flat in November."
+    }
+  }
+}
