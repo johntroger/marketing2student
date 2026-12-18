@@ -1,7 +1,66 @@
 {
-  "generated_at": "2026-12-17T02:10:18.143Z",
-  "count": 6,
+  "generated_at": "2026-12-18T01:52:53.550Z",
+  "count": 7,
   "items": [
+    {
+      "slug": "tin-marketing-ngay-2026-12-18",
+      "published_at": "2026-12-18T08:52:52+07:00",
+      "reading_minutes": 5,
+      "author_name": "Ban Biên tập Marketing2Student",
+      "cadence": "daily",
+      "period_key": "2026-12-18",
+      "period_range": {
+        "from": "2026-12-18",
+        "to": "2026-12-18"
+      },
+      "focus_tags": [
+        "thi-truong-tieu-dung",
+        "thuong-mai-dien-tu-social"
+      ],
+      "chart_count": 1,
+      "vi": {
+        "title": "Tin Marketing 18/12: AEON chuẩn bị mở điểm bán kết hợp siêu thị, nhà thuốc và khu vui chơi",
+        "excerpt": "AEON chuẩn bị mở điểm bán Thảo Điền, hàng OCOP lên kệ tại Bình Phú và khảo sát tại Mỹ cho thấy khoảng cách giữa mức chấp nhận ưu đãi riêng và giá riêng.",
+        "tldr": "AEON Thảo Điền dự kiến mở cửa ngày 19/12. Đợt giới thiệu hàng OCOP ở Bình Phú có 34 nhà cung cấp. Trong khảo sát tại Mỹ, 59,2% thoải mái với ưu đãi cá nhân hóa và 23,1% thoải mái với việc doanh nghiệp dùng dữ liệu cá nhân để định giá.",
+        "seo_title": "Tin Marketing 18/12/2026 | AEON Thảo Điền và giá cá nhân hóa",
+        "seo_description": "AEON chuẩn bị mở điểm bán Thảo Điền, hàng OCOP lên kệ tại Bình Phú và khảo sát tại Mỹ cho thấy khoảng cách giữa mức chấp nhận ưu đãi riêng và giá riêng.",
+        "kpi_strip": [
+          {
+            "label": "Nhà cung cấp tại đợt giới thiệu OCOP",
+            "value": "34",
+            "change": "MM Mega Market Bình Phú, 16–18/12",
+            "trend": "neutral"
+          },
+          {
+            "label": "Thoải mái khi nhận ưu đãi cá nhân hóa",
+            "value": "59.2%",
+            "change": "Người tham gia khảo sát tại Mỹ",
+            "trend": "neutral"
+          }
+        ]
+      },
+      "en": {
+        "title": "Marketing news, Dec 18: AEON prepares to open a supermarket, pharmacy and play area in Thao Dien",
+        "excerpt": "AEON prepares to open in Thao Dien, local products go on display in Binh Phu and a US survey finds a gap in attitudes to personalized discounts and prices.",
+        "tldr": "AEON Thao Dien is scheduled to open December 19. The Binh Phu OCOP showcase features 34 suppliers. In a US survey, 59.2% were comfortable with personalized discounts and 23.1% were comfortable with businesses using personal data to set prices.",
+        "seo_title": "Marketing news, Dec 18, 2026 | AEON Thao Dien and personalized pricing",
+        "seo_description": "AEON prepares to open in Thao Dien, local products go on display in Binh Phu and a US survey finds a gap in attitudes to personalized discounts and prices.",
+        "kpi_strip": [
+          {
+            "label": "Suppliers at the OCOP showcase",
+            "value": "34",
+            "change": "MM Mega Market Binh Phu, Dec 16–18",
+            "trend": "neutral"
+          },
+          {
+            "label": "Comfortable receiving personalized discounts",
+            "value": "59.2%",
+            "change": "US survey respondents",
+            "trend": "neutral"
+          }
+        ]
+      }
+    },
     {
       "slug": "tin-marketing-ngay-2026-12-17",
       "published_at": "2026-12-17T09:10:17+07:00",

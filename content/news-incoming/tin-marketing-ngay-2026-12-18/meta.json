@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-marketing-ngay-2026-12-18",
+  "published_at": "2026-12-18T08:52:52+07:00",
+  "reading_minutes": 5,
+  "author_name": "Ban Biên tập Marketing2Student",
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-18",
+    "period_range": {
+      "from": "2026-12-18",
+      "to": "2026-12-18"
+    },
+    "focus_tags": [
+      "thi-truong-tieu-dung",
+      "thuong-mai-dien-tu-social"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Nhà cung cấp tại đợt giới thiệu OCOP",
+          "en": "Suppliers at the OCOP showcase"
+        },
+        "value": "34",
+        "change": {
+          "vi": "MM Mega Market Bình Phú, 16–18/12",
+          "en": "MM Mega Market Binh Phu, Dec 16–18"
+        },
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "Thoải mái khi nhận ưu đãi cá nhân hóa",
+          "en": "Comfortable receiving personalized discounts"
+        },
+        "value": "59.2%",
+        "change": {
+          "vi": "Người tham gia khảo sát tại Mỹ",
+          "en": "US survey respondents"
+        },
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "us-personalization-comfort-2026",
+      "type": "bar",
+      "title": {
+        "vi": "Mức chấp nhận cá nhân hóa trong khảo sát tại Mỹ",
+        "en": "How comfortable US survey respondents are with personalization"
+      },
+      "subtitle": {
+        "vi": "Pollfish khảo sát 1.500 người trưởng thành tại Mỹ ngày 10/12 theo đặt hàng của DeleteMe.",
+        "en": "Pollfish surveyed 1,500 US adults on December 10 for DeleteMe."
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%"
+      },
+      "x_labels": {
+        "vi": [
+          "Ưu đãi",
+          "Gợi ý sản phẩm",
+          "Quảng cáo",
+          "Định giá"
+        ],
+        "en": [
+          "Discounts",
+          "Product recommendations",
+          "Advertising",
+          "Price setting"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Tỷ lệ thấy thoải mái",
+            "en": "Share comfortable"
+          },
+          "values": [
+            59.2,
+            48.4,
+            40.4,
+            23.1
+          ]
+        }
+      ],
+      "source": {
+        "vi": "DeleteMe, công bố ngày 17/12/2026",
+        "en": "DeleteMe, published December 17, 2026"
+      },
+      "as_of": "2026-12-10"
+    }
+  ],
+  "title": {
+    "vi": "Tin Marketing 18/12: AEON chuẩn bị mở điểm bán kết hợp siêu thị, nhà thuốc và khu vui chơi",
+    "en": "Marketing news, Dec 18: AEON prepares to open a supermarket, pharmacy and play area in Thao Dien"
+  },
+  "excerpt": {
+    "vi": "AEON chuẩn bị mở điểm bán Thảo Điền, hàng OCOP lên kệ tại Bình Phú và khảo sát tại Mỹ cho thấy khoảng cách giữa mức chấp nhận ưu đãi riêng và giá riêng.",
+    "en": "AEON prepares to open in Thao Dien, local products go on display in Binh Phu and a US survey finds a gap in attitudes to personalized discounts and prices."
+  },
+  "tldr": {
+    "vi": "AEON Thảo Điền dự kiến mở cửa ngày 19/12. Đợt giới thiệu hàng OCOP ở Bình Phú có 34 nhà cung cấp. Trong khảo sát tại Mỹ, 59,2% thoải mái với ưu đãi cá nhân hóa và 23,1% thoải mái với việc doanh nghiệp dùng dữ liệu cá nhân để định giá.",
+    "en": "AEON Thao Dien is scheduled to open December 19. The Binh Phu OCOP showcase features 34 suppliers. In a US survey, 59.2% were comfortable with personalized discounts and 23.1% were comfortable with businesses using personal data to set prices."
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "Khi nào AEON Thảo Điền dự kiến đón khách?",
+        "a": "Ngày 19/12/2026. Chương trình khai trương được công bố đến ngày 28/12."
+      },
+      {
+        "q": "Khảo sát của DeleteMe đo điều gì?",
+        "a": "Khảo sát ghi nhận mức độ thoải mái mà người tham gia tự báo cáo về cách doanh nghiệp dùng dữ liệu cá nhân, gồm ưu đãi, gợi ý sản phẩm, quảng cáo và định giá."
+      }
+    ],
+    "en": [
+      {
+        "q": "When is AEON Thao Dien scheduled to open?",
+        "a": "December 19, 2026. Opening promotions are listed through December 28."
+      },
+      {
+        "q": "What did the DeleteMe survey measure?",
+        "a": "Respondents reported how comfortable they were with businesses using personal data for discounts, product recommendations, advertising and price setting."
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Tỷ lệ thấy thoải mái với ưu đãi cá nhân hóa cao hơn mức chấp nhận dùng dữ liệu cá nhân để định giá bao nhiêu điểm phần trăm?",
+      "options": [
+        "23,1",
+        "36,1",
+        "59,2"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lấy 59,2 trừ 23,1 được 36,1 điểm phần trăm.",
+      "diagnosticTag": "retail-measurement"
+    },
+    "en": {
+      "prompt": "How many percentage points separate comfort with personalized discounts and comfort with personal data being used to set prices?",
+      "options": [
+        "23.1",
+        "36.1",
+        "59.2"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtracting 23.1 from 59.2 gives 36.1 percentage points.",
+      "diagnosticTag": "retail-measurement"
+    }
+  },
+  "citations": {
+    "vi": [
+      {
+        "publisher": "VTC News",
+        "url": "https://amp.vtcnews.vn/aeon-viet-nam-se-khai-truong-aeon-thao-dien-ngay-19-12-ar1058082.html",
+        "title": "AEON công bố lịch đón khách tại Thảo Điền",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "publisher": "AEON Việt Nam",
+        "url": "https://www.aeon.com.vn/su-kien/aeon-thao-dien-diem-den-moi-phong-cach-song-moi.html",
+        "title": "Lịch chương trình khai trương AEON Thảo Điền",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "publisher": "Nhân Dân",
+        "url": "https://nhandan.vn/quang-ba-san-pham-ocop-viet-den-voi-nguoi-dan-thanh-pho-ho-chi-minh-post1010644.html",
+        "title": "Chương trình giới thiệu sản phẩm OCOP tại Bình Phú",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "publisher": "DeleteMe",
+        "url": "https://www.globenewswire.com/news-release/2026/12/17/3423528/0/en/same-holiday-gift-different-price-new-deleteme-survey-reveals-consumer-concerns-over-ai-and-surveillance-pricing.html",
+        "title": "Khảo sát thái độ với giá và ưu đãi cá nhân hóa",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "publisher": "General Mills",
+        "url": "https://s29.q4cdn.com/993087495/files/content_files/General-Mills-F27-Q2-Earnings-Transcript.pdf#page=7",
+        "title": "Trao đổi về mô hình vận hành trong buổi công bố kết quả quý II",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "publisher": "General Mills",
+        "url": "https://investors.generalmills.com/press-releases/press-release-details/2026/General-Mills-Reports-Fiscal-2027-Second-quarter-Results-and-Reaffirms-Full-year-Outlook/default.aspx",
+        "title": "Kết quả quý II tài khóa 2027",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "publisher": "Hướng Nghiệp Á Âu",
+        "url": "https://event.huongnghiepaau.com/events/marketing-online-nganh-fb-mua-le-hoi",
+        "title": "Workshop Marketing online ngành F&B mùa lễ hội",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "publisher": "iEIT, Trường Đại học Ngoại thương",
+        "url": "https://ieit.vn/workshop-hoc-cach-doc-hieu-va-phan-tich-so-lieu-cung-ai-trong-digital-marketing/",
+        "title": "Workshop phân tích số liệu Digital Marketing cùng AI",
+        "accessed_at": "2026-12-18"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "VTC News",
+        "url": "https://amp.vtcnews.vn/aeon-viet-nam-se-khai-truong-aeon-thao-dien-ngay-19-12-ar1058082.html",
+        "title": "AEON Thao Dien opening plan",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "publisher": "AEON Vietnam",
+        "url": "https://www.aeon.com.vn/su-kien/aeon-thao-dien-diem-den-moi-phong-cach-song-moi.html",
+        "title": "AEON Thao Dien opening promotion schedule",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "publisher": "Nhan Dan",
+        "url": "https://nhandan.vn/quang-ba-san-pham-ocop-viet-den-voi-nguoi-dan-thanh-pho-ho-chi-minh-post1010644.html",
+        "title": "OCOP product showcase in Binh Phu",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "publisher": "DeleteMe",
+        "url": "https://www.globenewswire.com/news-release/2026/12/17/3423528/0/en/same-holiday-gift-different-price-new-deleteme-survey-reveals-consumer-concerns-over-ai-and-surveillance-pricing.html",
+        "title": "Survey on attitudes toward personalized prices and discounts",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "publisher": "General Mills",
+        "url": "https://s29.q4cdn.com/993087495/files/content_files/General-Mills-F27-Q2-Earnings-Transcript.pdf#page=7",
+        "title": "Second-quarter earnings webcast and operating model",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "publisher": "General Mills",
+        "url": "https://investors.generalmills.com/press-releases/press-release-details/2026/General-Mills-Reports-Fiscal-2027-Second-quarter-Results-and-Reaffirms-Full-year-Outlook/default.aspx",
+        "title": "Fiscal 2027 second-quarter results",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "publisher": "Huong Nghiep A Au",
+        "url": "https://event.huongnghiepaau.com/events/marketing-online-nganh-fb-mua-le-hoi",
+        "title": "Holiday food and beverage marketing workshop",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "publisher": "iEIT, Foreign Trade University",
+        "url": "https://ieit.vn/workshop-hoc-cach-doc-hieu-va-phan-tich-so-lieu-cung-ai-trong-digital-marketing/",
+        "title": "Workshop on analyzing digital marketing data with AI",
+        "accessed_at": "2026-12-18"
+      }
+    ]
+  },
+  "seo": {
+    "title": {
+      "vi": "Tin Marketing 18/12/2026 | AEON Thảo Điền và giá cá nhân hóa",
+      "en": "Marketing news, Dec 18, 2026 | AEON Thao Dien and personalized pricing"
+    },
+    "description": {
+      "vi": "AEON chuẩn bị mở điểm bán Thảo Điền, hàng OCOP lên kệ tại Bình Phú và khảo sát tại Mỹ cho thấy khoảng cách giữa mức chấp nhận ưu đãi riêng và giá riêng.",
+      "en": "AEON prepares to open in Thao Dien, local products go on display in Binh Phu and a US survey finds a gap in attitudes to personalized discounts and prices."
+    }
+  }
+}
