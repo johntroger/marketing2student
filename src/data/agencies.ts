@@ -9,6 +9,8 @@ import { seoContentSocialMoreAgencies } from './agencies/seoContentSocialMore';
 import { prMediaEventProdMoreAgencies } from './agencies/prMediaEventProdMore';
 import { batch3CreativeBrandingPrAgencies } from './agencies/batch3CreativeBrandingPr';
 import { batch3DigitalSeoMediaEventAgencies } from './agencies/batch3DigitalSeoMediaEvent';
+import { batch4DigitalCreativeBrandingAgencies } from './agencies/batch4DigitalCreativeBranding';
+import { batch4MediaEventProductionAgencies } from './agencies/batch4MediaEventProduction';
 
 export { agencyCategories };
 
@@ -22,6 +24,8 @@ export const agencies: Agency[] = [
   ...prMediaEventProdMoreAgencies,
   ...batch3CreativeBrandingPrAgencies,
   ...batch3DigitalSeoMediaEventAgencies,
+  ...batch4DigitalCreativeBrandingAgencies,
+  ...batch4MediaEventProductionAgencies,
 ];
 
 export function getAgencyBySlug(slug: string): Agency | undefined {
