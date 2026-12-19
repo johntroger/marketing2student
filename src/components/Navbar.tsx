@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { 
   Search, 
+  Coffee,
   BookOpen, 
   Menu, 
   X,
@@ -308,6 +309,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
 
           {/* Right: VI | EN Switcher + Compact Search Pill */}
           <div className="flex items-center justify-end gap-2 w-full lg:w-auto shrink-0">
+            <a
+              href="https://ko-fi.com/N0X82CP8UB"
+              target="_blank"
+              rel="noopener noreferrer"
+              title={t('topBar.kofiTitle')}
+              aria-label={t('topBar.kofiTitle')}
+              className="inline-flex items-center gap-1.5 h-7 pl-1 pr-2.5 rounded-full bg-[#72A4F2] hover:bg-[#5f93e6] border border-white/40 text-white text-[11px] font-bold shadow-xs transition-colors shrink-0 whitespace-nowrap"
+            >
+              <span className="w-5 h-5 rounded-full bg-white flex items-center justify-center">
+                <Coffee className="w-3 h-3 text-[#FF5E5B]" aria-hidden="true" />
+              </span>
+              <span>{t('topBar.kofi')}</span>
+            </a>
             <div
               role="group"
               aria-label="Chuyển đổi ngôn ngữ Việt / Anh"

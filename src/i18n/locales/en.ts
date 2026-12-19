@@ -30,6 +30,8 @@ export const en: LocaleDictionary = {
     dmQuiz: 'Digital Marketing Quiz',
     emarQuiz: 'E-Marcomme Quiz',
     vneResearch: 'VNEconomics Research',
+    kofi: 'Buy me a coffee',
+    kofiTitle: 'Support marketing2student.com on Ko-fi',
   },
   nav: {
     brandSubtitle: 'Marketing Tools Hub & Applied Research Library',
