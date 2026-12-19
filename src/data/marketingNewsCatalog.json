@@ -1,7 +1,66 @@
 {
-  "generated_at": "2026-12-18T01:52:53.550Z",
-  "count": 7,
+  "generated_at": "2026-12-19T02:16:48.918Z",
+  "count": 8,
   "items": [
+    {
+      "slug": "tin-marketing-ngay-2026-12-19",
+      "published_at": "2026-12-19T09:16:47+07:00",
+      "reading_minutes": 5,
+      "author_name": "Ban Biên tập Marketing2Student",
+      "cadence": "daily",
+      "period_key": "2026-12-19",
+      "period_range": {
+        "from": "2026-12-19",
+        "to": "2026-12-19"
+      },
+      "focus_tags": [
+        "thi-truong-tieu-dung",
+        "thuong-mai-dien-tu-social"
+      ],
+      "chart_count": 1,
+      "vi": {
+        "title": "Tin Marketing 19/12: FiveSS ra mắt đội xe điện giao hàng tại Đà Nẵng",
+        "excerpt": "FiveSS ra mắt đội xe điện giao hàng tại Đà Nẵng, LOTTE MART ưu đãi khách mua cuối tuần, tâm lý tiêu dùng Mỹ tăng và bán lẻ trực tuyến Canada giảm.",
+        "tldr": "FiveSS ra mắt 5Sao MOVE với 24 xe điện. LOTTE MART cộng điểm cho một số nhóm hàng vào cuối tuần. Chỉ số tâm lý tiêu dùng Mỹ đạt 56,4 điểm, còn doanh số bán lẻ trực tuyến Canada tháng 10 giảm 2,0%.",
+        "seo_title": "Tin Marketing 19/12/2026 | Giao hàng nội đô và bán lẻ cuối năm",
+        "seo_description": "FiveSS ra mắt đội xe điện giao hàng tại Đà Nẵng, LOTTE MART ưu đãi khách mua cuối tuần, tâm lý tiêu dùng Mỹ tăng và bán lẻ trực tuyến Canada giảm.",
+        "kpi_strip": [
+          {
+            "label": "Chỉ số tâm lý tiêu dùng Mỹ",
+            "value": "56.4",
+            "change": "Tháng 12, tăng 4,9 điểm so với tháng 11",
+            "trend": "up"
+          },
+          {
+            "label": "Bán lẻ trực tuyến Canada",
+            "value": "-2.0%",
+            "change": "Tháng 10 so với tháng trước, đã điều chỉnh mùa vụ",
+            "trend": "down"
+          }
+        ]
+      },
+      "en": {
+        "title": "Marketing news, Dec 19: FiveSS unveils electric delivery fleet in Da Nang",
+        "excerpt": "FiveSS unveils an electric delivery fleet in Da Nang, LOTTE MART offers weekend rewards, US consumer sentiment rises and Canadian online retail sales fall.",
+        "tldr": "FiveSS unveiled 5Sao MOVE with 24 electric trucks. LOTTE MART is offering extra points on select categories over the weekend. US consumer sentiment reached 56.4 in December, and Canadian online retail sales fell 2.0% in October.",
+        "seo_title": "Marketing news, Dec 19, 2026 | Urban delivery and holiday retail",
+        "seo_description": "FiveSS unveils an electric delivery fleet in Da Nang, LOTTE MART offers weekend rewards, US consumer sentiment rises and Canadian online retail sales fall.",
+        "kpi_strip": [
+          {
+            "label": "US Consumer Sentiment Index",
+            "value": "56.4",
+            "change": "December, up 4.9 points from November",
+            "trend": "up"
+          },
+          {
+            "label": "Canadian online retail sales",
+            "value": "-2.0%",
+            "change": "October month over month, seasonally adjusted",
+            "trend": "down"
+          }
+        ]
+      }
+    },
     {
       "slug": "tin-marketing-ngay-2026-12-18",
       "published_at": "2026-12-18T08:52:52+07:00",

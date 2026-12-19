@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-marketing-ngay-2026-12-19",
+  "published_at": "2026-12-19T09:16:47+07:00",
+  "reading_minutes": 5,
+  "author_name": "Ban Biên tập Marketing2Student",
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-19",
+    "period_range": {
+      "from": "2026-12-19",
+      "to": "2026-12-19"
+    },
+    "focus_tags": [
+      "thi-truong-tieu-dung",
+      "thuong-mai-dien-tu-social"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Chỉ số tâm lý tiêu dùng Mỹ",
+          "en": "US Consumer Sentiment Index"
+        },
+        "value": "56.4",
+        "change": {
+          "vi": "Tháng 12, tăng 4,9 điểm so với tháng 11",
+          "en": "December, up 4.9 points from November"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Bán lẻ trực tuyến Canada",
+          "en": "Canadian online retail sales"
+        },
+        "value": "-2.0%",
+        "change": {
+          "vi": "Tháng 10 so với tháng trước, đã điều chỉnh mùa vụ",
+          "en": "October month over month, seasonally adjusted"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "us-consumer-sentiment-dec-2026",
+      "type": "bar",
+      "title": {
+        "vi": "Chỉ số tâm lý tiêu dùng Mỹ",
+        "en": "US Consumer Sentiment Index"
+      },
+      "subtitle": {
+        "vi": "Kết quả cuối kỳ, công bố ngày 18/12/2026",
+        "en": "Final results released December 18, 2026"
+      },
+      "unit": {
+        "vi": "điểm",
+        "en": "index points"
+      },
+      "x_labels": {
+        "vi": [
+          "12/2025",
+          "11/2026",
+          "12/2026"
+        ],
+        "en": [
+          "Dec 2025",
+          "Nov 2026",
+          "Dec 2026"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Chỉ số tâm lý tiêu dùng",
+            "en": "Consumer Sentiment Index"
+          },
+          "values": [
+            52.9,
+            51.5,
+            56.4
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Đại học Michigan, Surveys of Consumers tháng 12/2026",
+        "en": "University of Michigan, December 2026 Surveys of Consumers"
+      },
+      "as_of": "2026-12-14"
+    }
+  ],
+  "title": {
+    "vi": "Tin Marketing 19/12: FiveSS ra mắt đội xe điện giao hàng tại Đà Nẵng",
+    "en": "Marketing news, Dec 19: FiveSS unveils electric delivery fleet in Da Nang"
+  },
+  "excerpt": {
+    "vi": "FiveSS ra mắt đội xe điện giao hàng tại Đà Nẵng, LOTTE MART ưu đãi khách mua cuối tuần, tâm lý tiêu dùng Mỹ tăng và bán lẻ trực tuyến Canada giảm.",
+    "en": "FiveSS unveils an electric delivery fleet in Da Nang, LOTTE MART offers weekend rewards, US consumer sentiment rises and Canadian online retail sales fall."
+  },
+  "tldr": {
+    "vi": "FiveSS ra mắt 5Sao MOVE với 24 xe điện. LOTTE MART cộng điểm cho một số nhóm hàng vào cuối tuần. Chỉ số tâm lý tiêu dùng Mỹ đạt 56,4 điểm, còn doanh số bán lẻ trực tuyến Canada tháng 10 giảm 2,0%.",
+    "en": "FiveSS unveiled 5Sao MOVE with 24 electric trucks. LOTTE MART is offering extra points on select categories over the weekend. US consumer sentiment reached 56.4 in December, and Canadian online retail sales fell 2.0% in October."
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "5Sao MOVE đã hoạt động trước lễ ra mắt chưa?",
+        "a": "Có. Theo thông tin doanh nghiệp cung cấp cho Cổng thông tin khởi nghiệp Đà Nẵng, dịch vụ vận hành từ tháng 11/2026. Lễ ra mắt đội xe diễn ra ngày 18/12."
+      },
+      {
+        "q": "Mức giảm 2,0% ở Canada đo doanh số nào?",
+        "a": "Doanh số bán lẻ trực tuyến tháng 10/2026 so với tháng 9, trên cơ sở đã điều chỉnh mùa vụ."
+      }
+    ],
+    "en": [
+      {
+        "q": "Was 5Sao MOVE running before the launch event?",
+        "a": "Yes. The company told the Da Nang startup portal that the service began operating in November 2026. The fleet launch took place December 18."
+      },
+      {
+        "q": "What does the 2.0% decline in Canada measure?",
+        "a": "Seasonally adjusted online retail sales in October 2026 compared with September."
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Chỉ số tâm lý tiêu dùng Mỹ tăng bao nhiêu điểm từ tháng 11 đến tháng 12/2026?",
+      "options": [
+        "3,5 điểm",
+        "4,9 điểm",
+        "9,5 điểm"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lấy 56,4 trừ 51,5 được 4,9 điểm chỉ số.",
+      "diagnosticTag": "retail-measurement"
+    },
+    "en": {
+      "prompt": "How many index points did US consumer sentiment gain from November to December 2026?",
+      "options": [
+        "3.5 points",
+        "4.9 points",
+        "9.5 points"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtracting 51.5 from 56.4 gives 4.9 index points.",
+      "diagnosticTag": "retail-measurement"
+    }
+  },
+  "citations": {
+    "vi": [
+      {
+        "publisher": "Nhân Dân",
+        "url": "https://nhandan.vn/da-nang-ra-mat-nen-tang-giao-hang-bang-xe-tai-dien-5sao-move-huong-den-thanh-pho-xanh-post1011576.html",
+        "title": "Lễ ra mắt 5Sao MOVE tại Đà Nẵng",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "Cổng thông tin khởi nghiệp Đà Nẵng",
+        "url": "https://www.startupdanang.vn/5sao-move-ra-mat-dich-vu-van-chuyen-bang-xe-van-dien-tai-da-nang",
+        "title": "Thông tin vận hành và khách hàng của 5Sao MOVE",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "BNEWS / TTXVN",
+        "url": "https://bnews.vn/lotte-mart-giam-gia-nhieu-mat-hang-thiet-yeu-dip-giang-sinh/467600.html",
+        "title": "LOTTE MART khuyến mãi dịp Giáng sinh",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "Báo Công Thương",
+        "url": "https://kinhte.congthuong.vn/doanh-nghiep-dong-loat-trien-khai-chuong-trinh-binh-on-gia-cuoi-nam-485692.html",
+        "title": "Thí điểm bình ổn giá tại sáu siêu thị LOTTE MART",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "Đại học Michigan",
+        "url": "https://isr.umich.edu/news-events/news-releases/sentiment-improves-while-uncertainty-keeps-consumers-cautious/",
+        "title": "Chỉ số tâm lý tiêu dùng Mỹ tháng 12/2026",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "Statistics Canada",
+        "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261218/dq261218a-eng.htm",
+        "title": "Bán lẻ Canada tháng 10/2026",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "UAN",
+        "url": "https://ticket.evnx.community/events/uan-training-03",
+        "title": "Lịch Stakeholder Management & Influence",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "UAN",
+        "url": "https://ticket.evnx.community/events/uan-training-05",
+        "title": "Lịch chia sẻ về digital media tại agency",
+        "accessed_at": "2026-12-19"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "Nhan Dan",
+        "url": "https://nhandan.vn/da-nang-ra-mat-nen-tang-giao-hang-bang-xe-tai-dien-5sao-move-huong-den-thanh-pho-xanh-post1011576.html",
+        "title": "5Sao MOVE launch in Da Nang",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "Da Nang startup portal",
+        "url": "https://www.startupdanang.vn/5sao-move-ra-mat-dich-vu-van-chuyen-bang-xe-van-dien-tai-da-nang",
+        "title": "5Sao MOVE service and customer segments",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "BNEWS / Vietnam News Agency",
+        "url": "https://bnews.vn/lotte-mart-giam-gia-nhieu-mat-hang-thiet-yeu-dip-giang-sinh/467600.html",
+        "title": "LOTTE MART's Christmas promotion",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "Industry and Trade",
+        "url": "https://kinhte.congthuong.vn/doanh-nghiep-dong-loat-trien-khai-chuong-trinh-binh-on-gia-cuoi-nam-485692.html",
+        "title": "LOTTE MART price pilot at six supermarkets",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "University of Michigan",
+        "url": "https://isr.umich.edu/news-events/news-releases/sentiment-improves-while-uncertainty-keeps-consumers-cautious/",
+        "title": "US Consumer Sentiment Index, December 2026",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "Statistics Canada",
+        "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261218/dq261218a-eng.htm",
+        "title": "Canadian retail trade, October 2026",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "UAN",
+        "url": "https://ticket.evnx.community/events/uan-training-03",
+        "title": "Stakeholder Management & Influence event details",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "UAN",
+        "url": "https://ticket.evnx.community/events/uan-training-05",
+        "title": "Digital media at global agencies event details",
+        "accessed_at": "2026-12-19"
+      }
+    ]
+  },
+  "seo": {
+    "title": {
+      "vi": "Tin Marketing 19/12/2026 | Giao hàng nội đô và bán lẻ cuối năm",
+      "en": "Marketing news, Dec 19, 2026 | Urban delivery and holiday retail"
+    },
+    "description": {
+      "vi": "FiveSS ra mắt đội xe điện giao hàng tại Đà Nẵng, LOTTE MART ưu đãi khách mua cuối tuần, tâm lý tiêu dùng Mỹ tăng và bán lẻ trực tuyến Canada giảm.",
+      "en": "FiveSS unveils an electric delivery fleet in Da Nang, LOTTE MART offers weekend rewards, US consumer sentiment rises and Canadian online retail sales fall."
+    }
+  }
+}
