@@ -28,6 +28,8 @@ export interface LocaleDictionary {
     dmQuiz: string;
     emarQuiz: string;
     vneResearch: string;
+    kofi: string;
+    kofiTitle: string;
   };
   nav: {
     brandSubtitle: string;
@@ -106,6 +108,8 @@ export const vi: LocaleDictionary = {
     dmQuiz: 'Trắc nghiệm Digital Marketing',
     emarQuiz: 'Trắc nghiệm E-Marcomme',
     vneResearch: 'Nghiên cứu VNEconomics',
+    kofi: 'Mời tôi cà phê',
+    kofiTitle: 'Ủng hộ marketing2student.com qua Ko-fi',
   },
   nav: {
     brandSubtitle: 'Sàn Công Cụ Marketing & Thư Viện Thực Chiến',
