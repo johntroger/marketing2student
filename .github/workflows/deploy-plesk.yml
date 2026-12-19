@@ -28,6 +28,7 @@ jobs:
       PLESK_FTP_SERVER: ${{ secrets.PLESK_FTP_SERVER }}
       PLESK_FTP_USERNAME: ${{ secrets.PLESK_FTP_USERNAME }}
       PLESK_FTP_PASSWORD: ${{ secrets.PLESK_FTP_PASSWORD }}
+      PLESK_FTP_TARGET_DIR: ${{ secrets.PLESK_FTP_TARGET_DIR }}
       PLESK_WEBHOOK: ${{ secrets.PLESK_GIT_WEBHOOK_URL }}
 
     steps:
@@ -65,7 +66,7 @@ jobs:
           echo "marketing2student.com SPA build completed at $(date -u) (${GITHUB_SHA::7})" > dist/build-info.txt
 
       - name: 7. Deploy to Plesk via FTPS (SHA-256 Delta + Atomic Cutover)
-        if: env.PLESK_FTP_SERVER != '' && env.PLESK_FTP_USERNAME != '' && env.PLESK_FTP_PASSWORD != ''
+        if: env.PLESK_FTP_SERVER != '' && env.PLESK_FTP_USERNAME != '' && env.PLESK_FTP_PASSWORD != '' && env.PLESK_FTP_TARGET_DIR != ''
         env:
           FORCE_FULL_SYNC: ${{ inputs.force_full_sync || false }}
         run: |
@@ -78,16 +79,17 @@ jobs:
           fi
           node scripts/prepare-ftps-delta.mjs ./dist "$PREV_DIR" ./dist-delta
           DELTA_COUNT=$(find ./dist-delta -type f | wc -l)
-          echo "Uploading $DELTA_COUNT changed file(s) + index.html to Plesk..."
+          TARGET_DIR="${PLESK_FTP_TARGET_DIR%/}"
+          echo "Uploading $DELTA_COUNT changed file(s) + index.html to Plesk ($TARGET_DIR)..."
           run_lftp() {
             local ssl_allow="$1"
             local ssl_force="$2"
             local ssl_data="$3"
             local mirror_cmd="echo No non-index delta files"
             if [ "$DELTA_COUNT" -gt 0 ]; then
-              mirror_cmd="mirror --reverse --no-perms --no-umask --no-symlinks --ignore-time --parallel=10 --exclude ^api/config\\.php$ --exclude ^\\.well-known/ ./dist-delta /"
+              mirror_cmd="mirror --reverse --no-perms --no-umask --no-symlinks --ignore-time --parallel=10 --exclude ^api/config\\.php$ --exclude ^\\.well-known/ ./dist-delta $TARGET_DIR"
             fi
-            lftp -u "$PLESK_FTP_USERNAME","$PLESK_FTP_PASSWORD" "$PLESK_FTP_SERVER" -e "set cmd:fail-exit true; set ftp:passive-mode true; set ftp:fix-pasv-address true; set ftp:use-mdtm off; set ftp:use-site-utime off; set ftp:use-site-utime2 off; set xfer:clobber on; set ftp:ssl-allow $ssl_allow; set ftp:ssl-force $ssl_force; set ftp:ssl-protect-data $ssl_data; set ssl:verify-certificate false; set net:timeout 15; set net:max-retries 2; set net:reconnect-interval-base 2; $mirror_cmd; put ./dist/index.html -o /index.html; bye"
+            lftp -u "$PLESK_FTP_USERNAME","$PLESK_FTP_PASSWORD" "$PLESK_FTP_SERVER" -e "set cmd:fail-exit true; set ftp:passive-mode true; set ftp:fix-pasv-address true; set ftp:use-mdtm off; set ftp:use-site-utime off; set ftp:use-site-utime2 off; set xfer:clobber on; set ftp:ssl-allow $ssl_allow; set ftp:ssl-force $ssl_force; set ftp:ssl-protect-data $ssl_data; set ssl:verify-certificate false; set net:timeout 15; set net:max-retries 2; set net:reconnect-interval-base 2; $mirror_cmd; put ./dist/index.html -o $TARGET_DIR/index.html; bye"
           }
           if ! run_lftp true true true; then
             echo "Strict FTPS failed, retrying with relaxed TLS data / FTP fallback..."
@@ -104,8 +106,8 @@ jobs:
           git commit -m "deploy: sync production SPA build to Plesk (${GITHUB_SHA::7})"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" release-production
 
-      - name: 9. Trigger Plesk Git Webhook (Fallback when FTPS not configured)
-        if: env.PLESK_FTP_SERVER == '' && env.PLESK_WEBHOOK != ''
+      - name: 9. Trigger Plesk Git Webhook
+        if: env.PLESK_WEBHOOK != ''
         run: |
           sleep 3
           curl -fsS -k --retry 3 --retry-delay 3 -X POST "$PLESK_WEBHOOK" && echo "Webhook triggered"
