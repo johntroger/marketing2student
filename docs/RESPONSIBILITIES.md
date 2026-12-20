@@ -4,6 +4,20 @@
 
 > **Cập nhật 13/12/2026 theo quyết định của chủ dự án.** Từ 13/12/2026, Codex phụ trách tạo nội dung **Tin tức Marketing** (`/tin-tuc-marketing`) theo `content/TIN_MARKETING_SPEC.md` cho các kỳ ngày, tuần, tháng, năm. Codex kiểm chứng nguồn, viết bản Việt và Anh, chuẩn bị số liệu, biểu đồ, FAQ và quiz, kiểm tra gói bản tin, tự commit/push và xác minh xuất bản. Mỗi kỳ có cả tin Việt Nam và tin quốc tế nổi bật. Antigravity phụ trách giao diện, chức năng và hạ tầng.
 
+> **Cập nhật 20/12/2026 theo quyết định của chủ dự án (Nguyên tắc đa ngôn ngữ bắt buộc VI / EN / ZH).** Từ 20/12/2026, **tất cả nội dung, dữ liệu và tính năng mới** được tạo ra trên website Marketing2Student (bất kể do Antigravity, Codex hay Claude Code thực hiện) **đều bắt buộc phải có đủ 3 phiên bản ngôn ngữ: Tiếng Việt (`vi`), Tiếng Anh (`en`) và Tiếng Trung giản thể (`zh` / `zh-CN`)**.
+
+## Nguyên tắc đa ngôn ngữ bắt buộc (VI / EN / ZH)
+
+Áp dụng vĩnh viễn cho mọi mục trên website (UI/component, trang mới, Blog, Tin tức Marketing, Sàn Công Cụ, Sàn AI Tools, Thư viện Sách, Case Study, Sàn Agency, Phòng Lab mô phỏng, Quiz, FAQ và metadata SEO/JSON-LD):
+
+1. **Tiếng Việt (`vi`)**: ngôn ngữ chính là tiếng Việt; được phép giữ các thuật ngữ chuyên ngành/thương hiệu tiếng Anh phổ biến trong Marketing & công nghệ (SEO, SEM, CRM, ROAS, KPI, AI, SaaS...).
+2. **Tiếng Anh (`en`)**: **chỉ tiếng Anh 100%** — tuyệt đối không để sót dấu/từ/câu tiếng Việt hoặc ký tự tiếng Trung (kể cả tên tác giả/học vị nên viết không dấu kiểu `Tung Tran, MBA`, nhãn nút, tooltip, thông báo lỗi, JSON-LD).
+3. **Tiếng Trung (`zh` / `zh-CN`)**: dùng tiếng Trung giản thể; được phép xuất hiện thuật ngữ chuyên ngành/thương hiệu tiếng Anh — **tuyệt đối không để sót tiếng Việt**.
+4. **Quy cách triển khai trong mã nguồn & dữ liệu**:
+   - Giao diện React: luôn dùng `useTranslation()` (`t(...)` cho khóa từ điển trong `src/i18n/translations/{vi,en,zh}.ts`, hoặc `tx({ vi, en, zh })` cho chuỗi inline) — không hardcode chuỗi chỉ có tiếng Việt, không dùng nhánh 2 ngôn ngữ `isEn ? ... : ...` cho UI mới mà thiếu bản `zh`.
+   - Bài viết / Tin tức / Công cụ / Sách / Case Study / Quiz mới: tạo đủ 3 bản `vi`, `en`, `zh` (hoặc metadata/bản dịch tương ứng trong schema của mục đó) ngay trong cùng lượt xuất bản, không để tồn đọng dịch sau.
+   - Kiểm tra trước khi commit/push: rà soát không có ký tự tiếng Việt trong trường `en`/`zh` và không có ký tự tiếng Trung trong trường `en`.
+
 Phân công xác định bên thực hiện công việc đã được giao, không tự tạo nhiệm vụ mới. Yêu cầu mới nhất của chủ dự án được ưu tiên nếu thay đổi phạm vi hoặc phân công. Đây là phân công công việc, không thay thế các giới hạn truy cập của môi trường.
 
 ## Phạm vi và trách nhiệm

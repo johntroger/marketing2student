@@ -99,7 +99,7 @@ export const CaseStudyDetailPage: React.FC = () => {
             dateModified: item.verifiedAt,
             author: {
               '@type': 'Person',
-              name: 'ThS. Trần Thanh Tùng',
+              name: tx({ vi: 'ThS. Trần Thanh Tùng', en: 'Tung Tran, MBA', zh: 'Tran Thanh Tung (MBA)' }),
             },
             publisher: {
               '@type': 'Organization',
@@ -111,8 +111,8 @@ export const CaseStudyDetailPage: React.FC = () => {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: 'https://marketing2student.com/' },
-              { '@type': 'ListItem', position: 2, name: 'Case Study', item: 'https://marketing2student.com/case-study' },
+              { '@type': 'ListItem', position: 1, name: tx({ vi: 'Trang chủ', en: 'Home', zh: '首页' }), item: 'https://marketing2student.com/' },
+              { '@type': 'ListItem', position: 2, name: tx({ vi: 'Case Study', en: 'Case Studies', zh: '经典案例' }), item: 'https://marketing2student.com/case-study' },
               {
                 '@type': 'ListItem',
                 position: 3,

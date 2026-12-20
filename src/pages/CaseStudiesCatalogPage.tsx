@@ -199,7 +199,11 @@ export const CaseStudiesCatalogPage: React.FC = () => {
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: 'Thư viện Case Study Marketing Kinh điển — Marketing2Student',
+        name: tx({
+          vi: 'Thư viện Case Study Marketing Kinh điển — Marketing2Student',
+          en: 'Classic Marketing Case Studies Library — Marketing2Student',
+          zh: '经典市场营销案例库 — Marketing2Student',
+        }),
         url: 'https://marketing2student.com/case-study',
         numberOfItems: caseStudies.length,
       },

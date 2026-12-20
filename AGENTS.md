@@ -8,3 +8,8 @@
 - Với mỗi bài Blog mới, thêm metadata EN (`title`, `excerpt`) vào key slug mới trong `src/data/catalog.en.json` → `articles`, tạo quiz tóm tắt đủ `quiz.vi` và `quiz.en` trong `public/data/article-quizzes.json`, cập nhật `count` và `generatedAt`, kiểm tra VI/EN theo `docs/BLOG_WORKFLOW.md` và commit/push cùng lô bài để có ngay quiz +10 VNE Points.
 - Trong `src/data/catalog.en.json`, Codex chỉ thêm/sửa key bài mới thuộc `articles`; không sửa/xóa/format lại bài cũ, `tools`, `books` hoặc schema. Antigravity quản lý các phần đó và toàn bộ `src/i18n/`; Codex không sửa `src/i18n/`.
 - Quy trình xuất bản đã được chủ dự án cho phép: local → commit và push `main` → GitHub Actions → `release-production` → Plesk. Tuân thủ kiểm tra trước khi xuất bản trong `GEMINI.md`.
+- **Nguyên tắc đa ngôn ngữ bắt buộc (từ 20/12/2026, áp dụng cho mọi bên — Antigravity, Codex, Claude Code):** Mọi nội dung và tính năng mới tạo ra trên website (bài Blog, Tin tức Marketing, Công cụ/AI Tools, Sách, Case Study, Agency, Phòng Lab mô phỏng, Quiz, FAQ, SEO/JSON-LD và giao diện UI) **đều bắt buộc phải có đủ 3 phiên bản ngôn ngữ: Tiếng Việt (`vi`), Tiếng Anh (`en`), Tiếng Trung giản thể (`zh` / `zh-CN`)**, tuân thủ nghiêm ngặt:
+  - Phiên bản **Tiếng Việt (`vi`)**: tiếng Việt làm chính, có thể xuất hiện thuật ngữ chuyên ngành tiếng Anh.
+  - Phiên bản **Tiếng Anh (`en`)**: **chỉ tiếng Anh** — tuyệt đối không rò rỉ ký tự/câu tiếng Việt hoặc tiếng Trung.
+  - Phiên bản **Tiếng Trung (`zh`)**: tiếng Trung giản thể (`zh-CN`), có thể xuất hiện thuật ngữ chuyên ngành tiếng Anh — tuyệt đối không rò rỉ tiếng Việt.
+  - Chi tiết áp dụng cho từng loại nội dung nằm tại mục `Nguyên tắc đa ngôn ngữ bắt buộc (VI / EN / ZH)` trong `docs/RESPONSIBILITIES.md`.

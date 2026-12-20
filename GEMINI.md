@@ -16,6 +16,7 @@ Sau khi hoàn tất mọi thay đổi mã nguồn hoặc dữ liệu (bài viế
 
 1. **Kiểm tra trước khi đẩy code**:
    - Chạy `npx tsc --noEmit` (và `node scripts/generate-sitemap.mjs` nếu có thay đổi bài viết/công cụ/chuyên mục) để đảm bảo không có lỗi TypeScript và `public/sitemap.xml` luôn mới nhất.
+   - **Kiểm tra chuẩn 3 ngôn ngữ (`vi` / `en` / `zh`, áp dụng bắt buộc từ 20/12/2026)**: mọi nội dung, trang, thành phần UI, metadata SEO/JSON-LD, quiz và dữ liệu mới tạo ra phải có đủ cả 3 bản Tiếng Việt (`vi`), Tiếng Anh (`en` — tuyệt đối chỉ tiếng Anh, không rò rỉ VI/ZH) và Tiếng Trung giản thể (`zh` — có thể kèm thuật ngữ tiếng Anh, tuyệt đối không rò rỉ VI). Xem chi tiết tại `docs/RESPONSIBILITIES.md`.
    - Đảm bảo không còn thư mục `dist/` hoặc tệp tạm trước khi commit.
 
 2. **Tự động Commit & Push lên `origin/main` để đồng bộ sang Plesk**:

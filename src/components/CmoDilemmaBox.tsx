@@ -51,7 +51,10 @@ export const CmoDilemmaBox: React.FC<CmoDilemmaBoxProps> = ({
       // ignore
     }
     if (!hasClaimedArticleRead(rewardKey)) {
-      const res = claimArticleReadReward(rewardKey, `Ghế nóng CMO: ${caseTitle}`);
+      const res = claimArticleReadReward(
+        rewardKey,
+        tx({ vi: `Ghế nóng CMO: ${caseTitle}`, en: `CMO Dilemma: ${caseTitle}`, zh: `CMO 决策挑战：${caseTitle}` }),
+      );
       if (res.ok) {
         setClaimed(true);
         setRewardNotice(

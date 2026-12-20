@@ -59,8 +59,12 @@ export const MarketingSimPage: React.FC = () => {
     Object.fromEntries(
       SIM_LAB_CATALOG.map((l) => {
         const info = getSimSaveInfo(l.slug);
-        // Bài đã xong chiến dịch thì không gắn nhãn "Đang làm dở".
-        return [l.slug, info && !info.label.startsWith('đã có kết quả') ? info : null];
+        const isDone =
+          info &&
+          (info.label.startsWith('đã có kết quả') ||
+            info.label.startsWith('campaign finished') ||
+            info.label.startsWith('战役已结束'));
+        return [l.slug, info && !isDone ? info : null];
       }),
     ) as Record<SimLabSlug, ReturnType<typeof getSimSaveInfo>>;
   const [saves, setSaves] = useState(readSaves);

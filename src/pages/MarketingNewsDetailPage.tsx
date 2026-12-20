@@ -193,8 +193,17 @@ export const MarketingNewsDetailPage: React.FC = () => {
   }, [post, bodyData, canonicalUrl]);
 
   useSEO({
-    title: post ? `${post.seo_title || post.title} | Marketing2Student` : 'Tin tức Marketing | Marketing2Student',
-    description: post?.seo_description || post?.excerpt || 'Bản tin tổng hợp Tin tức Marketing tại Marketing2Student.',
+    title: post
+      ? `${post.seo_title || post.title} | Marketing2Student`
+      : tx({ vi: 'Tin tức Marketing | Marketing2Student', en: 'Marketing News | Marketing2Student', zh: '营销资讯 | Marketing2Student' }),
+    description:
+      post?.seo_description ||
+      post?.excerpt ||
+      tx({
+        vi: 'Bản tin tổng hợp Tin tức Marketing tại Marketing2Student.',
+        en: 'Curated Marketing News briefings at Marketing2Student.',
+        zh: 'Marketing2Student 精选营销资讯简报。',
+      }),
     canonicalUrl,
     ogType: 'article',
     publishedTime: post?.published_at,

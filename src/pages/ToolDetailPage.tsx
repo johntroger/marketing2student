@@ -741,7 +741,7 @@ export const ToolDetailPage: React.FC = () => {
                   {tx({
                     vi: 'Thẩm định chuyên môn: ThS. Trần Thanh Tùng (MBA)',
                     en: 'Reviewed by: Tung Tran, MBA',
-                    zh: '专业审核：ThS. Trần Thanh Tùng (MBA)',
+                    zh: '专业审核：Tran Thanh Tung (MBA)',
                   })}
                 </span>
                 <CheckCircle2 className="w-4 h-4 text-brand-600" />

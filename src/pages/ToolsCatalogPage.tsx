@@ -266,7 +266,7 @@ export const ToolsCatalogPage: React.FC = () => {
     description: tx({
       vi: `Khám phá ${marketingTools.length}+ công cụ Digital Marketing, AI Content, SEO, Đo lường GA4 và Tự động hóa được ThS. Trần Thanh Tùng tuyển chọn và thẩm định cho sinh viên.`,
       en: `Explore ${marketingTools.length}+ EEAT-verified Digital Marketing, SEO, GA4 Analytics, Design, CRM, and Make-in-Vietnam tools curated by Tung Tran, MBA.`,
-      zh: `探索 ${marketingTools.length}+ 款经 EEAT 审核的数字营销、SEO、GA4 分析、设计、CRM 及越南本土工具，由 ThS. Trần Thanh Tùng 精选。`,
+      zh: `探索 ${marketingTools.length}+ 款经 EEAT 审核的数字营销、SEO、GA4 分析、设计、CRM 及越南本土工具，由 Tran Thanh Tung (MBA) 精选。`,
     }),
     canonicalUrl: 'https://marketing2student.com/cong-cu',
     keywords: ['marketing tools', 'AI marketing tools', 'free SEO tools', 'GA4', 'Meta Ad Library', 'marketing2student'],
