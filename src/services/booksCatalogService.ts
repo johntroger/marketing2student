@@ -211,20 +211,36 @@ export function handleBookCoverError(e: React.SyntheticEvent<HTMLImageElement>):
   }
 }
 
-export async function fetchBookDescriptionHtml(book: MarketingBook): Promise<string> {
-  if (book.description_html && book.description_html.trim().length > 0) {
+export async function fetchBookDescriptionHtml(
+  book: MarketingBook,
+  lang: 'vi' | 'en' | 'zh' = 'vi',
+): Promise<string> {
+  if (lang === 'vi' && book.description_html && book.description_html.trim().length > 0) {
     return sanitizeBookHtml(book.description_html);
   }
   try {
     const res = await fetch(`/books-content/${encodeURIComponent(book.slug)}.json`);
     if (res.ok) {
-      const json = (await res.json()) as { description_html?: string };
-      if (json?.description_html) {
-        return sanitizeBookHtml(json.description_html);
+      const json = (await res.json()) as {
+        description_html?: string;
+        description_html_en?: string;
+        description_html_zh?: string;
+      };
+      const localized =
+        lang === 'zh'
+          ? json?.description_html_zh || json?.description_html_en || json?.description_html
+          : lang === 'en'
+            ? json?.description_html_en || json?.description_html
+            : json?.description_html;
+      if (localized) {
+        return sanitizeBookHtml(localized);
       }
     }
   } catch {
     // Ignore network / missing file errors
+  }
+  if (book.description_html && book.description_html.trim().length > 0) {
+    return sanitizeBookHtml(book.description_html);
   }
   return `<p>${book.short_description}</p>`;
 }

@@ -28,6 +28,7 @@ import { VneUnlockGate } from '../components/VneUnlockGate';
 import { getPublishedArticles, getRelatedArticles, sortArticles } from '../utils/blog';
 import { sanitizeHtml } from '../utils/sanitizeHtml';
 import { callUserAI } from '../services/userAIService';
+import { getArticleBodyOverride } from '../i18n/staticContentOverrides';
 import {
   useTranslation,
   localizeArticle,
@@ -58,15 +59,23 @@ export const ArticleDetailPage: React.FC = () => {
     return sortedPublishedArticles.find((a) => a.slug === slug);
   }, [slug, sortedPublishedArticles]);
 
-  const article = useMemo(
-    () => (rawArticle ? localizeArticle(rawArticle, lang) : undefined),
-    [rawArticle, lang],
-  );
+  const article = useMemo(() => {
+    if (!rawArticle) return undefined;
+    const base = localizeArticle(rawArticle, lang);
+    const ov = getArticleBodyOverride(slug, lang);
+    return ov ? { ...base, title: ov.title, excerpt: ov.excerpt } : base;
+  }, [rawArticle, slug, lang]);
+
+  const staticBodyOverride = useMemo(() => getArticleBodyOverride(slug, lang), [slug, lang]);
 
   useEffect(() => {
     setTranslateError('');
     if (!slug || !isEn) {
       setEnBodyHtml(null);
+      return;
+    }
+    if (staticBodyOverride?.content) {
+      setEnBodyHtml(sanitizeHtml(staticBodyOverride.content));
       return;
     }
     try {
@@ -80,7 +89,7 @@ export const ArticleDetailPage: React.FC = () => {
       // Ignore storage read issues
     }
     setEnBodyHtml(null);
-  }, [slug, isEn, isZh]);
+  }, [slug, isEn, isZh, staticBodyOverride]);
 
   const rawCategoryObj = useMemo(() => {
     if (!rawArticle) return null;

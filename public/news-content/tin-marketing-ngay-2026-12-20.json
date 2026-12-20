@@ -175,5 +175,93 @@
       "explanation": "The ONS estimated a seasonally adjusted monthly rise of 0.3%.",
       "diagnosticTag": "retail-measurement"
     }
+  },
+  "zh": {
+    "body_html": "<p>J-Town 商业街区在宣光省正式开业，同时众多品牌持续借助社交媒体内容触达消费者。在英国，经季节性调整的 11 月零售销量环比增长 0.3%。</p>\n<h2>越南动态</h2>\n<h3>J-Town 随度假综合体在宣光省开业</h3>\n<p>12 月 19 日，Vingroup 正式启用位于 Vinhomes My Lam 的温泉旅游综合体，其中包括由 Vincom Retail 开发运营的 J-Town 商业街区，据 <a href=\"https://dttc.sggp.org.vn/vingroup-khai-truong-quan-the-nghi-duong-khoang-nong-tai-tuyen-quang-post140210.html\">Sai Gon Investment and Finance</a> 报道。街区由三条主题街道组成，融合购物、餐饮与节庆活动。</p>\n<p>旅游目的地客群往往先为体验而来，再决定是否消费。商家应追踪进店客流、成交单量与高峰时段，评估节庆活动是否真正带来转化，并将活动参与人数与实际购买人数分开统计。</p>\n<h3>品牌借助社交媒体内容触达消费者</h3>\n<p>在 12 月 19 日的报道中，<a href=\"https://congthuong.vn/social-commerce-mo-loi-cho-thuong-hieu-chinh-phuc-nguoi-dung-485639.html\">Industry and Trade</a> 剖析了将商品发现与购买绑定社交媒体的社交电商 (Social Commerce) 模式。除达人合作外，企业还可动员员工与顾客共同创作内容。</p>\n<p>小型门店可从解答高频使用疑问的短视频起步。营销团队应按单条内容追踪完播率、私信咨询及实际成交单数，并在使用客户素材前取得授权。</p>\n<h2>国际动态</h2>\n<h3>英国 11 月零售销量环比增长</h3>\n<p><a href=\"https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/november2026\">英国国家统计局 (ONS)</a> 于 12 月 18 日公布，11 月经季调零售销量环比增长 0.3%。修正后数据显示，10 月增长 0.6%，9 月下降 0.7%。</p>\n<figure data-m2s-chart=\"uk-retail-volume-nov-2026\"></figure>\n<p>11 月非食品类门店销量增长 1.1%。部分零售商提及新游戏产品及促销活动的带动作用，这类反馈为整体统计提供了背景参考。</p>\n<h3>美国消费者计划在“超级星期六”线上线下结合购物</h3>\n<p><a href=\"https://nrf.com/media-center/press-releases/record-174-million-consumers-plan-to-shop-on-super-saturday\">美国全国零售联合会 (NRF) 与 Prosper</a> 12 月 14 日发布的调查预计，12 月 19 日（圣诞前最后一个星期六）将有 1.738 亿美国消费者购物。在计划购物人群中，46% 打算结合线上线下双渠道，29% 仅到店，25% 仅网购。</p>\n<p>该数据反映的是购物日前的消费意向。零售商可在页面清晰展示门店库存与预计自提时间，帮助顾客更顺畅地选择渠道。</p>\n<h3>Home Centre 在印度启用电影反派形象打造年终促销广告</h3>\n<p>12 月 19 日，<a href=\"https://www.passionateinmarketing.com/home-centre-unveils-baddest-sale-campaign-with-gulshan-grover/\">Passionate in Marketing</a> 报道，Home Centre 推出由阳狮集团印度旗下 Saatchi &amp; Saatchi 打造的年终促销战役，邀请演员 Gulshan Grover 出演，将其经典的“反派”形象与折扣价签创意结合。</p>\n<p>高辨识度人物能迅速吸引注意力。品牌除播放量外，还应评估消费者是否准确记住优惠信息，并按渠道对比销售表现。</p>\n<h2>要点速览</h2><ul><li>J-Town 在 Vinhomes My Lam 正式开业。</li><li>社交电商将内容互动直接连接到购买决策。</li><li>英国 11 月零售销量环比增长 0.3%。</li><li>美国调研显示，46% 的 12/19 计划购物者选择双渠道采购。</li></ul>\n<h2>实践建议</h2>\n<p><strong>致企业：</strong>开展全渠道促销时，请记录每笔订单来源并追踪妥投成交数，将媒介投入与真实业务结果直接挂钩。</p>\n<p><strong>致学生：</strong>尝试对比“调查预测”与“已公布的统计结果”，并标注调研日期、市场范围与统计周期，以准确把握数据边界。</p>\n<h2>近期营销活动</h2>\n<h3>12 月 22 日 · 河内 | Stakeholder Management &amp; Influence</h3>\n<p>UAN 将举办面向营销与增长从业者的利益相关方沟通主题分享会，时间为<strong>2026 年 12 月 22 日 19:30–21:30（越南时间）</strong>，地点在河内 Read Station Huynh Thuc Khang，并同步开放线上参与。免费报名，需经主办方审核。</p>\n<p><a href=\"https://ticket.evnx.community/events/uan-training-03/buy\">报名参与 Stakeholder Management &amp; Influence</a></p>",
+    "charts": [
+      {
+        "id": "uk-retail-volume-nov-2026",
+        "type": "bar",
+        "title": "英国零售销量环比变化",
+        "subtitle": "经季节性调整（含燃油）",
+        "unit": "%",
+        "x_labels": [
+          "9 月",
+          "10 月",
+          "11 月"
+        ],
+        "series": [
+          {
+            "name": "月度环比变化",
+            "values": [
+              -0.7,
+              0.6,
+              0.3
+            ]
+          }
+        ],
+        "source": "Office for National Statistics，2026 年 12 月 18 日发布",
+        "as_of": "2026-11-28"
+      }
+    ],
+    "faq": [
+      {
+        "q": "1.738 亿是实际到店购物人数吗？",
+        "a": "这是 12 月 19 日前发布的调查预测数据，并非最终实际人数。"
+      },
+      {
+        "q": "英国 0.3% 的增长指标衡量的是什么？",
+        "a": "经季节性调整后，11 月零售销量相较 10 月的环比变化。"
+      }
+    ],
+    "citations": [
+      {
+        "url": "https://dttc.sggp.org.vn/vingroup-khai-truong-quan-the-nghi-duong-khoang-nong-tai-tuyen-quang-post140210.html",
+        "publisher": "Sai Gon Investment and Finance",
+        "title": "J-Town 在宣光省开业",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://congthuong.vn/social-commerce-mo-loi-cho-thuong-hieu-chinh-phuc-nguoi-dung-485639.html",
+        "publisher": "Industry and Trade",
+        "title": "社交电商与品牌触达",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/november2026",
+        "publisher": "Office for National Statistics",
+        "title": "2026 年 11 月英国零售销售报告",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://nrf.com/media-center/press-releases/record-174-million-consumers-plan-to-shop-on-super-saturday",
+        "publisher": "National Retail Federation",
+        "title": "超级星期六购物调查",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://www.passionateinmarketing.com/home-centre-unveils-baddest-sale-campaign-with-gulshan-grover/",
+        "publisher": "Passionate in Marketing",
+        "title": "Home Centre 印度年终促销战役",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://ticket.evnx.community/events/uan-training-03/buy",
+        "publisher": "UAN",
+        "title": "Stakeholder Management & Influence 报名页",
+        "accessed_at": "2026-12-20"
+      }
+    ],
+    "quiz": {
+      "prompt": "英国 11 月经季调零售销量环比增长了多少？",
+      "options": [
+        "0.3%",
+        "1.1%",
+        "2.7%"
+      ],
+      "correctIndex": 0,
+      "explanation": "英国国家统计局 (ONS) 估算 11 月经季节性调整后的环比增幅为 0.3%。",
+      "diagnosticTag": "retail-measurement"
+    }
   }
 }

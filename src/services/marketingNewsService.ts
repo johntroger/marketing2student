@@ -132,7 +132,7 @@ function localizeRecord(
   rec: MarketingNewsCatalogRecord,
   lang: SupportedLanguage,
 ): LocalizedMarketingNewsItem {
-  const loc = lang !== 'vi' ? rec.en || rec.vi : rec.vi;
+  const loc = lang === 'zh' ? rec.zh || rec.en || rec.vi : lang === 'en' ? rec.en || rec.vi : rec.vi;
   return {
     slug: rec.slug,
     published_at: rec.published_at,
@@ -184,7 +184,7 @@ export async function fetchMarketingNewsBody(
       payload = (await res.json()) as MarketingNewsBodyPayload;
       bodyCache.set(slug, payload);
     }
-    return lang !== 'vi' ? payload.en || payload.vi : payload.vi;
+    return lang === 'zh' ? payload.zh || payload.en || payload.vi : lang === 'en' ? payload.en || payload.vi : payload.vi;
   } catch {
     return null;
   }

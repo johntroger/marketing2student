@@ -21,9 +21,10 @@ import { AgencyCard, AgencyLogo } from '../components/AgencyCard';
 import { ReviewSection } from '../components/ReviewSection';
 import { useSEO } from '../utils/useSEO';
 import { useTranslation } from '../i18n';
+import { getAgencyZhOverride } from '../i18n/staticContentOverrides';
 
 export const AgencyDetailPage: React.FC = () => {
-  const { isEn, tx } = useTranslation();
+  const { isEn, isZh, tx } = useTranslation();
   const { slug } = useParams<{ slug: string }>();
 
   const agency = useMemo(() => (slug ? getAgencyBySlug(slug) : undefined), [slug]);
@@ -144,13 +145,15 @@ export const AgencyDetailPage: React.FC = () => {
     );
   }
 
-  const categoryLabel = isEn ? agency.categoryEn : agency.category;
-  const tagline = isEn ? agency.taglineEn : agency.tagline;
-  const description = isEn ? agency.descriptionEn : agency.description;
-  const services = isEn ? agency.servicesEn : agency.services;
-  const strengths = isEn ? agency.strengthsEn : agency.strengths;
-  const studentOpportunity = isEn ? agency.studentOpportunityEn : agency.studentOpportunity;
-  const hq = isEn ? agency.headquartersEn : agency.headquarters;
+  const zhOv = isZh && agency ? getAgencyZhOverride(agency.slug) : undefined;
+  const categoryLabel = zhOv ? zhOv.category : isEn ? agency.categoryEn : agency.category;
+  const tagline = zhOv ? zhOv.tagline : isEn ? agency.taglineEn : agency.tagline;
+  const description = zhOv ? zhOv.description : isEn ? agency.descriptionEn : agency.description;
+  const services = zhOv ? zhOv.services : isEn ? agency.servicesEn : agency.services;
+  const strengths = zhOv ? zhOv.strengths : isEn ? agency.strengthsEn : agency.strengths;
+  const studentOpportunity = zhOv ? zhOv.studentOpportunity : isEn ? agency.studentOpportunityEn : agency.studentOpportunity;
+  const hq = zhOv ? zhOv.headquarters : isEn ? agency.headquartersEn : agency.headquarters;
+  const agencyTypeLabel = zhOv ? zhOv.agencyType : agency.agencyType;
 
   let displayHost = agency.officialUrl;
   try {
@@ -196,7 +199,7 @@ export const AgencyDetailPage: React.FC = () => {
                     {categoryLabel}
                   </Link>
                   <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-ink-700 text-[11px] font-bold">
-                    {agency.agencyType}
+                    {agencyTypeLabel}
                   </span>
                   {agency.featured && (
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-600 text-white text-[11px] font-bold">

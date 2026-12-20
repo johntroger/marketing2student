@@ -91,6 +91,7 @@ export interface MarketingNewsCatalogRecord {
   chart_count: number;
   vi: NewsLocaleMeta;
   en: NewsLocaleMeta;
+  zh?: NewsLocaleMeta;
 }
 
 export interface MarketingNewsCatalogFile {
@@ -132,4 +133,5 @@ export interface MarketingNewsBodyPayload {
   slug: string;
   vi: MarketingNewsBodyLocale;
   en: MarketingNewsBodyLocale;
+  zh?: MarketingNewsBodyLocale;
 }

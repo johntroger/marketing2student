@@ -139,13 +139,13 @@ export const LibraryPage: React.FC = () => {
       return;
     }
     let cancelled = false;
-    void fetchBookDescriptionHtml(activeBook).then((html) => {
+    void fetchBookDescriptionHtml(activeBook, lang).then((html) => {
       if (!cancelled) setLazyHtml(html);
     });
     return () => {
       cancelled = true;
     };
-  }, [activeBook]);
+  }, [activeBook, lang]);
 
   const bookNftMap = useMemo(
     () => new Map(bookNfts.map((n) => [n.book_slug.toLowerCase(), n])),

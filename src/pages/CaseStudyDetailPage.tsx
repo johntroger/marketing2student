@@ -37,12 +37,34 @@ import { ReviewSection } from '../components/ReviewSection';
 import { CaseStudyCard } from '../components/CaseStudyCard';
 import { useSEO } from '../utils/useSEO';
 import { useTranslation } from '../i18n';
+import { getCaseStudyOverride } from '../i18n/staticContentOverrides';
 
 export const CaseStudyDetailPage: React.FC = () => {
-  const { isEn, tx } = useTranslation();
+  const { lang, isEn, tx } = useTranslation();
   const { slug } = useParams<{ slug: string }>();
 
-  const item = useMemo(() => caseStudies.find((c) => c.slug === slug), [slug]);
+  const rawItem = useMemo(() => caseStudies.find((c) => c.slug === slug), [slug]);
+  const caseOverride = useMemo(() => getCaseStudyOverride(slug, lang), [slug, lang]);
+  const item = useMemo(() => {
+    if (!rawItem) return undefined;
+    if (!caseOverride) return rawItem;
+    return {
+      ...rawItem,
+      title: caseOverride.title,
+      executiveSummary: caseOverride.executiveSummary,
+      industry: caseOverride.industry,
+      countryOrRegion: caseOverride.countryOrRegion,
+      frameworksUsed: caseOverride.frameworksUsed,
+      keyMetrics: caseOverride.keyMetrics,
+      contextHtml: caseOverride.contextHtml,
+      insightAnatomy: caseOverride.insightAnatomy,
+      cmoDilemma: caseOverride.cmoDilemma,
+      strategyAndExecutionHtml: caseOverride.strategyAndExecutionHtml,
+      resultsAndImpactHtml: caseOverride.resultsAndImpactHtml,
+      criticalReviewHtml: caseOverride.criticalReviewHtml,
+      studentToolkit: caseOverride.studentToolkit,
+    };
+  }, [rawItem, caseOverride]);
 
   const relatedCases = useMemo(() => {
     if (!item) return [];
@@ -148,9 +170,13 @@ export const CaseStudyDetailPage: React.FC = () => {
   }[item.outcome];
   const OutcomeIcon = outcomeBadge.Icon;
 
-  const displayTitle = isEn && item.titleEn ? item.titleEn : item.title;
-  const displaySummary = isEn && item.executiveSummaryEn ? item.executiveSummaryEn : item.executiveSummary;
-  const displayMetrics = isEn && item.keyMetricsEn ? item.keyMetricsEn : item.keyMetrics;
+  const displayTitle = caseOverride ? caseOverride.title : isEn && item.titleEn ? item.titleEn : item.title;
+  const displaySummary = caseOverride
+    ? caseOverride.executiveSummary
+    : isEn && item.executiveSummaryEn
+      ? item.executiveSummaryEn
+      : item.executiveSummary;
+  const displayMetrics = caseOverride ? caseOverride.keyMetrics : isEn && item.keyMetricsEn ? item.keyMetricsEn : item.keyMetrics;
 
   const combinedBodyForAi = `
     ${item.executiveSummary}
@@ -240,7 +266,7 @@ export const CaseStudyDetailPage: React.FC = () => {
                 <p>{displaySummary}</p>
               </div>
 
-              {isEn && (
+              {isEn && !caseOverride && (
                 <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs text-amber-900 font-medium">
                   {tx({
                     vi: '',
