@@ -39,7 +39,7 @@ import {
 } from '../i18n';
 
 export const BlogCatalogPage: React.FC = () => {
-  const { lang, isEn } = useTranslation();
+  const { lang, isEn, tx } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const itemsPerPage = 20;
@@ -175,13 +175,17 @@ export const BlogCatalogPage: React.FC = () => {
     <div className="space-y-5 text-ink-800">
       <div className="flex items-center gap-2 pb-3 border-b border-slate-200 font-extrabold text-xs uppercase tracking-wider text-ink-900">
         <Filter className="w-4 h-4 text-brand-600" />
-        <span>{isEn ? 'KNOWLEDGE FILTERS' : 'BỘ LỌC KIẾN THỨC'}</span>
+        <span>{tx({ vi: 'BỘ LỌC KIẾN THỨC', en: 'KNOWLEDGE FILTERS', zh: '知识筛选' })}</span>
       </div>
 
       {/* 1. Categories */}
       <div>
         <h4 className="text-xs font-bold uppercase mb-2 text-ink-900">
-          {isEn ? `By Topic (${localizedCategories.length})` : `Theo Chuyên Mục (${localizedCategories.length})`}
+          {tx({
+            vi: `Theo Chuyên Mục (${localizedCategories.length})`,
+            en: `By Topic (${localizedCategories.length})`,
+            zh: `按专栏筛选（${localizedCategories.length}）`,
+          })}
         </h4>
         <div className="space-y-1 text-xs">
           <button
@@ -191,7 +195,11 @@ export const BlogCatalogPage: React.FC = () => {
             }`}
           >
             <span>
-              {isEn ? `All Topics (${publishedArticles.length})` : `Tất Cả Chuyên Mục (${publishedArticles.length})`}
+              {tx({
+                vi: `Tất Cả Chuyên Mục (${publishedArticles.length})`,
+                en: `All Topics (${publishedArticles.length})`,
+                zh: `全部专栏（${publishedArticles.length}）`,
+              })}
             </span>
             {!selectedCategory && <ChevronRight className="w-3.5 h-3.5 text-brand-600" />}
           </button>

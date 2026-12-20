@@ -269,9 +269,235 @@ const BOOK_CATEGORIES_EN: Record<string, { name: string; shortName: string; desc
   },
 };
 
+const BLOG_CATEGORIES_ZH: Record<string, { name: string; shortName: string; description: string }> = {
+  'chien-luoc-marketing': {
+    name: '市场营销基础与战略',
+    shortName: '营销战略',
+    description: '目标设定、STP 定位、竞争分析、营销规划与资源配置。',
+  },
+  'nghien-cuu-thi-truong': {
+    name: '市场研究与消费者洞察',
+    shortName: '市场洞察',
+    description: '收集、分析并解读实证数据，发掘市场需求与可落地的客户洞察 (Insight)。',
+  },
+  'san-pham-gia-phan-phoi': {
+    name: '产品、定价与分销渠道',
+    shortName: '产品与定价',
+    description: '产品设计、测试验证、发布方案、定价策略及全渠道分销。',
+  },
+  'thuong-hieu-hanh-vi-khach-hang': {
+    name: '品牌资产与消费者行为',
+    shortName: '品牌与行为',
+    description: '品牌定位、品牌资产、消费心理学、CSR 与声誉管理。',
+  },
+  'seo-content-marketing': {
+    name: 'SEO 与内容营销',
+    shortName: 'SEO & 内容',
+    description: '搜索意图、Topic Cluster、Semantic SEO/GEO、内容编辑流程与效果评估。',
+  },
+  'social-video-marketing': {
+    name: '社交媒体与视频营销',
+    shortName: '社媒与视频',
+    description: '社交平台、短视频、直播电商、创作者合作与社群运营。',
+  },
+  'quang-cao-b2b-tang-truong': {
+    name: '付费广告与增长营销',
+    shortName: '广告与增长',
+    description: '付费获客 (Paid Media)、B2B 线索生成、转化漏斗与促销机制。',
+  },
+  'crm-trai-nghiem-khach-hang': {
+    name: 'CRM 与客户体验',
+    shortName: 'CRM & 体验',
+    description: '生命周期邮件、客户旅程映射、个性化、忠诚度计划与留存。',
+  },
+  'do-luong-marketing': {
+    name: '营销分析与效果衡量',
+    shortName: '分析与 GA4',
+    description: 'KPI、GA4 与 UTM 追踪、归因模型、绩效报告与 A/B 测试。',
+  },
+  'ai-marketing': {
+    name: 'AI 营销与自动化',
+    shortName: 'AI 营销',
+    description: '评估、治理并在营销团队中编排生成式 AI 与自动化工作流。',
+  },
+};
+
+const ARTICLE_FORMATS_ZH: Record<string, { name: string; description: string }> = {
+  'huong-dan-thuc-hanh': {
+    name: '实战指南',
+    description: '分步执行流程，附带清晰输入、预期产出与核查清单。',
+  },
+  'phan-tich-nghien-cuu': {
+    name: '研究解析',
+    description: '拆解同行评审研究问题、实证背景、核心发现与适用边界。',
+  },
+  'phan-tich-tinh-huong': {
+    name: '案例分析',
+    description: '基于可靠来源与时间线剖析真实品牌或营销战役决策。',
+  },
+  'goc-nhin': {
+    name: '编辑视角',
+    description: '结构化分析框架，与实证证据清晰区分。',
+  },
+  'cap-nhat': {
+    name: '平台更新',
+    description: '基于官方公告、带时间戳的平台、政策或行业变化。',
+  },
+  'Hướng dẫn thực hành': {
+    name: '实战指南',
+    description: '分步执行流程，附带清晰输入、预期产出与核查清单。',
+  },
+  'Phân tích nghiên cứu': {
+    name: '研究解析',
+    description: '拆解同行评审研究问题、实证背景、核心发现与适用边界。',
+  },
+  'Phân tích tình huống': {
+    name: '案例分析',
+    description: '基于可靠来源与时间线剖析真实品牌或营销战役决策。',
+  },
+  'Góc nhìn': {
+    name: '编辑视角',
+    description: '结构化分析框架，与实证证据清晰区分。',
+  },
+  'Cập nhật': {
+    name: '平台更新',
+    description: '基于官方公告、带时间戳的平台、政策或行业变化。',
+  },
+};
+
+const TOOL_CATEGORIES_ZH: Record<string, { name: string; description: string }> = {
+  'vietnam-martech': {
+    name: '越南本土 Martech',
+    description: 'Make-in-Vietnam 营销工具：社媒聆听、CDP、CRM、DMS、POS、OOH 与本地报告。',
+  },
+  'seo-keyword-research': {
+    name: 'SEO 与关键词研究',
+    description: '关键词情报、SERP 追踪、技术审计与竞品搜索分析。',
+  },
+  'analytics-tracking': {
+    name: '网站分析与归因',
+    description: '用户行为追踪、转化代码管理、热图与 ROI 看板。',
+  },
+  'design-video-ai': {
+    name: '设计、3D 包装与视频',
+    description: '视觉创意套件（Canva、Figma）、3D 包装样机与视频剪辑。',
+  },
+  'social-ads-research': {
+    name: '社交媒体与广告情报',
+    description: '多渠道发布、趋势监控与竞品广告创意库。',
+  },
+  'crm-email-automation': {
+    name: '邮件、CRM 与自动化',
+    description: '线索获取、自动化培育、邮件送达率与无代码集成。',
+  },
+  'ecommerce-landing-page': {
+    name: '电商与落地页',
+    description: 'Shopee、TikTok Shop、Shopify、WooCommerce 与高转化落地页工具。',
+  },
+  'market-research-academic': {
+    name: '市场与学术研究',
+    description: 'Statista、Euromonitor、Think with Google、SmartPLS、Zotero 等研究工具。',
+  },
+  'performance-ads-affiliate': {
+    name: '付费广告、本地 SEO 与联盟营销',
+    description: 'Meta/Google/TikTok Ads、Google Business Profile、联盟营销与归因工具。',
+  },
+  'pr-event-influencer': {
+    name: 'PR、活动与网红营销',
+    description: '活动管理、KOL 真实性审计（HypeAuditor、Modash）与数字 PR。',
+  },
+  'b2b-cdp-retention': {
+    name: 'B2B 拓展、CDP 与留存',
+    description: 'B2B 获客、客户数据平台 (CDP)、全渠道会员与流失预防。',
+  },
+  'vietnam-ai-tools': {
+    name: '越南本土 AI 工具',
+    description: 'AI Hay、Vbee、FPT.AI、Viettel AI、VNPT AI、Filum AI、AIKTP 等越南 AI 平台。',
+  },
+  'llm-chatbots': {
+    name: '基础大模型与 AI 聊天助手',
+    description: 'ChatGPT、Claude、Gemini、DeepSeek、Grok 等前沿推理与写作助手。',
+  },
+  'ai-research-academic': {
+    name: '学术研究与文献综述 AI',
+    description: '引文图谱、PRISMA 系统综述、VOSviewer、质性编码与 APA 7 核查工具。',
+  },
+  'ai-writing-content': {
+    name: 'AI 文案、编辑与翻译',
+    description: '品牌语气文案、学术改写、神经翻译与编辑质控。',
+  },
+  'ai-image-design': {
+    name: 'AI 图像、产品摄影与 3D',
+    description: '主视觉生成、海报排版、AI 产品图、4K 放大与 3D 资产。',
+  },
+  'ai-video-avatar': {
+    name: 'AI 视频、数字人与短视频',
+    description: '文/图生视频、口型同步数字人主播与爆款短视频剪辑。',
+  },
+  'ai-audio-music': {
+    name: 'AI 语音、音乐与会议纪要',
+    description: '自然语音合成 (TTS)、免版税配乐、降噪与自动会议转写。',
+  },
+  'ai-slides-productivity': {
+    name: 'AI 演示文稿、图表与效率工具',
+    description: '60 秒生成 Pitch Deck、文本转流程图/思维导图与智能日程工具。',
+  },
+  'ai-coding-agents': {
+    name: 'Vibe Coding、GEO 与 AI Agents',
+    description: '无代码 AI 建站/应用工具、自主工作流 Agent 与 GEO 追踪工具。',
+  },
+};
+
+const BOOK_CATEGORIES_ZH: Record<string, { name: string; shortName: string; description: string }> = {
+  'marketing-can-ban-chien-luoc': {
+    name: '市场营销核心与战略',
+    shortName: '战略',
+    description: '基础营销管理、STP、定位与战略规划教材。',
+  },
+  'digital-performance': {
+    name: '数字营销与效果广告',
+    shortName: '数字与广告',
+    description: '搜索、付费媒体、转化优化与数字增长手册。',
+  },
+  'content-social-thuong-hieu': {
+    name: '品牌、内容与社交媒体',
+    shortName: '品牌与内容',
+    description: '品牌叙事、品牌架构、文案写作与社群建设。',
+  },
+  'hanh-vi-nghien-cuu': {
+    name: '消费者行为与市场研究',
+    shortName: '行为与研究',
+    description: '行为经济学、说服心理学及定量/定性研究方法。',
+  },
+  'martech-data-ai': {
+    name: 'Martech、数据分析与 AI',
+    shortName: '数据与 AI',
+    description: '营销分析、数据科学、实验设计与 AI 驱动的营销系统。',
+  },
+  'ecommerce-ban-le': {
+    name: '电子商务与全渠道零售',
+    shortName: '电商零售',
+    description: '平台运营、零售陈列、定价策略与客户生命周期管理。',
+  },
+};
+
 export function localizePricingLabel(pricing: MarketingTool['pricing'] | string, lang?: SupportedLanguage): string {
   const active = lang || getLanguage();
-  if (active !== 'en') return pricing;
+  if (active === 'vi') return pricing;
+  if (active === 'zh') {
+    switch (pricing) {
+      case 'Miễn phí 100%':
+        return '100% 免费';
+      case 'Mã nguồn mở':
+        return '开源';
+      case 'Freemium':
+        return '免费增值';
+      case 'Dùng thử / Trả phí':
+        return '试用 / 付费';
+      default:
+        return pricing;
+    }
+  }
   switch (pricing) {
     case 'Miễn phí 100%':
       return '100% Free';
@@ -288,7 +514,19 @@ export function localizePricingLabel(pricing: MarketingTool['pricing'] | string,
 
 export function localizeLevelLabel(level: MarketingTool['level'] | string, lang?: SupportedLanguage): string {
   const active = lang || getLanguage();
-  if (active !== 'en') return level;
+  if (active === 'vi') return level;
+  if (active === 'zh') {
+    switch (level) {
+      case 'Cơ bản':
+        return '入门';
+      case 'Trung bình':
+        return '中级';
+      case 'Nâng cao':
+        return '高级';
+      default:
+        return level;
+    }
+  }
   switch (level) {
     case 'Cơ bản':
       return 'Beginner';
@@ -303,14 +541,27 @@ export function localizeLevelLabel(level: MarketingTool['level'] | string, lang?
 
 export function localizeReadTime(readTime: string, lang?: SupportedLanguage): string {
   const active = lang || getLanguage();
-  if (active !== 'en') return readTime;
+  if (active === 'vi') return readTime;
   const numMatch = readTime.match(/\d+/);
+  if (active === 'zh') {
+    return numMatch ? `${numMatch[0]} 分钟阅读` : '4 分钟阅读';
+  }
   return numMatch ? `${numMatch[0]} min read` : '4 min read';
 }
 
 export function localizeAuthorRole(role: string, lang?: SupportedLanguage): string {
   const active = lang || getLanguage();
-  if (active !== 'en') return role;
+  if (active === 'vi') return role;
+  if (active === 'zh') {
+    if (!role) return 'Marketing2Student 编辑部';
+    if (role.toLowerCase().includes('giảng viên')) {
+      return '市场营销讲师 (NTTU) • VNEconomics 创始人';
+    }
+    if (role.toLowerCase().includes('biên tập')) {
+      return '学术与应用营销编辑团队';
+    }
+    return 'Marketing2Student 编辑部';
+  }
   if (!role) return 'Marketing2Student Editorial';
   if (role.toLowerCase().includes('giảng viên')) {
     return 'Marketing Lecturer (NTTU) • Founder of VNEconomics';
@@ -324,109 +575,182 @@ export function localizeAuthorRole(role: string, lang?: SupportedLanguage): stri
 export function localizeArticleFormatLabel(format?: ArticleFormat | string, lang?: SupportedLanguage): string {
   if (!format) return '';
   const active = lang || getLanguage();
-  if (active !== 'en') return format;
+  if (active === 'vi') return format;
+  if (active === 'zh') return ARTICLE_FORMATS_ZH[format]?.name || ARTICLE_FORMATS_EN[format]?.name || '应用分析';
   return ARTICLE_FORMATS_EN[format]?.name || 'Applied Analysis';
 }
 
 export function localizeCategory(cat: CategoryInfo, lang?: SupportedLanguage): CategoryInfo {
   const active = lang || getLanguage();
-  if (active !== 'en') return cat;
-  const en = BLOG_CATEGORIES_EN[cat.slug];
-  if (!en) return cat;
+  if (active === 'vi') return cat;
+  const loc = active === 'zh' ? BLOG_CATEGORIES_ZH[cat.slug] || BLOG_CATEGORIES_EN[cat.slug] : BLOG_CATEGORIES_EN[cat.slug];
+  if (!loc) return cat;
   return {
     ...cat,
-    name: en.name,
-    shortName: en.shortName,
-    description: en.description,
+    name: loc.name,
+    shortName: loc.shortName,
+    description: loc.description,
   };
 }
 
 export function localizeCategoryName(categorySlug: string, fallbackName: string, lang?: SupportedLanguage): string {
   const active = lang || getLanguage();
-  if (active !== 'en') return fallbackName;
+  if (active === 'vi') return fallbackName;
+  if (active === 'zh') {
+    return (
+      BLOG_CATEGORIES_ZH[categorySlug]?.name ||
+      TOOL_CATEGORIES_ZH[categorySlug]?.name ||
+      BLOG_CATEGORIES_EN[categorySlug]?.name ||
+      TOOL_CATEGORIES_EN[categorySlug]?.name ||
+      fallbackName
+    );
+  }
   return BLOG_CATEGORIES_EN[categorySlug]?.name || TOOL_CATEGORIES_EN[categorySlug]?.name || fallbackName;
 }
 
 export function localizeCategoryShortName(categorySlug: string, fallbackName: string, lang?: SupportedLanguage): string {
   const active = lang || getLanguage();
-  if (active !== 'en') return fallbackName;
+  if (active === 'vi') return fallbackName;
+  if (active === 'zh') {
+    return (
+      BLOG_CATEGORIES_ZH[categorySlug]?.shortName ||
+      TOOL_CATEGORIES_ZH[categorySlug]?.name ||
+      BLOG_CATEGORIES_EN[categorySlug]?.shortName ||
+      TOOL_CATEGORIES_EN[categorySlug]?.name ||
+      fallbackName
+    );
+  }
   return BLOG_CATEGORIES_EN[categorySlug]?.shortName || TOOL_CATEGORIES_EN[categorySlug]?.name || fallbackName;
 }
 
 export function localizeArticleFormatInfo(fmt: ArticleFormatInfo, lang?: SupportedLanguage): ArticleFormatInfo {
   const active = lang || getLanguage();
-  if (active !== 'en') return fmt;
-  const en = ARTICLE_FORMATS_EN[fmt.slug] || ARTICLE_FORMATS_EN[fmt.name];
-  if (!en) return fmt;
+  if (active === 'vi') return fmt;
+  const loc =
+    active === 'zh'
+      ? ARTICLE_FORMATS_ZH[fmt.slug] || ARTICLE_FORMATS_ZH[fmt.name] || ARTICLE_FORMATS_EN[fmt.slug] || ARTICLE_FORMATS_EN[fmt.name]
+      : ARTICLE_FORMATS_EN[fmt.slug] || ARTICLE_FORMATS_EN[fmt.name];
+  if (!loc) return fmt;
   return {
     ...fmt,
-    name: en.name as ArticleFormat,
-    description: en.description,
+    name: loc.name as ArticleFormat,
+    description: loc.description,
   };
 }
 
 export function localizeToolCategory(tc: ToolCategoryInfo, lang?: SupportedLanguage): ToolCategoryInfo {
   const active = lang || getLanguage();
-  if (active !== 'en') return tc;
-  const en = TOOL_CATEGORIES_EN[tc.slug];
-  if (!en) return tc;
+  if (active === 'vi') return tc;
+  const loc = active === 'zh' ? TOOL_CATEGORIES_ZH[tc.slug] || TOOL_CATEGORIES_EN[tc.slug] : TOOL_CATEGORIES_EN[tc.slug];
+  if (!loc) return tc;
   return {
     ...tc,
-    name: en.name,
-    description: en.description,
+    name: loc.name,
+    description: loc.description,
   };
 }
 
 export function localizeBookCategory(bc: BookCategoryInfo, lang?: SupportedLanguage): BookCategoryInfo {
   const active = lang || getLanguage();
-  if (active !== 'en') return bc;
-  const en = BOOK_CATEGORIES_EN[bc.slug];
-  if (!en) return bc;
+  if (active === 'vi') return bc;
+  const loc = active === 'zh' ? BOOK_CATEGORIES_ZH[bc.slug] || BOOK_CATEGORIES_EN[bc.slug] : BOOK_CATEGORIES_EN[bc.slug];
+  if (!loc) return bc;
   return {
     ...bc,
-    name: en.name,
-    shortName: en.shortName,
-    description: en.description,
+    name: loc.name,
+    shortName: loc.shortName,
+    description: loc.description,
   };
 }
 
 export function localizeArticle(article: Article, lang?: SupportedLanguage): Article {
   const active = lang || getLanguage();
-  if (active !== 'en') return article;
+  if (active === 'vi') return article;
   if (!cachedCatalogEn) {
     void ensureEnglishCatalogLoaded();
   }
   const enEntry = cachedCatalogEn?.articles?.[article.slug];
-  const enCat = BLOG_CATEGORIES_EN[article.categorySlug];
+  const locCat = active === 'zh' ? BLOG_CATEGORIES_ZH[article.categorySlug] || BLOG_CATEGORIES_EN[article.categorySlug] : BLOG_CATEGORIES_EN[article.categorySlug];
   return {
     ...article,
     title: enEntry?.title || article.title,
     excerpt: enEntry?.excerpt || article.excerpt,
-    category: enCat?.name || article.category,
-    topic: localizeArticleFormatLabel(article.articleFormat || article.topic, 'en'),
-    readTime: localizeReadTime(article.readTime, 'en'),
+    category: locCat?.name || article.category,
+    topic: localizeArticleFormatLabel(article.articleFormat || article.topic, active),
+    readTime: localizeReadTime(article.readTime, active),
     author: article.author === 'ThS. Trần Thanh Tùng' ? 'Tung Tran, MBA' : article.author,
-    authorRole: localizeAuthorRole(article.authorRole, 'en'),
+    authorRole: localizeAuthorRole(article.authorRole, active),
     coverAlt: enEntry?.title || article.coverAlt || article.title,
   };
 }
 
 export function localizeTool(tool: MarketingTool, lang?: SupportedLanguage): MarketingTool {
   const active = lang || getLanguage();
-  if (active !== 'en') return tool;
+  if (active === 'vi') return tool;
   if (!cachedCatalogEn) {
     void ensureEnglishCatalogLoaded();
   }
   const enEntry = cachedCatalogEn?.tools?.[tool.slug];
-  const enCat = TOOL_CATEGORIES_EN[tool.categorySlug];
+  const locCat = active === 'zh' ? TOOL_CATEGORIES_ZH[tool.categorySlug] || TOOL_CATEGORIES_EN[tool.categorySlug] : TOOL_CATEGORIES_EN[tool.categorySlug];
   const tagline = enEntry?.tagline || tool.tagline;
   const excerpt = enEntry?.excerpt || tool.excerpt;
   const pricingDetail = enEntry?.pricingDetail || tool.pricingDetail;
   const studentTip = enEntry?.studentTip || tool.studentTip;
   const limitations = enEntry?.limitations || tool.limitations;
-  const catName = enCat?.name || tool.category;
-  const pricingEn = localizePricingLabel(tool.pricing, 'en');
-  const levelEn = localizeLevelLabel(tool.level, 'en');
+  const catName = locCat?.name || tool.category;
+  const pricingLoc = localizePricingLabel(tool.pricing, active);
+  const levelLoc = localizeLevelLabel(tool.level, active);
+
+  if (active === 'zh') {
+    const enCatName = TOOL_CATEGORIES_EN[tool.categorySlug]?.name || tool.category;
+    const pricingEn = localizePricingLabel(tool.pricing, 'en');
+    const levelEn = localizeLevelLabel(tool.level, 'en');
+    return {
+      ...tool,
+      tagline,
+      excerpt,
+      category: catName,
+      pricingDetail,
+      studentTip,
+      limitations,
+      whatIsIt: `${tool.name} is ${tagline.charAt(0).toLowerCase() + tagline.slice(1)}${tagline.endsWith('.') ? '' : '.'} ${excerpt} Categorized under ${enCatName}, it operates on a ${pricingEn} model (${pricingDetail}) with an ${levelEn.toLowerCase()} learning curve.`,
+      bestFor: `适用于开展 ${catName}（${enCatName}）学习与实战项目的市场营销学生、研究者与从业者。`,
+      vietnameseSupport: tool.categorySlug.startsWith('vietnam-')
+        ? '越南本土平台，提供越南语界面及本地市场数据支持。'
+        : '国际英文界面，支持中文 / 越南语 / 英文提示词与内容输入。',
+      studentPerk: pricingDetail,
+      useCases: [
+        `核心场景：${tagline}`,
+        `课程与实战项目整合：${excerpt}`,
+        `学生使用建议：${studentTip}`,
+      ],
+      pros: [
+        `归类于 ${catName}，提供 ${pricingLoc} 模式（${pricingDetail}）。`,
+        `难度为“${levelLoc}”，适合高校项目、案例研究与实战活动。`,
+        studentTip,
+      ],
+      quickSteps: [
+        `访问 ${tool.name} 官方网站（${tool.officialUrl}）并注册账户（${pricingLoc}）。`,
+        `围绕核心目标配置工作区：${tagline}。`,
+        `参考学生实战建议：${studentTip}`,
+        `导出数据或成果，用于验证课程报告或论文中的 KPI。`,
+      ],
+      faqs: [
+        {
+          q: `${tool.name} 是什么？市场营销学生如何使用它？`,
+          a: `${tool.name}（${tagline}）帮助学生和营销人员高效完成 ${catName} 相关工作。${excerpt}`,
+        },
+        {
+          q: `${tool.name} 免费吗？有哪些使用限制？`,
+          a: `${tool.name} 采用 ${pricingLoc} 模式（${pricingDetail}）。主要限制：${limitations}`,
+        },
+        {
+          q: `在高校项目中使用 ${tool.name} 有什么建议？`,
+          a: `${studentTip} 学习难度为“${levelLoc}”，适合实战课程与作品集。`,
+        },
+      ],
+    };
+  }
 
   return {
     ...tool,
@@ -436,7 +760,7 @@ export function localizeTool(tool: MarketingTool, lang?: SupportedLanguage): Mar
     pricingDetail,
     studentTip,
     limitations,
-    whatIsIt: `${tool.name} is ${tagline.charAt(0).toLowerCase() + tagline.slice(1)}${tagline.endsWith('.') ? '' : '.'} ${excerpt} Categorized under ${catName}, it operates on a ${pricingEn} model (${pricingDetail}) with an ${levelEn.toLowerCase()} learning curve.`,
+    whatIsIt: `${tool.name} is ${tagline.charAt(0).toLowerCase() + tagline.slice(1)}${tagline.endsWith('.') ? '' : '.'} ${excerpt} Categorized under ${catName}, it operates on a ${pricingLoc} model (${pricingDetail}) with an ${levelLoc.toLowerCase()} learning curve.`,
     bestFor: `Marketing students, academic researchers, and growth practitioners working on ${catName.toLowerCase()} workflows.`,
     vietnameseSupport: tool.categorySlug.startsWith('vietnam-')
       ? 'Full native Vietnamese UI, local documentation, and Vietnam market data support.'
@@ -448,12 +772,12 @@ export function localizeTool(tool: MarketingTool, lang?: SupportedLanguage): Mar
       `Student optimization tip: ${studentTip}`,
     ],
     pros: [
-      `Verified under ${catName} with ${pricingEn} access (${pricingDetail}).`,
-      `Well-suited for ${levelEn.toLowerCase()}-level student projects, case studies, and real campaigns.`,
+      `Verified under ${catName} with ${pricingLoc} access (${pricingDetail}).`,
+      `Well-suited for ${levelLoc.toLowerCase()}-level student projects, case studies, and real campaigns.`,
       studentTip,
     ],
     quickSteps: [
-      `Visit the official website of ${tool.name} (${tool.officialUrl}) and create an account (${pricingEn}).`,
+      `Visit the official website of ${tool.name} (${tool.officialUrl}) and create an account (${pricingLoc}).`,
       `Configure your workspace around your primary objective: ${tagline}.`,
       `Apply the student pro-tip: ${studentTip}`,
       `Export metrics or deliverables to validate KPIs in your marketing report or thesis.`,
@@ -465,11 +789,11 @@ export function localizeTool(tool: MarketingTool, lang?: SupportedLanguage): Mar
       },
       {
         q: `Is ${tool.name} free? What are the pricing limits?`,
-        a: `${tool.name} follows a ${pricingEn} model (${pricingDetail}). Key limitation to note: ${limitations}`,
+        a: `${tool.name} follows a ${pricingLoc} model (${pricingDetail}). Key limitation to note: ${limitations}`,
       },
       {
         q: `What is the best tip for using ${tool.name} in university projects?`,
-        a: `${studentTip} Its difficulty is rated "${levelEn}", making it practical for hands-on coursework and portfolios.`,
+        a: `${studentTip} Its difficulty is rated "${levelLoc}", making it practical for hands-on coursework and portfolios.`,
       },
     ],
   };
@@ -477,16 +801,16 @@ export function localizeTool(tool: MarketingTool, lang?: SupportedLanguage): Mar
 
 export function localizeBook(book: MarketingBook, lang?: SupportedLanguage): MarketingBook {
   const active = lang || getLanguage();
-  if (active !== 'en') return book;
+  if (active === 'vi') return book;
   if (!cachedCatalogEn) {
     void ensureEnglishCatalogLoaded();
   }
   const enEntry = cachedCatalogEn?.books?.[book.slug];
-  const enCat = BOOK_CATEGORIES_EN[book.category_slug];
+  const locCat = active === 'zh' ? BOOK_CATEGORIES_ZH[book.category_slug] || BOOK_CATEGORIES_EN[book.category_slug] : BOOK_CATEGORIES_EN[book.category_slug];
   return {
     ...book,
     title: enEntry?.title || book.title,
     short_description: enEntry?.short_description || book.short_description,
-    category_name: enCat?.name || book.category_name,
+    category_name: locCat?.name || book.category_name,
   };
 }

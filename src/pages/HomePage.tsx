@@ -23,7 +23,7 @@ import { HomeEcosystem } from '../components/home/HomeEcosystem';
 const SITE = 'https://marketing2student.com';
 
 export const HomePage: React.FC = () => {
-  const { isEn } = useTranslation();
+  const { isEn, isZh, tx } = useTranslation();
   const publishedArticles = useMemo(
     () => sortArticles(getPublishedArticles(articles), 'latest'),
     [],
@@ -41,12 +41,16 @@ export const HomePage: React.FC = () => {
   );
 
   useSEO({
-    title: isEn
-      ? 'Marketing2Student: Learn Marketing with Tools, Simulations & Research'
-      : 'Marketing2Student: Học Marketing thực chiến với Công cụ, Mô phỏng & Nghiên cứu',
-    description: isEn
-      ? `Free applied marketing platform for students: ${stats.tools}+ Martech tools, ${stats.aiTools}+ AI tools, ${stats.labs} CMO simulation labs, ${stats.caseStudies} case studies and ${stats.articles} EEAT-edited articles by Tung Tran, MBA.`
-      : `Nền tảng học Marketing thực chiến miễn phí: ${stats.tools}+ công cụ Martech, ${stats.aiTools}+ AI tools, ${stats.labs} lab mô phỏng CMO, ${stats.caseStudies} case study và ${stats.articles} bài viết chuẩn EEAT do ThS. Trần Thanh Tùng biên tập.`,
+    title: tx({
+      vi: 'Marketing2Student: Học Marketing thực chiến với Công cụ, Mô phỏng & Nghiên cứu',
+      en: 'Marketing2Student: Learn Marketing with Tools, Simulations & Research',
+      zh: 'Marketing2Student：用工具、模拟实验与研究学习实战市场营销',
+    }),
+    description: tx({
+      vi: `Nền tảng học Marketing thực chiến miễn phí: ${stats.tools}+ công cụ Martech, ${stats.aiTools}+ AI tools, ${stats.labs} lab mô phỏng CMO, ${stats.caseStudies} case study và ${stats.articles} bài viết chuẩn EEAT do ThS. Trần Thanh Tùng biên tập.`,
+      en: `Free applied marketing platform for students: ${stats.tools}+ Martech tools, ${stats.aiTools}+ AI tools, ${stats.labs} CMO simulation labs, ${stats.caseStudies} case studies and ${stats.articles} EEAT-edited articles by Tung Tran, MBA.`,
+      zh: `面向学生的免费实战市场营销平台：${stats.tools}+ Martech 工具、${stats.aiTools}+ AI Tools、${stats.labs} 个 CMO 模拟实验室、${stats.caseStudies} 个经典案例及 ${stats.articles} 篇符合 EEAT 标准的文章。`,
+    }),
     canonicalUrl: `${SITE}/`,
     ogImage: `${SITE}/og-cover.png`,
     keywords: [
@@ -66,7 +70,7 @@ export const HomePage: React.FC = () => {
         '@type': 'WebSite',
         name: 'Marketing2Student',
         url: `${SITE}/`,
-        inLanguage: isEn ? 'en' : 'vi',
+        inLanguage: isZh ? 'zh-CN' : isEn ? 'en' : 'vi',
         description: isEn
           ? 'Applied marketing learning platform: tool hubs, simulation labs, case studies and a research library'
           : 'Nền tảng học Marketing thực chiến: sàn công cụ, lab mô phỏng, case study và thư viện nghiên cứu',

@@ -24,7 +24,7 @@ import {
 import { NewsSidebarShell, type SidebarNavGroup } from '../components/news/NewsSidebarShell';
 
 export const MarketingNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ cadenceFilter }) => {
-  const { lang, isEn } = useTranslation();
+  const { lang, isEn, tx } = useTranslation();
   const [query, setQuery] = useState('');
   const [selectedTag, setSelectedTag] = useState<MarketingNewsFocusTag | 'all'>('all');
   const [selectedYear, setSelectedYear] = useState<string>('all');
@@ -66,10 +66,12 @@ export const MarketingNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ c
   }, [allNewsPosts, cadenceFilter, selectedTag, selectedYear, query]);
 
   const pageTitle = cadenceFilter
-    ? `${getCadenceLabel(cadenceFilter, lang)} — ${isEn ? 'Marketing News' : 'Tin tức Marketing'}`
-    : isEn
-      ? 'Marketing News — Daily, Weekly, Monthly & Annual Briefings'
-      : 'Tin tức Marketing — Tổng hợp Ngày, Tuần, Tháng, Năm';
+    ? `${getCadenceLabel(cadenceFilter, lang)} — ${tx({ vi: 'Tin tức Marketing', en: 'Marketing News', zh: '营销资讯' })}`
+    : tx({
+        vi: 'Tin tức Marketing — Tổng hợp Ngày, Tuần, Tháng, Năm',
+        en: 'Marketing News — Daily, Weekly, Monthly & Annual Briefings',
+        zh: '营销资讯 — 每日 / 每周 / 每月 / 年度数据综述',
+      });
 
   const canonicalPath = cadenceFilter ? CADENCE_META[cadenceFilter].path : '/tin-tuc-marketing';
 
@@ -124,12 +126,12 @@ export const MarketingNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ c
 
   const sidebarGroups: SidebarNavGroup[] = [
     {
-      label: isEn ? 'Reporting Cadence' : 'Chu kỳ tổng hợp',
+      label: tx({ vi: 'Chu kỳ tổng hợp', en: 'Reporting Cadence', zh: '报告周期' }),
       items: [
         {
           id: 'all-cadences',
           to: '/tin-tuc-marketing',
-          title: isEn ? 'All Cadences' : 'Tất cả chu kỳ',
+          title: tx({ vi: 'Tất cả chu kỳ', en: 'All Cadences', zh: '全部周期' }),
           accentColor: '#146EBE',
           active: !cadenceFilter,
           count: allNewsPosts.length,
@@ -150,14 +152,18 @@ export const MarketingNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ c
         {
           id: 'tag-all',
           onClick: () => setSelectedTag('all'),
-          title: isEn ? 'All Marketing Topics' : 'Mọi chủ đề Marketing',
+          title: tx({ vi: 'Mọi chủ đề Marketing', en: 'All Marketing Topics', zh: '全部营销主题' }),
           accentColor: '#64748B',
           active: selectedTag === 'all',
         },
         ...FOCUS_TAG_ORDER.map((tag) => ({
           id: `tag-${tag}`,
           onClick: () => setSelectedTag(tag),
-          title: isEn ? MARKETING_FOCUS_TAGS[tag].en : MARKETING_FOCUS_TAGS[tag].vi,
+          title: tx({
+            vi: MARKETING_FOCUS_TAGS[tag].vi,
+            en: MARKETING_FOCUS_TAGS[tag].en,
+            zh: MARKETING_FOCUS_TAGS[tag].zh,
+          }),
           accentColor: MARKETING_FOCUS_TAGS[tag].color,
           active: selectedTag === tag,
           count: tagCounts[tag] || 0,
@@ -171,11 +177,11 @@ export const MarketingNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ c
       <div className="space-y-2.5 max-w-3xl">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-200">
           <Link to="/" className="hover:underline">
-            {isEn ? 'Home' : 'Trang chủ'}
+            {tx({ vi: 'Trang chủ', en: 'Home', zh: '首页' })}
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
           <Link to="/tin-tuc-marketing" className="hover:underline">
-            {isEn ? 'Marketing News' : 'Tin tức Marketing'}
+            {tx({ vi: 'Tin tức Marketing', en: 'Marketing News', zh: '营销资讯' })}
           </Link>
           {cadenceFilter && (
             <>
@@ -187,9 +193,11 @@ export const MarketingNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ c
 
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold uppercase tracking-wider">
           <BarChart3 className="w-3.5 h-3.5 text-amber-300" />
-          {isEn
-            ? 'Standardized Data • Interactive Charts • 4 Cadences'
-            : 'Dữ liệu chuẩn hóa • Biểu đồ tương tác • 4 Chu kỳ'}
+          {tx({
+            vi: 'Dữ liệu chuẩn hóa • Biểu đồ tương tác • 4 Chu kỳ',
+            en: 'Standardized Data • Interactive Charts • 4 Cadences',
+            zh: '标准化数据 • 交互式图表 • 4 大周期',
+          })}
         </div>
 
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight leading-snug">
@@ -197,9 +205,11 @@ export const MarketingNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ c
         </h1>
 
         <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-2xl">
-          {isEn
-            ? 'Structured synthesis of Vietnam and regional marketing shifts across Daily, Weekly, Monthly, and Annual cadences — covering consumer trends, Paid Media, Social Commerce, Brand campaigns, and AI MarTech.'
-            : 'Hệ thống bản tin tổng hợp Marketing theo cấu trúc Ngày – Tuần – Tháng – Năm, cập nhật hành vi tiêu dùng, Paid Media, Social Commerce, chiến dịch thương hiệu và AI MarTech kèm biểu đồ dữ liệu trực quan.'}
+          {tx({
+            vi: 'Hệ thống bản tin tổng hợp Marketing theo cấu trúc Ngày – Tuần – Tháng – Năm, cập nhật hành vi tiêu dùng, Paid Media, Social Commerce, chiến dịch thương hiệu và AI MarTech kèm biểu đồ dữ liệu trực quan.',
+            en: 'Structured synthesis of Vietnam and regional marketing shifts across Daily, Weekly, Monthly, and Annual cadences — covering consumer trends, Paid Media, Social Commerce, Brand campaigns, and AI MarTech.',
+            zh: '按日、周、月、年四大周期系统整理越南及全球市场营销动态，涵盖消费者行为、Paid Media、Social Commerce、品牌战役与 AI MarTech（含交互图表，详情内容支持英文版）。',
+          })}
         </p>
       </div>
 
@@ -208,14 +218,14 @@ export const MarketingNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ c
           to="/case-study"
           className="px-4 py-2.5 rounded-xl bg-white text-[#1c244b] hover:bg-sky-50 text-xs font-bold inline-flex items-center gap-1.5 transition-colors shadow-xs"
         >
-          {isEn ? 'Classic Case Studies' : 'Case Study Kinh điển'}
+          {tx({ vi: 'Case Study Kinh điển', en: 'Classic Case Studies', zh: '经典案例库' })}
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
         <Link
           to="/ai-lab"
           className="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
         >
-          {isEn ? 'AI Marketing Lab' : 'Phòng Lab AI Marketing'}
+          {tx({ vi: 'Phòng Lab AI Marketing', en: 'AI Marketing Lab', zh: 'AI 营销实验室' })}
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>
@@ -224,7 +234,7 @@ export const MarketingNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ c
 
   return (
     <NewsSidebarShell
-      sidebarTitle={isEn ? 'Marketing News' : 'Tin tức Marketing'}
+      sidebarTitle={tx({ vi: 'Tin tức Marketing', en: 'Marketing News', zh: '营销资讯' })}
       groups={sidebarGroups}
       topBanner={heroBanner}
     >

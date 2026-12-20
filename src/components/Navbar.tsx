@@ -107,7 +107,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
   const location = useLocation();
   const navigate = useNavigate();
   const { user, signInWithGoogle, logout } = useAuth();
-  const { lang, isEn, setLanguage, t } = useTranslation();
+  const { lang, isEn, setLanguage, t, tx } = useTranslation();
 
   const [topSearchQuery, setTopSearchQuery] = useState('');
   const [topSearchOpen, setTopSearchOpen] = useState(false);
@@ -324,7 +324,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             </a>
             <div
               role="group"
-              aria-label="Chuyển đổi ngôn ngữ Việt / Anh"
+              aria-label={tx({
+                vi: 'Chuyển đổi ngôn ngữ Việt / Anh / Trung',
+                en: 'Switch language: Vietnamese / English / Chinese',
+                zh: '切换语言：越南语 / 英语 / 简体中文',
+              })}
               className="flex items-center rounded-full bg-white/15 border border-white/25 p-0.5 text-[11px] font-bold shrink-0"
             >
               <button
@@ -344,6 +348,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                 }`}
               >
                 🌐 EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLanguage('zh')}
+                className={`px-2 py-1 rounded-full transition-colors cursor-pointer ${
+                  lang === 'zh' ? 'bg-white text-[#146EBE] shadow-xs' : 'text-white/85 hover:text-white'
+                }`}
+              >
+                🇨🇳 中文
               </button>
             </div>
 
@@ -542,12 +555,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               to="/ai-lab"
               title={
                 hasAiKey
-                  ? isEn
-                    ? 'Personal AI Assistant connected'
-                    : 'Đã kết nối Trợ lý AI cá nhân'
-                  : isEn
-                    ? 'Connect your free personal AI Assistant (Gemini / OpenAI)'
-                    : 'Kết nối Trợ lý AI cá nhân miễn phí (Gemini / OpenAI)'
+                  ? tx({
+                      vi: 'Đã kết nối Trợ lý AI cá nhân',
+                      en: 'Personal AI Assistant connected',
+                      zh: '已连接个人 AI 助手',
+                    })
+                  : tx({
+                      vi: 'Kết nối Trợ lý AI cá nhân miễn phí (Gemini / OpenAI)',
+                      en: 'Connect your free personal AI Assistant (Gemini / OpenAI)',
+                      zh: '连接免费个人 AI 助手（Gemini / OpenAI）',
+                    })
               }
               className={`hidden sm:inline-flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border text-xs font-semibold transition-colors ${
                 hasAiKey
@@ -556,7 +573,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               }`}
             >
               <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-              <span className="hidden xl:inline">{isEn ? 'AI Key' : 'Trợ lý AI'}</span>
+              <span className="hidden xl:inline">{tx({ vi: 'Trợ lý AI', en: 'AI Key', zh: 'AI 助手' })}</span>
               <span
                 className={`w-2 h-2 rounded-full ${
                   hasAiKey ? 'bg-emerald-500 ring-2 ring-emerald-500/25' : 'bg-slate-300'
@@ -568,16 +585,22 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               to="/web3"
               title={
                 walletMainnetDanger
-                  ? isEn
-                    ? 'Warning: Mainnet detected — switch to Base Sepolia or Cardano Preprod Testnet'
-                    : 'Cảnh báo: Đang ở Mainnet — hãy chuyển sang Testnet 0đ'
+                  ? tx({
+                      vi: 'Cảnh báo: Đang ở Mainnet — hãy chuyển sang Testnet 0đ',
+                      en: 'Warning: Mainnet detected — switch to Base Sepolia or Cardano Preprod Testnet',
+                      zh: '警告：检测到主网 — 请切换至 Base Sepolia 或 Cardano Preprod 测试网',
+                    })
                   : walletAddress
-                    ? isEn
-                      ? `Connected Testnet Wallet: ${walletAddress}`
-                      : `Đã kết nối Ví Testnet: ${walletAddress}`
-                    : isEn
-                      ? 'Connect 0-Cost Testnet Wallet (EVM & Cardano)'
-                      : 'Kết nối Ví Blockchain Testnet 0đ (EVM & Cardano)'
+                    ? tx({
+                        vi: `Đã kết nối Ví Testnet: ${walletAddress}`,
+                        en: `Connected Testnet Wallet: ${walletAddress}`,
+                        zh: `已连接测试网钱包：${walletAddress}`,
+                      })
+                    : tx({
+                        vi: 'Kết nối Ví Blockchain Testnet 0đ (EVM & Cardano)',
+                        en: 'Connect 0-Cost Testnet Wallet (EVM & Cardano)',
+                        zh: '连接零成本测试网钱包（EVM & Cardano）',
+                      })
               }
               className={`hidden sm:inline-flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border text-xs font-semibold transition-colors ${
                 walletMainnetDanger
@@ -601,9 +624,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                   ? 'Mainnet!'
                   : walletAddress
                     ? `${walletAddress.slice(0, 6)}...${walletAddress.slice(-4)}`
-                    : isEn
-                      ? 'Testnet Wallet'
-                      : 'Ví Testnet'}
+                    : tx({ vi: 'Ví Testnet', en: 'Testnet Wallet', zh: '测试网钱包' })}
               </span>
               <span
                 className={`w-2 h-2 rounded-full ${
@@ -619,11 +640,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             <Link
               to="/web3"
               className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white font-bold text-xs shadow-xs transition-colors shrink-0"
-              title={
-                isEn
-                  ? `VNE Points Wallet (${pointsState.tierTitle}) • Unlock Prompt Packs & Testnet NFTs`
-                  : `Ví VNE Points (${pointsState.tierTitle}) • Đổi Prompt Pack & Chứng chỉ NFT`
-              }
+              title={tx({
+                vi: `Ví VNE Points (${pointsState.tierTitle}) • Đổi Prompt Pack & Chứng chỉ NFT`,
+                en: `VNE Points Wallet (${pointsState.tierTitle}) • Unlock Prompt Packs & Testnet NFTs`,
+                zh: `VNE Points 钱包（${pointsState.tierTitle}）• 兑换 Prompt Pack 与测试网 NFT 证书`,
+              })}
             >
               <Coins className="w-3.5 h-3.5 text-amber-300" />
               <span className="tabular-nums">{pointsState.totalPoints} VNE</span>
@@ -780,7 +801,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                 }`}
               >
                 <BookOpen className="w-3.5 h-3.5 text-amber-600" />
-                <span>{isEn ? 'BOOKS' : 'SÁCH MARKETING'}</span>
+                <span>{tx({ vi: 'SÁCH MARKETING', en: 'BOOKS', zh: '营销图书' })}</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openNavDropdown === 'books' ? 'rotate-180' : ''}`} />
               </button>
 
@@ -798,10 +819,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                     <BookOpen className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
                     <div>
                       <div className="text-xs font-bold">
-                        {isEn ? `Marketing Book Library (${staticBooks.length}+)` : `Thư viện Sách Marketing (${staticBooks.length}+)`}
+                        {tx({
+                          vi: `Thư viện Sách Marketing (${staticBooks.length}+)`,
+                          en: `Marketing Book Library (${staticBooks.length}+)`,
+                          zh: `营销图书库（${staticBooks.length}+）`,
+                        })}
                       </div>
                       <div className="text-[11px] text-ink-500">
-                        {isEn ? '6 Pillars • Free unlock via VNE Points' : '6 chuyên đề • Mở khóa 0đ bằng VNE Points'}
+                        {tx({
+                          vi: '6 chuyên đề • Mở khóa 0đ bằng VNE Points',
+                          en: '6 Pillars • Free unlock via VNE Points',
+                          zh: '6 大专栏 • 使用 VNE Points 免费解锁',
+                        })}
                       </div>
                     </div>
                   </Link>
@@ -815,10 +844,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                     <Award className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />
                     <div>
                       <div className="text-xs font-bold">
-                        {isEn ? 'Public 1/1 NFT Bookshelf' : 'Tủ sách Công cộng NFT 1/1'}
+                        {tx({
+                          vi: 'Tủ sách Công cộng NFT 1/1',
+                          en: 'Public 1/1 NFT Bookshelf',
+                          zh: '公共 1/1 NFT 书架',
+                        })}
                       </div>
                       <div className="text-[11px] text-ink-500">
-                        {isEn ? 'On-Chain 1-of-1 Book Edition Registry' : 'Sổ cái Sách NFT Độc bản On-Chain'}
+                        {tx({
+                          vi: 'Sổ cái Sách NFT Độc bản On-Chain',
+                          en: 'On-Chain 1-of-1 Book Edition Registry',
+                          zh: '链上独版 1/1 NFT 图书登记册',
+                        })}
                       </div>
                     </div>
                   </Link>
@@ -832,10 +869,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                     <BookMarked className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
                     <div>
                       <div className="text-xs font-bold">
-                        {isEn ? 'My Personal Bookshelf' : 'Tủ sách Cá nhân của tôi'}
+                        {tx({
+                          vi: 'Tủ sách Cá nhân của tôi',
+                          en: 'My Personal Bookshelf',
+                          zh: '我的个人书架',
+                        })}
                       </div>
                       <div className="text-[11px] text-ink-500">
-                        {isEn ? 'Reading notes & Daily Quests (+25 VNE)' : 'Ghi chú cảm nhận & Nhiệm vụ đọc +25 VNE'}
+                        {tx({
+                          vi: 'Ghi chú cảm nhận & Nhiệm vụ đọc +25 VNE',
+                          en: 'Reading notes & Daily Quests (+25 VNE)',
+                          zh: '读书笔记与每日任务（+25 VNE）',
+                        })}
                       </div>
                     </div>
                   </Link>
@@ -855,7 +900,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                 }`}
               >
                 <Newspaper className="w-3.5 h-3.5 text-sky-600" />
-                <span>{isEn ? 'NEWS' : 'TIN MARKETING'}</span>
+                <span>{tx({ vi: 'TIN MARKETING', en: 'NEWS', zh: '营销资讯' })}</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openNavDropdown === 'news' ? 'rotate-180' : ''}`} />
               </button>
 
@@ -871,10 +916,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                     <Newspaper className="w-4 h-4 text-[#146EBE] mt-0.5 shrink-0" />
                     <div>
                       <div className="text-xs font-bold">
-                        {isEn ? 'All Marketing News' : 'Tất cả Tin tức Marketing'}
+                        {tx({
+                          vi: 'Tất cả Tin tức Marketing',
+                          en: 'All Marketing News',
+                          zh: '全部营销资讯',
+                        })}
                       </div>
                       <div className="text-[11px] text-ink-500">
-                        {isEn ? 'Daily, Weekly, Monthly & Annual Charts' : 'Tổng hợp Ngày – Tuần – Tháng – Năm'}
+                        {tx({
+                          vi: 'Tổng hợp Ngày – Tuần – Tháng – Năm',
+                          en: 'Daily, Weekly, Monthly & Annual Charts',
+                          zh: '每日 / 每周 / 每月 / 年度数据综述',
+                        })}
                       </div>
                     </div>
                   </Link>
@@ -930,10 +983,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                     <Briefcase className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
                     <div>
                       <div className="text-xs font-bold">
-                        {isEn ? `All Marketing Case Studies (${caseStudies.length})` : `Tất cả Case Study Kinh điển (${caseStudies.length})`}
+                        {tx({
+                          vi: `Tất cả Case Study Kinh điển (${caseStudies.length})`,
+                          en: `All Marketing Case Studies (${caseStudies.length})`,
+                          zh: `全部经典案例库（${caseStudies.length}）`,
+                        })}
                       </div>
                       <div className="text-[11px] text-ink-500">
-                        {isEn ? '3-Layer Insight • CMO Hot Seat (+10 VNE)' : 'Giải phẫu Insight 3 lớp • Ghế nóng CMO (+10 VNE)'}
+                        {tx({
+                          vi: 'Giải phẫu Insight 3 lớp • Ghế nóng CMO (+10 VNE)',
+                          en: '3-Layer Insight • CMO Hot Seat (+10 VNE)',
+                          zh: '三层洞察解析 • CMO 决策室（+10 VNE）',
+                        })}
                       </div>
                     </div>
                   </Link>
@@ -945,10 +1006,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                     <MapPin className="w-4 h-4 text-rose-500 mt-0.5 shrink-0" />
                     <div>
                       <div className="text-xs font-bold">
-                        {isEn ? 'Vietnam & Asia Brands' : 'Thương hiệu Việt Nam & Châu Á'}
+                        {tx({
+                          vi: 'Thương hiệu Việt Nam & Châu Á',
+                          en: 'Vietnam & Asia Brands',
+                          zh: '越南与亚洲品牌案例',
+                        })}
                       </div>
                       <div className="text-[11px] text-ink-500">
-                        {isEn ? "Biti's Hunter, Vinamilk, Dien May Xanh, MoMo, Grab" : "Biti's Hunter, Vinamilk, Điện Máy Xanh, MoMo, Grab"}
+                        {tx({
+                          vi: "Biti's Hunter, Vinamilk, Điện Máy Xanh, MoMo, Grab",
+                          en: "Biti's Hunter, Vinamilk, Dien May Xanh, MoMo, Grab",
+                          zh: "Biti's Hunter, Vinamilk, Dien May Xanh, MoMo, Grab",
+                        })}
                       </div>
                     </div>
                   </Link>
@@ -960,10 +1029,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                     <Globe2 className="w-4 h-4 text-sky-600 mt-0.5 shrink-0" />
                     <div>
                       <div className="text-xs font-bold">
-                        {isEn ? 'Global Textbook Classics' : 'Kinh điển Thế giới & Giáo trình'}
+                        {tx({
+                          vi: 'Kinh điển Thế giới & Giáo trình',
+                          en: 'Global Textbook Classics',
+                          zh: '全球经典教材案例',
+                        })}
                       </div>
                       <div className="text-[11px] text-ink-500">
-                        {isEn ? 'Dove, Coca-Cola, Nike, Spotify Wrapped' : 'Dove, Coca-Cola, Nike, Spotify Wrapped'}
+                        Dove, Coca-Cola, Nike, Spotify Wrapped
                       </div>
                     </div>
                   </Link>
@@ -975,7 +1048,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                     <AlertTriangle className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
                     <div>
                       <div className="text-xs font-bold text-amber-900">
-                        {isEn ? 'Classic Failures & Restructuring' : 'Bài học Thất bại & Tái cấu trúc'}
+                        {tx({
+                          vi: 'Bài học Thất bại & Tái cấu trúc',
+                          en: 'Classic Failures & Restructuring',
+                          zh: '经典失败与重组教训',
+                        })}
                       </div>
                       <div className="text-[11px] text-ink-500">
                         {isEn ? 'New Coke, Kodak, The Coffee House' : 'New Coke, Kodak, The Coffee House'}
@@ -1094,12 +1171,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                       <FlaskConical className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
                       <div>
                         <div className="text-xs font-bold">
-                          {isEn ? 'Marketing Simulation Hub (6 Labs)' : 'Trung tâm Mô phỏng Marketing (6 Phòng Lab)'}
+                          {tx({
+                            vi: 'Trung tâm Mô phỏng Marketing (6 Phòng Lab)',
+                            en: 'Marketing Simulation Hub (6 Labs)',
+                            zh: '营销模拟中心（6 个实验室）',
+                          })}
                         </div>
                         <div className="text-[11px] text-ink-500">
-                          {isEn
-                            ? 'CMO Simternship powered by VNE Points'
-                            : 'Thực hành nhập vai CMO bằng VNE Points & Xuất Phụ lục Đồ án'}
+                          {tx({
+                            vi: 'Thực hành nhập vai CMO bằng VNE Points & Xuất Phụ lục Đồ án',
+                            en: 'CMO Simternship powered by VNE Points',
+                            zh: '使用 VNE Points 进行 CMO 角色模拟与报告导出',
+                          })}
                         </div>
                       </div>
                     </Link>
@@ -1107,7 +1190,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
 
                   <div className="pt-2 mt-1 border-t border-slate-100">
                     <div className="px-2 pb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-ink-400">
-                      {isEn ? 'Direct Simulation Labs' : 'Truy cập nhanh 6 Phòng Lab Mô phỏng'}
+                      {tx({
+                        vi: 'Truy cập nhanh 6 Phòng Lab Mô phỏng',
+                        en: 'Direct Simulation Labs',
+                        zh: '直达 6 个模拟实验室',
+                      })}
                     </div>
                     <div className="grid grid-cols-2 gap-1">
                       {SIM_LAB_CATALOG.map((lab) => {
@@ -1190,87 +1277,87 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             </div>
           )}
 
-          <Link
-            to="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className={`block py-1.5 font-bold ${isHomeActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
-          >
-            {isEn ? 'Home' : 'Trang chủ'}
-          </Link>
-          <Link
-            to="/cong-cu"
-            onClick={() => setMobileMenuOpen(false)}
-            className={`block py-1.5 font-extrabold ${isToolsActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-brand-600'}`}
-          >
-            {isEn ? 'Marketing Tools Hub' : 'Sàn Công Cụ Marketing'}
-          </Link>
-          <Link
-            to="/ai-tools"
-            onClick={() => setMobileMenuOpen(false)}
-            className={`flex items-center gap-1.5 py-1.5 font-extrabold ${isAiToolsActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
-          >
-            <Bot className="w-4 h-4 text-brand-600" />
-            <span>{isEn ? 'AI Tools Hub' : 'Sàn AI Tools'}</span>
-          </Link>
-          <Link
-            to="/san-agency"
-            onClick={() => setMobileMenuOpen(false)}
-            className={`flex items-center gap-1.5 py-1.5 font-extrabold ${isAgenciesActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
-          >
-            <Building2 className="w-4 h-4 text-indigo-600" />
-            <span>{isEn ? `Vietnam Agency Hub (${agencies.length}+)` : `Sàn Agency Việt Nam (${agencies.length}+)`}</span>
-          </Link>
-          <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-1.5">
             <Link
-              to="/thu-vien-sach"
+              to="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-1.5 font-extrabold text-ink-900"
+              className={`block py-1.5 font-bold ${isHomeActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
             >
-              <BookOpen className="w-4 h-4 text-brand-600" />
-              <span>{isEn ? 'Marketing Book Library' : 'Thư viện Sách Marketing'}</span>
+              {tx({ vi: 'Trang chủ', en: 'Home', zh: '首页' })}
             </Link>
-            <div className="pl-5 space-y-1 text-xs">
+            <Link
+              to="/cong-cu"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`block py-1.5 font-extrabold ${isToolsActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-brand-600'}`}
+            >
+              {tx({ vi: 'Sàn Công Cụ Marketing', en: 'Marketing Tools Hub', zh: '营销工具库' })}
+            </Link>
+            <Link
+              to="/ai-tools"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`flex items-center gap-1.5 py-1.5 font-extrabold ${isAiToolsActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
+            >
+              <Bot className="w-4 h-4 text-brand-600" />
+              <span>{tx({ vi: 'Sàn AI Tools', en: 'AI Tools Hub', zh: 'AI Tools 工具库' })}</span>
+            </Link>
+            <Link
+              to="/san-agency"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`flex items-center gap-1.5 py-1.5 font-extrabold ${isAgenciesActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
+            >
+              <Building2 className="w-4 h-4 text-indigo-600" />
+              <span>{tx({ vi: `Sàn Agency Việt Nam (${agencies.length}+)`, en: `Vietnam Agency Hub (${agencies.length}+)`, zh: `越南 Agency 名录（${agencies.length}+）` })}</span>
+            </Link>
+            <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-1.5">
               <Link
-                to="/tu-sach-cong-cong"
+                to="/thu-vien-sach"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-1.5 py-0.5 font-semibold text-amber-800"
+                className="flex items-center gap-1.5 font-extrabold text-ink-900"
               >
-                <Award className="w-3.5 h-3.5 text-amber-600" />
-                <span>{isEn ? 'Public 1/1 NFT Bookshelf' : 'Tủ sách Công cộng NFT 1/1'}</span>
+                <BookOpen className="w-4 h-4 text-brand-600" />
+                <span>{tx({ vi: 'Thư viện Sách Marketing', en: 'Marketing Book Library', zh: '营销图书库' })}</span>
               </Link>
-              <Link
-                to="/tu-sach-cua-toi"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-1.5 py-0.5 font-semibold text-brand-700"
-              >
-                <BookMarked className="w-3.5 h-3.5 text-brand-600" />
-                <span>{isEn ? 'My Personal Bookshelf' : 'Tủ sách Cá nhân của tôi'}</span>
-              </Link>
+              <div className="pl-5 space-y-1 text-xs">
+                <Link
+                  to="/tu-sach-cong-cong"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-1.5 py-0.5 font-semibold text-amber-800"
+                >
+                  <Award className="w-3.5 h-3.5 text-amber-600" />
+                  <span>{tx({ vi: 'Tủ sách Công cộng NFT 1/1', en: 'Public 1/1 NFT Bookshelf', zh: '公共 1/1 NFT 书架' })}</span>
+                </Link>
+                <Link
+                  to="/tu-sach-cua-toi"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-1.5 py-0.5 font-semibold text-brand-700"
+                >
+                  <BookMarked className="w-3.5 h-3.5 text-brand-600" />
+                  <span>{tx({ vi: 'Tủ sách Cá nhân của tôi', en: 'My Personal Bookshelf', zh: '我的个人书架' })}</span>
+                </Link>
+              </div>
             </div>
-          </div>
-          <Link
-            to="/tin-tuc-marketing"
-            onClick={() => setMobileMenuOpen(false)}
-            className={`flex items-center gap-1.5 py-1.5 font-extrabold ${isNewsActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
-          >
-            <Newspaper className="w-4 h-4 text-sky-600" />
-            <span>{isEn ? 'Marketing News (4 Cadences)' : 'Tin tức Marketing (Ngày • Tuần • Tháng • Năm)'}</span>
-          </Link>
-          <Link
-            to="/case-study"
-            onClick={() => setMobileMenuOpen(false)}
-            className={`flex items-center gap-1.5 py-1.5 font-extrabold ${isCaseStudyActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
-          >
-            <Briefcase className="w-4 h-4 text-rose-600" />
-            <span>{isEn ? 'Case Studies' : 'Case Study Kinh điển'}</span>
-          </Link>
-          <Link
-            to="/blog"
-            onClick={() => setMobileMenuOpen(false)}
-            className={`block py-1.5 font-bold ${isBlogActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
-          >
-            {isEn ? 'Articles Library' : 'Thư viện Bài viết'}
-          </Link>
+            <Link
+              to="/tin-tuc-marketing"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`flex items-center gap-1.5 py-1.5 font-extrabold ${isNewsActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
+            >
+              <Newspaper className="w-4 h-4 text-sky-600" />
+              <span>{tx({ vi: 'Tin tức Marketing (Ngày • Tuần • Tháng • Năm)', en: 'Marketing News (4 Cadences)', zh: '营销资讯（日 / 周 / 月 / 年）' })}</span>
+            </Link>
+            <Link
+              to="/case-study"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`flex items-center gap-1.5 py-1.5 font-extrabold ${isCaseStudyActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
+            >
+              <Briefcase className="w-4 h-4 text-rose-600" />
+              <span>{tx({ vi: 'Case Study Kinh điển', en: 'Case Studies', zh: '经典案例库 (Case Study)' })}</span>
+            </Link>
+            <Link
+              to="/blog"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`block py-1.5 font-bold ${isBlogActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
+            >
+              {tx({ vi: 'Thư viện Bài viết', en: 'Articles Library', zh: '文章知识库' })}
+            </Link>
           <div className="pl-2 space-y-1 border-l-2 border-slate-100">
             {localizedCategories.map((cat) => (
               <Link
@@ -1285,15 +1372,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
           </div>
           <Link to="/luyen-tap" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-1.5 py-1.5 font-bold text-brand-700">
             <Swords className="w-4 h-4" />
-            <span>{isEn ? 'Practice Arena & Flashcards' : 'Đấu trường Luyện tập & Flashcard'}</span>
+            <span>{tx({ vi: 'Đấu trường Luyện tập & Flashcard', en: 'Practice Arena & Flashcards', zh: '实战竞技场与闪卡' })}</span>
           </Link>
           <Link to="/ai-lab" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-1.5 py-1.5 font-bold text-ink-900">
             <Sparkles className="w-4 h-4 text-brand-600" />
-            <span>{isEn ? 'AI Lab (Copilot & Project Review)' : 'AI Lab (Hỏi đáp & Chấm đồ án)'}</span>
+            <span>{tx({ vi: 'AI Lab (Hỏi đáp & Chấm đồ án)', en: 'AI Lab (Copilot & Project Review)', zh: 'AI Lab（助手与项目评审）' })}</span>
           </Link>
           <Link to="/mo-phong-marketing" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-1.5 py-1.5 font-bold text-ink-900">
             <FlaskConical className="w-4 h-4 text-brand-600" />
-            <span>{isEn ? 'Marketing Simulation Hub (6 Labs)' : 'Trung tâm Mô phỏng Marketing (6 Labs)'}</span>
+            <span>{tx({ vi: 'Trung tâm Mô phỏng Marketing (6 Labs)', en: 'Marketing Simulation Hub (6 Labs)', zh: '营销模拟中心（6 个实验室）' })}</span>
           </Link>
           <div className="pl-5 space-y-1 text-xs border-l-2 border-slate-100">
             {SIM_LAB_CATALOG.map((lab) => (
@@ -1309,7 +1396,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
           </div>
           <Link to="/web3" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-1.5 py-1.5 font-bold text-amber-700">
             <Coins className="w-4 h-4 text-amber-500" />
-            <span>{isEn ? `VNE Points & NFT (${pointsState.totalPoints} VNE)` : `Ví VNE Points & NFT (${pointsState.totalPoints} VNE)`}</span>
+            <span>{tx({ vi: `Ví VNE Points & NFT (${pointsState.totalPoints} VNE)`, en: `VNE Points & NFT (${pointsState.totalPoints} VNE)`, zh: `VNE Points 与 NFT 钱包（${pointsState.totalPoints} VNE）` })}</span>
           </Link>
           <Link to="/gioi-thieu" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-ink-700">
             {t('nav.aboutFull')}

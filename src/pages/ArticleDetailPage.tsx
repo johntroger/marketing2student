@@ -41,7 +41,7 @@ const VN_CHAR_RE =
   /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ]/;
 
 export const ArticleDetailPage: React.FC = () => {
-  const { lang, isEn, setLanguage } = useTranslation();
+  const { lang, isEn, isZh, setLanguage, tx } = useTranslation();
   const { slug } = useParams<{ slug: string }>();
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [enBodyHtml, setEnBodyHtml] = useState<string | null>(null);
@@ -70,8 +70,9 @@ export const ArticleDetailPage: React.FC = () => {
       return;
     }
     try {
-      const cached = localStorage.getItem(`m2s_post_html_en_${slug}`);
-      if (cached && !VN_CHAR_RE.test(cached)) {
+      const cacheKey = isZh ? `m2s_post_html_zh_${slug}` : `m2s_post_html_en_${slug}`;
+      const cached = localStorage.getItem(cacheKey);
+      if (cached && !VN_CHAR_RE.test(cached) && (!isZh || /[\u4e00-\u9fff]/.test(cached))) {
         setEnBodyHtml(sanitizeHtml(cached));
         return;
       }
@@ -79,7 +80,7 @@ export const ArticleDetailPage: React.FC = () => {
       // Ignore storage read issues
     }
     setEnBodyHtml(null);
-  }, [slug, isEn]);
+  }, [slug, isEn, isZh]);
 
   const rawCategoryObj = useMemo(() => {
     if (!rawArticle) return null;
@@ -213,15 +214,21 @@ export const ArticleDetailPage: React.FC = () => {
         .trim()
         .slice(0, 9500);
       const reply = await callUserAI({
-        prompt: `Translate the following Vietnamese marketing article faithfully into clean, publication-grade English HTML using semantic tags (<p>, <h2>, <h3>, <ul>, <li>, <strong>). Output ONLY pure English HTML with ZERO Vietnamese words or diacritical characters:\n\nEnglish Title: ${article.title}\n\nVietnamese Source:\n${sourcePlain}`,
+        prompt: isZh
+          ? `请将以下越南语市场营销文章忠实翻译为流畅、学术级的简体中文 HTML（仅使用 <p>, <h2>, <h3>, <ul>, <li>, <strong> 标签）。允许保留必要的专业英文术语（如 GA4、SEO、STP、CAC、ROAS、AI 等），严禁输出任何越南语词汇或变音符号：\n\n标题: ${article.title}\n\n原文:\n${sourcePlain}`
+          : `Translate the following Vietnamese marketing article faithfully into clean, publication-grade English HTML using semantic tags (<p>, <h2>, <h3>, <ul>, <li>, <strong>). Output ONLY pure English HTML with ZERO Vietnamese words or diacritical characters:\n\nEnglish Title: ${article.title}\n\nVietnamese Source:\n${sourcePlain}`,
       });
       const cleaned = reply.replace(/^```html\s*/i, '').replace(/```\s*$/, '').trim();
       if (VN_CHAR_RE.test(cleaned)) {
-        throw new Error('Translation contained residual Vietnamese characters. Please retry.');
+        throw new Error(
+          isZh
+            ? '翻译结果中仍包含越南语字符，请重试。'
+            : 'Translation contained residual Vietnamese characters. Please retry.',
+        );
       }
       setEnBodyHtml(cleaned);
       try {
-        localStorage.setItem(`m2s_post_html_en_${slug}`, cleaned);
+        localStorage.setItem(isZh ? `m2s_post_html_zh_${slug}` : `m2s_post_html_en_${slug}`, cleaned);
       } catch {
         // Ignore storage quota
       }
@@ -229,7 +236,11 @@ export const ArticleDetailPage: React.FC = () => {
       setTranslateError(
         err instanceof Error
           ? err.message
-          : 'Please configure your free personal AI API Key in AI Lab first.',
+          : tx({
+              vi: 'Vui lòng cấu hình API Key AI cá nhân miễn phí tại AI Lab trước.',
+              en: 'Please configure your free personal AI API Key in AI Lab first.',
+              zh: '请先在 AI Lab 中配置您的免费个人 AI API Key。',
+            }),
       );
     } finally {
       setTranslatingFull(false);
@@ -243,19 +254,21 @@ export const ArticleDetailPage: React.FC = () => {
           <div className="bg-white p-12 rounded-2xl shadow-soft border border-slate-200">
             <BookOpen className="w-14 h-14 text-slate-300 mx-auto mb-3" />
             <h2 className="text-xl font-bold text-ink-900">
-              {isEn ? 'Article Not Found' : 'Không tìm thấy bài viết'}
+              {tx({ vi: 'Không tìm thấy bài viết', en: 'Article Not Found', zh: '未找到文章' })}
             </h2>
             <p className="mt-2 text-sm text-ink-500">
-              {isEn
-                ? 'The article you requested does not exist or its URL has changed.'
-                : 'Bài viết bạn đang tìm kiếm không tồn tại hoặc đã được cập nhật đường dẫn.'}
+              {tx({
+                vi: 'Bài viết bạn đang tìm kiếm không tồn tại hoặc đã được cập nhật đường dẫn.',
+                en: 'The article you requested does not exist or its URL has changed.',
+                zh: '您请求的文章不存在或链接已更新。',
+              })}
             </p>
             <Link
               to="/blog"
               className="mt-6 inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-brand-600 text-white text-xs font-bold uppercase tracking-wider hover:bg-brand-700 transition-colors shadow-xs"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>{isEn ? 'Back to Articles Library' : 'Về Thư Viện Bài Viết Marketing2Student'}</span>
+              <span>{tx({ vi: 'Về Thư Viện Bài Viết Marketing2Student', en: 'Back to Articles Library', zh: '返回文章知识库' })}</span>
             </Link>
           </div>
         </div>
@@ -406,7 +419,7 @@ export const ArticleDetailPage: React.FC = () => {
                   <>
                     <div className="rounded-xl border border-brand-200 bg-brand-50/60 p-5 space-y-1.5">
                       <div className="text-xs font-extrabold uppercase tracking-wider text-brand-700">
-                        Executive Summary (AEO Answer Box)
+                        {isZh ? '核心摘要（Executive Summary）' : 'Executive Summary (AEO Answer Box)'}
                       </div>
                       <p className="text-sm text-ink-800 leading-relaxed">{article.excerpt}</p>
                     </div>
@@ -420,16 +433,20 @@ export const ArticleDetailPage: React.FC = () => {
                       <div className="rounded-xl border border-brand-200 bg-slate-50 p-5 space-y-3">
                         <div className="flex items-center gap-2 text-xs font-extrabold text-brand-700 uppercase tracking-wider">
                           <Globe className="w-4 h-4" />
-                          <span>Full English Article Edition</span>
+                          <span>
+                            {isZh ? '简体中文全文版（保留专业英文术语）' : 'Full English Article Edition'}
+                          </span>
                         </div>
                         <p className="text-xs sm:text-sm text-ink-700 leading-relaxed">
-                          Under our clean English-only reading policy, the original Vietnamese long-form body is hidden in English mode. Generate a complete, cached English translation instantly using your personal AI key (BYOK), or switch to the original Vietnamese edition below.
+                          {isZh
+                            ? '为确保阅读体验清晰纯净，中文模式下不会直接显示越南语长文。您可以使用个人 AI Key (BYOK) 一键生成并缓存高质量简体中文译文（保留必要英文术语），或切换至越南语原版阅读。'
+                            : 'Under our clean English-only reading policy, the original Vietnamese long-form body is hidden in English mode. Generate a complete, cached English translation instantly using your personal AI key (BYOK), or switch to the original Vietnamese edition below.'}
                         </p>
                         {translateError && (
                           <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-700">
                             {translateError}{' '}
                             <Link to="/ai-lab" className="font-bold underline">
-                              Configure API Key in AI Lab →
+                              {isZh ? '前往 AI Lab 配置 API Key →' : 'Configure API Key in AI Lab →'}
                             </Link>
                           </div>
                         )}
@@ -442,7 +459,13 @@ export const ArticleDetailPage: React.FC = () => {
                           >
                             <Sparkles className="w-3.5 h-3.5" />
                             <span>
-                              {translatingFull ? 'Translating full article...' : 'Translate Full Article with Personal AI'}
+                              {translatingFull
+                                ? isZh
+                                  ? '正在翻译全文...'
+                                  : 'Translating full article...'
+                                : isZh
+                                  ? '使用个人 AI 翻译全文'
+                                  : 'Translate Full Article with Personal AI'}
                             </span>
                           </button>
                           <button
@@ -450,7 +473,7 @@ export const ArticleDetailPage: React.FC = () => {
                             onClick={() => setLanguage('vi')}
                             className="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:border-brand-600 text-ink-800 text-xs font-semibold cursor-pointer"
                           >
-                            Read Original Vietnamese Edition
+                            {isZh ? '阅读越南语原版' : 'Read Original Vietnamese Edition'}
                           </button>
                         </div>
                       </div>

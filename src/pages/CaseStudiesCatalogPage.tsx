@@ -42,7 +42,7 @@ type EraFilter = 'all' | CaseStudyEraId;
 type CaseSortOption = 'curated' | 'newest' | 'oldest';
 
 export const CaseStudiesCatalogPage: React.FC = () => {
-  const { isEn } = useTranslation();
+  const { isEn, tx } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const initialScope = (searchParams.get('scope') as ScopeFilter) || 'all';
@@ -218,7 +218,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
       <div className="flex items-center justify-between pb-2.5 border-b border-slate-200">
         <span className="inline-flex items-center gap-1.5 font-extrabold uppercase tracking-wider text-ink-900">
           <Filter className="w-3.5 h-3.5 text-brand-600" />
-          <span>{isEn ? 'Case Filters' : 'Bộ lọc Case Study'}</span>
+          <span>{tx({ vi: 'Bộ lọc Case Study', en: 'Case Filters', zh: '案例筛选' })}</span>
         </span>
         {hasActiveFilters && (
           <button
@@ -227,7 +227,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
             className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-600 hover:underline cursor-pointer"
           >
             <RotateCcw className="w-3 h-3" />
-            <span>{isEn ? 'Reset' : 'Đặt lại'}</span>
+            <span>{tx({ vi: 'Đặt lại', en: 'Reset', zh: '重置' })}</span>
           </button>
         )}
       </div>
@@ -416,22 +416,28 @@ export const CaseStudiesCatalogPage: React.FC = () => {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold tracking-wide">
               <Briefcase className="w-3.5 h-3.5 text-amber-300" />
               <span>
-                {isEn
-                  ? 'HARVARD CASE METHOD • INTERACTIVE CMO LAB'
-                  : 'PHƯƠNG PHÁP CASE STUDY • GHẾ NÓNG CMO'}
+                {tx({
+                  vi: 'PHƯƠNG PHÁP CASE STUDY • GHẾ NÓNG CMO',
+                  en: 'HARVARD CASE METHOD • INTERACTIVE CMO LAB',
+                  zh: '哈佛案例教学法 • 互动 CMO 决策室',
+                })}
               </span>
             </div>
 
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
-              {isEn
-                ? 'Classic Marketing Case Study Library'
-                : 'Thư viện Case Study Marketing Kinh điển'}
+              {tx({
+                vi: 'Thư viện Case Study Marketing Kinh điển',
+                en: 'Classic Marketing Case Study Library',
+                zh: '经典市场营销案例库 (Case Study)',
+              })}
             </h1>
 
             <p className="text-sm sm:text-base text-slate-100 leading-relaxed">
-              {isEn
-                ? 'Dissect real-world campaigns across Vietnam, Asia, and global textbooks from 1985 to present. Practice CMO decision-making (+10 VNE Points), inspect 3-layer consumer insights, and cite verified sources.'
-                : 'Giải phẫu các chiến dịch kinh điển tại Việt Nam, Châu Á và giáo trình quốc tế qua từng thập niên. Thử sức tại Ghế nóng CMO (+10 VNE Points), bóc tách Insight 3 lớp và trích dẫn nguồn báo chí kiểm chứng cho tiểu luận & thi giải Case.'}
+              {tx({
+                vi: 'Giải phẫu các chiến dịch kinh điển tại Việt Nam, Châu Á và giáo trình quốc tế qua từng thập niên. Thử sức tại Ghế nóng CMO (+10 VNE Points), bóc tách Insight 3 lớp và trích dẫn nguồn báo chí kiểm chứng cho tiểu luận & thi giải Case.',
+                en: 'Dissect real-world campaigns across Vietnam, Asia, and global textbooks from 1985 to present. Practice CMO decision-making (+10 VNE Points), inspect 3-layer consumer insights, and cite verified sources.',
+                zh: '深度解析越南、亚洲及全球经典教材营销战役，练习 CMO 决策（+10 VNE Points），拆解三层消费者洞察并引用经核实的来源。',
+              })}
             </p>
 
             {/* Search Input */}
@@ -442,11 +448,11 @@ export const CaseStudiesCatalogPage: React.FC = () => {
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder={
-                    isEn
-                      ? 'Search brand (G7, Viettel, Biti’s, Dove), framework (STP, 4Ps), or year...'
-                      : 'Tìm thương hiệu (G7, Viettel, Biti’s, Vinamilk, Phê La...), mô hình (STP, 4Ps)...'
-                  }
+                  placeholder={tx({
+                    vi: 'Tìm thương hiệu (G7, Viettel, Biti’s, Vinamilk, Phê La...), mô hình (STP, 4Ps)...',
+                    en: 'Search brand (G7, Viettel, Biti’s, Dove), framework (STP, 4Ps), or year...',
+                    zh: '搜索品牌（G7、Viettel、Biti’s、Dove）、模型（STP、4Ps）或年份...',
+                  })}
                   className="w-full pl-11 pr-4 py-3 rounded-xl bg-white text-ink-900 text-sm placeholder:text-ink-400 shadow-lg focus:outline-none focus:ring-2 focus:ring-amber-300"
                 />
               </div>

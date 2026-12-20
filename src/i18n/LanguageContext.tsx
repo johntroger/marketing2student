@@ -5,6 +5,7 @@ import {
   setLanguage as setLangService,
   subscribeLanguage,
   t as translate,
+  tx as translateInline,
   toggleLanguage as toggleLangService,
   type SupportedLanguage,
 } from './i18nService';
@@ -13,9 +14,11 @@ interface LanguageContextValue {
   lang: SupportedLanguage;
   isVi: boolean;
   isEn: boolean;
+  isZh: boolean;
   setLanguage: (lang: SupportedLanguage) => void;
   toggleLanguage: () => void;
   t: (key: string, params?: Record<string, string | number>, fallback?: string) => string;
+  tx: <T>(variants: { vi: T; en: T; zh?: T }) => T;
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
@@ -26,9 +29,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.documentElement.lang = lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
     }
-    if (lang === 'en') {
+    if (lang !== 'vi') {
       void ensureEnglishCatalogLoaded();
     }
     const onEnLoaded = () => setCatalogRev((r) => r + 1);
@@ -44,17 +47,21 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     () => ({
       lang,
       isVi: lang === 'vi',
-      isEn: lang === 'en',
+      // True for non-Vietnamese editions (en and zh) so 2-branch `isEn ? EN : VI` expressions
+      // render English rather than leaking Vietnamese; use `lang === 'en'` for strict EN checks.
+      isEn: lang !== 'vi',
+      isZh: lang === 'zh',
       setLanguage: (next) => {
-        if (next === 'en') void ensureEnglishCatalogLoaded();
+        if (next !== 'vi') void ensureEnglishCatalogLoaded();
         setLangState(setLangService(next));
       },
       toggleLanguage: () => {
         const next = toggleLangService();
-        if (next === 'en') void ensureEnglishCatalogLoaded();
+        if (next !== 'vi') void ensureEnglishCatalogLoaded();
         setLangState(next);
       },
       t: (key, params, fallback) => translate(key, params, fallback),
+      tx: (variants) => translateInline(variants),
     }),
     [lang, catalogRev],
   );
@@ -76,16 +83,18 @@ export function useTranslation(): LanguageContextValue {
   return {
     lang: standaloneLang,
     isVi: standaloneLang === 'vi',
-    isEn: standaloneLang === 'en',
+    isEn: standaloneLang !== 'vi',
+    isZh: standaloneLang === 'zh',
     setLanguage: (next) => {
-      if (next === 'en') void ensureEnglishCatalogLoaded();
+      if (next !== 'vi') void ensureEnglishCatalogLoaded();
       setStandaloneLang(setLangService(next));
     },
     toggleLanguage: () => {
       const next = toggleLangService();
-      if (next === 'en') void ensureEnglishCatalogLoaded();
+      if (next !== 'vi') void ensureEnglishCatalogLoaded();
       setStandaloneLang(next);
     },
     t: (key, params, fallback) => translate(key, params, fallback),
+    tx: (variants) => translateInline(variants),
   };
 }

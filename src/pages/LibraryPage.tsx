@@ -77,7 +77,7 @@ function getBookSocialProof(book: MarketingBook) {
 }
 
 export const LibraryPage: React.FC = () => {
-  const { lang, isEn } = useTranslation();
+  const { lang, isEn, tx } = useTranslation();
   const { slug } = useParams<{ slug?: string }>();
   const [rawBooks, setBooks] = useState<MarketingBook[]>(() => getMarketingBooks());
   const books = useMemo(
@@ -1059,16 +1059,16 @@ export const LibraryPage: React.FC = () => {
             </div>
             <div className="flex flex-wrap items-center gap-3 text-xs">
               <div className="flex items-center gap-2">
-                <span className="text-ink-500">{isEn ? 'Sort:' : 'Sắp xếp:'}</span>
+                <span className="text-ink-500">{tx({ vi: 'Sắp xếp:', en: 'Sort:', zh: '排序：' })}</span>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortOption)}
                   className="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-semibold text-ink-800 focus:outline-none focus:border-brand-600"
                 >
-                  <option value="popular">{isEn ? 'Academic Picks' : 'Đề xuất học thuật'}</option>
-                  <option value="free_first">{isEn ? 'Free 0 VNE First' : 'Miễn phí 0 điểm trước'}</option>
-                  <option value="newest">{isEn ? 'Newest Year' : 'Năm xuất bản mới nhất'}</option>
-                  <option value="title_az">{isEn ? 'Title A → Z' : 'Tên sách A → Z'}</option>
+                  <option value="popular">{tx({ vi: 'Đề xuất học thuật', en: 'Academic Picks', zh: '学术推荐' })}</option>
+                  <option value="free_first">{tx({ vi: 'Miễn phí 0 điểm trước', en: 'Free 0 VNE First', zh: '免费 0 VNE 优先' })}</option>
+                  <option value="newest">{tx({ vi: 'Năm xuất bản mới nhất', en: 'Newest Year', zh: '最新出版年份' })}</option>
+                  <option value="title_az">{tx({ vi: 'Tên sách A → Z', en: 'Title A → Z', zh: '书名 A → Z' })}</option>
                 </select>
               </div>
 

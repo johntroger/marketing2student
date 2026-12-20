@@ -9,7 +9,7 @@ import { getStaticMarketingBooks } from '../services/booksCatalogService';
 import { useTranslation, localizeCategory } from '../i18n';
 
 export const Footer: React.FC = () => {
-  const { lang, isEn, t } = useTranslation();
+  const { lang, t, tx } = useTranslation();
   const footerCategories = categories
     .filter((c) => c.featuredInFooter)
     .map((c) => localizeCategory(c, lang));
@@ -78,10 +78,18 @@ export const Footer: React.FC = () => {
               />
               <div className="leading-tight">
                 <span className="text-xs font-bold text-ink-900 group-hover:text-brand-700 block">
-                  {isEn ? 'Admin & Founder: Tran Thanh Tung, MBA' : 'Admin & Founder: ThS. Trần Thanh Tùng'}
+                  {tx({
+                    vi: 'Admin & Founder: ThS. Trần Thanh Tùng',
+                    en: 'Admin & Founder: Tran Thanh Tung, MBA',
+                    zh: '主编与创始人：Tran Thanh Tung, MBA',
+                  })}
                 </span>
                 <span className="text-[11px] text-ink-500 block">
-                  {isEn ? 'Lecturer at NTTU • ORCID 0009-0003-9206-916X' : 'Giảng viên ĐH Nguyễn Tất Thành • Hồ sơ ORCID'}
+                  {tx({
+                    vi: 'Giảng viên ĐH Nguyễn Tất Thành • Hồ sơ ORCID',
+                    en: 'Lecturer at NTTU • ORCID 0009-0003-9206-916X',
+                    zh: '阮必成大学 (NTTU) 讲师 • ORCID 0009-0003-9206-916X',
+                  })}
                 </span>
               </div>
             </Link>
@@ -143,7 +151,7 @@ export const Footer: React.FC = () => {
               <li>
                 <Link to="/tin-tuc-marketing" className="text-sky-700 font-bold hover:underline flex items-center gap-1.5">
                   <Newspaper className="w-4 h-4 shrink-0" />
-                  <span>{isEn ? 'Marketing News (Daily–Annual)' : 'Tin tức Marketing (4 Chu kỳ)'}</span>
+                  <span>{tx({ vi: 'Tin tức Marketing (4 Chu kỳ)', en: 'Marketing News (Daily–Annual)', zh: '营销资讯（日 / 周 / 月 / 年）' })}</span>
                 </Link>
               </li>
               <li>
@@ -155,7 +163,11 @@ export const Footer: React.FC = () => {
                 <Link to="/cong-cu" className="text-brand-600 font-semibold hover:underline flex items-center gap-1.5">
                   <Wrench className="w-4 h-4 shrink-0" />
                   <span>
-                    {isEn ? `Marketing Tools Hub (${marketingTools.length}+)` : `Sàn Công Cụ Marketing (${marketingTools.length}+)`}
+                    {tx({
+                      vi: `Sàn Công Cụ Marketing (${marketingTools.length}+)`,
+                      en: `Marketing Tools Hub (${marketingTools.length}+)`,
+                      zh: `营销工具库（${marketingTools.length}+）`,
+                    })}
                   </span>
                 </Link>
               </li>
@@ -163,7 +175,11 @@ export const Footer: React.FC = () => {
                 <Link to="/san-agency" className="text-indigo-700 font-semibold hover:underline flex items-center gap-1.5">
                   <Building2 className="w-4 h-4 shrink-0" />
                   <span>
-                    {isEn ? `Vietnam Agency Hub (${agencies.length}+)` : `Sàn Agency Việt Nam (${agencies.length}+)`}
+                    {tx({
+                      vi: `Sàn Agency Việt Nam (${agencies.length}+)`,
+                      en: `Vietnam Agency Hub (${agencies.length}+)`,
+                      zh: `越南 Agency 名录（${agencies.length}+）`,
+                    })}
                   </span>
                 </Link>
               </li>
@@ -171,7 +187,11 @@ export const Footer: React.FC = () => {
                 <Link to="/ai-tools" className="text-brand-700 font-bold hover:underline flex items-center gap-1.5">
                   <Bot className="w-4 h-4 shrink-0" />
                   <span>
-                    {isEn ? `AI Tools Hub (${aiTools.length}+)` : `Sàn AI Tools (${aiTools.length}+)`}
+                    {tx({
+                      vi: `Sàn AI Tools (${aiTools.length}+)`,
+                      en: `AI Tools Hub (${aiTools.length}+)`,
+                      zh: `AI Tools 工具库（${aiTools.length}+）`,
+                    })}
                   </span>
                 </Link>
               </li>
@@ -240,7 +260,7 @@ export const Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   className="hover:text-brand-600 transition-colors flex items-center gap-1"
                 >
-                  <span>{isEn ? '• E-Marcomme Assessment' : '• Kiểm tra kiến thức E-Marcomme'}</span>
+                  <span>{tx({ vi: '• Kiểm tra kiến thức E-Marcomme', en: '• E-Marcomme Assessment', zh: '• E-Marcomme 能力测验' })}</span>
                   <ExternalLink className="w-3 h-3 shrink-0" />
                 </a>
               </li>
@@ -262,15 +282,23 @@ export const Footer: React.FC = () => {
         <div className="border-t border-slate-100 mt-10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-500">
           <p>{t('footer.copyright', { year: new Date().getFullYear() })}</p>
           <p className="flex items-center gap-1">
-            {isEn ? (
-              <>
-                Built with <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" /> on the VNEconomics Ecosystem (Vite + React + Tailwind CSS).
-              </>
-            ) : (
-              <>
-                Nền tảng thế hệ mới xây dựng với <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" /> trên kiến trúc VneconomicsStore (Vite + React + Tailwind CSS).
-              </>
-            )}
+            {tx({
+              vi: (
+                <>
+                  Nền tảng thế hệ mới xây dựng với <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" /> trên kiến trúc VneconomicsStore (Vite + React + Tailwind CSS).
+                </>
+              ),
+              en: (
+                <>
+                  Built with <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" /> on the VNEconomics Ecosystem (Vite + React + Tailwind CSS).
+                </>
+              ),
+              zh: (
+                <>
+                  基于 VNEconomics 生态构建（Vite + React + Tailwind CSS）<Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" />
+                </>
+              ),
+            })}
           </p>
         </div>
       </div>

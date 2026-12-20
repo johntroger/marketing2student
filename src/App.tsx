@@ -69,7 +69,7 @@ function QuickSearchDialog({
 }) {
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
-  const { isEn, lang } = useTranslation();
+  const { isEn, lang, tx } = useTranslation();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -135,11 +135,11 @@ function QuickSearchDialog({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={
-              isEn
-                ? 'Search AI Tools, MarTech, Case Studies, Books & Articles...'
-                : 'Tìm kiếm Công cụ AI, MarTech, Case Study, Sách & Bài viết...'
-            }
+            placeholder={tx({
+              vi: 'Tìm kiếm Công cụ AI, MarTech, Case Study, Sách & Bài viết...',
+              en: 'Search AI Tools, MarTech, Case Studies, Books & Articles...',
+              zh: '搜索 AI Tools、MarTech、案例库、图书与文章...',
+            })}
             className="w-full py-4 text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none"
             autoFocus
           />
@@ -262,7 +262,7 @@ function QuickSearchDialog({
                   <p className="text-[11px] text-ink-500 line-clamp-1 mt-0.5">{bk.author}</p>
                 </div>
                 <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded shrink-0 ml-3">
-                  {isEn ? 'Book' : 'Sách'}
+                  {tx({ vi: 'Sách', en: 'Book', zh: '图书' })}
                 </span>
               </div>
             ))}

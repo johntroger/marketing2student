@@ -1,4 +1,5 @@
 import rawCatalog from '../data/marketingNewsCatalog.json';
+import type { SupportedLanguage } from '../i18n/i18nService';
 import type {
   LocalizedMarketingNewsItem,
   MarketingNewsBodyLocale,
@@ -17,8 +18,10 @@ export const CADENCE_META: Record<
     accentColor: string;
     vi: string;
     en: string;
+    zh: string;
     shortVi: string;
     shortEn: string;
+    shortZh: string;
   }
 > = {
   daily: {
@@ -27,8 +30,10 @@ export const CADENCE_META: Record<
     accentColor: '#0284C7',
     vi: 'Theo Ngày',
     en: 'Daily Briefs',
+    zh: '每日简报',
     shortVi: 'NGÀY',
     shortEn: 'DAILY',
+    shortZh: '每日',
   },
   weekly: {
     path: '/tin-tuc-marketing/theo-tuan',
@@ -36,8 +41,10 @@ export const CADENCE_META: Record<
     accentColor: '#0F766E',
     vi: 'Theo Tuần',
     en: 'Weekly Digests',
+    zh: '每周精选',
     shortVi: 'TUẦN',
     shortEn: 'WEEKLY',
+    shortZh: '每周',
   },
   monthly: {
     path: '/tin-tuc-marketing/theo-thang',
@@ -45,8 +52,10 @@ export const CADENCE_META: Record<
     accentColor: '#7C3AED',
     vi: 'Theo Tháng',
     en: 'Monthly Reports',
+    zh: '月度报告',
     shortVi: 'THÁNG',
     shortEn: 'MONTHLY',
+    shortZh: '每月',
   },
   yearly: {
     path: '/tin-tuc-marketing/theo-nam',
@@ -54,49 +63,58 @@ export const CADENCE_META: Record<
     accentColor: '#D97706',
     vi: 'Theo Năm',
     en: 'Annual Yearbooks',
+    zh: '年度综述',
     shortVi: 'NĂM',
     shortEn: 'ANNUAL',
+    shortZh: '年度',
   },
 };
 
 export const MARKETING_FOCUS_TAGS: Record<
   MarketingNewsFocusTag,
-  { color: string; vi: string; en: string }
+  { color: string; vi: string; en: string; zh: string }
 > = {
   'thi-truong-tieu-dung': {
     color: '#146EBE',
     vi: 'Thị trường & Hành vi tiêu dùng',
     en: 'Market & Consumer Behavior',
+    zh: '市场与消费者行为',
   },
   'quang-cao-truyen-thong': {
     color: '#DC2626',
     vi: 'Quảng cáo & Paid Media',
     en: 'Advertising & Paid Media',
+    zh: '广告与付费媒体 (Paid Media)',
   },
   'thuong-hieu-chien-dich': {
     color: '#D97706',
     vi: 'Thương hiệu & Chiến dịch',
     en: 'Brand & Campaigns',
+    zh: '品牌与营销战役',
   },
   'ai-martech': {
     color: '#7C3AED',
     vi: 'AI & MarTech',
     en: 'AI & MarTech',
+    zh: 'AI 与 MarTech',
   },
   'thuong-mai-dien-tu-social': {
     color: '#0F766E',
     vi: 'TMĐT & Social Commerce',
     en: 'E-commerce & Social Commerce',
+    zh: '电商与社交电商 (Social Commerce)',
   },
   'seo-content-nen-tang': {
     color: '#0284C7',
     vi: 'SEO, Content & Nền tảng số',
     en: 'SEO, Content & Digital Platforms',
+    zh: 'SEO、内容与数字平台',
   },
   'chinh-sach-bao-mat-du-lieu': {
     color: '#047857',
     vi: 'Chính sách, Pháp lý & Dữ liệu',
     en: 'Policy, Privacy & Data',
+    zh: '政策、隐私与数据合规',
   },
 };
 
@@ -112,9 +130,9 @@ export const FOCUS_TAG_ORDER: MarketingNewsFocusTag[] = [
 
 function localizeRecord(
   rec: MarketingNewsCatalogRecord,
-  lang: 'vi' | 'en',
+  lang: SupportedLanguage,
 ): LocalizedMarketingNewsItem {
-  const loc = lang === 'en' ? rec.en || rec.vi : rec.vi;
+  const loc = lang !== 'vi' ? rec.en || rec.vi : rec.vi;
   return {
     slug: rec.slug,
     published_at: rec.published_at,
@@ -137,7 +155,7 @@ function localizeRecord(
   };
 }
 
-export function getMarketingNewsList(lang: 'vi' | 'en'): LocalizedMarketingNewsItem[] {
+export function getMarketingNewsList(lang: SupportedLanguage): LocalizedMarketingNewsItem[] {
   const catalog = rawCatalog as MarketingNewsCatalogFile;
   const items = Array.isArray(catalog?.items) ? catalog.items : [];
   return items
@@ -147,7 +165,7 @@ export function getMarketingNewsList(lang: 'vi' | 'en'): LocalizedMarketingNewsI
 
 export function getMarketingNewsBySlug(
   slug: string,
-  lang: 'vi' | 'en',
+  lang: SupportedLanguage,
 ): LocalizedMarketingNewsItem | undefined {
   return getMarketingNewsList(lang).find((item) => item.slug === slug);
 }
@@ -156,7 +174,7 @@ const bodyCache = new Map<string, MarketingNewsBodyPayload>();
 
 export async function fetchMarketingNewsBody(
   slug: string,
-  lang: 'vi' | 'en',
+  lang: SupportedLanguage,
 ): Promise<MarketingNewsBodyLocale | null> {
   try {
     let payload = bodyCache.get(slug);
@@ -166,7 +184,7 @@ export async function fetchMarketingNewsBody(
       payload = (await res.json()) as MarketingNewsBodyPayload;
       bodyCache.set(slug, payload);
     }
-    return lang === 'en' ? payload.en || payload.vi : payload.vi;
+    return lang !== 'vi' ? payload.en || payload.vi : payload.vi;
   } catch {
     return null;
   }
@@ -199,10 +217,10 @@ export function searchMarketingNews(
 
 export function getCadenceLabel(
   cadence: NewsCadence,
-  lang: 'vi' | 'en',
+  lang: SupportedLanguage,
   short = false,
 ): string {
   const m = CADENCE_META[cadence];
-  if (short) return lang === 'en' ? m.shortEn : m.shortVi;
-  return lang === 'en' ? m.en : m.vi;
+  if (short) return lang === 'zh' ? m.shortZh : lang === 'en' ? m.shortEn : m.shortVi;
+  return lang === 'zh' ? m.zh : lang === 'en' ? m.en : m.vi;
 }
