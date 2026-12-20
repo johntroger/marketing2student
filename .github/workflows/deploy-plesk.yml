@@ -88,7 +88,7 @@ jobs:
             if [ "$DELTA_COUNT" -gt 0 ]; then
               mirror_cmd="mirror --reverse --no-perms --no-umask --no-symlinks --ignore-time --parallel=10 --exclude ^api/config\\.php$ --exclude ^\\.well-known/ ./dist-delta $TARGET_DIR"
             fi
-            lftp -u "$PLESK_FTP_USERNAME","$PLESK_FTP_PASSWORD" "$PLESK_FTP_SERVER" -e "set cmd:fail-exit true; set ftp:passive-mode true; set ftp:fix-pasv-address true; set ftp:use-mdtm off; set ftp:use-site-utime off; set ftp:use-site-utime2 off; set xfer:clobber on; set ftp:ssl-allow $ssl_allow; set ftp:ssl-force $ssl_force; set ftp:ssl-protect-data $ssl_data; set ssl:verify-certificate false; set net:timeout 15; set net:max-retries 2; set net:reconnect-interval-base 2; $mirror_cmd; put ./dist/index.html -o $TARGET_DIR/index.html; bye"
+            lftp -u "$PLESK_FTP_USERNAME","$PLESK_FTP_PASSWORD" "$PLESK_FTP_SERVER" -e "set cmd:fail-exit true; set ftp:passive-mode true; set ftp:fix-pasv-address true; set ftp:use-mdtm off; set ftp:use-site-utime off; set ftp:use-site-utime2 off; set xfer:clobber on; set ftp:ssl-allow $ssl_allow; set ftp:ssl-force $ssl_force; set ftp:ssl-protect-data $ssl_data; set ssl:verify-certificate true; set ssl:check-hostname true; set ssl:use-sni true; set net:timeout 15; set net:max-retries 2; set net:reconnect-interval-base 2; $mirror_cmd; put ./dist/index.html -o $TARGET_DIR/index.html; bye"
           }
           run_lftp true true true
 
