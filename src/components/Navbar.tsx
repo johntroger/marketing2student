@@ -41,17 +41,14 @@ import {
 import { getPointsState, POINTS_UPDATED_EVENT } from '../services/vnePointsService';
 import { getUserAIConfig, AI_UPDATED_EVENT } from '../services/userAIService';
 import { KNOWN_MAINNET_CHAIN_IDS } from '../services/web3Contracts';
-import { getStaticMarketingBooks } from '../services/booksCatalogService';
 import { SUPER_ADMIN_EMAILS } from '../services/adminAuthService';
 import { SIM_LAB_CATALOG } from '../services/simEconomyService';
-import { articles } from '../data/articles';
+import catalogStats from '../data/catalogStats.json';
 import { categories } from '../data/categories';
-import { marketingTools } from '../data/tools';
-import { aiTools, allPlatformTools } from '../data/aiTools';
-import { caseStudies } from '../data/caseStudies';
-import { agencies } from '../data/agencies';
 import { searchAgencies, searchArticles, searchCaseStudies, searchTools } from '../utils/search';
 import { getPublishedArticles } from '../utils/blog';
+import type { Article, MarketingTool, MarketingCaseStudy, Agency } from '../types';
+import type { MarketingBook } from '../services/booksCatalogService';
 import {
   CADENCE_META,
   getCadenceLabel,
@@ -203,33 +200,83 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
     }
   };
 
-  const publishedArticles = React.useMemo(() => getPublishedArticles(articles), []);
+  const [searchPools, setSearchPools] = useState<{
+    articles: Article[];
+    tools: MarketingTool[];
+    books: MarketingBook[];
+    caseStudies: MarketingCaseStudy[];
+    agencies: Agency[];
+  } | null>(null);
+
+  const shouldLoadSearch = topSearchQuery.trim().length >= 2;
+  useEffect(() => {
+    if (!shouldLoadSearch || searchPools) return;
+    let cancelled = false;
+    Promise.all([
+      import('../data/articles'),
+      import('../data/aiTools'),
+      import('../services/booksCatalogService'),
+      import('../data/caseStudies'),
+      import('../data/agencies'),
+    ]).then(([artMod, aiMod, booksMod, csMod, agMod]) => {
+      if (cancelled) return;
+      setSearchPools({
+        articles: getPublishedArticles(artMod.articles),
+        tools: aiMod.allPlatformTools,
+        books: booksMod.getStaticMarketingBooks(),
+        caseStudies: csMod.caseStudies,
+        agencies: agMod.agencies,
+      });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [shouldLoadSearch, searchPools]);
+
+  const isLocalized = lang !== 'vi';
   const localizedArticlesPool = React.useMemo(
-    () => (isEn ? publishedArticles.map((a) => localizeArticle(a, lang)) : publishedArticles),
-    [isEn, lang, publishedArticles],
+    () =>
+      !searchPools
+        ? []
+        : isLocalized
+          ? searchPools.articles.map((a) => localizeArticle(a, lang))
+          : searchPools.articles,
+    [isLocalized, lang, searchPools],
   );
   const localizedToolsPool = React.useMemo(
-    () => (isEn ? allPlatformTools.map((tl) => localizeTool(tl, lang)) : allPlatformTools),
-    [isEn, lang],
+    () =>
+      !searchPools
+        ? []
+        : isLocalized
+          ? searchPools.tools.map((tl) => localizeTool(tl, lang))
+          : searchPools.tools,
+    [isLocalized, lang, searchPools],
   );
-  const staticBooks = React.useMemo(() => getStaticMarketingBooks(), []);
   const localizedBooksPool = React.useMemo(
-    () => (isEn ? staticBooks.map((b) => localizeBook(b, lang)) : staticBooks),
-    [isEn, lang, staticBooks],
+    () =>
+      !searchPools
+        ? []
+        : isLocalized
+          ? searchPools.books.map((b) => localizeBook(b, lang))
+          : searchPools.books,
+    [isLocalized, lang, searchPools],
   );
   const localizedCategories = React.useMemo(
-    () => (isEn ? categories.map((c) => localizeCategory(c, lang)) : categories),
-    [isEn, lang],
+    () => (isLocalized ? categories.map((c) => localizeCategory(c, lang)) : categories),
+    [isLocalized, lang],
   );
-  const localizedNewsPool = React.useMemo(() => getMarketingNewsList(lang), [lang]);
+  const localizedNewsPool = React.useMemo(
+    () => (shouldLoadSearch ? getMarketingNewsList(lang) : []),
+    [lang, shouldLoadSearch],
+  );
 
-  const topSearchNews = topSearchQuery.trim().length >= 2 ? searchMarketingNews(localizedNewsPool, topSearchQuery, 3) : [];
-  const topSearchArticles = topSearchQuery.trim().length >= 2 ? searchArticles(localizedArticlesPool, topSearchQuery, 4) : [];
-  const topSearchTools = topSearchQuery.trim().length >= 2 ? searchTools(localizedToolsPool, topSearchQuery, 4) : [];
-  const topSearchAgencies = topSearchQuery.trim().length >= 2 ? searchAgencies(agencies, topSearchQuery, 3) : [];
-  const topSearchCaseStudies = topSearchQuery.trim().length >= 2 ? searchCaseStudies(caseStudies, topSearchQuery, 3) : [];
+  const topSearchNews = shouldLoadSearch ? searchMarketingNews(localizedNewsPool, topSearchQuery, 3) : [];
+  const topSearchArticles = shouldLoadSearch ? searchArticles(localizedArticlesPool, topSearchQuery, 4) : [];
+  const topSearchTools = shouldLoadSearch ? searchTools(localizedToolsPool, topSearchQuery, 4) : [];
+  const topSearchAgencies = shouldLoadSearch && searchPools ? searchAgencies(searchPools.agencies, topSearchQuery, 3) : [];
+  const topSearchCaseStudies = shouldLoadSearch && searchPools ? searchCaseStudies(searchPools.caseStudies, topSearchQuery, 3) : [];
   const topSearchBooks =
-    topSearchQuery.trim().length >= 2
+    shouldLoadSearch
       ? localizedBooksPool
           .filter((b) => {
             const q = topSearchQuery.trim().toLowerCase();
@@ -725,14 +772,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               to="/ai-tools"
               className="relative p-2.5 hover:bg-brand-50 rounded-xl transition-colors border border-slate-200/80 bg-white hidden sm:inline-flex md:hidden"
               title={tx({
-                vi: `Sàn ${aiTools.length}+ Công cụ AI`,
-                en: `AI Tools Hub (${aiTools.length}+)`,
-                zh: `AI 工具库（${aiTools.length}+）`,
+                vi: `Sàn ${catalogStats.aiTools}+ Công cụ AI`,
+                en: `AI Tools Hub (${catalogStats.aiTools}+)`,
+                zh: `AI 工具库（${catalogStats.aiTools}+）`,
               })}
             >
               <Bot className="w-5 h-5 text-brand-600" />
               <span className="absolute -top-1.5 -right-1.5 bg-ink-900 text-white text-[9px] font-black px-1 min-w-[20px] h-5 rounded-full flex items-center justify-center border-2 border-white shadow-2xs">
-                {aiTools.length}
+                {catalogStats.aiTools}
               </span>
             </Link>
 
@@ -770,7 +817,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               }`}
             >
               <Wrench className="w-3.5 h-3.5" />
-              <span>{t('nav.toolsHub', { count: marketingTools.length })}</span>
+              <span>{t('nav.toolsHub', { count: catalogStats.marketingTools })}</span>
             </Link>
             <Link
               to="/ai-tools"
@@ -781,7 +828,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               }`}
             >
               <Bot className={`w-3.5 h-3.5 ${isAiToolsActive ? 'text-brand-700' : 'text-brand-600'}`} />
-              <span>{t('nav.aiToolsHub', { count: aiTools.length })}</span>
+              <span>{t('nav.aiToolsHub', { count: catalogStats.aiTools })}</span>
             </Link>
             <Link
               to="/san-agency"
@@ -826,9 +873,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                     <div>
                       <div className="text-xs font-bold">
                         {tx({
-                          vi: `Thư viện Sách Marketing (${staticBooks.length}+)`,
-                          en: `Marketing Book Library (${staticBooks.length}+)`,
-                          zh: `营销图书库（${staticBooks.length}+）`,
+                          vi: `Thư viện Sách Marketing (${catalogStats.books}+)`,
+                          en: `Marketing Book Library (${catalogStats.books}+)`,
+                          zh: `营销图书库（${catalogStats.books}+）`,
                         })}
                       </div>
                       <div className="text-[11px] text-ink-500">
@@ -990,9 +1037,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                     <div>
                       <div className="text-xs font-bold">
                         {tx({
-                          vi: `Tất cả Case Study Kinh điển (${caseStudies.length})`,
-                          en: `All Marketing Case Studies (${caseStudies.length})`,
-                          zh: `全部经典案例库（${caseStudies.length}）`,
+                          vi: `Tất cả Case Study Kinh điển (${catalogStats.caseStudies})`,
+                          en: `All Marketing Case Studies (${catalogStats.caseStudies})`,
+                          zh: `全部经典案例库（${catalogStats.caseStudies}）`,
                         })}
                       </div>
                       <div className="text-[11px] text-ink-500">
@@ -1081,7 +1128,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                 }`}
               >
                 <Layers className="w-3.5 h-3.5 text-brand-600" />
-                <span>{t('nav.articles', { count: publishedArticles.length })}</span>
+                <span>{t('nav.articles', { count: catalogStats.publishedArticles })}</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openNavDropdown === 'categories' ? 'rotate-180' : ''}`} />
               </button>
 
@@ -1096,7 +1143,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                       onClick={() => setOpenNavDropdown(null)}
                       className="text-[11px] font-bold text-brand-600 hover:underline"
                     >
-                      {t('nav.viewAllArticles', { count: publishedArticles.length })}
+                      {t('nav.viewAllArticles', { count: catalogStats.publishedArticles })}
                     </Link>
                   </div>
                   <div className="grid grid-cols-2 gap-1">
@@ -1311,7 +1358,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               className={`flex items-center gap-1.5 py-1.5 font-extrabold ${isAgenciesActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
             >
               <Building2 className="w-4 h-4 text-indigo-600" />
-              <span>{tx({ vi: `Sàn Agency Việt Nam (${agencies.length}+)`, en: `Vietnam Agency Hub (${agencies.length}+)`, zh: `越南 Agency 名录（${agencies.length}+）` })}</span>
+              <span>{tx({ vi: `Sàn Agency Việt Nam (${catalogStats.agencies}+)`, en: `Vietnam Agency Hub (${catalogStats.agencies}+)`, zh: `越南 Agency 名录（${catalogStats.agencies}+）` })}</span>
             </Link>
             <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-1.5">
               <Link

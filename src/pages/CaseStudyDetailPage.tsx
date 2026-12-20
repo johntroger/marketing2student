@@ -28,6 +28,7 @@ import {
   getCaseStudyCategoryById,
   getCaseStudyEraId,
 } from '../data/caseStudies';
+import { sanitizeHtml } from '../utils/sanitizeHtml';
 import { articles } from '../data/articles';
 import { allPlatformTools } from '../data/aiTools';
 import { CmoDilemmaBox } from '../components/CmoDilemmaBox';
@@ -313,7 +314,7 @@ export const CaseStudyDetailPage: React.FC = () => {
               </h2>
               <div
                 className="prose prose-sm sm:prose-base max-w-none text-ink-800 leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: item.contextHtml }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.contextHtml) }}
               />
             </section>
 
@@ -351,7 +352,7 @@ export const CaseStudyDetailPage: React.FC = () => {
                   </div>
                   <p
                     className="text-xs sm:text-sm text-ink-900 font-medium leading-relaxed"
-                    dangerouslySetInnerHTML={{ __html: item.insightAnatomy.consumerTruth }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.insightAnatomy.consumerTruth) }}
                   />
                 </div>
               </div>
@@ -375,7 +376,7 @@ export const CaseStudyDetailPage: React.FC = () => {
               </h2>
               <div
                 className="prose prose-sm sm:prose-base max-w-none text-ink-800 leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: item.strategyAndExecutionHtml }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.strategyAndExecutionHtml) }}
               />
             </section>
 
@@ -387,7 +388,7 @@ export const CaseStudyDetailPage: React.FC = () => {
               </h2>
               <div
                 className="prose prose-sm sm:prose-base max-w-none text-ink-800 leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: item.resultsAndImpactHtml }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.resultsAndImpactHtml) }}
               />
             </section>
 
@@ -399,7 +400,7 @@ export const CaseStudyDetailPage: React.FC = () => {
               </h2>
               <div
                 className="prose prose-sm sm:prose-base max-w-none text-ink-800 leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: item.criticalReviewHtml }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.criticalReviewHtml) }}
               />
             </section>
 

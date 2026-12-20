@@ -456,7 +456,7 @@ export const ArticleDetailPage: React.FC = () => {
                     {enBodyHtml ? (
                       <div
                         className="article-prose text-sm sm:text-base text-ink-800 leading-relaxed"
-                        dangerouslySetInnerHTML={{ __html: enBodyHtml }}
+                        dangerouslySetInnerHTML={{ __html: sanitizeHtml(enBodyHtml) }}
                       />
                     ) : (
                       <div className="rounded-xl border border-brand-200 bg-slate-50 p-5 space-y-3">
@@ -511,7 +511,7 @@ export const ArticleDetailPage: React.FC = () => {
                 ) : (
                   <div
                     className="article-prose text-sm sm:text-base text-ink-800 leading-relaxed"
-                    dangerouslySetInnerHTML={{ __html: rawArticle.content }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(rawArticle.content) }}
                   />
                 )}
 

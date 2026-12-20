@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { BookNftMintModal } from '../components/BookNftMintModal';
 import { ReviewSection } from '../components/ReviewSection';
+import { sanitizeHtml } from '../utils/sanitizeHtml';
 import {
   BOOKS_CATALOG_UPDATED_EVENT,
   fetchBookDescriptionHtml,
@@ -804,7 +805,7 @@ export const LibraryPage: React.FC = () => {
             unlocked ? (
               <div
                 className="prose prose-slate max-w-none text-sm text-ink-800 leading-relaxed [&_h3]:text-lg [&_h3]:font-extrabold [&_h3]:text-ink-900 [&_h3]:mt-6 [&_h3]:mb-2.5 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_a]:text-brand-600 [&_a]:underline"
-                dangerouslySetInnerHTML={{ __html: lazyHtml }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(lazyHtml) }}
               />
             ) : (
               <div className="p-8 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-3">

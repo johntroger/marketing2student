@@ -1,11 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Heart, ExternalLink, Youtube, Linkedin, Facebook, Wrench, Bot, BookOpen, Award, BookMarked, Newspaper, Building2 } from 'lucide-react';
-import { marketingTools } from '../data/tools';
-import { aiTools } from '../data/aiTools';
-import { agencies } from '../data/agencies';
+import catalogStats from '../data/catalogStats.json';
 import { categories } from '../data/categories';
-import { getStaticMarketingBooks } from '../services/booksCatalogService';
 import { useTranslation, localizeCategory } from '../i18n';
 
 export const Footer: React.FC = () => {
@@ -164,9 +161,9 @@ export const Footer: React.FC = () => {
                   <Wrench className="w-4 h-4 shrink-0" />
                   <span>
                     {tx({
-                      vi: `Sàn Công Cụ Marketing (${marketingTools.length}+)`,
-                      en: `Marketing Tools Hub (${marketingTools.length}+)`,
-                      zh: `营销工具库（${marketingTools.length}+）`,
+                      vi: `Sàn Công Cụ Marketing (${catalogStats.marketingTools}+)`,
+                      en: `Marketing Tools Hub (${catalogStats.marketingTools}+)`,
+                      zh: `营销工具库（${catalogStats.marketingTools}+）`,
                     })}
                   </span>
                 </Link>
@@ -176,9 +173,9 @@ export const Footer: React.FC = () => {
                   <Building2 className="w-4 h-4 shrink-0" />
                   <span>
                     {tx({
-                      vi: `Sàn Agency Việt Nam (${agencies.length}+)`,
-                      en: `Vietnam Agency Hub (${agencies.length}+)`,
-                      zh: `越南 Agency 名录（${agencies.length}+）`,
+                      vi: `Sàn Agency Việt Nam (${catalogStats.agencies}+)`,
+                      en: `Vietnam Agency Hub (${catalogStats.agencies}+)`,
+                      zh: `越南 Agency 名录（${catalogStats.agencies}+）`,
                     })}
                   </span>
                 </Link>
@@ -188,9 +185,9 @@ export const Footer: React.FC = () => {
                   <Bot className="w-4 h-4 shrink-0" />
                   <span>
                     {tx({
-                      vi: `Sàn AI Tools (${aiTools.length}+)`,
-                      en: `AI Tools Hub (${aiTools.length}+)`,
-                      zh: `AI 工具库（${aiTools.length}+）`,
+                      vi: `Sàn AI Tools (${catalogStats.aiTools}+)`,
+                      en: `AI Tools Hub (${catalogStats.aiTools}+)`,
+                      zh: `AI 工具库（${catalogStats.aiTools}+）`,
                     })}
                   </span>
                 </Link>
@@ -210,7 +207,7 @@ export const Footer: React.FC = () => {
                   className="text-brand-700 font-bold hover:underline flex items-center gap-1.5"
                 >
                   <BookOpen className="w-3.5 h-3.5 shrink-0 text-brand-600" />
-                  <span>{t('footer.bookLibraryLink', { count: getStaticMarketingBooks().length })}</span>
+                  <span>{t('footer.bookLibraryLink', { count: catalogStats.books })}</span>
                 </Link>
               </li>
               <li>

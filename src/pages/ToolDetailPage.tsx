@@ -28,6 +28,7 @@ import { articles } from '../data/articles';
 import { ToolCard } from '../components/ToolCard';
 import { ArticleCard } from '../components/ArticleCard';
 import { ReviewSection } from '../components/ReviewSection';
+import { sanitizeHtml } from '../utils/sanitizeHtml';
 import { VneUnlockGate } from '../components/VneUnlockGate';
 import { getArticleCover } from '../utils/imageGenerator';
 import { useSEO } from '../utils/useSEO';
@@ -663,7 +664,7 @@ export const ToolDetailPage: React.FC = () => {
               <article className="bg-white rounded-2xl shadow-soft border border-slate-200 p-6 sm:p-8 lg:p-10">
                 <div
                   className="article-prose text-sm sm:text-base text-ink-800 leading-relaxed"
-                  dangerouslySetInnerHTML={{ __html: tool.contentHtml }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(tool.contentHtml) }}
                 />
               </article>
             )}
