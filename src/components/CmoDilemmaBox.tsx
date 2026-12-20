@@ -61,7 +61,7 @@ export const CmoDilemmaBox: React.FC<CmoDilemmaBoxProps> = ({
           tx({
             vi: '+10 VNE Points đã được cộng vào ví cho quyết định CMO của bạn!',
             en: '+10 VNE Points awarded for completing the CMO Dilemma!',
-            zh: '+10 VNE Points 已发放到您的钱包（完成 CMO 决策挑战）！',
+            zh: '+10 VNE 积分已发放到您的钱包（完成 CMO 决策挑战）！',
           }),
         );
       }

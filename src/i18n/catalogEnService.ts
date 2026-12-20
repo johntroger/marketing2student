@@ -278,7 +278,7 @@ const BLOG_CATEGORIES_ZH: Record<string, { name: string; shortName: string; desc
   'nghien-cuu-thi-truong': {
     name: '市场研究与消费者洞察',
     shortName: '市场洞察',
-    description: '收集、分析并解读实证数据，发掘市场需求与可落地的客户洞察 (Insight)。',
+    description: '收集、分析并解读实证数据，发掘市场需求与可落地的客户洞察。',
   },
   'san-pham-gia-phan-phoi': {
     name: '产品、定价与分销渠道',
@@ -292,8 +292,8 @@ const BLOG_CATEGORIES_ZH: Record<string, { name: string; shortName: string; desc
   },
   'seo-content-marketing': {
     name: 'SEO 与内容营销',
-    shortName: 'SEO & 内容',
-    description: '搜索意图、Topic Cluster、Semantic SEO/GEO、内容编辑流程与效果评估。',
+    shortName: 'SEO 与内容',
+    description: '搜索意图、主题集群、语义 SEO/GEO、内容编辑流程与效果评估。',
   },
   'social-video-marketing': {
     name: '社交媒体与视频营销',
@@ -303,11 +303,11 @@ const BLOG_CATEGORIES_ZH: Record<string, { name: string; shortName: string; desc
   'quang-cao-b2b-tang-truong': {
     name: '付费广告与增长营销',
     shortName: '广告与增长',
-    description: '付费获客 (Paid Media)、B2B 线索生成、转化漏斗与促销机制。',
+    description: '付费获客、B2B 线索生成、转化漏斗与促销机制。',
   },
   'crm-trai-nghiem-khach-hang': {
     name: 'CRM 与客户体验',
-    shortName: 'CRM & 体验',
+    shortName: 'CRM 与体验',
     description: '生命周期邮件、客户旅程映射、个性化、忠诚度计划与留存。',
   },
   'do-luong-marketing': {
@@ -367,8 +367,8 @@ const ARTICLE_FORMATS_ZH: Record<string, { name: string; description: string }> 
 
 const TOOL_CATEGORIES_ZH: Record<string, { name: string; description: string }> = {
   'vietnam-martech': {
-    name: '越南本土 Martech',
-    description: 'Make-in-Vietnam 营销工具：社媒聆听、CDP、CRM、DMS、POS、OOH 与本地报告。',
+    name: '越南本土营销技术',
+    description: '越南本土营销工具：社媒聆听、CDP、CRM、DMS、POS、户外广告与本地报告。',
   },
   'seo-keyword-research': {
     name: 'SEO 与关键词研究',
@@ -440,11 +440,11 @@ const TOOL_CATEGORIES_ZH: Record<string, { name: string; description: string }> 
   },
   'ai-slides-productivity': {
     name: 'AI 演示文稿、图表与效率工具',
-    description: '60 秒生成 Pitch Deck、文本转流程图/思维导图与智能日程工具。',
+    description: '60 秒生成路演演示文稿、文本转流程图/思维导图与智能日程工具。',
   },
   'ai-coding-agents': {
-    name: 'Vibe Coding、GEO 与 AI Agents',
-    description: '无代码 AI 建站/应用工具、自主工作流 Agent 与 GEO 追踪工具。',
+    name: 'AI 编程、GEO 与智能体',
+    description: '无代码 AI 建站/应用工具、自主工作流智能体与 GEO 追踪工具。',
   },
 };
 
@@ -702,9 +702,6 @@ export function localizeTool(tool: MarketingTool, lang?: SupportedLanguage): Mar
   const levelLoc = localizeLevelLabel(tool.level, active);
 
   if (active === 'zh') {
-    const enCatName = TOOL_CATEGORIES_EN[tool.categorySlug]?.name || tool.category;
-    const pricingEn = localizePricingLabel(tool.pricing, 'en');
-    const levelEn = localizeLevelLabel(tool.level, 'en');
     return {
       ...tool,
       tagline,
@@ -713,8 +710,8 @@ export function localizeTool(tool: MarketingTool, lang?: SupportedLanguage): Mar
       pricingDetail,
       studentTip,
       limitations,
-      whatIsIt: `${tool.name} is ${tagline.charAt(0).toLowerCase() + tagline.slice(1)}${tagline.endsWith('.') ? '' : '.'} ${excerpt} Categorized under ${enCatName}, it operates on a ${pricingEn} model (${pricingDetail}) with an ${levelEn.toLowerCase()} learning curve.`,
-      bestFor: `适用于开展 ${catName}（${enCatName}）学习与实战项目的市场营销学生、研究者与从业者。`,
+      whatIsIt: `${tool.name} 是一款归类于“${catName}”的工具，采用${pricingLoc}模式（${pricingDetail}），学习难度为“${levelLoc}”。核心定位：${tagline}。${excerpt}`,
+      bestFor: `适用于开展“${catName}”学习与实战项目的市场营销学生、研究者与从业者。`,
       vietnameseSupport: tool.categorySlug.startsWith('vietnam-')
         ? '越南本土平台，提供越南语界面及本地市场数据支持。'
         : '国际英文界面，支持中文 / 越南语 / 英文提示词与内容输入。',

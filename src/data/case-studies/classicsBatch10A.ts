@@ -132,7 +132,7 @@ export const classicsBatch10ACases: MarketingCaseStudy[] = [
       'Sports & National Pride Sponsorship',
     ],
     headlineMetric: 'Thắng lớn tại MMA Smarties Awards 2023 (2 Giải Vàng) & 2024 nhờ kết hợp di sản Việt với trải nghiệm số',
-    headlineMetricEn: 'Won 2 Golds at MMA Smarties 2023 ("63 là 1") and 2024 Silver awards by modernizing a century-old heritage with AR & omnichannel activations',
+    headlineMetricEn: 'Won 2 Golds at MMA Smarties 2023 ("63 as 1") and 2024 Silver awards by modernizing a century-old heritage with AR & omnichannel activations',
     keyMetrics: [
       { label: 'Tái định vị Rồng', value: 'Từ 2019', note: 'Đặt biểu tượng Rồng làm trung tâm nhận diện khát vọng Việt Nam hiện đại' },
       { label: 'MMA Smarties 2023', value: '2 Giải Vàng', note: 'Chiến dịch Tết "63 là 1" (Cross Digital Media & Omnichannel)' },
@@ -141,7 +141,7 @@ export const classicsBatch10ACases: MarketingCaseStudy[] = [
     executiveSummary:
       'Sở hữu di sản hàng trăm năm nhưng từng bị xem là "bia của thế hệ chú bác", Bia Sài Gòn (SABECO) thực hiện cuộc lột xác từ năm 2019 với hình tượng Rồng trung tâm và tinh thần "Lên như Rồng". Thương hiệu liên tục trẻ hóa qua các chiến dịch Tết gắn kết 63 tỉnh thành ("63 là 1"), tài trợ thể thao quốc gia và ứng dụng công nghệ AR/Omnichannel — mang về loạt giải Vàng, Bạc danh giá tại MMA Smarties Awards 2023–2024.',
     executiveSummaryEn:
-      'Transforming from an older-generation staple into a modern national icon, Bia Saigon (SABECO) centered its identity around the Dragon ("Lên như Rồng"), localized 63-province pride ("63 là 1"), and AR/omnichannel activations.',
+      'Transforming from an older-generation staple into a modern national icon, Bia Saigon (SABECO) centered its identity around the Dragon ("Rise Like a Dragon"), localized 63-province pride ("63 as 1"), and AR/omnichannel activations.',
     contextHtml: `
       <p>Thị trường bia Việt Nam chứng kiến sự cạnh tranh khốc liệt từ các thương hiệu ngoại cao cấp (Heineken, Tiger, Budweiser) vốn rất giỏi chinh phục giới trẻ đô thị bằng âm nhạc EDM và lễ hội hiện đại.</p>
       <p>Trong khi đó, Bia Sài Gòn có độ phủ và bề dày lịch sử hàng đầu Việt Nam nhưng cần một diện mạo mới mẻ để chạm tới thế hệ Gen Z và Millennials mà không đánh mất chất "tình nghĩa, phóng khoáng" của thương hiệu quốc dân.</p>

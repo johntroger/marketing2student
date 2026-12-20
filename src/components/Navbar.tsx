@@ -645,7 +645,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               title={tx({
                 vi: `Ví VNE Points (${pointsState.tierTitle}) • Đổi Prompt Pack & Chứng chỉ NFT`,
                 en: `VNE Points Wallet (${pointsState.tierTitle}) • Unlock Prompt Packs & Testnet NFTs`,
-                zh: `VNE Points 钱包（${pointsState.tierTitle}）• 兑换 Prompt Pack 与测试网 NFT 证书`,
+                zh: `VNE 积分钱包（${pointsState.tierTitle}）• 兑换提示词包与测试网 NFT 证书`,
               })}
             >
               <Coins className="w-3.5 h-3.5 text-amber-300" />
@@ -835,7 +835,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                         {tx({
                           vi: '6 chuyên đề • Mở khóa 0đ bằng VNE Points',
                           en: '6 Pillars • Free unlock via VNE Points',
-                          zh: '6 大专栏 • 使用 VNE Points 免费解锁',
+                          zh: '6 大专栏 • 使用 VNE 积分免费解锁',
                         })}
                       </div>
                     </div>
@@ -1187,7 +1187,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                           {tx({
                             vi: 'Thực hành nhập vai CMO bằng VNE Points & Xuất Phụ lục Đồ án',
                             en: 'CMO Simternship powered by VNE Points',
-                            zh: '使用 VNE Points 进行 CMO 角色模拟与报告导出',
+                            zh: '使用 VNE 积分进行 CMO 角色模拟与报告导出',
                           })}
                         </div>
                       </div>
@@ -1303,7 +1303,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               className={`flex items-center gap-1.5 py-1.5 font-extrabold ${isAiToolsActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
             >
               <Bot className="w-4 h-4 text-brand-600" />
-              <span>{tx({ vi: 'Sàn AI Tools', en: 'AI Tools Hub', zh: 'AI Tools 工具库' })}</span>
+              <span>{tx({ vi: 'Sàn AI Tools', en: 'AI Tools Hub', zh: 'AI 工具库' })}</span>
             </Link>
             <Link
               to="/san-agency"
@@ -1355,7 +1355,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               className={`flex items-center gap-1.5 py-1.5 font-extrabold ${isCaseStudyActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
             >
               <Briefcase className="w-4 h-4 text-rose-600" />
-              <span>{tx({ vi: 'Case Study Kinh điển', en: 'Case Studies', zh: '经典案例库 (Case Study)' })}</span>
+              <span>{tx({ vi: 'Case Study Kinh điển', en: 'Case Studies', zh: '经典案例库' })}</span>
             </Link>
             <Link
               to="/blog"
@@ -1382,7 +1382,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
           </Link>
           <Link to="/ai-lab" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-1.5 py-1.5 font-bold text-ink-900">
             <Sparkles className="w-4 h-4 text-brand-600" />
-            <span>{tx({ vi: 'AI Lab (Hỏi đáp & Chấm đồ án)', en: 'AI Lab (Copilot & Project Review)', zh: 'AI Lab（助手与项目评审）' })}</span>
+            <span>{tx({ vi: 'AI Lab (Hỏi đáp & Chấm đồ án)', en: 'AI Lab (Copilot & Project Review)', zh: 'AI 实验室（助手与项目评审）' })}</span>
           </Link>
           <Link to="/mo-phong-marketing" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-1.5 py-1.5 font-bold text-ink-900">
             <FlaskConical className="w-4 h-4 text-brand-600" />
@@ -1402,7 +1402,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
           </div>
           <Link to="/web3" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-1.5 py-1.5 font-bold text-amber-700">
             <Coins className="w-4 h-4 text-amber-500" />
-            <span>{tx({ vi: `Ví VNE Points & NFT (${pointsState.totalPoints} VNE)`, en: `VNE Points & NFT (${pointsState.totalPoints} VNE)`, zh: `VNE Points 与 NFT 钱包（${pointsState.totalPoints} VNE）` })}</span>
+            <span>{tx({ vi: `Ví VNE Points & NFT (${pointsState.totalPoints} VNE)`, en: `VNE Points & NFT (${pointsState.totalPoints} VNE)`, zh: `VNE 积分与 NFT 钱包（${pointsState.totalPoints} VNE）` })}</span>
           </Link>
           <Link to="/gioi-thieu" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-ink-700">
             {t('nav.aboutFull')}

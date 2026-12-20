@@ -89,7 +89,7 @@ export const HomeHero: React.FC<{ stats: HomeStats }> = ({ stats }) => {
                 {tx({
                   vi: `Chọn công cụ trong ${stats.tools}+ Martech và ${stats.aiTools}+ AI tools (đã kiểm tra bản miễn phí, ưu đãi sinh viên), ra quyết định trong ${stats.labs} lab mô phỏng, đọc ${stats.articles} bài viết và ${stats.caseStudies} case study biên tập theo chuẩn EEAT.`,
                   en: `Pick the right stack from ${stats.tools}+ Martech and ${stats.aiTools}+ AI tools (free tiers and student perks checked), make decisions in ${stats.labs} marketing simulation labs, and read ${stats.articles} articles and ${stats.caseStudies} case studies edited to EEAT standards.`,
-                  zh: `从 ${stats.tools}+ Martech 与 ${stats.aiTools}+ AI Tools 中挑选合适工具（已核查免费版与学生优惠），在 ${stats.labs} 个模拟实验室中练习 CMO 决策，并研读 ${stats.articles} 篇文章与 ${stats.caseStudies} 个 EEAT 标准案例。`,
+                  zh: `从 ${stats.tools}+ MarTech 与 ${stats.aiTools}+ AI 工具中挑选合适工具（已核查免费版与学生优惠），在 ${stats.labs} 个模拟实验室中练习 CMO 决策，并研读 ${stats.articles} 篇文章与 ${stats.caseStudies} 个 EEAT 标准案例。`,
                 })}
               </p>
 
@@ -140,7 +140,7 @@ export const HomeHero: React.FC<{ stats: HomeStats }> = ({ stats }) => {
                   className="px-4 py-2.5 rounded-lg bg-white/10 border border-white/25 text-white text-xs font-bold uppercase tracking-wider hover:bg-white/20 transition-colors flex items-center gap-1.5"
                 >
                   <Bot className="w-4 h-4 text-brand-100" />
-                  <span>{tx({ vi: 'Sàn AI Tools', en: 'AI Tools Hub', zh: 'AI Tools 库' })}</span>
+                  <span>{tx({ vi: 'Sàn AI Tools', en: 'AI Tools Hub', zh: 'AI 工具库' })}</span>
                 </Link>
               </div>
             </div>
@@ -199,14 +199,14 @@ export const HomeHero: React.FC<{ stats: HomeStats }> = ({ stats }) => {
                   {tx({
                     vi: 'Kiểm tra năng lực Digital Marketing',
                     en: 'Digital Marketing competency check',
-                    zh: 'Digital Marketing 能力测评',
+                    zh: '数字营销能力测评',
                   })}
                 </h2>
                 <p className="text-xs text-ink-600 mt-0.5">
                   {tx({
                     vi: 'Bài trắc nghiệm miễn phí về Digital Marketing, E-Marcomme và chuyên khảo trên VNEconomics.com.',
                     en: 'Free quizzes on Digital Marketing and E-Marcomme, plus research monographs on VNEconomics.com.',
-                    zh: '提供 Digital Marketing 与 E-Marcomme 免费测验，以及 VNEconomics.com 专题研究。',
+                    zh: '提供数字营销与电商营销免费测验，以及 VNEconomics.com 专题研究。',
                   })}
                 </p>
               </div>

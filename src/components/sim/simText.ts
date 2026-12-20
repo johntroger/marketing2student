@@ -645,8 +645,8 @@ export const ecomShockLesson = (id: string, fb: string): string => (ECOM_SHOCK_T
 // ---------------------------------------------------------------------------
 export const CRM_SEGMENT_TEXT: Record<string, { title: LocalizedText; short: LocalizedText; rfm: LocalizedText; desc: LocalizedText }> = {
   champions: {
-    title: { vi: 'Champions', en: 'Champions', zh: '核心冠军客 (Champions)' },
-    short: { vi: 'Champions', en: 'Champions', zh: 'Champions' },
+    title: { vi: 'Champions', en: 'Champions', zh: '核心高价值客' },
+    short: { vi: 'Champions', en: 'Champions', zh: '核心客' },
     rfm: { vi: 'R cao • F cao • M cao', en: 'High R • High F • High M', zh: '高 R • 高 F • 高 M' },
     desc: {
       vi: 'Mua gần đây, mua thường xuyên, chi nhiều. Phần lớn sẽ mua tiếp dù không được nhắc.',
@@ -655,8 +655,8 @@ export const CRM_SEGMENT_TEXT: Record<string, { title: LocalizedText; short: Loc
     },
   },
   loyal: {
-    title: { vi: 'Loyal / tiềm năng trung thành', en: 'Loyal / Repeat', zh: '忠诚客户 (Loyal)' },
-    short: { vi: 'Loyal', en: 'Loyal', zh: 'Loyal' },
+    title: { vi: 'Loyal / tiềm năng trung thành', en: 'Loyal / Repeat', zh: '忠诚客户' },
+    short: { vi: 'Loyal', en: 'Loyal', zh: '忠诚客' },
     rfm: { vi: 'R cao • F trung bình', en: 'High R • Mid F', zh: '高 R • 中 F' },
     desc: {
       vi: 'Đã mua vài lần, còn gắn bó. Nhắc đúng lúc giúp tăng tần suất và đẩy lên Champions.',
@@ -675,8 +675,8 @@ export const CRM_SEGMENT_TEXT: Record<string, { title: LocalizedText; short: Loc
     },
   },
   atrisk: {
-    title: { vi: 'At Risk (sắp rời bỏ)', en: 'At Risk (churning)', zh: '流失预警 (At Risk)' },
-    short: { vi: 'At Risk', en: 'At Risk', zh: 'At Risk' },
+    title: { vi: 'At Risk (sắp rời bỏ)', en: 'At Risk (churning)', zh: '流失预警客' },
+    short: { vi: 'At Risk', en: 'At Risk', zh: '流失预警' },
     rfm: { vi: 'R thấp • F từng cao', en: 'Low R • Formerly High F', zh: '低 R • 曾高 F' },
     desc: {
       vi: 'Từng mua đều nhưng đã lâu không quay lại. Nhóm "persuadables" điển hình: một ưu đãi đúng lúc kéo được họ về.',
@@ -685,7 +685,7 @@ export const CRM_SEGMENT_TEXT: Record<string, { title: LocalizedText; short: Loc
     },
   },
   hibernating: {
-    title: { vi: 'Ngủ đông (Hibernating)', en: 'Hibernating', zh: '沉睡客户 (Hibernating)' },
+    title: { vi: 'Ngủ đông (Hibernating)', en: 'Hibernating', zh: '沉睡客户' },
     short: { vi: 'Hibernating', en: 'Hibernating', zh: '沉睡' },
     rfm: { vi: 'R rất thấp • F thấp', en: 'Very Low R • Low F', zh: '极低 R • 低 F' },
     desc: {

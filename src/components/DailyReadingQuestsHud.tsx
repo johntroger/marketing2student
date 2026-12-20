@@ -43,7 +43,7 @@ export const DailyReadingQuestsHud: React.FC<DailyReadingQuestsHudProps> = ({
               {tx({
                 vi: 'Duy trì 3 thói quen đọc sâu mỗi ngày để tăng Reading EXP và nhận thưởng +25 VNE Points vào ví học tập.',
                 en: 'Complete 3 daily deep-reading habits to boost Reading EXP and claim +25 VNE Points.',
-                zh: '坚持每日 3 项深度阅读习惯，提升 Reading EXP 并领取 +25 VNE Points 奖励。',
+                zh: '坚持每日 3 项深度阅读习惯，提升阅读经验值并领取 +25 VNE 积分奖励。',
               })}
             </p>
           </div>
@@ -56,7 +56,7 @@ export const DailyReadingQuestsHud: React.FC<DailyReadingQuestsHudProps> = ({
             className="self-start sm:self-center py-2 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-emerald-600 hover:from-amber-600 hover:to-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-xs cursor-pointer"
           >
             <Coins className="w-4 h-4 text-amber-100" />
-            <span>{tx({ vi: 'Nhận thưởng +25 VNE Points', en: 'Claim +25 VNE Points', zh: '领取 +25 VNE Points' })}</span>
+            <span>{tx({ vi: 'Nhận thưởng +25 VNE Points', en: 'Claim +25 VNE Points', zh: '领取 +25 VNE 积分' })}</span>
           </button>
         )}
         {quests.bonusClaimed && (

@@ -156,14 +156,14 @@ export const CASE_STUDY_OVERRIDES: Record<string, Partial<Record<'en' | 'zh', Ca
         'Biti’s Hunter 2017 年春节战役成功破解了 35 年老字号“耐穿但过时”的品牌老化难题。通过引爆 #出发派 与 #归家派 的文化争论，并结合音乐营销，品牌在短短 7 天内达成 300% 销售目标。',
       industry: '时尚与鞋履',
       countryOrRegion: '越南',
-      frameworksUsed: ['品牌年轻化 (Brand Rejuvenation)', '文化冲突与洞察 (Cultural Tension)', 'IMC 三阶段架构', 'KOL 议题辩论'],
+      frameworksUsed: ['品牌年轻化', '文化冲突与洞察', 'IMC 三阶段架构', 'KOL 议题辩论'],
       keyMetrics: [
         { label: '首周销量', value: '300% KPI', note: '仅用 7 天即超额完成销售目标' },
         { label: 'MV 播放量 (YouTube)', value: '2,100 万+', note: '上线首月自然流量爆发' },
         { label: '国际奖项', value: 'PR Asia & MMA', note: '斩获 2017 PR Asia 金奖及 MMA Smarties 大奖' },
       ],
       contextHtml: `
-        <p>2016 年前，平仙鞋业 (Biti’s) 拥有极高的国民知名度，却面临严重的<strong>品牌老化 (Brand Aging)</strong>危机。在城市千禧一代与 Z 世代眼中，Biti’s 仅代表耐穿却缺乏时尚感的学生凉鞋与拖鞋，难以抗衡 Nike、Adidas 等国际品牌。</p>
+        <p>2016 年前，平仙鞋业 (Biti’s) 拥有极高的国民知名度，却面临严重的<strong>品牌老化</strong>危机。在城市千禧一代与 Z 世代眼中，Biti’s 仅代表耐穿却缺乏时尚感的学生凉鞋与拖鞋，难以抗衡 Nike、Adidas 等国际品牌。</p>
         <p>推出轻量化运动鞋 <strong>Biti’s Hunter</strong> 时，最大挑战并非产品功能，而是认知壁垒：如何在各大巨头重金砸向“团圆温情”的春节档，让年轻人自豪地穿上本土运动鞋？</p>
       `,
       insightAnatomy: {
@@ -183,13 +183,13 @@ export const CASE_STUDY_OVERRIDES: Record<string, Partial<Record<'en' | 'zh', Ca
           {
             id: 'B',
             label: '在社媒引爆 #出发派 vs #归家派 辩论，再发布《出发只为归来》MV 化解矛盾',
-            rationale: '完全正确！将年轻人置于真实文化冲突中心，先行斩获海量自然赢得媒体 (Earned Media)，随后借由顶流歌手 MV 与自然植入引爆情感收口。',
+            rationale: '完全正确！将年轻人置于真实文化冲突中心，先行斩获海量自然赢得媒体，随后借由顶流歌手 MV 与自然植入引爆情感收口。',
             isActualChoice: true,
           },
           {
             id: 'C',
             label: '年底直接 6 折大促，与进口球鞋展开正面价格战',
-            rationale: '新品期深折会彻底摧毁品牌资产 (Brand Equity) 升级努力，令产品继续被锁死在廉价心智区间。',
+            rationale: '新品期深折会彻底摧毁品牌资产升级努力，令产品继续被锁死在廉价心智区间。',
             isActualChoice: false,
           },
         ],
@@ -198,9 +198,9 @@ export const CASE_STUDY_OVERRIDES: Record<string, Partial<Record<'en' | 'zh', Ca
         <h3>三阶段 IMC 整合营销架构</h3>
         <p>品牌携手 Dentsu Redder，沿着整合营销漏斗严密推进：</p>
         <ul>
-          <li><strong>第一阶段 — Trigger（引爆辩论）：</strong>多位青年意见领袖在 Facebook 分成两派展开讨论：<em>#出发派</em>（支持探索体验）与 <em>#归家派</em>（坚守家庭团圆）。品牌刻意隐身幕后，让社区自由发酵。</li>
-          <li><strong>第二阶段 — Booming（情感爆发）：</strong>在跨年夜发布 MV<em>《出发只为归来》</em>，给出温暖的和解答案——<em>“走得越远，越懂得归来”</em>。同时，鞋款自然植入另一位现象级歌手的爆款 MV，形成双核共振。</li>
-          <li><strong>第三阶段 — Sustain & Conversion（销售转化）：</strong>迅速打通 Tiki、Lazada 等电商及线下门店库存，将品牌好感直接转化为订单成交。</li>
+          <li><strong>第一阶段 — 引爆辩论：</strong>多位青年意见领袖在 Facebook 分成两派展开讨论：<em>#出发派</em>（支持探索体验）与 <em>#归家派</em>（坚守家庭团圆）。品牌刻意隐身幕后，让社区自由发酵。</li>
+          <li><strong>第二阶段 — 情感爆发：</strong>在跨年夜发布 MV<em>《出发只为归来》</em>，给出温暖的和解答案——<em>“走得越远，越懂得归来”</em>。同时，鞋款自然植入另一位现象级歌手的爆款 MV，形成双核共振。</li>
+          <li><strong>第三阶段 — 持续转化：</strong>迅速打通 Tiki、Lazada 等电商及线下门店库存，将品牌好感直接转化为订单成交。</li>
         </ul>
       `,
       resultsAndImpactHtml: `
@@ -211,7 +211,7 @@ export const CASE_STUDY_OVERRIDES: Record<string, Partial<Record<'en' | 'zh', Ca
         </ul>
       `,
       criticalReviewHtml: `
-        <p><strong>局限反思：</strong>销量爆发导致热门尺码大面积缺货及高峰期物流延迟——这是 <em>Promotion（传播）</em> 与 <em>Place/Supply Chain（供应链）</em> 脱节的经典教训。</p>
+        <p><strong>局限反思：</strong>销量爆发导致热门尺码大面积缺货及高峰期物流延迟——这是<em>传播推广</em>与<em>渠道供应链</em>脱节的经典教训。</p>
         <p><strong>若在 2026 年重做：</strong>除长视频 MV 外，必须联动短视频矩阵（TikTok/Reels）发起 UGC 挑战，并接入 TikTok Shop，缩短从情绪种草到即时下单的转化路径。</p>
       `,
       studentToolkit: {

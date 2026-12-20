@@ -5,7 +5,7 @@ export const vietnamAsiaSuccessCases: MarketingCaseStudy[] = [
     id: 1,
     slug: 'bitis-hunter-di-de-tro-ve-tre-hoa-thuong-hieu',
     title: 'Biti’s Hunter — "Đi Để Trở Về": Cú lội ngược dòng trẻ hóa thương hiệu quốc dân 35 năm tuổi',
-    titleEn: 'Biti’s Hunter — "Đi Để Trở Về": Rejuvenating a 35-Year-Old Heritage Footwear Brand',
+    titleEn: 'Biti’s Hunter — "Go to Return": Rejuvenating a 35-Year-Old Heritage Footwear Brand',
     brand: "Biti's Hunter",
     countryOrRegion: 'Việt Nam',
     industry: 'Thời trang & Giày dép',

@@ -147,7 +147,7 @@ function QuickSearchDialog({
             placeholder={tx({
               vi: 'Tìm kiếm Công cụ AI, MarTech, Case Study, Sách & Bài viết...',
               en: 'Search AI Tools, MarTech, Case Studies, Books & Articles...',
-              zh: '搜索 AI Tools、MarTech、案例库、图书与文章...',
+              zh: '搜索 AI 工具、MarTech、案例库、图书与文章...',
             })}
             className="w-full py-4 text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none"
             autoFocus

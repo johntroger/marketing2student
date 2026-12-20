@@ -190,7 +190,7 @@ export const Footer: React.FC = () => {
                     {tx({
                       vi: `Sàn AI Tools (${aiTools.length}+)`,
                       en: `AI Tools Hub (${aiTools.length}+)`,
-                      zh: `AI Tools 工具库（${aiTools.length}+）`,
+                      zh: `AI 工具库（${aiTools.length}+）`,
                     })}
                   </span>
                 </Link>

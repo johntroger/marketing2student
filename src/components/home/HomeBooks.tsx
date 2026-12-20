@@ -41,7 +41,7 @@ export const HomeBooks: React.FC = () => {
             {tx({
               vi: 'Mở khóa hồ sơ sách bằng VNE Points, lưu Tủ sách Cá nhân ghi chú đọc sâu và đúc Chứng nhận NFT Độc bản 1-of-1 trên Testnet.',
               en: 'Unlock book dossiers with VNE Points, log reading notes on your Personal Shelf, and mint 1-of-1 Testnet NFT Editions.',
-              zh: '使用 VNE Points 解锁书籍档案、在个人书架记录阅读笔记并铸造测试网独版 1/1 NFT 证书。',
+              zh: '使用 VNE 积分解锁书籍档案、在个人书架记录阅读笔记并铸造测试网独版 1/1 NFT 证书。',
             })}
           </p>
         </div>

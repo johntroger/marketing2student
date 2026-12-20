@@ -41,7 +41,7 @@ export const ArticleAiCompanion: React.FC<ArticleAiCompanionProps> = ({
           : tx({
               vi: 'Vui lòng cài đặt AI API Key miễn phí tại trang AI Lab.',
               en: 'Please configure your free personal AI API Key in AI Lab first.',
-              zh: '请先前往 AI Lab 配置您的免费个人 AI API Key。',
+              zh: '请先前往 AI 实验室配置您的免费个人 AI API 密钥。',
             }),
       );
     } finally {
@@ -125,7 +125,7 @@ export const ArticleAiCompanion: React.FC<ArticleAiCompanionProps> = ({
             {tx({
               vi: 'Mở AI Lab để dán Gemini Key miễn phí →',
               en: 'Open AI Lab to configure a free Gemini API Key →',
-              zh: '前往 AI Lab 配置免费 Gemini API Key →',
+              zh: '前往 AI 实验室配置免费 Gemini API 密钥 →',
             })}
           </Link>
         </div>

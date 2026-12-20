@@ -110,7 +110,7 @@ export const ArticleQuizBox: React.FC<ArticleQuizBoxProps> = ({ articleSlug, art
               ? tx({
                   vi: res.message,
                   en: '+10 VNE Points credited to your learning balance!',
-                  zh: '+10 VNE Points 已发放到您的学习账户！',
+                  zh: '+10 VNE 积分已发放到您的学习账户！',
                 })
               : tx({
                   vi: res.message,
@@ -131,7 +131,7 @@ export const ArticleQuizBox: React.FC<ArticleQuizBoxProps> = ({ articleSlug, art
         <div className="space-y-1">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 text-[11px] font-bold border border-brand-200">
             <Coins className="w-3.5 h-3.5 text-amber-500" />
-            <span>{tx({ vi: 'Đọc hiểu nhận +10 VNE Points', en: 'Reading Reward • +10 VNE Points', zh: '阅读奖励 • +10 VNE Points' })}</span>
+            <span>{tx({ vi: 'Đọc hiểu nhận +10 VNE Points', en: 'Reading Reward • +10 VNE Points', zh: '阅读奖励 • +10 VNE 积分' })}</span>
           </span>
           <h3 className="text-sm sm:text-base font-extrabold text-ink-900">
             {tx({ vi: 'Xác nhận hoàn thành bài học này', en: 'Confirm completion of this lesson', zh: '确认完成本课学习' })}
@@ -140,7 +140,7 @@ export const ArticleQuizBox: React.FC<ArticleQuizBoxProps> = ({ articleSlug, art
             {tx({
               vi: 'Tích lũy VNE Points để mở khóa Prompt Pack, Template Media Plan và đúc Chứng chỉ NFT Testnet.',
               en: 'Earn VNE Points to unlock Prompt Packs, Media Plan Templates, and mint Testnet NFT Certificates.',
-              zh: '累计 VNE Points 以解锁 Prompt Pack、Media Plan 模板并铸造测试网 NFT 证书。',
+              zh: '累计 VNE 积分以解锁提示词包、媒介计划模板并铸造测试网 NFT 证书。',
             })}
           </p>
         </div>
@@ -148,7 +148,7 @@ export const ArticleQuizBox: React.FC<ArticleQuizBoxProps> = ({ articleSlug, art
           {claimed ? (
             <div className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
               <CheckCircle2 className="w-4 h-4" />
-              <span>{tx({ vi: 'Đã nhận +10 VNE Points', en: 'Claimed +10 VNE Points', zh: '已领取 +10 VNE Points' })}</span>
+              <span>{tx({ vi: 'Đã nhận +10 VNE Points', en: 'Claimed +10 VNE Points', zh: '已领取 +10 VNE 积分' })}</span>
             </div>
           ) : (
             <button
@@ -162,7 +162,7 @@ export const ArticleQuizBox: React.FC<ArticleQuizBoxProps> = ({ articleSlug, art
                       ? tx({
                           vi: res.message,
                           en: '+10 VNE Points credited to your wallet!',
-                          zh: '+10 VNE Points 已发放到您的钱包！',
+                          zh: '+10 VNE 积分已发放到您的钱包！',
                         })
                       : tx({
                           vi: res.message,
@@ -192,7 +192,7 @@ export const ArticleQuizBox: React.FC<ArticleQuizBoxProps> = ({ articleSlug, art
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-600 text-white text-[11px] font-bold uppercase tracking-wider">
           <HelpCircle className="w-3.5 h-3.5" />
-          <span>{tx({ vi: 'Kiểm tra tóm tắt bài viết (+10 VNE Points)', en: 'Reading Comprehension Quiz (+10 VNE Points)', zh: '阅读理解测验（+10 VNE Points）' })}</span>
+          <span>{tx({ vi: 'Kiểm tra tóm tắt bài viết (+10 VNE Points)', en: 'Reading Comprehension Quiz (+10 VNE Points)', zh: '阅读理解测验（+10 VNE 积分）' })}</span>
         </span>
         {claimed ? (
           <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600">
@@ -259,7 +259,7 @@ export const ArticleQuizBox: React.FC<ArticleQuizBoxProps> = ({ articleSlug, art
                 tx({
                   vi: 'Chính xác! Đã xác nhận đọc hiểu (+10 VNE Points).',
                   en: 'Correct! Comprehension verified (+10 VNE Points).',
-                  zh: '回答正确！已完成阅读理解验证（+10 VNE Points）。',
+                  zh: '回答正确！已完成阅读理解验证（+10 VNE 积分）。',
                 })}
             </span>
           </div>

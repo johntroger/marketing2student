@@ -49,11 +49,11 @@ export const HomePillars: React.FC<{ stats: HomeStats; agencies: number }> = ({ 
       to: '/ai-tools',
       icon: <Bot className="w-5 h-5 text-indigo-700" />,
       iconBg: 'bg-indigo-50 border-indigo-200',
-      title: tx({ vi: 'Sàn AI Tools', en: 'AI Tools Hub', zh: 'AI Tools 工具库' }),
+      title: tx({ vi: 'Sàn AI Tools', en: 'AI Tools Hub', zh: 'AI 工具库' }),
       desc: tx({
         vi: 'Chatbot, AI nghiên cứu, tạo ảnh, video và AI agent chọn lọc cho việc học Marketing.',
         en: 'Chatbots, research AI, image, video and agent tools picked for marketing coursework.',
-        zh: '精选聊天助手、学术研究、图像、视频与 AI Agent 工具。',
+        zh: '精选聊天助手、学术研究、图像、视频与 AI 智能体工具。',
       }),
       badge: `${stats.aiTools}+`,
     },
@@ -85,7 +85,7 @@ export const HomePillars: React.FC<{ stats: HomeStats; agencies: number }> = ({ 
       to: '/case-study',
       icon: <Briefcase className="w-5 h-5 text-rose-700" />,
       iconBg: 'bg-rose-50 border-rose-200',
-      title: tx({ vi: 'Case Study', en: 'Case Study', zh: '经典案例库 (Case Study)' }),
+      title: tx({ vi: 'Case Study', en: 'Case Study', zh: '经典案例库' }),
       desc: tx({
         vi: 'Chiến dịch Việt Nam, châu Á và thế giới: insight, tình huống CMO, kết quả và câu hỏi thảo luận.',
         en: 'Vietnamese, Asian and global campaigns: insight, CMO dilemma, results and discussion questions.',
@@ -113,7 +113,7 @@ export const HomePillars: React.FC<{ stats: HomeStats; agencies: number }> = ({ 
       desc: tx({
         vi: 'Dùng Gemini key miễn phí: hỏi đáp kho tri thức có nguồn, chấm kế hoạch theo rubric, thư viện prompt.',
         en: 'Bring your free Gemini key: library Q&A with sources, rubric feedback on plans and a prompt library.',
-        zh: '接入免费 Gemini Key：带引用的知识库问答、按 Rubric 评审方案与 Prompt 库。',
+        zh: '接入免费 Gemini 密钥：带引用的知识库问答、按评分标准评审方案与提示词库。',
       }),
     },
     {

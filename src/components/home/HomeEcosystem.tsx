@@ -27,7 +27,7 @@ export const HomeEcosystem: React.FC = () => {
       description: tx({
         vi: 'Thư viện công cụ số, AI tools, phần mềm mã nguồn mở tuyển chọn và giải pháp thực chiến.',
         en: 'Curated marketplace of digital workflows, AI agent skills, open-source software, and applied templates.',
-        zh: '精选数字工作流、AI Agent 技能、开源软件与实战模板平台。',
+        zh: '精选数字工作流、AI 智能体技能、开源软件与实战模板平台。',
       }),
       icon: <Store className="w-4 h-4 text-indigo-600" />,
       badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',

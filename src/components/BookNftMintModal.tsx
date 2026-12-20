@@ -169,7 +169,7 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
                 {tx({
                   vi: '0đ tiền thật • Thưởng ngay +15 VNE Points',
                   en: '$0 real cost • Earn +15 VNE Points immediately',
-                  zh: '零真实费用 • 立即奖励 +15 VNE Points',
+                  zh: '零真实费用 • 立即奖励 +15 VNE 积分',
                 })}
               </div>
             </div>

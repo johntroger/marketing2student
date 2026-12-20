@@ -41,7 +41,7 @@ export const HomeToolsShowcase: React.FC = () => {
       label: tx({
         vi: `Sàn AI Tools (${aiTools.length}+)`,
         en: `AI Tools Hub (${aiTools.length}+)`,
-        zh: `AI Tools 库（${aiTools.length}+）`,
+        zh: `AI 工具库（${aiTools.length}+）`,
       }),
       icon: <Bot className="w-4 h-4" />,
     },
@@ -118,7 +118,7 @@ export const HomeToolsShowcase: React.FC = () => {
           <span>
             {hub === 'martech'
               ? tx({ vi: 'Xem toàn bộ Sàn Công Cụ', en: 'Browse the whole Martech Hub', zh: '浏览全部 Martech 工具' })
-              : tx({ vi: 'Xem toàn bộ Sàn AI Tools', en: 'Browse the whole AI Tools Hub', zh: '浏览全部 AI Tools' })}
+              : tx({ vi: 'Xem toàn bộ Sàn AI Tools', en: 'Browse the whole AI Tools Hub', zh: '浏览全部 AI 工具' })}
           </span>
           <ChevronRight className="w-3.5 h-3.5" />
         </Link>

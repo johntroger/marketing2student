@@ -35,7 +35,7 @@ export const HomeMarketingNews: React.FC = () => {
             {tx({
               vi: 'Tổng hợp dữ liệu chuẩn hóa kèm biểu đồ tương tác về Paid Media, Social Commerce, Hành vi tiêu dùng và AI MarTech.',
               en: 'Standardized data synthesis with interactive SVG charts across Paid Media, Social Commerce, Consumer Trends, and AI MarTech.',
-              zh: '标准化数据汇总与交互式图表，覆盖 Paid Media、Social Commerce、消费趋势与 AI MarTech。',
+              zh: '标准化数据汇总与交互式图表，覆盖付费媒体、社交电商、消费趋势与 AI MarTech。',
             })}
           </p>
         </div>
