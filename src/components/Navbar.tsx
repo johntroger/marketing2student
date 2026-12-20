@@ -489,7 +489,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                               Case Study • {cs.brand}
                             </div>
                             <div className="text-xs font-semibold line-clamp-1">
-                              {isEn && cs.titleEn ? cs.titleEn : cs.title}
+                              {isLocalized && cs.titleEn ? cs.titleEn : cs.title}
                             </div>
                           </button>
                         </li>
@@ -542,7 +542,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                             className="w-full text-left px-3.5 py-2.5 hover:bg-brand-50/60 transition-colors cursor-pointer"
                           >
                             <div className="text-[10px] font-bold uppercase text-indigo-700">
-                              Agency • {isEn ? ag.categoryEn : ag.category}
+                              Agency • {isLocalized ? ag.categoryEn : ag.category}
                             </div>
                             <div className="text-xs font-semibold line-clamp-1">{ag.name}</div>
                           </button>
