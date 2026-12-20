@@ -39,7 +39,7 @@ import { useSEO } from '../utils/useSEO';
 import { useTranslation } from '../i18n';
 
 export const CaseStudyDetailPage: React.FC = () => {
-  const { isEn } = useTranslation();
+  const { isEn, tx } = useTranslation();
   const { slug } = useParams<{ slug: string }>();
 
   const item = useMemo(() => caseStudies.find((c) => c.slug === slug), [slug]);
@@ -131,17 +131,17 @@ export const CaseStudyDetailPage: React.FC = () => {
 
   const outcomeBadge = {
     iconic_success: {
-      label: isEn ? 'Iconic Success' : 'Thành công biểu tượng',
+      label: tx({ vi: 'Thành công biểu tượng', en: 'Iconic Success', zh: '标杆成功' }),
       cls: 'bg-emerald-50 text-emerald-700 border-emerald-200',
       Icon: Award,
     },
     turnaround: {
-      label: isEn ? 'Turnaround' : 'Lội ngược dòng',
+      label: tx({ vi: 'Lội ngược dòng', en: 'Turnaround', zh: '逆转翻盘' }),
       cls: 'bg-violet-50 text-violet-700 border-violet-200',
       Icon: RefreshCw,
     },
     classic_failure: {
-      label: isEn ? 'Failure / Restructuring' : 'Thất bại / Tái cấu trúc',
+      label: tx({ vi: 'Thất bại / Tái cấu trúc', en: 'Failure / Restructuring', zh: '失败 / 重组' }),
       cls: 'bg-amber-50 text-amber-800 border-amber-200',
       Icon: AlertTriangle,
     },
@@ -171,7 +171,7 @@ export const CaseStudyDetailPage: React.FC = () => {
           <div className="flex items-center gap-2 text-ink-500">
             <Link to="/case-study" className="inline-flex items-center gap-1 font-bold text-brand-600 hover:underline">
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>{isEn ? 'Case Study Library' : 'Thư viện Case Study'}</span>
+              <span>{tx({ vi: 'Thư viện Case Study', en: 'Case Study Library', zh: '案例库' })}</span>
             </Link>
             <span>/</span>
             {category && (
@@ -191,7 +191,11 @@ export const CaseStudyDetailPage: React.FC = () => {
           <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>
-              {isEn ? `Source Verified: ${item.verifiedAt}` : `Đã kiểm chứng nguồn: ${item.verifiedAt}`}
+              {tx({
+                vi: `Đã kiểm chứng nguồn: ${item.verifiedAt}`,
+                en: `Source Verified: ${item.verifiedAt}`,
+                zh: `来源已核实：${item.verifiedAt}`,
+              })}
             </span>
           </span>
         </div>
@@ -231,14 +235,18 @@ export const CaseStudyDetailPage: React.FC = () => {
               {/* AEO Executive Summary */}
               <div className="rounded-xl bg-brand-50/70 border border-brand-200/80 p-4 text-sm text-ink-800 leading-relaxed">
                 <div className="text-[11px] font-black uppercase tracking-wider text-brand-700 mb-1">
-                  {isEn ? 'Executive Summary' : 'Tóm tắt Cốt lõi (Executive Summary)'}
+                  {tx({ vi: 'Tóm tắt Cốt lõi (Executive Summary)', en: 'Executive Summary', zh: '核心摘要（Executive Summary）' })}
                 </div>
                 <p>{displaySummary}</p>
               </div>
 
               {isEn && (
                 <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs text-amber-900 font-medium">
-                  Note: Detailed case dissection, CMO dilemma options, and Vietnamese market citations below are presented in academic Vietnamese alongside original English Marketing frameworks.
+                  {tx({
+                    vi: '',
+                    en: 'Note: Detailed case dissection, CMO dilemma options, and Vietnamese market citations below are presented alongside original English Marketing frameworks. Use the AI Companion on the right for instant English summaries.',
+                    zh: '提示：本案例的深度拆解、CMO 决策选项及越南市场引用保留原文，界面与核心营销模型以中文 / 英文呈现。可使用右侧 AI 助手快速生成简体中文摘要。',
+                  })}
                 </div>
               )}
 
@@ -258,7 +266,7 @@ export const CaseStudyDetailPage: React.FC = () => {
               {/* Frameworks Tags */}
               <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100">
                 <span className="text-[11px] font-bold text-ink-500 mr-1">
-                  {isEn ? 'Frameworks:' : 'Mô hình áp dụng:'}
+                  {tx({ vi: 'Mô hình áp dụng:', en: 'Frameworks:', zh: '应用模型：' })}
                 </span>
                 {item.frameworksUsed.map((fw) => (
                   <span
@@ -275,7 +283,7 @@ export const CaseStudyDetailPage: React.FC = () => {
             <section id="sec-context" className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs space-y-3">
               <h2 className="text-lg sm:text-xl font-black text-ink-900 flex items-center gap-2">
                 <FileText className="w-5 h-5 text-brand-600" />
-                <span>1. Bối cảnh & Bài toán Kinh doanh</span>
+                <span>{tx({ vi: '1. Bối cảnh & Bài toán Kinh doanh', en: '1. Context & Business Problem', zh: '1. 背景与商业挑战' })}</span>
               </h2>
               <div
                 className="prose prose-sm sm:prose-base max-w-none text-ink-800 leading-relaxed"
@@ -287,13 +295,13 @@ export const CaseStudyDetailPage: React.FC = () => {
             <section id="sec-insight" className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs space-y-4">
               <h2 className="text-lg sm:text-xl font-black text-ink-900 flex items-center gap-2">
                 <Lightbulb className="w-5 h-5 text-amber-500" />
-                <span>2. Giải phẫu Consumer Insight (3 Lớp)</span>
+                <span>{tx({ vi: '2. Giải phẫu Consumer Insight (3 Lớp)', en: '2. 3-Layer Consumer Insight Anatomy', zh: '2. 三层消费者洞察拆解' })}</span>
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                 <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
                   <div className="flex items-center gap-1.5 text-xs font-black uppercase text-ink-700">
                     <Eye className="w-3.5 h-3.5 text-sky-600" />
-                    <span>Observation (Quan sát)</span>
+                    <span>{tx({ vi: 'Observation (Quan sát)', en: 'Observation', zh: '观察（Observation）' })}</span>
                   </div>
                   <p className="text-xs sm:text-sm text-ink-700 leading-relaxed">
                     {item.insightAnatomy.observation}
@@ -303,7 +311,7 @@ export const CaseStudyDetailPage: React.FC = () => {
                 <div className="rounded-xl bg-amber-50/60 border border-amber-200 p-4 space-y-1.5">
                   <div className="flex items-center gap-1.5 text-xs font-black uppercase text-amber-900">
                     <Scale className="w-3.5 h-3.5 text-amber-600" />
-                    <span>Tension (Mâu thuẫn)</span>
+                    <span>{tx({ vi: 'Tension (Mâu thuẫn)', en: 'Tension', zh: '冲突（Tension）' })}</span>
                   </div>
                   <p className="text-xs sm:text-sm text-ink-800 leading-relaxed">
                     {item.insightAnatomy.tension}
@@ -313,7 +321,7 @@ export const CaseStudyDetailPage: React.FC = () => {
                 <div className="rounded-xl bg-emerald-50/70 border border-emerald-200 p-4 space-y-1.5">
                   <div className="flex items-center gap-1.5 text-xs font-black uppercase text-emerald-900">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Consumer Truth (Insight)</span>
+                    <span>{tx({ vi: 'Consumer Truth (Insight)', en: 'Consumer Truth (Insight)', zh: '消费者真相（Insight）' })}</span>
                   </div>
                   <p
                     className="text-xs sm:text-sm text-ink-900 font-medium leading-relaxed"
@@ -337,7 +345,7 @@ export const CaseStudyDetailPage: React.FC = () => {
             <section id="sec-strategy" className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs space-y-3">
               <h2 className="text-lg sm:text-xl font-black text-ink-900 flex items-center gap-2">
                 <Layers className="w-5 h-5 text-brand-600" />
-                <span>3. Chiến lược & Triển khai Thực thi</span>
+                <span>{tx({ vi: '3. Chiến lược & Triển khai Thực thi', en: '3. Strategy & Execution', zh: '3. 战略制定与执行落地' })}</span>
               </h2>
               <div
                 className="prose prose-sm sm:prose-base max-w-none text-ink-800 leading-relaxed"
@@ -349,7 +357,7 @@ export const CaseStudyDetailPage: React.FC = () => {
             <section id="sec-results" className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs space-y-3">
               <h2 className="text-lg sm:text-xl font-black text-ink-900 flex items-center gap-2">
                 <TrendingUp className="w-5 h-5 text-emerald-600" />
-                <span>4. Kết quả Định lượng & Tác động</span>
+                <span>{tx({ vi: '4. Kết quả Định lượng & Tác động', en: '4. Quantitative Results & Impact', zh: '4. 量化成果与影响' })}</span>
               </h2>
               <div
                 className="prose prose-sm sm:prose-base max-w-none text-ink-800 leading-relaxed"
@@ -361,7 +369,7 @@ export const CaseStudyDetailPage: React.FC = () => {
             <section id="sec-critical" className="bg-white rounded-2xl border border-amber-200/80 p-6 sm:p-7 shadow-xs space-y-3">
               <h2 className="text-lg sm:text-xl font-black text-ink-900 flex items-center gap-2">
                 <MessageSquareQuote className="w-5 h-5 text-amber-600" />
-                <span>5. Góc nhìn Phản biện & Bài học Hiện đại</span>
+                <span>{tx({ vi: '5. Góc nhìn Phản biện & Bài học Hiện đại', en: '5. Critical Review & Modern Lessons', zh: '5. 批判性视角与现代启示' })}</span>
               </h2>
               <div
                 className="prose prose-sm sm:prose-base max-w-none text-ink-800 leading-relaxed"
@@ -373,32 +381,32 @@ export const CaseStudyDetailPage: React.FC = () => {
             <div id="sec-toolkit">
               <VneUnlockGate
                 itemKey={`case-toolkit-${item.slug}`}
-                title={
-                  isEn
-                    ? `Student Assignment Kit: ${item.brand}`
-                    : `Gói Tư liệu Đồ án & Thuyết trình: ${item.brand}`
-                }
-                description={
-                  isEn
-                    ? 'Unlock the 5-slide presentation outline, lecturer discussion questions, and APA 7th citation format for this case study.'
-                    : 'Mở khóa Gợi ý cấu trúc 5 Slide thuyết trình, Bộ câu hỏi phản biện nhóm và Mẫu trích dẫn APA 7 chuẩn học thuật (tốn 10 VNE Points miễn phí).'
-                }
+                title={tx({
+                  vi: `Gói Tư liệu Đồ án & Thuyết trình: ${item.brand}`,
+                  en: `Student Assignment Kit: ${item.brand}`,
+                  zh: `学生作业与演示工具包：${item.brand}`,
+                })}
+                description={tx({
+                  vi: 'Mở khóa Gợi ý cấu trúc 5 Slide thuyết trình, Bộ câu hỏi phản biện nhóm và Mẫu trích dẫn APA 7 chuẩn học thuật (tốn 10 VNE Points miễn phí).',
+                  en: 'Unlock the 5-slide presentation outline, lecturer discussion questions, and APA 7th citation format for this case study.',
+                  zh: '解锁 5 页 PPT 演示大纲、课堂讨论题与 APA 7 标准引用格式（消耗 10 免费 VNE Points）。',
+                })}
                 cost={10}
               >
                 <section className="bg-white rounded-2xl border-2 border-emerald-200 p-6 sm:p-7 shadow-xs space-y-5">
                   <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
                     <h2 className="text-lg font-black text-ink-900 flex items-center gap-2">
                       <GraduationCap className="w-5 h-5 text-emerald-600" />
-                      <span>Gói Tư liệu Đồ án & Thuyết trình Nhóm</span>
+                      <span>{tx({ vi: 'Gói Tư liệu Đồ án & Thuyết trình Nhóm', en: 'Student Assignment & Pitch Kit', zh: '作业与小组演示工具包' })}</span>
                     </h2>
                     <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
-                      Đã mở khóa
+                      {tx({ vi: 'Đã mở khóa', en: 'Unlocked', zh: '已解锁' })}
                     </span>
                   </div>
 
                   <div className="space-y-2">
                     <h3 className="text-sm font-extrabold text-ink-900">
-                      Gợi ý Cấu trúc 5 Slide Thuyết trình
+                      {tx({ vi: 'Gợi ý Cấu trúc 5 Slide Thuyết trình', en: '5-Slide Presentation Outline', zh: '5 页演示文稿大纲建议' })}
                     </h3>
                     <ul className="space-y-1.5 text-xs sm:text-sm text-ink-700">
                       {item.studentToolkit.slideOutline.map((slide) => (
@@ -412,7 +420,7 @@ export const CaseStudyDetailPage: React.FC = () => {
 
                   <div className="space-y-2 pt-2 border-t border-slate-100">
                     <h3 className="text-sm font-extrabold text-ink-900">
-                      Câu hỏi Thảo luận & Phản biện trên Lớp
+                      {tx({ vi: 'Câu hỏi Thảo luận & Phản biện trên Lớp', en: 'Class Discussion Questions', zh: '课堂讨论与辩论题' })}
                     </h3>
                     <ol className="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-ink-700">
                       {item.studentToolkit.discussionQuestions.map((q) => (
@@ -423,7 +431,7 @@ export const CaseStudyDetailPage: React.FC = () => {
 
                   <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-1">
                     <div className="text-[11px] font-bold uppercase text-ink-500">
-                      Mẫu trích dẫn tham khảo (APA Style)
+                      {tx({ vi: 'Mẫu trích dẫn tham khảo (APA Style)', en: 'Citation Format (APA 7th)', zh: '参考文献引用格式（APA）' })}
                     </div>
                     <p className="text-xs font-mono text-ink-800 select-all">
                       {item.studentToolkit.apaReference}
@@ -437,7 +445,7 @@ export const CaseStudyDetailPage: React.FC = () => {
             <section id="sec-sources" className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
               <h2 className="text-base font-black text-ink-900 flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>Nguồn Kiểm chứng & Báo chí Tham khảo</span>
+                <span>{tx({ vi: 'Nguồn Kiểm chứng & Báo chí Tham khảo', en: 'Verified Sources & Press References', zh: '已核实来源与参考资料' })}</span>
               </h2>
               <ul className="space-y-2 text-xs text-ink-700">
                 {item.sources.map((src, idx) => (
@@ -457,7 +465,7 @@ export const CaseStudyDetailPage: React.FC = () => {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-brand-600 font-bold hover:underline shrink-0"
                       >
-                        <span>Nguồn</span>
+                        <span>{tx({ vi: 'Nguồn', en: 'Source', zh: '来源' })}</span>
                         <ExternalLink className="w-3 h-3" />
                       </a>
                     )}
@@ -475,32 +483,32 @@ export const CaseStudyDetailPage: React.FC = () => {
             {/* Table of Contents */}
             <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
               <div className="text-xs font-black uppercase tracking-wider text-ink-900 pb-2 border-b border-slate-100">
-                {isEn ? 'Case Navigation' : 'Cấu trúc Giải phẫu'}
+                {tx({ vi: 'Cấu trúc Giải phẫu', en: 'Case Navigation', zh: '案例目录' })}
               </div>
               <nav className="space-y-1.5 text-xs font-semibold text-ink-700">
                 <a href="#sec-context" className="block py-1 hover:text-brand-600">
-                  1. Bối cảnh & Bài toán Kinh doanh
+                  {tx({ vi: '1. Bối cảnh & Bài toán Kinh doanh', en: '1. Context & Problem', zh: '1. 背景与挑战' })}
                 </a>
                 <a href="#sec-insight" className="block py-1 hover:text-brand-600">
-                  2. Giải phẫu Insight 3 lớp
+                  {tx({ vi: '2. Giải phẫu Insight 3 lớp', en: '2. 3-Layer Insight', zh: '2. 三层洞察' })}
                 </a>
                 <a href="#sec-dilemma" className="block py-1 text-brand-700 font-bold hover:underline">
-                  ★ Ghế nóng CMO (+10 VNE)
+                  {tx({ vi: '★ Ghế nóng CMO (+10 VNE)', en: '★ CMO Dilemma (+10 VNE)', zh: '★ CMO 决策模拟（+10 VNE）' })}
                 </a>
                 <a href="#sec-strategy" className="block py-1 hover:text-brand-600">
-                  3. Chiến lược & Thực thi
+                  {tx({ vi: '3. Chiến lược & Thực thi', en: '3. Strategy & Execution', zh: '3. 战略与执行' })}
                 </a>
                 <a href="#sec-results" className="block py-1 hover:text-brand-600">
-                  4. Kết quả Định lượng
+                  {tx({ vi: '4. Kết quả Định lượng', en: '4. Results & Impact', zh: '4. 量化成果' })}
                 </a>
                 <a href="#sec-critical" className="block py-1 hover:text-brand-600">
-                  5. Góc nhìn Phản biện
+                  {tx({ vi: '5. Góc nhìn Phản biện', en: '5. Critical Review', zh: '5. 批判性视角' })}
                 </a>
                 <a href="#sec-toolkit" className="block py-1 hover:text-brand-600">
-                  6. Gói Tư liệu Đồ án
+                  {tx({ vi: '6. Gói Tư liệu Đồ án', en: '6. Assignment Kit', zh: '6. 作业工具包' })}
                 </a>
                 <a href="#sec-sources" className="block py-1 hover:text-brand-600">
-                  7. Nguồn kiểm chứng
+                  {tx({ vi: '7. Nguồn kiểm chứng', en: '7. Verified Sources', zh: '7. 核实来源' })}
                 </a>
               </nav>
             </div>
@@ -517,12 +525,14 @@ export const CaseStudyDetailPage: React.FC = () => {
               <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
                 <div className="text-xs font-black uppercase tracking-wider text-ink-900 flex items-center gap-1.5">
                   <BookOpen className="w-3.5 h-3.5 text-brand-600" />
-                  <span>{isEn ? 'Related Learning Resources' : 'Học liệu & Công cụ Liên quan'}</span>
+                  <span>{tx({ vi: 'Học liệu & Công cụ Liên quan', en: 'Related Learning Resources', zh: '相关学习资料与工具' })}</span>
                 </div>
 
                 {relatedArticles.length > 0 && (
                   <div className="space-y-2">
-                    <div className="text-[11px] font-bold text-ink-500">Bài viết lý thuyết</div>
+                    <div className="text-[11px] font-bold text-ink-500">
+                      {tx({ vi: 'Bài viết lý thuyết', en: 'Related Articles', zh: '理论文章' })}
+                    </div>
                     {relatedArticles.map((art) => (
                       <Link
                         key={art.id}
@@ -537,7 +547,9 @@ export const CaseStudyDetailPage: React.FC = () => {
 
                 {relatedTools.length > 0 && (
                   <div className="space-y-2">
-                    <div className="text-[11px] font-bold text-ink-500">Công cụ thực hành</div>
+                    <div className="text-[11px] font-bold text-ink-500">
+                      {tx({ vi: 'Công cụ thực hành', en: 'Practice Tools', zh: '实操工具' })}
+                    </div>
                     {relatedTools.map((tl) => (
                       <Link
                         key={tl.id}
@@ -556,7 +568,7 @@ export const CaseStudyDetailPage: React.FC = () => {
             <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-2.5">
               <div className="text-xs font-black uppercase tracking-wider text-ink-900 flex items-center gap-1.5">
                 <CalendarRange className="w-3.5 h-3.5 text-amber-600" />
-                <span>{isEn ? 'Browse by Era' : 'Xem theo Thời gian'}</span>
+                <span>{tx({ vi: 'Xem theo Thời gian', en: 'Browse by Era', zh: '按年代浏览' })}</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {CASE_STUDY_ERAS.map((era) => {
@@ -581,7 +593,7 @@ export const CaseStudyDetailPage: React.FC = () => {
             {/* Quick Course Categories */}
             <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-2.5">
               <div className="text-xs font-black uppercase tracking-wider text-ink-900">
-                {isEn ? 'Browse by Course' : 'Xem theo Học phần'}
+                {tx({ vi: 'Xem theo Học phần', en: 'Browse by Course', zh: '按课程浏览' })}
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {CASE_STUDY_CATEGORIES.map((cat) => (
@@ -602,7 +614,7 @@ export const CaseStudyDetailPage: React.FC = () => {
         {relatedCases.length > 0 && (
           <section className="mt-12 pt-8 border-t border-slate-200 space-y-4">
             <h2 className="text-lg sm:text-xl font-black text-ink-900">
-              {isEn ? 'Related Case Studies' : 'Case Study Liên quan Khác'}
+              {tx({ vi: 'Case Study Liên quan Khác', en: 'Related Case Studies', zh: '相关案例推荐' })}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {relatedCases.map((rel) => (

@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import type { CategoryTopicMap as TopicMapData, TopicMapBranch, TopicMapLeaf } from '../data/topicMaps';
+import { useTranslation } from '../i18n/LanguageContext';
 
 const BRANCH_ICONS: Record<TopicMapBranch['iconName'], React.FC<{ className?: string }>> = {
   Globe2,
@@ -47,6 +48,7 @@ export const CategoryTopicMap: React.FC<CategoryTopicMapProps> = ({
   countForLeaf,
   onSelectLeaf,
 }) => {
+  const { tx } = useTranslation();
   const totalLeaves = map.branches.reduce((n, b) => n + b.leaves.length, 0);
   const coveredLeaves = map.branches.reduce(
     (n, b) => n + b.leaves.filter((l) => countForLeaf(l) > 0).length,
@@ -68,7 +70,7 @@ export const CategoryTopicMap: React.FC<CategoryTopicMapProps> = ({
         <div>
           <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-1 rounded border border-brand-200">
             <MapIcon className="w-3.5 h-3.5" />
-            {isEn ? 'Topic map' : 'Bản đồ chủ đề'}
+            {tx({ vi: 'Bản đồ chủ đề', en: 'Topic map', zh: '主题地图' })}
           </span>
           <h2 id="topic-map-title" className="text-lg sm:text-xl font-extrabold text-ink-900 mt-2">
             {isEn ? map.titleEn : map.title}
@@ -80,17 +82,17 @@ export const CategoryTopicMap: React.FC<CategoryTopicMapProps> = ({
         <div className="flex items-center gap-3 text-center bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 self-start md:self-auto">
           <div className="px-1.5">
             <div className="text-base font-black text-ink-900">{map.branches.length}</div>
-            <div className="text-[10px] uppercase font-bold text-ink-600">{isEn ? 'Branches' : 'Nhánh'}</div>
+            <div className="text-[10px] uppercase font-bold text-ink-600">{tx({ vi: 'Nhánh', en: 'Branches', zh: '分支' })}</div>
           </div>
           <div className="w-px h-7 bg-slate-200" />
           <div className="px-1.5">
             <div className="text-base font-black text-ink-900">{totalLeaves}</div>
-            <div className="text-[10px] uppercase font-bold text-ink-600">{isEn ? 'Topics' : 'Chủ đề'}</div>
+            <div className="text-[10px] uppercase font-bold text-ink-600">{tx({ vi: 'Chủ đề', en: 'Topics', zh: '主题' })}</div>
           </div>
           <div className="w-px h-7 bg-slate-200" />
           <div className="px-1.5">
             <div className="text-base font-black text-brand-600">{coveredLeaves}</div>
-            <div className="text-[10px] uppercase font-bold text-ink-600">{isEn ? 'With articles' : 'Đã có bài'}</div>
+            <div className="text-[10px] uppercase font-bold text-ink-600">{tx({ vi: 'Đã có bài', en: 'With articles', zh: '已有文章' })}</div>
           </div>
         </div>
       </div>
@@ -163,11 +165,11 @@ export const CategoryTopicMap: React.FC<CategoryTopicMapProps> = ({
       <p className="text-[11px] text-ink-500 flex flex-wrap items-center gap-x-3 gap-y-1">
         <span className="inline-flex items-center gap-1">
           <span className="w-2.5 h-2.5 rounded-full bg-brand-100 border border-brand-300" />
-          {isEn ? 'Number = published articles' : 'Con số = số bài đã có'}
+          {tx({ vi: 'Con số = số bài đã có', en: 'Number = published articles', zh: '数字 = 已发布文章数' })}
         </span>
         <span className="inline-flex items-center gap-1">
           <span className="w-2.5 h-2.5 rounded-full bg-slate-50 border border-dashed border-slate-400" />
-          {isEn ? 'Dashed = no articles yet' : 'Viền đứt = chưa có bài'}
+          {tx({ vi: 'Viền đứt = chưa có bài', en: 'Dashed = no articles yet', zh: '虚线 = 暂无文章' })}
         </span>
       </p>
 
@@ -193,7 +195,7 @@ export const CategoryTopicMap: React.FC<CategoryTopicMapProps> = ({
               type="button"
               onClick={() => onSelectLeaf(null)}
               className="shrink-0 w-8 h-8 rounded-lg border border-slate-300 bg-white flex items-center justify-center text-ink-600 hover:text-brand-700"
-              aria-label={isEn ? 'Clear topic' : 'Bỏ chọn chủ đề'}
+              aria-label={tx({ vi: 'Bỏ chọn chủ đề', en: 'Clear topic', zh: '取消选择主题' })}
             >
               <X className="w-4 h-4" />
             </button>
@@ -202,7 +204,7 @@ export const CategoryTopicMap: React.FC<CategoryTopicMapProps> = ({
           {active.leaf.tools && active.leaf.tools.length > 0 && (
             <div className="mt-4">
               <h4 className="text-[11px] font-black uppercase tracking-wider text-ink-700 mb-2">
-                {isEn ? 'Tools to practise with' : 'Công cụ thực hành'}
+                {tx({ vi: 'Công cụ thực hành', en: 'Tools to practise with', zh: '推荐练习工具' })}
               </h4>
               <ul className="flex flex-wrap gap-2">
                 {active.leaf.tools.map((tool) => (

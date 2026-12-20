@@ -16,16 +16,25 @@ import {
 import { handleBookCoverError, resolveBookCover } from '../services/booksCatalogService';
 import { fetchNftByVerifyCode, type M2sUserNft } from '../services/web3Service';
 import { useSEO } from '../utils/useSEO';
+import { useTranslation } from '../i18n/LanguageContext';
 
 export const VerifyNftPage: React.FC = () => {
+  const { tx } = useTranslation();
   const { code = '' } = useParams<{ code: string }>();
   const [nft, setNft] = useState<M2sUserNft | null>(null);
   const [loading, setLoading] = useState(true);
 
   useSEO({
-    title: `Xác minh Chứng nhận ${code} | Marketing2Student`,
-    description:
-      'Tra cứu và xác thực tính hợp lệ của Chứng nhận Sách NFT Độc bản 1/1 & Chứng chỉ Thực hành Digital Marketing trên Testnet.',
+    title: tx({
+      vi: `Xác minh Chứng nhận ${code} | Marketing2Student`,
+      en: `Verify Certificate ${code} | Marketing2Student`,
+      zh: `验证证书 ${code} | Marketing2Student`,
+    }),
+    description: tx({
+      vi: 'Tra cứu và xác thực tính hợp lệ của Chứng nhận Sách NFT Độc bản 1/1 & Chứng chỉ Thực hành Digital Marketing trên Testnet.',
+      en: 'Look up and verify the authenticity of 1-of-1 Book NFT Certificates and Digital Marketing Practice Credentials on Testnet.',
+      zh: '查询并验证测试网上的 1/1 限量图书 NFT 证书与数字营销实践凭证真伪。',
+    }),
     canonicalUrl: `https://marketing2student.com/verify/${code}`,
   });
 
@@ -51,7 +60,11 @@ export const VerifyNftPage: React.FC = () => {
           setNft({
             verifyCode: bookRec.verify_code,
             nftType: 'book',
-            title: `Sách NFT Độc bản 1/1: ${bookRec.book_title}`,
+            title: tx({
+              vi: `Sách NFT Độc bản 1/1: ${bookRec.book_title}`,
+              en: `1-of-1 Book NFT: ${bookRec.book_title}`,
+              zh: `1/1 限量图书 NFT：${bookRec.book_title}`,
+            }),
             chainFamily: bookRec.chain_family,
             network: bookRec.network,
             tokenId: bookRec.token_id,
@@ -92,7 +105,11 @@ export const VerifyNftPage: React.FC = () => {
             className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 hover:underline"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>{isBookNft ? 'Về Tủ sách Công cộng NFT' : 'Quay lại Ví VNE Points & NFT'}</span>
+            <span>
+              {isBookNft
+                ? tx({ vi: 'Về Tủ sách Công cộng NFT', en: 'Back to Public Book NFT Ledger', zh: '返回公共图书 NFT 书架' })
+                : tx({ vi: 'Quay lại Ví VNE Points & NFT', en: 'Back to VNE Points & NFT Wallet', zh: '返回 VNE Points 与 NFT 钱包' })}
+            </span>
           </Link>
 
           {nft?.bookSlug && (
@@ -101,13 +118,19 @@ export const VerifyNftPage: React.FC = () => {
               className="inline-flex items-center gap-1.5 text-xs font-bold text-ink-700 hover:text-brand-600"
             >
               <BookOpen className="w-4 h-4 text-brand-600" />
-              <span>Xem trang cuốn sách →</span>
+              <span>{tx({ vi: 'Xem trang cuốn sách →', en: 'View book page →', zh: '查看图书详情 →' })}</span>
             </Link>
           )}
         </div>
 
         {loading ? (
-          <p className="text-sm text-ink-500">Đang kiểm tra chứng nhận trên hệ thống...</p>
+          <p className="text-sm text-ink-500">
+            {tx({
+              vi: 'Đang kiểm tra chứng nhận trên hệ thống...',
+              en: 'Verifying certificate on the registry...',
+              zh: '正在系统账本中核验证书...',
+            })}
+          </p>
         ) : nft ? (
           <div className="space-y-5">
             <div className="flex items-start gap-4">
@@ -131,8 +154,16 @@ export const VerifyNftPage: React.FC = () => {
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>
                     {isBookNft
-                      ? 'Chứng nhận Sở hữu Sách Độc bản 1/1 Hợp lệ'
-                      : 'Chứng chỉ Hợp lệ (Testnet Verified)'}
+                      ? tx({
+                          vi: 'Chứng nhận Sở hữu Sách Độc bản 1/1 Hợp lệ',
+                          en: 'Valid 1-of-1 Book NFT Ownership Certificate',
+                          zh: '有效的 1/1 限量图书 NFT 所有权证书',
+                        })
+                      : tx({
+                          vi: 'Chứng chỉ Hợp lệ (Testnet Verified)',
+                          en: 'Valid Certificate (Testnet Verified)',
+                          zh: '有效证书（测试网已验证）',
+                        })}
                   </span>
                 </span>
                 <h1 className="text-lg sm:text-xl font-extrabold text-ink-900 leading-snug">
@@ -143,26 +174,26 @@ export const VerifyNftPage: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-4 rounded-2xl border border-slate-200">
               <div>
-                <span className="text-ink-400 block">Mã xác minh</span>
+                <span className="text-ink-400 block">{tx({ vi: 'Mã xác minh', en: 'Verification code', zh: '验证码' })}</span>
                 <span className="font-mono font-bold text-brand-700">{nft.verifyCode}</span>
               </div>
               <div>
-                <span className="text-ink-400 block">Mạng lưới</span>
+                <span className="text-ink-400 block">{tx({ vi: 'Mạng lưới', en: 'Network', zh: '网络' })}</span>
                 <span className="font-bold text-ink-900">{nft.network}</span>
               </div>
               <div>
-                <span className="text-ink-400 block">Chủ sở hữu</span>
-                <span className="font-bold text-ink-900">{nft.ownerName || 'Sinh viên Marketing2Student'}</span>
+                <span className="text-ink-400 block">{tx({ vi: 'Chủ sở hữu', en: 'Owner', zh: '所有者' })}</span>
+                <span className="font-bold text-ink-900">{nft.ownerName || tx({ vi: 'Sinh viên Marketing2Student', en: 'Marketing2Student Learner', zh: 'Marketing2Student 学员' })}</span>
               </div>
               <div>
-                <span className="text-ink-400 block">Token ID • Ngày cấp</span>
+                <span className="text-ink-400 block">{tx({ vi: 'Token ID • Ngày cấp', en: 'Token ID • Issued Date', zh: 'Token ID • 签发日期' })}</span>
                 <span className="font-bold text-ink-900">
                   #{nft.tokenId} • {nft.mintedAt.slice(0, 10)}
                 </span>
               </div>
               {nft.walletAddress && (
                 <div className="sm:col-span-2">
-                  <span className="text-ink-400 block">Ví Chủ sở hữu</span>
+                  <span className="text-ink-400 block">{tx({ vi: 'Ví Chủ sở hữu', en: 'Owner Wallet', zh: '所有者钱包' })}</span>
                   <span className="font-mono text-[11px] break-all text-ink-800">{nft.walletAddress}</span>
                 </div>
               )}
@@ -188,7 +219,7 @@ export const VerifyNftPage: React.FC = () => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
                 >
-                  <span>Xem NFT trực tiếp trên Blockscout</span>
+                  <span>{tx({ vi: 'Xem NFT trực tiếp trên Blockscout', en: 'View NFT live on Blockscout', zh: '在 Blockscout 上实时查看 NFT' })}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -197,16 +228,30 @@ export const VerifyNftPage: React.FC = () => {
             <div className="flex items-center gap-2 text-xs text-ink-500 pt-1">
               <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>
-                Chứng nhận số thuộc hệ sinh thái học thuật Marketing2Student × VNEconomics (0đ tiền thật).
+                {tx({
+                  vi: 'Chứng nhận số thuộc hệ sinh thái học thuật Marketing2Student × VNEconomics (0đ tiền thật).',
+                  en: 'Digital credential issued by the Marketing2Student × VNEconomics academic ecosystem (0 real money).',
+                  zh: '由 Marketing2Student × VNEconomics 学术生态签发的数字凭证（零真实货币消耗）。',
+                })}
               </span>
             </div>
           </div>
         ) : (
           <div className="text-center py-8 space-y-3">
             <XCircle className="w-12 h-12 text-rose-500 mx-auto" />
-            <h2 className="text-lg font-extrabold text-ink-900">Không tìm thấy chứng nhận "{code}"</h2>
+            <h2 className="text-lg font-extrabold text-ink-900">
+              {tx({
+                vi: `Không tìm thấy chứng nhận "${code}"`,
+                en: `Certificate "${code}" not found`,
+                zh: `未找到证书 “${code}”`,
+              })}
+            </h2>
             <p className="text-xs text-ink-500">
-              Mã xác minh không tồn tại hoặc chưa được đồng bộ lên sổ cái Cloud Firestore.
+              {tx({
+                vi: 'Mã xác minh không tồn tại hoặc chưa được đồng bộ lên sổ cái Cloud Firestore.',
+                en: 'This verification code does not exist or has not been synced to the Cloud Firestore ledger yet.',
+                zh: '该验证码不存在，或尚未同步至 Cloud Firestore 账本。',
+              })}
             </p>
             <Award className="w-5 h-5 text-slate-300 mx-auto" />
           </div>

@@ -54,16 +54,20 @@ const KEY_LINKS: Record<AIProvider, string> = {
 };
 
 export const AILabPage: React.FC = () => {
-  const { isEn } = useTranslation();
+  const { isEn, isZh, tx } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
 
   useSEO({
-    title: isEn
-      ? 'AI Lab: Free Marketing AI Assistant, Project Reviewer & Prompt Library | Marketing2Student'
-      : 'AI Lab: Trợ lý AI Marketing miễn phí, Chấm đồ án & Thư viện Prompt | Marketing2Student',
-    description: isEn
-      ? 'Use your own free Gemini key to chat with the Marketing2Student library, get rubric-based feedback on IMC plans, content plans, SEO briefs and theses, and run ready-made marketing prompts.'
-      : 'Dùng Gemini API Key miễn phí của bạn để hỏi đáp kho tri thức Marketing2Student, chấm Kế hoạch IMC, content plan, SEO brief, khóa luận theo rubric và chạy thư viện prompt marketing.',
+    title: tx({
+      vi: 'AI Lab: Trợ lý AI Marketing miễn phí, Chấm đồ án & Thư viện Prompt | Marketing2Student',
+      en: 'AI Lab: Free Marketing AI Assistant, Project Reviewer & Prompt Library | Marketing2Student',
+      zh: 'AI Lab：免费营销 AI 助手、方案批改与提示词库 | Marketing2Student',
+    }),
+    description: tx({
+      vi: 'Dùng Gemini API Key miễn phí của bạn để hỏi đáp kho tri thức Marketing2Student, chấm Kế hoạch IMC, content plan, SEO brief, khóa luận theo rubric và chạy thư viện prompt marketing.',
+      en: 'Use your own free Gemini key to chat with the Marketing2Student library, get rubric-based feedback on IMC plans, content plans, SEO briefs and theses, and run ready-made marketing prompts.',
+      zh: '使用个人免费 Gemini Key 与 Marketing2Student 知识库对话，按评分标准批改 IMC 方案、内容计划、SEO Brief 与论文，并运行精选营销 Prompt。',
+    }),
     canonicalUrl: CANONICAL,
     keywords: ['AI Lab', 'trợ lý AI marketing', 'chấm khóa luận AI', 'prompt marketing', 'Gemini API miễn phí', 'BYOK', 'marketing2student'],
     jsonLdSchemas: [
@@ -74,16 +78,20 @@ export const AILabPage: React.FC = () => {
         url: CANONICAL,
         applicationCategory: 'EducationalApplication',
         operatingSystem: 'Web browser',
-        inLanguage: ['vi', 'en'],
+        inLanguage: ['vi', 'en', 'zh-CN'],
         isAccessibleForFree: true,
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
         audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
-        description: isEn
-          ? 'Bring-your-own-key AI assistant for marketing students: library Q&A with sources, rubric-based project review and a marketing prompt library.'
-          : 'Trợ lý AI dùng key cá nhân cho sinh viên marketing: hỏi đáp kho tri thức có nguồn, chấm đồ án theo rubric và thư viện prompt marketing.',
-        featureList: isEn
-          ? ['Library Q&A with cited sources', 'Rubric-based review for 7 project types', 'Marketing prompt library', 'Key stored only in your browser']
-          : ['Hỏi đáp kho tri thức có trích nguồn', 'Chấm 7 loại bài theo rubric', 'Thư viện prompt marketing', 'Key chỉ lưu trên trình duyệt của bạn'],
+        description: tx({
+          vi: 'Trợ lý AI dùng key cá nhân cho sinh viên marketing: hỏi đáp kho tri thức có nguồn, chấm đồ án theo rubric và thư viện prompt marketing.',
+          en: 'Bring-your-own-key AI assistant for marketing students: library Q&A with sources, rubric-based project review and a marketing prompt library.',
+          zh: '面向市场营销学生的自备 Key（BYOK）AI 助手：带来源知识库问答、评分标准批改与提示词库。',
+        }),
+        featureList: isZh
+          ? ['带来源的知识库问答', '7 类营销方案评分标准批改', '营销提示词模板库', 'Key 仅保存在浏览器本地']
+          : isEn
+            ? ['Library Q&A with cited sources', 'Rubric-based review for 7 project types', 'Marketing prompt library', 'Key stored only in your browser']
+            : ['Hỏi đáp kho tri thức có trích nguồn', 'Chấm 7 loại bài theo rubric', 'Thư viện prompt marketing', 'Key chỉ lưu trên trình duyệt của bạn'],
         author: { '@type': 'Person', name: 'ThS. Trần Thanh Tùng', url: 'https://marketing2student.com/gioi-thieu' },
       },
       {
@@ -141,15 +149,24 @@ export const AILabPage: React.FC = () => {
 
   const handleSave = () => {
     if (!config.apiKey.trim()) {
-      setTestResult({ ok: false, message: isEn ? 'Please paste an API Key first.' : 'Vui lòng dán API Key trước khi lưu.' });
+      setTestResult({
+        ok: false,
+        message: tx({
+          vi: 'Vui lòng dán API Key trước khi lưu.',
+          en: 'Please paste an API Key first.',
+          zh: '请先粘贴 API Key。',
+        }),
+      });
       return;
     }
     saveUserAIConfig(config);
     setTestResult({
       ok: true,
-      message: isEn
-        ? `Saved ${config.storageMode === 'session' ? 'for this tab only' : 'in this browser'}. You can start asking now.`
-        : `Đã lưu ${config.storageMode === 'session' ? 'cho phiên này (tự xóa khi đóng tab)' : 'trên trình duyệt này'}. Bạn có thể bắt đầu hỏi ngay.`,
+      message: tx({
+        vi: `Đã lưu ${config.storageMode === 'session' ? 'cho phiên này (tự xóa khi đóng tab)' : 'trên trình duyệt này'}. Bạn có thể bắt đầu hỏi ngay.`,
+        en: `Saved ${config.storageMode === 'session' ? 'for this tab only' : 'in this browser'}. You can start asking now.`,
+        zh: `已保存（${config.storageMode === 'session' ? '仅限当前标签页' : '保存在当前浏览器'}），现在即可开始使用。`,
+      }),
     });
   };
 
@@ -171,7 +188,14 @@ export const AILabPage: React.FC = () => {
   const handleClear = () => {
     clearUserAIConfig();
     setConfig({ provider: 'gemini', model: DEFAULT_MODELS.gemini, apiKey: '', storageMode: 'local' });
-    setTestResult({ ok: true, message: isEn ? 'API Key removed from this browser.' : 'Đã xóa API Key khỏi trình duyệt.' });
+    setTestResult({
+      ok: true,
+      message: tx({
+        vi: 'Đã xóa API Key khỏi trình duyệt.',
+        en: 'API Key removed from this browser.',
+        zh: '已从当前浏览器移除 API Key。',
+      }),
+    });
   };
 
   const focusKey = () => {
@@ -183,35 +207,41 @@ export const AILabPage: React.FC = () => {
   const tabMeta: Record<LabTab, { icon: React.ReactNode; label: string; short: string; hint: string }> = {
     copilot: {
       icon: <BookOpen className="w-4 h-4" />,
-      label: isEn ? 'Ask the library' : 'Hỏi đáp kho tri thức',
-      short: isEn ? 'Ask' : 'Hỏi đáp',
-      hint: isEn ? 'Chat with cited sources' : 'Trò chuyện, có trích nguồn',
+      label: tx({ vi: 'Hỏi đáp kho tri thức', en: 'Ask the library', zh: '知识库问答' }),
+      short: tx({ vi: 'Hỏi đáp', en: 'Ask', zh: '问答' }),
+      hint: tx({ vi: 'Trò chuyện, có trích nguồn', en: 'Chat with cited sources', zh: '带来源引用对话' }),
     },
     review: {
       icon: <GraduationCap className="w-4 h-4" />,
-      label: isEn ? 'Project reviewer' : 'Chấm bài & góp ý',
-      short: isEn ? 'Review' : 'Chấm bài',
-      hint: isEn ? '7 rubrics, scored /10' : '7 loại bài, chấm thang 10',
+      label: tx({ vi: 'Chấm bài & góp ý', en: 'Project reviewer', zh: '作业批改与点评' }),
+      short: tx({ vi: 'Chấm bài', en: 'Review', zh: '批改' }),
+      hint: tx({ vi: '7 loại bài, chấm thang 10', en: '7 rubrics, scored /10', zh: '7 类评分标准 /10 分' }),
     },
     prompts: {
       icon: <Library className="w-4 h-4" />,
-      label: isEn ? 'Prompt library' : 'Thư viện Prompt',
+      label: tx({ vi: 'Thư viện Prompt', en: 'Prompt library', zh: 'Prompt 模板库' }),
       short: 'Prompt',
-      hint: isEn ? '8 fill-in templates' : '8 mẫu điền sẵn',
+      hint: tx({ vi: '8 mẫu điền sẵn', en: '8 fill-in templates', zh: '8 套即填模板' }),
     },
   };
 
-  const guideSteps = isEn
+  const guideSteps = isZh
     ? [
-        { t: 'Open Google AI Studio', d: 'Sign in with any Google account (your student email works).' },
-        { t: 'Click "Create API key"', d: 'Choose or create a project, then copy the key starting with AIza.' },
-        { t: 'Paste it here and press Test', d: 'AI Lab saves the key in your browser and picks a working model.' },
+        { t: '打开 Google AI Studio', d: '使用任意 Google 账号登录（学生邮箱亦可）。' },
+        { t: '点击 “Create API key”', d: '选择或创建项目，复制以 AIza 开头的密钥。' },
+        { t: '粘贴并点击测试', d: 'AI Lab 将密钥保存在浏览器本地并自动匹配可用模型。' },
       ]
-    : [
-        { t: 'Mở Google AI Studio', d: 'Đăng nhập bằng tài khoản Google bất kỳ (email sinh viên cũng được).' },
-        { t: 'Bấm "Create API key"', d: 'Chọn hoặc tạo project, rồi sao chép mã key bắt đầu bằng AIza.' },
-        { t: 'Dán vào đây và bấm Kiểm tra', d: 'AI Lab lưu key trên trình duyệt và tự chọn model chạy được.' },
-      ];
+    : isEn
+      ? [
+          { t: 'Open Google AI Studio', d: 'Sign in with any Google account (your student email works).' },
+          { t: 'Click "Create API key"', d: 'Choose or create a project, then copy the key starting with AIza.' },
+          { t: 'Paste it here and press Test', d: 'AI Lab saves the key in your browser and picks a working model.' },
+        ]
+      : [
+          { t: 'Mở Google AI Studio', d: 'Đăng nhập bằng tài khoản Google bất kỳ (email sinh viên cũng được).' },
+          { t: 'Bấm "Create API key"', d: 'Chọn hoặc tạo project, rồi sao chép mã key bắt đầu bằng AIza.' },
+          { t: 'Dán vào đây và bấm Kiểm tra', d: 'AI Lab lưu key trên trình duyệt và tự chọn model chạy được.' },
+        ];
 
   return (
     <div className="bg-surface-100 min-h-screen py-6 sm:py-8 text-ink-900">
@@ -223,21 +253,23 @@ export const AILabPage: React.FC = () => {
           <div className="relative space-y-3 max-w-3xl">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>{isEn ? 'AI Lab for marketing students' : 'AI Lab cho sinh viên Marketing'}</span>
+              <span>{tx({ vi: 'AI Lab cho sinh viên Marketing', en: 'AI Lab for marketing students', zh: '面向营销学生的 AI 实验室' })}</span>
             </span>
             <h1 className="text-2xl sm:text-4xl font-extrabold leading-tight">
-              {isEn ? 'Your marketing AI study partner' : 'Trợ lý AI học Marketing của bạn'}
+              {tx({ vi: 'Trợ lý AI học Marketing của bạn', en: 'Your marketing AI study partner', zh: '您的专属营销 AI 学习伙伴' })}
             </h1>
             <p className="text-sm sm:text-base text-brand-100">
-              {isEn
-                ? 'Ask questions grounded in the Marketing2Student library, get lecturer-style feedback on your plans and theses, and run proven marketing prompts. Free with your own Gemini key.'
-                : 'Hỏi đáp dựa trên kho tri thức Marketing2Student, nhận góp ý kiểu giảng viên cho kế hoạch và khóa luận, chạy các prompt marketing mẫu. Miễn phí với Gemini API Key của chính bạn.'}
+              {tx({
+                vi: 'Hỏi đáp dựa trên kho tri thức Marketing2Student, nhận góp ý kiểu giảng viên cho kế hoạch và khóa luận, chạy các prompt marketing mẫu. Miễn phí với Gemini API Key của chính bạn.',
+                en: 'Ask questions grounded in the Marketing2Student library, get lecturer-style feedback on your plans and theses, and run proven marketing prompts. Free with your own Gemini key.',
+                zh: '基于 Marketing2Student 知识库提问，获取导师级方案与论文批改反馈，并运行精选营销 Prompt 模板。自备免费 Gemini Key 即可使用。',
+              })}
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               {[
-                { icon: <Zap className="w-3.5 h-3.5" />, text: isEn ? 'Free with Gemini' : 'Miễn phí với Gemini' },
-                { icon: <Lock className="w-3.5 h-3.5" />, text: isEn ? 'Key stays in your browser' : 'Key chỉ nằm trên trình duyệt' },
-                { icon: <BookOpen className="w-3.5 h-3.5" />, text: isEn ? 'Answers cite site sources' : 'Trả lời có trích nguồn' },
+                { icon: <Zap className="w-3.5 h-3.5" />, text: tx({ vi: 'Miễn phí với Gemini', en: 'Free with Gemini', zh: 'Gemini 免费额度可用' }) },
+                { icon: <Lock className="w-3.5 h-3.5" />, text: tx({ vi: 'Key chỉ nằm trên trình duyệt', en: 'Key stays in your browser', zh: 'Key 仅存浏览器本地' }) },
+                { icon: <BookOpen className="w-3.5 h-3.5" />, text: tx({ vi: 'Trả lời có trích nguồn', en: 'Answers cite site sources', zh: '回答附站内来源' }) },
               ].map((c) => (
                 <span key={c.text} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 text-[11px] sm:text-xs font-semibold">
                   {c.icon}
@@ -255,7 +287,7 @@ export const AILabPage: React.FC = () => {
               <div className="flex items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 font-extrabold text-sm text-ink-900">
                   <KeyRound className="w-4 h-4 text-brand-600" />
-                  <span>{isEn ? 'Connect your AI' : 'Kết nối AI'}</span>
+                  <span>{tx({ vi: 'Kết nối AI', en: 'Connect your AI', zh: '连接 AI' })}</span>
                 </h2>
                 <span
                   className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold ${
@@ -263,7 +295,7 @@ export const AILabPage: React.FC = () => {
                   }`}
                 >
                   <span className={`w-1.5 h-1.5 rounded-full ${savedKey ? 'bg-emerald-500' : 'bg-slate-400'}`} />
-                  {savedKey ? (isEn ? 'Connected' : 'Đã kết nối') : isEn ? 'Not connected' : 'Chưa kết nối'}
+                  {savedKey ? tx({ vi: 'Đã kết nối', en: 'Connected', zh: '已连接' }) : tx({ vi: 'Chưa kết nối', en: 'Not connected', zh: '未连接' })}
                 </span>
               </div>
 
@@ -275,7 +307,7 @@ export const AILabPage: React.FC = () => {
                   className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs font-bold text-brand-800"
                   aria-expanded={showGuide}
                 >
-                  <span>{isEn ? 'Get a free Gemini key in 3 steps' : 'Lấy Gemini Key miễn phí trong 3 bước'}</span>
+                  <span>{tx({ vi: 'Lấy Gemini Key miễn phí trong 3 bước', en: 'Get a free Gemini key in 3 steps', zh: '3 步获取免费 Gemini Key' })}</span>
                   <ChevronDown className={`w-4 h-4 transition-transform ${showGuide ? 'rotate-180' : ''}`} />
                 </button>
                 {showGuide && (
@@ -443,21 +475,21 @@ export const AILabPage: React.FC = () => {
                   className="flex-1 py-2.5 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 disabled:opacity-60"
                 >
                   {testing && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                  <span>{testing ? (isEn ? 'Testing...' : 'Đang kiểm tra...') : isEn ? 'Test & save' : 'Kiểm tra & lưu'}</span>
+                  <span>{testing ? tx({ vi: 'Đang kiểm tra...', en: 'Testing...', zh: '正在测试...' }) : tx({ vi: 'Kiểm tra & lưu', en: 'Test & save', zh: '测试并保存' })}</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleSave}
                   className="py-2.5 px-3 rounded-xl border border-slate-300 hover:border-brand-600 text-xs font-bold"
                 >
-                  {isEn ? 'Save' : 'Lưu'}
+                  {tx({ vi: 'Lưu', en: 'Save', zh: '保存' })}
                 </button>
                 <button
                   type="button"
                   onClick={handleClear}
                   className="p-2.5 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50"
-                  title={isEn ? 'Remove key' : 'Xóa key'}
-                  aria-label={isEn ? 'Remove key' : 'Xóa key'}
+                  title={tx({ vi: 'Xóa key', en: 'Remove key', zh: '清除 Key' })}
+                  aria-label={tx({ vi: 'Xóa key', en: 'Remove key', zh: '清除 Key' })}
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -480,19 +512,23 @@ export const AILabPage: React.FC = () => {
               <div className="flex items-start gap-2">
                 <Shield className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" />
                 <p>
-                  <strong className="text-ink-900">{isEn ? 'Privacy. ' : 'Quyền riêng tư. '}</strong>
-                  {isEn
-                    ? 'Your key and questions go straight from your browser to the AI provider, never through Marketing2Student. On the free Gemini tier Google may use submitted content to improve its products, so remove confidential company data first.'
-                    : 'Key và câu hỏi đi thẳng từ trình duyệt tới nhà cung cấp AI, không qua máy chủ Marketing2Student. Ở gói miễn phí của Gemini, Google có thể dùng nội dung gửi lên để cải thiện sản phẩm, nên hãy ẩn dữ liệu mật của doanh nghiệp trước khi dán.'}
+                  <strong className="text-ink-900">{tx({ vi: 'Quyền riêng tư. ', en: 'Privacy. ', zh: '隐私保护：' })}</strong>
+                  {tx({
+                    vi: 'Key và câu hỏi đi thẳng từ trình duyệt tới nhà cung cấp AI, không qua máy chủ Marketing2Student. Ở gói miễn phí của Gemini, Google có thể dùng nội dung gửi lên để cải thiện sản phẩm, nên hãy ẩn dữ liệu mật của doanh nghiệp trước khi dán.',
+                    en: 'Your key and questions go straight from your browser to the AI provider, never through Marketing2Student. On the free Gemini tier Google may use submitted content to improve its products, so remove confidential company data first.',
+                    zh: '您的 Key 与提问直接从浏览器发送至 AI 服务商，不经过 Marketing2Student 服务器。免费版 Gemini 可能使用提交内容改进产品，请先移除企业敏感数据。',
+                  })}
                 </p>
               </div>
               <div className="flex items-start gap-2">
                 <Scale className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" />
                 <p>
-                  <strong className="text-ink-900">{isEn ? 'Academic integrity. ' : 'Liêm chính học thuật. '}</strong>
-                  {isEn
-                    ? 'Use AI feedback to improve your own work. Check facts and sources yourself, and follow your course rules on AI use.'
-                    : 'Dùng góp ý của AI để tự sửa bài của mình. Tự kiểm tra lại số liệu, nguồn và tuân thủ quy định dùng AI của môn học.'}
+                  <strong className="text-ink-900">{tx({ vi: 'Liêm chính học thuật. ', en: 'Academic integrity. ', zh: '学术诚信：' })}</strong>
+                  {tx({
+                    vi: 'Dùng góp ý của AI để tự sửa bài của mình. Tự kiểm tra lại số liệu, nguồn và tuân thủ quy định dùng AI của môn học.',
+                    en: 'Use AI feedback to improve your own work. Check facts and sources yourself, and follow your course rules on AI use.',
+                    zh: '将 AI 反馈用于改进个人作业。请自行核对数据与来源，并遵守课程关于 AI 使用的规定。',
+                  })}
                 </p>
               </div>
             </section>
@@ -525,16 +561,18 @@ export const AILabPage: React.FC = () => {
             </div>
 
             <div role="tabpanel">
-              {activeTab === 'copilot' && <CopilotChat isEn={isEn} hasKey={savedKey} onNeedKey={focusKey} />}
-              {activeTab === 'review' && <ReviewPanel isEn={isEn} hasKey={savedKey} onNeedKey={focusKey} />}
-              {activeTab === 'prompts' && <PromptLibrary isEn={isEn} hasKey={savedKey} onNeedKey={focusKey} />}
+              {activeTab === 'copilot' && <CopilotChat isEn={isEn} isZh={isZh} hasKey={savedKey} onNeedKey={focusKey} />}
+              {activeTab === 'review' && <ReviewPanel isEn={isEn} isZh={isZh} hasKey={savedKey} onNeedKey={focusKey} />}
+              {activeTab === 'prompts' && <PromptLibrary isEn={isEn} isZh={isZh} hasKey={savedKey} onNeedKey={focusKey} />}
             </div>
           </section>
         </div>
 
         {/* FAQ */}
         <section className="bg-white rounded-2xl shadow-soft border border-slate-200 p-5 sm:p-6 space-y-3">
-          <h2 className="text-lg font-extrabold text-ink-900">{isEn ? 'Frequently asked questions' : 'Câu hỏi thường gặp'}</h2>
+          <h2 className="text-lg font-extrabold text-ink-900">
+            {tx({ vi: 'Câu hỏi thường gặp', en: 'Frequently asked questions', zh: '常见问题' })}
+          </h2>
           <div className="divide-y divide-slate-100">
             {LAB_FAQ.map((f) => (
               <details key={f.q} className="group py-3">

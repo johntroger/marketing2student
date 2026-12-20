@@ -30,7 +30,7 @@ function niceDomain(values: Array<number | null>, includeZero: boolean): [number
 }
 
 export const NewsArticleChart: React.FC<{ chart: LocalizedArticleChartSpec }> = ({ chart }) => {
-  const { lang, isEn } = useTranslation();
+  const { lang, tx } = useTranslation();
   const [viewMode, setViewMode] = useState<'chart' | 'table'>('chart');
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
 
@@ -430,7 +430,7 @@ export const NewsArticleChart: React.FC<{ chart: LocalizedArticleChartSpec }> = 
             }`}
           >
             <BarChart3 className="w-3.5 h-3.5" />
-            {isEn ? 'Chart' : 'Biểu đồ'}
+            {tx({ vi: 'Biểu đồ', en: 'Chart', zh: '图表' })}
           </button>
           <button
             type="button"
@@ -440,7 +440,7 @@ export const NewsArticleChart: React.FC<{ chart: LocalizedArticleChartSpec }> = 
             }`}
           >
             <Table2 className="w-3.5 h-3.5" />
-            {isEn ? 'Data Table' : 'Bảng số liệu'}
+            {tx({ vi: 'Bảng số liệu', en: 'Data Table', zh: '数据表' })}
           </button>
         </div>
       </div>
@@ -492,10 +492,10 @@ export const NewsArticleChart: React.FC<{ chart: LocalizedArticleChartSpec }> = 
 
       <figcaption className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-500">
         <span>
-          {isEn ? 'Source:' : 'Nguồn:'} {chart.source}
+          {tx({ vi: 'Nguồn:', en: 'Source:', zh: '来源：' })} {chart.source}
         </span>
         <span className="font-mono tabular-nums">
-          {isEn ? 'As of:' : 'Chốt số liệu:'} {chart.as_of}
+          {tx({ vi: 'Chốt số liệu:', en: 'As of:', zh: '数据截至：' })} {chart.as_of}
         </span>
       </figcaption>
     </figure>

@@ -24,7 +24,7 @@ import {
 import { NewsSidebarShell, type SidebarNavGroup } from '../components/news/NewsSidebarShell';
 
 export const MarketingNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ cadenceFilter }) => {
-  const { lang, isEn, tx } = useTranslation();
+  const { lang, tx } = useTranslation();
   const [query, setQuery] = useState('');
   const [selectedTag, setSelectedTag] = useState<MarketingNewsFocusTag | 'all'>('all');
   const [selectedYear, setSelectedYear] = useState<string>('all');
@@ -77,9 +77,11 @@ export const MarketingNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ c
 
   useSEO({
     title: `${pageTitle} | Marketing2Student`,
-    description: isEn
-      ? 'Structured synthesis of Vietnam and global Marketing, Paid Media, Social Commerce, and AI MarTech trends across Daily, Weekly, Monthly, and Annual cadences with interactive charts.'
-      : 'Tổng hợp và phân tích Tin tức Marketing theo chu kỳ Ngày, Tuần, Tháng, Năm: hành vi tiêu dùng, Paid Media, Social Commerce, Thương hiệu và AI MarTech kèm biểu đồ tương tác.',
+    description: tx({
+      vi: 'Tổng hợp và phân tích Tin tức Marketing theo chu kỳ Ngày, Tuần, Tháng, Năm: hành vi tiêu dùng, Paid Media, Social Commerce, Thương hiệu và AI MarTech kèm biểu đồ tương tác.',
+      en: 'Structured synthesis of Vietnam and global Marketing, Paid Media, Social Commerce, and AI MarTech trends across Daily, Weekly, Monthly, and Annual cadences with interactive charts.',
+      zh: '按日、周、月、年四大周期汇总分析越南及全球营销、付费媒体、社交电商与 AI MarTech 趋势，附交互式图表。',
+    }),
     canonicalUrl: `https://marketing2student.com${canonicalPath}`,
     keywords: [
       'tin tức marketing',
@@ -147,7 +149,7 @@ export const MarketingNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ c
       ].flat(),
     },
     {
-      label: isEn ? 'Marketing Focus Topics' : 'Chủ đề Marketing',
+      label: tx({ vi: 'Chủ đề Marketing', en: 'Marketing Focus Topics', zh: '营销焦点主题' }),
       items: [
         {
           id: 'tag-all',
@@ -257,7 +259,7 @@ export const MarketingNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ c
                   {heroLead.chart_count > 0 && (
                     <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-support-700 bg-support-50 px-2 py-0.5 rounded-full">
                       <BarChart3 className="w-3 h-3" />
-                      {heroLead.chart_count} {isEn ? 'charts' : 'biểu đồ'}
+                      {heroLead.chart_count} {tx({ vi: 'biểu đồ', en: 'charts', zh: '张图表' })}
                     </span>
                   )}
                 </div>
@@ -327,7 +329,11 @@ export const MarketingNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ c
                     {getCadenceLabel(cad, lang)}
                   </span>
                   <span className="text-xs text-ink-500">
-                    {isEn ? 'Ready for first scheduled edition' : 'Sẵn sàng đón bản tin định kỳ đầu tiên'}
+                    {tx({
+                      vi: 'Sẵn sàng đón bản tin định kỳ đầu tiên',
+                      en: 'Ready for first scheduled edition',
+                      zh: '首期定期简报即将发布',
+                    })}
                   </span>
                 </Link>
               );
@@ -340,17 +346,17 @@ export const MarketingNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ c
       <section className="rounded-2xl border border-slate-200 bg-white p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 text-xs text-ink-600">
           <span className="font-bold text-ink-900">
-            {cadenceFilter ? getCadenceLabel(cadenceFilter, lang) : isEn ? 'All Cadences' : 'Tất cả chu kỳ'}
+            {cadenceFilter ? getCadenceLabel(cadenceFilter, lang) : tx({ vi: 'Tất cả chu kỳ', en: 'All Cadences', zh: '全部周期' })}
           </span>
           {selectedTag !== 'all' && (
             <>
               <span>•</span>
               <span className="px-2.5 py-0.5 rounded-full bg-[#146EBE]/10 text-[#146EBE] font-semibold inline-flex items-center gap-1.5">
-                {isEn ? MARKETING_FOCUS_TAGS[selectedTag].en : MARKETING_FOCUS_TAGS[selectedTag].vi}
+                {tx(MARKETING_FOCUS_TAGS[selectedTag])}
                 <button
                   type="button"
                   onClick={() => setSelectedTag('all')}
-                  aria-label={isEn ? 'Clear topic filter' : 'Bỏ lọc chủ đề'}
+                  aria-label={tx({ vi: 'Bỏ lọc chủ đề', en: 'Clear topic filter', zh: '清除主题筛选' })}
                   className="hover:text-rose-600 font-bold cursor-pointer"
                 >
                   ×
@@ -360,7 +366,7 @@ export const MarketingNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ c
           )}
           <span>•</span>
           <span className="font-mono tabular-nums">
-            {filteredPosts.length} {isEn ? 'briefings' : 'bản tin'}
+            {filteredPosts.length} {tx({ vi: 'bản tin', en: 'briefings', zh: '期简报' })}
           </span>
         </div>
 
@@ -369,10 +375,10 @@ export const MarketingNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ c
             <select
               value={selectedYear}
               onChange={(e) => setSelectedYear(e.target.value)}
-              aria-label={isEn ? 'Filter by year' : 'Lọc theo năm'}
+              aria-label={tx({ vi: 'Lọc theo năm', en: 'Filter by year', zh: '按年份筛选' })}
               className="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-ink-800"
             >
-              <option value="all">{isEn ? 'All years' : 'Mọi năm'}</option>
+              <option value="all">{tx({ vi: 'Mọi năm', en: 'All years', zh: '全部年份' })}</option>
               {availableYears.map((y) => (
                 <option key={y} value={y}>
                   {y}
@@ -387,7 +393,7 @@ export const MarketingNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ c
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={isEn ? 'Search period or keyword...' : 'Tìm theo kỳ hoặc từ khóa...'}
+              placeholder={tx({ vi: 'Tìm theo kỳ hoặc từ khóa...', en: 'Search period or keyword...', zh: '按周期或关键词搜索...' })}
               className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs text-ink-900 placeholder:text-ink-400 focus:outline-none focus:border-[#146EBE]"
             />
           </div>
@@ -399,12 +405,18 @@ export const MarketingNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ c
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center space-y-3">
           <Calendar className="w-8 h-8 text-[#146EBE] mx-auto opacity-80" />
           <h2 className="text-lg font-extrabold text-ink-900">
-            {isEn ? 'No matching marketing briefings found' : 'Chưa có bản tin phù hợp trong bộ lọc hiện tại'}
+            {tx({
+              vi: 'Chưa có bản tin phù hợp trong bộ lọc hiện tại',
+              en: 'No matching marketing briefings found',
+              zh: '当前筛选条件下暂无匹配简报',
+            })}
           </h2>
           <p className="text-xs text-ink-500 max-w-md mx-auto">
-            {isEn
-              ? 'The Marketing News framework is active. Daily, Weekly, Monthly, and Annual synthesis reports with interactive charts will appear here once published.'
-              : 'Khung chuyên mục Tin tức Marketing đã sẵn sàng. Các bản tin tổng hợp Ngày, Tuần, Tháng, Năm có kèm biểu đồ sẽ xuất hiện tại đây ngay sau khi xuất bản.'}
+            {tx({
+              vi: 'Khung chuyên mục Tin tức Marketing đã sẵn sàng. Các bản tin tổng hợp Ngày, Tuần, Tháng, Năm có kèm biểu đồ sẽ xuất hiện tại đây ngay sau khi xuất bản.',
+              en: 'The Marketing News framework is active. Daily, Weekly, Monthly, and Annual synthesis reports with interactive charts will appear here once published.',
+              zh: '营销资讯专栏已就绪，包含交互式图表的日、周、月、年汇总报告发布后将显示于此。',
+            })}
           </p>
         </div>
       ) : (
@@ -445,7 +457,7 @@ export const MarketingNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ c
                         {getCadenceLabel(post.cadence, lang, true)} • {post.period_key}
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <Clock className="w-3 h-3" /> {post.reading_minutes} {isEn ? 'min' : 'phút'}
+                        <Clock className="w-3 h-3" /> {post.reading_minutes} {tx({ vi: 'phút', en: 'min', zh: '分钟' })}
                       </span>
                     </div>
 
@@ -474,12 +486,12 @@ export const MarketingNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ c
 
                   <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
                     <span className="font-bold text-[#146EBE] inline-flex items-center gap-1">
-                      {isEn ? 'Read briefing' : 'Đọc phân tích'} <ArrowRight className="w-3.5 h-3.5" />
+                      {tx({ vi: 'Đọc phân tích', en: 'Read briefing', zh: '阅读简报' })} <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                     {post.chart_count > 0 && (
                       <span className="text-[11px] font-semibold text-ink-500 inline-flex items-center gap-1">
                         <BarChart3 className="w-3.5 h-3.5 text-support-600" />
-                        {post.chart_count} {isEn ? 'charts' : 'biểu đồ'}
+                        {post.chart_count} {tx({ vi: 'biểu đồ', en: 'charts', zh: '张图表' })}
                       </span>
                     )}
                   </div>

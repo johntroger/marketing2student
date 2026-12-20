@@ -19,7 +19,7 @@ export const SimBreadcrumbBar: React.FC<{
   mode: 'sandbox' | 'campaign';
   onModeChange?: (m: 'sandbox' | 'campaign') => void;
 }> = ({ lab, mode }) => {
-  const { isEn } = useTranslation();
+  const { isEn, isZh, tx } = useTranslation();
 
   return (
     <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-5 sm:p-6 space-y-4">
@@ -29,7 +29,7 @@ export const SimBreadcrumbBar: React.FC<{
           className="inline-flex items-center gap-1.5 text-xs font-bold text-ink-600 hover:text-brand-600 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>{isEn ? 'All Simulation Labs' : 'Trung tâm Mô phỏng Marketing'}</span>
+          <span>{tx({ vi: 'Trung tâm Mô phỏng Marketing', en: 'All Simulation Labs', zh: '全部模拟实验室' })}</span>
         </Link>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -42,14 +42,14 @@ export const SimBreadcrumbBar: React.FC<{
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-violet-50 border border-violet-200 text-violet-800 text-xs font-bold hover:border-violet-400"
           >
             <Bot className="w-3.5 h-3.5 text-violet-600" />
-            <span>{isEn ? 'AI report with your key' : 'AI Báo cáo bằng key của bạn'}</span>
+            <span>{tx({ vi: 'AI Báo cáo bằng key của bạn', en: 'AI report with your key', zh: '使用个人 Key 生成 AI 报告' })}</span>
           </a>
           <Link
             to="/luyen-tap"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 hover:border-brand-500 text-xs font-bold text-ink-700"
           >
             <Swords className="w-3.5 h-3.5 text-brand-600" />
-            <span>{isEn ? 'Practice' : 'Luyện tập'}</span>
+            <span>{tx({ vi: 'Luyện tập', en: 'Practice', zh: '练习' })}</span>
           </Link>
         </div>
       </div>
@@ -69,12 +69,16 @@ export const SimBreadcrumbBar: React.FC<{
               }`}
             >
               {mode === 'campaign'
-                ? isEn
-                  ? 'CMO Campaign Mode (Ranked)'
-                  : 'Chế độ Chiến dịch CMO (Tính hạng)'
-                : isEn
-                  ? 'Sandbox Mode (Free)'
-                  : 'Chế độ Sandbox Tự do'}
+                ? tx({
+                    vi: 'Chế độ Chiến dịch CMO (Tính hạng)',
+                    en: 'CMO Campaign Mode (Ranked)',
+                    zh: 'CMO 战役模式（排位计分）',
+                  })
+                : tx({
+                    vi: 'Chế độ Sandbox Tự do',
+                    en: 'Sandbox Mode (Free)',
+                    zh: '沙盒模式（自由试验）',
+                  })}
             </span>
           </div>
           <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-ink-900">
@@ -85,8 +89,9 @@ export const SimBreadcrumbBar: React.FC<{
           </p>
           {isEn && (
             <p className="text-[11px] text-sky-900 bg-sky-50 border border-sky-200 rounded-lg px-3 py-2 max-w-3xl">
-              This lab’s controls, theory and quiz are in Vietnamese for now, and money is in VND (Tr = million, tỷ = billion).
-              The AI Report section at the bottom can write your report, review or slide outline in English from your numbers.
+              {isZh
+                ? '提示：本实验室内的操作控件、理论与测验暂保留越南语原文，金额单位为 VND（Tr = 百万，tỷ = 十亿）。底部的 AI 报告模块可直接根据您的数据生成简体中文报告、CMO 点评与 PPT 大纲。'
+                : 'This lab’s controls, theory and quiz are in Vietnamese for now, and money is in VND (Tr = million, tỷ = billion). The AI Report section at the bottom can write your report, review or slide outline in English from your numbers.'}
             </p>
           )}
         </div>
@@ -119,7 +124,7 @@ export const SimActionBar: React.FC<{
   notice,
   gradeResult,
 }) => {
-  const { isEn } = useTranslation();
+  const { tx } = useTranslation();
   return (
     <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-4 sm:p-5 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -131,11 +136,7 @@ export const SimActionBar: React.FC<{
               className="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs transition-colors"
             >
               <Play className="w-3.5 h-3.5" />
-              <span>
-                {isEn
-                  ? 'Start CMO Campaign'
-                  : 'Khởi chạy Chiến dịch CMO'}
-              </span>
+              <span>{tx({ vi: 'Khởi chạy Chiến dịch CMO', en: 'Start CMO Campaign', zh: '启动 CMO 战役' })}</span>
             </button>
           )}
 
@@ -152,16 +153,14 @@ export const SimActionBar: React.FC<{
             <Eye className="w-3.5 h-3.5 text-amber-500" />
             <span>
               {intelUnlocked
-                ? isEn
-                  ? 'Market Intel Unlocked'
-                  : 'Đã mở Báo cáo Thị trường'
+                ? tx({ vi: 'Đã mở Báo cáo Thị trường', en: 'Market Intel Unlocked', zh: '已解锁市场情报' })
                 : campaignActive
-                  ? isEn
-                    ? 'Market Research (cost charged to campaign)'
-                    : 'Mở Nghiên cứu Thị trường (tính phí chiến dịch)'
-                  : isEn
-                    ? 'Open Market Research'
-                    : 'Mở Nghiên cứu Thị trường'}
+                  ? tx({
+                      vi: 'Mở Nghiên cứu Thị trường (tính phí chiến dịch)',
+                      en: 'Market Research (cost charged to campaign)',
+                      zh: '解锁市场调研（计入战役成本）',
+                    })
+                  : tx({ vi: 'Mở Nghiên cứu Thị trường', en: 'Open Market Research', zh: '打开市场调研' })}
             </span>
           </button>
 
@@ -172,11 +171,7 @@ export const SimActionBar: React.FC<{
               className="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-brand-500 text-ink-800 text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
             >
               <Sparkles className="w-3.5 h-3.5 text-brand-600" />
-              <span>
-                {isEn
-                  ? 'Quant Optimizer'
-                  : 'Tối ưu Tham chiếu'}
-              </span>
+              <span>{tx({ vi: 'Tối ưu Tham chiếu', en: 'Quant Optimizer', zh: '参考优化器' })}</span>
             </button>
           )}
 
@@ -186,11 +181,7 @@ export const SimActionBar: React.FC<{
             className="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
           >
             <Download className="w-3.5 h-3.5 text-amber-300" />
-            <span>
-              {isEn
-                ? 'Export Capstone Appendix'
-                : 'Xuất Phụ lục Đồ án'}
-            </span>
+            <span>{tx({ vi: 'Xuất Phụ lục Đồ án', en: 'Export Capstone Appendix', zh: '导出课程附录' })}</span>
           </button>
         </div>
 
@@ -199,7 +190,7 @@ export const SimActionBar: React.FC<{
             <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs font-extrabold text-amber-900">
               <Trophy className="w-4 h-4 text-amber-600" />
               <span>
-                {isEn ? 'Grade' : 'Hạng'} {gradeResult.grade} ({gradeResult.score}/100)
+                {tx({ vi: 'Hạng', en: 'Grade', zh: '评级' })} {gradeResult.grade} ({gradeResult.score}/100)
               </span>
             </div>
             <button
@@ -211,7 +202,7 @@ export const SimActionBar: React.FC<{
               className="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold inline-flex items-center gap-1.5"
             >
               <Bot className="w-3.5 h-3.5" />
-              {isEn ? 'Ask AI to write the report' : 'Nhờ AI viết báo cáo'}
+              {tx({ vi: 'Nhờ AI viết báo cáo', en: 'Ask AI to write the report', zh: '让 AI 撰写报告' })}
             </button>
           </div>
         )}
@@ -222,9 +213,11 @@ export const SimActionBar: React.FC<{
       )}
 
       <p className="text-[10.5px] text-ink-500">
-        {isEn
-          ? 'Campaign rules: Quant Optimizer works in Sandbox only, and using it before a campaign caps the grade at B. Market Research is free in Sandbox; if it is open before or during a campaign, its cost is deducted when the campaign is graded.'
-          : 'Luật chiến dịch: Tối ưu tham chiếu chỉ dùng ở Sandbox, đã dùng rồi mới chạy chiến dịch thì hạng tối đa B. Nghiên cứu thị trường xem miễn phí ở Sandbox; nếu đã mở trước hoặc trong chiến dịch thì chi phí nghiên cứu bị trừ khi chấm điểm.'}
+        {tx({
+          vi: 'Luật chiến dịch: Tối ưu tham chiếu chỉ dùng ở Sandbox, đã dùng rồi mới chạy chiến dịch thì hạng tối đa B. Nghiên cứu thị trường xem miễn phí ở Sandbox; nếu đã mở trước hoặc trong chiến dịch thì chi phí nghiên cứu bị trừ khi chấm điểm.',
+          en: 'Campaign rules: Quant Optimizer works in Sandbox only, and using it before a campaign caps the grade at B. Market Research is free in Sandbox; if it is open before or during a campaign, its cost is deducted when the campaign is graded.',
+          zh: '战役规则：参考优化器仅限沙盒模式使用，若在战役前使用过则最高评级为 B。市场调研在沙盒模式免费，若在战役前或战役中开启，则评分时将扣除相应成本。',
+        })}
       </p>
 
       {notice && (
@@ -255,7 +248,9 @@ export const SvgSimpleLineChart: React.FC<{
   secondaryLabel?: string;
   unit?: string;
   zeroLine?: boolean;
-}> = ({ title, points, primaryLabel = 'Giá trị', secondaryLabel, unit = '', zeroLine = false }) => {
+}> = ({ title, points, primaryLabel, secondaryLabel, unit = '', zeroLine = false }) => {
+  const { tx } = useTranslation();
+  const effectivePrimaryLabel = primaryLabel ?? tx({ vi: 'Giá trị', en: 'Value', zh: '数值' });
   if (points.length === 0) return null;
   const width = 560;
   const height = 200;
@@ -295,7 +290,7 @@ export const SvgSimpleLineChart: React.FC<{
         <div className="flex items-center gap-3 text-[11px] font-semibold">
           <span className="inline-flex items-center gap-1 text-brand-700">
             <span className="w-2.5 h-0.5 bg-brand-600 inline-block" />
-            {primaryLabel}
+            {effectivePrimaryLabel}
           </span>
           {secondaryLabel && (
             <span className="inline-flex items-center gap-1 text-amber-700">

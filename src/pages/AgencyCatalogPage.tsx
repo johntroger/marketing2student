@@ -122,25 +122,26 @@ const OptionRow: React.FC<{
 const GroupTitle: React.FC<{
   vi: string;
   en: string;
+  zh: string;
   selected?: number;
   onClear?: () => void;
-  isEn: boolean;
-}> = ({ vi, en, selected, onClear, isEn }) => (
+  tx: <T,>(v: { vi: T; en: T; zh?: T }) => T;
+}> = ({ vi, en, zh, selected, onClear, tx }) => (
   <div className="flex items-center justify-between mb-2">
     <h4 className="text-xs font-bold uppercase text-ink-900">
-      {isEn ? en : vi}
+      {tx({ vi, en, zh })}
       {selected ? <span className="ml-1 text-brand-600">({selected})</span> : null}
     </h4>
     {selected && onClear ? (
       <button type="button" onClick={onClear} className="text-[10px] font-semibold text-ink-500 hover:text-brand-600">
-        {isEn ? 'Clear' : 'Bỏ chọn'}
+        {tx({ vi: 'Bỏ chọn', en: 'Clear', zh: '清除' })}
       </button>
     ) : null}
   </div>
 );
 
 export const AgencyCatalogPage: React.FC = () => {
-  const { isEn } = useTranslation();
+  const { isEn, tx } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [showAllCats, setShowAllCats] = useState(false);
@@ -290,39 +291,46 @@ export const AgencyCatalogPage: React.FC = () => {
   const paginatedAgencies = filteredAgencies.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
 
   const cityLabel = (c: AgencyCity) => {
-    if (!isEn) return c;
-    if (c === 'TP.HCM') return 'Ho Chi Minh City';
-    if (c === 'Hà Nội') return 'Hanoi';
-    if (c === 'Đà Nẵng') return 'Da Nang';
-    return 'Nationwide';
+    if (c === 'TP.HCM') return tx({ vi: 'TP.HCM', en: 'Ho Chi Minh City', zh: '胡志明市' });
+    if (c === 'Hà Nội') return tx({ vi: 'Hà Nội', en: 'Hanoi', zh: '河内' });
+    if (c === 'Đà Nẵng') return tx({ vi: 'Đà Nẵng', en: 'Da Nang', zh: '岘港' });
+    return tx({ vi: 'Toàn quốc', en: 'Nationwide', zh: '全国' });
   };
 
   const typeLabel = (t: AgencyType) => {
-    if (isEn) return t;
-    if (t === 'Global Network') return 'Global Network (Đa quốc gia)';
-    if (t === 'Regional Network') return 'Mạng lưới Khu vực (APAC/SEA)';
-    if (t === 'Holding Group') return 'Tập đoàn Truyền thông VN';
-    return 'Local Independent (Độc lập)';
+    if (t === 'Global Network') return tx({ vi: 'Global Network (Đa quốc gia)', en: 'Global Network', zh: 'Global Network（跨国网络）' });
+    if (t === 'Regional Network') return tx({ vi: 'Mạng lưới Khu vực (APAC/SEA)', en: 'Regional Network', zh: '区域网络（APAC/SEA）' });
+    if (t === 'Holding Group') return tx({ vi: 'Tập đoàn Truyền thông VN', en: 'Holding Group', zh: '本土传媒集团' });
+    return tx({ vi: 'Local Independent (Độc lập)', en: 'Local Independent', zh: '本土独立代理商' });
   };
 
   const sizeLabel = (s: AgencySize) => {
-    if (isEn) return s;
-    if (s === 'Large (200+)') return 'Quy mô lớn (200+ nhân sự)';
-    if (s === 'Mid-size (50–200)') return 'Quy mô vừa (50–200 nhân sự)';
-    return 'Boutique (< 50 nhân sự)';
+    if (s === 'Large (200+)') return tx({ vi: 'Quy mô lớn (200+ nhân sự)', en: 'Large (200+)', zh: '大型（200+ 人）' });
+    if (s === 'Mid-size (50–200)') return tx({ vi: 'Quy mô vừa (50–200 nhân sự)', en: 'Mid-size (50–200)', zh: '中型（50–200 人）' });
+    return tx({ vi: 'Boutique (< 50 nhân sự)', en: 'Boutique (< 50)', zh: '精品团队（< 50 人）' });
   };
 
-  const flagMeta: Record<FlagKey, { vi: string; en: string; hint: [string, string]; icon: React.ReactNode }> = {
+  const flagMeta: Record<FlagKey, { vi: string; en: string; zh: string; hint: { vi: string; en: string; zh: string }; icon: React.ReactNode }> = {
     featured: {
       vi: 'Agency nổi bật',
       en: 'Featured agencies',
-      hint: ['Các agency tiêu biểu hàng đầu thị trường Việt Nam', 'Flagship agencies in Vietnam'],
+      zh: '精选代理商',
+      hint: {
+        vi: 'Các agency tiêu biểu hàng đầu thị trường Việt Nam',
+        en: 'Flagship agencies in Vietnam',
+        zh: '越南市场代表性标杆代理商',
+      },
       icon: <Sparkles className="w-3 h-3 text-brand-600 shrink-0" />,
     },
     intern: {
       vi: 'Có tuyển Thực tập sinh',
       en: 'Hiring Interns',
-      hint: ['Thường xuyên có vị trí thực tập / fresher cho sinh viên', 'Regularly recruits interns & freshers'],
+      zh: '招收实习生',
+      hint: {
+        vi: 'Thường xuyên có vị trí thực tập / fresher cho sinh viên',
+        en: 'Regularly recruits interns & freshers',
+        zh: '常年开放面向学生的实习与应届生岗位',
+      },
       icon: <GraduationCap className="w-3 h-3 text-teal-600 shrink-0" />,
     },
   };
@@ -340,7 +348,7 @@ export const AgencyCatalogPage: React.FC = () => {
     ...filters.size.map((v) => ({ key: `size-${v}`, label: v, onRemove: () => toggleListValue('size', v) })),
     ...(['featured', 'intern'] as FlagKey[])
       .filter((k) => filters[k])
-      .map((k) => ({ key: k, label: isEn ? flagMeta[k].en : flagMeta[k].vi, onRemove: () => toggleFlag(k) })),
+      .map((k) => ({ key: k, label: tx(flagMeta[k]), onRemove: () => toggleFlag(k) })),
   ];
   const hasActiveFilters = activeChips.length > 0;
 
@@ -392,12 +400,16 @@ export const AgencyCatalogPage: React.FC = () => {
   );
 
   useSEO({
-    title: isEn
-      ? `Vietnam Marketing & Advertising Agency Directory (${agencies.length}+) | Marketing2Student`
-      : `Sàn Agency Việt Nam (${agencies.length}+ Công Ty Truyền Thông, Quảng Cáo & Marketing) | Marketing2Student`,
-    description: isEn
-      ? `Explore ${agencies.length}+ top advertising, PR, digital, media, branding, SEO, and event agencies in Vietnam with overview, services, internship tips, and official websites.`
-      : `Tra cứu ${agencies.length}+ công ty Agency truyền thông, quảng cáo, digital marketing, PR, media, branding, SEO, sự kiện và production house uy tín tại Việt Nam kèm giới thiệu và link website chính thức.`,
+    title: tx({
+      vi: `Sàn Agency Việt Nam (${agencies.length}+ Công Ty Truyền Thông, Quảng Cáo & Marketing) | Marketing2Student`,
+      en: `Vietnam Marketing & Advertising Agency Directory (${agencies.length}+) | Marketing2Student`,
+      zh: `越南营销与广告代理商目录（${agencies.length}+） | Marketing2Student`,
+    }),
+    description: tx({
+      vi: `Tra cứu ${agencies.length}+ công ty Agency truyền thông, quảng cáo, digital marketing, PR, media, branding, SEO, sự kiện và production house uy tín tại Việt Nam kèm giới thiệu và link website chính thức.`,
+      en: `Explore ${agencies.length}+ top advertising, PR, digital, media, branding, SEO, and event agencies in Vietnam with overview, services, internship tips, and official websites.`,
+      zh: `浏览越南 ${agencies.length}+ 家顶尖广告、公关、数字营销、媒介、品牌、SEO 与活动策划机构，附简介、实习建议与官网链接。`,
+    }),
     canonicalUrl: 'https://marketing2student.com/san-agency',
     jsonLdSchemas: jsonLd,
   });
@@ -407,18 +419,18 @@ export const AgencyCatalogPage: React.FC = () => {
       <div className="flex items-center justify-between pb-3 border-b border-slate-200">
         <div className="flex items-center gap-2 font-extrabold text-xs uppercase tracking-wider text-ink-900">
           <Filter className="w-4 h-4 text-brand-600" />
-          <span>{isEn ? 'AGENCY FILTERS' : 'BỘ LỌC AGENCY'}</span>
+          <span>{tx({ vi: 'BỘ LỌC AGENCY', en: 'AGENCY FILTERS', zh: '代理商筛选' })}</span>
         </div>
         {hasActiveFilters && (
           <button type="button" onClick={handleClearFilters} className="text-[10px] font-bold text-rose-600 hover:underline">
-            {isEn ? 'Reset all' : 'Xóa tất cả'}
+            {tx({ vi: 'Xóa tất cả', en: 'Reset all', zh: '重置全部' })}
           </button>
         )}
       </div>
 
       {/* Quick flags */}
       <div>
-        <GroupTitle isEn={isEn} vi="Ưu Tiên Chọn Lọc" en="Highlights" />
+        <GroupTitle tx={tx} vi="Ưu Tiên Chọn Lọc" en="Highlights" zh="精选筛选" />
         <div className="space-y-1 text-xs">
           {(['featured', 'intern'] as FlagKey[]).map((k) => (
             <OptionRow
@@ -426,11 +438,11 @@ export const AgencyCatalogPage: React.FC = () => {
               on={filters[k]}
               count={counts[k]}
               onClick={() => toggleFlag(k)}
-              title={isEn ? flagMeta[k].hint[1] : flagMeta[k].hint[0]}
+              title={tx(flagMeta[k].hint)}
               label={
                 <span className="inline-flex items-center gap-1.5">
                   {flagMeta[k].icon}
-                  {isEn ? flagMeta[k].en : flagMeta[k].vi}
+                  {tx(flagMeta[k])}
                 </span>
               }
             />
@@ -441,9 +453,10 @@ export const AgencyCatalogPage: React.FC = () => {
       {/* Specialty Category */}
       <div className="pt-3 border-t border-slate-200">
         <GroupTitle
-          isEn={isEn}
+          tx={tx}
           vi="Chuyên Môn Chính"
           en="Specialty"
+          zh="核心专长"
           selected={filters.cat.length}
           onClear={() => clearGroup('cat')}
         />
@@ -466,12 +479,12 @@ export const AgencyCatalogPage: React.FC = () => {
             >
               <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showAllCats ? 'rotate-180' : ''}`} />
               {showAllCats
-                ? isEn
-                  ? 'Show less'
-                  : 'Thu gọn'
-                : isEn
-                  ? `Show all ${agencyCategories.length} specialties`
-                  : `Xem đủ ${agencyCategories.length} chuyên môn`}
+                ? tx({ vi: 'Thu gọn', en: 'Show less', zh: '收起' })
+                : tx({
+                    vi: `Xem đủ ${agencyCategories.length} chuyên môn`,
+                    en: `Show all ${agencyCategories.length} specialties`,
+                    zh: `查看全部 ${agencyCategories.length} 项专长`,
+                  })}
             </button>
           )}
         </div>
@@ -480,9 +493,10 @@ export const AgencyCatalogPage: React.FC = () => {
       {/* City / Location */}
       <div className="pt-3 border-t border-slate-200">
         <GroupTitle
-          isEn={isEn}
+          tx={tx}
           vi="Khu Vực Hoạt Động"
           en="City / Region"
+          zh="城市 / 区域"
           selected={filters.city.length}
           onClear={() => clearGroup('city')}
         />
@@ -507,9 +521,10 @@ export const AgencyCatalogPage: React.FC = () => {
       {/* Agency Type */}
       <div className="pt-3 border-t border-slate-200">
         <GroupTitle
-          isEn={isEn}
+          tx={tx}
           vi="Loại Hình Agency"
           en="Agency Type"
+          zh="机构类型"
           selected={filters.type.length}
           onClear={() => clearGroup('type')}
         />
@@ -529,9 +544,10 @@ export const AgencyCatalogPage: React.FC = () => {
       {/* Company Size */}
       <div className="pt-3 border-t border-slate-200">
         <GroupTitle
-          isEn={isEn}
+          tx={tx}
           vi="Quy Mô Nhân Sự"
           en="Company Size"
+          zh="公司规模"
           selected={filters.size.length}
           onClear={() => clearGroup('size')}
         />
@@ -562,14 +578,16 @@ export const AgencyCatalogPage: React.FC = () => {
           <div className="flex items-center justify-between text-xs font-extrabold">
             <span className="flex items-center gap-1.5">
               <Wrench className="w-3.5 h-3.5 text-sky-300" />
-              <span>{isEn ? `MarTech Hub (${marketingTools.length}+)` : `Sàn Công Cụ (${marketingTools.length}+)`}</span>
+              <span>{tx({ vi: `Sàn Công Cụ (${marketingTools.length}+)`, en: `MarTech Hub (${marketingTools.length}+)`, zh: `营销工具库（${marketingTools.length}+）` })}</span>
             </span>
             <ChevronRight className="w-3.5 h-3.5 text-white" />
           </div>
           <p className="text-[11px] text-slate-200 leading-snug">
-            {isEn
-              ? 'Discover top SEO, Analytics, Social & CRM tools used by Vietnam agencies.'
-              : 'Khám phá bộ công cụ SEO, Analytics, Social & CRM mà các Agency đang dùng.'}
+            {tx({
+              vi: 'Khám phá bộ công cụ SEO, Analytics, Social & CRM mà các Agency đang dùng.',
+              en: 'Discover top SEO, Analytics, Social & CRM tools used by Vietnam agencies.',
+              zh: '探索越南代理商常用的 SEO、数据分析、社媒与 CRM 工具。',
+            })}
           </p>
         </Link>
         <Link
@@ -579,25 +597,27 @@ export const AgencyCatalogPage: React.FC = () => {
           <div className="flex items-center justify-between text-xs font-extrabold">
             <span className="flex items-center gap-1.5">
               <Bot className="w-3.5 h-3.5 text-amber-300" />
-              <span>{isEn ? `AI Tools Hub (${aiTools.length}+)` : `Sàn AI Tools (${aiTools.length}+)`}</span>
+              <span>{tx({ vi: `Sàn AI Tools (${aiTools.length}+)`, en: `AI Tools Hub (${aiTools.length}+)`, zh: `AI 工具库（${aiTools.length}+）` })}</span>
             </span>
             <ChevronRight className="w-3.5 h-3.5 text-white" />
           </div>
           <p className="text-[11px] text-slate-200 leading-snug">
-            {isEn
-              ? 'AI tools for copywriting, visuals, video, decks & research.'
-              : 'Công cụ AI viết content, tạo ảnh/video, làm slide và nghiên cứu.'}
+            {tx({
+              vi: 'Công cụ AI viết content, tạo ảnh/video, làm slide và nghiên cứu.',
+              en: 'AI tools for copywriting, visuals, video, decks & research.',
+              zh: '用于文案写作、视觉生成、视频、PPT 与调研的 AI 工具。',
+            })}
           </p>
         </Link>
       </div>
     </div>
   );
 
-  const sortLabels: Record<SortKey, [string, string]> = {
-    featured: ['Nổi bật trước', 'Featured first'],
-    name: ['Tên A–Z', 'Name A–Z'],
-    oldest: ['Lâu đời nhất', 'Oldest first'],
-    size: ['Quy mô lớn nhất', 'Largest first'],
+  const sortLabels: Record<SortKey, { vi: string; en: string; zh: string }> = {
+    featured: { vi: 'Nổi bật trước', en: 'Featured first', zh: '精选优先' },
+    name: { vi: 'Tên A–Z', en: 'Name A–Z', zh: '名称 A–Z' },
+    oldest: { vi: 'Lâu đời nhất', en: 'Oldest first', zh: '成立最早' },
+    size: { vi: 'Quy mô lớn nhất', en: 'Largest first', zh: '规模最大' },
   };
 
   return (
@@ -608,11 +628,11 @@ export const AgencyCatalogPage: React.FC = () => {
           {/* Breadcrumb */}
           <nav className="flex items-center gap-1.5 text-xs text-ink-500 mb-3" aria-label="Breadcrumb">
             <Link to="/" className="hover:text-brand-600 transition-colors">
-              {isEn ? 'Home' : 'Trang chủ'}
+              {tx({ vi: 'Trang chủ', en: 'Home', zh: '首页' })}
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
             <span className="font-semibold text-ink-900">
-              {isEn ? 'Vietnam Agency Directory' : 'Sàn Agency Việt Nam'}
+              {tx({ vi: 'Sàn Agency Việt Nam', en: 'Vietnam Agency Directory', zh: '越南 Agency 目录' })}
             </span>
           </nav>
 
@@ -621,20 +641,26 @@ export const AgencyCatalogPage: React.FC = () => {
               <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-[11px] font-bold mb-2">
                 <Building2 className="w-3.5 h-3.5" />
                 <span>
-                  {isEn
-                    ? `${agencies.length} Verified Agencies • ${agencyCategories.length} Specialties`
-                    : `${agencies.length} Agency Uy Tín • ${agencyCategories.length} Nhóm Chuyên Môn`}
+                  {tx({
+                    vi: `${agencies.length} Agency Uy Tín • ${agencyCategories.length} Nhóm Chuyên Môn`,
+                    en: `${agencies.length} Verified Agencies • ${agencyCategories.length} Specialties`,
+                    zh: `${agencies.length} 家精选代理商 • ${agencyCategories.length} 大专业领域`,
+                  })}
                 </span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-black text-ink-900 tracking-tight">
-                {isEn
-                  ? 'Vietnam Marketing & Advertising Agency Hub'
-                  : 'Sàn Agency Truyền Thông, Quảng Cáo & Marketing Việt Nam'}
+                {tx({
+                  vi: 'Sàn Agency Truyền Thông, Quảng Cáo & Marketing Việt Nam',
+                  en: 'Vietnam Marketing & Advertising Agency Hub',
+                  zh: '越南传播、广告与市场营销代理商目录',
+                })}
               </h1>
               <p className="text-xs sm:text-sm text-ink-600 mt-1.5 leading-relaxed">
-                {isEn
-                  ? 'Browse Vietnam’s leading Creative, Digital, Performance, PR, Media, Branding, SEO, Social/KOL, Event, and Production agencies — complete with concise profiles, internship guidance, and official website links.'
-                  : 'Tổng hợp các công ty Agency truyền thông, quảng cáo, sáng tạo, digital, PR, media, branding, SEO, sự kiện và production house hàng đầu tại Việt Nam — kèm giới thiệu sơ lược, định hướng thực tập và link website chính thức.'}
+                {tx({
+                  vi: 'Tổng hợp các công ty Agency truyền thông, quảng cáo, sáng tạo, digital, PR, media, branding, SEO, sự kiện và production house hàng đầu tại Việt Nam — kèm giới thiệu sơ lược, định hướng thực tập và link website chính thức.',
+                  en: 'Browse Vietnam’s leading Creative, Digital, Performance, PR, Media, Branding, SEO, Social/KOL, Event, and Production agencies — complete with concise profiles, internship guidance, and official website links.',
+                  zh: '汇集越南顶尖创意、数字、效果、公关、媒介、品牌、SEO、社媒/KOL、活动及制作机构——提供简介、实习指引与官网直达。',
+                })}
               </p>
             </div>
 
@@ -646,11 +672,11 @@ export const AgencyCatalogPage: React.FC = () => {
                   type="text"
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
-                  placeholder={
-                    isEn
-                      ? 'Search agency, service, client, city...'
-                      : 'Tìm tên agency, dịch vụ, khách hàng, TP...'
-                  }
+                  placeholder={tx({
+                    vi: 'Tìm tên agency, dịch vụ, khách hàng, TP...',
+                    en: 'Search agency, service, client, city...',
+                    zh: '搜索机构名称、服务、客户、城市...',
+                  })}
                   className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-brand-600 focus:ring-2 focus:ring-brand-100 text-xs sm:text-sm text-ink-900 placeholder:text-ink-400 outline-none transition-all"
                 />
                 {searchInput && (
@@ -668,7 +694,7 @@ export const AgencyCatalogPage: React.FC = () => {
                 )}
               </div>
               <div className="flex flex-wrap items-center gap-1.5 mt-2 text-[11px] text-ink-500">
-                <span className="font-semibold">{isEn ? 'Popular:' : 'Phổ biến:'}</span>
+                <span className="font-semibold">{tx({ vi: 'Phổ biến:', en: 'Popular:', zh: '热门：' })}</span>
                 {['Ogilvy', 'Dentsu', 'SEONGON', 'PMAX', 'Vero', 'Rice'].map((kw) => (
                   <button
                     key={kw}
@@ -694,7 +720,7 @@ export const AgencyCatalogPage: React.FC = () => {
                   : 'bg-white text-ink-700 border-slate-200 hover:border-brand-400 hover:text-brand-700'
               }`}
             >
-              {isEn ? `All (${agencies.length})` : `Tất cả (${agencies.length})`}
+              {tx({ vi: `Tất cả (${agencies.length})`, en: `All (${agencies.length})`, zh: `全部（${agencies.length}）` })}
             </button>
             {agencyCategories.map((c) => {
               const active = filters.cat.includes(c.slug);
@@ -739,7 +765,7 @@ export const AgencyCatalogPage: React.FC = () => {
                   className="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-ink-800 hover:bg-slate-50"
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5 text-brand-600" />
-                  <span>{isEn ? 'Filters' : 'Bộ lọc'}</span>
+                  <span>{tx({ vi: 'Bộ lọc', en: 'Filters', zh: '筛选' })}</span>
                   {activeChips.length > 0 && (
                     <span className="px-1.5 py-0.2 rounded-full bg-brand-600 text-white text-[10px]">
                       {activeChips.length}
@@ -747,9 +773,11 @@ export const AgencyCatalogPage: React.FC = () => {
                   )}
                 </button>
                 <p className="text-xs text-ink-600">
-                  {isEn ? 'Showing ' : 'Hiển thị '}
-                  <strong className="text-ink-900 tabular-nums">{filteredAgencies.length}</strong>
-                  {isEn ? ` of ${agencies.length} agencies` : ` / ${agencies.length} agency`}
+                  {tx({
+                    vi: <>Hiển thị <strong className="text-ink-900 tabular-nums">{filteredAgencies.length}</strong> / {agencies.length} agency</>,
+                    en: <>Showing <strong className="text-ink-900 tabular-nums">{filteredAgencies.length}</strong> of {agencies.length} agencies</>,
+                    zh: <>显示 <strong className="text-ink-900 tabular-nums">{filteredAgencies.length}</strong> / {agencies.length} 家机构</>,
+                  })}
                 </p>
               </div>
 
@@ -764,7 +792,7 @@ export const AgencyCatalogPage: React.FC = () => {
                         sortBy === s ? 'bg-white text-brand-700 shadow-2xs' : 'text-ink-600 hover:text-ink-900'
                       }`}
                     >
-                      {isEn ? sortLabels[s][1] : sortLabels[s][0]}
+                      {tx(sortLabels[s])}
                     </button>
                   ))}
                 </div>
@@ -774,10 +802,14 @@ export const AgencyCatalogPage: React.FC = () => {
                     type="button"
                     onClick={copyLink}
                     className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-brand-400 text-[11px] font-semibold text-ink-700 hover:text-brand-700 bg-white transition-colors"
-                    title={isEn ? 'Copy filtered link' : 'Sao chép đường dẫn bộ lọc'}
+                    title={tx({ vi: 'Sao chép đường dẫn bộ lọc', en: 'Copy filtered link', zh: '复制筛选链接' })}
                   >
                     <Link2 className="w-3.5 h-3.5" />
-                    <span>{copied ? (isEn ? 'Copied!' : 'Đã chép!') : isEn ? 'Share' : 'Chia sẻ'}</span>
+                    <span>
+                      {copied
+                        ? tx({ vi: 'Đã chép!', en: 'Copied!', zh: '已复制！' })
+                        : tx({ vi: 'Chia sẻ', en: 'Share', zh: '分享' })}
+                    </span>
                   </button>
                 )}
               </div>
@@ -803,7 +835,7 @@ export const AgencyCatalogPage: React.FC = () => {
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-rose-600 hover:bg-rose-50 transition-colors"
                 >
                   <RotateCcw className="w-3 h-3" />
-                  <span>{isEn ? 'Clear all' : 'Xóa bộ lọc'}</span>
+                  <span>{tx({ vi: 'Xóa bộ lọc', en: 'Clear all', zh: '清除全部' })}</span>
                 </button>
               </div>
             )}
@@ -819,12 +851,14 @@ export const AgencyCatalogPage: React.FC = () => {
               <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center space-y-3">
                 <Globe2 className="w-10 h-10 text-slate-300 mx-auto" />
                 <h3 className="text-base font-extrabold text-ink-900">
-                  {isEn ? 'No matching agencies found' : 'Không tìm thấy agency phù hợp'}
+                  {tx({ vi: 'Không tìm thấy agency phù hợp', en: 'No matching agencies found', zh: '未找到匹配机构' })}
                 </h3>
                 <p className="text-xs text-ink-500 max-w-md mx-auto">
-                  {isEn
-                    ? 'Try broadening your search keywords or resetting some filters.'
-                    : 'Hãy thử đổi từ khóa tìm kiếm hoặc bỏ bớt một số bộ lọc ở cột bên trái.'}
+                  {tx({
+                    vi: 'Hãy thử đổi từ khóa tìm kiếm hoặc bỏ bớt một số bộ lọc ở cột bên trái.',
+                    en: 'Try broadening your search keywords or resetting some filters.',
+                    zh: '请尝试更换搜索关键词或清除部分筛选条件。',
+                  })}
                 </p>
                 <button
                   type="button"
@@ -832,7 +866,7 @@ export const AgencyCatalogPage: React.FC = () => {
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  <span>{isEn ? 'Reset all filters' : 'Đặt lại tất cả bộ lọc'}</span>
+                  <span>{tx({ vi: 'Đặt lại tất cả bộ lọc', en: 'Reset all filters', zh: '重置全部筛选' })}</span>
                 </button>
               </div>
             )}
@@ -890,7 +924,7 @@ export const AgencyCatalogPage: React.FC = () => {
           >
             <div className="flex items-center justify-between mb-4">
               <span className="font-extrabold text-sm text-ink-900">
-                {isEn ? 'Filter Agencies' : 'Lọc Agency'}
+                {tx({ vi: 'Lọc Agency', en: 'Filter Agencies', zh: '筛选代理商' })}
               </span>
               <button
                 type="button"

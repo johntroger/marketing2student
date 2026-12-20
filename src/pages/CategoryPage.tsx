@@ -40,7 +40,7 @@ import {
 } from 'lucide-react';
 
 export const CategoryPage: React.FC = () => {
-  const { lang, isEn } = useTranslation();
+  const { lang, isEn, tx } = useTranslation();
   const { slug } = useParams<{ slug: string }>();
   const { hash } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -172,13 +172,23 @@ export const CategoryPage: React.FC = () => {
 
   useSEO({
     title: category
-      ? isEn
-        ? `${category.name} — Applied Marketing & Case Studies | Marketing2Student`
-        : `${category.name} — Kiến Thức & Tình Huống Thực Chiến | Marketing2Student`
-      : isEn
-        ? 'Marketing Topic | Marketing2Student'
-        : 'Chuyên mục Marketing',
-    description: category?.description || (isEn ? 'Explore in-depth marketing articles by topic.' : 'Khám phá bài viết chuyên sâu theo chuyên mục tại Marketing2Student.'),
+      ? tx({
+          vi: `${category.name} — Kiến Thức & Tình Huống Thực Chiến | Marketing2Student`,
+          en: `${category.name} — Applied Marketing & Case Studies | Marketing2Student`,
+          zh: `${category.name} — 营销知识与实战案例 | Marketing2Student`,
+        })
+      : tx({
+          vi: 'Chuyên mục Marketing',
+          en: 'Marketing Topic | Marketing2Student',
+          zh: '营销专题 | Marketing2Student',
+        }),
+    description:
+      category?.description ||
+      tx({
+        vi: 'Khám phá bài viết chuyên sâu theo chuyên mục tại Marketing2Student.',
+        en: 'Explore in-depth marketing articles by topic.',
+        zh: '按专题浏览 Marketing2Student 深度营销文章。',
+      }),
     canonicalUrl: category ? `https://marketing2student.com/category/${category.slug}` : 'https://marketing2student.com/blog',
     keywords: category ? [category.name, 'marketing2student', 'Tung Tran MBA', 'digital marketing'] : [],
     jsonLdSchemas: category ? [
@@ -193,7 +203,7 @@ export const CategoryPage: React.FC = () => {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         'itemListElement': [
-          { '@type': 'ListItem', 'position': 1, 'name': isEn ? 'Home' : 'Trang chủ', 'item': 'https://marketing2student.com/' },
+          { '@type': 'ListItem', 'position': 1, 'name': tx({ vi: 'Trang chủ', en: 'Home', zh: '首页' }), 'item': 'https://marketing2student.com/' },
           { '@type': 'ListItem', 'position': 2, 'name': 'Blog', 'item': 'https://marketing2student.com/blog' },
           { '@type': 'ListItem', 'position': 3, 'name': category.name, 'item': `https://marketing2student.com/category/${category.slug}` }
         ]
@@ -224,16 +234,20 @@ export const CategoryPage: React.FC = () => {
           <div className="bg-white p-12 rounded-xl shadow-soft border border-slate-200">
             <BookOpen className="w-16 h-16 text-slate-300 mx-auto mb-4" />
             <h2 className="text-xl font-bold text-ink-900">
-              {isEn ? 'Topic Not Found' : 'Không tìm thấy chuyên mục yêu cầu'}
+              {tx({ vi: 'Không tìm thấy chuyên mục yêu cầu', en: 'Topic Not Found', zh: '未找到该专题' })}
             </h2>
             <p className="mt-2 text-sm text-ink-500">
-              {isEn ? 'The topic you requested does not exist or has moved.' : 'Chuyên mục bạn tìm kiếm không tồn tại hoặc đã được chuyển đường dẫn.'}
+              {tx({
+                vi: 'Chuyên mục bạn tìm kiếm không tồn tại hoặc đã được chuyển đường dẫn.',
+                en: 'The topic you requested does not exist or has moved.',
+                zh: '您访问的专题不存在或已迁移。',
+              })}
             </p>
             <Link
               to="/blog"
               className="mt-6 inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-brand-600 text-white text-xs font-bold uppercase tracking-wider hover:bg-brand-700 transition-colors shadow-xs"
             >
-              <span>{isEn ? 'Back to Articles Library' : 'Về Thư Viện Bài Viết'}</span>
+              <span>{tx({ vi: 'Về Thư Viện Bài Viết', en: 'Back to Articles Library', zh: '返回文章库' })}</span>
             </Link>
           </div>
         </div>
@@ -247,9 +261,9 @@ export const CategoryPage: React.FC = () => {
       <div className="bg-white border-b border-slate-200/90 py-7 shadow-xs">
         <div className="w-full px-4 sm:px-6 lg:px-10">
           <div className="flex items-center gap-2 text-xs text-ink-500 mb-3">
-            <Link to="/" className="text-brand-600 hover:underline">{isEn ? 'Home' : 'Trang chủ'}</Link>
+            <Link to="/" className="text-brand-600 hover:underline">{tx({ vi: 'Trang chủ', en: 'Home', zh: '首页' })}</Link>
             <span>›</span>
-            <Link to="/blog" className="text-brand-600 hover:underline">{isEn ? 'Articles Library' : 'Thư viện Blog'}</Link>
+            <Link to="/blog" className="text-brand-600 hover:underline">{tx({ vi: 'Thư viện Blog', en: 'Articles Library', zh: '文章库' })}</Link>
             <span>›</span>
             <span className="text-ink-900 font-bold">{category.name}</span>
           </div>
@@ -258,7 +272,7 @@ export const CategoryPage: React.FC = () => {
             <div>
               <div className="flex items-center gap-2.5 mb-1.5">
                 <span className="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-brand-100 text-ink-900 border border-brand-200">
-                  {isEn ? 'MARKETING PILLAR' : 'CHUYÊN MỤC MARKETING'}
+                  {tx({ vi: 'CHUYÊN MỤC MARKETING', en: 'MARKETING PILLAR', zh: '营销核心专栏' })}
                 </span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink-900">
@@ -273,14 +287,14 @@ export const CategoryPage: React.FC = () => {
               <div className="text-center px-2">
                 <div className="text-lg font-black text-ink-900">{categoryArticles.length}</div>
                 <div className="text-[10px] uppercase text-ink-600 font-bold">
-                  {isEn ? 'Articles' : 'Bài viết'}
+                  {tx({ vi: 'Bài viết', en: 'Articles', zh: '文章' })}
                 </div>
               </div>
               <div className="w-px h-8 bg-brand-200" />
               <div className="text-center px-2">
                 <div className="text-lg font-black text-brand-600">{practicalCount}</div>
                 <div className="text-[10px] uppercase text-ink-600 font-bold">
-                  {isEn ? 'Hands-on Labs' : 'Bài thực hành'}
+                  {tx({ vi: 'Bài thực hành', en: 'Hands-on Labs', zh: '实操练习' })}
                 </div>
               </div>
             </div>
@@ -306,7 +320,7 @@ export const CategoryPage: React.FC = () => {
           <aside className="lg:col-span-1 hidden lg:block bg-white p-4 rounded-xl shadow-soft border border-slate-200 h-fit space-y-5">
             <div className="flex items-center gap-2 pb-3 border-b border-slate-200 font-extrabold text-xs uppercase tracking-wider text-ink-900">
               <Filter className="w-4 h-4 text-brand-600" />
-              <span>{isEn ? 'TOPICS' : 'CHUYÊN MỤC'}</span>
+              <span>{tx({ vi: 'CHUYÊN MỤC', en: 'TOPICS', zh: '专栏分类' })}</span>
             </div>
 
             <div className="space-y-1 text-xs">
@@ -314,7 +328,13 @@ export const CategoryPage: React.FC = () => {
                 to="/blog"
                 className="w-full flex items-center justify-between py-1.5 px-2 rounded text-left transition-colors text-ink-600 hover:text-brand-600 hover:bg-slate-50"
               >
-                <span>{isEn ? `All Articles (${publishedArticles.length})` : `Tất Cả Bài Viết (${publishedArticles.length})`}</span>
+                <span>
+                  {tx({
+                    vi: `Tất Cả Bài Viết (${publishedArticles.length})`,
+                    en: `All Articles (${publishedArticles.length})`,
+                    zh: `全部文章（${publishedArticles.length}）`,
+                  })}
+                </span>
               </Link>
               {localizedCategories.map((c) => {
                 const isCurrent = c.slug === category.slug;
@@ -335,7 +355,7 @@ export const CategoryPage: React.FC = () => {
 
             <div className="pt-3 border-t border-slate-200">
               <h4 className="text-xs font-bold uppercase mb-2 text-ink-900">
-                {isEn ? 'Learning Mode' : 'Định Dạng Học Tập'}
+                {tx({ vi: 'Định Dạng Học Tập', en: 'Learning Mode', zh: '学习模式' })}
               </h4>
               <label
                 onClick={() => updateParams({ exercise: onlyExercise ? null : '1' })}
@@ -346,13 +366,13 @@ export const CategoryPage: React.FC = () => {
                 }`}>
                   {onlyExercise && <Check className="w-2.5 h-2.5 stroke-[3]" />}
                 </span>
-                <span>{isEn ? 'Includes Hands-on Exercise' : 'Có Bài Tập Thực Hành'}</span>
+                <span>{tx({ vi: 'Có Bài Tập Thực Hành', en: 'Includes Hands-on Exercise', zh: '含实操练习' })}</span>
               </label>
             </div>
 
             <div className="pt-3 border-t border-slate-200">
               <h4 className="text-xs font-bold uppercase mb-2 text-ink-900">
-                {isEn ? 'Article Format' : 'Dạng Bài Viết'}
+                {tx({ vi: 'Dạng Bài Viết', en: 'Article Format', zh: '文章体裁' })}
               </h4>
               <div className="space-y-1 text-xs">
                 {localizedFormats.map((f) => {
@@ -384,7 +404,7 @@ export const CategoryPage: React.FC = () => {
                   className="w-full flex items-center justify-center gap-1.5 py-2 px-3 bg-ink-900 text-white text-xs font-bold rounded-lg shadow-xs hover:bg-ink-800 transition-colors"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  <span>{isEn ? 'RESET FILTERS' : 'XÓA BỘ LỌC'}</span>
+                  <span>{tx({ vi: 'XÓA BỘ LỌC', en: 'RESET FILTERS', zh: '重置筛选' })}</span>
                 </button>
               </div>
             )}
@@ -395,21 +415,27 @@ export const CategoryPage: React.FC = () => {
             {activeTopic && (
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-sm sm:text-base font-extrabold text-ink-900">
-                  {isEn
-                    ? `Articles on ${activeTopic.leaf.nameEn} (${baseArticles.length})`
-                    : `Bài viết về ${activeTopic.leaf.name} (${baseArticles.length})`}
+                  {tx({
+                    vi: `Bài viết về ${activeTopic.leaf.name} (${baseArticles.length})`,
+                    en: `Articles on ${activeTopic.leaf.nameEn} (${baseArticles.length})`,
+                    zh: `关于 ${activeTopic.leaf.nameEn} 的文章（${baseArticles.length}）`,
+                  })}
                 </h2>
                 <button
                   onClick={() => handleSelectLeaf(null)}
                   className="text-xs font-bold text-brand-600 hover:underline"
                 >
-                  {isEn ? `All ${category.name} articles` : `Xem tất cả bài trong ${category.name}`}
+                  {tx({
+                    vi: `Xem tất cả bài trong ${category.name}`,
+                    en: `All ${category.name} articles`,
+                    zh: `查看 ${category.name} 全部文章`,
+                  })}
                 </button>
               </div>
             )}
             <div className="bg-slate-200/70 p-3 rounded-lg flex flex-wrap items-center justify-between gap-3 text-xs">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-ink-600 font-medium">{isEn ? 'Sort by:' : 'Sắp xếp theo:'}</span>
+                <span className="text-ink-600 font-medium">{tx({ vi: 'Sắp xếp theo:', en: 'Sort by:', zh: '排序：' })}</span>
                 <button
                   onClick={() => updateParams({ sort: null })}
                   className={`px-4 py-1.5 rounded font-semibold transition-all ${
@@ -418,7 +444,7 @@ export const CategoryPage: React.FC = () => {
                       : 'bg-white text-ink-800 hover:bg-slate-50'
                   }`}
                 >
-                  {isEn ? 'Latest' : 'Mới nhất'}
+                  {tx({ vi: 'Mới nhất', en: 'Latest', zh: '最新' })}
                 </button>
                 <button
                   onClick={() => updateParams({ sort: 'practical' })}
@@ -429,7 +455,7 @@ export const CategoryPage: React.FC = () => {
                   }`}
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>{isEn ? 'Hands-on Labs' : 'Có bài tập thực hành'}</span>
+                  <span>{tx({ vi: 'Có bài tập thực hành', en: 'Hands-on Labs', zh: '含实操练习' })}</span>
                 </button>
                 <button
                   onClick={() => updateParams({ sort: 'academic' })}
@@ -439,7 +465,7 @@ export const CategoryPage: React.FC = () => {
                       : 'bg-white text-ink-800 hover:bg-slate-50'
                   }`}
                 >
-                  {isEn ? 'Cited Research' : 'Trích dẫn nghiên cứu'}
+                  {tx({ vi: 'Trích dẫn nghiên cứu', en: 'Cited Research', zh: '含学术引用' })}
                 </button>
               </div>
 
@@ -477,32 +503,32 @@ export const CategoryPage: React.FC = () => {
                 <BookOpen className="w-12 h-12 text-slate-300 mx-auto mb-3" />
                 <h3 className="text-sm font-bold text-ink-800">
                   {activeTopic && baseArticles.length === 0
-                    ? isEn
-                      ? 'No articles for this topic yet'
-                      : 'Chưa có bài viết cho chủ đề này'
-                    : isEn
-                      ? 'No matching articles found'
-                      : 'Không tìm thấy bài viết phù hợp'}
+                    ? tx({ vi: 'Chưa có bài viết cho chủ đề này', en: 'No articles for this topic yet', zh: '该主题暂无文章' })
+                    : tx({ vi: 'Không tìm thấy bài viết phù hợp', en: 'No matching articles found', zh: '未找到匹配文章' })}
                 </h3>
                 {activeTopic && baseArticles.length === 0 && Boolean(activeTopic.leaf.tools?.length) && (
                   <p className="text-xs text-ink-600 mt-1">
-                    {isEn
-                      ? 'In the meantime, try the practice tools listed above.'
-                      : 'Trong lúc chờ bài, bạn có thể thử các công cụ thực hành ở phía trên.'}
+                    {tx({
+                      vi: 'Trong lúc chờ bài, bạn có thể thử các công cụ thực hành ở phía trên.',
+                      en: 'In the meantime, try the practice tools listed above.',
+                      zh: '等待文章发布期间，您可以先体验上方的实操工具。',
+                    })}
                   </p>
                 )}
                 {activeTopic && baseArticles.length === 0 && !activeTopic.leaf.tools?.length && (
                   <p className="text-xs text-ink-600 mt-1">
-                    {isEn
-                      ? 'Read the topic introduction above or choose a topic with an article count.'
-                      : 'Đọc phần giới thiệu phía trên hoặc chọn chủ đề có hiển thị số bài.'}
+                    {tx({
+                      vi: 'Đọc phần giới thiệu phía trên hoặc chọn chủ đề có hiển thị số bài.',
+                      en: 'Read the topic introduction above or choose a topic with an article count.',
+                      zh: '请阅读上方主题简介，或选择标注文章数量的主题。',
+                    })}
                   </p>
                 )}
                 <button
                   onClick={handleClearFilters}
                   className="mt-4 px-4 py-2 bg-brand-600 text-white text-xs font-bold rounded uppercase tracking-wider"
                 >
-                  {isEn ? 'RESET FILTERS' : 'XÓA BỘ LỌC'}
+                  {tx({ vi: 'XÓA BỘ LỌC', en: 'RESET FILTERS', zh: '重置筛选' })}
                 </button>
               </div>
             )}
@@ -546,21 +572,21 @@ export const CategoryPage: React.FC = () => {
             <div className="bg-white p-6 sm:p-8 rounded-xl border border-slate-200 mt-8 space-y-6 text-ink-800 shadow-soft">
               <div>
                 <span className="text-[10px] font-black uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-1 rounded border border-brand-200">
-                  {isEn ? 'ACADEMIC & APPLIED METHODOLOGY' : 'PHƯƠNG PHÁP HỌC THUẬT & THỰC CHIẾN'}
+                  {tx({ vi: 'PHƯƠNG PHÁP HỌC THUẬT & THỰC CHIẾN', en: 'ACADEMIC & APPLIED METHODOLOGY', zh: '学术与实战方法论' })}
                 </span>
                 <h2 className="text-lg font-bold text-ink-900 mt-2">
-                  {isEn ? `Learning Roadmap for ${category.name}` : `Định hướng học tập chuyên mục ${category.name}`}
+                  {tx({
+                    vi: `Định hướng học tập chuyên mục ${category.name}`,
+                    en: `Learning Roadmap for ${category.name}`,
+                    zh: `「${category.name}」学习路线图`,
+                  })}
                 </h2>
                 <p className="text-xs text-ink-600 mt-1 leading-relaxed">
-                  {isEn ? (
-                    <>
-                      Articles under <strong>{category.name}</strong> on Marketing2Student are designed to bridge academic marketing frameworks with day-to-day campaign optimization decisions.
-                    </>
-                  ) : (
-                    <>
-                      Các bài viết thuộc chuyên mục <strong>{category.name}</strong> trên Marketing2Student được biên soạn nhằm thu hẹp khoảng cách giữa lý thuyết học thuật trên giảng đường và quyết định tối ưu chiến dịch hàng ngày của Marketer.
-                    </>
-                  )}
+                  {tx({
+                    vi: <>Các bài viết thuộc chuyên mục <strong>{category.name}</strong> trên Marketing2Student được biên soạn nhằm thu hẹp khoảng cách giữa lý thuyết học thuật trên giảng đường và quyết định tối ưu chiến dịch hàng ngày của Marketer.</>,
+                    en: <>Articles under <strong>{category.name}</strong> on Marketing2Student are designed to bridge academic marketing frameworks with day-to-day campaign optimization decisions.</>,
+                    zh: <>Marketing2Student 的 <strong>{category.name}</strong> 专栏旨在连接课堂学术理论与营销从业者的日常投放优化决策。</>,
+                  })}
                 </p>
               </div>
 
@@ -568,36 +594,42 @@ export const CategoryPage: React.FC = () => {
                 <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200">
                   <div className="flex items-center gap-1.5 font-bold text-ink-900 mb-1">
                     <FileCheck2 className="w-4 h-4 text-brand-600" />
-                    <span>{isEn ? 'DOI Research Citations' : 'Trích Dẫn Nghiên Cứu (DOI)'}</span>
+                    <span>{tx({ vi: 'Trích Dẫn Nghiên Cứu (DOI)', en: 'DOI Research Citations', zh: '学术研究引用（DOI）' })}</span>
                   </div>
                   <p className="text-ink-600 leading-normal">
-                    {isEn
-                      ? 'Core principles of consumer behavior, pricing, and ad experimentation are cross-referenced with peer-reviewed international publications.'
-                      : 'Mỗi nguyên lý về hành vi khách hàng, định giá hay thử nghiệm quảng cáo đều đối chiếu với các công bố khoa học quốc tế uy tín.'}
+                    {tx({
+                      vi: 'Mỗi nguyên lý về hành vi khách hàng, định giá hay thử nghiệm quảng cáo đều đối chiếu với các công bố khoa học quốc tế uy tín.',
+                      en: 'Core principles of consumer behavior, pricing, and ad experimentation are cross-referenced with peer-reviewed international publications.',
+                      zh: '消费者行为、定价与广告实验的核心原则均交叉核对国际同行评审学术期刊。',
+                    })}
                   </p>
                 </div>
 
                 <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200">
                   <div className="flex items-center gap-1.5 font-bold text-ink-900 mb-1">
                     <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                    <span>{isEn ? 'Applied Case Exercises' : 'Bài Tập Tình Huống Thực Tế'}</span>
+                    <span>{tx({ vi: 'Bài Tập Tình Huống Thực Tế', en: 'Applied Case Exercises', zh: '实战案例练习' })}</span>
                   </div>
                   <p className="text-ink-600 leading-normal">
-                    {isEn
-                      ? 'Includes step-by-step hands-on tasks with realistic datasets (GA4, UTM, A/B Testing, AI Prompts) to sharpen decision-making.'
-                      : 'Đi kèm bài tập thực hành từng bước với dữ liệu giả lập (GA4, UTM, A/B Testing, Prompt AI) để sinh viên rèn kỹ năng ra quyết định.'}
+                    {tx({
+                      vi: 'Đi kèm bài tập thực hành từng bước với dữ liệu giả lập (GA4, UTM, A/B Testing, Prompt AI) để sinh viên rèn kỹ năng ra quyết định.',
+                      en: 'Includes step-by-step hands-on tasks with realistic datasets (GA4, UTM, A/B Testing, AI Prompts) to sharpen decision-making.',
+                      zh: '附带基于模拟数据（GA4、UTM、A/B Testing、AI Prompts）的分步实操任务，强化决策能力。',
+                    })}
                   </p>
                 </div>
 
                 <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200">
                   <div className="flex items-center gap-1.5 font-bold text-ink-900 mb-1">
                     <Award className="w-4 h-4 text-amber-500" />
-                    <span>{isEn ? 'SEO, AEO & GEO Standards' : 'Chuẩn SEO, AEO & GEO'}</span>
+                    <span>{tx({ vi: 'Chuẩn SEO, AEO & GEO', en: 'SEO, AEO & GEO Standards', zh: 'SEO、AEO 与 GEO 标准' })}</span>
                   </div>
                   <p className="text-ink-600 leading-normal">
-                    {isEn
-                      ? 'Structured answer-first explanations paired with standardized JSON-LD schemas.'
-                      : 'Cấu trúc nội dung tường minh, trả lời trực diện câu hỏi chuyên môn kèm Schema JSON-LD chuẩn hóa.'}
+                    {tx({
+                      vi: 'Cấu trúc nội dung tường minh, trả lời trực diện câu hỏi chuyên môn kèm Schema JSON-LD chuẩn hóa.',
+                      en: 'Structured answer-first explanations paired with standardized JSON-LD schemas.',
+                      zh: '结构清晰的答案优先讲解，配合标准化 JSON-LD 结构化数据。',
+                    })}
                   </p>
                 </div>
               </div>

@@ -29,7 +29,7 @@ const LAB_ICONS: Record<SimLabSlug, React.ReactNode> = {
 
 /** Giới thiệu 6 lab mô phỏng Marketing và thử thách CMO trong ngày. */
 export const HomeSimLabs: React.FC = () => {
-  const { isEn } = useTranslation();
+  const { isEn, tx } = useTranslation();
   const daily = useMemo(() => getDailyCmoChallenge(), []);
 
   return (
@@ -41,17 +41,21 @@ export const HomeSimLabs: React.FC = () => {
         <div>
           <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider bg-amber-300 text-ink-900 px-2 py-0.5 rounded">
             <FlaskConical className="w-3 h-3" />
-            <span>{isEn ? 'Simulation labs' : 'Lab mô phỏng'}</span>
+            <span>{tx({ vi: 'Lab mô phỏng', en: 'Simulation labs', zh: '模拟实验室' })}</span>
           </span>
           <h2 id="home-sim-labs" className="text-lg sm:text-xl font-extrabold text-ink-900 tracking-tight mt-1.5">
-            {isEn
-              ? `Play the CMO in ${SIM_LAB_CATALOG.length} marketing simulations`
-              : `Đóng vai CMO trong ${SIM_LAB_CATALOG.length} phòng lab mô phỏng`}
+            {tx({
+              vi: `Đóng vai CMO trong ${SIM_LAB_CATALOG.length} phòng lab mô phỏng`,
+              en: `Play the CMO in ${SIM_LAB_CATALOG.length} marketing simulations`,
+              zh: `在 ${SIM_LAB_CATALOG.length} 个营销模拟实验室中担任 CMO`,
+            })}
           </h2>
           <p className="text-sm text-ink-600 mt-1 max-w-2xl">
-            {isEn
-              ? 'Free to play. Each lab uses 2026 market data, scores your decisions and records your S/A/B/C rank and badges.'
-              : 'Miễn phí. Mỗi lab dùng số liệu thị trường 2026, chấm điểm quyết định của bạn và ghi lại hạng S/A/B/C cùng huy hiệu.'}
+            {tx({
+              vi: 'Miễn phí. Mỗi lab dùng số liệu thị trường 2026, chấm điểm quyết định của bạn và ghi lại hạng S/A/B/C cùng huy hiệu.',
+              en: 'Free to play. Each lab uses 2026 market data, scores your decisions and records your S/A/B/C rank and badges.',
+              zh: '免费体验。每个实验室采用 2026 年市场数据，为您的决策评分并记录 S/A/B/C 等级与徽章。',
+            })}
           </p>
         </div>
 
@@ -61,15 +65,15 @@ export const HomeSimLabs: React.FC = () => {
         >
           <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-300">
             <Target className="w-3.5 h-3.5" />
-            <span>{isEn ? "Today's CMO challenge" : 'Thử thách CMO hôm nay'}</span>
+            <span>{tx({ vi: 'Thử thách CMO hôm nay', en: "Today's CMO challenge", zh: '今日 CMO 挑战' })}</span>
           </span>
           <p className="text-sm font-bold mt-1 leading-snug line-clamp-2">
             {isEn ? daily.lab.titleEn : daily.lab.titleVi}
           </p>
           <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-100 group-hover:text-white">
             {daily.completedToday
-              ? isEn ? 'Done today, play again' : 'Đã hoàn thành, chơi lại'
-              : isEn ? 'Start the challenge' : 'Bắt đầu thử thách'}
+              ? tx({ vi: 'Đã hoàn thành, chơi lại', en: 'Done today, play again', zh: '今日已完成，再次挑战' })
+              : tx({ vi: 'Bắt đầu thử thách', en: 'Start the challenge', zh: '开始挑战' })}
             <ChevronRight className="w-3.5 h-3.5" />
           </span>
         </Link>
@@ -117,7 +121,7 @@ export const HomeSimLabs: React.FC = () => {
           to="/mo-phong-marketing"
           className="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline"
         >
-          <span>{isEn ? 'Open the simulation hub' : 'Vào trang Lab mô phỏng'}</span>
+          <span>{tx({ vi: 'Vào trang Lab mô phỏng', en: 'Open the simulation hub', zh: '进入模拟实验室中心' })}</span>
           <ChevronRight className="w-3.5 h-3.5" />
         </Link>
       </div>

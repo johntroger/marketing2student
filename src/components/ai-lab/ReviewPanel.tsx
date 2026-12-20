@@ -9,11 +9,13 @@ const MAX_CHARS = 20000;
 
 interface Props {
   isEn: boolean;
+  isZh?: boolean;
   hasKey: boolean;
   onNeedKey: () => void;
 }
 
-export const ReviewPanel: React.FC<Props> = ({ isEn, hasKey, onNeedKey }) => {
+export const ReviewPanel: React.FC<Props> = ({ isEn, isZh = false, hasKey, onNeedKey }) => {
+  const tr = (vi: string, en: string, zh: string) => (isZh ? zh : isEn ? en : vi);
   const [modeId, setModeId] = useState<ReviewModeId>('imc_plan');
   const [brief, setBrief] = useState('');
   const [draft, setDraft] = useState('');
@@ -32,9 +34,11 @@ export const ReviewPanel: React.FC<Props> = ({ isEn, hasKey, onNeedKey }) => {
     if (!file) return;
     if (!/\.(txt|md|markdown|csv)$/i.test(file.name)) {
       setError(
-        isEn
-          ? 'Only .txt or .md files can be loaded. For Word/PDF, copy the text and paste it here.'
-          : 'Chỉ nạp được file .txt hoặc .md. Với Word/PDF, hãy sao chép nội dung rồi dán vào ô bên dưới.',
+        tr(
+          'Chỉ nạp được file .txt hoặc .md. Với Word/PDF, hãy sao chép nội dung rồi dán vào ô bên dưới.',
+          'Only .txt or .md files can be loaded. For Word/PDF, copy the text and paste it here.',
+          '仅支持导入 .txt 或 .md 文件。Word/PDF 请复制正文后粘贴至下方文本框。',
+        ),
       );
       return;
     }
@@ -46,16 +50,20 @@ export const ReviewPanel: React.FC<Props> = ({ isEn, hasKey, onNeedKey }) => {
     setBusy(true);
     setError('');
     try {
+      const baseSystem = buildReviewSystemPrompt(mode, isEn);
+      const systemPrompt = isZh
+        ? `${baseSystem}\n\nIMPORTANT OUTPUT LANGUAGE: Write the entire rubric review, scores, strengths, weaknesses, and action plan in Simplified Chinese (zh-CN). Keep standard English marketing terms where helpful. Do NOT output Vietnamese.`
+        : baseSystem;
       const res = await chatUserAI({
         messages,
-        systemPrompt: buildReviewSystemPrompt(mode, isEn),
+        systemPrompt,
         maxTokens: 3000,
         temperature: 0.3,
         isEn,
       });
       setThread([...messages, { role: 'assistant', content: res.text }]);
     } catch (err) {
-      setError(err instanceof Error ? err.message : isEn ? 'AI request failed.' : 'Lỗi gọi AI.');
+      setError(err instanceof Error ? err.message : tr('Lỗi gọi AI.', 'AI request failed.', 'AI 请求失败。'));
     } finally {
       setBusy(false);
     }
@@ -114,7 +122,7 @@ export const ReviewPanel: React.FC<Props> = ({ isEn, hasKey, onNeedKey }) => {
 
       <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
         <p className="text-[11px] font-extrabold uppercase tracking-wider text-ink-500 mb-1.5">
-          {isEn ? 'Rubric (scored out of 10)' : 'Tiêu chí chấm (thang 10)'}
+          {tr('Tiêu chí chấm (thang 10)', 'Rubric (scored out of 10)', '评分标准（满分 10 分）')}
         </p>
         <ol className="list-decimal pl-5 text-xs text-ink-700 space-y-0.5 marker:text-brand-600 marker:font-bold">
           {(isEn ? mode.criteriaEn : mode.criteria).map((c) => (
@@ -128,11 +136,11 @@ export const ReviewPanel: React.FC<Props> = ({ isEn, hasKey, onNeedKey }) => {
           type="text"
           value={brief}
           onChange={(e) => setBrief(e.target.value)}
-          placeholder={
-            isEn
-              ? 'Assignment brief or lecturer requirements (optional)'
-              : 'Đề bài hoặc yêu cầu của giảng viên (tùy chọn)'
-          }
+          placeholder={tr(
+            'Đề bài hoặc yêu cầu của giảng viên (tùy chọn)',
+            'Assignment brief or lecturer requirements (optional)',
+            '作业题目或教师要求（选填）',
+          )}
           className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm"
         />
         <div className="relative">
@@ -140,7 +148,7 @@ export const ReviewPanel: React.FC<Props> = ({ isEn, hasKey, onNeedKey }) => {
             rows={9}
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
-            aria-label={isEn ? 'Your work' : 'Bài của bạn'}
+            aria-label={tr('Bài của bạn', 'Your work', '您的作业内容')}
             placeholder={isEn ? mode.placeholderEn : mode.placeholder}
             className={`w-full p-3.5 pb-8 rounded-xl border bg-white text-xs sm:text-sm ${over ? 'border-amber-400' : 'border-slate-200'}`}
           />
@@ -162,7 +170,7 @@ export const ReviewPanel: React.FC<Props> = ({ isEn, hasKey, onNeedKey }) => {
             className="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold inline-flex items-center gap-2 disabled:opacity-40"
           >
             {hasKey ? <ClipboardCheck className="w-4 h-4" /> : <KeyRound className="w-4 h-4" />}
-            <span>{hasKey ? (isEn ? 'Score & review' : 'Chấm & góp ý') : isEn ? 'Add API key to review' : 'Thêm API Key để chấm'}</span>
+            <span>{hasKey ? tr('Chấm & góp ý', 'Score & review', '评分并点评') : tr('Thêm API Key để chấm', 'Add API key to review', '添加 API Key 后评分')}</span>
           </button>
           <button
             type="button"
@@ -170,7 +178,7 @@ export const ReviewPanel: React.FC<Props> = ({ isEn, hasKey, onNeedKey }) => {
             className="px-4 py-2.5 rounded-xl border border-slate-300 hover:border-brand-500 text-xs font-bold inline-flex items-center gap-1.5 text-ink-700"
           >
             <FileUp className="w-4 h-4" />
-            <span>{isEn ? 'Load .txt / .md' : 'Nạp file .txt / .md'}</span>
+            <span>{tr('Nạp file .txt / .md', 'Load .txt / .md', '导入 .txt / .md')}</span>
           </button>
           <input ref={fileRef} type="file" accept=".txt,.md,.markdown,.csv,text/plain,text/markdown" onChange={onFile} className="hidden" />
         </div>
@@ -188,13 +196,13 @@ export const ReviewPanel: React.FC<Props> = ({ isEn, hasKey, onNeedKey }) => {
           <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-ink-800 space-y-3">
             <AiMarkdown text={r.content} />
             <div className="flex justify-end pt-2 border-t border-slate-200">
-              <AnswerActions text={r.content} fileName={`nhan-xet-${mode.id}-${i + 1}`} isEn={isEn} />
+              <AnswerActions text={r.content} fileName={`nhan-xet-${mode.id}-${i + 1}`} isEn={isEn} isZh={isZh} />
             </div>
           </div>
         </div>
       ))}
 
-      {busy && <ThinkingRow isEn={isEn} label={isEn ? 'Reviewing your work' : 'AI đang đọc và chấm bài'} />}
+      {busy && <ThinkingRow isEn={isEn} isZh={isZh} label={tr('AI đang đọc và chấm bài', 'Reviewing your work', 'AI 正在阅读并批改')} />}
       {error && <ErrorBox message={error} />}
 
       {replies.length > 0 && !busy && (
@@ -204,18 +212,18 @@ export const ReviewPanel: React.FC<Props> = ({ isEn, hasKey, onNeedKey }) => {
             type="text"
             value={followUp}
             onChange={(e) => setFollowUp(e.target.value)}
-            placeholder={
-              isEn
-                ? 'Ask about the feedback, e.g. "How do I fix the critical issue #1?"'
-                : 'Hỏi thêm về nhận xét, VD: "Sửa lỗi nghiêm trọng số 1 thế nào?"'
-            }
+            placeholder={tr(
+              'Hỏi thêm về nhận xét, VD: "Sửa lỗi nghiêm trọng số 1 thế nào?"',
+              'Ask about the feedback, e.g. "How do I fix the critical issue #1?"',
+              '追问批改建议，例如：“如何修复第 1 个严重问题？”',
+            )}
             className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm"
           />
           <button
             type="submit"
             disabled={!followUp.trim()}
             className="p-2.5 rounded-xl bg-brand-600 text-white disabled:opacity-40"
-            aria-label={isEn ? 'Send' : 'Gửi'}
+            aria-label={tr('Gửi', 'Send', '发送')}
           >
             <Send className="w-4 h-4" />
           </button>

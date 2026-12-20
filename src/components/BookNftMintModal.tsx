@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useTranslation } from '../i18n';
 import { handleBookCoverError, resolveBookCover, type MarketingBook } from '../services/booksCatalogService';
 import { getCurrentUserHandle } from '../services/bookshelfService';
 import {
@@ -38,6 +39,7 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
   onClaimed,
 }) => {
   const { user } = useAuth();
+  const { tx } = useTranslation();
   const [ownerName, setOwnerName] = useState(() => (user?.displayName || '').slice(0, 28));
   const [mintingMode, setMintingMode] = useState<'evm' | 'cardano' | null>(null);
   const [errorMsg, setErrorMsg] = useState('');
@@ -93,7 +95,16 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
         onClaimed?.(res.record);
       }
     } catch (err) {
-      setErrorMsg(formatWalletError(err, 'Không thể đúc NFT Sách trên ví Testnet.'));
+      setErrorMsg(
+        formatWalletError(
+          err,
+          tx({
+            vi: 'Không thể đúc NFT Sách trên ví Testnet.',
+            en: 'Could not mint Book NFT on Testnet wallet.',
+            zh: '无法在测试网钱包上铸造图书 NFT。',
+          }),
+        ),
+      );
     } finally {
       setMintingMode(null);
     }
@@ -110,10 +121,18 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
             </div>
             <div className="min-w-0">
               <h2 className="font-extrabold text-base sm:text-lg truncate">
-                Studio Đúc NFT Sách Marketing Độc bản (1-of-1)
+                {tx({
+                  vi: 'Studio Đúc NFT Sách Marketing Độc bản (1-of-1)',
+                  en: 'Exclusive 1-of-1 Book NFT Minting Studio',
+                  zh: '独版 1/1 营销图书 NFT 铸造工作室',
+                })}
               </h2>
               <p className="text-xs text-sky-100/90 truncate">
-                Ai đúc NFT trước, người đó sở hữu sách trước • 0đ tiền thật (Testnet)
+                {tx({
+                  vi: 'Ai đúc NFT trước, người đó sở hữu sách trước • 0đ tiền thật (Testnet)',
+                  en: 'First to mint owns the unique on-chain edition • $0 real cost (Testnet)',
+                  zh: '先铸造者先拥有链上独版 • 零真实费用（测试网）',
+                })}
               </p>
             </div>
           </div>
@@ -121,7 +140,7 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
             type="button"
             onClick={onClose}
             className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white shrink-0 cursor-pointer"
-            aria-label="Đóng"
+            aria-label={tx({ vi: 'Đóng', en: 'Close', zh: '关闭' })}
           >
             <X className="w-4 h-4" />
           </button>
@@ -147,7 +166,11 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
                 {book.title}
               </h3>
               <div className="text-[11px] font-semibold text-emerald-700">
-                0đ tiền thật • Thưởng ngay +15 VNE Points
+                {tx({
+                  vi: '0đ tiền thật • Thưởng ngay +15 VNE Points',
+                  en: '$0 real cost • Earn +15 VNE Points immediately',
+                  zh: '零真实费用 • 立即奖励 +15 VNE Points',
+                })}
               </div>
             </div>
           </div>
@@ -156,7 +179,23 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
           <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
             <ShieldCheck className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <span>
-              <strong>Nguyên tắc Độc bản 1-of-1:</strong> Mỗi cuốn sách trên Marketing2Student chỉ có DUY NHẤT 1 NFT gốc (mã khóa <code className="font-mono bg-amber-100/80 px-1 rounded">m2s:{book.slug}</code>). Người đúc đầu tiên sẽ đứng tên chủ sở hữu vĩnh viễn trên Sổ cái Công cộng.
+              {tx({
+                vi: (
+                  <>
+                    <strong>Nguyên tắc Độc bản 1-of-1:</strong> Mỗi cuốn sách trên Marketing2Student chỉ có DUY NHẤT 1 NFT gốc (mã khóa <code className="font-mono bg-amber-100/80 px-1 rounded">m2s:{book.slug}</code>). Người đúc đầu tiên sẽ đứng tên chủ sở hữu vĩnh viễn trên Sổ cái Công cộng.
+                  </>
+                ),
+                en: (
+                  <>
+                    <strong>1-of-1 Exclusivity Rule:</strong> Each book on Marketing2Student has ONLY ONE genesis NFT (key <code className="font-mono bg-amber-100/80 px-1 rounded">m2s:{book.slug}</code>). The first student to mint is recorded permanently on the Public Registry.
+                  </>
+                ),
+                zh: (
+                  <>
+                    <strong>独版 1-of-1 规则：</strong> Marketing2Student 上的每本书仅对应唯一 1 枚创世 NFT（密钥 <code className="font-mono bg-amber-100/80 px-1 rounded">m2s:{book.slug}</code>）。首位铸造者将永久记录在公共登记册上。
+                  </>
+                ),
+              })}
             </span>
           </div>
 
@@ -173,31 +212,39 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
                 <CheckCircle2 className="w-5 h-5 shrink-0" />
                 <span>
                   {mintedRecord
-                    ? 'Bạn đã đúc thành công NFT Sách Marketing Độc bản!'
-                    : 'Cuốn sách này đã có Chủ sở hữu NFT Độc bản'}
+                    ? tx({
+                        vi: 'Bạn đã đúc thành công NFT Sách Marketing Độc bản!',
+                        en: 'Successfully minted the Exclusive 1-of-1 Book NFT!',
+                        zh: '成功铸造独版 1/1 营销图书 NFT！',
+                      })
+                    : tx({
+                        vi: 'Cuốn sách này đã có Chủ sở hữu NFT Độc bản',
+                        en: 'This book already has an Exclusive NFT owner',
+                        zh: '本书已被其他用户铸造持有',
+                      })}
                 </span>
               </div>
 
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-white p-3.5 rounded-xl border border-emerald-200">
                 <div>
-                  <dt className="text-ink-500">Chủ sở hữu đầu tiên</dt>
+                  <dt className="text-ink-500">{tx({ vi: 'Chủ sở hữu đầu tiên', en: 'Original Owner', zh: '首位持有者' })}</dt>
                   <dd className="font-bold text-ink-900 mt-0.5 flex items-center gap-1">
                     <UserCheck className="w-3.5 h-3.5 text-brand-600" />
                     <span>{activeRecord.owner_name}</span>
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-ink-500">Địa chỉ ví</dt>
+                  <dt className="text-ink-500">{tx({ vi: 'Địa chỉ ví', en: 'Wallet Address', zh: '钱包地址' })}</dt>
                   <dd className="font-mono font-semibold text-ink-900 mt-0.5">
                     {formatShortWallet(activeRecord.owner_address)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-ink-500">Mã xác thực</dt>
+                  <dt className="text-ink-500">{tx({ vi: 'Mã xác thực', en: 'Verification Code', zh: '验证码' })}</dt>
                   <dd className="font-mono font-bold text-brand-700 mt-0.5">{activeRecord.verify_code}</dd>
                 </div>
                 <div>
-                  <dt className="text-ink-500">Mạng lưới</dt>
+                  <dt className="text-ink-500">{tx({ vi: 'Mạng lưới', en: 'Network', zh: '网络' })}</dt>
                   <dd className="font-semibold text-ink-900 mt-0.5">{activeRecord.network}</dd>
                 </div>
               </dl>
@@ -216,7 +263,7 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
                       >
-                        <span>Xem NFT trên Blockscout</span>
+                        <span>{tx({ vi: 'Xem NFT trên Blockscout', en: 'View NFT on Blockscout', zh: '在 Blockscout 查看 NFT' })}</span>
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     )}
@@ -225,7 +272,7 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
                     onClick={onClose}
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors"
                   >
-                    <span>Xem Chứng nhận Độc bản</span>
+                    <span>{tx({ vi: 'Xem Chứng nhận Độc bản', en: 'View Exclusive Certificate', zh: '查看独版证书' })}</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </Link>
                 </div>
@@ -234,7 +281,7 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
                   onClick={onClose}
                   className="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-ink-700 cursor-pointer"
                 >
-                  Đóng
+                  {tx({ vi: 'Đóng', en: 'Close', zh: '关闭' })}
                 </button>
               </div>
             </div>
@@ -243,7 +290,11 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <label className="block text-xs font-semibold text-ink-700">
-                    Tên chủ sở hữu khắc lên Chứng nhận NFT Sách
+                    {tx({
+                      vi: 'Tên chủ sở hữu khắc lên Chứng nhận NFT Sách',
+                      en: 'Owner Name Engraved on Book NFT Certificate',
+                      zh: '镌刻于图书 NFT 证书上的持有者名称',
+                    })}
                   </label>
                   <span className="text-[11px] tabular-nums text-ink-400">{ownerName.length}/28</span>
                 </div>
@@ -252,7 +303,11 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
                   maxLength={28}
                   value={ownerName}
                   onChange={(e) => setOwnerName(e.target.value.slice(0, 28))}
-                  placeholder="Nhập tên hiển thị (tối đa 28 ký tự)"
+                  placeholder={tx({
+                    vi: 'Nhập tên hiển thị (tối đa 28 ký tự)',
+                    en: 'Enter display name (max 28 chars)',
+                    zh: '输入显示名称（最多 28 个字符）',
+                  })}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm text-ink-900 focus:outline-none focus:border-brand-600"
                 />
               </div>
@@ -271,8 +326,16 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
                   )}
                   <span>
                     {mintingMode === 'evm'
-                      ? 'Đang xác nhận đúc On-Chain trên ví Testnet...'
-                      : 'Đúc NFT Sách On-Chain qua Ví EVM Testnet (Sepolia)'}
+                      ? tx({
+                          vi: 'Đang xác nhận đúc On-Chain trên ví Testnet...',
+                          en: 'Confirming on-chain mint in Testnet wallet...',
+                          zh: '正在测试网钱包中确认链上铸造...',
+                        })
+                      : tx({
+                          vi: 'Đúc NFT Sách On-Chain qua Ví EVM Testnet (Sepolia)',
+                          en: 'Mint Book NFT On-Chain via EVM Testnet (Sepolia)',
+                          zh: '通过 EVM 测试网 (Sepolia) 链上铸造图书 NFT',
+                        })}
                   </span>
                 </button>
 
@@ -284,7 +347,13 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
                     className="w-full py-2.5 px-3 rounded-xl border border-slate-300 bg-slate-50 hover:border-brand-600 text-xs font-semibold text-ink-800 inline-flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-brand-600" />
-                    <span>Đúc qua Ví Cardano Preprod ({cardanoWallets[0].toUpperCase()})</span>
+                    <span>
+                      {tx({
+                        vi: `Đúc qua Ví Cardano Preprod (${cardanoWallets[0].toUpperCase()})`,
+                        en: `Mint via Cardano Preprod (${cardanoWallets[0].toUpperCase()})`,
+                        zh: `通过 Cardano Preprod 钱包铸造（${cardanoWallets[0].toUpperCase()}）`,
+                      })}
+                    </span>
                   </button>
                 ) : (
                   <Link
@@ -293,12 +362,22 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
                     className="w-full py-2.5 px-3 rounded-xl border border-slate-300 bg-slate-50 hover:border-brand-600 text-xs font-semibold text-ink-800 inline-flex items-center justify-center gap-1.5"
                   >
                     <Wallet className="w-3.5 h-3.5 text-brand-600" />
-                    <span>Hướng dẫn kết nối Ví EVM / Cardano Testnet (0đ)</span>
+                    <span>
+                      {tx({
+                        vi: 'Hướng dẫn kết nối Ví EVM / Cardano Testnet (0đ)',
+                        en: 'Guide: Connect EVM / Cardano Testnet Wallet ($0)',
+                        zh: '指南：连接 EVM / Cardano 测试网钱包（免费）',
+                      })}
+                    </span>
                   </Link>
                 )}
 
                 <p className="text-[11px] text-ink-500 text-center">
-                  Đúc thật trên mạng Ethereum Sepolia ERC-721 (0đ tiền thật). Ảnh bìa & siêu dữ liệu sách hiển thị trực tiếp trên Blockscout.
+                  {tx({
+                    vi: 'Đúc thật trên mạng Ethereum Sepolia ERC-721 (0đ tiền thật). Ảnh bìa & siêu dữ liệu sách hiển thị trực tiếp trên Blockscout.',
+                    en: 'Live ERC-721 mint on Ethereum Sepolia ($0 real cost). Cover art & metadata appear directly on Blockscout.',
+                    zh: '在 Ethereum Sepolia ERC-721 测试网真实铸造（零费用），封面与元数据可在 Blockscout 直接查看。',
+                  })}
                 </p>
               </div>
             </div>

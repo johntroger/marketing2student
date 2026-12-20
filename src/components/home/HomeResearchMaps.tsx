@@ -24,7 +24,7 @@ const BRANCH_ICONS: Record<TopicMapBranch['iconName'], React.FC<{ className?: st
 
 /** Giới thiệu các bản đồ chủ đề của Blog (Market & Customer Research, Chiến lược Digital Marketing). */
 export const HomeResearchMaps: React.FC = () => {
-  const { isEn } = useTranslation();
+  const { isEn, tx } = useTranslation();
   const [activeSlug, setActiveSlug] = useState(categoryTopicMaps[0]?.categorySlug ?? '');
   const map = categoryTopicMaps.find((m) => m.categorySlug === activeSlug) ?? categoryTopicMaps[0];
   if (!map) return null;
@@ -38,13 +38,17 @@ export const HomeResearchMaps: React.FC = () => {
         <div>
           <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider bg-teal-50 text-teal-800 border border-teal-200 px-2 py-0.5 rounded">
             <MapIcon className="w-3 h-3" />
-            <span>{isEn ? 'Learning paths' : 'Lộ trình học'}</span>
+            <span>{tx({ vi: 'Lộ trình học', en: 'Learning paths', zh: '学习路径' })}</span>
           </span>
           <h2 id="home-topic-maps" className="text-lg sm:text-xl font-extrabold text-ink-900 tracking-tight mt-1.5">
-            {isEn ? 'Follow a topic map instead of random reading' : 'Học theo bản đồ chủ đề, không đọc tản mạn'}
+            {tx({
+              vi: 'Học theo bản đồ chủ đề, không đọc tản mạn',
+              en: 'Follow a topic map instead of random reading',
+              zh: '按主题地图系统学习，告别碎片化阅读',
+            })}
           </h2>
         </div>
-        <div role="tablist" aria-label={isEn ? 'Topic maps' : 'Bản đồ chủ đề'} className="flex flex-wrap gap-2">
+        <div role="tablist" aria-label={tx({ vi: 'Bản đồ chủ đề', en: 'Topic maps', zh: '主题地图' })} className="flex flex-wrap gap-2">
           {categoryTopicMaps.map((m) => {
             const active = m.categorySlug === map.categorySlug;
             return (
@@ -107,7 +111,13 @@ export const HomeResearchMaps: React.FC = () => {
           to={`/category/${map.categorySlug}`}
           className="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline"
         >
-          <span>{isEn ? `Open the full map: ${map.titleEn}` : `Mở toàn bộ ${map.title}`}</span>
+          <span>
+            {tx({
+              vi: `Mở toàn bộ ${map.title}`,
+              en: `Open the full map: ${map.titleEn}`,
+              zh: `查看完整地图：${map.titleEn}`,
+            })}
+          </span>
           <ChevronRight className="w-3.5 h-3.5" />
         </Link>
       </div>

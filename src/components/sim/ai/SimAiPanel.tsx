@@ -45,7 +45,8 @@ const PROVIDERS: { id: AIProvider; label: string; keyUrl: string }[] = [
 ];
 
 /** Form nhập key rút gọn, dùng chung cấu hình với AI Lab (/ai-lab). */
-const KeyForm: React.FC<{ isEn: boolean; onDone: () => void }> = ({ isEn, onDone }) => {
+const KeyForm: React.FC<{ isEn: boolean; isZh: boolean; onDone: () => void }> = ({ isEn, isZh, onDone }) => {
+  const tr = (vi: string, en: string, zh: string) => (isZh ? zh : isEn ? en : vi);
   const current = getUserAIConfig();
   const [provider, setProvider] = useState<AIProvider>(current.provider);
   const [apiKey, setApiKey] = useState(current.apiKey);
@@ -73,34 +74,48 @@ const KeyForm: React.FC<{ isEn: boolean; onDone: () => void }> = ({ isEn, onDone
     <div className="rounded-xl border border-violet-200 bg-violet-50/50 p-4 space-y-3">
       <div className="flex items-center gap-2 text-xs font-extrabold text-ink-900">
         <KeyRound className="w-4 h-4 text-violet-600" />
-        {isEn ? 'Connect your AI key (2 minutes)' : 'Kết nối AI key của bạn (2 phút)'}
+        {tr('Kết nối AI key của bạn (2 phút)', 'Connect your AI key (2 minutes)', '连接个人 AI Key（2 分钟）')}
       </div>
       <ol className="text-[11.5px] text-ink-600 space-y-1 list-decimal pl-4">
         <li>
-          {isEn ? 'Open ' : 'Mở '}
+          {tr('Mở ', 'Open ', '打开 ')}
           <a href={keyUrl} target="_blank" rel="noreferrer" className="font-bold text-violet-700 hover:underline inline-flex items-center gap-0.5">
-            {isEn ? 'the key page' : 'trang tạo key'} <ExternalLink className="w-3 h-3" />
+            {tr('trang tạo key', 'the key page', '密钥创建页')} <ExternalLink className="w-3 h-3" />
           </a>
           {provider === 'gemini'
-            ? isEn
-              ? ', sign in with Google and press “Create API key” (free tier, no card needed).'
-              : ', đăng nhập Google, bấm “Create API key” (gói miễn phí, không cần thẻ).'
-            : isEn
-              ? ' and create a key. This provider bills per use.'
-              : ' và tạo key. Nhà cung cấp này tính phí theo lượt dùng.'}
+            ? tr(
+                ', đăng nhập Google, bấm “Create API key” (gói miễn phí, không cần thẻ).',
+                ', sign in with Google and press “Create API key” (free tier, no card needed).',
+                '，登录 Google 并点击 “Create API key”（免费额度，无需绑卡）。',
+              )
+            : tr(
+                ' và tạo key. Nhà cung cấp này tính phí theo lượt dùng.',
+                ' and create a key. This provider bills per use.',
+                ' 并创建密钥。该服务商按用量计费。',
+              )}
         </li>
-        <li>{isEn ? 'Paste the key below and press Test & save.' : 'Dán key vào ô dưới rồi bấm Kiểm tra & lưu.'}</li>
+        <li>
+          {tr(
+            'Dán key vào ô dưới rồi bấm Kiểm tra & lưu.',
+            'Paste the key below and press Test & save.',
+            '粘贴密钥至下方并点击测试与保存。',
+          )}
+        </li>
       </ol>
       <div className="grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-2">
         <select
           value={provider}
           onChange={(e) => setProvider(e.target.value as AIProvider)}
           className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold"
-          aria-label={isEn ? 'AI provider' : 'Nhà cung cấp AI'}
+          aria-label={tr('Nhà cung cấp AI', 'AI provider', 'AI 服务商')}
         >
           {PROVIDERS.map((p) => (
             <option key={p.id} value={p.id}>
-              {isEn ? p.label.replace(' (có gói miễn phí)', ' (free tier)') : p.label}
+              {isZh
+                ? p.label.replace(' (có gói miễn phí)', '（提供免费额度）')
+                : isEn
+                  ? p.label.replace(' (có gói miễn phí)', ' (free tier)')
+                  : p.label}
             </option>
           ))}
         </select>
@@ -119,7 +134,7 @@ const KeyForm: React.FC<{ isEn: boolean; onDone: () => void }> = ({ isEn, onDone
             type="button"
             onClick={() => setShow(!show)}
             className="absolute right-2 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-700"
-            aria-label={show ? (isEn ? 'Hide key' : 'Ẩn key') : isEn ? 'Show key' : 'Hiện key'}
+            aria-label={show ? tr('Ẩn key', 'Hide key', '隐藏密钥') : tr('Hiện key', 'Show key', '显示密钥')}
           >
             {show ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </button>
@@ -128,11 +143,11 @@ const KeyForm: React.FC<{ isEn: boolean; onDone: () => void }> = ({ isEn, onDone
       <div className="flex flex-wrap items-center gap-3 text-[11.5px] text-ink-700">
         <label className="inline-flex items-center gap-1.5 cursor-pointer">
           <input type="radio" checked={storageMode === 'local'} onChange={() => setStorageMode('local')} />
-          {isEn ? 'Remember on this device' : 'Nhớ trên máy này'}
+          {tr('Nhớ trên máy này', 'Remember on this device', '在此设备记住')}
         </label>
         <label className="inline-flex items-center gap-1.5 cursor-pointer">
           <input type="radio" checked={storageMode === 'session'} onChange={() => setStorageMode('session')} />
-          {isEn ? 'This tab only (shared computer)' : 'Chỉ phiên này (máy dùng chung)'}
+          {tr('Chỉ phiên này (máy dùng chung)', 'This tab only (shared computer)', '仅当前标签页（公用电脑）')}
         </label>
         <button
           type="button"
@@ -141,7 +156,7 @@ const KeyForm: React.FC<{ isEn: boolean; onDone: () => void }> = ({ isEn, onDone
           className="ml-auto px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-700 disabled:opacity-50 text-white text-xs font-bold inline-flex items-center gap-1.5"
         >
           {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <KeyRound className="w-3.5 h-3.5" />}
-          {isEn ? 'Test & save' : 'Kiểm tra & lưu'}
+          {tr('Kiểm tra & lưu', 'Test & save', '测试并保存')}
         </button>
       </div>
       {msg && (
@@ -149,9 +164,11 @@ const KeyForm: React.FC<{ isEn: boolean; onDone: () => void }> = ({ isEn, onDone
       )}
       <p className="text-[11px] text-ink-500 flex items-start gap-1.5">
         <Lock className="w-3.5 h-3.5 mt-0.5 shrink-0" />
-        {isEn
-          ? 'Your key stays in this browser and is sent only to the AI provider, never to Marketing2Student. It is never put in share links or exported files. The same key works in AI Lab.'
-          : 'Key chỉ nằm trong trình duyệt này và chỉ gửi tới nhà cung cấp AI, không gửi về Marketing2Student, không nằm trong link chia sẻ hay file xuất. Key này dùng chung với AI Lab.'}
+        {tr(
+          'Key chỉ nằm trong trình duyệt này và chỉ gửi tới nhà cung cấp AI, không gửi về Marketing2Student, không nằm trong link chia sẻ hay file xuất. Key này dùng chung với AI Lab.',
+          'Your key stays in this browser and is sent only to the AI provider, never to Marketing2Student. It is never put in share links or exported files. The same key works in AI Lab.',
+          '您的密钥仅保存在当前浏览器，直连 AI 服务商，不会发送给 Marketing2Student，也不会写入分享链接或导出文件。与 AI Lab 共用同一密钥。',
+        )}
       </p>
     </div>
   );
@@ -166,7 +183,7 @@ export const SimAiPanel: React.FC<{
   getSnapshot: () => string;
   campaignDone: boolean;
 }> = ({ lab, getSnapshot, campaignDone }) => {
-  const { isEn } = useTranslation();
+  const { isEn, isZh, tx, lang } = useTranslation();
   const [config, setConfig] = useState(() => getUserAIConfig());
   const [editingKey, setEditingKey] = useState(false);
   const [kind, setKind] = useState<SimReportKind>('review');
@@ -207,9 +224,13 @@ export const SimAiPanel: React.FC<{
     setPending(mode);
     setError('');
     try {
+      const baseSystem = buildSimSystemPrompt(lab, isEn);
+      const systemPrompt = isZh
+        ? `${baseSystem}\n\nIMPORTANT OUTPUT LANGUAGE: Write the entire simulation report, CMO critique, appendix, and slide outline in Simplified Chinese (zh-CN). Keep standard English marketing metrics (ROI, ROAS, CAC, LTV, CTR, CPC, etc.) and keep exact numbers from the snapshot unchanged. Do NOT output Vietnamese.`
+        : baseSystem;
       const { text, model } = await chatUserAI({
         messages: next,
-        systemPrompt: buildSimSystemPrompt(lab, isEn),
+        systemPrompt,
         maxTokens,
         temperature: 0.3,
         isEn,
@@ -219,7 +240,7 @@ export const SimAiPanel: React.FC<{
       window.setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
     } catch (err) {
       setMessages(next.length > 1 ? next.slice(0, -1) : []);
-      setError(err instanceof Error ? err.message : isEn ? 'AI request failed.' : 'Gọi AI thất bại.');
+      setError(err instanceof Error ? err.message : tx({ vi: 'Gọi AI thất bại.', en: 'AI request failed.', zh: 'AI 请求失败。' }));
     } finally {
       setPending(null);
     }
@@ -251,12 +272,14 @@ export const SimAiPanel: React.FC<{
         <div className="space-y-1">
           <h2 className="text-base sm:text-lg font-extrabold text-ink-900 flex items-center gap-2">
             <Bot className="w-5 h-5 text-violet-600" />
-            {isEn ? 'AI Report from your numbers' : 'AI Báo cáo từ số liệu của bạn'}
+            {tx({ vi: 'AI Báo cáo từ số liệu của bạn', en: 'AI Report from your numbers', zh: '基于模拟数据的 AI 报告' })}
           </h2>
           <p className="text-xs text-ink-600 max-w-3xl">
-            {isEn
-              ? 'AI reads exactly the data in your capstone appendix (current plan, results and, once finished, your campaign) and writes the output you pick. It runs on your own API key.'
-              : 'AI đọc đúng dữ liệu trong Phụ lục đồ án của bạn (phương án hiện tại, kết quả và chiến dịch nếu đã chạy xong) rồi viết loại tài liệu bạn chọn. AI chạy bằng API key của chính bạn.'}
+            {tx({
+              vi: 'AI đọc đúng dữ liệu trong Phụ lục đồ án của bạn (phương án hiện tại, kết quả và chiến dịch nếu đã chạy xong) rồi viết loại tài liệu bạn chọn. AI chạy bằng API key của chính bạn.',
+              en: 'AI reads exactly the data in your capstone appendix (current plan, results and, once finished, your campaign) and writes the output you pick. It runs on your own API key.',
+              zh: 'AI 直接读取您课程附录中的真实模拟数据（当前方案、运行结果及已完成的战役记录），生成您所需的报告。使用您自备的 API Key 运行。',
+            })}
           </p>
         </div>
         {hasKey && !editingKey && (
@@ -265,18 +288,18 @@ export const SimAiPanel: React.FC<{
               {config.provider.toUpperCase()} · {shownModel}
             </span>
             <button type="button" onClick={() => setEditingKey(true)} className="font-bold text-ink-600 hover:text-violet-700 underline">
-              {isEn ? 'Change key' : 'Đổi key'}
+              {tx({ vi: 'Đổi key', en: 'Change key', zh: '更换密钥' })}
             </button>
           </div>
         )}
       </div>
 
       {(!hasKey || editingKey) && (
-        <KeyForm isEn={isEn} onDone={() => setEditingKey(false)} />
+        <KeyForm isEn={isEn} isZh={isZh} onDone={() => setEditingKey(false)} />
       )}
       {editingKey && hasKey && (
         <button type="button" onClick={() => setEditingKey(false)} className="text-[11px] font-bold text-ink-500 underline">
-          {isEn ? 'Cancel' : 'Hủy đổi key'}
+          {tx({ vi: 'Hủy đổi key', en: 'Cancel', zh: '取消更换' })}
         </button>
       )}
 
@@ -302,7 +325,7 @@ export const SimAiPanel: React.FC<{
               <div className="text-[11px] text-ink-600 mt-0.5">{isEn ? t.descEn : t.descVi}</div>
               {locked && (
                 <div className="text-[10.5px] font-bold text-amber-700 mt-1">
-                  {isEn ? 'Finish the CMO campaign first' : 'Chạy xong Chiến dịch CMO trước'}
+                  {tx({ vi: 'Chạy xong Chiến dịch CMO trước', en: 'Finish the CMO campaign first', zh: '请先完成 CMO 战役' })}
                 </div>
               )}
             </button>
@@ -315,11 +338,11 @@ export const SimAiPanel: React.FC<{
         onChange={(e) => setExtra(e.target.value)}
         rows={2}
         maxLength={1500}
-        placeholder={
-          isEn
-            ? 'Extra instructions (optional): e.g. paste your lecturer’s rubric, target audience, word limit…'
-            : 'Yêu cầu thêm (tùy chọn): ví dụ dán rubric của giảng viên, đối tượng người đọc, giới hạn số chữ…'
-        }
+        placeholder={tx({
+          vi: 'Yêu cầu thêm (tùy chọn): ví dụ dán rubric của giảng viên, đối tượng người đọc, giới hạn số chữ…',
+          en: 'Extra instructions (optional): e.g. paste your lecturer’s rubric, target audience, word limit…',
+          zh: '补充要求（选填）：例如粘贴教师评分标准、目标读者、字数限制…',
+        })}
         className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs"
       />
 
@@ -332,8 +355,8 @@ export const SimAiPanel: React.FC<{
         >
           {pending === 'gen' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
           {assistantTurns.length > 0
-            ? isEn ? 'Generate again' : 'Tạo lại'
-            : isEn ? `Generate: ${type.labelEn}` : `Tạo: ${type.labelVi}`}
+            ? tx({ vi: 'Tạo lại', en: 'Generate again', zh: '重新生成' })
+            : tx({ vi: `Tạo: ${type.labelVi}`, en: `Generate: ${type.labelEn}`, zh: `生成：${type.labelEn}` })}
         </button>
         <button
           type="button"
@@ -341,11 +364,11 @@ export const SimAiPanel: React.FC<{
           className="text-[11.5px] font-bold text-ink-600 hover:text-violet-700 inline-flex items-center gap-1"
         >
           <ChevronDown className={`w-3.5 h-3.5 transition-transform ${preview !== null ? 'rotate-180' : ''}`} />
-          {isEn ? 'Data sent to AI' : 'Xem dữ liệu sẽ gửi cho AI'}
+          {tx({ vi: 'Xem dữ liệu sẽ gửi cho AI', en: 'Data sent to AI', zh: '查看发送给 AI 的数据' })}
         </button>
         {!hasKey && (
           <span className="text-[11px] text-ink-500">
-            {isEn ? 'Connect a key above to start.' : 'Kết nối key ở trên để bắt đầu.'}
+            {tx({ vi: 'Kết nối key ở trên để bắt đầu.', en: 'Connect a key above to start.', zh: '请在上方连接密钥后开始。' })}
           </span>
         )}
       </div>
@@ -353,9 +376,11 @@ export const SimAiPanel: React.FC<{
       {preview !== null && (
         <div className="space-y-1">
           <p className="text-[11px] text-ink-500">
-            {isEn
-              ? `About ${estimateTokens(preview).toLocaleString('en-US')} tokens. No personal data is included.`
-              : `Khoảng ${estimateTokens(preview).toLocaleString('vi-VN')} token. Không chứa dữ liệu cá nhân.`}
+            {tx({
+              vi: `Khoảng ${estimateTokens(preview).toLocaleString('vi-VN')} token. Không chứa dữ liệu cá nhân.`,
+              en: `About ${estimateTokens(preview).toLocaleString('en-US')} tokens. No personal data is included.`,
+              zh: `约 ${estimateTokens(preview).toLocaleString(lang === 'zh' ? 'zh-CN' : 'en-US')} tokens，不包含任何个人隐私数据。`,
+            })}
           </p>
           <pre className="max-h-64 overflow-auto whitespace-pre-wrap text-[11px] leading-relaxed bg-slate-50 border border-slate-200 rounded-xl p-3 text-ink-700">
             {preview}
@@ -382,9 +407,13 @@ export const SimAiPanel: React.FC<{
                 <AiMarkdown text={m.content} />
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
                   <span className="text-[10.5px] text-ink-400">
-                    {isEn ? 'AI-generated from simulation data; check every number before using it.' : 'Do AI viết từ số liệu mô phỏng; hãy kiểm tra lại từng con số trước khi dùng.'}
+                    {tx({
+                      vi: 'Do AI viết từ số liệu mô phỏng; hãy kiểm tra lại từng con số trước khi dùng.',
+                      en: 'AI-generated from simulation data; check every number before using it.',
+                      zh: '由 AI 基于模拟数据生成，使用前请核对每项数字。',
+                    })}
                   </span>
-                  <AnswerActions text={m.content} fileName={`ai-${kind}-${lab.slug}`} isEn={isEn} />
+                  <AnswerActions text={m.content} fileName={`ai-${kind}-${lab.slug}`} isEn={isEn} isZh={isZh} />
                 </div>
               </div>
             ),
@@ -396,9 +425,11 @@ export const SimAiPanel: React.FC<{
               onKeyDown={(e) => {
                 if (e.key === 'Enter') ask();
               }}
-              placeholder={
-                isEn ? 'Ask a follow-up about your numbers, e.g. “Why did month 3 drop?”' : 'Hỏi tiếp về số liệu, ví dụ “Vì sao tháng 3 lợi nhuận giảm?”'
-              }
+              placeholder={tx({
+                vi: 'Hỏi tiếp về số liệu, ví dụ “Vì sao tháng 3 lợi nhuận giảm?”',
+                en: 'Ask a follow-up about your numbers, e.g. “Why did month 3 drop?”',
+                zh: '继续追问数据，例如：“为什么第 3 个月利润下降？”',
+              })}
               className="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs"
             />
             <button
@@ -408,7 +439,7 @@ export const SimAiPanel: React.FC<{
               className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white text-xs font-bold inline-flex items-center gap-1.5"
             >
               {pending === 'ask' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
-              {isEn ? 'Ask' : 'Hỏi'}
+              {tx({ vi: 'Hỏi', en: 'Ask', zh: '提问' })}
             </button>
             <button
               type="button"
@@ -417,7 +448,7 @@ export const SimAiPanel: React.FC<{
                 setError('');
               }}
               className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-ink-600 inline-flex items-center gap-1"
-              title={isEn ? 'Clear' : 'Xóa kết quả'}
+              title={tx({ vi: 'Xóa kết quả', en: 'Clear', zh: '清空结果' })}
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
@@ -426,17 +457,11 @@ export const SimAiPanel: React.FC<{
       )}
 
       <p className="text-[10.5px] text-ink-400">
-        {isEn ? (
-          <>
-            Gemini’s free tier may use requests to improve Google products; simulation numbers contain no personal data. Manage your key in{' '}
-            <Link to="/ai-lab" className="underline">AI Lab</Link>.
-          </>
-        ) : (
-          <>
-            Gói miễn phí của Gemini có thể dùng nội dung gửi lên để cải thiện sản phẩm của Google; số liệu mô phỏng không chứa dữ liệu cá nhân. Quản lý key tại{' '}
-            <Link to="/ai-lab" className="underline">AI Lab</Link>.
-          </>
-        )}
+        {tx({
+          vi: <>Gói miễn phí của Gemini có thể dùng nội dung gửi lên để cải thiện sản phẩm của Google; số liệu mô phỏng không chứa dữ liệu cá nhân. Quản lý key tại <Link to="/ai-lab" className="underline">AI Lab</Link>.</>,
+          en: <>Gemini’s free tier may use requests to improve Google products; simulation numbers contain no personal data. Manage your key in <Link to="/ai-lab" className="underline">AI Lab</Link>.</>,
+          zh: <>免费版 Gemini 可能使用提交内容改进 Google 产品；模拟数据不含个人隐私。请在 <Link to="/ai-lab" className="underline">AI Lab</Link> 管理您的密钥。</>,
+        })}
       </p>
     </section>
   );

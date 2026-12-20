@@ -91,7 +91,7 @@ export const AgencyLogo: React.FC<{ name: string; slug: string; url: string; siz
 };
 
 export const AgencyCard: React.FC<AgencyCardProps> = ({ agency }) => {
-  const { isEn } = useTranslation();
+  const { isEn, tx } = useTranslation();
   const detailPath = `/san-agency/${agency.slug}`;
   const categoryLabel = isEn ? agency.categoryEn : agency.category;
   const excerptText = isEn ? agency.excerptEn : agency.excerpt;
@@ -155,7 +155,7 @@ export const AgencyCard: React.FC<AgencyCardProps> = ({ agency }) => {
         {agency.featured && (
           <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-brand-600 text-white">
             <Sparkles className="w-2.5 h-2.5" />
-            {isEn ? 'Featured' : 'Nổi bật'}
+            {tx({ vi: 'Nổi bật', en: 'Featured', zh: '精选' })}
           </span>
         )}
         <span className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded border ${typeBadgeColors[agency.agencyType]}`}>
@@ -169,7 +169,7 @@ export const AgencyCard: React.FC<AgencyCardProps> = ({ agency }) => {
         {agency.hiringInterns && (
           <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">
             <GraduationCap className="w-2.5 h-2.5" />
-            {isEn ? 'Internships' : 'Thực tập'}
+            {tx({ vi: 'Thực tập', en: 'Internships', zh: '实习机会' })}
           </span>
         )}
       </div>
@@ -193,7 +193,7 @@ export const AgencyCard: React.FC<AgencyCardProps> = ({ agency }) => {
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
           className="relative z-10 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white border border-brand-200 hover:border-brand-600 font-bold transition-colors shrink-0"
-          title={`${isEn ? 'Visit official website' : 'Truy cập website chính thức'}: ${host}`}
+          title={`${tx({ vi: 'Truy cập website chính thức', en: 'Visit official website', zh: '访问官方网站' })}: ${host}`}
         >
           <span>Website</span>
           <ExternalLink className="w-3 h-3" />

@@ -175,12 +175,16 @@ export const CaseStudiesCatalogPage: React.FC = () => {
   };
 
   useSEO({
-    title: isEn
-      ? 'Marketing Case Study Library — Classic Global & Vietnam Campaigns'
-      : 'Thư viện Case Study Marketing Kinh điển — Việt Nam & Thế giới',
-    description: isEn
-      ? 'Interactive Harvard-style Marketing Case Studies for students: STP, 4Ps, Consumer Insight, IMC, timeline filters, and classic failures with verified sources.'
-      : 'Phòng giải phẫu Case Study Marketing kinh điển dành cho sinh viên: lọc theo giai đoạn lịch sử, STP, 4Ps, Insight 3 lớp, IMC, Ghế nóng CMO và bài học thất bại có nguồn kiểm chứng.',
+    title: tx({
+      vi: 'Thư viện Case Study Marketing Kinh điển — Việt Nam & Thế giới',
+      en: 'Marketing Case Study Library — Classic Global & Vietnam Campaigns',
+      zh: '经典市场营销案例库 — 越南与全球标杆战役',
+    }),
+    description: tx({
+      vi: 'Phòng giải phẫu Case Study Marketing kinh điển dành cho sinh viên: lọc theo giai đoạn lịch sử, STP, 4Ps, Insight 3 lớp, IMC, Ghế nóng CMO và bài học thất bại có nguồn kiểm chứng.',
+      en: 'Interactive Harvard-style Marketing Case Studies for students: STP, 4Ps, Consumer Insight, IMC, timeline filters, and classic failures with verified sources.',
+      zh: '面向学生的互动式哈佛风格营销案例库：按年代、STP、4Ps、消费者洞察、IMC 及经典失败案例筛选，附经核实来源。',
+    }),
     keywords: [
       'case study marketing',
       'case study viet nam',
@@ -235,7 +239,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
       {/* 1. Market Scope */}
       <div>
         <h4 className="text-[11px] font-bold uppercase tracking-wider text-ink-500 mb-2">
-          {isEn ? 'Market Scope' : 'Thị trường'}
+          {tx({ vi: 'Thị trường', en: 'Market Scope', zh: '市场范围' })}
         </h4>
         <div className="space-y-1">
           <button
@@ -247,7 +251,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
                 : 'text-ink-700 hover:bg-slate-100'
             }`}
           >
-            <span>{isEn ? 'All Markets' : 'Tất cả thị trường'}</span>
+            <span>{tx({ vi: 'Tất cả thị trường', en: 'All Markets', zh: '全部市场' })}</span>
             <span className="opacity-75">({caseStudies.length})</span>
           </button>
           <button
@@ -261,7 +265,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
           >
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 shrink-0" />
-              <span>{isEn ? 'Vietnam & Asia' : 'Việt Nam & Châu Á'}</span>
+              <span>{tx({ vi: 'Việt Nam & Châu Á', en: 'Vietnam & Asia', zh: '越南与亚洲' })}</span>
             </span>
             <span className="opacity-80">({vnAsiaCount})</span>
           </button>
@@ -276,7 +280,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
           >
             <span className="inline-flex items-center gap-1.5">
               <Globe2 className="w-3.5 h-3.5 shrink-0" />
-              <span>{isEn ? 'Global Classics' : 'Kinh điển Thế giới'}</span>
+              <span>{tx({ vi: 'Kinh điển Thế giới', en: 'Global Classics', zh: '全球经典' })}</span>
             </span>
             <span className="opacity-80">({globalCount})</span>
           </button>
@@ -287,7 +291,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
       <div className="pt-4 border-t border-slate-200">
         <h4 className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-ink-500 mb-2">
           <CalendarRange className="w-3.5 h-3.5 text-amber-600" />
-          <span>{isEn ? 'Timeline' : 'Thời gian'}</span>
+          <span>{tx({ vi: 'Thời gian', en: 'Timeline', zh: '年代' })}</span>
         </h4>
         <div className="space-y-1">
           <button
@@ -299,7 +303,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
                 : 'text-ink-700 hover:bg-slate-100'
             }`}
           >
-            <span>{isEn ? 'All Eras' : 'Mọi giai đoạn'}</span>
+            <span>{tx({ vi: 'Mọi giai đoạn', en: 'All Eras', zh: '全部年代' })}</span>
             <span className="opacity-75">({caseStudies.length})</span>
           </button>
           {CASE_STUDY_ERAS.map((era) => (
@@ -324,7 +328,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
       {/* 3. Academic Course / Framework */}
       <div className="pt-4 border-t border-slate-200">
         <h4 className="text-[11px] font-bold uppercase tracking-wider text-ink-500 mb-2">
-          {isEn ? 'Academic Course' : 'Học phần'}
+          {tx({ vi: 'Học phần', en: 'Academic Course', zh: '课程框架' })}
         </h4>
         <div className="space-y-1">
           <button
@@ -336,7 +340,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
                 : 'text-ink-700 hover:bg-slate-100'
             }`}
           >
-            <span>• {isEn ? 'All Topics' : 'Tất cả học phần'}</span>
+            <span>• {tx({ vi: 'Tất cả học phần', en: 'All Topics', zh: '全部课程' })}</span>
             {categoryFilter === 'all' && <ChevronRight className="w-3.5 h-3.5 text-brand-600 shrink-0" />}
           </button>
           {CASE_STUDY_CATEGORIES.map((cat) => {
@@ -364,38 +368,38 @@ export const CaseStudiesCatalogPage: React.FC = () => {
       <div className="pt-4 border-t border-slate-200 space-y-3">
         <div>
           <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-500 mb-1.5">
-            {isEn ? 'Outcome' : 'Kết cục chiến dịch'}
+            {tx({ vi: 'Kết cục chiến dịch', en: 'Outcome', zh: '战役结果' })}
           </label>
           <select
             value={outcomeFilter}
             onChange={(e) => setOutcomeFilter(e.target.value as OutcomeFilter)}
-            aria-label={isEn ? 'Filter by outcome' : 'Lọc theo kết cục'}
+            aria-label={tx({ vi: 'Lọc theo kết cục', en: 'Filter by outcome', zh: '按结果筛选' })}
             className="w-full text-xs font-semibold bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-ink-800 focus:outline-none focus:border-brand-500"
           >
-            <option value="all">{isEn ? 'All Outcomes' : 'Mọi kết cục'}</option>
+            <option value="all">{tx({ vi: 'Mọi kết cục', en: 'All Outcomes', zh: '全部结果' })}</option>
             <option value="iconic_success">
-              {isEn ? 'Iconic Success' : 'Thành công biểu tượng'}
+              {tx({ vi: 'Thành công biểu tượng', en: 'Iconic Success', zh: '标杆成功' })}
             </option>
             <option value="turnaround">
-              {isEn ? 'Turnaround' : 'Lội ngược dòng'}
+              {tx({ vi: 'Lội ngược dòng', en: 'Turnaround', zh: '逆转翻盘' })}
             </option>
             <option value="classic_failure">
-              {isEn ? 'Failures & Restructuring' : 'Thất bại & Tái cấu trúc'}
+              {tx({ vi: 'Thất bại & Tái cấu trúc', en: 'Failures & Restructuring', zh: '失败与重组' })}
             </option>
           </select>
         </div>
 
         <div>
           <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-500 mb-1.5">
-            {isEn ? 'Industry' : 'Ngành hàng'}
+            {tx({ vi: 'Ngành hàng', en: 'Industry', zh: '行业' })}
           </label>
           <select
             value={industryFilter}
             onChange={(e) => setIndustryFilter(e.target.value)}
-            aria-label={isEn ? 'Filter by industry' : 'Lọc theo ngành hàng'}
+            aria-label={tx({ vi: 'Lọc theo ngành hàng', en: 'Filter by industry', zh: '按行业筛选' })}
             className="w-full text-xs font-semibold bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-ink-800 focus:outline-none focus:border-brand-500"
           >
-            <option value="all">{isEn ? 'All Industries' : 'Mọi ngành hàng'}</option>
+            <option value="all">{tx({ vi: 'Mọi ngành hàng', en: 'All Industries', zh: '全部行业' })}</option>
             {industries.map((ind) => (
               <option key={ind} value={ind}>
                 {ind}
@@ -463,19 +467,19 @@ export const CaseStudiesCatalogPage: React.FC = () => {
               <span className="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg border border-white/15">
                 <BookOpenCheck className="w-3.5 h-3.5 text-amber-300" />
                 <span>
-                  {caseStudies.length} {isEn ? 'Verified Case Studies' : 'Hồ sơ Case Study kiểm chứng'}
+                  {caseStudies.length} {tx({ vi: 'Hồ sơ Case Study kiểm chứng', en: 'Verified Case Studies', zh: '份经核实案例' })}
                 </span>
               </span>
               <span className="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg border border-white/15">
                 <MapPin className="w-3.5 h-3.5 text-rose-300" />
                 <span>
-                  {vnAsiaCount} {isEn ? 'Vietnam & Asia' : 'Việt Nam & Châu Á'}
+                  {vnAsiaCount} {tx({ vi: 'Việt Nam & Châu Á', en: 'Vietnam & Asia', zh: '越南与亚洲' })}
                 </span>
               </span>
               <span className="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg border border-white/15">
                 <Globe2 className="w-3.5 h-3.5 text-sky-300" />
                 <span>
-                  {globalCount} {isEn ? 'Global Classics' : 'Kinh điển Thế giới'}
+                  {globalCount} {tx({ vi: 'Kinh điển Thế giới', en: 'Global Classics', zh: '全球经典' })}
                 </span>
               </span>
             </div>
@@ -500,13 +504,19 @@ export const CaseStudiesCatalogPage: React.FC = () => {
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               <span>
-                {isEn
-                  ? `FILTERS ${hasActiveFilters ? '(Active)' : ''}`
-                  : `BỘ LỌC CASE STUDY ${hasActiveFilters ? '(Đang lọc)' : ''}`}
+                {tx({
+                  vi: `BỘ LỌC CASE STUDY ${hasActiveFilters ? '(Đang lọc)' : ''}`,
+                  en: `FILTERS ${hasActiveFilters ? '(Active)' : ''}`,
+                  zh: `案例筛选${hasActiveFilters ? '（已启用）' : ''}`,
+                })}
               </span>
             </button>
             <span className="text-xs text-ink-600 font-semibold">
-              {isEn ? `${filteredCases.length} cases` : `${filteredCases.length} hồ sơ`}
+              {tx({
+                vi: `${filteredCases.length} hồ sơ`,
+                en: `${filteredCases.length} cases`,
+                zh: `${filteredCases.length} 个案例`,
+              })}
             </span>
           </div>
 
@@ -516,7 +526,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
                 <div>
                   <div className="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
                     <span className="font-bold text-sm text-brand-600">
-                      {isEn ? 'CASE STUDY FILTERS' : 'BỘ LỌC CASE STUDY'}
+                      {tx({ vi: 'BỘ LỌC CASE STUDY', en: 'CASE STUDY FILTERS', zh: '案例筛选' })}
                     </span>
                     <button type="button" onClick={() => setMobileFilterOpen(false)} className="p-1 cursor-pointer">
                       <X className="w-5 h-5 text-slate-500" />
@@ -529,7 +539,11 @@ export const CaseStudiesCatalogPage: React.FC = () => {
                   onClick={() => setMobileFilterOpen(false)}
                   className="mt-6 w-full py-2.5 bg-brand-600 text-white rounded-xl font-bold text-xs cursor-pointer"
                 >
-                  {isEn ? `Show ${filteredCases.length} Results` : `Xem ${filteredCases.length} kết quả`}
+                  {tx({
+                    vi: `Xem ${filteredCases.length} kết quả`,
+                    en: `Show ${filteredCases.length} Results`,
+                    zh: `查看 ${filteredCases.length} 个结果`,
+                  })}
                 </button>
               </div>
             </div>
@@ -539,9 +553,11 @@ export const CaseStudiesCatalogPage: React.FC = () => {
           <div className="flex-1 min-w-0 w-full">
             <div className="flex flex-wrap items-center justify-between gap-2.5 mb-5 bg-white border border-slate-200/90 rounded-xl px-4 py-3 shadow-2xs">
               <p className="text-xs sm:text-sm font-semibold text-ink-600">
-                {isEn
-                  ? `Showing ${filteredCases.length} of ${caseStudies.length} case studies`
-                  : `Đang hiển thị ${filteredCases.length} / ${caseStudies.length} hồ sơ Case Study`}
+                {tx({
+                  vi: `Đang hiển thị ${filteredCases.length} / ${caseStudies.length} hồ sơ Case Study`,
+                  en: `Showing ${filteredCases.length} of ${caseStudies.length} case studies`,
+                  zh: `正在显示 ${filteredCases.length} / ${caseStudies.length} 个案例`,
+                })}
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 <button
@@ -553,7 +569,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
                 >
                   <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
-                  <span>{isEn ? 'Explore Classic Failures' : 'Xem nhóm Bài học Thất bại'}</span>
+                  <span>{tx({ vi: 'Xem nhóm Bài học Thất bại', en: 'Explore Classic Failures', zh: '浏览经典失败案例' })}</span>
                 </button>
 
                 <div className="inline-flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
@@ -561,17 +577,17 @@ export const CaseStudiesCatalogPage: React.FC = () => {
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as CaseSortOption)}
-                    aria-label={isEn ? 'Sort by time' : 'Sắp xếp theo thời gian'}
+                    aria-label={tx({ vi: 'Sắp xếp theo thời gian', en: 'Sort by time', zh: '按时间排序' })}
                     className="text-xs font-semibold bg-transparent text-ink-800 focus:outline-none"
                   >
                     <option value="curated">
-                      {isEn ? 'Sort: Curated' : 'Sắp xếp: Đề xuất'}
+                      {tx({ vi: 'Sắp xếp: Đề xuất', en: 'Sort: Curated', zh: '排序：精选推荐' })}
                     </option>
                     <option value="newest">
-                      {isEn ? 'Time: Newest → Oldest' : 'Thời gian: Mới nhất trước'}
+                      {tx({ vi: 'Thời gian: Mới nhất trước', en: 'Time: Newest → Oldest', zh: '时间：最新优先' })}
                     </option>
                     <option value="oldest">
-                      {isEn ? 'Time: Classic → Newest' : 'Thời gian: Cổ điển trước'}
+                      {tx({ vi: 'Thời gian: Cổ điển trước', en: 'Time: Classic → Newest', zh: '时间：经典优先' })}
                     </option>
                   </select>
                 </div>
@@ -585,7 +601,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
                         type="button"
                         disabled={safeCasePage <= 1}
                         onClick={() => setCurrentPage(Math.max(1, safeCasePage - 1))}
-                        aria-label={isEn ? 'Previous page' : 'Trang trước'}
+                        aria-label={tx({ vi: 'Trang trước', en: 'Previous page', zh: '上一页' })}
                         className="p-1.5 hover:bg-slate-100 disabled:opacity-40 cursor-pointer disabled:cursor-default"
                       >
                         <ChevronLeft className="w-3.5 h-3.5" />
@@ -595,7 +611,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
                         type="button"
                         disabled={safeCasePage >= totalCasePages}
                         onClick={() => setCurrentPage(Math.min(totalCasePages, safeCasePage + 1))}
-                        aria-label={isEn ? 'Next page' : 'Trang sau'}
+                        aria-label={tx({ vi: 'Trang sau', en: 'Next page', zh: '下一页' })}
                         className="p-1.5 hover:bg-slate-100 disabled:opacity-40 cursor-pointer disabled:cursor-default"
                       >
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -623,7 +639,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
                         setCurrentPage(Math.max(1, safeCasePage - 1));
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
-                      aria-label={isEn ? 'Previous page' : 'Trang trước'}
+                      aria-label={tx({ vi: 'Trang trước', en: 'Previous page', zh: '上一页' })}
                       className="p-2 border border-slate-300 bg-white text-ink-600 rounded-lg hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-default"
                     >
                       <ChevronLeft className="w-4 h-4" />
@@ -657,7 +673,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
                         setCurrentPage(Math.min(totalCasePages, safeCasePage + 1));
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
-                      aria-label={isEn ? 'Next page' : 'Trang sau'}
+                      aria-label={tx({ vi: 'Trang sau', en: 'Next page', zh: '下一页' })}
                       className="p-2 border border-slate-300 bg-white text-ink-600 rounded-lg hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-default"
                     >
                       <ChevronRight className="w-4 h-4" />
@@ -669,12 +685,14 @@ export const CaseStudiesCatalogPage: React.FC = () => {
               <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
                 <Sparkles className="w-8 h-8 text-brand-500 mx-auto" />
                 <h3 className="text-base font-bold text-ink-900">
-                  {isEn ? 'No matching case studies found' : 'Không tìm thấy Case Study phù hợp'}
+                  {tx({ vi: 'Không tìm thấy Case Study phù hợp', en: 'No matching case studies found', zh: '未找到匹配案例' })}
                 </h3>
                 <p className="text-xs text-ink-500 max-w-md mx-auto">
-                  {isEn
-                    ? 'Try clearing your active filters or searching by another brand, era, or Marketing framework.'
-                    : 'Hãy thử đặt lại bộ lọc thời gian/học phần hoặc tìm bằng tên thương hiệu khác (VD: G7, Viettel, Vinamilk, Dove).'}
+                  {tx({
+                    vi: 'Hãy thử đặt lại bộ lọc thời gian/học phần hoặc tìm bằng tên thương hiệu khác (VD: G7, Viettel, Vinamilk, Dove).',
+                    en: 'Try clearing your active filters or searching by another brand, era, or Marketing framework.',
+                    zh: '请尝试清除筛选条件，或更换品牌名称、年代或营销模型关键词搜索。',
+                  })}
                 </p>
                 <button
                   type="button"
@@ -682,7 +700,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold hover:bg-brand-700 cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  <span>{isEn ? 'Show All Cases' : 'Xem tất cả Case Study'}</span>
+                  <span>{tx({ vi: 'Xem tất cả Case Study', en: 'Show All Cases', zh: '查看全部案例' })}</span>
                 </button>
               </div>
             )}

@@ -23,7 +23,7 @@ import { useSEO } from '../utils/useSEO';
 import { useTranslation } from '../i18n';
 
 export const AgencyDetailPage: React.FC = () => {
-  const { isEn } = useTranslation();
+  const { isEn, tx } = useTranslation();
   const { slug } = useParams<{ slug: string }>();
 
   const agency = useMemo(() => (slug ? getAgencyBySlug(slug) : undefined), [slug]);
@@ -92,19 +92,27 @@ export const AgencyDetailPage: React.FC = () => {
 
   useSEO({
     title: agency
-      ? isEn
-        ? `${agency.name} — ${agency.categoryEn} Agency in Vietnam | Marketing2Student`
-        : `${agency.name} — Giới Thiệu, Dịch Vụ, Thực Tập & Link Website | Sàn Agency Marketing2Student`
-      : isEn
-        ? 'Agency Not Found | Marketing2Student'
-        : 'Không tìm thấy Agency | Sàn Agency Marketing2Student',
+      ? tx({
+          vi: `${agency.name} — Giới Thiệu, Dịch Vụ, Thực Tập & Link Website | Sàn Agency Marketing2Student`,
+          en: `${agency.name} — ${agency.categoryEn} Agency in Vietnam | Marketing2Student`,
+          zh: `${agency.name} — 越南 ${agency.categoryEn} 代理商 | Marketing2Student`,
+        })
+      : tx({
+          vi: 'Không tìm thấy Agency | Sàn Agency Marketing2Student',
+          en: 'Agency Not Found | Marketing2Student',
+          zh: '未找到该 Agency | Marketing2Student',
+        }),
     description: agency
-      ? isEn
-        ? `${agency.name}: ${agency.excerptEn} Explore services, notable clients, internship opportunities, and visit the official website.`
-        : `${agency.name}: ${agency.excerpt} Xem chi tiết dịch vụ thế mạnh, khách hàng tiêu biểu, cơ hội thực tập cho sinh viên và link website chính thức.`
-      : isEn
-        ? 'Explore Vietnam’s leading marketing and advertising agencies.'
-        : 'Khám phá các công ty Agency truyền thông, quảng cáo và marketing hàng đầu Việt Nam.',
+      ? tx({
+          vi: `${agency.name}: ${agency.excerpt} Xem chi tiết dịch vụ thế mạnh, khách hàng tiêu biểu, cơ hội thực tập cho sinh viên và link website chính thức.`,
+          en: `${agency.name}: ${agency.excerptEn} Explore services, notable clients, internship opportunities, and visit the official website.`,
+          zh: `${agency.name}：${agency.excerptEn} 查看核心服务、代表客户、实习机会与官网链接。`,
+        })
+      : tx({
+          vi: 'Khám phá các công ty Agency truyền thông, quảng cáo và marketing hàng đầu Việt Nam.',
+          en: 'Explore Vietnam’s leading marketing and advertising agencies.',
+          zh: '探索越南领先的市场营销与广告代理商。',
+        }),
     canonicalUrl,
     jsonLdSchemas: jsonLd,
   });
@@ -115,19 +123,21 @@ export const AgencyDetailPage: React.FC = () => {
         <div className="bg-white border border-slate-200 rounded-2xl p-8 max-w-md w-full text-center space-y-4 shadow-soft">
           <Building2 className="w-12 h-12 text-slate-300 mx-auto" />
           <h1 className="text-xl font-black text-ink-900">
-            {isEn ? 'Agency Not Found' : 'Không tìm thấy Agency này'}
+            {tx({ vi: 'Không tìm thấy Agency này', en: 'Agency Not Found', zh: '未找到该 Agency' })}
           </h1>
           <p className="text-xs text-ink-600 leading-relaxed">
-            {isEn
-              ? 'The agency profile may have been moved or removed. Browse all verified agencies in our directory.'
-              : 'Hồ sơ agency bạn tìm có thể chưa tồn tại hoặc đã thay đổi đường dẫn. Hãy quay lại Sàn Agency để tra cứu.'}
+            {tx({
+              vi: 'Hồ sơ agency bạn tìm có thể chưa tồn tại hoặc đã thay đổi đường dẫn. Hãy quay lại Sàn Agency để tra cứu.',
+              en: 'The agency profile may have been moved or removed. Browse all verified agencies in our directory.',
+              zh: '该 Agency 档案可能已迁移或删除，请返回 Agency 目录浏览全部机构。',
+            })}
           </p>
           <Link
             to="/san-agency"
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>{isEn ? 'Back to Agency Directory' : 'Quay lại Sàn Agency'}</span>
+            <span>{tx({ vi: 'Quay lại Sàn Agency', en: 'Back to Agency Directory', zh: '返回 Agency 目录' })}</span>
           </Link>
         </div>
       </div>
@@ -157,11 +167,11 @@ export const AgencyDetailPage: React.FC = () => {
           {/* Breadcrumb */}
           <nav className="flex flex-wrap items-center gap-1.5 text-xs text-ink-500 mb-4" aria-label="Breadcrumb">
             <Link to="/" className="hover:text-brand-600 transition-colors">
-              {isEn ? 'Home' : 'Trang chủ'}
+              {tx({ vi: 'Trang chủ', en: 'Home', zh: '首页' })}
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
             <Link to="/san-agency" className="hover:text-brand-600 transition-colors">
-              {isEn ? 'Agency Directory' : 'Sàn Agency'}
+              {tx({ vi: 'Sàn Agency', en: 'Agency Directory', zh: 'Agency 目录' })}
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
             <Link
@@ -191,13 +201,13 @@ export const AgencyDetailPage: React.FC = () => {
                   {agency.featured && (
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-600 text-white text-[11px] font-bold">
                       <Sparkles className="w-3 h-3" />
-                      {isEn ? 'Featured' : 'Nổi bật'}
+                      {tx({ vi: 'Nổi bật', en: 'Featured', zh: '精选' })}
                     </span>
                   )}
                   {agency.hiringInterns && (
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 text-[11px] font-bold">
                       <GraduationCap className="w-3 h-3" />
-                      {isEn ? 'Hiring Interns' : 'Có tuyển Thực tập'}
+                      {tx({ vi: 'Có tuyển Thực tập', en: 'Hiring Interns', zh: '招收实习生' })}
                     </span>
                   )}
                 </div>
@@ -217,7 +227,7 @@ export const AgencyDetailPage: React.FC = () => {
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-colors"
               >
                 <Globe2 className="w-4 h-4" />
-                <span>{isEn ? 'Visit Official Website' : 'Truy cập Website Chính thức'}</span>
+                <span>{tx({ vi: 'Truy cập Website Chính thức', en: 'Visit Official Website', zh: '访问官方网站' })}</span>
                 <ExternalLink className="w-4 h-4" />
               </a>
               <span className="text-[11px] text-ink-500 text-center flex items-center justify-center gap-1">
@@ -238,7 +248,13 @@ export const AgencyDetailPage: React.FC = () => {
             <section className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-soft space-y-3">
               <h2 className="text-base sm:text-lg font-extrabold text-ink-900 flex items-center gap-2">
                 <Building2 className="w-5 h-5 text-brand-600" />
-                <span>{isEn ? `About ${agency.name}` : `Giới thiệu tổng quan về ${agency.name}`}</span>
+                <span>
+                  {tx({
+                    vi: `Giới thiệu tổng quan về ${agency.name}`,
+                    en: `About ${agency.name}`,
+                    zh: `关于 ${agency.name}`,
+                  })}
+                </span>
               </h2>
               <p className="text-sm text-ink-700 leading-relaxed">{description}</p>
             </section>
@@ -247,7 +263,7 @@ export const AgencyDetailPage: React.FC = () => {
             <section className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-soft space-y-3.5">
               <h2 className="text-base sm:text-lg font-extrabold text-ink-900 flex items-center gap-2">
                 <Briefcase className="w-5 h-5 text-brand-600" />
-                <span>{isEn ? 'Core Services & Capabilities' : 'Dịch vụ & Năng lực Cốt lõi'}</span>
+                <span>{tx({ vi: 'Dịch vụ & Năng lực Cốt lõi', en: 'Core Services & Capabilities', zh: '核心服务与能力' })}</span>
               </h2>
               <div className="flex flex-wrap gap-2">
                 {services.map((srv) => (
@@ -265,7 +281,7 @@ export const AgencyDetailPage: React.FC = () => {
             <section className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-soft space-y-3.5">
               <h2 className="text-base sm:text-lg font-extrabold text-ink-900 flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-                <span>{isEn ? 'Key Strengths & Market Reputation' : 'Thế mạnh Nổi bật & Dấu ấn Thị trường'}</span>
+                <span>{tx({ vi: 'Thế mạnh Nổi bật & Dấu ấn Thị trường', en: 'Key Strengths & Market Reputation', zh: '核心优势与市场口碑' })}</span>
               </h2>
               <ul className="space-y-2.5">
                 {strengths.map((item) => (
@@ -282,7 +298,11 @@ export const AgencyDetailPage: React.FC = () => {
               <h2 className="text-base sm:text-lg font-extrabold text-ink-900 flex items-center gap-2">
                 <GraduationCap className="w-5 h-5 text-teal-600" />
                 <span>
-                  {isEn ? 'Internship & Career Tips for Students' : 'Góc Sinh Viên: Cơ hội Thực tập & Định hướng Nghề nghiệp'}
+                  {tx({
+                    vi: 'Góc Sinh Viên: Cơ hội Thực tập & Định hướng Nghề nghiệp',
+                    en: 'Internship & Career Tips for Students',
+                    zh: '学生专栏：实习机会与职业发展建议',
+                  })}
                 </span>
               </h2>
               <p className="text-sm text-ink-700 leading-relaxed">{studentOpportunity}</p>
@@ -296,14 +316,14 @@ export const AgencyDetailPage: React.FC = () => {
           <aside className="space-y-5 lg:sticky lg:top-24">
             <div className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-soft space-y-4">
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-900 pb-2.5 border-b border-slate-100">
-                {isEn ? 'Agency Profile Summary' : 'Thông Tin Nhanh Agency'}
+                {tx({ vi: 'Thông Tin Nhanh Agency', en: 'Agency Profile Summary', zh: '机构速览' })}
               </h3>
 
               <dl className="space-y-3 text-xs">
                 <div className="flex items-start justify-between gap-3">
                   <dt className="text-ink-500 flex items-center gap-1.5 shrink-0">
                     <MapPin className="w-3.5 h-3.5 text-rose-500" />
-                    <span>{isEn ? 'Headquarters' : 'Trụ sở chính'}</span>
+                    <span>{tx({ vi: 'Trụ sở chính', en: 'Headquarters', zh: '总部' })}</span>
                   </dt>
                   <dd className="font-bold text-ink-900 text-right">{hq}</dd>
                 </div>
@@ -311,7 +331,7 @@ export const AgencyDetailPage: React.FC = () => {
                 <div className="flex items-start justify-between gap-3">
                   <dt className="text-ink-500 flex items-center gap-1.5 shrink-0">
                     <Globe2 className="w-3.5 h-3.5 text-sky-600" />
-                    <span>{isEn ? 'Operating Cities' : 'Khu vực'}</span>
+                    <span>{tx({ vi: 'Khu vực', en: 'Operating Cities', zh: '业务城市' })}</span>
                   </dt>
                   <dd className="font-bold text-ink-900 text-right">{agency.cities.join(', ')}</dd>
                 </div>
@@ -319,7 +339,7 @@ export const AgencyDetailPage: React.FC = () => {
                 <div className="flex items-start justify-between gap-3">
                   <dt className="text-ink-500 flex items-center gap-1.5 shrink-0">
                     <Users className="w-3.5 h-3.5 text-indigo-600" />
-                    <span>{isEn ? 'Company Size' : 'Quy mô'}</span>
+                    <span>{tx({ vi: 'Quy mô', en: 'Company Size', zh: '公司规模' })}</span>
                   </dt>
                   <dd className="font-bold text-ink-900 text-right">{agency.companySize}</dd>
                 </div>
@@ -327,14 +347,14 @@ export const AgencyDetailPage: React.FC = () => {
                 <div className="flex items-start justify-between gap-3">
                   <dt className="text-ink-500 flex items-center gap-1.5 shrink-0">
                     <Building2 className="w-3.5 h-3.5 text-brand-600" />
-                    <span>{isEn ? 'Agency Type' : 'Loại hình'}</span>
+                    <span>{tx({ vi: 'Loại hình', en: 'Agency Type', zh: '机构类型' })}</span>
                   </dt>
                   <dd className="font-bold text-ink-900 text-right">{agency.agencyType}</dd>
                 </div>
 
                 {agency.parentGroup && (
                   <div className="flex items-start justify-between gap-3">
-                    <dt className="text-ink-500 shrink-0">{isEn ? 'Parent Group' : 'Tập đoàn mẹ'}</dt>
+                    <dt className="text-ink-500 shrink-0">{tx({ vi: 'Tập đoàn mẹ', en: 'Parent Group', zh: '母集团' })}</dt>
                     <dd className="font-bold text-ink-900 text-right">{agency.parentGroup}</dd>
                   </div>
                 )}
@@ -343,7 +363,7 @@ export const AgencyDetailPage: React.FC = () => {
                   <div className="flex items-start justify-between gap-3">
                     <dt className="text-ink-500 flex items-center gap-1.5 shrink-0">
                       <Calendar className="w-3.5 h-3.5 text-amber-600" />
-                      <span>{isEn ? 'Founded' : 'Thành lập'}</span>
+                      <span>{tx({ vi: 'Thành lập', en: 'Founded', zh: '创立年份' })}</span>
                     </dt>
                     <dd className="font-bold text-ink-900 text-right">{agency.foundedYear}</dd>
                   </div>
@@ -354,7 +374,7 @@ export const AgencyDetailPage: React.FC = () => {
               {agency.notableClients.length > 0 && (
                 <div className="pt-3 border-t border-slate-100 space-y-2">
                   <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-ink-700">
-                    {isEn ? 'Notable Clients & Sectors' : 'Khách hàng / Ngành tiêu biểu'}
+                    {tx({ vi: 'Khách hàng / Ngành tiêu biểu', en: 'Notable Clients & Sectors', zh: '代表客户 / 行业' })}
                   </h4>
                   <div className="flex flex-wrap gap-1.5">
                     {agency.notableClients.map((client) => (
@@ -397,7 +417,7 @@ export const AgencyDetailPage: React.FC = () => {
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-ink-900 hover:bg-brand-600 text-white text-xs font-bold transition-colors"
                 >
-                  <span>{isEn ? 'Open Official Website' : 'Mở Website Chính thức'}</span>
+                  <span>{tx({ vi: 'Mở Website Chính thức', en: 'Open Official Website', zh: '打开官方网站' })}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -408,7 +428,13 @@ export const AgencyDetailPage: React.FC = () => {
               className="flex items-center justify-center gap-1.5 w-full py-2.5 px-4 rounded-xl bg-white border border-slate-200 hover:border-brand-400 text-xs font-bold text-ink-700 hover:text-brand-700 transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>{isEn ? `Back to all ${agencies.length} Agencies` : `Xem toàn bộ ${agencies.length} Agency`}</span>
+              <span>
+                {tx({
+                  vi: `Xem toàn bộ ${agencies.length} Agency`,
+                  en: `Back to all ${agencies.length} Agencies`,
+                  zh: `返回全部 ${agencies.length} 家 Agency`,
+                })}
+              </span>
             </Link>
           </aside>
         </div>
@@ -418,13 +444,17 @@ export const AgencyDetailPage: React.FC = () => {
           <section className="mt-10 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-black text-ink-900">
-                {isEn ? `More ${categoryLabel} Agencies` : `Các Agency cùng chuyên môn ${categoryLabel}`}
+                {tx({
+                  vi: `Các Agency cùng chuyên môn ${categoryLabel}`,
+                  en: `More ${categoryLabel} Agencies`,
+                  zh: `更多 ${categoryLabel} 代理商`,
+                })}
               </h2>
               <Link
                 to={`/san-agency?cat=${agency.categorySlug}`}
                 className="text-xs font-bold text-brand-600 hover:underline flex items-center gap-1"
               >
-                <span>{isEn ? 'View all' : 'Xem tất cả'}</span>
+                <span>{tx({ vi: 'Xem tất cả', en: 'View all', zh: '查看全部' })}</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </Link>
             </div>

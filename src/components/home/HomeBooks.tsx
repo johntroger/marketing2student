@@ -10,7 +10,7 @@ import {
 
 /** Khối Thư viện sách trên trang chủ (giữ nguyên giao diện cũ, tách thành component). */
 export const HomeBooks: React.FC = () => {
-  const { lang, isEn } = useTranslation();
+  const { lang, tx } = useTranslation();
   const allMarketingBooks = useMemo(() => getMarketingBooks(), []);
   const featuredMarketingBooks = useMemo(
     () =>
@@ -27,18 +27,22 @@ export const HomeBooks: React.FC = () => {
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[10px] font-black uppercase tracking-wider text-ink-900 bg-amber-300 px-2.5 py-0.5 rounded">
-              {isEn ? 'BOOK LIBRARY & 1/1 NFT' : 'THƯ VIỆN SÁCH & NFT 1/1'}
+              {tx({ vi: 'THƯ VIỆN SÁCH & NFT 1/1', en: 'BOOK LIBRARY & 1/1 NFT', zh: '图书库与 1/1 NFT' })}
             </span>
             <h2 className="text-lg sm:text-xl font-extrabold text-ink-900 tracking-tight">
-              {isEn
-                ? `Essential Marketing Book Library (${allMarketingBooks.length}+ Zero-Cost Titles)`
-                : `Thư Viện Sách Marketing Thực Chiến (${allMarketingBooks.length}+ Đầu Sách 0đ)`}
+              {tx({
+                vi: `Thư Viện Sách Marketing Thực Chiến (${allMarketingBooks.length}+ Đầu Sách 0đ)`,
+                en: `Essential Marketing Book Library (${allMarketingBooks.length}+ Zero-Cost Titles)`,
+                zh: `实战市场营销图书库（${allMarketingBooks.length}+ 本免费书目）`,
+              })}
             </h2>
           </div>
           <p className="text-xs text-ink-500 mt-1">
-            {isEn
-              ? 'Unlock book dossiers with VNE Points, log reading notes on your Personal Shelf, and mint 1-of-1 Testnet NFT Editions.'
-              : 'Mở khóa hồ sơ sách bằng VNE Points, lưu Tủ sách Cá nhân ghi chú đọc sâu và đúc Chứng nhận NFT Độc bản 1-of-1 trên Testnet.'}
+            {tx({
+              vi: 'Mở khóa hồ sơ sách bằng VNE Points, lưu Tủ sách Cá nhân ghi chú đọc sâu và đúc Chứng nhận NFT Độc bản 1-of-1 trên Testnet.',
+              en: 'Unlock book dossiers with VNE Points, log reading notes on your Personal Shelf, and mint 1-of-1 Testnet NFT Editions.',
+              zh: '使用 VNE Points 解锁书籍档案、在个人书架记录阅读笔记并铸造测试网独版 1/1 NFT 证书。',
+            })}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -47,20 +51,26 @@ export const HomeBooks: React.FC = () => {
             className="inline-flex items-center gap-1 text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 px-3 py-1.5 rounded-lg border border-amber-200 transition-colors"
           >
             <Award className="w-3.5 h-3.5 text-amber-600" />
-            <span>{isEn ? 'Public NFT Shelf' : 'Tủ sách Công cộng NFT'}</span>
+            <span>{tx({ vi: 'Tủ sách Công cộng NFT', en: 'Public NFT Shelf', zh: '公共 NFT 书架' })}</span>
           </Link>
           <Link
             to="/tu-sach-cua-toi"
             className="inline-flex items-center gap-1 text-xs font-bold text-ink-800 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors"
           >
             <BookMarked className="w-3.5 h-3.5 text-brand-600" />
-            <span>{isEn ? 'My Bookshelf' : 'Tủ sách của tôi'}</span>
+            <span>{tx({ vi: 'Tủ sách của tôi', en: 'My Bookshelf', zh: '我的书架' })}</span>
           </Link>
           <Link
             to="/thu-vien-sach"
             className="inline-flex items-center gap-1 text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 px-3.5 py-1.5 rounded-lg transition-colors"
           >
-            <span>{isEn ? `Browse all ${allMarketingBooks.length} books` : `Xem cả ${allMarketingBooks.length} cuốn`}</span>
+            <span>
+              {tx({
+                vi: `Xem cả ${allMarketingBooks.length} cuốn`,
+                en: `Browse all ${allMarketingBooks.length} books`,
+                zh: `查看全部 ${allMarketingBooks.length} 本`,
+              })}
+            </span>
             <ChevronRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -89,7 +99,7 @@ export const HomeBooks: React.FC = () => {
                     }
                   />
                   <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-brand-600 text-white text-[9px] font-extrabold">
-                    {book.points_cost === 0 ? (isEn ? 'Free' : '0đ Mở') : `${book.points_cost} VNE`}
+                    {book.points_cost === 0 ? tx({ vi: '0đ Mở', en: 'Free', zh: '免费' }) : `${book.points_cost} VNE`}
                   </span>
                 </div>
                 <h3 className="text-xs font-extrabold text-ink-900 group-hover:text-brand-600 line-clamp-2 leading-snug">

@@ -12,7 +12,7 @@ interface ArticleCardProps {
 }
 
 export const ArticleCard: React.FC<ArticleCardProps> = ({ article: rawArticle, onSelect }) => {
-  const { lang, isEn } = useTranslation();
+  const { lang, isEn, tx } = useTranslation();
   const article = isEn ? localizeArticle(rawArticle, lang) : rawArticle;
   const rawCategoryName = getCategoryDisplayName(rawArticle.categorySlug, rawArticle.category);
   const categoryBadge = isEn
@@ -61,13 +61,13 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article: rawArticle, o
             {article.hasPracticalExercise && (
               <span className="bg-brand-600/95 text-white text-[9px] font-bold px-2 py-0.5 rounded shadow-xs uppercase tracking-wider flex items-center gap-1 backdrop-blur-xs">
                 <Sparkles className="w-2.5 h-2.5" />
-                <span>{isEn ? 'Hands-on Lab' : 'Có bài tập thực hành'}</span>
+                <span>{tx({ vi: 'Có bài tập thực hành', en: 'Hands-on Lab', zh: '含实战练习' })}</span>
               </span>
             )}
             {!article.hasPracticalExercise && article.hasAcademicCitation && (
               <span className="bg-emerald-700/90 text-white text-[9px] font-bold px-2 py-0.5 rounded shadow-xs uppercase tracking-wider flex items-center gap-1 backdrop-blur-xs">
                 <CheckCircle2 className="w-2.5 h-2.5" />
-                <span>{isEn ? 'Cited Research' : 'Có nguồn nghiên cứu'}</span>
+                <span>{tx({ vi: 'Có nguồn nghiên cứu', en: 'Cited Research', zh: '含研究文献' })}</span>
               </span>
             )}
           </div>
@@ -121,7 +121,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article: rawArticle, o
 
       {/* Hover action bar */}
       <div className="bg-ink-900 text-white text-center text-xs font-semibold py-1.5 hidden group-hover:flex items-center justify-center gap-1 transition-all">
-        <span>{isEn ? 'Read analysis & practice' : 'Đọc bài phân tích & thực hành'}</span>
+        <span>{tx({ vi: 'Đọc bài phân tích & thực hành', en: 'Read analysis & practice', zh: '阅读解析与练习' })}</span>
         <ArrowUpRight className="w-3.5 h-3.5" />
       </div>
     </article>

@@ -5,10 +5,12 @@ interface Props {
   text: string;
   fileName: string;
   isEn: boolean;
+  isZh?: boolean;
 }
 
 /** Nút sao chép và tải câu trả lời về file Markdown. */
-export const AnswerActions: React.FC<Props> = ({ text, fileName, isEn }) => {
+export const AnswerActions: React.FC<Props> = ({ text, fileName, isEn, isZh = false }) => {
+  const tr = (vi: string, en: string, zh: string) => (isZh ? zh : isEn ? en : vi);
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -40,11 +42,11 @@ export const AnswerActions: React.FC<Props> = ({ text, fileName, isEn }) => {
     <div className="flex flex-wrap gap-1.5">
       <button type="button" onClick={copy} className={btn}>
         {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-        <span>{copied ? (isEn ? 'Copied' : 'Đã chép') : isEn ? 'Copy' : 'Sao chép'}</span>
+        <span>{copied ? tr('Đã chép', 'Copied', '已复制') : tr('Sao chép', 'Copy', '复制')}</span>
       </button>
       <button type="button" onClick={download} className={btn}>
         <Download className="w-3.5 h-3.5" />
-        <span>{isEn ? 'Download .md' : 'Tải .md'}</span>
+        <span>{tr('Tải .md', 'Download .md', '下载 .md')}</span>
       </button>
     </div>
   );
@@ -56,7 +58,7 @@ export const ErrorBox: React.FC<{ message: string }> = ({ message }) => (
 );
 
 /** Dòng chờ AI trả lời, có đếm giây để người dùng biết hệ thống vẫn chạy. */
-export const ThinkingRow: React.FC<{ isEn: boolean; label?: string }> = ({ isEn, label }) => {
+export const ThinkingRow: React.FC<{ isEn: boolean; isZh?: boolean; label?: string }> = ({ isEn, isZh = false, label }) => {
   const [secs, setSecs] = useState(0);
   React.useEffect(() => {
     const t = window.setInterval(() => setSecs((s) => s + 1), 1000);
@@ -70,7 +72,7 @@ export const ThinkingRow: React.FC<{ isEn: boolean; label?: string }> = ({ isEn,
         <span className="w-1.5 h-1.5 rounded-full bg-brand-500 animate-bounce [animation-delay:300ms]" />
       </span>
       <span>
-        {label || (isEn ? 'AI is thinking' : 'AI đang soạn câu trả lời')} · {secs}s
+        {label || (isZh ? 'AI 正在思考并生成回答' : isEn ? 'AI is thinking' : 'AI đang soạn câu trả lời')} · {secs}s
       </span>
     </div>
   );

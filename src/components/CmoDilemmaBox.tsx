@@ -21,7 +21,7 @@ export const CmoDilemmaBox: React.FC<CmoDilemmaBoxProps> = ({
   situationPrompt,
   options,
 }) => {
-  const { isEn } = useTranslation();
+  const { tx } = useTranslation();
   const rewardKey = `case-dilemma-${caseSlug}`;
   const storageChoiceKey = `m2s_cmo_choice_${caseSlug}`;
 
@@ -55,9 +55,11 @@ export const CmoDilemmaBox: React.FC<CmoDilemmaBoxProps> = ({
       if (res.ok) {
         setClaimed(true);
         setRewardNotice(
-          isEn
-            ? '+10 VNE Points awarded for completing the CMO Dilemma!'
-            : '+10 VNE Points đã được cộng vào ví cho quyết định CMO của bạn!',
+          tx({
+            vi: '+10 VNE Points đã được cộng vào ví cho quyết định CMO của bạn!',
+            en: '+10 VNE Points awarded for completing the CMO Dilemma!',
+            zh: '+10 VNE Points 已发放到您的钱包（完成 CMO 决策挑战）！',
+          }),
         );
       }
     }
@@ -72,12 +74,14 @@ export const CmoDilemmaBox: React.FC<CmoDilemmaBoxProps> = ({
           </span>
           <div>
             <h3 className="text-sm sm:text-base font-black text-ink-900 uppercase tracking-tight">
-              {isEn ? 'CMO Hot Seat: Your Strategic Call' : 'Ghế nóng CMO: Nếu là bạn năm đó?'}
+              {tx({ vi: 'Ghế nóng CMO: Nếu là bạn năm đó?', en: 'CMO Hot Seat: Your Strategic Call', zh: 'CMO 决策室：如果换作当年的你？' })}
             </h3>
             <p className="text-[11px] text-ink-500">
-              {isEn
-                ? 'Choose a strategic option before reading the brand’s real execution'
-                : 'Chọn phương án chiến lược trước khi xem nước đi thực tế của thương hiệu'}
+              {tx({
+                vi: 'Chọn phương án chiến lược trước khi xem nước đi thực tế của thương hiệu',
+                en: 'Choose a strategic option before reading the brand’s real execution',
+                zh: '先选择您的战略方案，再对比品牌的真实执行决策',
+              })}
             </p>
           </div>
         </div>
@@ -90,7 +94,7 @@ export const CmoDilemmaBox: React.FC<CmoDilemmaBoxProps> = ({
           }`}
         >
           <Coins className="w-3.5 h-3.5 text-amber-500" />
-          <span>{claimed ? (isEn ? 'Earned +10 VNE' : 'Đã nhận +10 VNE') : '+10 VNE Points'}</span>
+          <span>{claimed ? tx({ vi: 'Đã nhận +10 VNE', en: 'Earned +10 VNE', zh: '已领取 +10 VNE' }) : '+10 VNE Points'}</span>
         </span>
       </div>
 
@@ -138,13 +142,13 @@ export const CmoDilemmaBox: React.FC<CmoDilemmaBoxProps> = ({
                     {isRevealed && opt.isActualChoice && (
                       <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full shrink-0">
                         <CheckCircle2 className="w-3 h-3" />
-                        <span>{isEn ? 'Actual Choice' : 'Lựa chọn thực tế'}</span>
+                        <span>{tx({ vi: 'Lựa chọn thực tế', en: 'Actual Choice', zh: '真实决策' })}</span>
                       </span>
                     )}
                     {isRevealed && isPicked && !opt.isActualChoice && (
                       <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full shrink-0">
                         <XCircle className="w-3 h-3" />
-                        <span>{isEn ? 'Your Pick' : 'Bạn đã chọn'}</span>
+                        <span>{tx({ vi: 'Bạn đã chọn', en: 'Your Pick', zh: '您的选择' })}</span>
                       </span>
                     )}
                   </div>

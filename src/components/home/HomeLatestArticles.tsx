@@ -10,7 +10,7 @@ const PAGE = 12;
 
 /** Bài mới nhất, lọc nhanh theo chuyên mục ngay trên trang chủ. */
 export const HomeLatestArticles: React.FC<{ articles: Article[] }> = ({ articles }) => {
-  const { lang, isEn } = useTranslation();
+  const { lang, isEn, tx } = useTranslation();
   const [activeCat, setActiveCat] = useState<string>('');
   const [limit, setLimit] = useState(PAGE);
 
@@ -51,21 +51,25 @@ export const HomeLatestArticles: React.FC<{ articles: Article[] }> = ({ articles
         <div>
           <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-sky-800 border border-sky-200 px-2 py-0.5 rounded">
             <FileText className="w-3 h-3" />
-            <span>{isEn ? 'Knowledge library' : 'Thư viện kiến thức'}</span>
+            <span>{tx({ vi: 'Thư viện kiến thức', en: 'Knowledge library', zh: '知识文章库' })}</span>
           </span>
           <h2 id="home-latest" className="text-lg sm:text-xl font-extrabold text-ink-900 tracking-tight mt-1.5">
-            {isEn ? `Latest articles (${articles.length} in total)` : `Bài viết mới nhất (${articles.length} bài)`}
+            {tx({
+              vi: `Bài viết mới nhất (${articles.length} bài)`,
+              en: `Latest articles (${articles.length} in total)`,
+              zh: `最新文章（共 ${articles.length} 篇）`,
+            })}
           </h2>
         </div>
         <Link to="/blog" className="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline">
-          <span>{isEn ? 'Open the filtered library' : 'Mở thư viện có bộ lọc'}</span>
+          <span>{tx({ vi: 'Mở thư viện có bộ lọc', en: 'Open the filtered library', zh: '打开筛选文章库' })}</span>
           <ChevronRight className="w-3.5 h-3.5" />
         </Link>
       </div>
 
       <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 [scrollbar-width:thin]">
         <button type="button" onClick={() => selectCat('')} className={chip(activeCat === '')} aria-pressed={activeCat === ''}>
-          {isEn ? 'All' : 'Tất cả'}
+          {tx({ vi: 'Tất cả', en: 'All', zh: '全部' })}
         </button>
         {cats.map((c) => (
           <button
@@ -95,7 +99,11 @@ export const HomeLatestArticles: React.FC<{ articles: Article[] }> = ({ articles
             onClick={() => setLimit((prev) => prev + PAGE)}
             className="px-6 py-2.5 bg-white border border-slate-300 text-ink-900 text-xs font-bold rounded-lg hover:border-brand-500 transition-colors uppercase tracking-wider"
           >
-            {isEn ? `Load more (${remaining} left)` : `Xem thêm (${remaining} bài)`}
+            {tx({
+              vi: `Xem thêm (${remaining} bài)`,
+              en: `Load more (${remaining} left)`,
+              zh: `加载更多（剩余 ${remaining} 篇）`,
+            })}
           </button>
         )}
         {activeCat && (
@@ -103,7 +111,7 @@ export const HomeLatestArticles: React.FC<{ articles: Article[] }> = ({ articles
             to={`/category/${activeCat}`}
             className="px-6 py-2.5 bg-brand-600 text-white text-xs font-bold rounded-lg hover:bg-brand-700 transition-colors uppercase tracking-wider"
           >
-            {isEn ? 'Open this category' : 'Vào chuyên mục này'}
+            {tx({ vi: 'Vào chuyên mục này', en: 'Open this category', zh: '进入此专栏' })}
           </Link>
         )}
       </div>

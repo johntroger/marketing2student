@@ -10,22 +10,22 @@ interface CaseStudyCardProps {
 }
 
 export const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ item }) => {
-  const { isEn } = useTranslation();
+  const { isEn, tx } = useTranslation();
   const cat = getCaseStudyCategoryById(item.academicCategorySlug);
 
   const outcomeConfig = {
     iconic_success: {
-      label: isEn ? 'Iconic Success' : 'Thành công biểu tượng',
+      label: tx({ vi: 'Thành công biểu tượng', en: 'Iconic Success', zh: '标杆成功' }),
       badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
       Icon: Award,
     },
     turnaround: {
-      label: isEn ? 'Turnaround' : 'Lội ngược dòng',
+      label: tx({ vi: 'Lội ngược dòng', en: 'Turnaround', zh: '逆转翻盘' }),
       badgeClass: 'bg-violet-50 text-violet-700 border-violet-200',
       Icon: RefreshCw,
     },
     classic_failure: {
-      label: isEn ? 'Failure / Restructuring' : 'Thất bại / Tái cấu trúc',
+      label: tx({ vi: 'Thất bại / Tái cấu trúc', en: 'Failure / Restructuring', zh: '失败 / 重组' }),
       badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
       Icon: AlertTriangle,
     },
@@ -102,7 +102,7 @@ export const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ item }) => {
           ))}
         </div>
         <span className="inline-flex items-center gap-1 text-xs font-bold text-brand-600 group-hover:translate-x-0.5 transition-transform shrink-0">
-          <span>{isEn ? 'Analyze' : 'Giải phẫu'}</span>
+          <span>{tx({ vi: 'Giải phẫu', en: 'Analyze', zh: '查看解析' })}</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </span>
       </div>

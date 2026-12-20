@@ -12,7 +12,7 @@ const LabView: React.FC<{ lab: (typeof SIM_LAB_CATALOG)[number] }> = ({ lab }) =
 
 export const MarketingSimLabPage: React.FC = () => {
   const { labSlug } = useParams<{ labSlug: string }>();
-  const { isEn } = useTranslation();
+  const { isEn, tx } = useTranslation();
 
   const lab = SIM_LAB_CATALOG.find((item) => item.slug === labSlug);
 
@@ -24,7 +24,11 @@ export const MarketingSimLabPage: React.FC = () => {
       ? isEn
         ? lab.shortDescEn
         : lab.shortDescVi
-      : 'Phòng Lab Mô phỏng Marketing & Digital Marketing thực chiến.',
+      : tx({
+          vi: 'Phòng Lab Mô phỏng Marketing & Digital Marketing thực chiến.',
+          en: 'Applied Marketing & Digital Marketing Simulation Lab.',
+          zh: '市场营销与数字营销实战模拟实验室。',
+        }),
     canonicalUrl: lab
       ? `https://marketing2student.com/mo-phong-marketing/${lab.slug}`
       : 'https://marketing2student.com/mo-phong-marketing',
@@ -40,7 +44,7 @@ export const MarketingSimLabPage: React.FC = () => {
         <Suspense
           fallback={
             <div className="py-24 text-center text-sm text-ink-500" role="status">
-              {isEn ? 'Loading the lab…' : 'Đang tải phòng lab…'}
+              {tx({ vi: 'Đang tải phòng lab…', en: 'Loading the lab…', zh: '正在加载实验室…' })}
             </div>
           }
         >

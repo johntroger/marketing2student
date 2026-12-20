@@ -29,7 +29,7 @@ function pickShowcase(list: MarketingCaseStudy[], count: number): MarketingCaseS
 }
 
 export const HomeCaseStudies: React.FC = () => {
-  const { isEn } = useTranslation();
+  const { isEn, tx } = useTranslation();
   const showcase = useMemo(() => pickShowcase(caseStudies, 4), []);
   const vnCount = useMemo(() => caseStudies.filter((c) => c.scope === 'vietnam-asia').length, []);
 
@@ -42,24 +42,28 @@ export const HomeCaseStudies: React.FC = () => {
         <div>
           <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider bg-rose-50 text-rose-800 border border-rose-200 px-2 py-0.5 rounded">
             <Briefcase className="w-3 h-3" />
-            <span>Case study</span>
+            <span>{tx({ vi: 'Case study', en: 'Case study', zh: '经典案例' })}</span>
           </span>
           <h2 id="home-case-studies" className="text-lg sm:text-xl font-extrabold text-ink-900 tracking-tight mt-1.5">
-            {isEn
-              ? `${caseStudies.length} campaigns to analyse like a CMO`
-              : `${caseStudies.length} chiến dịch để phân tích như một CMO`}
+            {tx({
+              vi: `${caseStudies.length} chiến dịch để phân tích như một CMO`,
+              en: `${caseStudies.length} campaigns to analyse like a CMO`,
+              zh: `${caseStudies.length} 个经典营销战役供您像 CMO 一样剖析`,
+            })}
           </h2>
           <p className="text-sm text-ink-600 mt-1">
-            {isEn
-              ? `${vnCount} from Vietnam and Asia, the rest international, each with sources, a CMO dilemma and slide outline.`
-              : `${vnCount} case Việt Nam và châu Á, còn lại là chiến dịch quốc tế, mỗi case có nguồn, tình huống CMO và dàn ý slide.`}
+            {tx({
+              vi: `${vnCount} case Việt Nam và châu Á, còn lại là chiến dịch quốc tế, mỗi case có nguồn, tình huống CMO và dàn ý slide.`,
+              en: `${vnCount} from Vietnam and Asia, the rest international, each with sources, a CMO dilemma and slide outline.`,
+              zh: `涵盖 ${vnCount} 个越南与亚洲案例及全球经典案例，附来源、CMO 决策情景与 PPT 大纲。`,
+            })}
           </p>
         </div>
         <Link
           to="/case-study"
           className="shrink-0 inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline"
         >
-          <span>{isEn ? 'All case studies' : 'Xem tất cả case study'}</span>
+          <span>{tx({ vi: 'Xem tất cả case study', en: 'All case studies', zh: '查看全部案例' })}</span>
           <ChevronRight className="w-3.5 h-3.5" />
         </Link>
       </div>

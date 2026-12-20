@@ -11,7 +11,7 @@ import type { NewsCadence } from '../../types/news';
 
 /** Khối Tin tức Marketing trên trang chủ (giữ nguyên giao diện cũ, tách thành component). */
 export const HomeMarketingNews: React.FC = () => {
-  const { lang, isEn } = useTranslation();
+  const { lang, tx } = useTranslation();
   const latestMarketingNews = useMemo(() => getMarketingNewsList(lang).slice(0, 4), [lang]);
 
   return (
@@ -21,18 +21,22 @@ export const HomeMarketingNews: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[10px] font-black uppercase tracking-wider text-white bg-[#146EBE] px-2.5 py-0.5 rounded inline-flex items-center gap-1">
               <Newspaper className="w-3 h-3" />
-              {isEn ? 'MARKETING NEWS' : 'TIN TỨC MARKETING'}
+              {tx({ vi: 'TIN TỨC MARKETING', en: 'MARKETING NEWS', zh: '营销资讯' })}
             </span>
             <h2 className="text-lg sm:text-xl font-extrabold text-ink-900 tracking-tight">
-              {isEn
-                ? 'Marketing Briefings — Daily, Weekly, Monthly & Annual'
-                : 'Bản Tin Thị Trường Marketing — Ngày, Tuần, Tháng, Năm'}
+              {tx({
+                vi: 'Bản Tin Thị Trường Marketing — Ngày, Tuần, Tháng, Năm',
+                en: 'Marketing Briefings — Daily, Weekly, Monthly & Annual',
+                zh: '市场营销简报 — 每日 / 每周 / 每月 / 年度',
+              })}
             </h2>
           </div>
           <p className="text-xs text-ink-500 mt-1">
-            {isEn
-              ? 'Standardized data synthesis with interactive SVG charts across Paid Media, Social Commerce, Consumer Trends, and AI MarTech.'
-              : 'Tổng hợp dữ liệu chuẩn hóa kèm biểu đồ tương tác về Paid Media, Social Commerce, Hành vi tiêu dùng và AI MarTech.'}
+            {tx({
+              vi: 'Tổng hợp dữ liệu chuẩn hóa kèm biểu đồ tương tác về Paid Media, Social Commerce, Hành vi tiêu dùng và AI MarTech.',
+              en: 'Standardized data synthesis with interactive SVG charts across Paid Media, Social Commerce, Consumer Trends, and AI MarTech.',
+              zh: '标准化数据汇总与交互式图表，覆盖 Paid Media、Social Commerce、消费趋势与 AI MarTech。',
+            })}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-1.5 shrink-0">
@@ -49,7 +53,7 @@ export const HomeMarketingNews: React.FC = () => {
             to="/tin-tuc-marketing"
             className="inline-flex items-center gap-1 text-xs font-bold text-white bg-[#146EBE] hover:bg-[#0f5ba0] px-3 py-1.5 rounded-lg transition-colors"
           >
-            <span>{isEn ? 'View Hub' : 'Xem tất cả'}</span>
+            <span>{tx({ vi: 'Xem tất cả', en: 'View Hub', zh: '查看全部' })}</span>
             <ChevronRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -73,12 +77,12 @@ export const HomeMarketingNews: React.FC = () => {
                       </span>
                       <span className="text-ink-500 tabular-nums text-[11px]">{lead.published_at.slice(0, 10)}</span>
                       <span className="inline-flex items-center gap-1 text-[11px] text-ink-500">
-                        <Clock className="w-3 h-3" /> {lead.reading_minutes} {isEn ? 'min' : 'phút'}
+                        <Clock className="w-3 h-3" /> {lead.reading_minutes} {tx({ vi: 'phút', en: 'min', zh: '分钟' })}
                       </span>
                       {lead.chart_count > 0 && (
                         <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-support-700 bg-support-50 px-2 py-0.5 rounded-full">
                           <BarChart3 className="w-3 h-3" />
-                          {lead.chart_count} {isEn ? 'charts' : 'biểu đồ'}
+                          {lead.chart_count} {tx({ vi: 'biểu đồ', en: 'charts', zh: '张图表' })}
                         </span>
                       )}
                     </div>
@@ -146,9 +150,11 @@ export const HomeMarketingNews: React.FC = () => {
         </div>
       ) : (
         <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-xs text-ink-500">
-          {isEn
-            ? 'Marketing News hub is live — scheduled Daily, Weekly, Monthly, and Annual editions will appear here.'
-            : 'Chuyên mục Tin tức Marketing đã sẵn sàng — các bản tin định kỳ Ngày, Tuần, Tháng, Năm sẽ xuất hiện tại đây.'}
+          {tx({
+            vi: 'Chuyên mục Tin tức Marketing đã sẵn sàng — các bản tin định kỳ Ngày, Tuần, Tháng, Năm sẽ xuất hiện tại đây.',
+            en: 'Marketing News hub is live — scheduled Daily, Weekly, Monthly, and Annual editions will appear here.',
+            zh: '营销资讯中心已就绪 — 每日、每周、每月与年度简报将在此展示。',
+          })}
         </div>
       )}
     </section>

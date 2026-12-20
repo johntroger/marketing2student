@@ -283,7 +283,7 @@ export const ArticleDetailPage: React.FC = () => {
       <div className="w-full px-4 sm:px-6 lg:px-10 space-y-6">
         {/* Breadcrumbs */}
         <nav className="flex items-center gap-2 text-xs text-ink-500 flex-wrap">
-          <Link to="/" className="text-brand-600 hover:underline">{isEn ? 'Home' : 'Trang chủ'}</Link>
+          <Link to="/" className="text-brand-600 hover:underline">{tx({ vi: 'Trang chủ', en: 'Home', zh: '首页' })}</Link>
           <span>›</span>
           <Link to="/blog" className="text-brand-600 hover:underline">Blog</Link>
           <span>›</span>
@@ -328,13 +328,13 @@ export const ArticleDetailPage: React.FC = () => {
                 {article.hasPracticalExercise && (
                   <span className="px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 border border-amber-200 font-bold flex items-center gap-1">
                     <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                    <span>{isEn ? 'Hands-on Exercise' : 'Có Bài Tập Thực Hành'}</span>
+                    <span>{tx({ vi: 'Có Bài Tập Thực Hành', en: 'Hands-on Exercise', zh: '含实操练习' })}</span>
                   </span>
                 )}
                 {article.hasAcademicCitation && (
                   <span className="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>{isEn ? 'Cited Research (DOI)' : 'Có Trích Dẫn Nghiên Cứu (DOI)'}</span>
+                    <span>{tx({ vi: 'Có Trích Dẫn Nghiên Cứu (DOI)', en: 'Cited Research (DOI)', zh: '含学术引用（DOI）' })}</span>
                   </span>
                 )}
               </div>
@@ -360,7 +360,13 @@ export const ArticleDetailPage: React.FC = () => {
                 </Link>
                 <span className="flex items-center gap-1">
                   <Calendar className="w-3.5 h-3.5 text-brand-600" />
-                  <span>{isEn ? `Published: ${article.publishedAt}` : `Đăng ngày: ${article.publishedAt}`}</span>
+                  <span>
+                    {tx({
+                      vi: `Đăng ngày: ${article.publishedAt}`,
+                      en: `Published: ${article.publishedAt}`,
+                      zh: `发布于：${article.publishedAt}`,
+                    })}
+                  </span>
                 </span>
                 <span className="flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5 text-brand-600" />
@@ -389,12 +395,8 @@ export const ArticleDetailPage: React.FC = () => {
                   <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-brand-600 text-brand-600' : ''}`} />
                   <span>
                     {isBookmarked
-                      ? isEn
-                        ? 'Saved Lesson'
-                        : 'Đã lưu bài học'
-                      : isEn
-                        ? 'Save Lesson'
-                        : 'Lưu bài học'}
+                      ? tx({ vi: 'Đã lưu bài học', en: 'Saved Lesson', zh: '已收藏课程' })
+                      : tx({ vi: 'Lưu bài học', en: 'Save Lesson', zh: '收藏课程' })}
                   </span>
                 </button>
               </div>
@@ -408,11 +410,11 @@ export const ArticleDetailPage: React.FC = () => {
             <VneUnlockGate
               itemKey={`article:${article.slug}`}
               title={article.title}
-              description={
-                isEn
-                  ? 'Spend 10 VNE Points to unlock the full analysis, practical exercises, and reading comprehension quiz (earn +10 VNE Points back upon completion).'
-                  : 'Sử dụng 10 VNE Points để mở khóa toàn bộ nội dung chuyên sâu, ví dụ thực chiến và bài kiểm tra tóm tắt nhận lại +10 VNE Points ở cuối bài.'
-              }
+              description={tx({
+                vi: 'Sử dụng 10 VNE Points để mở khóa toàn bộ nội dung chuyên sâu, ví dụ thực chiến và bài kiểm tra tóm tắt nhận lại +10 VNE Points ở cuối bài.',
+                en: 'Spend 10 VNE Points to unlock the full analysis, practical exercises, and reading comprehension quiz (earn +10 VNE Points back upon completion).',
+                zh: '使用 10 VNE Points 解锁全文分析、实战案例与阅读测验（完成后可赚回 +10 VNE Points）。',
+              })}
             >
               <article className="bg-white rounded-2xl shadow-soft border border-slate-200 p-6 sm:p-8 lg:p-10 space-y-5">
                 {isEn ? (
@@ -489,7 +491,7 @@ export const ArticleDetailPage: React.FC = () => {
                 <div className="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="text-xs font-bold text-ink-700 mr-1">
-                      {isEn ? 'Related tags:' : 'Chủ đề liên quan:'}
+                      {tx({ vi: 'Chủ đề liên quan:', en: 'Related tags:', zh: '相关标签：' })}
                     </span>
                     {article.tags.map((tg, idx) => (
                       <Link
@@ -507,7 +509,7 @@ export const ArticleDetailPage: React.FC = () => {
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-600 hover:text-rose-600 transition-colors"
                   >
                     <Heart className={`w-4 h-4 ${isBookmarked ? 'fill-rose-500 text-rose-500' : ''}`} />
-                    <span>{isEn ? 'Helpful article' : 'Bài viết hữu ích'}</span>
+                    <span>{tx({ vi: 'Bài viết hữu ích', en: 'Helpful article', zh: '有帮助' })}</span>
                   </button>
                 </div>
               </article>
@@ -526,7 +528,7 @@ export const ArticleDetailPage: React.FC = () => {
                 >
                   <span className="text-[11px] font-bold text-ink-400 uppercase flex items-center gap-1">
                     <ArrowLeft className="w-3.5 h-3.5 text-brand-600" />
-                    <span>{isEn ? 'Previous Article' : 'Bài viết trước'}</span>
+                    <span>{tx({ vi: 'Bài viết trước', en: 'Previous Article', zh: '上一篇' })}</span>
                   </span>
                   <h4 className="text-xs sm:text-sm font-bold text-ink-900 group-hover:text-brand-600 transition-colors line-clamp-2 mt-1.5">
                     {prevArticle.title}
@@ -540,7 +542,7 @@ export const ArticleDetailPage: React.FC = () => {
                   className="bg-white p-4 rounded-xl border border-slate-200 hover:border-brand-600 shadow-soft transition-all group flex flex-col justify-between text-right"
                 >
                   <span className="text-[11px] font-bold text-ink-400 uppercase flex items-center justify-end gap-1">
-                    <span>{isEn ? 'Next Article' : 'Bài viết tiếp theo'}</span>
+                    <span>{tx({ vi: 'Bài viết tiếp theo', en: 'Next Article', zh: '下一篇' })}</span>
                     <ArrowRight className="w-3.5 h-3.5 text-brand-600" />
                   </span>
                   <h4 className="text-xs sm:text-sm font-bold text-ink-900 group-hover:text-brand-600 transition-colors line-clamp-2 mt-1.5">
@@ -560,20 +562,22 @@ export const ArticleDetailPage: React.FC = () => {
                 />
                 <div>
                   <h3 className="font-extrabold text-ink-900 text-sm sm:text-base flex items-center gap-1.5">
-                    <span>{isEn ? 'Tung Tran, MBA' : 'ThS. Trần Thanh Tùng (MBA)'}</span>
+                    <span>{tx({ vi: 'ThS. Trần Thanh Tùng (MBA)', en: 'Tung Tran, MBA', zh: 'Tung Tran, MBA' })}</span>
                     <CheckCircle2 className="w-4 h-4 text-brand-600" />
                   </h3>
                   <p className="text-xs text-ink-600 mt-0.5">
-                    {isEn
-                      ? 'Marketing Lecturer • Nguyen Tat Thanh University (NTTU)'
-                      : 'Giảng viên Marketing • Trường Đại học Nguyễn Tất Thành (NTTU)'}
+                    {tx({
+                      vi: 'Giảng viên Marketing • Trường Đại học Nguyễn Tất Thành (NTTU)',
+                      en: 'Marketing Lecturer • Nguyen Tat Thanh University (NTTU)',
+                      zh: '市场营销讲师 • 阮必成大学（NTTU）',
+                    })}
                   </p>
                   <div className="flex flex-wrap items-center gap-2 mt-2.5">
                     <Link
                       to="/gioi-thieu"
                       className="px-3 py-1 rounded-lg border border-brand-600 text-brand-700 bg-brand-50 text-[11px] font-bold hover:bg-brand-100 transition-colors"
                     >
-                      {isEn ? 'Teaching Methodology' : 'Phương pháp giảng dạy'}
+                      {tx({ vi: 'Phương pháp giảng dạy', en: 'Teaching Methodology', zh: '教学理念' })}
                     </Link>
                     <a
                       href="https://vneconomics.com/kiem-tra-kien-thuc-digital-marketing/"
@@ -581,7 +585,7 @@ export const ArticleDetailPage: React.FC = () => {
                       rel="noopener noreferrer"
                       className="px-3 py-1 rounded-lg border border-slate-300 text-ink-700 bg-white text-[11px] font-semibold flex items-center gap-1 hover:bg-slate-50 transition-colors"
                     >
-                      <span>{isEn ? 'Digital Marketing Quiz' : 'Thi thử Digital Marketing'}</span>
+                      <span>{tx({ vi: 'Thi thử Digital Marketing', en: 'Digital Marketing Quiz', zh: '数字营销自测' })}</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
@@ -590,15 +594,19 @@ export const ArticleDetailPage: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-4 text-xs text-ink-600 border-t sm:border-t-0 sm:border-l border-slate-200 pt-4 sm:pt-0 sm:pl-6 shrink-0">
                 <div>
-                  <span className="text-ink-400 block text-[11px]">{isEn ? 'Format' : 'Dạng bài'}</span>
+                  <span className="text-ink-400 block text-[11px]">{tx({ vi: 'Dạng bài', en: 'Format', zh: '体裁' })}</span>
                   <span className="font-bold text-brand-600 text-sm">
-                    {formatLabel || (isEn ? 'Analysis' : 'Bài phân tích')}
+                    {formatLabel || tx({ vi: 'Bài phân tích', en: 'Analysis', zh: '深度解析' })}
                   </span>
                 </div>
                 <div>
-                  <span className="text-ink-400 block text-[11px]">{isEn ? 'Library' : 'Kho học liệu'}</span>
+                  <span className="text-ink-400 block text-[11px]">{tx({ vi: 'Kho học liệu', en: 'Library', zh: '知识库' })}</span>
                   <span className="font-bold text-ink-900 text-sm">
-                    {isEn ? `${sortedPublishedArticles.length}+ articles` : `${sortedPublishedArticles.length}+ bài viết`}
+                    {tx({
+                      vi: `${sortedPublishedArticles.length}+ bài viết`,
+                      en: `${sortedPublishedArticles.length}+ articles`,
+                      zh: `${sortedPublishedArticles.length}+ 篇文章`,
+                    })}
                   </span>
                 </div>
               </div>
@@ -607,7 +615,11 @@ export const ArticleDetailPage: React.FC = () => {
             {/* AEO FAQ */}
             <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-6 space-y-4">
               <h2 className="text-sm font-bold uppercase tracking-wider bg-slate-50 p-3 rounded text-ink-900 border-l-4 border-brand-600">
-                {isEn ? 'QUICK Q&A SUMMARY (AEO / GEO & EEAT REVIEW)' : 'TÓM TẮT HỎI ĐÁP NHANH (AEO / GEO & THẨM ĐỊNH EEAT)'}
+                {tx({
+                  vi: 'TÓM TẮT HỎI ĐÁP NHANH (AEO / GEO & THẨM ĐỊNH EEAT)',
+                  en: 'QUICK Q&A SUMMARY (AEO / GEO & EEAT REVIEW)',
+                  zh: '快速问答摘要（AEO / GEO 与 EEAT 审核）',
+                })}
               </h2>
               <div className="space-y-3">
                 {faqItems.map((f, fIdx) => (
@@ -637,7 +649,7 @@ export const ArticleDetailPage: React.FC = () => {
 
             <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-5">
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-900 pb-3 border-b border-slate-100 mb-4 flex items-center justify-between">
-                <span>{isEn ? 'LATEST ARTICLES' : 'BÀI VIẾT MỚI NHẤT'}</span>
+                <span>{tx({ vi: 'BÀI VIẾT MỚI NHẤT', en: 'LATEST ARTICLES', zh: '最新文章' })}</span>
                 <span className="text-[10px] text-brand-600 bg-brand-50 px-2 py-0.5 rounded">2026</span>
               </h3>
               <div className="space-y-3.5">
@@ -671,7 +683,7 @@ export const ArticleDetailPage: React.FC = () => {
 
             <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-5">
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-900 pb-3 border-b border-slate-100 mb-4 flex items-center justify-between">
-                <span>{isEn ? 'SPOTLIGHT & HANDS-ON LABS' : 'BÀI VIẾT TIÊU ĐIỂM & THỰC HÀNH'}</span>
+                <span>{tx({ vi: 'BÀI VIẾT TIÊU ĐIỂM & THỰC HÀNH', en: 'SPOTLIGHT & HANDS-ON LABS', zh: '精选与实操练习' })}</span>
                 <Sparkles className="w-3.5 h-3.5 text-amber-500" />
               </h3>
               <div className="space-y-3">
@@ -700,23 +712,27 @@ export const ArticleDetailPage: React.FC = () => {
             <div className="bg-gradient-to-br from-[#1c244b] to-[#046bd2] text-white rounded-2xl p-5 shadow-soft space-y-3">
               <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider bg-white/15 px-2.5 py-0.5 rounded">
                 <Wrench className="w-3.5 h-3.5 text-brand-100" />
-                <span>{isEn ? 'MARTECH & AI HUB' : 'SÀN CÔNG CỤ MARKETING'}</span>
+                <span>{tx({ vi: 'SÀN CÔNG CỤ MARKETING', en: 'MARTECH & AI HUB', zh: '营销与 AI 工具库' })}</span>
               </div>
               <h3 className="text-sm sm:text-base font-extrabold leading-snug">
-                {isEn
-                  ? 'Explore 500+ Curated Digital Marketing & AI Tools'
-                  : 'Khám phá 500+ Công cụ Digital Marketing & AI Tuyển Chọn'}
+                {tx({
+                  vi: 'Khám phá 500+ Công cụ Digital Marketing & AI Tuyển Chọn',
+                  en: 'Explore 500+ Curated Digital Marketing & AI Tools',
+                  zh: '探索 500+ 精选数字营销与 AI 工具',
+                })}
               </h3>
               <p className="text-xs text-slate-200 leading-relaxed">
-                {isEn
-                  ? 'Quickly look up GA4, GTM, Microsoft Clarity, ChatGPT, Claude, Meta Ad Library, and Semrush with student perks and practical tips.'
-                  : 'Tra cứu nhanh GA4, GTM, Microsoft Clarity, ChatGPT, Claude, Meta Ad Library, Semrush kèm ưu đãi và mẹo dùng cho sinh viên.'}
+                {tx({
+                  vi: 'Tra cứu nhanh GA4, GTM, Microsoft Clarity, ChatGPT, Claude, Meta Ad Library, Semrush kèm ưu đãi và mẹo dùng cho sinh viên.',
+                  en: 'Quickly look up GA4, GTM, Microsoft Clarity, ChatGPT, Claude, Meta Ad Library, and Semrush with student perks and practical tips.',
+                  zh: '快速检索 GA4、GTM、Microsoft Clarity、ChatGPT、Claude、Meta Ad Library 与 Semrush，附学生优惠与实战技巧。',
+                })}
               </p>
               <Link
                 to="/cong-cu"
                 className="block w-full text-center py-2.5 px-4 rounded-xl bg-white text-ink-900 font-bold text-xs uppercase tracking-wider hover:bg-brand-50 transition-colors"
               >
-                {isEn ? 'Open Marketing Tools Hub' : 'Mở Sàn Công Cụ Marketing'}
+                {tx({ vi: 'Mở Sàn Công Cụ Marketing', en: 'Open Marketing Tools Hub', zh: '打开营销工具库' })}
               </Link>
             </div>
           </aside>
@@ -727,15 +743,17 @@ export const ArticleDetailPage: React.FC = () => {
           <div className="space-y-3 pt-6">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-extrabold uppercase tracking-wider text-ink-900">
-                {isEn
-                  ? `MORE IN ${categoryObj?.name || categoryDisplayName}`
-                  : `BÀI VIẾT CÙNG CHUYÊN MỤC (${categoryObj?.name || article.category})`}
+                {tx({
+                  vi: `BÀI VIẾT CÙNG CHUYÊN MỤC (${categoryObj?.name || article.category})`,
+                  en: `MORE IN ${categoryObj?.name || categoryDisplayName}`,
+                  zh: `「${categoryObj?.name || categoryDisplayName}」更多文章`,
+                })}
               </h3>
               <Link
                 to={`/category/${article.categorySlug}`}
                 className="text-xs text-brand-600 font-bold hover:underline"
               >
-                {isEn ? 'View All ›' : 'Xem Tất Cả ›'}
+                {tx({ vi: 'Xem Tất Cả ›', en: 'View All ›', zh: '查看全部 ›' })}
               </Link>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">

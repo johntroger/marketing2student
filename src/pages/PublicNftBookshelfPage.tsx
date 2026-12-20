@@ -75,17 +75,21 @@ function resolveExplorerLinks(nft: BookNftRecord) {
 }
 
 export const PublicNftBookshelfPage: React.FC = () => {
-  const { isEn } = useTranslation();
+  const { tx, lang } = useTranslation();
   const { user } = useAuth();
   const { evm, cardano } = useWalletSession();
 
   useSEO({
-    title: isEn
-      ? 'Public 1/1 Book NFT Registry | Marketing2Student'
-      : 'Tủ Sách Công Cộng • Sổ Cái Sách Marketing NFT 1/1 | Marketing2Student',
-    description: isEn
-      ? 'Explore all Marketing books minted as 1-of-1 Testnet NFT Editions by students, complete with SHA-256 proofs and owner bookshelf links.'
-      : 'Khám phá toàn bộ các đầu sách Marketing đã được cộng đồng sinh viên đúc NFT Độc bản 1/1 trên Marketing2Student kèm bằng chứng SHA-256 và liên kết Tủ sách Cá nhân của chủ sở hữu.',
+    title: tx({
+      vi: 'Tủ Sách Công Cộng • Sổ Cái Sách Marketing NFT 1/1 | Marketing2Student',
+      en: 'Public 1/1 Book NFT Registry | Marketing2Student',
+      zh: '公共书架 • 1/1 限量营销图书 NFT 账本 | Marketing2Student',
+    }),
+    description: tx({
+      vi: 'Khám phá toàn bộ các đầu sách Marketing đã được cộng đồng sinh viên đúc NFT Độc bản 1/1 trên Marketing2Student kèm bằng chứng SHA-256 và liên kết Tủ sách Cá nhân của chủ sở hữu.',
+      en: 'Explore all Marketing books minted as 1-of-1 Testnet NFT Editions by students, complete with SHA-256 proofs and owner bookshelf links.',
+      zh: '探索学生社区在测试网上铸造的所有 1/1 限量营销图书 NFT，附带 SHA-256 哈希证明与所有者个人书架链接。',
+    }),
     canonicalUrl: 'https://marketing2student.com/tu-sach-cong-cong',
   });
 
@@ -110,7 +114,9 @@ export const PublicNftBookshelfPage: React.FC = () => {
   const enrichedNfts = useMemo(() => {
     return bookNfts.map((nft) => {
       const book = getMarketingBookBySlug(nft.book_slug);
-      const category = book?.category_name || 'Sách Chuyên ngành Marketing';
+      const category =
+        book?.category_name ||
+        tx({ vi: 'Sách Chuyên ngành Marketing', en: 'Marketing Books', zh: '营销专业图书' });
       const displayTitle = book?.title || nft.book_title;
       const netGroup = classifyNftNetwork(nft);
       const cover = book?.cover_image || nft.cover_image || null;
@@ -176,7 +182,7 @@ export const PublicNftBookshelfPage: React.FC = () => {
         return (Number(a.nft.token_id) || 0) - (Number(b.nft.token_id) || 0);
       }
       if (sortMode === 'title_asc') {
-        return a.displayTitle.localeCompare(b.displayTitle, 'vi');
+        return a.displayTitle.localeCompare(b.displayTitle, lang === 'zh' ? 'zh-CN' : lang === 'en' ? 'en' : 'vi');
       }
       return Date.parse(b.nft.minted_at) - Date.parse(a.nft.minted_at);
     });
@@ -215,22 +221,34 @@ export const PublicNftBookshelfPage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-[11px] font-bold uppercase tracking-wider text-amber-200">
                 <Globe className="w-3.5 h-3.5 text-amber-300" />
-                {isEn ? 'Public Bookshelf • 1/1 Marketing Book NFT Ledger' : 'Tủ Sách Công Cộng • Sổ Cái Sách Marketing NFT 1/1'}
+                {tx({
+                  vi: 'Tủ Sách Công Cộng • Sổ Cái Sách Marketing NFT 1/1',
+                  en: 'Public Bookshelf • 1/1 Marketing Book NFT Ledger',
+                  zh: '公共书架 • 1/1 营销图书 NFT 账本',
+                })}
               </span>
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-semibold text-sky-100">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
-                {isEn ? 'First-to-Mint Ownership (Write-Once)' : 'Ai đúc trước sở hữu trước (Write-Once)'}
+                {tx({
+                  vi: 'Ai đúc trước sở hữu trước (Write-Once)',
+                  en: 'First-to-Mint Ownership (Write-Once)',
+                  zh: '先铸先得所有权（一次性写入）',
+                })}
               </span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-extrabold leading-tight">
-              {isEn
-                ? 'Public Bookshelf (1-of-1 Minted Marketing Book NFTs)'
-                : 'Tủ Sách Công Cộng (Sách Marketing Đã Đúc NFT 1/1)'}
+              {tx({
+                vi: 'Tủ Sách Công Cộng (Sách Marketing Đã Đúc NFT 1/1)',
+                en: 'Public Bookshelf (1-of-1 Minted Marketing Book NFTs)',
+                zh: '公共书架（已铸造 1/1 NFT 的营销图书）',
+              })}
             </h1>
             <p className="text-xs sm:text-sm text-sky-100 leading-relaxed">
-              {isEn
-                ? 'Showcases every Marketing book minted as a unique 1-of-1 Testnet NFT by our student community. Filter by blockchain network, topic, and visit owners’ personal shelves.'
-                : 'Trưng bày toàn bộ các đầu sách Marketing đã được cộng đồng đúc NFT Độc bản 1/1 trên mạng Testnet. Lọc theo mạng lưới Blockchain, chủ đề chuyên môn và ghé thăm Tủ sách Cá nhân của chủ sở hữu để đọc cảm nhận thực chiến.'}
+              {tx({
+                vi: 'Trưng bày toàn bộ các đầu sách Marketing đã được cộng đồng đúc NFT Độc bản 1/1 trên mạng Testnet. Lọc theo mạng lưới Blockchain, chủ đề chuyên môn và ghé thăm Tủ sách Cá nhân của chủ sở hữu để đọc cảm nhận thực chiến.',
+                en: 'Showcases every Marketing book minted as a unique 1-of-1 Testnet NFT by our student community. Filter by blockchain network, topic, and visit owners’ personal shelves.',
+                zh: '展示社区在测试网上铸造的全部 1/1 限量营销图书 NFT。可按区块链网络和专业主题筛选，并访问所有者的个人书架阅读实战心得。',
+              })}
             </p>
           </div>
 
@@ -240,14 +258,14 @@ export const PublicNftBookshelfPage: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-ink-900 text-xs sm:text-sm font-extrabold shadow-xs transition-colors"
             >
               <BookMarked className="w-4 h-4" />
-              <span>{isEn ? 'My Personal Bookshelf' : 'Tủ sách Cá nhân của tôi'}</span>
+              <span>{tx({ vi: 'Tủ sách Cá nhân của tôi', en: 'My Personal Bookshelf', zh: '我的个人书架' })}</span>
             </Link>
             <Link
               to="/thu-vien-sach"
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-bold transition-colors"
             >
               <BookOpen className="w-4 h-4 text-sky-200" />
-              <span>{isEn ? 'Mint More Book NFTs →' : 'Đúc thêm Sách NFT →'}</span>
+              <span>{tx({ vi: 'Đúc thêm Sách NFT →', en: 'Mint More Book NFTs →', zh: '铸造更多图书 NFT →' })}</span>
             </Link>
           </div>
         </div>
@@ -255,19 +273,19 @@ export const PublicNftBookshelfPage: React.FC = () => {
         {/* Summary Metrics */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
           <div className="p-3 rounded-2xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">{isEn ? 'Total Minted Books' : 'Tổng Sách đã NFT'}</div>
+            <div className="text-[11px] text-sky-100/80">{tx({ vi: 'Tổng Sách đã NFT', en: 'Total Minted Books', zh: '已铸造图书总数' })}</div>
             <div className="text-xl font-black tabular-nums text-amber-300">{bookNfts.length}</div>
           </div>
           <div className="p-3 rounded-2xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">{isEn ? 'Verified On-Chain' : 'Xác thực On-Chain'}</div>
+            <div className="text-[11px] text-sky-100/80">{tx({ vi: 'Xác thực On-Chain', en: 'Verified On-Chain', zh: '链上验证' })}</div>
             <div className="text-xl font-black tabular-nums text-emerald-300">{onChainCount}</div>
           </div>
           <div className="p-3 rounded-2xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">{isEn ? 'Unique Collectors' : 'Nhà Sưu tầm Độc bản'}</div>
+            <div className="text-[11px] text-sky-100/80">{tx({ vi: 'Nhà Sưu tầm Độc bản', en: 'Unique Collectors', zh: '独立收藏家' })}</div>
             <div className="text-xl font-black tabular-nums text-white">{uniqueOwnersCount}</div>
           </div>
           <div className="p-3 rounded-2xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">{isEn ? 'Active Topics' : 'Chủ đề có Sách NFT'}</div>
+            <div className="text-[11px] text-sky-100/80">{tx({ vi: 'Chủ đề có Sách NFT', en: 'Active Topics', zh: '涵盖主题' })}</div>
             <div className="text-xl font-black tabular-nums text-sky-200">{categoriesWithCounts.length}</div>
           </div>
         </div>
@@ -281,10 +299,14 @@ export const PublicNftBookshelfPage: React.FC = () => {
           className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-ink-900"
         >
           <Filter className="w-3.5 h-3.5 text-brand-600" />
-          <span>{mobileFilterOpen ? 'Thu gọn Bộ lọc' : 'Bộ lọc Sách NFT'}</span>
+          <span>
+            {mobileFilterOpen
+              ? tx({ vi: 'Thu gọn Bộ lọc', en: 'Hide Filters', zh: '收起筛选' })
+              : tx({ vi: 'Bộ lọc Sách NFT', en: 'Filter Book NFTs', zh: '筛选图书 NFT' })}
+          </span>
         </button>
         <span className="text-xs font-semibold text-ink-500">
-          {filteredItems.length} / {bookNfts.length} sách NFT
+          {filteredItems.length} / {bookNfts.length} {tx({ vi: 'sách NFT', en: 'Book NFTs', zh: '本图书 NFT' })}
         </span>
       </div>
 
@@ -299,7 +321,7 @@ export const PublicNftBookshelfPage: React.FC = () => {
             <div className="flex items-center gap-2">
               <Filter className="w-4 h-4 text-brand-600" />
               <h2 className="text-xs font-extrabold uppercase tracking-wider text-ink-900">
-                Bộ lọc Sổ cái NFT
+                {tx({ vi: 'Bộ lọc Sổ cái NFT', en: 'NFT Ledger Filters', zh: 'NFT 账本筛选' })}
               </h2>
             </div>
             <button
@@ -314,7 +336,7 @@ export const PublicNftBookshelfPage: React.FC = () => {
               className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-500 hover:text-brand-600 cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
-              <span>Đặt lại</span>
+              <span>{tx({ vi: 'Đặt lại', en: 'Reset', zh: '重置' })}</span>
             </button>
           </div>
 
@@ -324,7 +346,11 @@ export const PublicNftBookshelfPage: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Tên sách, chủ sở hữu, mã M2S..."
+              placeholder={tx({
+                vi: 'Tên sách, chủ sở hữu, mã M2S...',
+                en: 'Book title, owner, M2S code...',
+                zh: '书名、所有者、M2S 编号...',
+              })}
               className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-ink-900 focus:outline-none focus:border-brand-600"
             />
           </div>
@@ -332,11 +358,11 @@ export const PublicNftBookshelfPage: React.FC = () => {
           {/* Blockchain Network Filter */}
           <div className="space-y-1.5">
             <div className="text-[11px] font-bold uppercase tracking-wider text-ink-400">
-              Mạng lưới Blockchain
+              {tx({ vi: 'Mạng lưới Blockchain', en: 'Blockchain Network', zh: '区块链网络' })}
             </div>
             {(
               [
-                ['all', 'Tất cả mạng lưới', chainCounts.all],
+                ['all', tx({ vi: 'Tất cả mạng lưới', en: 'All Networks', zh: '全部网络' }), chainCounts.all],
                 ['eth-sepolia', 'Ethereum Sepolia (ERC-721)', chainCounts['eth-sepolia']],
                 ['base-sepolia', 'Base Sepolia Testnet', chainCounts['base-sepolia']],
                 ['cardano', 'Cardano Preprod (CIP-30)', chainCounts.cardano],
@@ -362,7 +388,7 @@ export const PublicNftBookshelfPage: React.FC = () => {
           {categoriesWithCounts.length > 0 && (
             <div className="space-y-1.5 pt-2 border-t border-slate-100">
               <div className="text-[11px] font-bold uppercase tracking-wider text-ink-400">
-                Chuyên đề Sách
+                {tx({ vi: 'Chuyên đề Sách', en: 'Book Topics', zh: '图书专题' })}
               </div>
               <button
                 type="button"
@@ -373,7 +399,7 @@ export const PublicNftBookshelfPage: React.FC = () => {
                     : 'hover:bg-slate-100 text-ink-700'
                 }`}
               >
-                <span>Tất cả chuyên đề</span>
+                <span>{tx({ vi: 'Tất cả chuyên đề', en: 'All Topics', zh: '全部专题' })}</span>
                 <span>{bookNfts.length}</span>
               </button>
               {categoriesWithCounts.map(([cat, cnt]) => (
@@ -403,7 +429,7 @@ export const PublicNftBookshelfPage: React.FC = () => {
                 onChange={(e) => setOnlyMine(e.target.checked)}
                 className="rounded border-slate-300 text-brand-600 focus:ring-brand-500"
               />
-              <span>Chỉ hiện Sách NFT của tôi</span>
+              <span>{tx({ vi: 'Chỉ hiện Sách NFT của tôi', en: 'Show only my Book NFTs', zh: '仅显示我的图书 NFT' })}</span>
             </label>
           </div>
         </aside>
@@ -412,18 +438,22 @@ export const PublicNftBookshelfPage: React.FC = () => {
         <div className="flex-1 min-w-0 space-y-4 w-full">
           <div className="bg-white rounded-2xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-soft">
             <div className="text-xs font-semibold text-ink-600">
-              Hiển thị <strong className="text-ink-900">{filteredItems.length}</strong> chứng nhận Sách NFT 1/1
+              {tx({
+                vi: <>Hiển thị <strong className="text-ink-900">{filteredItems.length}</strong> chứng nhận Sách NFT 1/1</>,
+                en: <>Showing <strong className="text-ink-900">{filteredItems.length}</strong> 1/1 Book NFT certificates</>,
+                zh: <>显示 <strong className="text-ink-900">{filteredItems.length}</strong> 份 1/1 图书 NFT 证书</>,
+              })}
             </div>
             <div className="flex items-center gap-2 text-xs">
-              <span className="text-ink-500">Sắp xếp:</span>
+              <span className="text-ink-500">{tx({ vi: 'Sắp xếp:', en: 'Sort:', zh: '排序：' })}</span>
               <select
                 value={sortMode}
                 onChange={(e) => setSortMode(e.target.value as NftSortMode)}
                 className="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-semibold text-ink-800"
               >
-                <option value="newest">Mới đúc gần nhất</option>
-                <option value="token_asc">Token ID tăng dần</option>
-                <option value="title_asc">Tên sách A → Z</option>
+                <option value="newest">{tx({ vi: 'Mới đúc gần nhất', en: 'Newest minted', zh: '最新铸造' })}</option>
+                <option value="token_asc">{tx({ vi: 'Token ID tăng dần', en: 'Token ID ascending', zh: 'Token ID 升序' })}</option>
+                <option value="title_asc">{tx({ vi: 'Tên sách A → Z', en: 'Book Title A → Z', zh: '书名 A → Z' })}</option>
               </select>
             </div>
           </div>
@@ -435,20 +465,42 @@ export const PublicNftBookshelfPage: React.FC = () => {
               </div>
               <h3 className="text-lg font-extrabold text-ink-900">
                 {bookNfts.length === 0
-                  ? 'Sổ cái Tủ sách Công cộng đang chờ Nhà sưu tầm Tiên phong đầu tiên!'
-                  : 'Không tìm thấy Sách NFT nào khớp bộ lọc'}
+                  ? tx({
+                      vi: 'Sổ cái Tủ sách Công cộng đang chờ Nhà sưu tầm Tiên phong đầu tiên!',
+                      en: 'The Public Bookshelf Ledger awaits its first Pioneer Collector!',
+                      zh: '公共书架账本正等待第一位先锋收藏家！',
+                    })
+                  : tx({
+                      vi: 'Không tìm thấy Sách NFT nào khớp bộ lọc',
+                      en: 'No Book NFTs match your current filters',
+                      zh: '未找到符合筛选条件的图书 NFT',
+                    })}
               </h3>
               <p className="text-xs sm:text-sm text-ink-500 max-w-lg mx-auto">
                 {bookNfts.length === 0
-                  ? 'Mỗi cuốn sách Marketing chỉ có duy nhất 1 NFT gốc (0đ tiền thật). Hãy mở Thư viện Sách để trở thành chủ sở hữu Độc bản 1/1 đầu tiên và nhận +15 VNE Points!'
-                  : 'Hãy thử đặt lại bộ lọc để xem toàn bộ Sách NFT của cộng đồng.'}
+                  ? tx({
+                      vi: 'Mỗi cuốn sách Marketing chỉ có duy nhất 1 NFT gốc (0đ tiền thật). Hãy mở Thư viện Sách để trở thành chủ sở hữu Độc bản 1/1 đầu tiên và nhận +15 VNE Points!',
+                      en: 'Each Marketing book has only 1 original NFT (0 real money). Open the Book Library to become the first 1-of-1 owner and earn +15 VNE Points!',
+                      zh: '每本营销图书仅限 1 份原始 NFT（零真实货币消耗）。前往图书库成为首位 1/1 限量拥有者并获得 +15 VNE Points！',
+                    })
+                  : tx({
+                      vi: 'Hãy thử đặt lại bộ lọc để xem toàn bộ Sách NFT của cộng đồng.',
+                      en: 'Try resetting filters to view all community Book NFTs.',
+                      zh: '请尝试重置筛选条件以查看全部社区图书 NFT。',
+                    })}
               </p>
               <Link
                 to="/thu-vien-sach"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold transition-colors"
               >
                 <BookOpen className="w-4 h-4" />
-                <span>Khám phá Thư viện Sách & Đúc NFT 1/1 →</span>
+                <span>
+                  {tx({
+                    vi: 'Khám phá Thư viện Sách & Đúc NFT 1/1 →',
+                    en: 'Explore Library & Mint 1/1 NFT →',
+                    zh: '浏览图书库并铸造 1/1 NFT →',
+                  })}
+                </span>
               </Link>
             </div>
           ) : (
@@ -499,7 +551,7 @@ export const PublicNftBookshelfPage: React.FC = () => {
                         {/* Owner Box */}
                         <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1 text-xs">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-ink-500 text-[11px]">Chủ sở hữu 1/1:</span>
+                            <span className="text-ink-500 text-[11px]">{tx({ vi: 'Chủ sở hữu 1/1:', en: '1/1 Owner:', zh: '1/1 所有者：' })}</span>
                             {nft.owner_handle ? (
                               <Link
                                 to={getPublicBookshelfPath(nft.owner_handle)}
@@ -513,7 +565,7 @@ export const PublicNftBookshelfPage: React.FC = () => {
                             )}
                           </div>
                           <div className="flex items-center justify-between text-[11px] text-ink-500">
-                            <span>Ví:</span>
+                            <span>{tx({ vi: 'Ví:', en: 'Wallet:', zh: '钱包：' })}</span>
                             <span className="font-mono font-semibold text-ink-700">
                               {formatShortWallet(nft.owner_address)}
                             </span>
@@ -533,12 +585,12 @@ export const PublicNftBookshelfPage: React.FC = () => {
                             {copiedSha === nft.sha256_proof ? (
                               <>
                                 <Check className="w-3 h-3 text-emerald-600" />
-                                <span className="text-emerald-700">Đã chép</span>
+                                <span className="text-emerald-700">{tx({ vi: 'Đã chép', en: 'Copied', zh: '已复制' })}</span>
                               </>
                             ) : (
                               <>
                                 <Copy className="w-3 h-3" />
-                                <span>Chép</span>
+                                <span>{tx({ vi: 'Chép', en: 'Copy', zh: '复制' })}</span>
                               </>
                             )}
                           </button>
@@ -550,7 +602,7 @@ export const PublicNftBookshelfPage: React.FC = () => {
                           to={`/verify/${nft.verify_code}`}
                           className="flex-1 py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold text-center transition-colors"
                         >
-                          Chứng nhận
+                          {tx({ vi: 'Chứng nhận', en: 'Certificate', zh: '查看证书' })}
                         </Link>
                         {explorer.blockscoutUrl && (
                           <a

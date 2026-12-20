@@ -25,6 +25,14 @@ const KIND_EN: Record<RagContextItem['kind'], string> = {
   'Sách Marketing': 'Book',
 };
 
+const KIND_ZH: Record<RagContextItem['kind'], string> = {
+  'Bài viết': '文章',
+  'Công cụ AI': 'AI 工具',
+  'Công cụ MarTech': 'MarTech 工具',
+  'Case Study': '案例研究',
+  'Sách Marketing': '营销图书',
+};
+
 function loadChat(): ChatTurn[] {
   try {
     const raw = window.sessionStorage.getItem(STORE_KEY);
@@ -36,11 +44,13 @@ function loadChat(): ChatTurn[] {
 
 interface Props {
   isEn: boolean;
+  isZh?: boolean;
   hasKey: boolean;
   onNeedKey: () => void;
 }
 
-export const CopilotChat: React.FC<Props> = ({ isEn, hasKey, onNeedKey }) => {
+export const CopilotChat: React.FC<Props> = ({ isEn, isZh = false, hasKey, onNeedKey }) => {
+  const tr = (vi: string, en: string, zh: string) => (isZh ? zh : isEn ? en : vi);
   const [turns, setTurns] = useState<ChatTurn[]>(() => loadChat());
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
@@ -79,21 +89,27 @@ export const CopilotChat: React.FC<Props> = ({ isEn, hasKey, onNeedKey }) => {
 
     const contextBlock = sources.length
       ? sources.map((s, i) => `[${i + 1}] (${s.kind}) ${s.title} — ${s.url}\n${s.snippet}`).join('\n\n')
-      : isEn
-        ? 'No direct match in the Marketing2Student library.'
-        : 'Không có mục khớp trực tiếp trong kho Marketing2Student.';
+      : tr(
+          'Không có mục khớp trực tiếp trong kho Marketing2Student.',
+          'No direct match in the Marketing2Student library.',
+          'Marketing2Student 知识库中暂无直接匹配内容。',
+        );
 
-    const systemPrompt = isEn
-      ? 'You are the Marketing2Student study assistant for marketing students in Vietnam, expert in digital marketing, MarTech, GA4 analytics, AI marketing and thesis research. Answer in clear English with Markdown (short headings, bullet points, tables when comparing). Ground the answer in the numbered library sources provided and cite them inline as [1], [2]. If the sources do not cover something, say so and answer from general best practice without inventing tools, prices or statistics. End with one practical next step.'
-      : 'Bạn là trợ lý học tập Marketing2Student dành cho sinh viên Marketing Việt Nam, am hiểu Digital Marketing, MarTech, đo lường GA4, AI Marketing và nghiên cứu khóa luận. Trả lời bằng tiếng Việt, định dạng Markdown (tiêu đề ngắn, gạch đầu dòng, bảng khi so sánh). Bám vào các nguồn đánh số từ kho Marketing2Student và trích dẫn ngay trong câu theo dạng [1], [2]. Nếu nguồn không đề cập thì nói rõ và trả lời theo thực hành tốt chung, không bịa tên công cụ, giá hay số liệu. Kết thúc bằng 1 bước hành động cụ thể.';
+    const systemPrompt = isZh
+      ? '你是 Marketing2Student 面向大学营销专业学生的 AI 学习助手，精通 Digital Marketing、MarTech、GA4 数据分析、AI 营销与论文研究。必须使用简体中文（zh-CN）回答（可保留必要的英文营销术语，严禁出现越南语）。使用清晰的 Markdown 格式（小标题、列表、对比表格）。优先基于带编号的知识库来源回答，并在句中标注 [1]、[2]。如来源未涵盖请如实说明并给出通用最佳实践，不得编造工具、价格或数据。结尾给出 1 条具体可执行的下一步建议。'
+      : isEn
+        ? 'You are the Marketing2Student study assistant for marketing students in Vietnam, expert in digital marketing, MarTech, GA4 analytics, AI marketing and thesis research. Answer in clear English with Markdown (short headings, bullet points, tables when comparing). Ground the answer in the numbered library sources provided and cite them inline as [1], [2]. If the sources do not cover something, say so and answer from general best practice without inventing tools, prices or statistics. End with one practical next step.'
+        : 'Bạn là trợ lý học tập Marketing2Student dành cho sinh viên Marketing Việt Nam, am hiểu Digital Marketing, MarTech, đo lường GA4, AI Marketing và nghiên cứu khóa luận. Trả lời bằng tiếng Việt, định dạng Markdown (tiêu đề ngắn, gạch đầu dòng, bảng khi so sánh). Bám vào các nguồn đánh số từ kho Marketing2Student và trích dẫn ngay trong câu theo dạng [1], [2]. Nếu nguồn không đề cập thì nói rõ và trả lời theo thực hành tốt chung, không bịa tên công cụ, giá hay số liệu. Kết thúc bằng 1 bước hành động cụ thể.';
 
     const apiMessages: AIChatMessage[] = [
       ...history.slice(-MAX_HISTORY_TURNS * 2).map((t) => ({ role: t.role, content: t.content })),
       {
         role: 'user',
-        content: isEn
-          ? `Question: ${question}\n\nMarketing2Student library sources:\n${contextBlock}`
-          : `Câu hỏi: ${question}\n\nNguồn từ kho Marketing2Student:\n${contextBlock}`,
+        content: isZh
+          ? `问题：${question}\n\nMarketing2Student 知识库来源：\n${contextBlock}`
+          : isEn
+            ? `Question: ${question}\n\nMarketing2Student library sources:\n${contextBlock}`
+            : `Câu hỏi: ${question}\n\nNguồn từ kho Marketing2Student:\n${contextBlock}`,
       },
     ];
 
@@ -101,7 +117,7 @@ export const CopilotChat: React.FC<Props> = ({ isEn, hasKey, onNeedKey }) => {
       const res = await chatUserAI({ messages: apiMessages, systemPrompt, maxTokens: 1800, isEn });
       setTurns((t) => [...t, { role: 'assistant', content: res.text, sources, model: res.model }]);
     } catch (err) {
-      setError(err instanceof Error ? err.message : isEn ? 'AI request failed.' : 'Lỗi gọi AI.');
+      setError(err instanceof Error ? err.message : tr('Lỗi gọi AI.', 'AI request failed.', 'AI 请求失败。'));
     } finally {
       setBusy(false);
     }
@@ -124,13 +140,15 @@ export const CopilotChat: React.FC<Props> = ({ isEn, hasKey, onNeedKey }) => {
           <div className="flex items-start gap-3 p-4 rounded-xl bg-brand-50/70 border border-brand-100">
             <BookOpen className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" />
             <p className="text-xs sm:text-sm text-ink-700">
-              {isEn
-                ? 'Ask anything about marketing strategy, SEO, GA4, AI tools or your thesis. The assistant first searches Marketing2Student articles, tools, case studies and books, then answers with numbered sources you can open.'
-                : 'Hỏi bất cứ điều gì về chiến lược marketing, SEO, GA4, công cụ AI hay khóa luận. Trợ lý tìm trong kho bài viết, công cụ, case study và sách của Marketing2Student trước, rồi trả lời kèm nguồn đánh số để bạn mở xem.'}
+              {tr(
+                'Hỏi bất cứ điều gì về chiến lược marketing, SEO, GA4, công cụ AI hay khóa luận. Trợ lý tìm trong kho bài viết, công cụ, case study và sách của Marketing2Student trước, rồi trả lời kèm nguồn đánh số để bạn mở xem.',
+                'Ask anything about marketing strategy, SEO, GA4, AI tools or your thesis. The assistant first searches Marketing2Student articles, tools, case studies and books, then answers with numbered sources you can open.',
+                '可咨询营销战略、SEO、GA4、AI 工具或毕业论文相关问题。助手会优先检索 Marketing2Student 的文章、工具、案例与图书，再结合编号来源作答。',
+              )}
             </p>
           </div>
           <p className="text-[11px] font-extrabold uppercase tracking-wider text-ink-500">
-            {isEn ? 'Try a question' : 'Thử một câu hỏi'}
+            {tr('Thử một câu hỏi', 'Try a question', '试试这些问题')}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {SUGGESTED_QUESTIONS.map((s) => (
@@ -161,12 +179,16 @@ export const CopilotChat: React.FC<Props> = ({ isEn, hasKey, onNeedKey }) => {
                   <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900 space-y-2">
                     <p>
                       {t.sources?.length
-                        ? isEn
-                          ? 'Here are the best matches from the library. Add a free Gemini API key to get a full written answer.'
-                          : 'Dưới đây là các mục khớp nhất trong kho. Thêm Gemini API Key miễn phí để AI viết câu trả lời đầy đủ.'
-                        : isEn
-                          ? 'No library match yet. Add a free Gemini API key so the AI can answer.'
-                          : 'Chưa tìm thấy mục khớp trong kho. Thêm Gemini API Key miễn phí để AI trả lời.'}
+                        ? tr(
+                            'Dưới đây là các mục khớp nhất trong kho. Thêm Gemini API Key miễn phí để AI viết câu trả lời đầy đủ.',
+                            'Here are the best matches from the library. Add a free Gemini API key to get a full written answer.',
+                            '以下是知识库中最相关的条目。添加免费的 Gemini API Key 即可生成完整解答。',
+                          )
+                        : tr(
+                            'Chưa tìm thấy mục khớp trong kho. Thêm Gemini API Key miễn phí để AI trả lời.',
+                            'No library match yet. Add a free Gemini API key so the AI can answer.',
+                            '知识库中暂未匹配到条目。添加免费的 Gemini API Key 即可让 AI 直接解答。',
+                          )}
                     </p>
                     <button
                       type="button"
@@ -174,7 +196,7 @@ export const CopilotChat: React.FC<Props> = ({ isEn, hasKey, onNeedKey }) => {
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 text-white text-xs font-bold"
                     >
                       <KeyRound className="w-3.5 h-3.5" />
-                      <span>{isEn ? 'Add API key' : 'Thêm API Key'}</span>
+                      <span>{tr('Thêm API Key', 'Add API key', '添加 API Key')}</span>
                     </button>
                   </div>
                 ) : (
@@ -182,7 +204,7 @@ export const CopilotChat: React.FC<Props> = ({ isEn, hasKey, onNeedKey }) => {
                     <AiMarkdown text={t.content} sources={t.sources} />
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
                       <span className="text-[10px] text-ink-400 font-mono">{t.model}</span>
-                      <AnswerActions text={t.content} fileName={`ai-lab-tra-loi-${idx}`} isEn={isEn} />
+                      <AnswerActions text={t.content} fileName={`ai-lab-tra-loi-${idx}`} isEn={isEn} isZh={isZh} />
                     </div>
                   </div>
                 )}
@@ -196,7 +218,7 @@ export const CopilotChat: React.FC<Props> = ({ isEn, hasKey, onNeedKey }) => {
                       >
                         <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase text-brand-600">
                           <span className="inline-flex items-center justify-center w-4 h-4 rounded bg-brand-100 text-brand-700">{i + 1}</span>
-                          {isEn ? KIND_EN[c.kind] : c.kind}
+                          {isZh ? KIND_ZH[c.kind] : isEn ? KIND_EN[c.kind] : c.kind}
                         </span>
                         <span className="block text-xs font-bold text-ink-900 line-clamp-1">{c.title}</span>
                         <span className="block text-[11px] text-ink-500 line-clamp-2">{c.snippet}</span>
@@ -207,7 +229,7 @@ export const CopilotChat: React.FC<Props> = ({ isEn, hasKey, onNeedKey }) => {
               </div>
             ),
           )}
-          {busy && <ThinkingRow isEn={isEn} />}
+          {busy && <ThinkingRow isEn={isEn} isZh={isZh} />}
           <div ref={endRef} />
         </div>
       )}
@@ -226,15 +248,15 @@ export const CopilotChat: React.FC<Props> = ({ isEn, hasKey, onNeedKey }) => {
                 void ask(input);
               }
             }}
-            aria-label={isEn ? 'Your question' : 'Câu hỏi của bạn'}
+            aria-label={tr('Câu hỏi của bạn', 'Your question', '您的提问')}
             placeholder={
               turns.length
-                ? isEn
-                  ? 'Ask a follow-up question...'
-                  : 'Hỏi tiếp...'
-                : isEn
-                  ? 'e.g. Which free tools should I use for an SEO project?'
-                  : 'VD: Làm đồ án SEO không có kinh phí thì dùng công cụ nào?'
+                ? tr('Hỏi tiếp...', 'Ask a follow-up question...', '继续追问...')
+                : tr(
+                    'VD: Làm đồ án SEO không có kinh phí thì dùng công cụ nào?',
+                    'e.g. Which free tools should I use for an SEO project?',
+                    '例如：零预算做 SEO 项目应该用哪些免费工具？',
+                  )
             }
             className="flex-1 resize-none px-2 py-1.5 bg-transparent text-xs sm:text-sm outline-none"
           />
@@ -244,15 +266,15 @@ export const CopilotChat: React.FC<Props> = ({ isEn, hasKey, onNeedKey }) => {
             className="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0 disabled:opacity-40"
           >
             {hasKey ? <Send className="w-4 h-4" /> : <Sparkles className="w-4 h-4" />}
-            <span>{hasKey ? (isEn ? 'Send' : 'Gửi') : isEn ? 'Search' : 'Tìm'}</span>
+            <span>{hasKey ? tr('Gửi', 'Send', '发送') : tr('Tìm', 'Search', '搜索')}</span>
           </button>
         </div>
         <div className="flex items-center justify-between text-[11px] text-ink-400">
-          <span>{isEn ? 'Enter to send, Shift+Enter for a new line' : 'Enter để gửi, Shift+Enter để xuống dòng'}</span>
+          <span>{tr('Enter để gửi, Shift+Enter để xuống dòng', 'Enter to send, Shift+Enter for a new line', '按 Enter 发送，Shift+Enter 换行')}</span>
           {turns.length > 0 && (
             <button type="button" onClick={reset} className="inline-flex items-center gap-1 font-bold text-ink-500 hover:text-rose-600">
               <RotateCcw className="w-3.5 h-3.5" />
-              <span>{isEn ? 'New conversation' : 'Cuộc trò chuyện mới'}</span>
+              <span>{tr('Cuộc trò chuyện mới', 'New conversation', '新建对话')}</span>
             </button>
           )}
         </div>

@@ -46,49 +46,77 @@ import {
 
 interface PromptPack {
   key: string;
-  title: string;
+  title: { vi: string; en: string; zh: string };
   cost: number;
-  category: string;
-  desc: string;
+  category: { vi: string; en: string; zh: string };
+  desc: { vi: string; en: string; zh: string };
   content: string;
 }
 
 const MARKETING_PROMPT_PACKS: PromptPack[] = [
   {
     key: 'pack_insight_fb',
-    title: 'Bộ 10 Prompt Nghiên cứu Customer Insight & Social Listening',
+    title: {
+      vi: 'Bộ 10 Prompt Nghiên cứu Customer Insight & Social Listening',
+      en: '10 Prompts for Customer Insight & Social Listening',
+      zh: '10 个用户洞察与社交聆听提示词模板',
+    },
     cost: 10,
-    category: 'Nghiên cứu & Insight',
-    desc: 'Phân tích bình luận TikTok/Shopee, tìm Pain Point ẩn và xây dựng Persona chuẩn đồ án.',
+    category: { vi: 'Nghiên cứu & Insight', en: 'Research & Insight', zh: '市场调研与洞察' },
+    desc: {
+      vi: 'Phân tích bình luận TikTok/Shopee, tìm Pain Point ẩn và xây dựng Persona chuẩn đồ án.',
+      en: 'Analyze TikTok/Shopee reviews, uncover hidden pain points, and build thesis-ready personas.',
+      zh: '分析 TikTok/Shopee 评论，挖掘隐性痛点并构建符合学术标准的消费者画像。',
+    },
     content: `# BỘ PROMPT NGHIÊN CỨU CUSTOMER INSIGHT (MARKETING2STUDENT)\n\n## 1. Khai thác Pain Point từ Review khách hàng\n"Hãy đóng vai Chuyên gia Nghiên cứu Thị trường. Dựa trên danh sách các bình luận/đánh giá sau của khách hàng về [Tên sản phẩm], hãy phân loại thành 3 nhóm: (1) Nỗi đau chưa được giải quyết, (2) Rào cản ra quyết định mua, (3) Ngôn từ tự nhiên khách hàng hay dùng để mô tả vấn đề."\n\n## 2. Chuyển hóa Fact thành Customer Insight\n"Từ dữ liệu quan sát: [Fact]. Hãy đề xuất 3 giả thuyết Customer Insight theo cấu trúc: Sự thật ngầm hiểu (Why) -> Mâu thuẫn tâm lý (Tension) -> Cơ hội truyền thông cho thương hiệu."\n`,
   },
   {
     key: 'pack_media_plan_utm',
-    title: 'Template Media Plan Đa Kênh & Quy ước đặt tên UTM chuẩn GA4',
+    title: {
+      vi: 'Template Media Plan Đa Kênh & Quy ước đặt tên UTM chuẩn GA4',
+      en: 'Omnichannel Media Plan Template & GA4 UTM Naming Convention',
+      zh: '全渠道媒介计划模板与 GA4 UTM 命名规范',
+    },
     cost: 10,
-    category: 'Đo lường GA4 & Ads',
-    desc: 'Công thức phân bổ ngân sách phễu TOFU/MOFU/BOFU và bộ quy tắc đặt utm_campaign không bị phân mảnh.',
+    category: { vi: 'Đo lường GA4 & Ads', en: 'GA4 Analytics & Ads', zh: 'GA4 数据与广告' },
+    desc: {
+      vi: 'Công thức phân bổ ngân sách phễu TOFU/MOFU/BOFU và bộ quy tắc đặt utm_campaign không bị phân mảnh.',
+      en: 'TOFU/MOFU/BOFU funnel budget allocation formula and clean utm_campaign taxonomy.',
+      zh: 'TOFU/MOFU/BOFU 漏斗预算分配公式与统一的 utm_campaign 命名规范。',
+    },
     content: `# TEMPLATE MEDIA PLAN & QUY ƯỚC UTM CHUẨN GA4\n\n## Quy tắc đặt UTM (Bắt buộc viết thường, dùng dấu gạch dưới)\n- utm_source: facebook | tiktok | google | zalo | email\n- utm_medium: paid_social | cpc | kol_affiliate | crm\n- utm_campaign: [nam]_[thang]_[ten_chien_dich]_[muc_tieu] (vd: 2026_12_back_to_school_conv)\n\n## Tỷ trọng phân bổ ngân sách gợi ý (SME / Đồ án)\n- Awareness (TOFU): 30% (Paid Social + KOL)\n- Consideration (MOFU): 30% (SEO/Content + Retargeting)\n- Conversion (BOFU): 40% (Search SEM + Sàn TMĐT + CRM)\n`,
   },
   {
     key: 'pack_seo_geo_checklist',
-    title: 'Checklist Audit SEO & GEO (AI Search) 25 Điểm cho Website Đồ án',
+    title: {
+      vi: 'Checklist Audit SEO & GEO (AI Search) 25 Điểm cho Website Đồ án',
+      en: '25-Point SEO & GEO (AI Search) Audit Checklist',
+      zh: '25 项 SEO 与 GEO（AI 搜索）网站审计清单',
+    },
     cost: 10,
-    category: 'SEO & Content',
-    desc: 'Kiểm tra kỹ thuật On-page, Topic Cluster, Schema JSON-LD và tối ưu trích dẫn trên AI Overviews.',
+    category: { vi: 'SEO & Content', en: 'SEO & Content', zh: 'SEO 与内容' },
+    desc: {
+      vi: 'Kiểm tra kỹ thuật On-page, Topic Cluster, Schema JSON-LD và tối ưu trích dẫn trên AI Overviews.',
+      en: 'Audit on-page tech, topic clusters, JSON-LD schema, and AI Overviews citation readiness.',
+      zh: '检查站内技术优化、主题集群、JSON-LD 结构化数据与 AI 搜索引用适配。',
+    },
     content: `# CHECKLIST AUDIT SEO & GEO 25 ĐIỂM\n1. Mỗi URL chỉ nhắm 1 Primary Search Intent duy nhất (tránh Cannibalization).\n2. Có hộp Answer-First 40–60 từ ngay đầu bài để AI Search dễ trích dẫn.\n3. Thẻ Title <= 60 ký tự, Meta Description <= 155 ký tự.\n4. Khai báo đầy đủ Schema Article + FAQPage + BreadcrumbList.\n5. Kiểm tra Internal Link 2 chiều giữa Pillar Page và các bài Cluster.\n`,
   },
 ];
 
 export const Web3HubPage: React.FC = () => {
-  const { isEn } = useTranslation();
+  const { tx } = useTranslation();
   useSEO({
-    title: isEn
-      ? 'VNE Points Wallet, Prompt Packs & Testnet NFT Certificates | Marketing2Student'
-      : 'Ví VNE Points, Học liệu & Chứng chỉ NFT Testnet | Marketing2Student',
-    description: isEn
-      ? 'Manage your Marketing2Student VNE Points, claim daily check-ins, unlock Prompt Packs, swap Testnet tokens, and mint NFT Certificates.'
-      : 'Quản lý VNE Points riêng của Marketing2Student, điểm danh nhận thưởng, mở khóa Prompt Pack, đổi Token Testnet và đúc Chứng chỉ NFT.',
+    title: tx({
+      vi: 'Ví VNE Points, Học liệu & Chứng chỉ NFT Testnet | Marketing2Student',
+      en: 'VNE Points Wallet, Prompt Packs & Testnet NFT Certificates | Marketing2Student',
+      zh: 'VNE Points 钱包、提示词包与测试网 NFT 证书 | Marketing2Student',
+    }),
+    description: tx({
+      vi: 'Quản lý VNE Points riêng của Marketing2Student, điểm danh nhận thưởng, mở khóa Prompt Pack, đổi Token Testnet và đúc Chứng chỉ NFT.',
+      en: 'Manage your Marketing2Student VNE Points, claim daily check-ins, unlock Prompt Packs, swap Testnet tokens, and mint NFT Certificates.',
+      zh: '管理您的 Marketing2Student VNE Points、每日签到领奖、解锁提示词包、兑换测试网代币并铸造 NFT 证书。',
+    }),
     canonicalUrl: 'https://marketing2student.com/web3',
   });
 
@@ -103,7 +131,13 @@ export const Web3HubPage: React.FC = () => {
   const [cardanoWallets] = useState<string[]>(() => detectCardanoWallets());
   const [selectedPkgId, setSelectedPkgId] = useState<string>('evm_starter');
   const [manualTxHash, setManualTxHash] = useState('');
-  const [certTitle, setCertTitle] = useState('Chứng nhận Thực hành Digital Marketing & AI');
+  const [certTitle, setCertTitle] = useState(() =>
+    tx({
+      vi: 'Chứng nhận Thực hành Digital Marketing & AI',
+      en: 'Digital Marketing & AI Practice Certificate',
+      zh: '数字营销与 AI 实践证书',
+    }),
+  );
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ ok: boolean; msg: string } | null>(null);
   const [copiedAddr, setCopiedAddr] = useState(false);
@@ -132,7 +166,7 @@ export const Web3HubPage: React.FC = () => {
   };
 
   const handleUnlockPack = (pack: PromptPack) => {
-    const res = unlockItemWithPoints(pack.key, pack.cost, pack.title);
+    const res = unlockItemWithPoints(pack.key, pack.cost, tx(pack.title));
     setNotice({ ok: res.ok, msg: res.message });
     refreshAll();
   };
@@ -156,11 +190,25 @@ export const Web3HubPage: React.FC = () => {
       setNotice({
         ok: !state.isMainnetDanger,
         msg: state.isMainnetDanger
-          ? 'CẢNH BÁO MAINNET: Hãy chuyển ví sang Base Sepolia hoặc Ethereum Sepolia Testnet!'
-          : `Đã kết nối ${state.walletName} (${state.networkName}).`,
+          ? tx({
+              vi: 'CẢNH BÁO MAINNET: Hãy chuyển ví sang Base Sepolia hoặc Ethereum Sepolia Testnet!',
+              en: 'MAINNET WARNING: Please switch your wallet to Base Sepolia or Ethereum Sepolia Testnet!',
+              zh: '主网风险警告：请将钱包切换至 Base Sepolia 或 Ethereum Sepolia 测试网！',
+            })
+          : tx({
+              vi: `Đã kết nối ${state.walletName} (${state.networkName}).`,
+              en: `Connected ${state.walletName} (${state.networkName}).`,
+              zh: `已连接 ${state.walletName}（${state.networkName}）。`,
+            }),
       });
     } catch (err) {
-      setNotice({ ok: false, msg: err instanceof Error ? err.message : 'Lỗi kết nối ví EVM.' });
+      setNotice({
+        ok: false,
+        msg:
+          err instanceof Error
+            ? err.message
+            : tx({ vi: 'Lỗi kết nối ví EVM.', en: 'Failed to connect EVM wallet.', zh: '连接 EVM 钱包失败。' }),
+      });
     }
   };
 
@@ -171,17 +219,38 @@ export const Web3HubPage: React.FC = () => {
       setNotice({
         ok: state.isTestnet,
         msg: state.isMainnetDanger
-          ? 'Ví Cardano đang ở Mainnet. Vui lòng chuyển sang Preprod Testnet.'
-          : `Đã kết nối Cardano ${walletId.toUpperCase()} (Preprod Testnet).`,
+          ? tx({
+              vi: 'Ví Cardano đang ở Mainnet. Vui lòng chuyển sang Preprod Testnet.',
+              en: 'Cardano wallet is on Mainnet. Please switch to Preprod Testnet.',
+              zh: 'Cardano 钱包当前位于主网，请切换至 Preprod 测试网。',
+            })
+          : tx({
+              vi: `Đã kết nối Cardano ${walletId.toUpperCase()} (Preprod Testnet).`,
+              en: `Connected Cardano ${walletId.toUpperCase()} (Preprod Testnet).`,
+              zh: `已连接 Cardano ${walletId.toUpperCase()}（Preprod 测试网）。`,
+            }),
       });
     } catch (err) {
-      setNotice({ ok: false, msg: err instanceof Error ? err.message : 'Lỗi kết nối ví Cardano.' });
+      setNotice({
+        ok: false,
+        msg:
+          err instanceof Error
+            ? err.message
+            : tx({ vi: 'Lỗi kết nối ví Cardano.', en: 'Failed to connect Cardano wallet.', zh: '连接 Cardano 钱包失败。' }),
+      });
     }
   };
 
   const handleDirectEvmSwap = async () => {
     if (!evm || evm.isMainnetDanger || !evm.isTestnet || !window.ethereum) {
-      setNotice({ ok: false, msg: 'Vui lòng kết nối ví EVM Testnet (Base/Ethereum Sepolia) trước.' });
+      setNotice({
+        ok: false,
+        msg: tx({
+          vi: 'Vui lòng kết nối ví EVM Testnet (Base/Ethereum Sepolia) trước.',
+          en: 'Please connect an EVM Testnet wallet (Base/Ethereum Sepolia) first.',
+          zh: '请先连接 EVM 测试网钱包（Base/Ethereum Sepolia）。',
+        }),
+      });
       return;
     }
     setBusy(true);
@@ -207,7 +276,13 @@ export const Web3HubPage: React.FC = () => {
       setNotice({ ok: res.ok, msg: res.message });
       refreshAll();
     } catch (err) {
-      setNotice({ ok: false, msg: err instanceof Error ? err.message : 'Giao dịch đã bị hủy.' });
+      setNotice({
+        ok: false,
+        msg:
+          err instanceof Error
+            ? err.message
+            : tx({ vi: 'Giao dịch đã bị hủy.', en: 'Transaction was cancelled.', zh: '交易已取消。' }),
+      });
     } finally {
       setBusy(false);
     }
@@ -229,14 +304,27 @@ export const Web3HubPage: React.FC = () => {
 
   const handleMintCertificate = async (chainFamily: 'evm' | 'cardano') => {
     if (pointsState.totalPoints < 50) {
-      setNotice({ ok: false, msg: 'Cần tối thiểu 50 VNE Points để đúc Chứng chỉ NFT Testnet.' });
+      setNotice({
+        ok: false,
+        msg: tx({
+          vi: 'Cần tối thiểu 50 VNE Points để đúc Chứng chỉ NFT Testnet.',
+          en: 'At least 50 VNE Points are required to mint a Testnet NFT Certificate.',
+          zh: '铸造测试网 NFT 证书至少需要 50 VNE Points。',
+        }),
+      });
       return;
     }
     setBusy(true);
     try {
       const nft = await mintTestnetNft({
         nftType: 'certificate',
-        title: certTitle.trim() || 'Chứng nhận Thực hành Digital Marketing & AI',
+        title:
+          certTitle.trim() ||
+          tx({
+            vi: 'Chứng nhận Thực hành Digital Marketing & AI',
+            en: 'Digital Marketing & AI Practice Certificate',
+            zh: '数字营销与 AI 实践证书',
+          }),
         milestoneStage: pointsState.tierLevel,
         chainFamily,
         evmState: evm,
@@ -244,11 +332,21 @@ export const Web3HubPage: React.FC = () => {
       });
       setNotice({
         ok: true,
-        msg: `Đúc Chứng chỉ NFT thành công! Mã kiểm chứng: ${nft.verifyCode}`,
+        msg: tx({
+          vi: `Đúc Chứng chỉ NFT thành công! Mã kiểm chứng: ${nft.verifyCode}`,
+          en: `NFT Certificate minted successfully! Verify code: ${nft.verifyCode}`,
+          zh: `NFT 证书铸造成功！验证码：${nft.verifyCode}`,
+        }),
       });
       refreshAll();
     } catch (err) {
-      setNotice({ ok: false, msg: err instanceof Error ? err.message : 'Không thể đúc NFT.' });
+      setNotice({
+        ok: false,
+        msg:
+          err instanceof Error
+            ? err.message
+            : tx({ vi: 'Không thể đúc NFT.', en: 'Could not mint NFT.', zh: '无法铸造 NFT。' }),
+      });
     } finally {
       setBusy(false);
     }
@@ -263,24 +361,22 @@ export const Web3HubPage: React.FC = () => {
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-200 text-xs font-bold">
               <Coins className="w-3.5 h-3.5 text-amber-500" />
               <span>
-                {isEn
-                  ? 'Marketing2Student VNE Points Wallet • Zero Real Money'
-                  : 'Ví VNE Points riêng của Marketing2Student • 0đ Tiền thật'}
+                {tx({
+                  vi: 'Ví VNE Points riêng của Marketing2Student • 0đ Tiền thật',
+                  en: 'Marketing2Student VNE Points Wallet • Zero Real Money',
+                  zh: 'Marketing2Student 专属 VNE Points 钱包 • 零真实货币消耗',
+                })}
               </span>
             </span>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-ink-900">
               {pointsState.totalPoints} VNE Points — {pointsState.tierTitle}
             </h1>
             <p className="text-xs sm:text-sm text-ink-600">
-              {isEn ? (
-                <>
-                  Tier Lv.{pointsState.tierLevel}/4 • Daily Streak: <strong>{pointsState.dailyStreak} days</strong> • Auto-replenishes up to 100 VNE daily.
-                </>
-              ) : (
-                <>
-                  Cấp bậc Lv.{pointsState.tierLevel}/4 • Chuỗi điểm danh: <strong>{pointsState.dailyStreak} ngày</strong> • Tự động nạp tối thiểu 100 VNE mỗi ngày.
-                </>
-              )}
+              {tx({
+                vi: <>Cấp bậc Lv.{pointsState.tierLevel}/4 • Chuỗi điểm danh: <strong>{pointsState.dailyStreak} ngày</strong> • Tự động nạp tối thiểu 100 VNE mỗi ngày.</>,
+                en: <>Tier Lv.{pointsState.tierLevel}/4 • Daily Streak: <strong>{pointsState.dailyStreak} days</strong> • Auto-replenishes up to 100 VNE daily.</>,
+                zh: <>等级 Lv.{pointsState.tierLevel}/4 • 连续签到：<strong>{pointsState.dailyStreak} 天</strong> • 每日自动补足至 100 VNE。</>,
+              })}
             </p>
           </div>
 
@@ -298,19 +394,15 @@ export const Web3HubPage: React.FC = () => {
               <Gift className="w-4 h-4" />
               <span>
                 {checkedIn
-                  ? isEn
-                    ? 'Checked in today'
-                    : 'Đã điểm danh hôm nay'
-                  : isEn
-                    ? 'Daily Check-in (+20 VNE)'
-                    : 'Điểm danh nhận +20 VNE'}
+                  ? tx({ vi: 'Đã điểm danh hôm nay', en: 'Checked in today', zh: '今日已签到' })
+                  : tx({ vi: 'Điểm danh nhận +20 VNE', en: 'Daily Check-in (+20 VNE)', zh: '每日签到领 +20 VNE' })}
               </span>
             </button>
             <Link
               to="/luyen-tap"
               className="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:border-brand-600 text-xs font-bold"
             >
-              {isEn ? 'Earn more in Practice Arena →' : 'Kiếm thêm tại Đấu trường →'}
+              {tx({ vi: 'Kiếm thêm tại Đấu trường →', en: 'Earn more in Practice Arena →', zh: '前往练习竞技场赚取积分 →' })}
             </Link>
           </div>
         </div>
@@ -325,7 +417,7 @@ export const Web3HubPage: React.FC = () => {
           >
             <span>{notice.msg}</span>
             <button type="button" onClick={() => setNotice(null)} className="underline">
-              Đóng
+              {tx({ vi: 'Đóng', en: 'Close', zh: '关闭' })}
             </button>
           </div>
         )}
@@ -336,9 +428,11 @@ export const Web3HubPage: React.FC = () => {
             <h2 className="text-base sm:text-lg font-extrabold text-ink-900 flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-brand-600" />
               <span>
-                {isEn
-                  ? 'Redeem VNE Points for Applied Prompt Packs & Templates (10 VNE/pack)'
-                  : 'Đổi VNE Points lấy Kho Prompt & Template Thực chiến (10 VNE/bộ)'}
+                {tx({
+                  vi: 'Đổi VNE Points lấy Kho Prompt & Template Thực chiến (10 VNE/bộ)',
+                  en: 'Redeem VNE Points for Applied Prompt Packs & Templates (10 VNE/pack)',
+                  zh: '使用 VNE Points 兑换实战提示词包与模板（10 VNE/套）',
+                })}
               </span>
             </h2>
           </div>
@@ -354,12 +448,12 @@ export const Web3HubPage: React.FC = () => {
                   <div className="space-y-2">
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="font-bold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-full border border-brand-200">
-                        {pack.category}
+                        {tx(pack.category)}
                       </span>
                       <span className="font-black text-amber-600">{pack.cost} VNE</span>
                     </div>
-                    <h3 className="text-sm font-extrabold text-ink-900">{pack.title}</h3>
-                    <p className="text-xs text-ink-600 leading-relaxed">{pack.desc}</p>
+                    <h3 className="text-sm font-extrabold text-ink-900">{tx(pack.title)}</h3>
+                    <p className="text-xs text-ink-600 leading-relaxed">{tx(pack.desc)}</p>
                   </div>
 
                   {unlocked ? (
@@ -369,7 +463,7 @@ export const Web3HubPage: React.FC = () => {
                       className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center justify-center gap-2"
                     >
                       <Download className="w-4 h-4" />
-                      <span>Tải xuống (.MD)</span>
+                      <span>{tx({ vi: 'Tải xuống (.MD)', en: 'Download (.MD)', zh: '下载 (.MD)' })}</span>
                     </button>
                   ) : (
                     <button
@@ -378,7 +472,13 @@ export const Web3HubPage: React.FC = () => {
                       className="w-full py-2.5 px-4 rounded-xl bg-ink-900 hover:bg-ink-800 text-white text-xs font-bold inline-flex items-center justify-center gap-2"
                     >
                       <Lock className="w-4 h-4 text-amber-300" />
-                      <span>Mở khóa bằng {pack.cost} VNE</span>
+                      <span>
+                        {tx({
+                          vi: `Mở khóa bằng ${pack.cost} VNE`,
+                          en: `Unlock for ${pack.cost} VNE`,
+                          zh: `使用 ${pack.cost} VNE 解锁`,
+                        })}
+                      </span>
                     </button>
                   )}
                 </div>
@@ -394,16 +494,16 @@ export const Web3HubPage: React.FC = () => {
             <div className="flex items-center justify-between">
               <h2 className="text-base font-extrabold text-ink-900 flex items-center gap-2">
                 <Wallet className="w-5 h-5 text-brand-600" />
-                <span>Kết nối Ví Web3 (100% Testnet)</span>
+                <span>{tx({ vi: 'Kết nối Ví Web3 (100% Testnet)', en: 'Connect Web3 Wallet (100% Testnet)', zh: '连接 Web3 钱包（100% 测试网）' })}</span>
               </h2>
               <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                Chặn Mainnet
+                {tx({ vi: 'Chặn Mainnet', en: 'Mainnet Blocked', zh: '已拦截主网' })}
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2.5">
-                <div className="text-xs font-bold text-ink-900">Ví EVM (MetaMask / Rabby)</div>
+                <div className="text-xs font-bold text-ink-900">{tx({ vi: 'Ví EVM (MetaMask / Rabby)', en: 'EVM Wallet (MetaMask / Rabby)', zh: 'EVM 钱包（MetaMask / Rabby）' })}</div>
                 {evm?.connected ? (
                   <div className="space-y-1.5 text-xs">
                     <div className="font-mono text-ink-700 truncate">{evm.address}</div>
@@ -416,7 +516,7 @@ export const Web3HubPage: React.FC = () => {
                         onClick={() => void switchToBaseSepolia()}
                         className="px-3 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold"
                       >
-                        Chuyển sang Base Sepolia
+                        {tx({ vi: 'Chuyển sang Base Sepolia', en: 'Switch to Base Sepolia', zh: '切换至 Base Sepolia' })}
                       </button>
                     )}
                   </div>
@@ -426,16 +526,22 @@ export const Web3HubPage: React.FC = () => {
                     onClick={() => void handleConnectEvm()}
                     className="w-full py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold"
                   >
-                    Kết nối ví EVM
+                    {tx({ vi: 'Kết nối ví EVM', en: 'Connect EVM Wallet', zh: '连接 EVM 钱包' })}
                   </button>
                 )}
               </div>
 
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2.5">
-                <div className="text-xs font-bold text-ink-900">Ví Cardano (Preprod CIP-30)</div>
+                <div className="text-xs font-bold text-ink-900">{tx({ vi: 'Ví Cardano (Preprod CIP-30)', en: 'Cardano Wallet (Preprod CIP-30)', zh: 'Cardano 钱包（Preprod CIP-30）' })}</div>
                 {cardano?.connected ? (
                   <div className="space-y-1 text-xs">
-                    <div className="font-bold text-emerald-600">Đã kết nối {cardano.walletId.toUpperCase()}</div>
+                    <div className="font-bold text-emerald-600">
+                      {tx({
+                        vi: `Đã kết nối ${cardano.walletId.toUpperCase()}`,
+                        en: `Connected ${cardano.walletId.toUpperCase()}`,
+                        zh: `已连接 ${cardano.walletId.toUpperCase()}`,
+                      })}
+                    </div>
                     <div className="font-mono text-ink-600 truncate">{cardano.addressHex}</div>
                   </div>
                 ) : cardanoWallets.length > 0 ? (
@@ -452,7 +558,13 @@ export const Web3HubPage: React.FC = () => {
                     ))}
                   </div>
                 ) : (
-                  <p className="text-[11px] text-ink-500">Chưa phát hiện ví Lace / Eternl / Vespr.</p>
+                  <p className="text-[11px] text-ink-500">
+                    {tx({
+                      vi: 'Chưa phát hiện ví Lace / Eternl / Vespr.',
+                      en: 'No Lace / Eternl / Vespr wallet detected.',
+                      zh: '未检测到 Lace / Eternl / Vespr 钱包。',
+                    })}
+                  </p>
                 )}
               </div>
             </div>
@@ -461,10 +573,10 @@ export const Web3HubPage: React.FC = () => {
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-extrabold text-ink-900 flex items-center gap-1.5">
                   <ArrowLeftRight className="w-4 h-4 text-brand-600" />
-                  <span>Đổi Token Testnet → VNE Points</span>
+                  <span>{tx({ vi: 'Đổi Token Testnet → VNE Points', en: 'Swap Testnet Token → VNE Points', zh: '测试网代币兑换 → VNE Points' })}</span>
                 </h3>
                 <span className="text-[11px] font-bold text-ink-500">
-                  Hôm nay: {todaySwapped}/{DAILY_SWAP_CAP_VNE} VNE
+                  {tx({ vi: 'Hôm nay:', en: 'Today:', zh: '今日：' })} {todaySwapped}/{DAILY_SWAP_CAP_VNE} VNE
                 </span>
               </div>
 
@@ -487,7 +599,7 @@ export const Web3HubPage: React.FC = () => {
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] space-y-1">
-                <div className="font-bold text-ink-700">Địa chỉ Treasury Testnet:</div>
+                <div className="font-bold text-ink-700">{tx({ vi: 'Địa chỉ Treasury Testnet:', en: 'Testnet Treasury Address:', zh: '测试网国库地址：' })}</div>
                 <div className="flex items-center justify-between gap-2 font-mono text-ink-600">
                   <span className="truncate">
                     {selectedPkg.chainFamily === 'evm' ? VNE_EVM_TREASURY_ADDRESS : VNE_CARDANO_TESTNET_TREASURY}
@@ -515,7 +627,13 @@ export const Web3HubPage: React.FC = () => {
                   onClick={() => void handleDirectEvmSwap()}
                   className="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold disabled:opacity-50"
                 >
-                  {busy ? 'Đang gửi giao dịch...' : `Gửi ${selectedPkg.amountLabel} & Nhận +${selectedPkg.vnePoints} VNE`}
+                  {busy
+                    ? tx({ vi: 'Đang gửi giao dịch...', en: 'Sending transaction...', zh: '正在发送交易...' })
+                    : tx({
+                        vi: `Gửi ${selectedPkg.amountLabel} & Nhận +${selectedPkg.vnePoints} VNE`,
+                        en: `Send ${selectedPkg.amountLabel} & Get +${selectedPkg.vnePoints} VNE`,
+                        zh: `发送 ${selectedPkg.amountLabel} 并领取 +${selectedPkg.vnePoints} VNE`,
+                      })}
                 </button>
               )}
 
@@ -524,14 +642,18 @@ export const Web3HubPage: React.FC = () => {
                   type="text"
                   value={manualTxHash}
                   onChange={(e) => setManualTxHash(e.target.value)}
-                  placeholder="Hoặc dán mã txHash Testnet (tETH / tADA) để xác nhận..."
+                  placeholder={tx({
+                    vi: 'Hoặc dán mã txHash Testnet (tETH / tADA) để xác nhận...',
+                    en: 'Or paste a Testnet txHash (tETH / tADA) to verify...',
+                    zh: '或粘贴测试网 txHash（tETH / tADA）进行确认...',
+                  })}
                   className="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-mono"
                 />
                 <button
                   type="submit"
                   className="px-4 py-2 rounded-xl bg-ink-900 text-white text-xs font-bold shrink-0"
                 >
-                  Xác nhận
+                  {tx({ vi: 'Xác nhận', en: 'Verify', zh: '确认' })}
                 </button>
               </form>
             </div>
@@ -542,15 +664,21 @@ export const Web3HubPage: React.FC = () => {
             <div className="space-y-1">
               <h2 className="text-base font-extrabold text-ink-900 flex items-center gap-2">
                 <Award className="w-5 h-5 text-amber-500" />
-                <span>Đúc Chứng chỉ Thực hành NFT (ERC-721 / CIP-8 Testnet)</span>
+                <span>{tx({ vi: 'Đúc Chứng chỉ Thực hành NFT (ERC-721 / CIP-8 Testnet)', en: 'Mint Practice Certificate NFT (ERC-721 / CIP-8 Testnet)', zh: '铸造实践证书 NFT（ERC-721 / CIP-8 测试网）' })}</span>
               </h2>
               <p className="text-xs text-ink-600">
-                Yêu cầu tối thiểu <strong>50 VNE Points</strong>. Chứng chỉ lưu kèm mã SHA-256 và đường dẫn xác minh công khai để sinh viên đính kèm vào CV.
+                {tx({
+                  vi: <>Yêu cầu tối thiểu <strong>50 VNE Points</strong>. Chứng chỉ lưu kèm mã SHA-256 và đường dẫn xác minh công khai để sinh viên đính kèm vào CV.</>,
+                  en: <>Requires at least <strong>50 VNE Points</strong>. Includes SHA-256 proof and a public verification link for your CV or LinkedIn.</>,
+                  zh: <>至少需要 <strong>50 VNE Points</strong>。证书附带 SHA-256 校验码和公开验证链接，方便添加到简历或 LinkedIn。</>,
+                })}
               </p>
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-ink-600">Tên chứng chỉ hiển thị trên On-chain</label>
+              <label className="text-xs font-semibold text-ink-600">
+                {tx({ vi: 'Tên chứng chỉ hiển thị trên On-chain', en: 'Certificate title displayed on-chain', zh: '链上显示的证书名称' })}
+              </label>
               <input
                 type="text"
                 value={certTitle}
@@ -566,7 +694,7 @@ export const Web3HubPage: React.FC = () => {
                 onClick={() => void handleMintCertificate('evm')}
                 className="py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold disabled:opacity-50"
               >
-                Đúc NFT trên EVM Testnet
+                {tx({ vi: 'Đúc NFT trên EVM Testnet', en: 'Mint NFT on EVM Testnet', zh: '在 EVM 测试网铸造 NFT' })}
               </button>
               <button
                 type="button"
@@ -574,14 +702,14 @@ export const Web3HubPage: React.FC = () => {
                 onClick={() => void handleMintCertificate('cardano')}
                 className="py-2.5 px-4 rounded-xl bg-ink-900 hover:bg-ink-800 text-white text-xs font-bold disabled:opacity-50"
               >
-                Ký Chứng chỉ Cardano Preprod
+                {tx({ vi: 'Ký Chứng chỉ Cardano Preprod', en: 'Sign Cardano Preprod Cert', zh: '签发 Cardano Preprod 证书' })}
               </button>
             </div>
 
             {nfts.length > 0 && (
               <div className="pt-4 border-t border-slate-100 space-y-2.5">
                 <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-500">
-                  Chứng chỉ đã đúc ({nfts.length})
+                  {tx({ vi: `Chứng chỉ đã đúc (${nfts.length})`, en: `Minted Certificates (${nfts.length})`, zh: `已铸造证书（${nfts.length}）` })}
                 </h3>
                 <div className="space-y-2 max-h-56 overflow-y-auto">
                   {nfts.map((n) => (
@@ -599,7 +727,7 @@ export const Web3HubPage: React.FC = () => {
                         to={`/verify/${n.verifyCode}`}
                         className="px-3 py-1.5 rounded-lg bg-white border border-brand-200 text-brand-700 font-bold text-[11px] shrink-0 inline-flex items-center gap-1"
                       >
-                        <span>Xác minh</span>
+                        <span>{tx({ vi: 'Xác minh', en: 'Verify', zh: '验证' })}</span>
                         <ExternalLink className="w-3 h-3" />
                       </Link>
                     </div>
@@ -611,7 +739,7 @@ export const Web3HubPage: React.FC = () => {
             {events.length > 0 && (
               <div className="pt-4 border-t border-slate-100 space-y-2">
                 <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-500">
-                  Nhật ký VNE Points gần nhất
+                  {tx({ vi: 'Nhật ký VNE Points gần nhất', en: 'Recent VNE Points Activity', zh: '最近 VNE Points 记录' })}
                 </h3>
                 <div className="space-y-1.5 max-h-44 overflow-y-auto text-xs">
                   {events.slice(0, 10).map((ev) => (
@@ -630,7 +758,9 @@ export const Web3HubPage: React.FC = () => {
 
         {swapHistory.length > 0 && (
           <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-5 text-xs">
-            <h3 className="font-extrabold text-ink-900 mb-2">Lịch sử Quy đổi Testnet</h3>
+            <h3 className="font-extrabold text-ink-900 mb-2">
+              {tx({ vi: 'Lịch sử Quy đổi Testnet', en: 'Testnet Swap History', zh: '测试网兑换记录' })}
+            </h3>
             <div className="space-y-1.5">
               {swapHistory.slice(0, 5).map((s) => (
                 <div key={s.id} className="flex items-center justify-between text-ink-600 font-mono text-[11px]">

@@ -40,11 +40,12 @@ const AgencyCatalogPage = lazy(() => import('./pages/AgencyCatalogPage').then((m
 const AgencyDetailPage = lazy(() => import('./pages/AgencyDetailPage').then((m) => ({ default: m.AgencyDetailPage })));
 
 function PageLoader() {
+  const { tx } = useTranslation();
   return (
     <div className="min-h-[55vh] flex items-center justify-center px-4">
       <div className="flex items-center gap-3 text-xs font-semibold text-ink-500">
         <div className="w-5 h-5 rounded-full border-2 border-brand-600 border-t-transparent animate-spin" />
-        <span>Đang tải nội dung...</span>
+        <span>{tx({ vi: 'Đang tải nội dung...', en: 'Loading content...', zh: '正在加载内容...' })}</span>
       </div>
     </div>
   );
@@ -294,16 +295,22 @@ function QuickSearchDialog({
           </div>
         ) : trimmed ? (
           <div className="p-8 text-center text-xs text-ink-500">
-            {isEn ? `No results found for "${query}"` : `Không tìm thấy kết quả nào cho "${query}"`}
+            {tx({
+              vi: `Không tìm thấy kết quả nào cho "${query}"`,
+              en: `No results found for "${query}"`,
+              zh: `未找到与 “${query}” 相关的结果`,
+            })}
           </div>
         ) : (
           <div className="p-4 bg-slate-50 text-[11px] text-ink-400 flex items-center justify-between">
             <span>
-              {isEn
-                ? `Search across ${allPlatformTools.length}+ Tools, ${caseStudies.length} Case Studies, ${staticBooks.length} Books & ${publishedArticles.length} Articles`
-                : `Tìm nhanh trong ${allPlatformTools.length}+ Công cụ, ${caseStudies.length} Case Study, ${staticBooks.length} Sách & ${publishedArticles.length} Bài viết`}
+              {tx({
+                vi: `Tìm nhanh trong ${allPlatformTools.length}+ Công cụ, ${caseStudies.length} Case Study, ${staticBooks.length} Sách & ${publishedArticles.length} Bài viết`,
+                en: `Search across ${allPlatformTools.length}+ Tools, ${caseStudies.length} Case Studies, ${staticBooks.length} Books & ${publishedArticles.length} Articles`,
+                zh: `快速搜索 ${allPlatformTools.length}+ 款工具、${caseStudies.length} 个案例、${staticBooks.length} 本图书与 ${publishedArticles.length} 篇文章`,
+              })}
             </span>
-            <span className="font-mono">{isEn ? 'ESC to close' : 'ESC để đóng'}</span>
+            <span className="font-mono">{tx({ vi: 'ESC để đóng', en: 'ESC to close', zh: '按 ESC 关闭' })}</span>
           </div>
         )}
       </div>

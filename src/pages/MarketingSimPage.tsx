@@ -36,14 +36,18 @@ const LAB_ICONS: Record<SimLabSlug, React.ReactNode> = {
 };
 
 export const MarketingSimPage: React.FC = () => {
-  const { isEn } = useTranslation();
+  const { isEn, tx } = useTranslation();
   useSEO({
-    title: isEn
-      ? 'Marketing Simulation Hub (Digital & Strategy Labs) | Marketing2Student'
-      : 'Trung tâm Mô phỏng Marketing & Digital Marketing (6 Phòng Lab) | Marketing2Student',
-    description: isEn
-      ? 'Practice Digital Marketing & Marketing Strategy across 6 interactive Simternship labs: MMM Budget, SEM/SEO Auction, Shopee/TikTok Mega Sale P&L, CRM RFM, STP 4Ps, and Pricing.'
-      : '6 phòng Lab mô phỏng Marketing thực chiến, miễn phí: Ngân sách MMM, Đấu thầu SEM/SEO, Sàn TMĐT Mega Sale, CRM & A/B Test, Chiến lược STP 4Ps và Định giá. Tự tạo báo cáo AI từ số liệu bằng API key của bạn.',
+    title: tx({
+      vi: 'Trung tâm Mô phỏng Marketing & Digital Marketing (6 Phòng Lab) | Marketing2Student',
+      en: 'Marketing Simulation Hub (Digital & Strategy Labs) | Marketing2Student',
+      zh: '市场营销模拟中心（6 大互动实验室） | Marketing2Student',
+    }),
+    description: tx({
+      vi: '6 phòng Lab mô phỏng Marketing thực chiến, miễn phí: Ngân sách MMM, Đấu thầu SEM/SEO, Sàn TMĐT Mega Sale, CRM & A/B Test, Chiến lược STP 4Ps và Định giá. Tự tạo báo cáo AI từ số liệu bằng API key của bạn.',
+      en: 'Practice Digital Marketing & Marketing Strategy across 6 interactive Simternship labs: MMM Budget, SEM/SEO Auction, Shopee/TikTok Mega Sale P&L, CRM RFM, STP 4Ps, and Pricing.',
+      zh: '6 大免费互动营销模拟实验室：MMM 预算分配、SEM/SEO 竞价、电商大促 P&L、CRM RFM 与 A/B 测试、STP 4Ps 与心理定价。',
+    }),
     canonicalUrl: 'https://marketing2student.com/mo-phong-marketing',
   });
 
@@ -96,39 +100,53 @@ export const MarketingSimPage: React.FC = () => {
                 <span>Marketing Simulation Hub • 6 Interactive Labs</span>
               </span>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink-900">
-                {isEn
-                  ? 'Marketing & Digital Marketing Simulation Hub'
-                  : 'Trung tâm Mô phỏng Marketing & Digital Marketing Thực chiến'}
+                {tx({
+                  vi: 'Trung tâm Mô phỏng Marketing & Digital Marketing Thực chiến',
+                  en: 'Marketing & Digital Marketing Simulation Hub',
+                  zh: '市场营销与数字营销实战模拟中心',
+                })}
               </h1>
               <p className="text-xs sm:text-sm text-ink-600 leading-relaxed">
-                {isEn
-                  ? 'Play the CMO across 6 labs, all free: experiment in Sandbox Mode, run ranked multi-round campaigns, open market research, export a capstone appendix, then let AI write your report from your own numbers using your own API key.'
-                  : 'Nhập vai Giám đốc Marketing (CMO) qua 6 phòng Lab, tất cả miễn phí: thử nghiệm ở chế độ Sandbox, chạy Chiến dịch đa vòng có xếp hạng, mở Nghiên cứu Thị trường, xuất Phụ lục Đồ án, rồi để AI viết báo cáo từ chính số liệu của bạn bằng API key cá nhân.'}
+                {tx({
+                  vi: 'Nhập vai Giám đốc Marketing (CMO) qua 6 phòng Lab, tất cả miễn phí: thử nghiệm ở chế độ Sandbox, chạy Chiến dịch đa vòng có xếp hạng, mở Nghiên cứu Thị trường, xuất Phụ lục Đồ án, rồi để AI viết báo cáo từ chính số liệu của bạn bằng API key cá nhân.',
+                  en: 'Play the CMO across 6 labs, all free: experiment in Sandbox Mode, run ranked multi-round campaigns, open market research, export a capstone appendix, then let AI write your report from your own numbers using your own API key.',
+                  zh: '化身 CMO 体验 6 大免费模拟实验室：在沙盒模式自由试验，参与多轮排位战役，解锁市场调研报告，导出课程附录，并用个人 API Key 让 AI 基于您的数据撰写报告。',
+                })}
               </p>
             </div>
 
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 min-w-[280px] space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-ink-500 uppercase tracking-wider">
-                  {isEn ? 'Your progress' : 'Tiến độ của bạn'}
+                  {tx({ vi: 'Tiến độ của bạn', en: 'Your progress', zh: '学习进度' })}
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs font-extrabold text-brand-700">
                   <Award className="w-3.5 h-3.5" />
-                  <span>{isEn ? `${progress.badges.length} badges` : `${progress.badges.length} huy hiệu`}</span>
+                  <span>
+                    {tx({
+                      vi: `${progress.badges.length} huy hiệu`,
+                      en: `${progress.badges.length} badges`,
+                      zh: `${progress.badges.length} 枚徽章`,
+                    })}
+                  </span>
                 </span>
               </div>
               <div className="flex items-baseline gap-2">
                 <Trophy className="w-6 h-6 text-amber-500 self-center" />
                 <span className="text-3xl font-black text-ink-900">{progress.completedCampaigns}</span>
-                <span className="text-xs font-bold text-ink-500">{isEn ? 'campaigns completed' : 'chiến dịch đã hoàn thành'}</span>
+                <span className="text-xs font-bold text-ink-500">
+                  {tx({ vi: 'chiến dịch đã hoàn thành', en: 'campaigns completed', zh: '已完成战役' })}
+                </span>
               </div>
               <div className="flex items-center justify-between gap-3 text-[11px] text-ink-600 pt-1 border-t border-slate-200">
                 <span>
-                  {isEn ? 'Labs with a grade:' : 'Lab đã có hạng:'} <strong>{bestCount}/6</strong>
+                  {tx({ vi: 'Lab đã có hạng:', en: 'Labs with a grade:', zh: '已获评级实验室：' })} <strong>{bestCount}/6</strong>
                 </span>
                 <Link to="/ai-lab" className="inline-flex items-center gap-1 font-bold text-violet-700 hover:underline">
                   <Bot className="w-3.5 h-3.5" />
-                  {hasKey ? (isEn ? 'AI key connected' : 'Đã kết nối AI key') : isEn ? 'Connect AI key →' : 'Kết nối AI key →'}
+                  {hasKey
+                    ? tx({ vi: 'Đã kết nối AI key', en: 'AI key connected', zh: '已连接 AI Key' })
+                    : tx({ vi: 'Kết nối AI key →', en: 'Connect AI key →', zh: '连接 AI Key →' })}
                 </Link>
               </div>
               {progress.badges.length > 0 ? (
@@ -161,11 +179,21 @@ export const MarketingSimPage: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-bold">
                   <Trophy className="w-3.5 h-3.5 text-amber-300" />
-                  <span>{isEn ? 'Daily CMO Challenge' : `Thử thách CMO Hàng ngày • ${dailyChallenge.dateKey}`}</span>
+                  <span>
+                    {tx({
+                      vi: `Thử thách CMO Hàng ngày • ${dailyChallenge.dateKey}`,
+                      en: `Daily CMO Challenge • ${dailyChallenge.dateKey}`,
+                      zh: `每日 CMO 挑战 • ${dailyChallenge.dateKey}`,
+                    })}
+                  </span>
                 </span>
                 {dailyChallenge.completedToday && (
                   <span className="px-2.5 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-[11px] font-bold">
-                    Đã hoàn thành Hạng S hôm nay
+                    {tx({
+                      vi: 'Đã hoàn thành Hạng S hôm nay',
+                      en: 'Grade S completed today',
+                      zh: '今日已达成 S 级',
+                    })}
                   </span>
                 )}
               </div>
@@ -173,11 +201,11 @@ export const MarketingSimPage: React.FC = () => {
                 {isEn ? dailyChallenge.lab.titleEn : dailyChallenge.lab.titleVi}
               </h2>
               <p className="text-xs sm:text-sm text-white/85">
-                {isEn ? (
-                  <>Reach Grade S in today’s CMO Campaign to earn the <strong>CMO Daily Champion</strong> badge.</>
-                ) : (
-                  <>Đạt Hạng S trong chế độ Chiến dịch CMO hôm nay để nhận Huy hiệu <strong>CMO Daily Champion</strong>.</>
-                )}
+                {tx({
+                  vi: <>Đạt Hạng S trong chế độ Chiến dịch CMO hôm nay để nhận Huy hiệu <strong>CMO Daily Champion</strong>.</>,
+                  en: <>Reach Grade S in today’s CMO Campaign to earn the <strong>CMO Daily Champion</strong> badge.</>,
+                  zh: <>在今日 CMO 战役模式中达成 S 级即可获得 <strong>CMO Daily Champion</strong> 徽章。</>,
+                })}
               </p>
             </div>
             <div>
@@ -185,7 +213,7 @@ export const MarketingSimPage: React.FC = () => {
                 to={`/mo-phong-marketing/${dailyChallenge.lab.slug}`}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-brand-700 hover:bg-amber-50 text-xs font-extrabold transition-colors"
               >
-                <span>{isEn ? 'Enter Today’s Lab' : 'Vào Phòng Lab Thử thách Ngay'}</span>
+                <span>{tx({ vi: 'Vào Phòng Lab Thử thách Ngay', en: 'Enter Today’s Lab', zh: '立即进入今日挑战实验室' })}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -194,17 +222,39 @@ export const MarketingSimPage: React.FC = () => {
           <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-soft p-6 space-y-3">
             <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-violet-500" />
-              <span>{isEn ? 'AI report from your numbers' : 'AI Báo cáo từ số liệu của bạn'}</span>
+              <span>{tx({ vi: 'AI Báo cáo từ số liệu của bạn', en: 'AI report from your numbers', zh: '基于数据的 AI 报告' })}</span>
             </h2>
             <ul className="space-y-2 text-xs text-ink-600">
-              <li>{isEn ? '• No points needed: everything is free in Sandbox. In ranked campaigns, Market Research costs part of the result and the Optimizer caps the grade at B.' : '• Không cần điểm: ở Sandbox mọi thứ miễn phí. Trong Chiến dịch có xếp hạng, Nghiên cứu thị trường bị trừ chi phí và Tối ưu tham chiếu giới hạn hạng B.'}</li>
-              <li>{isEn ? '• Each lab has an AI Report section: campaign report, CMO review, written appendix, slide outline, and follow-up Q&A.' : '• Mỗi lab có mục AI Báo cáo: báo cáo chiến dịch, nhận xét của CMO, phụ lục viết thành văn, dàn ý slide và hỏi đáp tiếp.'}</li>
-              <li>{isEn ? '• AI runs on your own key (Gemini has a free tier). The key stays in your browser and is sent only to the AI provider.' : '• AI chạy bằng key của bạn (Gemini có gói miễn phí). Key chỉ nằm trong trình duyệt và chỉ gửi tới nhà cung cấp AI.'}</li>
+              <li>
+                {tx({
+                  vi: '• Không cần điểm: ở Sandbox mọi thứ miễn phí. Trong Chiến dịch có xếp hạng, Nghiên cứu thị trường bị trừ chi phí và Tối ưu tham chiếu giới hạn hạng B.',
+                  en: '• No points needed: everything is free in Sandbox. In ranked campaigns, Market Research costs part of the result and the Optimizer caps the grade at B.',
+                  zh: '• 无需积分：沙盒模式全部免费。在排位战役中，市场调研会扣除相应成本，参考优化器会将最高评级限制为 B 级。',
+                })}
+              </li>
+              <li>
+                {tx({
+                  vi: '• Mỗi lab có mục AI Báo cáo: báo cáo chiến dịch, nhận xét của CMO, phụ lục viết thành văn, dàn ý slide và hỏi đáp tiếp.',
+                  en: '• Each lab has an AI Report section: campaign report, CMO review, written appendix, slide outline, and follow-up Q&A.',
+                  zh: '• 每个实验室均配备 AI 报告模块：战役报告、CMO 点评、书面附录、PPT 大纲与追问对话。',
+                })}
+              </li>
+              <li>
+                {tx({
+                  vi: '• AI chạy bằng key của bạn (Gemini có gói miễn phí). Key chỉ nằm trong trình duyệt và chỉ gửi tới nhà cung cấp AI.',
+                  en: '• AI runs on your own key (Gemini has a free tier). The key stays in your browser and is sent only to the AI provider.',
+                  zh: '• AI 使用您自备的 Key（Gemini 提供免费额度）。Key 仅保存在浏览器本地，直连 AI 服务商。',
+                })}
+              </li>
             </ul>
             <div className="pt-1">
               <Link to="/ai-lab" className="inline-flex items-center gap-1.5 text-xs font-bold text-violet-700 hover:underline">
                 <Bot className="w-3.5 h-3.5" />
-                <span>{hasKey ? (isEn ? 'Manage your AI key in AI Lab →' : 'Quản lý AI key tại AI Lab →') : isEn ? 'Get a free Gemini key in 2 minutes →' : 'Tạo key Gemini miễn phí trong 2 phút →'}</span>
+                <span>
+                  {hasKey
+                    ? tx({ vi: 'Quản lý AI key tại AI Lab →', en: 'Manage your AI key in AI Lab →', zh: '前往 AI Lab 管理密钥 →' })
+                    : tx({ vi: 'Tạo key Gemini miễn phí trong 2 phút →', en: 'Get a free Gemini key in 2 minutes →', zh: '2 分钟免费获取 Gemini Key →' })}
+                </span>
               </Link>
             </div>
           </div>
@@ -215,10 +265,18 @@ export const MarketingSimPage: React.FC = () => {
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-lg sm:text-xl font-extrabold text-ink-900">
-                Nhánh 1: Digital Marketing Thực chiến (4 Phòng Lab)
+                {tx({
+                  vi: 'Nhánh 1: Digital Marketing Thực chiến (4 Phòng Lab)',
+                  en: 'Track 1: Applied Digital Marketing (4 Labs)',
+                  zh: '路径 1：数字营销实战（4 个实验室）',
+                })}
               </h2>
               <p className="text-xs text-ink-500">
-                Phân bổ ngân sách, Đấu thầu SEM/SEO, P&amp;L Sàn TMĐT Shopee/TikTok Shop, và CRM RFM + A/B Testing.
+                {tx({
+                  vi: 'Phân bổ ngân sách, Đấu thầu SEM/SEO, P&L Sàn TMĐT Shopee/TikTok Shop, và CRM RFM + A/B Testing.',
+                  en: 'Budget Allocation (MMM), SEM/SEO Auction, Shopee/TikTok Shop Mega Sale P&L, and CRM RFM + A/B Testing.',
+                  zh: 'MMM 预算分配、SEM/SEO 竞价、Shopee/TikTok 电商大促 P&L 与 CRM RFM + A/B 测试。',
+                })}
               </p>
             </div>
           </div>
@@ -286,7 +344,7 @@ export const MarketingSimPage: React.FC = () => {
                       ))}
                     </div>
                     <span className="text-xs font-bold text-brand-600 inline-flex items-center gap-1">
-                      <span>Mở Lab</span>
+                      <span>{tx({ vi: 'Mở Lab', en: 'Open Lab', zh: '进入实验室' })}</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                     </span>
                   </div>
@@ -300,10 +358,18 @@ export const MarketingSimPage: React.FC = () => {
         <section className="space-y-4">
           <div>
             <h2 className="text-lg sm:text-xl font-extrabold text-ink-900">
-              Nhánh 2: Marketing Chiến lược &amp; Nền tảng (2 Phòng Lab)
+              {tx({
+                vi: 'Nhánh 2: Marketing Chiến lược & Nền tảng (2 Phòng Lab)',
+                en: 'Track 2: Marketing Strategy & Foundations (2 Labs)',
+                zh: '路径 2：战略营销与基础理论（2 个实验室）',
+              })}
             </h2>
             <p className="text-xs text-ink-500">
-              Phục vụ Nguyên lý Marketing, Quản trị Thương hiệu &amp; Chiến lược Giá: Bản đồ Nhận thức STP, 4Ps, Chim mồi &amp; Price War.
+              {tx({
+                vi: 'Phục vụ Nguyên lý Marketing, Quản trị Thương hiệu & Chiến lược Giá: Bản đồ Nhận thức STP, 4Ps, Chim mồi & Price War.',
+                en: 'Built for Principles of Marketing, Brand Management & Pricing Strategy: STP Perceptual Map, 4Ps, Decoy & Price War.',
+                zh: '服务于市场营销原理、品牌管理与定价策略：STP 认知地图、4Ps、诱饵效应与价格战模拟。',
+              })}
             </p>
           </div>
 
@@ -370,7 +436,7 @@ export const MarketingSimPage: React.FC = () => {
                       ))}
                     </div>
                     <span className="text-xs font-bold text-brand-600 inline-flex items-center gap-1">
-                      <span>Mở Lab</span>
+                      <span>{tx({ vi: 'Mở Lab', en: 'Open Lab', zh: '进入实验室' })}</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                     </span>
                   </div>

@@ -76,7 +76,8 @@ function renderHtmlWithCharts(html: string, charts: LocalizedArticleChartSpec[])
 
 export const MarketingNewsDetailPage: React.FC = () => {
   const { slug = '' } = useParams<{ slug: string }>();
-  const { lang, isEn } = useTranslation();
+  const { lang, isEn, tx } = useTranslation();
+  const dateLocale = lang === 'zh' ? 'zh-CN' : lang === 'en' ? 'en-GB' : 'vi-VN';
 
   const post = useMemo(() => getMarketingNewsBySlug(slug, lang), [slug, lang]);
   const allPosts = useMemo(() => getMarketingNewsList(lang), [lang]);
@@ -208,19 +209,21 @@ export const MarketingNewsDetailPage: React.FC = () => {
       <div className="max-w-3xl mx-auto px-4 py-16 text-center space-y-4">
         <Newspaper className="w-10 h-10 text-[#146EBE] mx-auto" />
         <h1 className="text-2xl font-black text-ink-900">
-          {isEn ? 'Briefing Not Found' : 'Không tìm thấy bản tin'}
+          {tx({ vi: 'Không tìm thấy bản tin', en: 'Briefing Not Found', zh: '未找到该简报' })}
         </h1>
         <p className="text-sm text-ink-600">
-          {isEn
-            ? 'The marketing briefing you requested may have been moved or is not published yet.'
-            : 'Bản tin bạn tìm kiếm có thể chưa được xuất bản hoặc đã thay đổi đường dẫn.'}
+          {tx({
+            vi: 'Bản tin bạn tìm kiếm có thể chưa được xuất bản hoặc đã thay đổi đường dẫn.',
+            en: 'The marketing briefing you requested may have been moved or is not published yet.',
+            zh: '您访问的营销简报可能尚未发布或链接已变更。',
+          })}
         </p>
         <Link
           to="/tin-tuc-marketing"
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#146EBE] text-white text-xs font-bold hover:bg-[#0f5ba0] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          {isEn ? 'Back to Marketing News' : 'Quay lại Tin tức Marketing'}
+          {tx({ vi: 'Quay lại Tin tức Marketing', en: 'Back to Marketing News', zh: '返回营销资讯' })}
         </Link>
       </div>
     );
@@ -238,11 +241,17 @@ export const MarketingNewsDetailPage: React.FC = () => {
         const res = claimArticleReadReward(`news:${post.slug}`, post.title);
         setQuizClaimed(true);
         setRewardMsg(
-          isEn
-            ? res.ok
-              ? '+10 VNE Points credited to your learning wallet!'
-              : 'You have already claimed points for this briefing.'
-            : res.message,
+          res.ok
+            ? tx({
+                vi: res.message,
+                en: '+10 VNE Points credited to your learning wallet!',
+                zh: '+10 VNE Points 已发放至您的学习钱包！',
+              })
+            : tx({
+                vi: res.message,
+                en: 'You have already claimed points for this briefing.',
+                zh: '您已领取过本篇简报的积分。',
+              }),
         );
       }
     } else {
@@ -268,11 +277,11 @@ export const MarketingNewsDetailPage: React.FC = () => {
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-ink-500">
             <Link to="/" className="hover:text-[#146EBE]">
-              {isEn ? 'Home' : 'Trang chủ'}
+              {tx({ vi: 'Trang chủ', en: 'Home', zh: '首页' })}
             </Link>
             <ChevronRight className="w-3.5 h-3.5" />
             <Link to="/tin-tuc-marketing" className="hover:text-[#146EBE]">
-              {isEn ? 'Marketing News' : 'Tin tức Marketing'}
+              {tx({ vi: 'Tin tức Marketing', en: 'Marketing News', zh: '营销资讯' })}
             </Link>
             <ChevronRight className="w-3.5 h-3.5" />
             <Link to={cadMeta.path} className="text-[#146EBE] font-semibold hover:underline">
@@ -288,13 +297,13 @@ export const MarketingNewsDetailPage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-slate-200 pb-4 text-[13px] text-slate-600">
               <strong className="text-ink-800">{post.author_name}</strong>
               <time dateTime={post.published_at}>
-                {new Date(post.published_at).toLocaleDateString(isEn ? 'en-GB' : 'vi-VN', {
+                {new Date(post.published_at).toLocaleDateString(dateLocale, {
                   day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh',
                 })}
               </time>
               <span className="inline-flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5" />
-                {post.reading_minutes} {isEn ? 'min read' : 'phút đọc'}
+                {post.reading_minutes} {tx({ vi: 'phút đọc', en: 'min read', zh: '分钟阅读' })}
               </span>
             </div>
           </header>
@@ -323,7 +332,11 @@ export const MarketingNewsDetailPage: React.FC = () => {
             <div className="news-story">{renderHtmlWithCharts(bodyData.body_html, bodyData.charts || [])}</div>
           ) : (
             <p className="text-sm text-ink-500">
-              {isEn ? 'Unable to load briefing content.' : 'Không thể tải nội dung chi tiết bản tin.'}
+              {tx({
+                vi: 'Không thể tải nội dung chi tiết bản tin.',
+                en: 'Unable to load briefing content.',
+                zh: '无法加载简报详细内容。',
+              })}
             </p>
           )}
 
@@ -333,7 +346,7 @@ export const MarketingNewsDetailPage: React.FC = () => {
                   key={tag}
                   className="px-2.5 py-0.5 rounded-full bg-slate-100 text-ink-700 text-[11px] font-semibold"
                 >
-                  {isEn ? MARKETING_FOCUS_TAGS[tag]?.en : MARKETING_FOCUS_TAGS[tag]?.vi}
+                  {MARKETING_FOCUS_TAGS[tag] ? tx(MARKETING_FOCUS_TAGS[tag]) : tag}
                 </span>
               ))}
           </div>
@@ -349,7 +362,7 @@ export const MarketingNewsDetailPage: React.FC = () => {
                   <ArrowLeft className="w-4 h-4 text-[#146EBE] shrink-0" />
                   <div className="min-w-0">
                     <div className="text-[10px] font-bold uppercase text-ink-500">
-                      {isEn ? 'Previous Period' : 'Kỳ trước'}
+                      {tx({ vi: 'Kỳ trước', en: 'Previous Period', zh: '上一期' })}
                     </div>
                     <div className="font-bold text-ink-900 truncate">{periodSiblings.prev.title}</div>
                   </div>
@@ -364,7 +377,7 @@ export const MarketingNewsDetailPage: React.FC = () => {
                 >
                   <div className="min-w-0">
                     <div className="text-[10px] font-bold uppercase text-ink-500">
-                      {isEn ? 'Next Period' : 'Kỳ tiếp theo'}
+                      {tx({ vi: 'Kỳ tiếp theo', en: 'Next Period', zh: '下一期' })}
                     </div>
                     <div className="font-bold text-ink-900 truncate">{periodSiblings.next.title}</div>
                   </div>
@@ -380,11 +393,19 @@ export const MarketingNewsDetailPage: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-brand-700">
                   <Award className="w-4 h-4 text-amber-500" />
-                  {isEn ? 'Briefing Quick Quiz (+10 VNE Points)' : 'Câu hỏi kiểm tra nhanh (+10 VNE Points)'}
+                  {tx({
+                    vi: 'Câu hỏi kiểm tra nhanh (+10 VNE Points)',
+                    en: 'Briefing Quick Quiz (+10 VNE Points)',
+                    zh: '简报速测（+10 VNE Points）',
+                  })}
                 </div>
                 {quizCooldownSec > 0 && (
                   <span className="text-xs font-semibold text-rose-600 tabular-nums">
-                    {isEn ? `Retry in ${quizCooldownSec}s` : `Thử lại sau ${quizCooldownSec}s`}
+                    {tx({
+                      vi: `Thử lại sau ${quizCooldownSec}s`,
+                      en: `Retry in ${quizCooldownSec}s`,
+                      zh: `${quizCooldownSec} 秒后重试`,
+                    })}
                   </span>
                 )}
               </div>
@@ -428,13 +449,15 @@ export const MarketingNewsDetailPage: React.FC = () => {
                     {quizSelected === bodyData.quiz.correctIndex ? (
                       <>
                         <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                        <span>{rewardMsg || (isEn ? 'Correct!' : 'Chính xác!')}</span>
+                        <span>{rewardMsg || tx({ vi: 'Chính xác!', en: 'Correct!', zh: '回答正确！' })}</span>
                       </>
                     ) : (
                       <span>
-                        {isEn
-                          ? 'Not quite right. Review the briefing and try again in 10 seconds.'
-                          : 'Chưa chính xác. Bạn hãy xem lại số liệu và thử lại sau 10 giây.'}
+                        {tx({
+                          vi: 'Chưa chính xác. Bạn hãy xem lại số liệu và thử lại sau 10 giây.',
+                          en: 'Not quite right. Review the briefing and try again in 10 seconds.',
+                          zh: '回答不正确，请查阅简报数据并在 10 秒后重试。',
+                        })}
                       </span>
                     )}
                   </div>
@@ -449,7 +472,7 @@ export const MarketingNewsDetailPage: React.FC = () => {
             <section className="space-y-3 pt-4 border-t border-slate-100">
               <h2 className="text-base font-extrabold text-ink-900 flex items-center gap-2">
                 <HelpCircle className="w-4 h-4 text-[#146EBE]" />
-                {isEn ? 'Frequently Asked Questions' : 'Câu hỏi thường gặp (FAQ)'}
+                {tx({ vi: 'Câu hỏi thường gặp (FAQ)', en: 'Frequently Asked Questions', zh: '常见问题（FAQ）' })}
               </h2>
               <div className="space-y-2.5">
                 {bodyData.faq.map((item) => (
@@ -466,7 +489,7 @@ export const MarketingNewsDetailPage: React.FC = () => {
           {bodyData?.citations && bodyData.citations.length > 0 && (
             <section className="space-y-2.5 pt-4 border-t border-slate-100">
               <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink-700">
-                {isEn ? 'Sources & References' : 'Nguồn dữ liệu & Tham chiếu'}
+                {tx({ vi: 'Nguồn dữ liệu & Tham chiếu', en: 'Sources & References', zh: '数据来源与参考文献' })}
               </h2>
               <ol className="space-y-1.5 text-xs text-ink-600 list-decimal pl-5">
                 {bodyData.citations.map((cit) => (
@@ -492,7 +515,7 @@ export const MarketingNewsDetailPage: React.FC = () => {
           <section className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-ink-600">
-                {isEn ? 'Cite this briefing (APA 7th)' : 'Trích dẫn bản tin (APA 7)'}
+                {tx({ vi: 'Trích dẫn bản tin (APA 7)', en: 'Cite this briefing (APA 7th)', zh: '引用本简报（APA 7）' })}
               </span>
               <button
                 type="button"
@@ -500,7 +523,9 @@ export const MarketingNewsDetailPage: React.FC = () => {
                 className="inline-flex items-center gap-1 text-[11px] font-bold text-[#146EBE] hover:underline cursor-pointer"
               >
                 <Copy className="w-3 h-3" />
-                {copiedApa ? (isEn ? 'Copied!' : 'Đã sao chép!') : isEn ? 'Copy' : 'Sao chép'}
+                {copiedApa
+                  ? tx({ vi: 'Đã sao chép!', en: 'Copied!', zh: '已复制！' })
+                  : tx({ vi: 'Sao chép', en: 'Copy', zh: '复制' })}
               </button>
             </div>
             <p className="text-xs font-mono text-ink-700 break-words">{apaCitation}</p>
@@ -512,7 +537,7 @@ export const MarketingNewsDetailPage: React.FC = () => {
           <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
             <h2 className="flex items-center gap-2 text-lg font-extrabold text-ink-900">
               <BarChart3 className="w-5 h-5 text-[#146EBE]" />
-              {isEn ? 'At a glance' : 'Điểm tin nhanh'}
+              {tx({ vi: 'Điểm tin nhanh', en: 'At a glance', zh: '核心速览' })}
             </h2>
             <p className="mt-3 text-[15px] text-slate-700 leading-[1.7]">{post.tldr || post.excerpt}</p>
             {post.kpi_strip.map((kpi) => (
@@ -530,7 +555,7 @@ export const MarketingNewsDetailPage: React.FC = () => {
 
           <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3 shadow-xs">
             <h2 className="text-xs font-extrabold uppercase tracking-wider text-ink-500">
-              {isEn ? 'Browse editions' : 'Xem bản tin theo kỳ'}
+              {tx({ vi: 'Xem bản tin theo kỳ', en: 'Browse editions', zh: '按周期浏览' })}
             </h2>
             <div className="grid grid-cols-2 gap-2">
               {(['daily', 'weekly', 'monthly', 'yearly'] as NewsCadence[]).map((cad) => (
@@ -552,7 +577,7 @@ export const MarketingNewsDetailPage: React.FC = () => {
           {related.length > 0 && (
             <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3 shadow-xs">
               <h2 className="text-xs font-extrabold uppercase tracking-wider text-ink-500">
-                {isEn ? 'Other Briefings' : 'Bản tin Marketing khác'}
+                {tx({ vi: 'Bản tin Marketing khác', en: 'Other Briefings', zh: '其他营销简报' })}
               </h2>
               <div className="space-y-3">
                 {related.map((item) => (
@@ -575,19 +600,21 @@ export const MarketingNewsDetailPage: React.FC = () => {
 
           <div className="rounded-2xl bg-gradient-to-br from-[#1c244b] to-[#146EBE] text-white p-5 space-y-3">
             <div className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
-              {isEn ? 'Applied Practice' : 'Thực chiến ngay'}
+              {tx({ vi: 'Thực chiến ngay', en: 'Applied Practice', zh: '立即实战' })}
             </div>
             <h3 className="text-base font-extrabold leading-snug">
-              {isEn
-                ? 'Turn market news into campaign plans with AI Lab & Sim Labs'
-                : 'Biến số liệu bản tin thành kế hoạch chiến dịch trong AI Lab & Mô phỏng'}
+              {tx({
+                vi: 'Biến số liệu bản tin thành kế hoạch chiến dịch trong AI Lab & Mô phỏng',
+                en: 'Turn market news into campaign plans with AI Lab & Sim Labs',
+                zh: '在 AI 实验室与模拟沙盘中将资讯数据转化为营销方案',
+              })}
             </h3>
             <div className="flex flex-wrap gap-2 pt-1">
               <Link
                 to="/mo-phong-marketing"
                 className="px-3 py-2 rounded-xl bg-white text-[#1c244b] text-xs font-bold hover:bg-sky-50 transition-colors"
               >
-                {isEn ? 'Marketing Sim' : 'Mô phỏng Marketing'}
+                {tx({ vi: 'Mô phỏng Marketing', en: 'Marketing Sim', zh: '营销模拟' })}
               </Link>
               <Link
                 to="/ai-lab"

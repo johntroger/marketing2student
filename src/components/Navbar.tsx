@@ -401,9 +401,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                   topSearchBooks.length === 0 &&
                   topSearchCaseStudies.length === 0 ? (
                     <div className="p-3 text-xs text-ink-500">
-                      {isEn
-                        ? `No results found for "${topSearchQuery}".`
-                        : `Không tìm thấy kết quả phù hợp cho “${topSearchQuery}”.`}
+                      {tx({
+                        vi: `Không tìm thấy kết quả phù hợp cho “${topSearchQuery}”.`,
+                        en: `No results found for "${topSearchQuery}".`,
+                        zh: `未找到与“${topSearchQuery}”匹配的结果。`,
+                      })}
                     </div>
                   ) : (
                     <ul className="max-h-80 overflow-y-auto divide-y divide-slate-100">
@@ -419,7 +421,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                             className="w-full text-left px-3.5 py-2.5 hover:bg-brand-50/60 transition-colors cursor-pointer"
                           >
                             <div className="text-[10px] font-bold uppercase text-sky-700">
-                              {isEn ? 'Marketing News' : 'Tin tức Marketing'} • {getCadenceLabel(nw.cadence, lang, true)} {nw.period_key}
+                              {tx({ vi: 'Tin tức Marketing', en: 'Marketing News', zh: '营销资讯' })} • {getCadenceLabel(nw.cadence, lang, true)} {nw.period_key}
                             </div>
                             <div className="text-xs font-semibold line-clamp-1">{nw.title}</div>
                           </button>
@@ -457,7 +459,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                             className="w-full text-left px-3.5 py-2.5 hover:bg-brand-50/60 transition-colors cursor-pointer"
                           >
                             <div className="text-[10px] font-bold uppercase text-amber-700">
-                              {isEn ? 'Book' : 'Sách Marketing'}
+                              {tx({ vi: 'Sách Marketing', en: 'Book', zh: '营销图书' })}
                             </div>
                             <div className="text-xs font-semibold line-clamp-1">{b.title}</div>
                           </button>
@@ -511,7 +513,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                             className="w-full text-left px-3.5 py-2.5 hover:bg-brand-50/60 transition-colors cursor-pointer"
                           >
                             <div className="text-[10px] font-bold uppercase text-emerald-700">
-                              {isEn ? 'Article' : 'Bài viết'}
+                              {tx({ vi: 'Bài viết', en: 'Article', zh: '文章' })}
                             </div>
                             <div className="text-xs font-semibold line-clamp-1">{art.title}</div>
                           </button>
@@ -722,7 +724,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             <Link
               to="/ai-tools"
               className="relative p-2.5 hover:bg-brand-50 rounded-xl transition-colors border border-slate-200/80 bg-white hidden sm:inline-flex md:hidden"
-              title={`Sàn ${aiTools.length}+ Công cụ AI`}
+              title={tx({
+                vi: `Sàn ${aiTools.length}+ Công cụ AI`,
+                en: `AI Tools Hub (${aiTools.length}+)`,
+                zh: `AI 工具库（${aiTools.length}+）`,
+              })}
             >
               <Bot className="w-5 h-5 text-brand-600" />
               <span className="absolute -top-1.5 -right-1.5 bg-ink-900 text-white text-[9px] font-black px-1 min-w-[20px] h-5 rounded-full flex items-center justify-center border-2 border-white shadow-2xs">

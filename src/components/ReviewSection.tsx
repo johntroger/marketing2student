@@ -31,7 +31,7 @@ interface ReviewSectionProps {
 
 export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, articleTitle }) => {
   const { user, signInWithGoogle } = useAuth();
-  const { isEn } = useTranslation();
+  const { isEn, isZh, tx } = useTranslation();
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedRating, setSelectedRating] = useState<number>(5);
@@ -62,7 +62,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
             id: doc.id,
             productSlug: data.productSlug,
             userId: data.userId,
-            userName: data.userName || (isEn ? 'Student / Reader' : 'Sinh viên / Độc giả'),
+            userName: data.userName || tx({ vi: 'Sinh viên / Độc giả', en: 'Student / Reader', zh: '学生 / 读者' }),
             userAvatar: data.userAvatar || '',
             rating: data.rating || 5,
             comment: data.comment || '',
@@ -96,21 +96,29 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
     return (sum / reviews.length).toFixed(1);
   }, [reviews]);
 
-  const ratingDescriptions: { [key: number]: string } = isEn
+  const ratingDescriptions: { [key: number]: string } = isZh
     ? {
-        1: 'Needs more concrete examples',
-        2: 'Fair — Could use deeper explanation',
-        3: 'Helpful for study & reference',
-        4: 'Very good — Practical & actionable',
-        5: 'Excellent — High-value applied insight!',
+        1: '需要更多具体案例',
+        2: '一般 — 可以讲解得更深入',
+        3: '对学习与参考有帮助',
+        4: '非常好 — 实用且可落地',
+        5: '极佳 — 高价值的实战洞见！',
       }
-    : {
-        1: 'Cần bổ sung thêm ví dụ',
-        2: 'Tạm ổn — Cần giải thích sâu hơn',
-        3: 'Khá hữu ích cho việc học',
-        4: 'Rất tốt — Dễ áp dụng thực tế',
-        5: 'Tuyệt vời — Kiến thức thực chiến rất giá trị!',
-      };
+    : isEn
+      ? {
+          1: 'Needs more concrete examples',
+          2: 'Fair — Could use deeper explanation',
+          3: 'Helpful for study & reference',
+          4: 'Very good — Practical & actionable',
+          5: 'Excellent — High-value applied insight!',
+        }
+      : {
+          1: 'Cần bổ sung thêm ví dụ',
+          2: 'Tạm ổn — Cần giải thích sâu hơn',
+          3: 'Khá hữu ích cho việc học',
+          4: 'Rất tốt — Dễ áp dụng thực tế',
+          5: 'Tuyệt vời — Kiến thức thực chiến rất giá trị!',
+        };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -162,13 +170,19 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
           <div className="flex items-center gap-2">
             <MessageSquare className="w-5 h-5 text-brand-600" />
             <h2 className="text-lg sm:text-xl font-bold text-ink-900 tracking-tight">
-              {isEn ? 'Academic Discussion & Exercise Submissions' : 'Thảo Luận Học Thuật & Giải Bài Tập Thực Hành'}
+              {tx({
+                vi: 'Thảo Luận Học Thuật & Giải Bài Tập Thực Hành',
+                en: 'Academic Discussion & Exercise Submissions',
+                zh: '学术讨论与实战练习交流',
+              })}
             </h2>
           </div>
           <p className="text-xs text-ink-500 mt-1">
-            {isEn
-              ? 'Ask questions, submit your practical exercise results, or share your analytical perspective'
-              : 'Đặt câu hỏi, nộp kết quả bài tập thực hành hoặc chia sẻ góc nhìn của bạn về chủ đề này'}
+            {tx({
+              vi: 'Đặt câu hỏi, nộp kết quả bài tập thực hành hoặc chia sẻ góc nhìn của bạn về chủ đề này',
+              en: 'Ask questions, submit your practical exercise results, or share your analytical perspective',
+              zh: '提出问题、提交练习结果或分享您的分析观点',
+            })}
           </p>
         </div>
 
@@ -191,9 +205,11 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
               ))}
             </div>
             <div className="text-[11px] font-medium text-ink-600 mt-0.5">
-              {isEn
-                ? `${reviews.length} discussions from students & readers`
-                : `${reviews.length} thảo luận từ sinh viên & độc giả`}
+              {tx({
+                vi: `${reviews.length} thảo luận từ sinh viên & độc giả`,
+                en: `${reviews.length} discussions from students & readers`,
+                zh: `${reviews.length} 条来自学生与读者的讨论`,
+              })}
             </div>
           </div>
         </div>
@@ -202,17 +218,17 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
       {/* Submission Box */}
       <div className="my-6 p-5 bg-slate-50/70 border border-slate-200/80 rounded-xl">
         <h3 className="text-sm font-bold text-ink-900 mb-3 flex items-center gap-2">
-          <span>{isEn ? 'Post your discussion or exercise solution' : 'Gửi thảo luận hoặc bài giải thực hành của bạn'}</span>
+          <span>{tx({ vi: 'Gửi thảo luận hoặc bài giải thực hành của bạn', en: 'Post your discussion or exercise solution', zh: '发布您的讨论或练习解答' })}</span>
           {user && (
             <span className="text-[11px] font-normal text-ink-500">
-              ({isEn ? 'Signed in as:' : 'Đang đăng nhập:'} <strong>{user.displayName || user.email}</strong>)
+              ({tx({ vi: 'Đang đăng nhập:', en: 'Signed in as:', zh: '当前登录：' })} <strong>{user.displayName || user.email}</strong>)
             </span>
           )}
         </h3>
 
         <div className="mb-4">
           <label className="block text-xs font-medium text-ink-700 mb-1.5">
-            {isEn ? 'Rate the usefulness of this resource:' : 'Đánh giá mức độ hữu ích của bài viết:'}
+            {tx({ vi: 'Đánh giá mức độ hữu ích của bài viết:', en: 'Rate the usefulness of this resource:', zh: '评价本篇内容的实用程度：' })}
           </label>
           <div className="flex items-center gap-1.5 flex-wrap">
             {[1, 2, 3, 4, 5].map((star) => (
@@ -245,11 +261,11 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
               rows={3}
               value={commentText}
               onChange={(e) => setCommentText(e.target.value)}
-              placeholder={
-                isEn
-                  ? 'Share your answer to the practical exercise, ask a question, or note key takeaways...'
-                  : 'Chia sẻ câu trả lời cho phần Bài tập thực hành, đặt câu hỏi cho giảng viên hoặc ghi chú bài học tâm đắc...'
-              }
+              placeholder={tx({
+                vi: 'Chia sẻ câu trả lời cho phần Bài tập thực hành, đặt câu hỏi cho giảng viên hoặc ghi chú bài học tâm đắc...',
+                en: 'Share your answer to the practical exercise, ask a question, or note key takeaways...',
+                zh: '分享您的实战练习答案、向讲师提问或记录学习心得...',
+              })}
               className="w-full text-xs sm:text-sm p-3.5 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500/20 focus:border-brand-600 focus:outline-none placeholder:text-ink-400 text-ink-900 transition-all resize-y"
               required
             />
@@ -257,9 +273,11 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="text-[11px] text-ink-500">
-              {isEn
-                ? '* Constructive academic discussion encouraged — cite metrics and real-world cases.'
-                : '* Thảo luận văn minh, khuyến khích trích dẫn số liệu và tình huống thực tế.'}
+              {tx({
+                vi: '* Thảo luận văn minh, khuyến khích trích dẫn số liệu và tình huống thực tế.',
+                en: '* Constructive academic discussion encouraged — cite metrics and real-world cases.',
+                zh: '* 鼓励理性学术讨论，欢迎引用真实数据与营销案例。',
+              })}
             </div>
 
             {user ? (
@@ -269,7 +287,11 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
                 className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
-                <span>{submitting ? (isEn ? 'Posting...' : 'Đang gửi...') : isEn ? 'Post Discussion' : 'Gửi thảo luận'}</span>
+                <span>
+                  {submitting
+                    ? tx({ vi: 'Đang gửi...', en: 'Posting...', zh: '正在发布...' })
+                    : tx({ vi: 'Gửi thảo luận', en: 'Post Discussion', zh: '发布讨论' })}
+                </span>
               </button>
             ) : (
               <button
@@ -278,7 +300,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-ink-900 font-semibold text-xs transition-colors shadow-2xs cursor-pointer"
               >
                 <LogIn className="w-4 h-4 text-brand-600" />
-                <span>{isEn ? 'Sign in with Google to comment' : 'Đăng nhập Google để thảo luận'}</span>
+                <span>{tx({ vi: 'Đăng nhập Google để thảo luận', en: 'Sign in with Google to comment', zh: '使用 Google 登录以参与讨论' })}</span>
               </button>
             )}
           </div>
@@ -304,12 +326,16 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
       {/* Comments List */}
       <div className="space-y-4">
         <h3 className="text-sm font-bold text-ink-800">
-          {isEn ? `All Discussions (${reviews.length})` : `Tất cả thảo luận (${reviews.length})`}
+          {tx({
+            vi: `Tất cả thảo luận (${reviews.length})`,
+            en: `All Discussions (${reviews.length})`,
+            zh: `全部讨论（${reviews.length}）`,
+          })}
         </h3>
 
         {loading ? (
           <div className="py-8 text-center text-xs text-ink-400">
-            {isEn ? 'Loading discussions...' : 'Đang tải thảo luận...'}
+            {tx({ vi: 'Đang tải thảo luận...', en: 'Loading discussions...', zh: '正在加载讨论...' })}
           </div>
         ) : reviews.length > 0 ? (
           <div className="divide-y divide-slate-100">
@@ -332,7 +358,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
                       <div className="flex items-center gap-1.5">
                         <span className="text-xs font-bold text-ink-900">{rev.userName}</span>
                         <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200/80 px-1.5 py-0.2 rounded font-medium">
-                          {isEn ? 'Verified' : 'Đã xác thực'}
+                          {tx({ vi: 'Đã xác thực', en: 'Verified', zh: '已验证' })}
                         </span>
                       </div>
                       <div className="flex items-center gap-2 mt-0.5">
@@ -367,12 +393,14 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
           <div className="py-8 text-center bg-slate-50/50 rounded-xl border border-dashed border-slate-200 p-6">
             <UserIcon className="w-8 h-8 text-slate-300 mx-auto mb-2" />
             <p className="text-xs font-medium text-ink-700">
-              {isEn ? 'No discussions yet for this entry.' : 'Chưa có thảo luận nào cho bài viết này.'}
+              {tx({ vi: 'Chưa có thảo luận nào cho bài viết này.', en: 'No discussions yet for this entry.', zh: '本篇内容暂无讨论。' })}
             </p>
             <p className="text-[11px] text-ink-500 mt-1">
-              {isEn
-                ? 'Be the first to share your practical exercise solution or marketing perspective!'
-                : 'Hãy là người đầu tiên chia sẻ lời giải bài tập thực hành hoặc góc nhìn Marketing của bạn!'}
+              {tx({
+                vi: 'Hãy là người đầu tiên chia sẻ lời giải bài tập thực hành hoặc góc nhìn Marketing của bạn!',
+                en: 'Be the first to share your practical exercise solution or marketing perspective!',
+                zh: '成为第一个分享练习解答或营销观点的人！',
+              })}
             </p>
           </div>
         )}

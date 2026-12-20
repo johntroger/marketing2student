@@ -83,21 +83,22 @@ import { useSEO } from '../utils/useSEO';
 type ShelfFilter = 'all' | BookReadingStatus;
 type WallTab = 'reflections' | 'nfts';
 
-const NOTE_TAG_LABELS: Record<BookNoteTag, string> = {
-  insight: 'Cảm nhận thực chiến',
-  quote: 'Trích dẫn tâm đắc',
-  summary: 'Đúc kết cốt lõi',
-  question: 'Câu hỏi mở cùng bàn luận',
+const NOTE_TAG_LABELS: Record<BookNoteTag, { vi: string; en: string; zh: string }> = {
+  insight: { vi: 'Cảm nhận thực chiến', en: 'Practical Insight', zh: '实战心得' },
+  quote: { vi: 'Trích dẫn tâm đắc', en: 'Favorite Quote', zh: '精选金句' },
+  summary: { vi: 'Đúc kết cốt lõi', en: 'Key Takeaway', zh: '核心总结' },
+  question: { vi: 'Câu hỏi mở cùng bàn luận', en: 'Open Discussion Question', zh: '开放讨论问题' },
 };
 
-const STATUS_LABELS: Record<BookReadingStatus, string> = {
-  want_to_read: 'Muốn đọc',
-  reading: 'Đang đọc',
-  completed: 'Đã đọc xong',
+const STATUS_LABELS: Record<BookReadingStatus, { vi: string; en: string; zh: string }> = {
+  want_to_read: { vi: 'Muốn đọc', en: 'Want to read', zh: '想读' },
+  reading: { vi: 'Đang đọc', en: 'Reading', zh: '在读' },
+  completed: { vi: 'Đã đọc xong', en: 'Completed', zh: '已读完' },
 };
 
 export const MyBookshelfPage: React.FC = () => {
-  const { isEn } = useTranslation();
+  const { tx, lang } = useTranslation();
+  const dateLocale = lang === 'zh' ? 'zh-CN' : lang === 'en' ? 'en-US' : 'vi-VN';
   const { handle: paramHandle } = useParams<{ handle?: string }>();
   const publicHandle = normalizeHandle(paramHandle || '');
   const isPublicRoute = Boolean(publicHandle);
@@ -161,12 +162,16 @@ export const MyBookshelfPage: React.FC = () => {
 
   useSEO({
     title: isPublicRoute
-      ? isEn
-        ? `${ownerDisplay.displayName}'s Marketing Bookshelf | Marketing2Student`
-        : `Tủ Sách Marketing của ${ownerDisplay.displayName} | Marketing2Student`
-      : isEn
-        ? 'Personal Marketing Bookshelf & Reading Journal | Marketing2Student'
-        : 'Tủ Sách Cá Nhân & Nhật Ký Đọc Sách Marketing | Marketing2Student',
+      ? tx({
+          vi: `Tủ Sách Marketing của ${ownerDisplay.displayName} | Marketing2Student`,
+          en: `${ownerDisplay.displayName}'s Marketing Bookshelf | Marketing2Student`,
+          zh: `${ownerDisplay.displayName} 的营销书架 | Marketing2Student`,
+        })
+      : tx({
+          vi: 'Tủ Sách Cá Nhân & Nhật Ký Đọc Sách Marketing | Marketing2Student',
+          en: 'Personal Marketing Bookshelf & Reading Journal | Marketing2Student',
+          zh: '个人营销书架与阅读笔记 | Marketing2Student',
+        }),
     description: ownerDisplay.bio,
     canonicalUrl: isPublicRoute
       ? `https://marketing2student.com/tu-sach-cua-toi/${publicHandle}`
@@ -299,14 +304,35 @@ export const MyBookshelfPage: React.FC = () => {
     if (addMode === 'catalog') {
       const found = catalogBooks.find((c) => c.slug === selectedCatalogSlug);
       if (!found) {
-        setToast({ ok: false, msg: 'Vui lòng chọn một cuốn sách trong danh mục thư viện.' });
+        setToast({
+          ok: false,
+          msg: tx({
+            vi: 'Vui lòng chọn một cuốn sách trong danh mục thư viện.',
+            en: 'Please select a book from the library catalog.',
+            zh: '请从图书库目录中选择一本书。',
+          }),
+        });
         return;
       }
       addCatalogBookToShelf(found, newStatus, newGoal);
-      setToast({ ok: true, msg: `Đã thêm "${found.title}" vào Tủ sách của bạn (+10 EXP)!` });
+      setToast({
+        ok: true,
+        msg: tx({
+          vi: `Đã thêm "${found.title}" vào Tủ sách của bạn (+10 EXP)!`,
+          en: `Added "${found.title}" to your bookshelf (+10 EXP)!`,
+          zh: `已将《${found.title}》加入您的书架（+10 EXP）！`,
+        }),
+      });
     } else {
       if (!customTitle.trim()) {
-        setToast({ ok: false, msg: 'Vui lòng nhập tên cuốn sách bạn đang đọc.' });
+        setToast({
+          ok: false,
+          msg: tx({
+            vi: 'Vui lòng nhập tên cuốn sách bạn đang đọc.',
+            en: 'Please enter the book title.',
+            zh: '请输入您正在阅读的书名。',
+          }),
+        });
         return;
       }
       addCustomBookToShelf({
@@ -315,7 +341,14 @@ export const MyBookshelfPage: React.FC = () => {
         status: newStatus,
         personalGoal: newGoal,
       });
-      setToast({ ok: true, msg: `Đã thêm "${customTitle.trim()}" vào Tủ sách cá nhân!` });
+      setToast({
+        ok: true,
+        msg: tx({
+          vi: `Đã thêm "${customTitle.trim()}" vào Tủ sách cá nhân!`,
+          en: `Added "${customTitle.trim()}" to your personal bookshelf!`,
+          zh: `已将《${customTitle.trim()}》加入个人书架！`,
+        }),
+      });
     }
     setIsAddBookOpen(false);
     setCustomTitle('');
@@ -326,12 +359,21 @@ export const MyBookshelfPage: React.FC = () => {
   const handleAddNoteSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!noteBody.trim()) {
-      setToast({ ok: false, msg: 'Vui lòng nhập nội dung cảm nhận hoặc trích dẫn.' });
+      setToast({
+        ok: false,
+        msg: tx({
+          vi: 'Vui lòng nhập nội dung cảm nhận hoặc trích dẫn.',
+          en: 'Please enter your reflection or quote.',
+          zh: '请输入阅读心得或金句摘录。',
+        }),
+      });
       return;
     }
     const targetBook = activeBooks.find((b) => b.id === noteBookId) || activeBooks[0];
     const bookId = targetBook ? targetBook.id : 'general';
-    const bookTitle = targetBook ? targetBook.title : 'Ghi chú đọc sách Marketing';
+    const bookTitle = targetBook
+      ? targetBook.title
+      : tx({ vi: 'Ghi chú đọc sách Marketing', en: 'Marketing Reading Notes', zh: '营销阅读笔记' });
 
     const res = addBookshelfNote({
       bookId,
@@ -346,7 +388,14 @@ export const MyBookshelfPage: React.FC = () => {
     setNoteBody('');
     setNoteChapter('');
     setIsAddNoteOpen(false);
-    setToast({ ok: true, msg: 'Đã đăng cảm nhận đọc sách lên Tường cá nhân (+20 Reading EXP)!' });
+    setToast({
+      ok: true,
+      msg: tx({
+        vi: 'Đã đăng cảm nhận đọc sách lên Tường cá nhân (+20 Reading EXP)!',
+        en: 'Reflection posted to your bookshelf wall (+20 Reading EXP)!',
+        zh: '已将阅读心得发布至个人动态墙（+20 阅读 EXP）！',
+      }),
+    });
   };
 
   const handleSaveProfile = async (e: React.FormEvent) => {
@@ -359,7 +408,14 @@ export const MyBookshelfPage: React.FC = () => {
     });
     setMyProfile(updated);
     setIsEditProfileOpen(false);
-    setToast({ ok: true, msg: `Đã cập nhật hồ sơ Tủ sách công khai (@${updated.handle})!` });
+    setToast({
+      ok: true,
+      msg: tx({
+        vi: `Đã cập nhật hồ sơ Tủ sách công khai (@${updated.handle})!`,
+        en: `Public bookshelf profile updated (@${updated.handle})!`,
+        zh: `已更新公开书架资料（@${updated.handle}）！`,
+      }),
+    });
   };
 
   const handleToggleLike = async (noteId: string) => {
@@ -371,7 +427,13 @@ export const MyBookshelfPage: React.FC = () => {
       await toggleNoteLike({ ownerHandle: effectiveOwnerHandle, noteId });
       setSocialTick((t) => t + 1);
     } catch (err) {
-      setToast({ ok: false, msg: err instanceof Error ? err.message : 'Không thể thả tim lúc này.' });
+      setToast({
+        ok: false,
+        msg:
+          err instanceof Error
+            ? err.message
+            : tx({ vi: 'Không thể thả tim lúc này.', en: 'Could not like this note right now.', zh: '暂时无法点赞。' }),
+      });
     }
   };
 
@@ -392,7 +454,13 @@ export const MyBookshelfPage: React.FC = () => {
       setCommentDrafts((prev) => ({ ...prev, [noteId]: '' }));
       setSocialTick((t) => t + 1);
     } catch (err) {
-      setToast({ ok: false, msg: err instanceof Error ? err.message : 'Không thể gửi bình luận.' });
+      setToast({
+        ok: false,
+        msg:
+          err instanceof Error
+            ? err.message
+            : tx({ vi: 'Không thể gửi bình luận.', en: 'Could not post reply.', zh: '无法发送评论。' }),
+      });
     } finally {
       setCommentBusyNoteId(null);
     }
@@ -420,7 +488,7 @@ export const MyBookshelfPage: React.FC = () => {
             <div className="space-y-1.5 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="px-2.5 py-0.5 rounded-full bg-amber-400 text-ink-900 text-[10px] font-black uppercase">
-                  Cấp {rank.level} • {rank.title}
+                  {tx({ vi: `Cấp ${rank.level}`, en: `Lv.${rank.level}`, zh: `Lv.${rank.level}` })} • {rank.title}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-semibold text-sky-100">
                   {ownerDisplay.specialtyTag}
@@ -432,7 +500,11 @@ export const MyBookshelfPage: React.FC = () => {
               </div>
               <h1 className="text-xl sm:text-3xl font-extrabold truncate">
                 {isPublicRoute
-                  ? `Tủ Sách của ${ownerDisplay.displayName}`
+                  ? tx({
+                      vi: `Tủ Sách của ${ownerDisplay.displayName}`,
+                      en: `${ownerDisplay.displayName}'s Bookshelf`,
+                      zh: `${ownerDisplay.displayName} 的书架`,
+                    })
                   : ownerDisplay.displayName}
               </h1>
               <p className="text-xs sm:text-sm text-sky-100/90 max-w-2xl leading-relaxed">
@@ -449,7 +521,7 @@ export const MyBookshelfPage: React.FC = () => {
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-ink-900 text-xs font-extrabold cursor-pointer"
               >
                 <LogIn className="w-4 h-4" />
-                <span>Đăng nhập đồng bộ Tủ sách Công khai</span>
+                <span>{tx({ vi: 'Đăng nhập đồng bộ Tủ sách Công khai', en: 'Sign in to sync Public Bookshelf', zh: '登录以同步公开书架' })}</span>
               </button>
             )}
 
@@ -466,7 +538,7 @@ export const MyBookshelfPage: React.FC = () => {
                 className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold cursor-pointer"
               >
                 <Edit3 className="w-3.5 h-3.5" />
-                <span>Tùy chỉnh Hồ sơ & @Handle</span>
+                <span>{tx({ vi: 'Tùy chỉnh Hồ sơ & @Handle', en: 'Edit Profile & @Handle', zh: '编辑资料与 @Handle' })}</span>
               </button>
             )}
 
@@ -479,12 +551,12 @@ export const MyBookshelfPage: React.FC = () => {
                 {copiedShareUrl ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Đã chép Link Tủ sách!</span>
+                    <span>{tx({ vi: 'Đã chép Link Tủ sách!', en: 'Bookshelf Link Copied!', zh: '书架链接已复制！' })}</span>
                   </>
                 ) : (
                   <>
                     <Share2 className="w-3.5 h-3.5" />
-                    <span>Chia sẻ Tủ sách</span>
+                    <span>{tx({ vi: 'Chia sẻ Tủ sách', en: 'Share Bookshelf', zh: '分享书架' })}</span>
                   </>
                 )}
               </button>
@@ -495,7 +567,7 @@ export const MyBookshelfPage: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold"
             >
               <BookOpen className="w-3.5 h-3.5" />
-              <span>{isEn ? 'Book Library →' : 'Thư viện Sách →'}</span>
+              <span>{tx({ vi: 'Thư viện Sách →', en: 'Book Library →', zh: '图书库 →' })}</span>
             </Link>
           </div>
         </div>
@@ -503,23 +575,23 @@ export const MyBookshelfPage: React.FC = () => {
         {/* Metrics Row */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-1">
           <div className="p-3 rounded-2xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">{isEn ? 'Books on Shelf' : 'Sách trong Tủ'}</div>
+            <div className="text-[11px] text-sky-100/80">{tx({ vi: 'Sách trong Tủ', en: 'Books on Shelf', zh: '书架藏书' })}</div>
             <div className="text-xl font-black tabular-nums">{activeBooks.length}</div>
           </div>
           <div className="p-3 rounded-2xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">{isEn ? 'Completed' : 'Đã đọc xong'}</div>
+            <div className="text-[11px] text-sky-100/80">{tx({ vi: 'Đã đọc xong', en: 'Completed', zh: '已读完' })}</div>
             <div className="text-xl font-black tabular-nums text-emerald-300">{completedCount}</div>
           </div>
           <div className="p-3 rounded-2xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">{isEn ? 'Reading Notes' : 'Ghi chú Cảm nhận'}</div>
+            <div className="text-[11px] text-sky-100/80">{tx({ vi: 'Ghi chú Cảm nhận', en: 'Reading Notes', zh: '阅读笔记' })}</div>
             <div className="text-xl font-black tabular-nums text-sky-200">{activeNotes.length}</div>
           </div>
           <div className="p-3 rounded-2xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">{isEn ? '1/1 Book NFTs' : 'Sách NFT Độc bản 1/1'}</div>
+            <div className="text-[11px] text-sky-100/80">{tx({ vi: 'Sách NFT Độc bản 1/1', en: '1/1 Book NFTs', zh: '1/1 限量图书 NFT' })}</div>
             <div className="text-xl font-black tabular-nums text-amber-300">{ownerMintedNfts.length}</div>
           </div>
           <div className="p-3 rounded-2xl bg-white/10 border border-white/15 col-span-2 sm:col-span-1">
-            <div className="text-[11px] text-sky-100/80">{isEn ? 'Reading EXP' : 'Kinh nghiệm Đọc'}</div>
+            <div className="text-[11px] text-sky-100/80">{tx({ vi: 'Kinh nghiệm Đọc', en: 'Reading EXP', zh: '阅读经验值' })}</div>
             <div className="text-xl font-black tabular-nums">
               {totalReadingExp} <span className="text-xs font-semibold opacity-75">/ {rank.nextThreshold} EXP</span>
             </div>
@@ -549,7 +621,14 @@ export const MyBookshelfPage: React.FC = () => {
           onCheckin={() => {
             const next = claimDailyReadingCheckin();
             setQuests(next);
-            setToast({ ok: true, msg: 'Đã điểm danh đọc sách hôm nay! Hãy đọc tiếp +15% và viết 1 ghi chú.' });
+            setToast({
+              ok: true,
+              msg: tx({
+                vi: 'Đã điểm danh đọc sách hôm nay! Hãy đọc tiếp +15% và viết 1 ghi chú.',
+                en: 'Checked in for reading today! Log +15% progress and write 1 note.',
+                zh: '今日阅读签到成功！继续记录 +15% 进度并写下 1 条心得吧。',
+              }),
+            });
           }}
           onOpenNoteModal={() => {
             if (activeBooks[0]) setNoteBookId(activeBooks[0].id);
@@ -575,7 +654,13 @@ export const MyBookshelfPage: React.FC = () => {
             }`}
           >
             <BookMarked className="w-4 h-4" />
-            <span>Kệ Sách & Tường Cảm Nhận ({activeNotes.length})</span>
+            <span>
+              {tx({
+                vi: `Kệ Sách & Tường Cảm Nhận (${activeNotes.length})`,
+                en: `Shelf & Reflections (${activeNotes.length})`,
+                zh: `书架与心得墙（${activeNotes.length}）`,
+              })}
+            </span>
           </button>
           <button
             type="button"
@@ -585,7 +670,13 @@ export const MyBookshelfPage: React.FC = () => {
             }`}
           >
             <Award className="w-4 h-4 text-amber-500" />
-            <span>Bộ Sưu Tập NFT Sách 1/1 ({ownerMintedNfts.length})</span>
+            <span>
+              {tx({
+                vi: `Bộ Sưu Tập NFT Sách 1/1 (${ownerMintedNfts.length})`,
+                en: `1/1 Book NFT Collection (${ownerMintedNfts.length})`,
+                zh: `1/1 图书 NFT 收藏（${ownerMintedNfts.length}）`,
+              })}
+            </span>
           </button>
         </div>
 
@@ -606,7 +697,7 @@ export const MyBookshelfPage: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:border-brand-600 text-xs font-bold text-ink-900 cursor-pointer"
             >
               <Plus className="w-4 h-4 text-brand-600" />
-              <span>Thêm sách vào Tủ</span>
+              <span>{tx({ vi: 'Thêm sách vào Tủ', en: 'Add Book', zh: '添加图书' })}</span>
             </button>
             <button
               type="button"
@@ -617,7 +708,7 @@ export const MyBookshelfPage: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-xs cursor-pointer"
             >
               <NotebookPen className="w-4 h-4" />
-              <span>Viết Cảm nhận (+20 EXP)</span>
+              <span>{tx({ vi: 'Viết Cảm nhận (+20 EXP)', en: 'Write Reflection (+20 EXP)', zh: '写阅读心得（+20 EXP）' })}</span>
             </button>
           </div>
         )}
@@ -625,22 +716,30 @@ export const MyBookshelfPage: React.FC = () => {
 
       {publicLoading ? (
         <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center text-xs text-ink-500">
-          Đang tải Tủ sách công khai...
+          {tx({ vi: 'Đang tải Tủ sách công khai...', en: 'Loading public bookshelf...', zh: '正在加载公开书架...' })}
         </div>
       ) : isPublicRoute && publicPayload && !publicPayload.found ? (
         <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-3">
           <BookMarked className="w-10 h-10 text-slate-300 mx-auto" />
           <h2 className="text-lg font-extrabold text-ink-900">
-            Chưa tìm thấy Tủ sách công khai "@{publicHandle}"
+            {tx({
+              vi: `Chưa tìm thấy Tủ sách công khai "@${publicHandle}"`,
+              en: `Public bookshelf "@${publicHandle}" not found`,
+              zh: `未找到公开书架 “@${publicHandle}”`,
+            })}
           </h2>
           <p className="text-xs text-ink-500">
-            Độc giả này chưa đồng bộ tủ sách lên Cloud hoặc đường dẫn handle đã thay đổi.
+            {tx({
+              vi: 'Độc giả này chưa đồng bộ tủ sách lên Cloud hoặc đường dẫn handle đã thay đổi.',
+              en: 'This reader has not synced their bookshelf to the cloud yet, or their handle changed.',
+              zh: '该读者尚未将书架同步至云端，或 handle 链接已变更。',
+            })}
           </p>
           <Link
             to="/tu-sach-cua-toi"
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold"
           >
-            Về Tủ sách Cá nhân của tôi
+            {tx({ vi: 'Về Tủ sách Cá nhân của tôi', en: 'Back to My Bookshelf', zh: '返回我的个人书架' })}
           </Link>
         </div>
       ) : wallTab === 'nfts' ? (
@@ -648,25 +747,39 @@ export const MyBookshelfPage: React.FC = () => {
         <section className="bg-white rounded-3xl border border-slate-200 p-6 shadow-soft space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base sm:text-lg font-extrabold text-ink-900">
-              Bộ Sưu Tập Chứng Nhận Sách NFT Độc Bản 1/1 ({ownerMintedNfts.length})
+              {tx({
+                vi: `Bộ Sưu Tập Chứng Nhận Sách NFT Độc Bản 1/1 (${ownerMintedNfts.length})`,
+                en: `1-of-1 Book NFT Certificates (${ownerMintedNfts.length})`,
+                zh: `1/1 限量图书 NFT 证书收藏（${ownerMintedNfts.length}）`,
+              })}
             </h2>
             <Link to="/tu-sach-cong-cong" className="text-xs font-bold text-brand-600 hover:underline">
-              Xem Tủ sách Công cộng →
+              {tx({ vi: 'Xem Tủ sách Công cộng →', en: 'View Public Ledger →', zh: '查看公共书架 →' })}
             </Link>
           </div>
 
           {ownerMintedNfts.length === 0 ? (
             <div className="py-12 text-center space-y-3 bg-slate-50 rounded-2xl border border-dashed border-slate-200 p-6">
               <Award className="w-10 h-10 text-amber-400 mx-auto" />
-              <p className="text-sm font-bold text-ink-900">Chưa có Sách NFT Độc bản 1/1 nào trong bộ sưu tập</p>
+              <p className="text-sm font-bold text-ink-900">
+                {tx({
+                  vi: 'Chưa có Sách NFT Độc bản 1/1 nào trong bộ sưu tập',
+                  en: 'No 1-of-1 Book NFTs in this collection yet',
+                  zh: '该收藏中暂无 1/1 限量图书 NFT',
+                })}
+              </p>
               <p className="text-xs text-ink-500 max-w-md mx-auto">
-                Hãy mở Thư viện Sách Marketing và đúc NFT 1/1 miễn phí trên ví Testnet cho cuốn sách yêu thích của bạn!
+                {tx({
+                  vi: 'Hãy mở Thư viện Sách Marketing và đúc NFT 1/1 miễn phí trên ví Testnet cho cuốn sách yêu thích của bạn!',
+                  en: 'Open the Book Library and mint a free 1-of-1 Testnet NFT for your favorite Marketing book!',
+                  zh: '前往营销图书库，为您喜爱的图书在测试网上免费铸造 1/1 NFT！',
+                })}
               </p>
               <Link
                 to="/thu-vien-sach"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold"
               >
-                Khám phá Thư viện Sách →
+                {tx({ vi: 'Khám phá Thư viện Sách →', en: 'Explore Book Library →', zh: '浏览图书库 →' })}
               </Link>
             </div>
           ) : (
@@ -699,7 +812,7 @@ export const MyBookshelfPage: React.FC = () => {
                         to={`/verify/${nft.verify_code}`}
                         className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-600 hover:underline"
                       >
-                        <span>Chứng nhận {nft.verify_code}</span>
+                        <span>{tx({ vi: 'Chứng nhận', en: 'Certificate', zh: '证书' })} {nft.verify_code}</span>
                         <ExternalLink className="w-3 h-3" />
                       </Link>
                     </div>
@@ -716,7 +829,11 @@ export const MyBookshelfPage: React.FC = () => {
           <div className="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-5 shadow-soft space-y-4">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-base font-extrabold text-ink-900">
-                Kệ Sách Đang Theo Dõi ({filteredBooks.length})
+                {tx({
+                  vi: `Kệ Sách Đang Theo Dõi (${filteredBooks.length})`,
+                  en: `Tracked Books (${filteredBooks.length})`,
+                  zh: `跟踪书架（${filteredBooks.length}）`,
+                })}
               </h2>
               {selectedBookFilterId && (
                 <button
@@ -724,7 +841,7 @@ export const MyBookshelfPage: React.FC = () => {
                   onClick={() => setSelectedBookFilterId(null)}
                   className="text-[11px] font-bold text-brand-600 hover:underline cursor-pointer"
                 >
-                  Hiện tất cả ghi chú
+                  {tx({ vi: 'Hiện tất cả ghi chú', en: 'Show all notes', zh: '显示全部笔记' })}
                 </button>
               )}
             </div>
@@ -735,7 +852,7 @@ export const MyBookshelfPage: React.FC = () => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Tìm sách trong tủ..."
+                placeholder={tx({ vi: 'Tìm sách trong tủ...', en: 'Search your shelf...', zh: '搜索书架中的图书...' })}
                 className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-ink-900 focus:outline-none focus:border-brand-600"
               />
             </div>
@@ -743,10 +860,10 @@ export const MyBookshelfPage: React.FC = () => {
             <div className="flex flex-wrap gap-1.5">
               {(
                 [
-                  ['all', 'Tất cả'],
-                  ['reading', 'Đang đọc'],
-                  ['want_to_read', 'Muốn đọc'],
-                  ['completed', 'Đã xong'],
+                  ['all', tx({ vi: 'Tất cả', en: 'All', zh: '全部' })],
+                  ['reading', tx({ vi: 'Đang đọc', en: 'Reading', zh: '在读' })],
+                  ['want_to_read', tx({ vi: 'Muốn đọc', en: 'Want to read', zh: '想读' })],
+                  ['completed', tx({ vi: 'Đã xong', en: 'Completed', zh: '已读完' })],
                 ] as Array<[ShelfFilter, string]>
               ).map(([st, label]) => (
                 <button
@@ -767,9 +884,15 @@ export const MyBookshelfPage: React.FC = () => {
             {filteredBooks.length === 0 ? (
               <div className="py-10 text-center space-y-2.5 bg-slate-50 rounded-2xl border border-dashed border-slate-200 p-5">
                 <BookOpen className="w-8 h-8 text-slate-300 mx-auto" />
-                <p className="text-xs font-bold text-ink-800">Chưa có cuốn sách nào trong kệ này</p>
+                <p className="text-xs font-bold text-ink-800">
+                  {tx({ vi: 'Chưa có cuốn sách nào trong kệ này', en: 'No books on this shelf yet', zh: '此书架暂无图书' })}
+                </p>
                 <p className="text-[11px] text-ink-500">
-                  Mở khóa sách từ Thư viện hoặc bấm "Thêm sách vào Tủ" để bắt đầu hành trình đọc sâu.
+                  {tx({
+                    vi: 'Mở khóa sách từ Thư viện hoặc bấm "Thêm sách vào Tủ" để bắt đầu hành trình đọc sâu.',
+                    en: 'Unlock books from the Library or click "Add Book" to start your reading journey.',
+                    zh: '从图书库解锁图书，或点击“添加图书”开启您的深度阅读之旅。',
+                  })}
                 </p>
               </div>
             ) : (
@@ -800,14 +923,14 @@ export const MyBookshelfPage: React.FC = () => {
                         <div className="min-w-0 flex-1 space-y-1">
                           <div className="flex items-center justify-between gap-1">
                             <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-brand-100 text-brand-700">
-                              {STATUS_LABELS[item.status]} • {item.progressPct}%
+                              {tx(STATUS_LABELS[item.status])} • {item.progressPct}%
                             </span>
                             {canManageShelf && (
                               <button
                                 type="button"
                                 onClick={() => setBooks(removeBookFromShelf(item.id))}
                                 className="text-slate-400 hover:text-rose-600 p-0.5 cursor-pointer"
-                                title="Xóa khỏi tủ"
+                                title={tx({ vi: 'Xóa khỏi tủ', en: 'Remove from shelf', zh: '移出书架' })}
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -841,7 +964,7 @@ export const MyBookshelfPage: React.FC = () => {
 
                       {item.personalGoal && (
                         <div className="text-[11px] text-ink-600 italic bg-white px-2.5 py-1.5 rounded-lg border border-slate-200/70">
-                          Mục tiêu đọc: "{item.personalGoal}"
+                          {tx({ vi: 'Mục tiêu đọc:', en: 'Reading goal:', zh: '阅读目标：' })} "{item.personalGoal}"
                         </div>
                       )}
 
@@ -855,9 +978,9 @@ export const MyBookshelfPage: React.FC = () => {
                               }
                               className="px-2 py-1 rounded-lg border border-slate-200 bg-white text-[11px] font-semibold text-ink-700"
                             >
-                              <option value="want_to_read">Muốn đọc</option>
-                              <option value="reading">Đang đọc</option>
-                              <option value="completed">Đã xong</option>
+                              <option value="want_to_read">{tx(STATUS_LABELS.want_to_read)}</option>
+                              <option value="reading">{tx(STATUS_LABELS.reading)}</option>
+                              <option value="completed">{tx(STATUS_LABELS.completed)}</option>
                             </select>
 
                             {item.progressPct < 100 && (
@@ -869,12 +992,16 @@ export const MyBookshelfPage: React.FC = () => {
                                   setQuests(res.quests);
                                   setToast({
                                     ok: true,
-                                    msg: `Đã ghi nhận tiến độ đọc +15% (+${res.gainedExp} Reading EXP)!`,
+                                    msg: tx({
+                                      vi: `Đã ghi nhận tiến độ đọc +15% (+${res.gainedExp} Reading EXP)!`,
+                                      en: `Logged +15% reading progress (+${res.gainedExp} Reading EXP)!`,
+                                      zh: `已记录 +15% 阅读进度（+${res.gainedExp} 阅读 EXP）！`,
+                                    }),
                                   });
                                 }}
                                 className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold cursor-pointer"
                               >
-                                +15% Đọc tiếp
+                                {tx({ vi: '+15% Đọc tiếp', en: '+15% Progress', zh: '+15% 阅读进度' })}
                               </button>
                             )}
                           </div>
@@ -888,7 +1015,7 @@ export const MyBookshelfPage: React.FC = () => {
                               }}
                               className="px-2.5 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 text-[11px] font-bold cursor-pointer"
                             >
-                              + Ghi chú
+                              {tx({ vi: '+ Ghi chú', en: '+ Note', zh: '+ 笔记' })}
                             </button>
                             {catalogMatch && !nftOwner && (
                               <button
@@ -915,10 +1042,18 @@ export const MyBookshelfPage: React.FC = () => {
             <div className="bg-white rounded-3xl border border-slate-200 p-5 shadow-soft flex items-center justify-between gap-3">
               <div>
                 <h2 className="text-base sm:text-lg font-extrabold text-ink-900">
-                  Tường Cảm Nhận Đọc Sách & Thảo Luận Cộng Đồng ({filteredNotes.length})
+                  {tx({
+                    vi: `Tường Cảm Nhận Đọc Sách & Thảo Luận Cộng Đồng (${filteredNotes.length})`,
+                    en: `Reading Reflections & Community Discussions (${filteredNotes.length})`,
+                    zh: `阅读心得与社区讨论（${filteredNotes.length}）`,
+                  })}
                 </h2>
                 <p className="text-xs text-ink-500 mt-0.5">
-                  Lưu giữ những đúc kết giá trị sau từng cuốn sách Marketing và trao đổi góc nhìn cùng bạn đọc khác.
+                  {tx({
+                    vi: 'Lưu giữ những đúc kết giá trị sau từng cuốn sách Marketing và trao đổi góc nhìn cùng bạn đọc khác.',
+                    en: 'Capture key takeaways from every Marketing book and exchange perspectives with fellow readers.',
+                    zh: '记录每本营销图书的核心收获，与其他读者交流观点。',
+                  })}
                 </p>
               </div>
               {canManageShelf && (
@@ -930,7 +1065,7 @@ export const MyBookshelfPage: React.FC = () => {
                   }}
                   className="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shrink-0 cursor-pointer"
                 >
-                  + Viết mới
+                  {tx({ vi: '+ Viết mới', en: '+ New Note', zh: '+ 写心得' })}
                 </button>
               )}
             </div>
@@ -939,10 +1074,18 @@ export const MyBookshelfPage: React.FC = () => {
               <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-3 shadow-soft">
                 <NotebookPen className="w-10 h-10 text-slate-300 mx-auto" />
                 <h3 className="text-base font-extrabold text-ink-900">
-                  Chưa có ghi chú cảm nhận nào trên tường này
+                  {tx({
+                    vi: 'Chưa có ghi chú cảm nhận nào trên tường này',
+                    en: 'No reflections posted on this wall yet',
+                    zh: '此动态墙暂无阅读心得',
+                  })}
                 </h3>
                 <p className="text-xs text-ink-500 max-w-md mx-auto">
-                  Viết lại một trích dẫn tâm đắc, câu hỏi mở hoặc bài học áp dụng thực tế sau khi đọc sách để nhận +20 Reading EXP!
+                  {tx({
+                    vi: 'Viết lại một trích dẫn tâm đắc, câu hỏi mở hoặc bài học áp dụng thực tế sau khi đọc sách để nhận +20 Reading EXP!',
+                    en: 'Share a favorite quote, open question, or real-world takeaway to earn +20 Reading EXP!',
+                    zh: '写下一句金句摘录、开放式问题或实战收获即可获得 +20 阅读 EXP！',
+                  })}
                 </p>
               </div>
             ) : (
@@ -959,7 +1102,7 @@ export const MyBookshelfPage: React.FC = () => {
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="px-2.5 py-0.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-[11px] font-bold">
-                            {NOTE_TAG_LABELS[note.tag]}
+                            {tx(NOTE_TAG_LABELS[note.tag])}
                           </span>
                           {note.rating && (
                             <span className="inline-flex items-center gap-0.5 text-amber-500 text-xs font-bold">
@@ -976,8 +1119,11 @@ export const MyBookshelfPage: React.FC = () => {
                         </div>
                         <h3 className="text-sm font-extrabold text-ink-900">{note.bookTitle}</h3>
                         <div className="text-[11px] text-ink-400">
-                          Đăng ngày {new Date(note.createdAt).toLocaleDateString('vi-VN')} bởi{' '}
-                          <strong className="text-ink-600">{ownerDisplay.displayName}</strong>
+                          {tx({
+                            vi: <>Đăng ngày {new Date(note.createdAt).toLocaleDateString(dateLocale)} bởi <strong className="text-ink-600">{ownerDisplay.displayName}</strong></>,
+                            en: <>Posted on {new Date(note.createdAt).toLocaleDateString(dateLocale)} by <strong className="text-ink-600">{ownerDisplay.displayName}</strong></>,
+                            zh: <>{new Date(note.createdAt).toLocaleDateString(dateLocale)} 由 <strong className="text-ink-600">{ownerDisplay.displayName}</strong> 发布</>,
+                          })}
                         </div>
                       </div>
 
@@ -986,7 +1132,7 @@ export const MyBookshelfPage: React.FC = () => {
                           type="button"
                           onClick={() => setNotes(deleteBookshelfNote(note.id))}
                           className="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer"
-                          title="Xóa ghi chú"
+                          title={tx({ vi: 'Xóa ghi chú', en: 'Delete note', zh: '删除笔记' })}
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -1009,12 +1155,12 @@ export const MyBookshelfPage: React.FC = () => {
                         }`}
                       >
                         <Heart className={`w-3.5 h-3.5 ${social.likedByMe ? 'fill-rose-500 text-rose-500' : ''}`} />
-                        <span>Hữu ích ({social.likesCount})</span>
+                        <span>{tx({ vi: `Hữu ích (${social.likesCount})`, en: `Helpful (${social.likesCount})`, zh: `有用（${social.likesCount}）` })}</span>
                       </button>
 
                       <span className="inline-flex items-center gap-1.5 text-ink-500 font-semibold">
                         <MessageSquare className="w-3.5 h-3.5 text-brand-600" />
-                        <span>{social.discussions.length} trao đổi</span>
+                        <span>{tx({ vi: `${social.discussions.length} trao đổi`, en: `${social.discussions.length} replies`, zh: `${social.discussions.length} 条评论` })}</span>
                       </span>
                     </div>
 
@@ -1034,7 +1180,7 @@ export const MyBookshelfPage: React.FC = () => {
                             </Link>
                             <div className="flex items-center gap-2">
                               <span className="text-[10px] text-ink-400">
-                                {new Date(disc.createdAt).toLocaleDateString('vi-VN')}
+                                {new Date(disc.createdAt).toLocaleDateString(dateLocale)}
                               </span>
                               {(myHandle === disc.authorHandle || canManageShelf) && (
                                 <button
@@ -1071,7 +1217,11 @@ export const MyBookshelfPage: React.FC = () => {
                               void handlePostDiscussion(note.id);
                             }
                           }}
-                          placeholder="Viết phản hồi, góc nhìn bổ sung về ghi chú này..."
+                          placeholder={tx({
+                            vi: 'Viết phản hồi, góc nhìn bổ sung về ghi chú này...',
+                            en: 'Write a reply or add your perspective...',
+                            zh: '写下您的回复或补充观点...',
+                          })}
                           className="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-ink-900 focus:outline-none focus:border-brand-600"
                         />
                         <button
@@ -1081,7 +1231,7 @@ export const MyBookshelfPage: React.FC = () => {
                           className="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer disabled:opacity-50"
                         >
                           <Send className="w-3.5 h-3.5" />
-                          <span>Gửi</span>
+                          <span>{tx({ vi: 'Gửi', en: 'Send', zh: '发送' })}</span>
                         </button>
                       </div>
                     </div>
@@ -1099,7 +1249,11 @@ export const MyBookshelfPage: React.FC = () => {
           <div className="flex items-center gap-2">
             <Users className="w-5 h-5 text-brand-600" />
             <h2 className="text-base font-extrabold text-ink-900">
-              Ghé Thăm Tủ Sách Cá Nhân Của Cộng Đồng Độc Giả Marketing
+              {tx({
+                vi: 'Ghé Thăm Tủ Sách Cá Nhân Của Cộng Đồng Độc Giả Marketing',
+                en: 'Explore Community Readers’ Personal Bookshelves',
+                zh: '浏览社区营销读者的个人书架',
+              })}
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -1132,7 +1286,9 @@ export const MyBookshelfPage: React.FC = () => {
         <div className="fixed inset-0 z-50 bg-ink-900/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-extrabold text-ink-900">Thêm Sách Marketing vào Tủ</h3>
+              <h3 className="text-base font-extrabold text-ink-900">
+                {tx({ vi: 'Thêm Sách Marketing vào Tủ', en: 'Add Book to Shelf', zh: '添加图书至书架' })}
+              </h3>
               <button type="button" onClick={() => setIsAddBookOpen(false)} className="text-ink-400 hover:text-ink-700">
                 <X className="w-5 h-5" />
               </button>
@@ -1146,7 +1302,7 @@ export const MyBookshelfPage: React.FC = () => {
                   addMode === 'catalog' ? 'bg-white text-brand-700 shadow-2xs' : 'text-ink-600'
                 }`}
               >
-                Chọn từ Thư viện ({catalogBooks.length})
+                {tx({ vi: `Chọn từ Thư viện (${catalogBooks.length})`, en: `From Library (${catalogBooks.length})`, zh: `从图书库选择（${catalogBooks.length}）` })}
               </button>
               <button
                 type="button"
@@ -1155,14 +1311,16 @@ export const MyBookshelfPage: React.FC = () => {
                   addMode === 'custom' ? 'bg-white text-brand-700 shadow-2xs' : 'text-ink-600'
                 }`}
               >
-                Sách ngoài tự nhập
+                {tx({ vi: 'Sách ngoài tự nhập', en: 'Add Custom Book', zh: '手动添加图书' })}
               </button>
             </div>
 
             <form onSubmit={handleAddBookSubmit} className="space-y-3.5 text-xs">
               {addMode === 'catalog' ? (
                 <div>
-                  <label className="block font-bold text-ink-700 mb-1">Chọn đầu sách trong Thư viện</label>
+                  <label className="block font-bold text-ink-700 mb-1">
+                    {tx({ vi: 'Chọn đầu sách trong Thư viện', en: 'Select a book from the Library', zh: '选择图书库中的书籍' })}
+                  </label>
                   <select
                     value={selectedCatalogSlug}
                     onChange={(e) => setSelectedCatalogSlug(e.target.value)}
@@ -1178,23 +1336,27 @@ export const MyBookshelfPage: React.FC = () => {
               ) : (
                 <>
                   <div>
-                    <label className="block font-bold text-ink-700 mb-1">Tên sách Marketing *</label>
+                    <label className="block font-bold text-ink-700 mb-1">
+                      {tx({ vi: 'Tên sách Marketing *', en: 'Book Title *', zh: '书名 *' })}
+                    </label>
                     <input
                       type="text"
                       required
                       value={customTitle}
                       onChange={(e) => setCustomTitle(e.target.value)}
-                      placeholder="VD: Contagious — Hiệu ứng Lan truyền"
+                      placeholder={tx({ vi: 'VD: Contagious — Hiệu ứng Lan truyền', en: 'e.g., Contagious: Why Things Catch On', zh: '例如：《疯传》Contagious' })}
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-ink-700 mb-1">Tác giả / Chuyên đề</label>
+                    <label className="block font-bold text-ink-700 mb-1">
+                      {tx({ vi: 'Tác giả / Chuyên đề', en: 'Author / Topic', zh: '作者 / 专题' })}
+                    </label>
                     <input
                       type="text"
                       value={customAuthor}
                       onChange={(e) => setCustomAuthor(e.target.value)}
-                      placeholder="VD: Jonah Berger • Viral Marketing"
+                      placeholder={tx({ vi: 'VD: Jonah Berger • Viral Marketing', en: 'e.g., Jonah Berger • Viral Marketing', zh: '例如：Jonah Berger • 病毒营销' })}
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50"
                     />
                   </div>
@@ -1202,25 +1364,33 @@ export const MyBookshelfPage: React.FC = () => {
               )}
 
               <div>
-                <label className="block font-bold text-ink-700 mb-1">Trạng thái đọc</label>
+                <label className="block font-bold text-ink-700 mb-1">
+                  {tx({ vi: 'Trạng thái đọc', en: 'Reading Status', zh: '阅读状态' })}
+                </label>
                 <select
                   value={newStatus}
                   onChange={(e) => setNewStatus(e.target.value as BookReadingStatus)}
                   className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50"
                 >
-                  <option value="reading">Đang đọc</option>
-                  <option value="want_to_read">Muốn đọc</option>
-                  <option value="completed">Đã đọc xong</option>
+                  <option value="reading">{tx(STATUS_LABELS.reading)}</option>
+                  <option value="want_to_read">{tx(STATUS_LABELS.want_to_read)}</option>
+                  <option value="completed">{tx(STATUS_LABELS.completed)}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block font-bold text-ink-700 mb-1">Mục tiêu áp dụng (tùy chọn)</label>
+                <label className="block font-bold text-ink-700 mb-1">
+                  {tx({ vi: 'Mục tiêu áp dụng (tùy chọn)', en: 'Application Goal (optional)', zh: '应用目标（选填）' })}
+                </label>
                 <input
                   type="text"
                   value={newGoal}
                   onChange={(e) => setNewGoal(e.target.value)}
-                  placeholder="VD: Đọc xong chương 4 để làm đồ án IMC cuối kỳ"
+                  placeholder={tx({
+                    vi: 'VD: Đọc xong chương 4 để làm đồ án IMC cuối kỳ',
+                    en: 'e.g., Finish Ch.4 for my final IMC plan',
+                    zh: '例如：读完第 4 章以完成期末 IMC 方案',
+                  })}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50"
                 />
               </div>
@@ -1231,13 +1401,13 @@ export const MyBookshelfPage: React.FC = () => {
                   onClick={() => setIsAddBookOpen(false)}
                   className="px-4 py-2 rounded-xl border border-slate-300 font-semibold"
                 >
-                  Hủy
+                  {tx({ vi: 'Hủy', en: 'Cancel', zh: '取消' })}
                 </button>
                 <button
                   type="submit"
                   className="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold cursor-pointer"
                 >
-                  Lưu vào Tủ sách
+                  {tx({ vi: 'Lưu vào Tủ sách', en: 'Save to Shelf', zh: '保存至书架' })}
                 </button>
               </div>
             </form>
@@ -1251,7 +1421,11 @@ export const MyBookshelfPage: React.FC = () => {
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-extrabold text-ink-900">
-                Viết Cảm nhận / Trích dẫn Đọc sách (+20 EXP)
+                {tx({
+                  vi: 'Viết Cảm nhận / Trích dẫn Đọc sách (+20 EXP)',
+                  en: 'Write Reading Reflection / Quote (+20 EXP)',
+                  zh: '写阅读心得 / 金句摘录（+20 EXP）',
+                })}
               </h3>
               <button type="button" onClick={() => setIsAddNoteOpen(false)} className="text-ink-400 hover:text-ink-700">
                 <X className="w-5 h-5" />
@@ -1261,7 +1435,9 @@ export const MyBookshelfPage: React.FC = () => {
             <form onSubmit={handleAddNoteSubmit} className="space-y-3.5 text-xs">
               {activeBooks.length > 0 && (
                 <div>
-                  <label className="block font-bold text-ink-700 mb-1">Cuốn sách liên quan</label>
+                  <label className="block font-bold text-ink-700 mb-1">
+                    {tx({ vi: 'Cuốn sách liên quan', en: 'Related Book', zh: '关联图书' })}
+                  </label>
                   <select
                     value={noteBookId}
                     onChange={(e) => setNoteBookId(e.target.value)}
@@ -1278,32 +1454,38 @@ export const MyBookshelfPage: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold text-ink-700 mb-1">Phân loại ghi chú</label>
+                  <label className="block font-bold text-ink-700 mb-1">
+                    {tx({ vi: 'Phân loại ghi chú', en: 'Note Type', zh: '笔记类型' })}
+                  </label>
                   <select
                     value={noteTag}
                     onChange={(e) => setNoteTag(e.target.value as BookNoteTag)}
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50"
                   >
-                    <option value="insight">Cảm nhận thực chiến</option>
-                    <option value="quote">Trích dẫn tâm đắc</option>
-                    <option value="summary">Đúc kết cốt lõi</option>
-                    <option value="question">Câu hỏi mở thảo luận</option>
+                    <option value="insight">{tx(NOTE_TAG_LABELS.insight)}</option>
+                    <option value="quote">{tx(NOTE_TAG_LABELS.quote)}</option>
+                    <option value="summary">{tx(NOTE_TAG_LABELS.summary)}</option>
+                    <option value="question">{tx(NOTE_TAG_LABELS.question)}</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block font-bold text-ink-700 mb-1">Chương / Trang</label>
+                  <label className="block font-bold text-ink-700 mb-1">
+                    {tx({ vi: 'Chương / Trang', en: 'Chapter / Page', zh: '章节 / 页码' })}
+                  </label>
                   <input
                     type="text"
                     value={noteChapter}
                     onChange={(e) => setNoteChapter(e.target.value)}
-                    placeholder="VD: Chương 3, tr. 82"
+                    placeholder={tx({ vi: 'VD: Chương 3, tr. 82', en: 'e.g., Ch.3, p.82', zh: '例如：第 3 章，第 82 页' })}
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-bold text-ink-700 mb-1">Đánh giá cuốn sách</label>
+                <label className="block font-bold text-ink-700 mb-1">
+                  {tx({ vi: 'Đánh giá cuốn sách', en: 'Book Rating', zh: '图书评分' })}
+                </label>
                 <div className="flex items-center gap-1">
                   {[1, 2, 3, 4, 5].map((st) => (
                     <button
@@ -1323,13 +1505,19 @@ export const MyBookshelfPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block font-bold text-ink-700 mb-1">Nội dung ghi chú / đúc kết *</label>
+                <label className="block font-bold text-ink-700 mb-1">
+                  {tx({ vi: 'Nội dung ghi chú / đúc kết *', en: 'Reflection / Takeaway *', zh: '心得 / 总结内容 *' })}
+                </label>
                 <textarea
                   rows={4}
                   required
                   value={noteBody}
                   onChange={(e) => setNoteBody(e.target.value)}
-                  placeholder="Chia sẻ điều bạn tâm đắc nhất, tình huống áp dụng vào thương hiệu Việt Nam hoặc câu hỏi để bạn đọc cùng bàn luận..."
+                  placeholder={tx({
+                    vi: 'Chia sẻ điều bạn tâm đắc nhất, tình huống áp dụng vào thương hiệu Việt Nam hoặc câu hỏi để bạn đọc cùng bàn luận...',
+                    en: 'Share your key takeaway, a real brand application, or a question for fellow readers...',
+                    zh: '分享您最受启发的内容、真实品牌应用案例或想与读者探讨的问题...',
+                  })}
                   className="w-full p-3.5 rounded-xl border border-slate-200 bg-slate-50 resize-y"
                 />
               </div>
@@ -1340,13 +1528,13 @@ export const MyBookshelfPage: React.FC = () => {
                   onClick={() => setIsAddNoteOpen(false)}
                   className="px-4 py-2 rounded-xl border border-slate-300 font-semibold"
                 >
-                  Hủy
+                  {tx({ vi: 'Hủy', en: 'Cancel', zh: '取消' })}
                 </button>
                 <button
                   type="submit"
                   className="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold cursor-pointer"
                 >
-                  Đăng lên Tường Tủ sách
+                  {tx({ vi: 'Đăng lên Tường Tủ sách', en: 'Post to Wall', zh: '发布至书架墙' })}
                 </button>
               </div>
             </form>
@@ -1360,7 +1548,7 @@ export const MyBookshelfPage: React.FC = () => {
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-extrabold text-ink-900">
-                Hồ Sơ & Đường Dẫn Tủ Sách Công Khai
+                {tx({ vi: 'Hồ Sơ & Đường Dẫn Tủ Sách Công Khai', en: 'Public Bookshelf Profile & URL', zh: '公开书架资料与链接' })}
               </h3>
               <button
                 type="button"
@@ -1374,7 +1562,7 @@ export const MyBookshelfPage: React.FC = () => {
             <form onSubmit={(e) => void handleSaveProfile(e)} className="space-y-3.5 text-xs">
               <div>
                 <label className="block font-bold text-ink-700 mb-1">
-                  Đường dẫn định danh (@handle)
+                  {tx({ vi: 'Đường dẫn định danh (@handle)', en: 'Profile Handle (@handle)', zh: '个性域名 (@handle)' })}
                 </label>
                 <div className="flex items-center rounded-xl border border-slate-200 bg-slate-50 px-3">
                   <span className="text-ink-400 font-mono">/tu-sach-cua-toi/</span>
@@ -1390,7 +1578,9 @@ export const MyBookshelfPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block font-bold text-ink-700 mb-1">Tên hiển thị</label>
+                <label className="block font-bold text-ink-700 mb-1">
+                  {tx({ vi: 'Tên hiển thị', en: 'Display Name', zh: '显示名称' })}
+                </label>
                 <input
                   type="text"
                   required
@@ -1401,18 +1591,22 @@ export const MyBookshelfPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block font-bold text-ink-700 mb-1">Chuyên môn / Định hướng Marketing</label>
+                <label className="block font-bold text-ink-700 mb-1">
+                  {tx({ vi: 'Chuyên môn / Định hướng Marketing', en: 'Marketing Focus / Specialty', zh: '营销方向 / 专长' })}
+                </label>
                 <input
                   type="text"
                   value={editSpecialty}
                   onChange={(e) => setEditSpecialty(e.target.value)}
-                  placeholder="VD: Performance Marketing & Brand Strategy"
+                  placeholder="Performance Marketing & Brand Strategy"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-ink-700 mb-1">Lời giới thiệu Tủ sách</label>
+                <label className="block font-bold text-ink-700 mb-1">
+                  {tx({ vi: 'Lời giới thiệu Tủ sách', en: 'Bookshelf Bio', zh: '书架简介' })}
+                </label>
                 <textarea
                   rows={3}
                   value={editBio}
@@ -1427,13 +1621,13 @@ export const MyBookshelfPage: React.FC = () => {
                   onClick={() => setIsEditProfileOpen(false)}
                   className="px-4 py-2 rounded-xl border border-slate-300 font-semibold"
                 >
-                  Đóng
+                  {tx({ vi: 'Đóng', en: 'Close', zh: '关闭' })}
                 </button>
                 <button
                   type="submit"
                   className="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold cursor-pointer"
                 >
-                  Lưu & Đồng bộ Công khai
+                  {tx({ vi: 'Lưu & Đồng bộ Công khai', en: 'Save & Sync Publicly', zh: '保存并公开同步' })}
                 </button>
               </div>
             </form>

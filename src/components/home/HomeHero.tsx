@@ -22,7 +22,7 @@ export interface HomeStats {
 
 /** Hero trang chủ: định vị "học bằng làm thật", ô tìm kiếm, CTA và dải số liệu. */
 export const HomeHero: React.FC<{ stats: HomeStats }> = ({ stats }) => {
-  const { isEn } = useTranslation();
+  const { tx } = useTranslation();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
 
@@ -33,11 +33,11 @@ export const HomeHero: React.FC<{ stats: HomeStats }> = ({ stats }) => {
   };
 
   const statItems = [
-    { value: `${stats.tools}+`, label: isEn ? 'Martech tools' : 'công cụ Martech', to: '/cong-cu' },
-    { value: `${stats.aiTools}+`, label: isEn ? 'AI tools' : 'công cụ AI', to: '/ai-tools' },
-    { value: `${stats.labs}`, label: isEn ? 'simulation labs' : 'lab mô phỏng', to: '/mo-phong-marketing' },
-    { value: `${stats.articles}`, label: isEn ? 'articles' : 'bài viết', to: '/blog' },
-    { value: `${stats.caseStudies}`, label: 'case study', to: '/case-study' },
+    { value: `${stats.tools}+`, label: tx({ vi: 'công cụ Martech', en: 'Martech tools', zh: 'Martech 工具' }), to: '/cong-cu' },
+    { value: `${stats.aiTools}+`, label: tx({ vi: 'công cụ AI', en: 'AI tools', zh: 'AI 工具' }), to: '/ai-tools' },
+    { value: `${stats.labs}`, label: tx({ vi: 'lab mô phỏng', en: 'simulation labs', zh: '模拟实验室' }), to: '/mo-phong-marketing' },
+    { value: `${stats.articles}`, label: tx({ vi: 'bài viết', en: 'articles', zh: '精选文章' }), to: '/blog' },
+    { value: `${stats.caseStudies}`, label: tx({ vi: 'case study', en: 'case study', zh: '经典案例' }), to: '/case-study' },
   ];
 
   return (
@@ -54,35 +54,48 @@ export const HomeHero: React.FC<{ stats: HomeStats }> = ({ stats }) => {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-brand-100 text-xs font-semibold">
                 <Sparkles className="w-3.5 h-3.5 text-amber-300" />
                 <span>
-                  {isEn
-                    ? 'Applied marketing learning platform for students'
-                    : 'Nền tảng học Marketing thực chiến cho sinh viên'}
+                  {tx({
+                    vi: 'Nền tảng học Marketing thực chiến cho sinh viên',
+                    en: 'Applied marketing learning platform for students',
+                    zh: '面向学生的实战市场营销学习平台',
+                  })}
                 </span>
               </div>
 
               <h1 className="text-2xl sm:text-3xl xl:text-[2.35rem] font-extrabold leading-tight tracking-tight">
-                {isEn ? (
-                  <>
-                    Learn marketing by doing.
-                    <span className="block text-brand-100">Tools, simulations and research in one place.</span>
-                  </>
-                ) : (
-                  <>
-                    Học Marketing bằng cách làm thật.
-                    <span className="block text-brand-100">Công cụ, mô phỏng và nghiên cứu ở cùng một nơi.</span>
-                  </>
-                )}
+                {tx({
+                  vi: (
+                    <>
+                      Học Marketing bằng cách làm thật.
+                      <span className="block text-brand-100">Công cụ, mô phỏng và nghiên cứu ở cùng một nơi.</span>
+                    </>
+                  ),
+                  en: (
+                    <>
+                      Learn marketing by doing.
+                      <span className="block text-brand-100">Tools, simulations and research in one place.</span>
+                    </>
+                  ),
+                  zh: (
+                    <>
+                      在实战中学习市场营销。
+                      <span className="block text-brand-100">工具、模拟实验与学术研究一站集成。</span>
+                    </>
+                  ),
+                })}
               </h1>
 
               <p className="text-sm text-slate-200 max-w-2xl leading-relaxed">
-                {isEn
-                  ? `Pick the right stack from ${stats.tools}+ Martech and ${stats.aiTools}+ AI tools (free tiers and student perks checked), make decisions in ${stats.labs} marketing simulation labs, and read ${stats.articles} articles and ${stats.caseStudies} case studies edited to EEAT standards.`
-                  : `Chọn công cụ trong ${stats.tools}+ Martech và ${stats.aiTools}+ AI tools (đã kiểm tra bản miễn phí, ưu đãi sinh viên), ra quyết định trong ${stats.labs} lab mô phỏng, đọc ${stats.articles} bài viết và ${stats.caseStudies} case study biên tập theo chuẩn EEAT.`}
+                {tx({
+                  vi: `Chọn công cụ trong ${stats.tools}+ Martech và ${stats.aiTools}+ AI tools (đã kiểm tra bản miễn phí, ưu đãi sinh viên), ra quyết định trong ${stats.labs} lab mô phỏng, đọc ${stats.articles} bài viết và ${stats.caseStudies} case study biên tập theo chuẩn EEAT.`,
+                  en: `Pick the right stack from ${stats.tools}+ Martech and ${stats.aiTools}+ AI tools (free tiers and student perks checked), make decisions in ${stats.labs} marketing simulation labs, and read ${stats.articles} articles and ${stats.caseStudies} case studies edited to EEAT standards.`,
+                  zh: `从 ${stats.tools}+ Martech 与 ${stats.aiTools}+ AI Tools 中挑选合适工具（已核查免费版与学生优惠），在 ${stats.labs} 个模拟实验室中练习 CMO 决策，并研读 ${stats.articles} 篇文章与 ${stats.caseStudies} 个 EEAT 标准案例。`,
+                })}
               </p>
 
               <form onSubmit={onSearch} role="search" className="flex max-w-xl rounded-xl bg-white p-1 shadow-sm">
                 <label htmlFor="home-search" className="sr-only">
-                  {isEn ? 'Search articles' : 'Tìm bài viết'}
+                  {tx({ vi: 'Tìm bài viết', en: 'Search articles', zh: '搜索文章' })}
                 </label>
                 <div className="flex items-center pl-3 text-ink-500">
                   <Search className="w-4 h-4" />
@@ -92,14 +105,18 @@ export const HomeHero: React.FC<{ stats: HomeStats }> = ({ stats }) => {
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder={isEn ? 'Search: GA4, STP, AIDA, TikTok Shop…' : 'Tìm: GA4, STP, AIDA, TikTok Shop…'}
+                  placeholder={tx({
+                    vi: 'Tìm: GA4, STP, AIDA, TikTok Shop…',
+                    en: 'Search: GA4, STP, AIDA, TikTok Shop…',
+                    zh: '搜索：GA4、STP、AIDA、TikTok Shop…',
+                  })}
                   className="flex-1 min-w-0 bg-transparent px-2.5 py-2 text-sm text-ink-900 placeholder:text-ink-500 focus:outline-none"
                 />
                 <button
                   type="submit"
                   className="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold uppercase tracking-wider transition-colors"
                 >
-                  {isEn ? 'Search' : 'Tìm'}
+                  {tx({ vi: 'Tìm', en: 'Search', zh: '搜索' })}
                 </button>
               </form>
 
@@ -109,21 +126,21 @@ export const HomeHero: React.FC<{ stats: HomeStats }> = ({ stats }) => {
                   className="px-4 py-2.5 rounded-lg bg-amber-300 hover:bg-amber-200 text-ink-900 text-xs font-extrabold uppercase tracking-wider shadow-sm transition-colors flex items-center gap-1.5"
                 >
                   <FlaskConical className="w-4 h-4" />
-                  <span>{isEn ? 'Try a simulation lab' : 'Vào Lab mô phỏng'}</span>
+                  <span>{tx({ vi: 'Vào Lab mô phỏng', en: 'Try a simulation lab', zh: '进入模拟实验室' })}</span>
                 </Link>
                 <Link
                   to="/cong-cu"
                   className="px-4 py-2.5 rounded-lg bg-white text-ink-900 text-xs font-bold uppercase tracking-wider shadow-sm hover:bg-brand-50 transition-colors flex items-center gap-1.5"
                 >
                   <Wrench className="w-4 h-4 text-brand-600" />
-                  <span>{isEn ? 'Martech Hub' : 'Sàn Công Cụ'}</span>
+                  <span>{tx({ vi: 'Sàn Công Cụ', en: 'Martech Hub', zh: '营销工具库' })}</span>
                 </Link>
                 <Link
                   to="/ai-tools"
                   className="px-4 py-2.5 rounded-lg bg-white/10 border border-white/25 text-white text-xs font-bold uppercase tracking-wider hover:bg-white/20 transition-colors flex items-center gap-1.5"
                 >
                   <Bot className="w-4 h-4 text-brand-100" />
-                  <span>{isEn ? 'AI Tools Hub' : 'Sàn AI Tools'}</span>
+                  <span>{tx({ vi: 'Sàn AI Tools', en: 'AI Tools Hub', zh: 'AI Tools 库' })}</span>
                 </Link>
               </div>
             </div>
@@ -135,28 +152,30 @@ export const HomeHero: React.FC<{ stats: HomeStats }> = ({ stats }) => {
               <div className="flex items-start gap-3.5">
                 <img
                   src="/logo.jpg"
-                  alt={isEn ? 'Tung Tran, MBA' : 'ThS. Trần Thanh Tùng'}
+                  alt={tx({ vi: 'ThS. Trần Thanh Tùng', en: 'Tung Tran, MBA', zh: 'Tung Tran, MBA' })}
                   width={56}
                   height={56}
                   className="w-14 h-14 rounded-xl object-cover border-2 border-white shadow-xs shrink-0"
                 />
                 <div>
                   <span className="text-[10px] uppercase font-bold tracking-wider bg-brand-600 text-white px-2 py-0.5 rounded">
-                    {isEn ? 'Faculty advisor' : 'Giảng viên biên tập'}
+                    {tx({ vi: 'Giảng viên biên tập', en: 'Faculty advisor', zh: '主编辑讲师' })}
                   </span>
                   <h2 className="text-base font-extrabold text-ink-900 mt-1.5">
-                    {isEn ? 'Tung Tran, MBA' : 'ThS. Trần Thanh Tùng (MBA)'}
+                    {tx({ vi: 'ThS. Trần Thanh Tùng (MBA)', en: 'Tung Tran, MBA', zh: 'Tung Tran, MBA' })}
                   </h2>
                   <p className="text-xs text-ink-700 mt-0.5 leading-snug">
-                    {isEn
-                      ? 'Marketing lecturer, Nguyen Tat Thanh University (NTTU). Founder of the VNEconomics ecosystem.'
-                      : 'Giảng viên Marketing, Đại học Nguyễn Tất Thành (NTTU). Sáng lập hệ sinh thái VNEconomics.'}
+                    {tx({
+                      vi: 'Giảng viên Marketing, Đại học Nguyễn Tất Thành (NTTU). Sáng lập hệ sinh thái VNEconomics.',
+                      en: 'Marketing lecturer, Nguyen Tat Thanh University (NTTU). Founder of the VNEconomics ecosystem.',
+                      zh: '阮必成大学 (NTTU) 市场营销讲师，VNEconomics 生态系统创始人。',
+                    })}
                   </p>
                 </div>
               </div>
               <div className="flex items-center justify-between pt-2 border-t border-brand-200/60">
                 <Link to="/gioi-thieu" className="text-xs font-bold flex items-center gap-1 text-brand-600 hover:underline">
-                  <span>{isEn ? 'Profile & editorial method' : 'Hồ sơ & phương pháp biên tập'}</span>
+                  <span>{tx({ vi: 'Hồ sơ & phương pháp biên tập', en: 'Profile & editorial method', zh: '简介与编辑方法' })}</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </Link>
                 <a
@@ -174,15 +193,21 @@ export const HomeHero: React.FC<{ stats: HomeStats }> = ({ stats }) => {
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-3 hover:border-brand-300 transition-colors">
               <div>
                 <span className="text-[10px] uppercase font-bold tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded">
-                  {isEn ? 'Self-assessment' : 'Tự đánh giá'}
+                  {tx({ vi: 'Tự đánh giá', en: 'Self-assessment', zh: '能力自测' })}
                 </span>
                 <h2 className="text-base font-bold text-ink-900 mt-2">
-                  {isEn ? 'Digital Marketing competency check' : 'Kiểm tra năng lực Digital Marketing'}
+                  {tx({
+                    vi: 'Kiểm tra năng lực Digital Marketing',
+                    en: 'Digital Marketing competency check',
+                    zh: 'Digital Marketing 能力测评',
+                  })}
                 </h2>
                 <p className="text-xs text-ink-600 mt-0.5">
-                  {isEn
-                    ? 'Free quizzes on Digital Marketing and E-Marcomme, plus research monographs on VNEconomics.com.'
-                    : 'Bài trắc nghiệm miễn phí về Digital Marketing, E-Marcomme và chuyên khảo trên VNEconomics.com.'}
+                  {tx({
+                    vi: 'Bài trắc nghiệm miễn phí về Digital Marketing, E-Marcomme và chuyên khảo trên VNEconomics.com.',
+                    en: 'Free quizzes on Digital Marketing and E-Marcomme, plus research monographs on VNEconomics.com.',
+                    zh: '提供 Digital Marketing 与 E-Marcomme 免费测验，以及 VNEconomics.com 专题研究。',
+                  })}
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -192,14 +217,14 @@ export const HomeHero: React.FC<{ stats: HomeStats }> = ({ stats }) => {
                   rel="noopener noreferrer"
                   className="text-xs font-bold flex items-center gap-1 text-brand-600 hover:underline"
                 >
-                  <span>{isEn ? 'Take the quiz' : 'Làm bài kiểm tra'}</span>
+                  <span>{tx({ vi: 'Làm bài kiểm tra', en: 'Take the quiz', zh: '开始测验' })}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
                 <Link
                   to="/luyen-tap"
                   className="text-xs font-semibold flex items-center gap-1 text-ink-700 hover:text-brand-600"
                 >
-                  <span>{isEn ? 'Flashcard practice' : 'Luyện tập flashcard'}</span>
+                  <span>{tx({ vi: 'Luyện tập flashcard', en: 'Flashcard practice', zh: '闪卡练习' })}</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </Link>
               </div>

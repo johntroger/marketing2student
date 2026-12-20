@@ -10,7 +10,7 @@ type Hub = 'martech' | 'ai';
 
 /** Một khối chung cho Sàn Công Cụ và Sàn AI Tools, chuyển qua lại bằng tab. */
 export const HomeToolsShowcase: React.FC = () => {
-  const { lang, isEn } = useTranslation();
+  const { lang, isEn, tx } = useTranslation();
   const [hub, setHub] = useState<Hub>('martech');
 
   const featured = useMemo(
@@ -29,12 +29,20 @@ export const HomeToolsShowcase: React.FC = () => {
   const tabs: { id: Hub; label: string; icon: React.ReactNode }[] = [
     {
       id: 'martech',
-      label: isEn ? `Martech Hub (${marketingTools.length}+)` : `Sàn Công Cụ (${marketingTools.length}+)`,
+      label: tx({
+        vi: `Sàn Công Cụ (${marketingTools.length}+)`,
+        en: `Martech Hub (${marketingTools.length}+)`,
+        zh: `Martech 工具库（${marketingTools.length}+）`,
+      }),
       icon: <Wrench className="w-4 h-4" />,
     },
     {
       id: 'ai',
-      label: isEn ? `AI Tools Hub (${aiTools.length}+)` : `Sàn AI Tools (${aiTools.length}+)`,
+      label: tx({
+        vi: `Sàn AI Tools (${aiTools.length}+)`,
+        en: `AI Tools Hub (${aiTools.length}+)`,
+        zh: `AI Tools 库（${aiTools.length}+）`,
+      }),
       icon: <Bot className="w-4 h-4" />,
     },
   ];
@@ -47,18 +55,24 @@ export const HomeToolsShowcase: React.FC = () => {
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 pb-4 border-b border-slate-100 mb-4">
         <div>
           <span className="text-[10px] font-extrabold uppercase tracking-wider bg-brand-600 text-white px-2 py-0.5 rounded">
-            {isEn ? 'Tool hubs' : 'Sàn công cụ'}
+            {tx({ vi: 'Sàn công cụ', en: 'Tool hubs', zh: '工具平台' })}
           </span>
           <h2 id="home-tools" className="text-lg sm:text-xl font-extrabold text-ink-900 tracking-tight mt-1.5">
-            {isEn ? 'Recommended tools for marketing students' : 'Công cụ khuyên dùng cho sinh viên Marketing'}
+            {tx({
+              vi: 'Công cụ khuyên dùng cho sinh viên Marketing',
+              en: 'Recommended tools for marketing students',
+              zh: '推荐给市场营销学生的精选工具',
+            })}
           </h2>
           <p className="text-sm text-ink-600 mt-1">
-            {isEn
-              ? 'Each tool lists its free tier, student perks and limits, checked against the vendor site.'
-              : 'Mỗi công cụ ghi rõ bản miễn phí, ưu đãi sinh viên và giới hạn, đối chiếu với trang của nhà cung cấp.'}
+            {tx({
+              vi: 'Mỗi công cụ ghi rõ bản miễn phí, ưu đãi sinh viên và giới hạn, đối chiếu với trang của nhà cung cấp.',
+              en: 'Each tool lists its free tier, student perks and limits, checked against the vendor site.',
+              zh: '每个工具均标注免费版、学生优惠与限制（详情支持英文版查看）。',
+            })}
           </p>
         </div>
-        <div role="tablist" aria-label={isEn ? 'Tool hubs' : 'Sàn công cụ'} className="flex gap-2">
+        <div role="tablist" aria-label={tx({ vi: 'Sàn công cụ', en: 'Tool hubs', zh: '工具平台' })} className="flex gap-2">
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -103,8 +117,8 @@ export const HomeToolsShowcase: React.FC = () => {
         <Link to={base} className="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline">
           <span>
             {hub === 'martech'
-              ? isEn ? 'Browse the whole Martech Hub' : 'Xem toàn bộ Sàn Công Cụ'
-              : isEn ? 'Browse the whole AI Tools Hub' : 'Xem toàn bộ Sàn AI Tools'}
+              ? tx({ vi: 'Xem toàn bộ Sàn Công Cụ', en: 'Browse the whole Martech Hub', zh: '浏览全部 Martech 工具' })
+              : tx({ vi: 'Xem toàn bộ Sàn AI Tools', en: 'Browse the whole AI Tools Hub', zh: '浏览全部 AI Tools' })}
           </span>
           <ChevronRight className="w-3.5 h-3.5" />
         </Link>

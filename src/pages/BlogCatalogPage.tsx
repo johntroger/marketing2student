@@ -95,12 +95,16 @@ export const BlogCatalogPage: React.FC = () => {
   };
 
   useSEO({
-    title: isEn
-      ? 'Applied Marketing Articles Library — Marketing2Student'
-      : 'Thư Viện Bài Viết Marketing Thực Chiến — Marketing2Student',
-    description: isEn
-      ? `Browse and practice with ${publishedArticles.length}+ EEAT-verified articles on AI Marketing, SEO, Content, GA4 Analytics, and Brand Strategy on Marketing2Student.`
-      : `Tra cứu và học tập từ hơn ${publishedArticles.length} bài viết chuyên sâu về AI Marketing, SEO, Content, Đo lường GA4 và Chiến lược Thương hiệu trên Marketing2Student.`,
+    title: tx({
+      vi: 'Thư Viện Bài Viết Marketing Thực Chiến — Marketing2Student',
+      en: 'Applied Marketing Articles Library — Marketing2Student',
+      zh: '实战市场营销文章库 — Marketing2Student',
+    }),
+    description: tx({
+      vi: `Tra cứu và học tập từ hơn ${publishedArticles.length} bài viết chuyên sâu về AI Marketing, SEO, Content, Đo lường GA4 và Chiến lược Thương hiệu trên Marketing2Student.`,
+      en: `Browse and practice with ${publishedArticles.length}+ EEAT-verified articles on AI Marketing, SEO, Content, GA4 Analytics, and Brand Strategy on Marketing2Student.`,
+      zh: `浏览并学习 ${publishedArticles.length}+ 篇经 EEAT 审核的 AI 营销、SEO、内容、GA4 数据分析与品牌战略深度文章。`,
+    }),
     canonicalUrl: 'https://marketing2student.com/blog',
     keywords: ['blog marketing2student', 'marketing library', 'AI marketing', 'applied SEO', 'marketing analytics'],
   });
@@ -226,7 +230,7 @@ export const BlogCatalogPage: React.FC = () => {
       {/* 2. Learning Features */}
       <div className="pt-3 border-t border-slate-200">
         <h4 className="text-xs font-bold uppercase mb-2 text-ink-900">
-          {isEn ? 'Learning Mode' : 'Định Dạng Học Tập'}
+          {tx({ vi: 'Định Dạng Học Tập', en: 'Learning Mode', zh: '学习模式' })}
         </h4>
         <div className="space-y-2 text-xs text-ink-700">
           <label
@@ -238,7 +242,7 @@ export const BlogCatalogPage: React.FC = () => {
             }`}>
               {onlyExercise && <Check className="w-2.5 h-2.5 stroke-[3]" />}
             </span>
-            <span>{isEn ? 'Includes Hands-on Exercise' : 'Có Bài Tập Thực Hành'}</span>
+            <span>{tx({ vi: 'Có Bài Tập Thực Hành', en: 'Includes Hands-on Exercise', zh: '含实操练习' })}</span>
           </label>
         </div>
       </div>
@@ -246,7 +250,7 @@ export const BlogCatalogPage: React.FC = () => {
       {/* 3. Article Format */}
       <div className="pt-3 border-t border-slate-200">
         <h4 className="text-xs font-bold uppercase mb-2 text-ink-900">
-          {isEn ? 'Article Format' : 'Dạng Bài Viết'}
+          {tx({ vi: 'Dạng Bài Viết', en: 'Article Format', zh: '文章体裁' })}
         </h4>
         <div className="space-y-1 text-xs max-h-56 overflow-y-auto pr-1">
           {localizedFormats.map((f) => {
@@ -278,7 +282,7 @@ export const BlogCatalogPage: React.FC = () => {
             className="w-full py-2 bg-ink-900 hover:bg-ink-800 text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-xs transition-colors flex items-center justify-center gap-1.5"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>{isEn ? 'CLEAR ALL FILTERS' : 'XÓA TẤT CẢ BỘ LỌC'}</span>
+            <span>{tx({ vi: 'XÓA TẤT CẢ BỘ LỌC', en: 'CLEAR ALL FILTERS', zh: '清除全部筛选' })}</span>
           </button>
         </div>
       )}
@@ -290,10 +294,10 @@ export const BlogCatalogPage: React.FC = () => {
       <div className="w-full px-4 sm:px-6 lg:px-10">
         {/* Breadcrumbs */}
         <div className="text-xs text-ink-500 mb-4 flex items-center gap-1.5">
-          <Link to="/" className="text-brand-600 hover:underline">{isEn ? 'Home' : 'Trang chủ'}</Link>
+          <Link to="/" className="text-brand-600 hover:underline">{tx({ vi: 'Trang chủ', en: 'Home', zh: '首页' })}</Link>
           <ChevronRight className="w-3 h-3 text-ink-400" />
           <span className="text-ink-700 font-semibold">
-            {isEn ? 'Marketing Articles Library' : 'Thư Viện Bài Viết Marketing'}
+            {tx({ vi: 'Thư Viện Bài Viết Marketing', en: 'Marketing Articles Library', zh: '营销文章库' })}
           </span>
           {selectedCategory && (
             <>
@@ -310,16 +314,18 @@ export const BlogCatalogPage: React.FC = () => {
                 Digital Marketing Strategy
               </h2>
               <p className="mt-1 text-sm text-ink-600 max-w-3xl">
-                {isEn
-                  ? 'Explore 39 topics, from business objectives to strategy evaluation.'
-                  : 'Khám phá 39 chủ đề, từ mục tiêu kinh doanh đến đánh giá chiến lược.'}
+                {tx({
+                  vi: 'Khám phá 39 chủ đề, từ mục tiêu kinh doanh đến đánh giá chiến lược.',
+                  en: 'Explore 39 topics, from business objectives to strategy evaluation.',
+                  zh: '探索 39 个主题，覆盖从商业目标到战略评估的完整链路。',
+                })}
               </p>
             </div>
             <Link
               to="/category/chien-luoc-marketing"
               className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-brand-600 px-4 py-2 text-sm font-bold text-white hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
             >
-              {isEn ? 'Explore topic map' : 'Xem bản đồ chủ đề'}
+              {tx({ vi: 'Xem bản đồ chủ đề', en: 'Explore topic map', zh: '查看主题地图' })}
               <ChevronRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </div>
@@ -353,13 +359,19 @@ export const BlogCatalogPage: React.FC = () => {
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               <span>
-                {isEn
-                  ? `FILTERS ${hasActiveFilters ? '(Active)' : ''}`
-                  : `BỘ LỌC CHỦ ĐỀ ${hasActiveFilters ? '(Đang lọc)' : ''}`}
+                {tx({
+                  vi: `BỘ LỌC CHỦ ĐỀ ${hasActiveFilters ? '(Đang lọc)' : ''}`,
+                  en: `FILTERS ${hasActiveFilters ? '(Active)' : ''}`,
+                  zh: `主题筛选${hasActiveFilters ? '（已启用）' : ''}`,
+                })}
               </span>
             </button>
             <span className="text-xs text-ink-600 font-semibold">
-              {isEn ? `${filteredArticles.length} articles` : `${filteredArticles.length} bài viết`}
+              {tx({
+                vi: `${filteredArticles.length} bài viết`,
+                en: `${filteredArticles.length} articles`,
+                zh: `${filteredArticles.length} 篇文章`,
+              })}
             </span>
           </div>
 
@@ -369,7 +381,7 @@ export const BlogCatalogPage: React.FC = () => {
                 <div>
                   <div className="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
                     <span className="font-bold text-sm text-brand-600">
-                      {isEn ? 'ARTICLE FILTERS' : 'BỘ LỌC BÀI VIẾT'}
+                      {tx({ vi: 'BỘ LỌC BÀI VIẾT', en: 'ARTICLE FILTERS', zh: '文章筛选' })}
                     </span>
                     <button onClick={() => setMobileFilterOpen(false)} className="p-1">
                       <X className="w-5 h-5 text-slate-500" />
@@ -382,7 +394,11 @@ export const BlogCatalogPage: React.FC = () => {
                     onClick={() => setMobileFilterOpen(false)}
                     className="w-full py-2.5 bg-brand-600 text-white font-bold text-xs uppercase rounded-lg"
                   >
-                    {isEn ? `Show ${filteredArticles.length} articles` : `Xem ${filteredArticles.length} bài viết`}
+                    {tx({
+                      vi: `Xem ${filteredArticles.length} bài viết`,
+                      en: `Show ${filteredArticles.length} articles`,
+                      zh: `查看 ${filteredArticles.length} 篇文章`,
+                    })}
                   </button>
                 </div>
               </div>
@@ -403,11 +419,11 @@ export const BlogCatalogPage: React.FC = () => {
                     setSearchInput(val);
                     updateParams({ q: val.trim() || null, s: null }, { replace: true });
                   }}
-                  placeholder={
-                    isEn
-                      ? 'Quickly search articles by keyword...'
-                      : 'Tìm kiếm nhanh bài viết theo từ khóa (có dấu hoặc không dấu)...'
-                  }
+                  placeholder={tx({
+                    vi: 'Tìm kiếm nhanh bài viết theo từ khóa (có dấu hoặc không dấu)...',
+                    en: 'Quickly search articles by keyword...',
+                    zh: '按关键词快速搜索文章...',
+                  })}
                   className="w-full pl-9 pr-8 py-2 text-xs border border-slate-200 rounded-lg text-ink-900 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600"
                 />
                 {searchInput && (
@@ -420,9 +436,13 @@ export const BlogCatalogPage: React.FC = () => {
                 )}
               </div>
               <div className="text-xs text-ink-500 font-medium w-full sm:w-auto text-right flex items-center justify-between sm:justify-end gap-2">
-                <span>{isEn ? 'Showing:' : 'Đang hiển thị:'}</span>
+                <span>{tx({ vi: 'Đang hiển thị:', en: 'Showing:', zh: '当前显示：' })}</span>
                 <span className="font-bold text-brand-600 bg-brand-50 px-2.5 py-1 rounded-md border border-brand-200/60">
-                  {isEn ? `${filteredArticles.length} articles` : `${filteredArticles.length} bài viết`}
+                  {tx({
+                    vi: `${filteredArticles.length} bài viết`,
+                    en: `${filteredArticles.length} articles`,
+                    zh: `${filteredArticles.length} 篇文章`,
+                  })}
                 </span>
               </div>
             </div>
@@ -430,7 +450,7 @@ export const BlogCatalogPage: React.FC = () => {
             {/* Sort Bar */}
             <div className="bg-slate-200/70 p-3 rounded-lg flex flex-wrap items-center justify-between gap-3 text-xs">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-ink-600 font-medium mr-1">{isEn ? 'Sort by:' : 'Sắp xếp theo:'}</span>
+                <span className="text-ink-600 font-medium mr-1">{tx({ vi: 'Sắp xếp theo:', en: 'Sort by:', zh: '排序：' })}</span>
                 <button
                   onClick={() => updateParams({ sort: null })}
                   className={`px-4 py-2 rounded font-semibold shadow-xs transition-all ${
@@ -439,7 +459,7 @@ export const BlogCatalogPage: React.FC = () => {
                       : 'bg-white text-ink-800 hover:bg-white/80'
                   }`}
                 >
-                  {isEn ? 'Latest' : 'Mới nhất'}
+                  {tx({ vi: 'Mới nhất', en: 'Latest', zh: '最新' })}
                 </button>
                 <button
                   onClick={() => updateParams({ sort: 'practical' })}
@@ -450,7 +470,7 @@ export const BlogCatalogPage: React.FC = () => {
                   }`}
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>{isEn ? 'Hands-on Labs First' : 'Ưu tiên Bài tập thực hành'}</span>
+                  <span>{tx({ vi: 'Ưu tiên Bài tập thực hành', en: 'Hands-on Labs First', zh: '实操练习优先' })}</span>
                 </button>
                 <button
                   onClick={() => updateParams({ sort: 'academic' })}
@@ -461,7 +481,7 @@ export const BlogCatalogPage: React.FC = () => {
                   }`}
                 >
                   <BookOpen className="w-3.5 h-3.5" />
-                  <span>{isEn ? 'Cited Research' : 'Có trích dẫn nghiên cứu'}</span>
+                  <span>{tx({ vi: 'Có trích dẫn nghiên cứu', en: 'Cited Research', zh: '含学术引用' })}</span>
                 </button>
               </div>
 
@@ -492,7 +512,7 @@ export const BlogCatalogPage: React.FC = () => {
             {/* Active Filter Chips */}
             {hasActiveFilters && (
               <div className="flex flex-wrap items-center gap-1.5 bg-white p-2.5 rounded-lg border border-slate-200 text-xs">
-                <span className="text-ink-500 font-medium">{isEn ? 'Active filters:' : 'Đang lọc:'}</span>
+                <span className="text-ink-500 font-medium">{tx({ vi: 'Đang lọc:', en: 'Active filters:', zh: '当前筛选：' })}</span>
                 {selectedCategory && (
                   <span className="inline-flex items-center gap-1 border border-brand-200 text-brand-700 bg-brand-50 px-2 py-0.5 rounded">
                     <span>{activeCategoryObj?.name || selectedCategory}</span>
@@ -501,25 +521,25 @@ export const BlogCatalogPage: React.FC = () => {
                 )}
                 {selectedFormat && (
                   <span className="inline-flex items-center gap-1 border border-brand-200 text-brand-700 bg-brand-50 px-2 py-0.5 rounded">
-                    <span>{isEn ? 'Format:' : 'Dạng bài:'} {activeFormatObj?.name || selectedFormat}</span>
+                    <span>{tx({ vi: 'Dạng bài:', en: 'Format:', zh: '体裁：' })} {activeFormatObj?.name || selectedFormat}</span>
                     <X className="w-3 h-3 cursor-pointer" onClick={() => updateParams({ format: null })} />
                   </span>
                 )}
                 {selectedTopic && (
                   <span className="inline-flex items-center gap-1 border border-brand-200 text-brand-700 bg-brand-50 px-2 py-0.5 rounded">
-                    <span>{isEn ? 'Topic:' : 'Chủ đề:'} {selectedTopic}</span>
+                    <span>{tx({ vi: 'Chủ đề:', en: 'Topic:', zh: '主题：' })} {selectedTopic}</span>
                     <X className="w-3 h-3 cursor-pointer" onClick={() => updateParams({ topic: null })} />
                   </span>
                 )}
                 {selectedTag && (
                   <span className="inline-flex items-center gap-1 border border-brand-200 text-brand-700 bg-brand-50 px-2 py-0.5 rounded">
-                    <span>{isEn ? 'Tag:' : 'Thẻ:'} {selectedTag}</span>
+                    <span>{tx({ vi: 'Thẻ:', en: 'Tag:', zh: '标签：' })} {selectedTag}</span>
                     <X className="w-3 h-3 cursor-pointer" onClick={() => updateParams({ tag: null })} />
                   </span>
                 )}
                 {onlyExercise && (
                   <span className="inline-flex items-center gap-1 border border-brand-200 text-brand-700 bg-brand-50 px-2 py-0.5 rounded">
-                    <span>{isEn ? 'Hands-on Exercise' : 'Có bài tập thực hành'}</span>
+                    <span>{tx({ vi: 'Có bài tập thực hành', en: 'Hands-on Exercise', zh: '含实操练习' })}</span>
                     <X className="w-3 h-3 cursor-pointer" onClick={() => updateParams({ exercise: null })} />
                   </span>
                 )}
@@ -545,18 +565,20 @@ export const BlogCatalogPage: React.FC = () => {
                   <Search className="w-8 h-8" />
                 </div>
                 <h3 className="text-sm font-bold text-ink-900">
-                  {isEn ? 'No matching articles found' : 'Không tìm thấy bài viết phù hợp'}
+                  {tx({ vi: 'Không tìm thấy bài viết phù hợp', en: 'No matching articles found', zh: '未找到匹配文章' })}
                 </h3>
                 <p className="mt-1 text-xs text-ink-500 max-w-sm mx-auto">
-                  {isEn
-                    ? 'Try broader search keywords or clear active filters on the left.'
-                    : 'Hãy thử tìm bằng từ khóa chung hơn hoặc xóa bớt bộ lọc bên trái.'}
+                  {tx({
+                    vi: 'Hãy thử tìm bằng từ khóa chung hơn hoặc xóa bớt bộ lọc bên trái.',
+                    en: 'Try broader search keywords or clear active filters on the left.',
+                    zh: '请尝试使用更通用的关键词，或清除左侧筛选条件。',
+                  })}
                 </p>
                 <button
                   onClick={handleClearFilters}
                   className="mt-4 px-6 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold uppercase rounded-lg shadow-xs"
                 >
-                  {isEn ? 'Clear all filters' : 'Xóa toàn bộ bộ lọc'}
+                  {tx({ vi: 'Xóa toàn bộ bộ lọc', en: 'Clear all filters', zh: '清除全部筛选' })}
                 </button>
               </div>
             )}

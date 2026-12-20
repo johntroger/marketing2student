@@ -25,7 +25,7 @@ export const VneUnlockGate: React.FC<VneUnlockGateProps> = ({
   cost = DEFAULT_UNLOCK_COST,
   children,
 }) => {
-  const { isEn } = useTranslation();
+  const { tx } = useTranslation();
   const [unlocked, setUnlocked] = useState(() => isItemUnlocked(itemKey));
   const [pointsState, setPointsState] = useState(() => getPointsState());
   const [errorMsg, setErrorMsg] = useState('');
@@ -55,9 +55,11 @@ export const VneUnlockGate: React.FC<VneUnlockGateProps> = ({
       setErrorMsg('');
     } else {
       setErrorMsg(
-        isEn
-          ? `Insufficient VNE Points (need ${cost} VNE). Complete quizzes or Practice Arena challenges to earn free points.`
-          : res.message,
+        tx({
+          vi: res.message,
+          en: `Insufficient VNE Points (need ${cost} VNE). Complete quizzes or Practice Arena challenges to earn free points.`,
+          zh: `VNE Points 余额不足（需要 ${cost} VNE）。完成测验或实战竞技场挑战即可免费获取积分。`,
+        }),
       );
     }
   };
@@ -71,16 +73,16 @@ export const VneUnlockGate: React.FC<VneUnlockGateProps> = ({
       <div className="space-y-1.5 max-w-xl mx-auto">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">
           <Coins className="w-3.5 h-3.5 text-amber-500" />
-          <span>{isEn ? `Resource Unlock • ${cost} VNE Points` : `Mở khóa Học liệu • ${cost} VNE Points`}</span>
+          <span>{tx({ vi: `Mở khóa Học liệu • ${cost} VNE Points`, en: `Resource Unlock • ${cost} VNE Points`, zh: `解锁学习资源 • ${cost} VNE Points` })}</span>
         </span>
         <h3 className="text-lg sm:text-xl font-extrabold text-ink-900">
-          {isEn ? `Unlock "${title}"` : `Mở khóa "${title}"`}
+          {tx({ vi: `Mở khóa "${title}"`, en: `Unlock "${title}"`, zh: `解锁“${title}”` })}
         </h3>
         <p className="text-xs sm:text-sm text-ink-600 leading-relaxed">{description}</p>
       </div>
 
       <div className="text-xs text-ink-500">
-        {isEn ? 'Your current balance:' : 'Số dư hiện tại của bạn:'}{' '}
+        {tx({ vi: 'Số dư hiện tại của bạn:', en: 'Your current balance:', zh: '您当前余额：' })}{' '}
         <strong className="text-brand-700">{pointsState.totalPoints} VNE Points</strong>
       </div>
 
@@ -97,7 +99,7 @@ export const VneUnlockGate: React.FC<VneUnlockGateProps> = ({
           className="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors shadow-xs"
         >
           <Unlock className="w-4 h-4 text-amber-300" />
-          <span>{isEn ? `Unlock Now (-${cost} VNE Points)` : `Mở khóa ngay (-${cost} VNE Points)`}</span>
+          <span>{tx({ vi: `Mở khóa ngay (-${cost} VNE Points)`, en: `Unlock Now (-${cost} VNE Points)`, zh: `立即解锁（-${cost} VNE Points）` })}</span>
         </button>
 
         {pointsState.totalPoints < cost && (
@@ -106,7 +108,7 @@ export const VneUnlockGate: React.FC<VneUnlockGateProps> = ({
             className="px-5 py-3 rounded-xl border border-slate-300 bg-white hover:border-brand-600 text-ink-800 text-xs font-bold inline-flex items-center gap-1.5"
           >
             <Swords className="w-4 h-4 text-brand-600" />
-            <span>{isEn ? 'Earn VNE Points in Practice Arena' : 'Kiếm VNE Points tại Đấu trường'}</span>
+            <span>{tx({ vi: 'Kiếm VNE Points tại Đấu trường', en: 'Earn VNE Points in Practice Arena', zh: '在实战竞技场获取 VNE Points' })}</span>
           </Link>
         )}
       </div>
