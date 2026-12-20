@@ -139,6 +139,27 @@
             "trend": "down"
           }
         ]
+      },
+      "zh": {
+        "title": "营销资讯 12/19：FiveSS 在岘港发布电动配送车队",
+        "excerpt": "FiveSS 在岘港亮相 5Sao MOVE 电动货车队，LOTTE MART 推出周末积分回馈，美国消费者信心指数回升，加拿大 10 月线上零售额下滑。",
+        "tldr": "FiveSS 发布 24 辆电动货车组成 5Sao MOVE 车队。LOTTE MART 在周末针对特定品类加赠积分。美国 12 月消费者信心指数升至 56.4，加拿大 10 月线上零售额环比下降 2.0%。",
+        "seo_title": "营销资讯 2026/12/19 | 城市配送与年末零售",
+        "seo_description": "FiveSS 在岘港发布电动配送车队，LOTTE MART 推出周末积分活动，美国消费者信心回升，加拿大线上零售环比下降。",
+        "kpi_strip": [
+          {
+            "label": "美国消费者信心指数",
+            "value": "56.4",
+            "change": "12 月环比 11 月上升 4.9 点",
+            "trend": "up"
+          },
+          {
+            "label": "加拿大线上零售额",
+            "value": "-2.0%",
+            "change": "10 月环比（经季节性调整）",
+            "trend": "down"
+          }
+        ]
       }
     },
     {
@@ -195,6 +216,27 @@
             "label": "Comfortable receiving personalized discounts",
             "value": "59.2%",
             "change": "US survey respondents",
+            "trend": "neutral"
+          }
+        ]
+      },
+      "zh": {
+        "title": "营销资讯 12/18：AEON 筹备在草田开设集超市、药妆店与游乐区于一体的新门店",
+        "excerpt": "AEON 筹备草田新门店开业，平富店展销越南地方特色产品，美国调查显示受访者对个性化折扣与个性化定价的接受度存在明显差距。",
+        "tldr": "AEON 草田门店计划于 12 月 19 日开业。平富店 OCOP 展销汇聚 34 家供应商。美国调查中，59.2% 对个性化折扣感到舒适，而对利用个人数据定价感到舒适的比例仅为 23.1%。",
+        "seo_title": "营销资讯 2026/12/18 | AEON 草田门店与个性化定价",
+        "seo_description": "AEON 筹备草田新门店开业，平富店展销 OCOP 特色产品，美国调查揭示个性化折扣与定价接受度差距。",
+        "kpi_strip": [
+          {
+            "label": "OCOP 展销供应商数量",
+            "value": "34",
+            "change": "MM Mega Market 平富店，12/16–18",
+            "trend": "neutral"
+          },
+          {
+            "label": "对个性化折扣感到舒适占比",
+            "value": "59.2%",
+            "change": "美国调查受访者",
             "trend": "neutral"
           }
         ]
@@ -257,6 +299,27 @@
             "trend": "up"
           }
         ]
+      },
+      "zh": {
+        "title": "营销资讯 12/17：胡志明市企业寻找春节分销合作伙伴",
+        "excerpt": "胡志明市企业在春节前对接分销渠道，Online Friday 结束平台促销，美国 11 月零售及餐饮服务销售额环比几乎持平。",
+        "tldr": "胡志明市春节商贸会设 49 个展位。Online Friday 平台促销于 12 月 16 日结束。美国 11 月零售和餐饮服务销售额估算环比几乎不变。",
+        "seo_title": "营销资讯 2026/12/17 | 春节商贸与美国零售",
+        "seo_description": "胡志明市企业寻找春节分销伙伴，Online Friday 促销收官，美国 11 月零售及餐饮服务销售额环比持平。",
+        "kpi_strip": [
+          {
+            "label": "春节商贸会展位",
+            "value": "49",
+            "change": "胡志明市，12 月 16 日",
+            "trend": "neutral"
+          },
+          {
+            "label": "美国零售及餐饮服务",
+            "value": "+6.2%",
+            "change": "11 月同比增长",
+            "trend": "up"
+          }
+        ]
       }
     },
     {
@@ -313,6 +376,27 @@
             "label": "US retail units sold",
             "value": "-0.8%",
             "change": "4 weeks to Nov 28, year on year",
+            "trend": "down"
+          }
+        ]
+      },
+      "zh": {
+        "title": "营销资讯 12/16：多乐省提议咖啡博览会后线上展位再开放三个月",
+        "excerpt": "多乐省筹划 2027 年咖啡博览会，WinCommerce 提前备战年末库存，美国消费者同时权衡折扣与现货可得性。",
+        "tldr": "咖啡博览会计划于 2027 年 3 月 7–13 日举办。WinCommerce 提前两至三个月规划备货。在美国，55% 的 ICSC 受访者表示折扣会影响购物地点选择。",
+        "seo_title": "营销资讯 2026/12/16 | 咖啡博览会与年末零售",
+        "seo_description": "多乐省筹划 2027 年咖啡博览会，WinCommerce 筹备年末库存，美国消费者权衡折扣与现货。",
+        "kpi_strip": [
+          {
+            "label": "美国零售销售额",
+            "value": "+1.7%",
+            "change": "截至 11/28 四周同比",
+            "trend": "up"
+          },
+          {
+            "label": "美国零售售出件数",
+            "value": "-0.8%",
+            "change": "截至 11/28 四周同比",
             "trend": "down"
           }
         ]
@@ -373,6 +457,27 @@
             "label": "US shoppers planning to use both channels",
             "value": "46%",
             "change": "Of prospective December 19 shoppers",
+            "trend": "neutral"
+          }
+        ]
+      },
+      "zh": {
+        "title": "营销资讯 12/15：胡志明市吸引美国会议客群，超市按重散卖春节糖果",
+        "excerpt": "胡志明市与 EVINTRA 签署谅解备忘录，GO! 超市按重量散卖糖果，美国预计 12 月 19 日有 8,030 万人同时使用双渠道购物。",
+        "tldr": "胡志明市对接 EVINTRA 并提议与 Meta 合作。GO! 推出散称糖果。NRF 预计 12 月 19 日美国将有 1.738 亿人购物。YouTube 独家上线 Rosalia 演出。",
+        "seo_title": "营销资讯 2026/12/15 | 胡志明市旅游与春节零售",
+        "seo_description": "胡志明市与 EVINTRA 签约，GO! 按重散卖糖果，美国预计 8,030 万人在 12/19 进行全渠道购物。",
+        "kpi_strip": [
+          {
+            "label": "美国赴胡志明市游客",
+            "value": "529 796",
+            "change": "2026 年 1–11 月",
+            "trend": "neutral"
+          },
+          {
+            "label": "美国计划双渠道购物占比",
+            "value": "46%",
+            "change": "在 12/19 计划购物人群中",
             "trend": "neutral"
           }
         ]
@@ -448,6 +553,33 @@
             "trend": "up"
           }
         ]
+      },
+      "zh": {
+        "title": "营销周报 12/7–13：12/12 直播之后，如何让顾客回头复购？",
+        "excerpt": "Shopee 保留越南国货专属页面，SPX 将品牌大使形象铺上配送车，Instagram 在印度测试让观众评论左右剧情。",
+        "tldr": "2026 年越南线上零售规模预计达 372–378 亿美元。SPX 结合广告与新人优惠。Instagram 在印度试点互动短剧，YouTube 在美国上线广告内直接结账。",
+        "seo_title": "营销周报 2026 年第 50 周 | 从 12/12 直播到成交订单",
+        "seo_description": "Shopee 设越南国货专区，SPX 品牌大使亮相配送车，Instagram 在印度试点观众互动剧情。",
+        "kpi_strip": [
+          {
+            "label": "越南线上零售规模",
+            "value": "37.2–37.8",
+            "change": "十亿美元，2026 年估算",
+            "trend": "up"
+          },
+          {
+            "label": "社交媒体广告收入",
+            "value": "+21.5%",
+            "change": "2026 年全球预测同比",
+            "trend": "up"
+          },
+          {
+            "label": "商业广告收入",
+            "value": "+11.9%",
+            "change": "2026 年全球预测同比",
+            "trend": "up"
+          }
+        ]
       }
     },
     {
@@ -508,6 +640,27 @@
             "trend": "up"
           }
         ]
+      },
+      "zh": {
+        "title": "营销资讯 12/14：“河粉日”迎客约 15 万人次，Satra 筹备六轮促销",
+        "excerpt": "胡志明市“河粉日”吸引约 15 万人次到访，Satra 备战春节市场，Zero A.D. 估算领跑北美周末票房。",
+        "tldr": "“河粉日”汇聚 30 个品牌。Satra 计划春节备货约 4,000 亿越南盾。Zero A.D. 预计以 1,400 万美元领跑美加票房。IMAX 贡献《奥德赛》重映周末票房的 80%。",
+        "seo_title": "营销资讯 2026/12/14 | 河粉日与春节零售",
+        "seo_description": "胡志明市“河粉日”吸引约 15 万人次，Satra 备战春节促销，Zero A.D. 领跑北美票房估算。",
+        "kpi_strip": [
+          {
+            "label": "“河粉日”到访人次",
+            "value": "≈150 000",
+            "change": "胡志明市，12/12–13",
+            "trend": "neutral"
+          },
+          {
+            "label": "Satra 计划春节备货货值",
+            "value": "+10.8%",
+            "change": "对比 2026 年春节",
+            "trend": "up"
+          }
+        ]
       }
     },
     {
@@ -565,6 +718,27 @@
             "label": "Units sold on the 4 marketplaces",
             "value": "+12.46%",
             "change": "Jan-Sep 2026, year on year",
+            "trend": "up"
+          }
+        ]
+      },
+      "zh": {
+        "title": "营销资讯 12/13：Online Friday 持续进行，YouTube 在美开放广告内结账",
+        "excerpt": "Online Friday 持续至 12 月 16 日，YouTube 在美国上线广告内直接结账，越南三场营销活动于 12 月 15、17 与 19 日举行。",
+        "tldr": "Online Friday 延续至 12 月 16 日。Google 在美国推出手机与电视端 YouTube 广告结账功能。WPP Media 预测全球广告收入 2026 年增长 11%、2027 年增长 8.5%（不含美国政治广告）。",
+        "seo_title": "营销资讯 2026/12/13 | Online Friday 与 YouTube 广告",
+        "seo_description": "Online Friday 持续至 12 月 16 日，YouTube 在美上线广告内结账，三场越南营销活动开放报名。",
+        "kpi_strip": [
+          {
+            "label": "越南四大平台销售额",
+            "value": "+44.47%",
+            "change": "2026 年 1–9 月同比",
+            "trend": "up"
+          },
+          {
+            "label": "四大平台售出件数",
+            "value": "+12.46%",
+            "change": "2026 年 1–9 月同比",
             "trend": "up"
           }
         ]

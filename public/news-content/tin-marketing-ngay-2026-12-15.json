@@ -175,5 +175,93 @@
       "explanation": "The 80.3 million people planning to use both channels appear in both totals.",
       "diagnosticTag": "omnichannel"
     }
+  },
+  "zh": {
+    "body_html": "<p>胡志明市正在美国寻找合作伙伴以吸引会议团队，同时越南本地超市已开始推出多价位春节礼糖。在美国，近半数计划在圣诞前最后一个周六购物的人预计会结合线下门店与线上渠道。</p>\n\n<h2>越南</h2>\n<h3>胡志明市对接美国会议组织方</h3>\n<p>在 12 月 10–17 日赴美开展旅游推介期间，胡志明市旅游局在佛罗里达州迈阿密与 EVINTRA 签署了谅解备忘录。据《青年报 (Tuoi Tre)》12 月 14 日报道，该市希望借助这一网络对接企业，吸引会议、奖励旅游、大型国际会议及展览 (MICE) 团队。</p>\n<p>今年前 11 个月，胡志明市接待了 529,796 人次美国游客，美国是该市仅次于中国的第二大国际客源市场。该总数涵盖各类出行目的的访客。</p>\n<p>胡志明市还提议与 Meta 合作分析旅游趋势并对接内容创作者。对于希望触达会议策划方的酒店而言，明确展示会议厅容量、机场通勤时间及报价获取方式，有助于潜在客户从考察目的地推进至团队行程规划。</p>\n\n<h3>超市按重量散卖春节糖果，让顾客自由控制预算</h3>\n<p>12 月 14 日，VnEconomy 报道称，除预包装商品外，GO! 超市已推出按重量散卖的软糖、巧克力和果冻，每公斤价格在 65,000 至 250,000 越南盾之间。WinMart 代表表示，越南本地商品占其商品结构的近 90%。</p>\n<p>散称销售允许顾客按预算灵活购买。例如，单价 200,000 越南盾/公斤的糖果，顾客可花 30,000 越南盾购买 150 克。门店可在每公斤单价旁增设小份参考价，并跟踪购买人数与销售重量。</p>\n\n<h2>国际</h2>\n<h3>美国预计圣诞前周六将有 1.738 亿人购物</h3>\n<p>12 月 14 日，美国零售联合会 (NRF) 与 Prosper Insights &amp; Analytics 发布针对 12 月 19 日“超级星期六 (Super Saturday)”的预测。预计购物人数较去年同日的 1.589 亿人增加 1,490 万。</p>\n<figure data-m2s-chart=\"super-saturday-2026\"></figure>\n<p>人数最多的群体计划同时使用线上与线下渠道，达 8,030 万人；约 5,060 万人仅线下购物，4,290 万人仅线上购物。该调查于 11 月 30 日至 12 月 8 日覆盖 7,819 名成年人，误差范围为正负 1.1 个百分点。</p>\n<p>学习零售数据分析的学生需注意渠道重叠问题：若将所有计划线下购物的人数与所有计划线上购物的人数直接相加，会把这 8,030 万人重复计算两次。图中已将受访者拆分为三个互斥群体。</p>\n\n<h3>《纽约时报》携手 Rosalia 在 YouTube 开启系列演唱会</h3>\n<p>12 月 14 日，YouTube 宣布 Rosalia 在《纽约时报》总部录制的七首歌曲表演已在平台独家上线。她是录播音乐系列 <em>Popcast: Encore</em> 的首位嘉宾，配套访谈预计于 12 月 17 日上线。</p>\n<p>分两次上线为观众创造了回访契机。为评估该发行策略的效果，制作团队可统计从演出视频点击跳转至访谈视频的观众比例。</p>\n\n<h2>即将举行的营销活动</h2>\n<h3>12/17 · 胡志明市 | VDCA Conference 的 AI 营销专场</h3>\n<p>VDCA 将举办专场讨论品牌如何利用 AI 触达客户，面向企业高管与营销负责人。</p>\n<p><strong>2026 年 12 月 17 日 08:30–16:00（越南时间，全天会议）</strong> · 胡志明市阮惠街 133 号 Royal Hotel。免费参加，需审核并通过邮件确认席位。</p>\n<p><a href=\"https://svdca.org.vn/vdca-conference-2026/#SECTION31\">报名 VDCA Conference 2026</a></p>\n\n<h3>12/19 · 河内 | 通过 CELEMI Market Rally 测试竞争策略</h3>\n<p>Athena Consulting 举办工作坊，让管理层与销售团队在模拟市场中演练决策。活动限额 20 人。</p>\n<p><strong>2026 年 12 月 19 日 08:30–12:00（越南时间）</strong> · 河内潘周桢路 20 号 Hilton Garden Inn。费用每人 200 万越南盾，两人组享 8 折，三人及以上组享 7 折。</p>\n<p><a href=\"https://athenaconsulting.vn/marketrallydemo/#dang-ky\">报名 CELEMI Market Rally 工作坊</a></p>",
+    "charts": [
+      {
+        "id": "super-saturday-2026",
+        "type": "bar",
+        "title": "美国消费者计划在 12 月 19 日通过哪些渠道购物？",
+        "subtitle": "2026 年超级星期六预测，每人仅归属一个组别",
+        "unit": "百万人",
+        "x_labels": [
+          "双渠道",
+          "仅线下门店",
+          "仅线上渠道"
+        ],
+        "series": [
+          {
+            "name": "预计购物人数",
+            "values": [
+              80.3,
+              50.6,
+              42.9
+            ]
+          }
+        ],
+        "source": "NRF 与 Prosper Insights & Analytics，2026 年 12 月 14 日发布",
+        "as_of": "2026-12-08"
+      }
+    ],
+    "faq": [
+      {
+        "q": "1.738 亿人是已经完成购物的人数吗？",
+        "a": "不是，该数据是基于 12 月 19 日购物计划的调查预测。"
+      },
+      {
+        "q": "529,796 人次美国访客都是来参加会议的吗？",
+        "a": "不是，该统计涵盖了多种出行目的的访客人次。"
+      }
+    ],
+    "citations": [
+      {
+        "publisher": "青年报 (Tuoi Tre)",
+        "url": "https://tuoitre.vn/tphcm-muon-hop-tac-voi-meta-dung-ai-de-quang-ba-du-lich-100261214101128281.htm",
+        "title": "胡志明市提议与 Meta 合作推广旅游",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "publisher": "VnEconomy",
+        "url": "https://vneconomy.vn/doanh-nghiep-ban-le-chu-dong-don-dau-suc-mua-dip-tet.htm",
+        "title": "零售商提前布局春节消费需求",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "publisher": "National Retail Federation",
+        "url": "https://nrf.com/media-center/press-releases/record-174-million-consumers-plan-to-shop-on-super-saturday",
+        "title": "2026 年超级星期六购物计划调查",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "publisher": "YouTube",
+        "url": "https://blog.youtube/culture-and-trends/watch-rosalia-popcast-set-exclusively-youtube/",
+        "title": "Rosalia 揭幕 Popcast: Encore",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "publisher": "VDCA",
+        "url": "https://svdca.org.vn/vdca-conference-2026/",
+        "title": "VDCA Conference 2026 议程",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "publisher": "Athena Consulting",
+        "url": "https://athenaconsulting.vn/marketrallydemo/",
+        "title": "CELEMI Market Rally 工作坊",
+        "accessed_at": "2026-12-15"
+      }
+    ],
+    "quiz": {
+      "prompt": "如果将所有线上购物人数与所有线下门店购物人数直接相加，哪一群体会被重复计算两次？",
+      "options": [
+        "仅线上渠道",
+        "双渠道",
+        "仅线下门店"
+      ],
+      "correctIndex": 1,
+      "explanation": "计划同时使用双渠道的 8,030 万人同时出现在两个总数中。",
+      "diagnosticTag": "omnichannel"
+    }
   }
 }

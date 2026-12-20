@@ -185,5 +185,98 @@
       "explanation": "Code redemptions show use of the offer. Counting individual customers also requires removing repeat users.",
       "diagnosticTag": "do-luong-su-kien"
     }
+  },
+  "zh": {
+    "body_html": "<p>周末两天，约 15 万人次访客走进胡志明市“河粉日 (Pho Day)”美食节。同在胡志明市，零售商 Satra 公布计划在春节前安排逾 60 场流动售货车巡回展销。在北美，一部抢在两部大片之前上映的新片预计将登顶周末票房榜。</p>\n\n<h2>越南</h2>\n<h3>“河粉日”吸引约 15 万人次访客，公布全球河粉地图倡议</h3>\n<p>12 月 13 日晚，“河粉日”美食节在胡志明市黎文八公园落幕。据联合主办方《青年报 (Tuoi Tre)》报道，共有 30 个越南本地及国际品牌参展。12 月 12–13 日两天内，各展位共售出逾 30,000 碗河粉。</p>\n<p>现场观众还可通过互动游戏赢取餐券。对于想追踪节日客流后续是否到店消费的餐饮品牌而言，这些餐券是很好的线索。例如发放美食节专属优惠码，次周即可统计各门店的核销数量。</p>\n<p>15 万人次是整个美食节的累计到访人次，同一人可能多次到场或购买多碗河粉。因此，用售出碗数除以到访人次，无法得出实际购买河粉的独立访客比例。</p>\n\n<h3>Satra 计划至 2027 年 2 月开展六轮促销活动</h3>\n<p>在 12 月 13 日的公开问答节目上，西贡贸易总公司 (Satra) 代表表示，企业计划为丁未春节备货约 4,000 亿越南盾，较去年春节增长 10.8%。需要区分的是，这是计划备货货值，而非实际春节销售额。</p>\n<p>据胡志明市市委新闻门户网站消息，Satra 还计划在 2026 年 12 月至 2027 年 2 月期间开展 60 余场流动售货车行程和六轮促销活动。合作品牌可依据各路线停靠日程，提前向周边居民推送促销预告。</p>\n\n<h2>国际</h2>\n<h3>《Zero A.D.》有望终结《饥饿游戏》的三周连冠</h3>\n<p>12 月 13 日美国公布的估算数据显示，Angel Studios 发行的 <em>Zero A.D.: The Birth of Christ</em> 在美加首周末票房约 1,400 万美元，略高于美联社 (AP) 四舍五入口径下估算票房为 1,320 万美元的 <em>The Hunger Games: Sunrise on the Reaping</em>。</p>\n<figure data-m2s-chart=\"phong-ve-my-canada-1113\"></figure>\n<p>Angel Studios 避开了 <em>Avengers: Doomsday</em> 与 <em>Dune: Part Three</em> 同期对决，抢占了前一个周末档期。美联社报道称片方还允许粉丝购票赠送他人，但目前缺乏赠票收入的拆分数据，难以评估该活动的具体贡献。</p>\n\n<h3>IMAX 贡献《奥德赛》北美重映周末票房的 80%</h3>\n<p>环球影业 (Universal) 采取了不同策略，在 12 月将 <em>The Odyssey</em> 带回院线重映。据 The Numbers 12 月 13 日数据显示，片方预计重映首周末票房为 325 万美元；IMAX 表示其银幕（含 70 毫米胶片放映场次）贡献了其中 80% 的收入。</p>\n<p>对营销人而言，票房收入占比与观影人次占比未必一致。若要评估观众对 IMAX 体验的真实偏好，还需结合不同制式的票价、座位数与排片场次。</p>\n\n<h2>即将举行的营销活动</h2>\n<h3>12/15 · 线上 | 快消品牌春节购物数据解读</h3>\n<p>次日，INTAGE 越南将讲解如何解读 i-Panel 在春节前、中、后三个阶段的消费数据。筹备 2027 年春节的品牌团队可使用越南语向讲师提问，活动提供英语同传。</p>\n<p><strong>2026 年 12 月 15 日 10:00–11:30（越南时间）</strong> · Zoom · 免费。</p>\n<p><a href=\"https://forms.cloud.microsoft/r/3E88Ppizum\">报名 INTAGE 越南“春节购物篮”线上研讨会</a></p>\n\n<h3>12/17 · 胡志明市 | VDCA Conference 2026 的 AI 营销专场</h3>\n<p>VDCA“AI 驱动营销”专场面向关注 AI 获客的企业高管与营销负责人，主办方审核报名后通过邮件确认席位。</p>\n<p><strong>2026 年 12 月 17 日 08:30–16:00（越南时间，全天会议）</strong> · 胡志明市阮惠街 133 号 Royal Hotel · 免费。</p>\n<p><a href=\"https://svdca.org.vn/vdca-conference-2026/#SECTION31\">报名 VDCA Conference 2026</a></p>",
+    "charts": [
+      {
+        "id": "phong-ve-my-canada-1113",
+        "type": "horizontal_bar",
+        "title": "美国和加拿大周末票房前五名影片",
+        "subtitle": "2026 年 12 月 11–13 日估算，按美联社四舍五入口径",
+        "unit": "百万美元",
+        "x_labels": [
+          "Zero A.D.",
+          "Hunger Games",
+          "Focker In-Law",
+          "Hexed",
+          "Ebenezer"
+        ],
+        "series": [
+          {
+            "name": "估算票房收入",
+            "values": [
+              14,
+              13.2,
+              6,
+              4.5,
+              3.6
+            ]
+          }
+        ],
+        "source": "Rentrak（经美联社援引），2026 年 12 月 13 日",
+        "as_of": "2026-12-13"
+      }
+    ],
+    "faq": [
+      {
+        "q": "能否根据售出碗数算出购买河粉的访客比例？",
+        "a": "需要独立买家数和独立访客数。一人可能买多碗，也可能多次到访。"
+      },
+      {
+        "q": "周末票房数据已经是最终值了吗？",
+        "a": "图表采用 12 月 13 日美国公布的周末估算值，最终结果可能有所调整。"
+      }
+    ],
+    "citations": [
+      {
+        "publisher": "青年报 (Tuoi Tre)",
+        "url": "https://tuoitre.vn/cong-bo-sang-kien-ban-do-pho-toan-cau-ngay-cua-pho-2026-don-gan-150000-luot-khach-hen-gap-nam-sau-100261213210053877.htm",
+        "title": "2026 年河粉日与全球河粉地图倡议",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "HCMCPV",
+        "url": "https://www.hcmcpv.org.vn/tin-tuc/tphcm-binh-on-thi-truong-cham-lo-an-sinh-dip-tet-dinh-mui-2027-1491946187",
+        "title": "胡志明市筹备 2027 年丁未春节商品供应",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "美联社 (Associated Press)",
+        "url": "https://apnews.com/article/8fba3f81d81f5d8bc26acfedf1820378",
+        "title": "12 月 13 日美加周末票房估算",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "The Numbers",
+        "url": "https://www.the-numbers.com/news/261930830-Weekend-projections-Zero-A-D-set-to-take-first-place-with-14-million",
+        "title": "12 月 13 日片方周末票房预测",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "INTAGE Vietnam",
+        "url": "https://intage.com.vn/vi/webinar-tet-2027-cau-chuyen-chua-ke-ve-gio-hang-tet/",
+        "title": "春节购物篮背后未被讲述的故事",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "VDCA",
+        "url": "https://svdca.org.vn/vdca-conference-2026/",
+        "title": "VDCA Conference 2026 议程",
+        "accessed_at": "2026-12-14"
+      }
+    ],
+    "quiz": {
+      "prompt": "以下哪项指标最能直接反映顾客在门店使用了美食节优惠？",
+      "options": [
+        "公园到访人次",
+        "在门店核销的美食节专属优惠码数量",
+        "参展品牌数量",
+        "宣传文章浏览量"
+      ],
+      "correctIndex": 1,
+      "explanation": "专属优惠码核销记录了到店使用优惠的行为；若要统计独立人数，还需去重。",
+      "diagnosticTag": "do-luong-su-kien"
+    }
   }
 }
