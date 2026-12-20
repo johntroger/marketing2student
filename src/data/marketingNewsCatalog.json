@@ -1,7 +1,66 @@
 {
-  "generated_at": "2026-12-19T02:16:48.918Z",
-  "count": 8,
+  "generated_at": "2026-12-20T02:19:14.814Z",
+  "count": 9,
   "items": [
+    {
+      "slug": "tin-marketing-ngay-2026-12-20",
+      "published_at": "2026-12-20T09:19:13+07:00",
+      "reading_minutes": 5,
+      "author_name": "Ban Biên tập Marketing2Student",
+      "cadence": "daily",
+      "period_key": "2026-12-20",
+      "period_range": {
+        "from": "2026-12-20",
+        "to": "2026-12-20"
+      },
+      "focus_tags": [
+        "thi-truong-tieu-dung",
+        "thuong-mai-dien-tu-social"
+      ],
+      "chart_count": 1,
+      "vi": {
+        "title": "Tin Marketing 20/12: J-Town mở cửa, bán lẻ Anh tăng trong tháng 11",
+        "excerpt": "J-Town khai trương tại Tuyên Quang, thương hiệu phát triển social commerce, lượng hàng bán lẻ Anh tăng và người Mỹ mua sắm sát Giáng sinh.",
+        "tldr": "J-Town khai trương tại Tuyên Quang. Lượng hàng bán lẻ Anh tháng 11 tăng 0,3% so với tháng trước. Khảo sát Mỹ dự kiến 173,8 triệu người mua sắm ngày 19/12.",
+        "seo_title": "Tin Marketing 20/12/2026 | J-Town và bán lẻ Anh",
+        "seo_description": "J-Town khai trương tại Tuyên Quang, thương hiệu phát triển social commerce, lượng hàng bán lẻ Anh tăng và người Mỹ mua sắm sát Giáng sinh.",
+        "kpi_strip": [
+          {
+            "label": "Lượng hàng bán lẻ Anh",
+            "value": "+0.3%",
+            "change": "Tháng 11 so với tháng 10",
+            "trend": "up"
+          },
+          {
+            "label": "Khách Mỹ dự định mua đa kênh",
+            "value": "46%",
+            "change": "Trong nhóm dự định mua ngày 19/12",
+            "trend": "neutral"
+          }
+        ]
+      },
+      "en": {
+        "title": "Marketing news, Dec 20: J-Town opens as British retail volumes rise",
+        "excerpt": "J-Town opens in Tuyen Quang, brands develop social commerce, British retail volumes rise and US shoppers prepare for Christmas.",
+        "tldr": "J-Town opens in Tuyen Quang. British retail volumes rose 0.3% in November. A survey projected 173.8 million US shoppers on December 19.",
+        "seo_title": "Marketing news, Dec 20, 2026 | J-Town and UK retail",
+        "seo_description": "J-Town opens in Tuyen Quang, brands develop social commerce, British retail volumes rise and US shoppers prepare for Christmas.",
+        "kpi_strip": [
+          {
+            "label": "British retail sales volumes",
+            "value": "+0.3%",
+            "change": "November versus October",
+            "trend": "up"
+          },
+          {
+            "label": "US shoppers planning both channels",
+            "value": "46%",
+            "change": "Among those planning to shop December 19",
+            "trend": "neutral"
+          }
+        ]
+      }
+    },
     {
       "slug": "tin-marketing-ngay-2026-12-19",
       "published_at": "2026-12-19T09:16:47+07:00",

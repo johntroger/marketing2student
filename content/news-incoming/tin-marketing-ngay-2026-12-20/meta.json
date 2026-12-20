@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-marketing-ngay-2026-12-20",
+  "published_at": "2026-12-20T09:19:13+07:00",
+  "reading_minutes": 5,
+  "author_name": "Ban Biên tập Marketing2Student",
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-20",
+    "period_range": {
+      "from": "2026-12-20",
+      "to": "2026-12-20"
+    },
+    "focus_tags": [
+      "thi-truong-tieu-dung",
+      "thuong-mai-dien-tu-social"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Lượng hàng bán lẻ Anh",
+          "en": "British retail sales volumes"
+        },
+        "value": "+0.3%",
+        "change": {
+          "vi": "Tháng 11 so với tháng 10",
+          "en": "November versus October"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Khách Mỹ dự định mua đa kênh",
+          "en": "US shoppers planning both channels"
+        },
+        "value": "46%",
+        "change": {
+          "vi": "Trong nhóm dự định mua ngày 19/12",
+          "en": "Among those planning to shop December 19"
+        },
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "uk-retail-volume-nov-2026",
+      "type": "bar",
+      "title": {
+        "vi": "Lượng hàng bán lẻ Anh so với tháng trước",
+        "en": "British retail sales volumes versus previous month"
+      },
+      "subtitle": {
+        "vi": "Đã điều chỉnh mùa vụ, bao gồm nhiên liệu",
+        "en": "Seasonally adjusted, including fuel"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%"
+      },
+      "x_labels": {
+        "vi": [
+          "Tháng 9",
+          "Tháng 10",
+          "Tháng 11"
+        ],
+        "en": [
+          "September",
+          "October",
+          "November"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Thay đổi hàng tháng",
+            "en": "Monthly change"
+          },
+          "values": [
+            -0.7,
+            0.6,
+            0.3
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Office for National Statistics, công bố 18/12/2026",
+        "en": "Office for National Statistics, released December 18, 2026"
+      },
+      "as_of": "2026-11-28"
+    }
+  ],
+  "title": {
+    "vi": "Tin Marketing 20/12: J-Town mở cửa, bán lẻ Anh tăng trong tháng 11",
+    "en": "Marketing news, Dec 20: J-Town opens as British retail volumes rise"
+  },
+  "excerpt": {
+    "vi": "J-Town khai trương tại Tuyên Quang, thương hiệu phát triển social commerce, lượng hàng bán lẻ Anh tăng và người Mỹ mua sắm sát Giáng sinh.",
+    "en": "J-Town opens in Tuyen Quang, brands develop social commerce, British retail volumes rise and US shoppers prepare for Christmas."
+  },
+  "tldr": {
+    "vi": "J-Town khai trương tại Tuyên Quang. Lượng hàng bán lẻ Anh tháng 11 tăng 0,3% so với tháng trước. Khảo sát Mỹ dự kiến 173,8 triệu người mua sắm ngày 19/12.",
+    "en": "J-Town opens in Tuyen Quang. British retail volumes rose 0.3% in November. A survey projected 173.8 million US shoppers on December 19."
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "173,8 triệu là số khách thực tế?",
+        "a": "Đây là dự báo từ khảo sát công bố trước ngày 19/12."
+      },
+      {
+        "q": "Số liệu 0,3% của Anh đo điều gì?",
+        "a": "Lượng hàng bán lẻ tháng 11 so với tháng 10 sau điều chỉnh mùa vụ."
+      }
+    ],
+    "en": [
+      {
+        "q": "Is 173.8 million the actual shopper count?",
+        "a": "It is a survey projection published before December 19."
+      },
+      {
+        "q": "What does the UK 0.3% measure?",
+        "a": "The seasonally adjusted change in retail sales volumes from October to November."
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Lượng hàng bán lẻ Anh tháng 11 tăng bao nhiêu so với tháng trước?",
+      "options": [
+        "0,3%",
+        "1,1%",
+        "2,7%"
+      ],
+      "correctIndex": 0,
+      "explanation": "ONS ước tính mức tăng hàng tháng sau điều chỉnh mùa vụ là 0,3%.",
+      "diagnosticTag": "retail-measurement"
+    },
+    "en": {
+      "prompt": "How much did British retail sales volumes rise in November from the previous month?",
+      "options": [
+        "0.3%",
+        "1.1%",
+        "2.7%"
+      ],
+      "correctIndex": 0,
+      "explanation": "The ONS estimated a seasonally adjusted monthly rise of 0.3%.",
+      "diagnosticTag": "retail-measurement"
+    }
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://dttc.sggp.org.vn/vingroup-khai-truong-quan-the-nghi-duong-khoang-nong-tai-tuyen-quang-post140210.html",
+        "publisher": "Sài Gòn Đầu tư Tài chính",
+        "title": "J-Town khai trương tại Tuyên Quang",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://congthuong.vn/social-commerce-mo-loi-cho-thuong-hieu-chinh-phuc-nguoi-dung-485639.html",
+        "publisher": "Báo Công Thương",
+        "title": "Social commerce và thương hiệu",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/november2026",
+        "publisher": "Office for National Statistics",
+        "title": "Bán lẻ Anh tháng 11/2026",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://nrf.com/media-center/press-releases/record-174-million-consumers-plan-to-shop-on-super-saturday",
+        "publisher": "National Retail Federation",
+        "title": "Khảo sát Super Saturday",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://www.passionateinmarketing.com/home-centre-unveils-baddest-sale-campaign-with-gulshan-grover/",
+        "publisher": "Passionate in Marketing",
+        "title": "Chiến dịch Home Centre tại Ấn Độ",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://ticket.evnx.community/events/uan-training-03/buy",
+        "publisher": "UAN",
+        "title": "Đăng ký Stakeholder Management & Influence",
+        "accessed_at": "2026-12-20"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://dttc.sggp.org.vn/vingroup-khai-truong-quan-the-nghi-duong-khoang-nong-tai-tuyen-quang-post140210.html",
+        "publisher": "Sai Gon Investment and Finance",
+        "title": "J-Town opens in Tuyen Quang",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://congthuong.vn/social-commerce-mo-loi-cho-thuong-hieu-chinh-phuc-nguoi-dung-485639.html",
+        "publisher": "Industry and Trade",
+        "title": "Social commerce and brands",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/november2026",
+        "publisher": "Office for National Statistics",
+        "title": "Retail sales in Great Britain, November 2026",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://nrf.com/media-center/press-releases/record-174-million-consumers-plan-to-shop-on-super-saturday",
+        "publisher": "National Retail Federation",
+        "title": "Super Saturday shopping survey",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://www.passionateinmarketing.com/home-centre-unveils-baddest-sale-campaign-with-gulshan-grover/",
+        "publisher": "Passionate in Marketing",
+        "title": "Home Centre campaign in India",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://ticket.evnx.community/events/uan-training-03/buy",
+        "publisher": "UAN",
+        "title": "Stakeholder Management & Influence registration",
+        "accessed_at": "2026-12-20"
+      }
+    ]
+  },
+  "seo": {
+    "title": {
+      "vi": "Tin Marketing 20/12/2026 | J-Town và bán lẻ Anh",
+      "en": "Marketing news, Dec 20, 2026 | J-Town and UK retail"
+    },
+    "description": {
+      "vi": "J-Town khai trương tại Tuyên Quang, thương hiệu phát triển social commerce, lượng hàng bán lẻ Anh tăng và người Mỹ mua sắm sát Giáng sinh.",
+      "en": "J-Town opens in Tuyen Quang, brands develop social commerce, British retail volumes rise and US shoppers prepare for Christmas."
+    }
+  }
+}
