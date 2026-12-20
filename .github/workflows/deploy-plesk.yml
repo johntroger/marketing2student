@@ -76,6 +76,14 @@ jobs:
           fi
           command -v lftp >/dev/null 2>&1 || sudo apt-get install -y -qq --no-install-recommends lftp || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends lftp)
           PREV_DIR="NONE"
+          if [ "${FORCE_FULL_SYNC}" != "true" ]; then
+            if git clone --depth=1 --branch release-production "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ./prev-dist 2>/dev/null; then
+              PREV_DIR="./prev-dist"
+              echo "Using release-production for SHA-256 delta comparison."
+            else
+              echo "Could not clone release-production; falling back to full upload."
+            fi
+          fi
           node scripts/prepare-ftps-delta.mjs ./dist "$PREV_DIR" ./dist-delta
           DELTA_COUNT=$(find ./dist-delta -type f | wc -l)
           TARGET_DIR="${PLESK_FTP_TARGET_DIR%/}"
@@ -86,9 +94,9 @@ jobs:
             local ssl_data="$3"
             local mirror_cmd="echo No non-index delta files"
             if [ "$DELTA_COUNT" -gt 0 ]; then
-              mirror_cmd="mirror --reverse --no-perms --no-umask --no-symlinks --ignore-time --parallel=10 --exclude ^api/config\\.php$ --exclude ^\\.well-known/ ./dist-delta $TARGET_DIR"
+              mirror_cmd="mirror --reverse --no-perms --no-umask --no-symlinks --ignore-time --parallel=3 --exclude ^api/config\\.php$ --exclude ^\\.well-known/ ./dist-delta $TARGET_DIR"
             fi
-            lftp -u "$PLESK_FTP_USERNAME","$PLESK_FTP_PASSWORD" "$PLESK_FTP_SERVER" -e "set cmd:fail-exit true; set ftp:passive-mode true; set ftp:fix-pasv-address true; set ftp:use-mdtm off; set ftp:use-site-utime off; set ftp:use-site-utime2 off; set xfer:clobber on; set ftp:ssl-allow $ssl_allow; set ftp:ssl-force $ssl_force; set ftp:ssl-protect-data $ssl_data; set ssl:verify-certificate true; set ssl:check-hostname true; set ssl:use-sni true; set net:timeout 15; set net:max-retries 2; set net:reconnect-interval-base 2; $mirror_cmd; put ./dist/index.html -o $TARGET_DIR/index.html; bye"
+            lftp -u "$PLESK_FTP_USERNAME","$PLESK_FTP_PASSWORD" "$PLESK_FTP_SERVER" -e "set cmd:fail-exit true; set ftp:passive-mode true; set ftp:fix-pasv-address true; set ftp:use-mdtm off; set ftp:use-site-utime off; set ftp:use-site-utime2 off; set xfer:clobber on; set ftp:ssl-allow $ssl_allow; set ftp:ssl-force $ssl_force; set ftp:ssl-protect-data $ssl_data; set ssl:verify-certificate true; set ssl:check-hostname true; set ssl:use-sni true; set net:timeout 30; set net:max-retries 4; set net:reconnect-interval-base 3; $mirror_cmd; put ./dist/index.html -o $TARGET_DIR/index.html; bye"
           }
           run_lftp true true true
 
