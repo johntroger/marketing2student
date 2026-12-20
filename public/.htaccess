@@ -19,17 +19,12 @@ DirectorySlash Off
     </FilesMatch>
   </IfModule>
 
-  # Phục vụ trực tiếp pre-rendered route HTML (dist/<route>/index.html) mà không bị 301 trailing-slash
+  # Route mọi đường dẫn không phải file tĩnh & không phải /api/ qua og-router.php
+  # để inject OG/SEO meta theo đúng route mà không cần 980+ file <route>/index.html
   RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_URI} ^/(.+?)/?$
-  RewriteCond %{DOCUMENT_ROOT}/%1/index.html -f
-  RewriteRule ^(.+?)/?$ $1/index.html [L]
-
-  # SPA Routing fallback: Route các đường dẫn chưa pre-render về index.html
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_URI} !^/api/
-  RewriteRule ^ index.html [L]
+  RewriteCond %{REQUEST_URI} !^/og-router\.php$
+  RewriteRule ^ og-router.php [L]
 </IfModule>
 
 # Chặn truy cập trực tiếp file nhạy cảm

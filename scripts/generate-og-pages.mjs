@@ -12,14 +12,6 @@ const DIST_DIR = path.resolve('dist');
 const PUBLIC_DIR = path.resolve('public');
 const OG_CACHE_DIR = path.resolve('.cache/og');
 
-function escapeHtml(str) {
-  return String(str || '')
-    .replace(/&/g, '&amp;')
-    .replace(/"/g, '&quot;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-}
-
 function truncateText(str, maxLen) {
   const clean = String(str || '').replace(/\s+/g, ' ').trim();
   if (clean.length <= maxLen) return clean;
@@ -381,71 +373,6 @@ async function renderOgPng(outputPath, cardConfig, fonts) {
   return false;
 }
 
-function injectMetaTags(templateHtml, meta) {
-  const safeTitle = escapeHtml(
-    meta.title.includes('Marketing2Student') ? meta.title : `${meta.title} | Marketing2Student`
-  );
-  const safeDesc = escapeHtml(truncateText(meta.description, 200));
-  const safeUrl = escapeHtml(meta.canonicalUrl);
-  const safeImage = escapeHtml(meta.ogImage);
-  const safeType = escapeHtml(meta.ogType || 'website');
-
-  let html = templateHtml;
-
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`);
-  html = html.replace(
-    /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
-    `<meta name="description" content="${safeDesc}" />`
-  );
-  html = html.replace(
-    /<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:type" content="${safeType}" />`
-  );
-  html = html.replace(
-    /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:url" content="${safeUrl}" />`
-  );
-  html = html.replace(
-    /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:title" content="${safeTitle}" />`
-  );
-  html = html.replace(
-    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:description" content="${safeDesc}" />`
-  );
-  html = html.replace(
-    /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:image" content="${safeImage}" />\n    <meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />`
-  );
-  html = html.replace(
-    /<meta\s+name="twitter:url"\s+content="[^"]*"\s*\/?>/i,
-    `<meta name="twitter:url" content="${safeUrl}" />`
-  );
-  html = html.replace(
-    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
-    `<meta name="twitter:title" content="${safeTitle}" />`
-  );
-  html = html.replace(
-    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
-    `<meta name="twitter:description" content="${safeDesc}" />`
-  );
-  html = html.replace(
-    /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i,
-    `<meta name="twitter:image" content="${safeImage}" />`
-  );
-
-  if (/<link\s+rel="canonical"/i.test(html)) {
-    html = html.replace(
-      /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
-      `<link rel="canonical" href="${safeUrl}" />`
-    );
-  } else {
-    html = html.replace('</head>', `    <link rel="canonical" href="${safeUrl}" />\n  </head>`);
-  }
-
-  return html;
-}
-
 function hasLocalPublicImage(imageUrl) {
   if (!imageUrl || typeof imageUrl !== 'string') return false;
   if (imageUrl.startsWith(BASE_URL)) {
@@ -471,7 +398,6 @@ async function main() {
   }
 
   const startedAt = Date.now();
-  const templateHtml = fs.readFileSync(indexHtmlPath, 'utf8');
   const fonts = loadFonts();
   const data = await loadPlatformDatasets();
 
@@ -881,7 +807,7 @@ async function main() {
   let generatedImages = 0;
   let cachedImages = 0;
   let reusedImages = 0;
-  let generatedPages = 0;
+  const ogRoutes = {};
 
   const BATCH_SIZE = 12;
   for (let i = 0; i < tasks.length; i += BATCH_SIZE) {
@@ -899,18 +825,32 @@ async function main() {
 
         const cleanRoute = task.route.replace(/^\/+|\/+$/g, '');
         if (cleanRoute) {
-          const outHtmlPath = path.join(DIST_DIR, cleanRoute, 'index.html');
-          fs.mkdirSync(path.dirname(outHtmlPath), { recursive: true });
-          fs.writeFileSync(outHtmlPath, injectMetaTags(templateHtml, task.meta), 'utf8');
-          generatedPages++;
+          ogRoutes[`/${cleanRoute}`] = {
+            title: String(task.meta.title || ''),
+            description: truncateText(task.meta.description, 200),
+            canonicalUrl: String(task.meta.canonicalUrl || ''),
+            ogImage: String(task.meta.ogImage || ''),
+            ogType: String(task.meta.ogType || 'website'),
+          };
         }
       })
     );
   }
 
+  const sortedRoutes = Object.fromEntries(
+    Object.keys(ogRoutes)
+      .sort()
+      .map((key) => [key, ogRoutes[key]])
+  );
+  fs.writeFileSync(
+    path.join(DIST_DIR, 'og-routes.json'),
+    JSON.stringify(sortedRoutes),
+    'utf8'
+  );
+
   const elapsedSec = ((Date.now() - startedAt) / 1000).toFixed(2);
   console.log(
-    `OG Pre-render complete in ${elapsedSec}s: ${generatedPages} route HTML files, ${generatedImages} rendered + ${cachedImages} cached 1200x630 PNGs, ${reusedImages} reused existing blog banners.`
+    `OG metadata & thumbnails complete in ${elapsedSec}s: ${Object.keys(sortedRoutes).length} routes in og-routes.json, ${generatedImages} rendered + ${cachedImages} cached 1200x630 PNGs, ${reusedImages} reused existing blog banners.`
   );
 }
 
