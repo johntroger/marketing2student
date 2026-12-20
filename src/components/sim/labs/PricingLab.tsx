@@ -42,15 +42,26 @@ import { PricingTheoryPanel } from '../pricing/TheoryPanel';
 import type { Mission } from '../budget/TheoryPanel';
 import { fmtM, fmtPct } from '../budget/format';
 import { fmtPrice } from '../pricing/format';
+import { useTranslation } from '../../../i18n';
+import {
+  prEventDesc,
+  prEventTitle,
+  prIndInsight,
+  prIndTitle,
+  prMonthLabel,
+  prSegTitle,
+  prTierTitle,
+  simL,
+} from '../simText';
 
 type TabId = 'lineup' | 'survey' | 'demand' | 'campaign' | 'theory';
 
-const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
-  { id: 'lineup', label: 'Bảng giá & tâm lý', icon: <Tag className="w-4 h-4" /> },
-  { id: 'survey', label: 'Khảo sát Van Westendorp', icon: <ClipboardList className="w-4 h-4" /> },
-  { id: 'demand', label: 'Đường cầu & hòa vốn', icon: <TrendingDown className="w-4 h-4" /> },
-  { id: 'campaign', label: 'Chiến dịch 6 tháng', icon: <CalendarRange className="w-4 h-4" /> },
-  { id: 'theory', label: 'Lý thuyết & bài tập', icon: <BookOpen className="w-4 h-4" /> },
+const TAB_ITEMS: { id: TabId; label: { vi: string; en: string; zh: string }; icon: React.ReactNode }[] = [
+  { id: 'lineup', label: { vi: 'Bảng giá & tâm lý', en: 'Pricing & Psych', zh: '定价与心理' }, icon: <Tag className="w-4 h-4" /> },
+  { id: 'survey', label: { vi: 'Khảo sát Van Westendorp', en: 'Van Westendorp', zh: 'Van Westendorp 调研' }, icon: <ClipboardList className="w-4 h-4" /> },
+  { id: 'demand', label: { vi: 'Đường cầu & hòa vốn', en: 'Demand & Breakeven', zh: '需求与保本' }, icon: <TrendingDown className="w-4 h-4" /> },
+  { id: 'campaign', label: { vi: 'Chiến dịch 6 tháng', en: '6-Month Campaign', zh: '6 个月战役' }, icon: <CalendarRange className="w-4 h-4" /> },
+  { id: 'theory', label: { vi: 'Lý thuyết & bài tập', en: 'Theory & Exercises', zh: '理论与练习' }, icon: <BookOpen className="w-4 h-4" /> },
 ];
 
 const SANDBOX_EVENTS = EVENTS.filter((e) => ['normal', 'peak', 'megasale', 'slump', 'cost'].includes(e.id));
@@ -59,11 +70,16 @@ function templates(id: IndustryId): { id: string; label: string; hint: string; b
   const ind = INDUSTRY_MAP[id];
   const leg = legacyPlan(ind);
   return [
-    { id: 'legacy', label: 'Bảng giá cũ', hint: 'Giá vốn × hệ số, giá tròn, khuyến mãi quanh năm', build: () => leg },
+    {
+      id: 'legacy',
+      label: simL('Bảng giá cũ', 'Legacy', '原定价'),
+      hint: simL('Giá vốn × hệ số, giá tròn, khuyến mãi quanh năm', 'Cost-plus, round prices, nonstop promo', '成本加成、取整价格、常年促销'),
+      build: () => leg,
+    },
     {
       id: 'nopromo',
-      label: 'Bỏ khuyến mãi',
-      hint: 'Giữ giá thực trả như cũ nhưng hạ giá niêm yết, không giảm giá nữa',
+      label: simL('Bỏ khuyến mãi', 'No promo', '取消促销'),
+      hint: simL('Giữ giá thực trả như cũ nhưng hạ giá niêm yết, không giảm giá nữa', 'Lower list price to match net paid price with 0% promo', '下调标价至原实付价并停止打折'),
       build: () => ({
         ...clonePlan(leg),
         promoPct: 0,
@@ -72,8 +88,8 @@ function templates(id: IndustryId): { id: string; label: string; hint: string; b
     },
     {
       id: 'psych',
-      label: 'Đủ bộ tâm lý',
-      hint: 'Giá lẻ ở gói thấp, chim mồi đẩy gói giữa, mỏ neo đầu bảng',
+      label: simL('Đủ bộ tâm lý', 'Full psych', '心理组合'),
+      hint: simL('Giá lẻ ở gói thấp, chim mồi đẩy gói giữa, mỏ neo đầu bảng', 'Charm on entry, decoy on middle, top-end anchor', '低档尾数、中档诱饵、顶格锚点'),
       build: () => {
         const p = clonePlan(leg);
         p.promoPct = 0;
@@ -113,6 +129,7 @@ function readInitial(params: URLSearchParams) {
 }
 
 export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
+  const { tx, lang: language } = useTranslation();
   const [searchParams] = useSearchParams();
   const initial = useMemo(() => readInitial(searchParams), []); // eslint-disable-line react-hooks/exhaustive-deps
   const core = useSimCore<PricingCampaignState, PricingCampaignReport>(lab.slug);
@@ -169,7 +186,11 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     setTab('campaign');
     setNotice({
       ok: true,
-      msg: `Đã mở chiến dịch 6 tháng cho ${ind.brandVi}. Bạn bắt đầu từ bảng giá cũ và giá tham chiếu khách đã quen với khuyến mãi ${ind.legacy.promoPct}%. Chỉnh ở tab Bảng giá rồi bấm Chốt tháng 1.`,
+      msg: tx({
+        vi: `Đã mở chiến dịch 6 tháng cho ${ind.brandVi}. Bạn bắt đầu từ bảng giá cũ và giá tham chiếu khách đã quen với khuyến mãi ${ind.legacy.promoPct}%. Chỉnh ở tab Bảng giá rồi bấm Chốt tháng 1.`,
+        en: `Started 6-month campaign for ${ind.brandVi}. You begin from legacy pricing and reference prices anchored to ${ind.legacy.promoPct}% off. Adjust in Pricing & Psych then commit Month 1.`,
+        zh: `已开启 ${ind.brandVi} 的 6 个月战役。品牌从旧定价及习惯了 ${ind.legacy.promoPct}% 折扣的参考价起步，调整后点击确认第 1 月。`,
+      }),
     });
   };
 
@@ -181,11 +202,16 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     if (plans.length < MONTHS) {
       const realized = simulateCampaign(ind, next.setup, plans, next.noiseSeed);
       const last = realized.months[realized.months.length - 1];
+      const committedLbl = prMonthLabel(plans.length - 1, MONTH_LABELS[plans.length - 1]);
+      const nextLbl = prMonthLabel(plans.length, MONTH_LABELS[plans.length]);
+      const nextEvTitle = prEventTitle(next.setup.events[plans.length], EVENT_MAP[next.setup.events[plans.length]].titleVi);
       setNotice({
         ok: true,
-        msg: `Đã chốt ${MONTH_LABELS[plans.length - 1].toLowerCase()}: lợi nhuận thực tế ${fmtM(last.outcome.profitM)}, thị phần ${fmtPct(last.outcome.marketSharePct, 1)}. ${
-          MONTH_LABELS[plans.length]
-        }: ${EVENT_MAP[next.setup.events[plans.length]].titleVi}.`,
+        msg: tx({
+          vi: `Đã chốt ${committedLbl.toLowerCase()}: lợi nhuận thực tế ${fmtM(last.outcome.profitM)}, thị phần ${fmtPct(last.outcome.marketSharePct, 1)}. ${nextLbl}: ${nextEvTitle}.`,
+          en: `Committed ${committedLbl}: realized profit ${fmtM(last.outcome.profitM)}, share ${fmtPct(last.outcome.marketSharePct, 1)}. Next (${nextLbl}): ${nextEvTitle}.`,
+          zh: `已确认 ${committedLbl}：实际利润 ${fmtM(last.outcome.profitM)}，份额 ${fmtPct(last.outcome.marketSharePct, 1)}。下月（${nextLbl}）：${nextEvTitle}。`,
+        }),
       });
       return;
     }
@@ -212,7 +238,14 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       return;
     }
     core.openResearch(campaignActive);
-    setNotice({ ok: true, msg: 'Đã mở Nghiên cứu thị trường: tham số độ nhạy giá và cường độ từng hiệu ứng của 4 ngành (tab Lý thuyết) và lịch biến cố chiến dịch.' });
+    setNotice({
+      ok: true,
+      msg: tx({
+        vi: 'Đã mở Nghiên cứu thị trường: tham số độ nhạy giá và cường độ từng hiệu ứng của 4 ngành (tab Lý thuyết) và lịch biến cố chiến dịch.',
+        en: 'Market Research unlocked: elasticities and effect coefficients for all 4 industries (Theory tab) plus the campaign event schedule.',
+        zh: '已解锁市场调研：4 大行业弹性与心理效应参数（理论页）及战役事件日程。',
+      }),
+    });
   };
 
   const handleQuantHint = () => {
@@ -227,7 +260,11 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     setUsedOptimizer(true);
     setNotice({
       ok: true,
-      msg: `Đã đặt bảng giá tham chiếu: lợi nhuận tháng ổn định ${fmtM(before)} → ${fmtM(opt.profitM)}. Hãy giải thích vì sao nó chọn từng mức giá. Lưu ý: dùng gợi ý thì chiến dịch tối đa hạng B.`,
+      msg: tx({
+        vi: `Đã đặt bảng giá tham chiếu: lợi nhuận tháng ổn định ${fmtM(before)} → ${fmtM(opt.profitM)}. Hãy giải thích vì sao nó chọn từng mức giá. Lưu ý: dùng gợi ý thì chiến dịch tối đa hạng B.`,
+        en: `Applied benchmark pricing: steady-state profit ${fmtM(before)} → ${fmtM(opt.profitM)}. Note: using the hint caps campaign grade at B.`,
+        zh: `已载入基准定价：稳态月利润 ${fmtM(before)} → ${fmtM(opt.profitM)}。提示：使用优化提示后战役最高评 B 级。`,
+      }),
     });
   };
 
@@ -243,9 +280,16 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     const url = `${window.location.origin}/mo-phong-marketing/${lab.slug}?${params.toString()}`;
     try {
       await navigator.clipboard.writeText(url);
-      setNotice({ ok: true, msg: 'Đã sao chép link bảng giá. Gửi cho sinh viên để cả lớp bắt đầu từ cùng một điểm.' });
+      setNotice({
+        ok: true,
+        msg: tx({
+          vi: 'Đã sao chép link bảng giá. Gửi cho sinh viên để cả lớp bắt đầu từ cùng một điểm.',
+          en: 'Scenario link copied. Share it so everyone starts from the same baseline.',
+          zh: '方案链接已复制，可分享给同学从同一基准起步。',
+        }),
+      });
     } catch {
-      setNotice({ ok: true, msg: `Link bảng giá: ${url}` });
+      setNotice({ ok: true, msg: `${tx({ vi: 'Link bảng giá', en: 'Scenario link', zh: '方案链接' })}: ${url}` });
     }
   };
 
@@ -320,58 +364,102 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     const anchorEffect = effects.find((e) => e.id === 'anchor')?.deltaM ?? 0;
     const curve = tab === 'theory' ? tierCurve(ctx, 1 as TierIdx) : null;
     const bestMid = curve ? curve.reduce((a, b) => (b.profitM > a.profitM ? b : a)).price : null;
+    const t0 = prTierTitle(ind.id, 0, ind.tiers[0].titleVi);
+    const t1 = prTierTitle(ind.id, 1, ind.tiers[1].titleVi);
+    const t2 = prTierTitle(ind.id, 2, ind.tiers[2].titleVi);
     return [
       {
         id: 'vw',
-        title: 'Đặt giá gói giữa trong khoảng khách chấp nhận',
-        detail: `Chạy khảo sát Van Westendorp cho gói ${ind.tiers[1].titleVi} với mẫu từ 150 người, và giá gói đó nằm giữa PMC và PME.`,
+        title: tx({ vi: 'Đặt giá gói giữa trong khoảng khách chấp nhận', en: 'Price middle tier inside acceptable range', zh: '中档定价落入可接受区间' }),
+        detail: tx({
+          vi: `Chạy khảo sát Van Westendorp cho gói ${ind.tiers[1].titleVi} với mẫu từ 150 người, và giá gói đó nằm giữa PMC và PME.`,
+          en: `Run Van Westendorp on ${t1} (n ≥ 150) and keep its price between PMC and PME.`,
+          zh: `对「${t1}」运行 n ≥ 150 调研，并使价格位于 PMC 与 PME 之间。`,
+        }),
         done: vw !== null && vw.pmc !== null && vw.pme !== null && plan.prices[1] >= vw.pmc && plan.prices[1] <= vw.pme,
       },
       {
         id: 'decoy',
-        title: 'Thiết kế chim mồi đúng nghĩa',
-        detail: 'Chim mồi bị gói mục tiêu lấn át (giá bằng hoặc cao hơn), được chọn dưới 5%, và làm tỷ lệ chọn gói mục tiêu tăng từ 5 điểm % trở lên.',
+        title: tx({ vi: 'Thiết kế chim mồi đúng nghĩa', en: 'Design an effective decoy', zh: '设计有效诱饵档' }),
+        detail: tx({
+          vi: 'Chim mồi bị gói mục tiêu lấn át (giá bằng hoặc cao hơn), được chọn dưới 5%, và làm tỷ lệ chọn gói mục tiêu tăng từ 5 điểm % trở lên.',
+          en: 'Dominated by target (≥ price), chosen <5%, boosting target choice share by ≥5pp.',
+          zh: '被目标压制（价不低于目标），自身占比 <5%，推动目标档占比提升 ≥5pp。',
+        }),
         done: decoyDominated && outcome.mix[di] < 0.05 && decoyGain >= 5,
       },
       {
         id: 'charm',
-        title: 'Dùng giá lẻ đúng chỗ',
-        detail: `Gói ${ind.tiers[0].titleVi} dùng giá lẻ có chữ số đầu thay đổi (ví dụ 49.000đ), gói ${ind.tiers[2].titleVi} dùng giá tròn.`,
+        title: tx({ vi: 'Dùng giá lẻ đúng chỗ', en: 'Apply charm pricing selectively', zh: '合理运用尾数定价' }),
+        detail: tx({
+          vi: `Gói ${ind.tiers[0].titleVi} dùng giá lẻ có chữ số đầu thay đổi (ví dụ 49.000đ), gói ${ind.tiers[2].titleVi} dùng giá tròn.`,
+          en: `Use charm ending on ${t0} and round price on ${t2}.`,
+          zh: `「${t0}」采用首位跳变尾数价，「${t2}」采用取整价。`,
+        }),
         done: isCharm(ind, outcome.options[0].paid) && !isCharm(ind, outcome.options[2].paid),
       },
       {
         id: 'anchor',
-        title: 'Mỏ neo kéo giá tham chiếu',
-        detail: 'Bật mỏ neo, mỏ neo đóng góp dương vào lợi nhuận và được chọn dưới 5%.',
+        title: tx({ vi: 'Mỏ neo kéo giá tham chiếu', en: 'Anchor lifts reference price', zh: '锚点拉升参考价' }),
+        detail: tx({
+          vi: 'Bật mỏ neo, mỏ neo đóng góp dương vào lợi nhuận và được chọn dưới 5%.',
+          en: 'Enable anchor, achieve positive profit contribution, and keep its share <5%.',
+          zh: '启用锚点，带来正利润贡献且自身占比 <5%。',
+        }),
         done: ai >= 0 && anchorEffect > 0 && outcome.mix[ai] < 0.05,
       },
       {
         id: 'promo',
-        title: 'Thoát bẫy khuyến mãi',
-        detail: 'Không giảm giá thường xuyên (khuyến mãi 0%) mà lợi nhuận tháng ổn định vẫn gấp 1,3 lần bảng giá cũ trở lên.',
+        title: tx({ vi: 'Thoát bẫy khuyến mãi', en: 'Escape the discount trap', zh: '跳出促销陷阱' }),
+        detail: tx({
+          vi: 'Không giảm giá thường xuyên (khuyến mãi 0%) mà lợi nhuận tháng ổn định vẫn gấp 1,3 lần bảng giá cũ trở lên.',
+          en: 'Set promo to 0% while reaching ≥1.3× legacy steady-state profit.',
+          zh: '零促销（0%）下稳态月利润仍达原定价 1.3 倍以上。',
+        }),
         done: plan.promoPct === 0 && ctx.steady && outcome.profitM >= 1.3 * legacyOutcome.profitM,
       },
       {
         id: 'curve',
-        title: 'Tìm giá lãi nhất của gói giữa',
-        detail: `Giá gói ${ind.tiers[1].titleVi} nằm trong ±5% mức giá lãi nhất của đường lợi nhuận (tab Đường cầu), các yếu tố khác giữ nguyên.`,
+        title: tx({ vi: 'Tìm giá lãi nhất của gói giữa', en: 'Hit the middle-tier profit peak', zh: '定位中档利润峰值' }),
+        detail: tx({
+          vi: `Giá gói ${ind.tiers[1].titleVi} nằm trong ±5% mức giá lãi nhất của đường lợi nhuận (tab Đường cầu), các yếu tố khác giữ nguyên.`,
+          en: `Keep ${t1} within ±5% of its profit curve peak (Demand tab).`,
+          zh: `使「${t1}」价格位于需求页利润曲线峰值 ±5% 以内。`,
+        }),
         done: bestMid !== null && Math.abs(plan.prices[1] / bestMid - 1) <= 0.05,
       },
       {
         id: 'nearopt',
-        title: 'Tự tìm bảng giá gần tối ưu',
-        detail: 'Lợi nhuận tháng ổn định đạt ít nhất 92% bảng giá tham chiếu, không dùng nút gợi ý tối ưu.',
+        title: tx({ vi: 'Tự tìm bảng giá gần tối ưu', en: 'Find a near-optimal lineup yourself', zh: '独立找到近优定价' }),
+        detail: tx({
+          vi: 'Lợi nhuận tháng ổn định đạt ít nhất 92% bảng giá tham chiếu, không dùng nút gợi ý tối ưu.',
+          en: 'Reach ≥92% of benchmark steady profit without clicking the hint button.',
+          zh: '不使用优化提示达到基准稳态利润 92% 以上。',
+        }),
         done: !usedOptimizer && optProfit !== null && optProfit > 0 && ctx.steady && outcome.profitM >= 0.92 * optProfit,
       },
-      { id: 'quiz', title: 'Tính sản lượng hòa vốn khi giảm giá', detail: 'Làm bài tập bên dưới, sai số tối đa ±1 điểm %.', done: quizSolved },
+      {
+        id: 'quiz',
+        title: tx({ vi: 'Tính sản lượng hòa vốn khi giảm giá', en: 'Solve the breakeven volume quiz', zh: '完成降价保本计算题' }),
+        detail: tx({
+          vi: 'Làm bài tập bên dưới, sai số tối đa ±1 điểm %.',
+          en: 'Complete the exercise below within ±1pp.',
+          zh: '完成下方计算题，误差不超过 ±1 个百分点。',
+        }),
+        done: quizSolved,
+      },
       {
         id: 'campaign',
-        title: 'Hoàn thành chiến dịch 6 tháng hạng A trở lên',
-        detail: 'Đạt từ 75/100: thu được ít nhất 75% phần giá trị tăng thêm mà kế hoạch tham chiếu tạo ra so với bảng giá cũ.',
+        title: tx({ vi: 'Hoàn thành chiến dịch 6 tháng hạng A trở lên', en: 'Finish 6-month campaign with Grade A+', zh: '6 个月战役获 A 及以上' }),
+        detail: tx({
+          vi: 'Đạt từ 75/100: thu được ít nhất 75% phần giá trị tăng thêm mà kế hoạch tham chiếu tạo ra so với bảng giá cũ.',
+          en: 'Score ≥75/100 by capturing ≥75% of the benchmark’s incremental value.',
+          zh: '得分 ≥75/100：取得基准方案相对旧定价至少 75% 的增量价值。',
+        }),
         done: report !== null && (report.grade === 'A' || report.grade === 'S'),
       },
     ];
-  }, [survey, plan, ctx, outcome, effects, tab, ind, legacyOutcome, usedOptimizer, optProfit, quizSolved, report]);
+  }, [survey, plan, ctx, outcome, effects, tab, ind, legacyOutcome, usedOptimizer, optProfit, quizSolved, report, language]);
 
   const selectCls = 'w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold disabled:opacity-60';
   const busy = campaignActive || computing;
@@ -380,7 +468,11 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   const { banner: resumeBanner } = useSimAutosave({
     slug: lab.slug,
     data: { ...core.coreSave, industryId, eventId, plan, tab, survey, quizSolved },
-    label: campaign ? `chiến dịch đang chạy (đã chốt ${campaign.plans.length} kỳ)` : report ? `đã có kết quả chiến dịch, hạng ${report.grade}` : 'đang thử ở Sandbox',
+    label: campaign
+      ? tx({ vi: `chiến dịch đang chạy (đã chốt ${campaign.plans.length} kỳ)`, en: `campaign active (${campaign.plans.length} committed)`, zh: `战役进行中（已确认 ${campaign.plans.length} 月）` })
+      : report
+        ? tx({ vi: `đã có kết quả chiến dịch, hạng ${report.grade}`, en: `campaign finished, grade ${report.grade}`, zh: `战役已结束，评级 ${report.grade}` })
+        : tx({ vi: 'đang thử ở Sandbox', en: 'exploring in Sandbox', zh: '沙盒演练中' }),
     fromShareLink: [...searchParams.keys()].length > 0,
     apply: (d) => {
       if (d.industryId !== undefined) setIndustryId(d.industryId);
@@ -413,73 +505,86 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
         <aside className="lg:col-span-4 xl:col-span-3 bg-white rounded-2xl shadow-soft border border-slate-200 p-5 space-y-4 lg:sticky lg:top-20">
           <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
             <Sliders className="w-4 h-4 text-brand-600" />
-            {campaignActive ? `Quyết định ${MONTH_LABELS[mIndex].toLowerCase()}` : 'Thiết lập'}
+            {campaignActive
+              ? tx({ vi: `Quyết định ${MONTH_LABELS[mIndex].toLowerCase()}`, en: `Decision ${prMonthLabel(mIndex, MONTH_LABELS[mIndex])}`, zh: `${prMonthLabel(mIndex, MONTH_LABELS[mIndex])} 决策` })
+              : tx({ vi: 'Thiết lập', en: 'Setup', zh: '参数设置' })}
           </h2>
 
           <label className="block">
-            <span className="text-xs font-semibold text-ink-600 block mb-1">Ngành hàng</span>
+            <span className="text-xs font-semibold text-ink-600 block mb-1">{tx({ vi: 'Ngành hàng', en: 'Industry', zh: '所属行业' })}</span>
             <select value={industryId} disabled={busy} onChange={(e) => changeIndustry(e.target.value as IndustryId)} className={selectCls}>
               {INDUSTRIES.map((i) => (
                 <option key={i.id} value={i.id}>
-                  {i.titleVi}
+                  {prIndTitle(i.id, i.titleVi)}
                 </option>
               ))}
             </select>
-            <span className="text-[11px] text-ink-500 block mt-1 leading-snug">{ind.insightVi}</span>
+            <span className="text-[11px] text-ink-500 block mt-1 leading-snug">{prIndInsight(ind.id, ind.insightVi)}</span>
           </label>
 
           {!campaignActive ? (
             <label className="block">
-              <span className="text-xs font-semibold text-ink-600 block mb-1">Bối cảnh thị trường</span>
+              <span className="text-xs font-semibold text-ink-600 block mb-1">{tx({ vi: 'Bối cảnh thị trường', en: 'Market scenario', zh: '市场背景' })}</span>
               <select value={eventId} disabled={computing} onChange={(e) => setEventId(e.target.value)} className={selectCls}>
                 {SANDBOX_EVENTS.map((e) => (
                   <option key={e.id} value={e.id}>
-                    {e.titleVi}
+                    {prEventTitle(e.id, e.titleVi)}
                   </option>
                 ))}
               </select>
               <span className="text-[10.5px] text-ink-500 block mt-1 leading-snug">
-                {ctx.market.current.descVi} Kết quả tính ở trạng thái ổn định: giá tham chiếu của khách đã thích nghi với bảng giá đang đặt.
+                {prEventDesc(ctx.market.current.id, ctx.market.current.descVi)}{' '}
+                {tx({
+                  vi: 'Kết quả tính ở trạng thái ổn định: giá tham chiếu của khách đã thích nghi với bảng giá đang đặt.',
+                  en: 'Evaluated at steady state: reference prices have adapted to your current lineup.',
+                  zh: '按稳态测算：顾客参考价已完全适应当前定价。',
+                })}
               </span>
             </label>
           ) : (
             <div className="rounded-xl bg-brand-50 border border-brand-200 p-2.5 text-[11px] text-brand-900 leading-snug">
-              <b>{ctx.market.current.titleVi}</b>. Giá tham chiếu hiện tại: {ind.segments.map((s, i) => `${s.titleVi} ${fmtPrice(outcome.rows[i].refPrice)}`).join(', ')}.
+              <b>{prEventTitle(ctx.market.current.id, ctx.market.current.titleVi)}</b>.{' '}
+              {tx({ vi: 'Giá tham chiếu hiện tại: ', en: 'Current reference prices: ', zh: '当前参考价：' })}
+              {ind.segments.map((s, i) => `${prSegTitle(ind.id, s.id, s.titleVi)} ${fmtPrice(outcome.rows[i].refPrice)}`).join(', ')}.
             </div>
           )}
 
           <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 text-[11px] space-y-1">
-            <div className="flex justify-between">
-              <span className="text-ink-600">Bảng giá</span>
+            <div className="flex justify-between gap-2">
+              <span className="text-ink-600">{tx({ vi: 'Bảng giá', en: 'Prices', zh: '当前价位' })}</span>
               <b className="tabular-nums text-right">{plan.prices.map((p) => fmtPrice(p)).join(' / ')}</b>
             </div>
             <div className="flex justify-between">
-              <span className="text-ink-600">Lợi nhuận tháng</span>
+              <span className="text-ink-600">{tx({ vi: 'Lợi nhuận tháng', en: 'Monthly profit', zh: '月度利润' })}</span>
               <b className={`tabular-nums ${outcome.profitM >= 0 ? 'text-emerald-700' : 'text-rose-600'}`}>{fmtM(outcome.profitM)}</b>
             </div>
             {!campaignActive && (
               <div className="flex justify-between">
-                <span className="text-ink-600">Bảng giá cũ</span>
+                <span className="text-ink-600">{tx({ vi: 'Bảng giá cũ', en: 'Legacy profit', zh: '原定价利润' })}</span>
                 <b className="tabular-nums text-ink-700">{fmtM(legacyOutcome.profitM)}</b>
               </div>
             )}
             <div className="flex justify-between">
-              <span className="text-ink-600">Khách trả trung bình</span>
+              <span className="text-ink-600">{tx({ vi: 'Khách trả trung bình', en: 'ARPU', zh: '客均实付' })}</span>
               <b className="tabular-nums">{fmtPrice(outcome.arpu)}</b>
             </div>
             <div className="flex justify-between">
-              <span className="text-ink-600">Thị phần so với đối thủ</span>
+              <span className="text-ink-600">{tx({ vi: 'Thị phần so với đối thủ', en: 'Share vs. rival', zh: '相对竞品份额' })}</span>
               <b className="tabular-nums">{fmtPct(outcome.marketSharePct, 1)}</b>
             </div>
             {warnings.length > 0 && (
               <button type="button" onClick={() => setTab('lineup')} className="pt-1 text-[11px] font-bold text-amber-700 hover:underline">
-                {warnings.length} cảnh báo: xem ở tab Bảng giá
+                {tx({
+                  vi: `${warnings.length} cảnh báo: xem ở tab Bảng giá`,
+                  en: `${warnings.length} warnings: view in Pricing tab`,
+                  zh: `${warnings.length} 项警告：前往定价页查看`,
+                })}
               </button>
             )}
           </div>
 
           <div className="pt-2 border-t border-slate-200 space-y-1.5">
-            <span className="text-xs font-bold text-ink-700 block">Phương án mẫu để bắt đầu</span>
+            <span className="text-xs font-bold text-ink-700 block">{tx({ vi: 'Phương án mẫu để bắt đầu', en: 'Starter presets', zh: '快捷预设方案' })}</span>
             <div className="grid grid-cols-3 gap-1.5">
               {tpl.map((t) => (
                 <button
@@ -507,7 +612,7 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
               }}
               className="px-3 py-2 rounded-xl border border-slate-200 hover:border-brand-500 text-[11px] font-bold text-ink-700 inline-flex items-center justify-center gap-1"
             >
-              <RotateCcw className="w-3.5 h-3.5" /> Về bảng giá cũ
+              <RotateCcw className="w-3.5 h-3.5" /> {tx({ vi: 'Về bảng giá cũ', en: 'Reset to legacy', zh: '恢复原定价' })}
             </button>
             {!campaignActive && (
               <button
@@ -515,15 +620,15 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
                 onClick={handleShare}
                 className="px-3 py-2 rounded-xl border border-slate-200 hover:border-brand-500 text-[11px] font-bold text-ink-700 inline-flex items-center justify-center gap-1"
               >
-                <Link2 className="w-3.5 h-3.5" /> Sao chép link bảng giá (cho giảng viên)
+                <Link2 className="w-3.5 h-3.5" /> {tx({ vi: 'Sao chép link bảng giá (cho giảng viên)', en: 'Copy scenario link', zh: '复制方案链接' })}
               </button>
             )}
           </div>
         </aside>
 
         <div className="lg:col-span-8 xl:col-span-9 space-y-5">
-          <div role="tablist" aria-label="Các phần của phòng lab" className="flex flex-wrap gap-2">
-            {TABS.map((t) => (
+          <div role="tablist" aria-label={tx({ vi: 'Các phần của phòng lab', en: 'Lab sections', zh: '实验室板块' })} className="flex flex-wrap gap-2">
+            {TAB_ITEMS.map((t) => (
               <button
                 key={t.id}
                 type="button"
@@ -535,7 +640,7 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
                 }`}
               >
                 {t.icon}
-                {t.label}
+                {tx(t.label)}
                 {t.id === 'campaign' && campaignActive && (
                   <span className="ml-1 px-1.5 py-0.5 rounded-md bg-emerald-500 text-white text-[10px]">
                     {mIndex + 1}/{MONTHS}
@@ -547,8 +652,11 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
 
           {campaignActive && tab !== 'campaign' && (
             <div className="bg-brand-50 border border-brand-200 rounded-xl px-4 py-2.5 text-xs text-brand-900">
-              Đang trong chiến dịch: số liệu dùng bối cảnh {MONTH_LABELS[mIndex].toLowerCase()} ({ctx.market.current.titleVi}) và giá tham chiếu tích lũy từ các tháng trước. Bấm
-              Chốt ở tab Chiến dịch 6 tháng.
+              {tx({
+                vi: `Đang trong chiến dịch: số liệu dùng bối cảnh ${MONTH_LABELS[mIndex].toLowerCase()} (${ctx.market.current.titleVi}) và giá tham chiếu tích lũy từ các tháng trước. Bấm Chốt ở tab Chiến dịch 6 tháng.`,
+                en: `Campaign active: metrics reflect ${prMonthLabel(mIndex, MONTH_LABELS[mIndex])} (${prEventTitle(ctx.market.current.id, ctx.market.current.titleVi)}) with carried-over reference prices. Commit in the Campaign tab.`,
+                zh: `战役进行中：数据反映 ${prMonthLabel(mIndex, MONTH_LABELS[mIndex])}（${prEventTitle(ctx.market.current.id, ctx.market.current.titleVi)}），并继承前期参考价。请在战役页确认提交。`,
+              })}
             </div>
           )}
 

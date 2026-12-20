@@ -33,8 +33,10 @@ const niceTicks = (min: number, max: number, count = 4): number[] => {
   return ticks;
 };
 
+import { simLocale } from '../simText';
+
 const tickLabel = (v: number) =>
-  Math.abs(v) >= 1000 ? `${(v / 1000).toLocaleString('vi-VN', { maximumFractionDigits: 1 })}k` : v.toLocaleString('vi-VN', { maximumFractionDigits: 1 });
+  Math.abs(v) >= 1000 ? `${(v / 1000).toLocaleString(simLocale(), { maximumFractionDigits: 1 })}k` : v.toLocaleString(simLocale(), { maximumFractionDigits: 1 });
 
 /** Small dependency-free line chart with axes, markers and reference lines. */
 export const XYChart: React.FC<{

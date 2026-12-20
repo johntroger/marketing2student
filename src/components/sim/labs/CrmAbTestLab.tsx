@@ -56,25 +56,33 @@ import { CrmCampaignPanel, planSummary, type CrmCampaignReport, type CrmCampaign
 import { CrmTheoryPanel } from '../crm/TheoryPanel';
 import type { Mission } from '../budget/TheoryPanel';
 import { fmtM, fmtNum, fmtPct, fmtVnd } from '../budget/format';
+import { useTranslation } from '../../../i18n';
+import {
+  CRM_AB_VARIANTS,
+  CRM_INDUSTRY_TEXT,
+  crmEventDesc,
+  crmEventTitle,
+  crmMonthLabel,
+} from '../simText';
 
 type TabId = 'rfm' | 'clv' | 'ab' | 'campaign' | 'theory';
 
-const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
-  { id: 'rfm', label: 'Kịch bản RFM', icon: <Users className="w-4 h-4" /> },
-  { id: 'clv', label: 'CLV & đo lường', icon: <LineChart className="w-4 h-4" /> },
-  { id: 'ab', label: 'A/B test', icon: <FlaskConical className="w-4 h-4" /> },
-  { id: 'campaign', label: 'Chiến dịch 6 tháng', icon: <CalendarRange className="w-4 h-4" /> },
-  { id: 'theory', label: 'Lý thuyết & bài tập', icon: <BookOpen className="w-4 h-4" /> },
+const TAB_DEFS: { id: TabId; label: { vi: string; en: string; zh: string }; icon: React.ReactNode }[] = [
+  { id: 'rfm', label: { vi: 'Kịch bản RFM', en: 'RFM plan', zh: 'RFM 触达方案' }, icon: <Users className="w-4 h-4" /> },
+  { id: 'clv', label: { vi: 'CLV & đo lường', en: 'CLV & lift', zh: 'CLV 与增量' }, icon: <LineChart className="w-4 h-4" /> },
+  { id: 'ab', label: { vi: 'A/B test', en: 'A/B testing', zh: 'A/B 测试' }, icon: <FlaskConical className="w-4 h-4" /> },
+  { id: 'campaign', label: { vi: 'Chiến dịch 6 tháng', en: '6-month campaign', zh: '6 个月战役' }, icon: <CalendarRange className="w-4 h-4" /> },
+  { id: 'theory', label: { vi: 'Lý thuyết & bài tập', en: 'Theory & missions', zh: '理论与任务' }, icon: <BookOpen className="w-4 h-4" /> },
 ];
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
-const TEMPLATES: { id: string; label: string; hint: string; build: () => Plan }[] = [
-  { id: 'blast', label: 'Gửi đại trà', hint: 'Mọi nhóm: ZNS 3 tin, voucher 10%', build: () => defaultPlan() },
+const TEMPLATE_DEFS: { id: string; label: { vi: string; en: string; zh: string }; hint: { vi: string; en: string; zh: string }; build: () => Plan }[] = [
+  { id: 'blast', label: { vi: 'Gửi đại trà', en: 'Blast all', zh: '全量群发' }, hint: { vi: 'Mọi nhóm: ZNS 3 tin, voucher 10%', en: 'All segments: ZNS 3×, 10% voucher', zh: '全分群：ZNS 3 次 + 10% 券' }, build: () => defaultPlan() },
   {
     id: 'vip',
-    label: 'Chỉ chăm VIP',
-    hint: 'Champions và Loyal: ZNS 3 tin, voucher 10%',
+    label: { vi: 'Chỉ chăm VIP', en: 'VIP only', zh: '仅维护 VIP' },
+    hint: { vi: 'Champions và Loyal: ZNS 3 tin, voucher 10%', en: 'Champions & Loyal: ZNS 3×, 10% voucher', zh: '核心与忠诚客：ZNS 3 次 + 10% 券' },
     build: () => {
       const p = zeroPlan();
       p.segments.champions = { channel: 'zns', freq: 3, voucherPct: 10 };
@@ -85,8 +93,8 @@ const TEMPLATES: { id: string; label: string; hint: string; build: () => Plan }[
   },
   {
     id: 'winback',
-    label: 'Win-back mạnh',
-    hint: 'At Risk và Ngủ đông: SMS 4 tin, voucher 20%',
+    label: { vi: 'Win-back mạnh', en: 'Win-back', zh: '强力召回' },
+    hint: { vi: 'At Risk và Ngủ đông: SMS 4 tin, voucher 20%', en: 'At Risk & Hibernating: SMS 4×, 20% voucher', zh: '预警与沉睡客：SMS 4 次 + 20% 券' },
     build: () => {
       const p = zeroPlan();
       p.segments.atrisk = { channel: 'sms', freq: 4, voucherPct: 20 };
@@ -125,6 +133,7 @@ function readInitial(params: URLSearchParams) {
 }
 
 export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
+  const { tx } = useTranslation();
   const [searchParams] = useSearchParams();
   const initial = useMemo(() => readInitial(searchParams), []); // eslint-disable-line react-hooks/exhaustive-deps
   const core = useSimCore<CrmCampaignState, CrmCampaignReport>(lab.slug);
@@ -192,7 +201,11 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     setTab('campaign');
     setNotice({
       ok: true,
-      msg: `Đã mở chiến dịch 6 tháng cho ${ind.titleVi}: ${fmtNum(ind.customers)} khách, ${fmtNum(ind.newPerMonth)} khách mới mỗi tháng. Đặt kịch bản tháng 1 ở tab Kịch bản RFM rồi bấm Chốt.`,
+      msg: tx({
+        vi: `Đã mở chiến dịch 6 tháng cho ${ind.titleVi}: ${fmtNum(ind.customers)} khách, ${fmtNum(ind.newPerMonth)} khách mới mỗi tháng. Đặt kịch bản tháng 1 ở tab Kịch bản RFM rồi bấm Chốt.`,
+        en: `Started 6-month CRM campaign for ${CRM_INDUSTRY_TEXT[ind.id] ? tx(CRM_INDUSTRY_TEXT[ind.id].title) : ind.titleVi}: ${fmtNum(ind.customers)} customers, ${fmtNum(ind.newPerMonth)} new/mo. Set Month 1 in RFM plan and lock it in.`,
+        zh: `已开启 ${CRM_INDUSTRY_TEXT[ind.id] ? tx(CRM_INDUSTRY_TEXT[ind.id].title) : ind.titleVi} 6 个月战役：现有客户 ${fmtNum(ind.customers)}，月增新客 ${fmtNum(ind.newPerMonth)}。请在 RFM 方案页设定第 1 月后锁定。`,
+      }),
     });
   };
 
@@ -201,7 +214,14 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     const ab = campaign.setup.ab.find((a) => a.month === mIndex);
     if (ab && pendingShip === null) {
       setTab('ab');
-      setNotice({ ok: false, msg: 'Tháng này có A/B test: chọn Triển khai B hoặc Giữ A trước khi chốt.' });
+      setNotice({
+        ok: false,
+        msg: tx({
+          vi: 'Tháng này có A/B test: chọn Triển khai B hoặc Giữ A trước khi chốt.',
+          en: 'An A/B test is due this month: pick Ship B or Keep A before locking in.',
+          zh: '本月含 A/B 测试决策：锁定前请先选择上线 B 或保留 A。',
+        }),
+      });
       return;
     }
     const decisions = [...campaign.decisions, { plan: { ...plan, segments: { ...plan.segments } }, ship: ab ? pendingShip === true : false }];
@@ -211,11 +231,14 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     if (decisions.length < MONTHS) {
       const realized = simulateCampaign({ ind, setup: next.setup, decisions, noiseSeed: next.noiseSeed });
       const last = realized.months[realized.months.length - 1];
+      const nextEvId = next.setup.events[decisions.length];
       setNotice({
         ok: true,
-        msg: `Đã chốt ${MONTH_LABELS[decisions.length - 1]}: lợi nhuận góp thực tế ${fmtM(last.outcome.profitM, 1)}, lãi tăng thêm ${fmtM(last.outcome.incProfitM, 1)}. ${
-          MONTH_LABELS[decisions.length]
-        }: ${EVENT_MAP[next.setup.events[decisions.length]].titleVi}.`,
+        msg: tx({
+          vi: `Đã chốt ${MONTH_LABELS[decisions.length - 1]}: lợi nhuận góp thực tế ${fmtM(last.outcome.profitM, 1)}, lãi tăng thêm ${fmtM(last.outcome.incProfitM, 1)}. ${MONTH_LABELS[decisions.length]}: ${EVENT_MAP[nextEvId].titleVi}.`,
+          en: `Locked ${crmMonthLabel(decisions.length - 1, MONTH_LABELS[decisions.length - 1])}: realized profit ${fmtM(last.outcome.profitM, 1)}, incr. ${fmtM(last.outcome.incProfitM, 1)}. Next: ${crmEventTitle(nextEvId, EVENT_MAP[nextEvId].titleVi)}.`,
+          zh: `已锁定${crmMonthLabel(decisions.length - 1, MONTH_LABELS[decisions.length - 1])}：实际利润 ${fmtM(last.outcome.profitM, 1)}，增量 ${fmtM(last.outcome.incProfitM, 1)}。下月：${crmEventTitle(nextEvId, EVENT_MAP[nextEvId].titleVi)}。`,
+        }),
       });
       return;
     }
@@ -242,7 +265,14 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
       return;
     }
     core.openResearch(campaignActive);
-    setNotice({ ok: true, msg: 'Đã mở Nghiên cứu thị trường: tham số của cả 4 ngành ở tab Lý thuyết và toàn bộ lịch bối cảnh của chiến dịch.' });
+    setNotice({
+      ok: true,
+      msg: tx({
+        vi: 'Đã mở Nghiên cứu thị trường: tham số của cả 4 ngành ở tab Lý thuyết và toàn bộ lịch bối cảnh của chiến dịch.',
+        en: 'Market Research unlocked: all 4 industry parameters under Theory and the full event schedule.',
+        zh: '已解锁市场调研：可查看全部 4 个行业参数及完整事件日历。',
+      }),
+    });
   };
 
   const handleQuantHint = () => {
@@ -257,7 +287,11 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     setUsedOptimizer(true);
     setNotice({
       ok: true,
-      msg: `Đã đặt kịch bản tham chiếu: giá trị tạo thêm 12 tháng ${fmtM(before)} → ${fmtM(opt.valueM - zeroProj.valueM)}. Thử giải thích vì sao nó không phát voucher cho Champions.`,
+      msg: tx({
+        vi: `Đã đặt kịch bản tham chiếu: giá trị tạo thêm 12 tháng ${fmtM(before)} → ${fmtM(opt.valueM - zeroProj.valueM)}. Thử giải thích vì sao nó không phát voucher cho Champions.`,
+        en: `Applied reference plan: 12-mo incremental value ${fmtM(before)} → ${fmtM(opt.valueM - zeroProj.valueM)}. Try explaining why Champions get 0% vouchers.`,
+        zh: `已应用参考方案：12 个月新增价值 ${fmtM(before)} → ${fmtM(opt.valueM - zeroProj.valueM)}。试着分析为何不给核心客发券。`,
+      }),
     });
   };
 
@@ -272,9 +306,16 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     const url = `${window.location.origin}/mo-phong-marketing/${lab.slug}?${params.toString()}`;
     try {
       await navigator.clipboard.writeText(url);
-      setNotice({ ok: true, msg: 'Đã sao chép link kịch bản. Gửi cho sinh viên để cả lớp bắt đầu từ cùng một phương án.' });
+      setNotice({
+        ok: true,
+        msg: tx({
+          vi: 'Đã sao chép link kịch bản. Gửi cho sinh viên để cả lớp bắt đầu từ cùng một phương án.',
+          en: 'Scenario link copied. Share it so the class starts from the same baseline.',
+          zh: '已复制场景链接，可发给全班从同一设定开始演练。',
+        }),
+      });
     } catch {
-      setNotice({ ok: true, msg: `Link kịch bản: ${url}` });
+      setNotice({ ok: true, msg: `${tx({ vi: 'Link kịch bản:', en: 'Scenario link:', zh: '场景链接：' })} ${url}` });
     }
   };
 
@@ -357,69 +398,82 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     return [
       {
         id: 'sure',
-        title: 'Chăm Champions mà không trợ giá',
-        detail: 'Vẫn gửi tin cho Champions, voucher 0% và lãi tăng thêm của nhóm này dương.',
+        title: tx({ vi: 'Chăm Champions mà không trợ giá', en: 'Engage Champions without subsidizing', zh: '零补贴维护核心客' }),
+        detail: tx({ vi: 'Vẫn gửi tin cho Champions, voucher 0% và lãi tăng thêm của nhóm này dương.', en: 'Contact Champions with 0% voucher and positive incremental profit.', zh: '触达核心客且优惠券 0%，实现正增量利润。' }),
         done: ch.plan.freq > 0 && ch.plan.voucherPct === 0 && ch.incProfitM > 0,
       },
       {
         id: 'persuadable',
-        title: 'Dồn nguồn lực vào nhóm Persuadables',
-        detail: 'Nhóm At Risk mang về lãi tăng thêm cao nhất trong 5 nhóm và lớn hơn 0.',
+        title: tx({ vi: 'Dồn nguồn lực vào nhóm Persuadables', en: 'Focus budget on Persuadables', zh: '聚焦可说服群体 (Persuadables)' }),
+        detail: tx({ vi: 'Nhóm At Risk mang về lãi tăng thêm cao nhất trong 5 nhóm và lớn hơn 0.', en: 'At Risk yields the highest positive incremental profit across segments.', zh: '流失预警客群增量利润居 5 大分群之首且 > 0。' }),
         done: best.id === 'atrisk' && best.incProfitM > 0,
       },
       {
         id: 'sleeping',
-        title: 'Không đánh thức “sleeping dogs”',
-        detail: 'Gửi cho ít nhất 3 nhóm, không nhóm nào bị xếp Sleeping dogs và tỷ lệ chặn/hủy chung dưới 1,5%/tháng.',
+        title: tx({ vi: 'Không đánh thức “sleeping dogs”', en: 'Do not wake “sleeping dogs”', zh: '切勿唤醒“休眠犬”' }),
+        detail: tx({ vi: 'Gửi cho ít nhất 3 nhóm, không nhóm nào bị xếp Sleeping dogs và tỷ lệ chặn/hủy chung dưới 1,5%/tháng.', en: 'Reach ≥3 segments, zero Sleeping dogs, and opt-out rate <1.5%/mo.', zh: '触达 ≥3 分群、无休眠犬且月退订率 < 1.5%。' }),
         done: contacted >= 3 && outcome.rows.every((r) => r.quadrant !== 'sleeping') && outcome.optOutPct < 1.5,
       },
       {
         id: 'holdout',
-        title: 'Chứng minh CRM tạo thêm đơn bằng holdout',
-        detail: 'Holdout từ 5% và khoảng tin cậy 95% của chênh lệch tỷ lệ mua nằm hẳn trên 0 (tab CLV & đo lường).',
+        title: tx({ vi: 'Chứng minh CRM tạo thêm đơn bằng holdout', en: 'Prove lift via holdout group', zh: '通过对照组证实 CRM 增量' }),
+        detail: tx({ vi: 'Holdout từ 5% và khoảng tin cậy 95% của chênh lệch tỷ lệ mua nằm hẳn trên 0 (tab CLV & đo lường).', en: 'Holdout ≥5% with statistically significant positive lift (CLV & lift tab).', zh: '留出 ≥5% 且 95% 置信区间显著为正（见 CLV 页）。' }),
         done: plan.holdoutPct >= 5 && outcome.measurement !== null && outcome.measurement.significant,
       },
       {
         id: 'clv',
-        title: 'Tự tìm kịch bản gần tối ưu cho 12 tháng',
-        detail: 'Giá trị tạo thêm 12 tháng đạt ít nhất 90% mức của kịch bản tham chiếu (cùng holdout), không dùng nút tối ưu.',
+        title: tx({ vi: 'Tự tìm kịch bản gần tối ưu cho 12 tháng', en: 'Reach near-optimal 12-mo value manually', zh: '手动逼近 12 个月最优价值' }),
+        detail: tx({ vi: 'Giá trị tạo thêm 12 tháng đạt ít nhất 90% mức của kịch bản tham chiếu (cùng holdout), không dùng nút tối ưu.', en: 'Achieve ≥90% of reference 12-mo value without clicking optimizer.', zh: '不使用优化器，达到参考方案 90% 以上价值。' }),
         done: !usedOptimizer && optValue !== null && optValue > 0 && valueCreated >= 0.9 * optValue,
       },
       {
         id: 'deal',
-        title: 'Không “nghiện voucher”',
-        detail: 'Sau 12 tháng chỉ số chờ voucher ≤ 0,30 trong khi giá trị tạo thêm vẫn dương.',
+        title: tx({ vi: 'Không “nghiện voucher”', en: 'Avoid voucher addiction', zh: '避免“等券依赖症”' }),
+        detail: tx({ vi: 'Sau 12 tháng chỉ số chờ voucher ≤ 0,30 trong khi giá trị tạo thêm vẫn dương.', en: 'End 12-mo deal index ≤0.30 while keeping value created positive.', zh: '12 个月后等券指数 ≤ 0.30 且创造价值为正。' }),
         done: planProj.endState.dealIndex <= 0.3 && valueCreated > 0,
       },
       {
         id: 'fixed',
-        title: 'Đọc kết quả A/B ở đúng ngày đủ cỡ mẫu',
-        detail: 'Ở tab A/B test, lập kế hoạch có số ngày cần ≤ 28 rồi kéo thanh ngày tới mốc đủ cỡ mẫu.',
+        title: tx({ vi: 'Đọc kết quả A/B ở đúng ngày đủ cỡ mẫu', en: 'Read A/B test at planned sample size', zh: '在达到计划样本量后再解读 A/B' }),
+        detail: tx({ vi: 'Ở tab A/B test, lập kế hoạch có số ngày cần ≤ 28 rồi kéo thanh ngày tới mốc đủ cỡ mẫu.', en: 'Plan ≤28 days on the A/B tab and drag day slider past sample target.', zh: '在 A/B 页规划 ≤28 天并将滑块拖至样本达标日。' }),
         done: milestones.fixedRead,
       },
       {
         id: 'peeking',
-        title: 'Đo cái giá của việc nhìn trộm',
-        detail: 'Chạy mô phỏng Monte Carlo 1.000 thí nghiệm ở mục 3 của tab A/B test.',
+        title: tx({ vi: 'Đo cái giá của việc nhìn trộm', en: 'Quantify the peeking penalty', zh: '量化“偷看结果”的代价' }),
+        detail: tx({ vi: 'Chạy mô phỏng Monte Carlo 1.000 thí nghiệm ở mục 3 của tab A/B test.', en: 'Run the 1,000-test Monte Carlo study on the A/B tab.', zh: '在 A/B 页运行 1,000 次蒙特卡洛模拟。' }),
         done: milestones.peeking,
       },
-      { id: 'quiz', title: 'Tính đúng cỡ mẫu bằng tay', detail: 'Làm bài tập ở mục bên dưới, sai số tối đa ±8%.', done: quizSolved },
+      {
+        id: 'quiz',
+        title: tx({ vi: 'Tính đúng cỡ mẫu bằng tay', en: 'Calculate sample size manually', zh: '手动算对样本量' }),
+        detail: tx({ vi: 'Làm bài tập ở mục bên dưới, sai số tối đa ±8%.', en: 'Solve the Theory exercise within ±8%.', zh: '完成理论页计算题（误差 ≤ ±8%）。' }),
+        done: quizSolved,
+      },
       {
         id: 'campaign',
-        title: 'Hoàn thành chiến dịch 6 tháng hạng A trở lên',
-        detail: 'Đạt từ 75/100: thu được ít nhất 75% phần giá trị tăng thêm mà kế hoạch tham chiếu tạo ra.',
+        title: tx({ vi: 'Hoàn thành chiến dịch 6 tháng hạng A trở lên', en: 'Finish 6-mo campaign with Grade A or S', zh: '以 A 或 S 级完成 6 个月战役' }),
+        detail: tx({ vi: 'Đạt từ 75/100: thu được ít nhất 75% phần giá trị tăng thêm mà kế hoạch tham chiếu tạo ra.', en: 'Score ≥75/100 relative to the oracle benchmark.', zh: '得分 ≥ 75/100。' }),
         done: report !== null && (report.grade === 'A' || report.grade === 'S'),
       },
     ];
-  }, [outcome, plan.holdoutPct, usedOptimizer, optValue, valueCreated, planProj, milestones, quizSolved, report]);
+  }, [outcome, plan.holdoutPct, usedOptimizer, optValue, valueCreated, planProj, milestones, quizSolved, report, tx]);
 
   const campaignTest: CampaignAbTest | null = useMemo(() => {
     if (!campaignActive || !campaign) return null;
     const ab = campaign.setup.ab.find((a) => a.month === mIndex);
     if (!ab) return null;
     const v = AB_VARIANTS.find((x) => x.id === ab.variantId)!;
-    return { monthLabel: MONTH_LABELS[mIndex], variantTitle: v.titleVi, variantDetail: v.detailVi, setup: abSetupFor(ind, ab), ship: pendingShip, onShip: setPendingShip };
-  }, [campaignActive, campaign, mIndex, ind, pendingShip]);
+    const vt = CRM_AB_VARIANTS[v.id];
+    return {
+      monthLabel: crmMonthLabel(mIndex, MONTH_LABELS[mIndex]),
+      variantTitle: vt ? tx(vt.title) : v.titleVi,
+      variantDetail: vt ? tx(vt.detail) : v.detailVi,
+      setup: abSetupFor(ind, ab),
+      ship: pendingShip,
+      onShip: setPendingShip,
+    };
+  }, [campaignActive, campaign, mIndex, ind, pendingShip, tx]);
 
   const selectCls = 'w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold disabled:opacity-60';
   const busy = campaignActive || computing;
@@ -427,7 +481,11 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
   const { banner: resumeBanner } = useSimAutosave({
     slug: lab.slug,
     data: { ...core.coreSave, industryId, eventId, plan, tab, quizSolved, milestones, pendingShip },
-    label: campaign ? `chiến dịch đang chạy (đã chốt ${campaign.decisions.length} kỳ)` : report ? `đã có kết quả chiến dịch, hạng ${report.grade}` : 'đang thử ở Sandbox',
+    label: campaign
+      ? tx({ vi: `chiến dịch đang chạy (đã chốt ${campaign.decisions.length} kỳ)`, en: `campaign active (${campaign.decisions.length} committed)`, zh: `战役进行中（已确认 ${campaign.decisions.length} 期）` })
+      : report
+        ? tx({ vi: `đã có kết quả chiến dịch, hạng ${report.grade}`, en: `campaign finished, grade ${report.grade}`, zh: `战役已结束，评级 ${report.grade}` })
+        : tx({ vi: 'đang thử ở Sandbox', en: 'exploring in Sandbox', zh: '沙盒演练中' }),
     fromShareLink: [...searchParams.keys()].length > 0,
     apply: (d) => {
       if (d.industryId !== undefined) setIndustryId(d.industryId);
@@ -461,11 +519,13 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
         <aside className="lg:col-span-4 xl:col-span-3 bg-white rounded-2xl shadow-soft border border-slate-200 p-5 space-y-4 lg:sticky lg:top-20">
           <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
             <Sliders className="w-4 h-4 text-brand-600" />
-            {campaignActive ? `Quyết định ${MONTH_LABELS[mIndex]}` : 'Thiết lập CRM'}
+            {campaignActive
+              ? tx({ vi: `Quyết định ${MONTH_LABELS[mIndex]}`, en: `${crmMonthLabel(mIndex, MONTH_LABELS[mIndex])} decision`, zh: `${crmMonthLabel(mIndex, MONTH_LABELS[mIndex])}决策` })
+              : tx({ vi: 'Thiết lập CRM', en: 'CRM setup', zh: 'CRM 设定' })}
           </h2>
 
           <label className="block">
-            <span className="text-xs font-semibold text-ink-600 block mb-1">Ngành hàng</span>
+            <span className="text-xs font-semibold text-ink-600 block mb-1">{tx({ vi: 'Ngành hàng', en: 'Industry', zh: '行业' })}</span>
             <select
               value={industryId}
               disabled={busy}
@@ -477,32 +537,33 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
             >
               {INDUSTRIES.map((i) => (
                 <option key={i.id} value={i.id}>
-                  {i.titleVi}
+                  {CRM_INDUSTRY_TEXT[i.id] ? tx(CRM_INDUSTRY_TEXT[i.id].title) : i.titleVi}
                 </option>
               ))}
             </select>
             <span className="text-[11px] text-ink-500 block mt-1 leading-snug">
-              {ind.brandVi}: {fmtNum(ind.customers)} khách, AOV {fmtVnd(ind.aovVnd)}, biên {ind.marginPct}%. {ind.insightVi}
+              {CRM_INDUSTRY_TEXT[ind.id] ? tx(CRM_INDUSTRY_TEXT[ind.id].brand) : ind.brandVi}: {fmtNum(ind.customers)} {tx({ vi: 'khách', en: 'customers', zh: '客户' })}, AOV {fmtVnd(ind.aovVnd)}, {tx({ vi: 'biên', en: 'margin', zh: '毛利' })} {ind.marginPct}%.{' '}
+              {CRM_INDUSTRY_TEXT[ind.id] ? tx(CRM_INDUSTRY_TEXT[ind.id].insight) : ind.insightVi}
             </span>
           </label>
 
           {!campaignActive ? (
             <label className="block">
-              <span className="text-xs font-semibold text-ink-600 block mb-1">Bối cảnh tháng</span>
+              <span className="text-xs font-semibold text-ink-600 block mb-1">{tx({ vi: 'Bối cảnh tháng', en: 'Month event', zh: '当月背景' })}</span>
               <select value={eventId} disabled={computing} onChange={(e) => setEventId(e.target.value)} className={selectCls}>
                 {EVENTS.map((e) => (
                   <option key={e.id} value={e.id}>
-                    {e.titleVi}
+                    {crmEventTitle(e.id, e.titleVi)}
                   </option>
                 ))}
               </select>
-              <span className="text-[10.5px] text-ink-500 block mt-1 leading-snug">{ctx.market.event.descVi}</span>
+              <span className="text-[10.5px] text-ink-500 block mt-1 leading-snug">{crmEventDesc(ctx.market.event.id, ctx.market.event.descVi)}</span>
             </label>
           ) : (
             <div className="rounded-xl bg-brand-50 border border-brand-200 p-2.5 text-[11px] text-brand-900 leading-snug">
-              <b>{ctx.market.event.titleVi}</b>. {fmtNum(outcome.activeCustomers)} khách hoạt động; đã chặn ZNS {fmtPct(ctx.state.optOut.zns * 100, 1)}, hủy email{' '}
-              {fmtPct(ctx.state.optOut.email * 100, 1)}; chỉ số chờ voucher {ctx.state.dealIndex.toFixed(2)}
-              {ctx.state.variantLift !== 0 ? `; mẫu tin đã đổi: ${ctx.state.variantLift > 0 ? '+' : ''}${fmtPct(ctx.state.variantLift * 100)} phản hồi` : ''}.
+              <b>{crmEventTitle(ctx.market.event.id, ctx.market.event.titleVi)}</b>. {fmtNum(outcome.activeCustomers)} {tx({ vi: 'khách hoạt động', en: 'active', zh: '活跃客户' })}; {tx({ vi: 'chặn ZNS', en: 'ZNS opt-out', zh: 'ZNS 退订' })} {fmtPct(ctx.state.optOut.zns * 100, 1)}, {tx({ vi: 'hủy email', en: 'email opt-out', zh: '邮件退订' })}{' '}
+              {fmtPct(ctx.state.optOut.email * 100, 1)}; {tx({ vi: 'chỉ số chờ voucher', en: 'deal index', zh: '等券指数' })} {ctx.state.dealIndex.toFixed(2)}
+              {ctx.state.variantLift !== 0 ? `; ${tx({ vi: 'mẫu tin đã đổi:', en: 'active variant:', zh: '新文案加成：' })} ${ctx.state.variantLift > 0 ? '+' : ''}${fmtPct(ctx.state.variantLift * 100)}` : ''}.
             </div>
           )}
 
@@ -510,13 +571,13 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
             <label className="flex items-start gap-2 text-xs font-semibold text-ink-700 cursor-pointer">
               <input type="checkbox" checked={plan.automation} onChange={(e) => setPlan((p) => ({ ...p, automation: e.target.checked }))} className="accent-brand-600 mt-0.5" />
               <span>
-                Nền tảng marketing automation ({fmtM(ind.automationFeeM)}/tháng)
-                <span className="block text-[10.5px] text-ink-500 font-normal">Gửi theo hành vi (sắp hết sản phẩm, bỏ giỏ, sinh nhật): mức chú ý ×1,45, tỷ lệ chặn ×0,8.</span>
+                {tx({ vi: `Nền tảng marketing automation (${fmtM(ind.automationFeeM)}/tháng)`, en: `Marketing automation (${fmtM(ind.automationFeeM)}/mo)`, zh: `营销自动化平台 (${fmtM(ind.automationFeeM)}/月)` })}
+                <span className="block text-[10.5px] text-ink-500 font-normal">{tx({ vi: 'Gửi theo hành vi (sắp hết sản phẩm, bỏ giỏ, sinh nhật): mức chú ý ×1,45, tỷ lệ chặn ×0,8.', en: 'Triggered flows (reorder, cart, birthday): attention ×1.45, opt-out ×0.8.', zh: '行为触发流程（复购/弃购/生日）：注意力 ×1.45，退订 ×0.8。' })}</span>
               </span>
             </label>
             <div className="space-y-1">
               <div className="flex justify-between text-xs font-semibold">
-                <span>Nhóm đối chứng (holdout)</span>
+                <span>{tx({ vi: 'Nhóm đối chứng (holdout)', en: 'Holdout group', zh: '对照组 (Holdout)' })}</span>
                 <span className="text-brand-600 font-bold tabular-nums">{plan.holdoutPct}%</span>
               </div>
               <input
@@ -527,24 +588,24 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
                 value={plan.holdoutPct}
                 onChange={(e) => setPlan((p) => ({ ...p, holdoutPct: Number(e.target.value) }))}
                 className="w-full accent-brand-600"
-                aria-label="Nhóm đối chứng"
+                aria-label={tx({ vi: 'Nhóm đối chứng', en: 'Holdout group', zh: '对照组比例' })}
               />
-              <div className="text-[10.5px] text-ink-500">Giữ lại ngẫu nhiên không gửi tin để đo phần tăng thêm thật.</div>
+              <div className="text-[10.5px] text-ink-500">{tx({ vi: 'Giữ lại ngẫu nhiên không gửi tin để đo phần tăng thêm thật.', en: 'Randomly suppress messaging to measure true incremental lift.', zh: '随机留出不发送群体以测算真实增量。' })}</div>
             </div>
           </div>
 
           <div className="pt-2 border-t border-slate-200 space-y-1.5">
-            <span className="text-xs font-bold text-ink-700 block">Kịch bản mẫu để bắt đầu</span>
+            <span className="text-xs font-bold text-ink-700 block">{tx({ vi: 'Kịch bản mẫu để bắt đầu', en: 'Quick-start templates', zh: '预设方案模板' })}</span>
             <div className="grid grid-cols-3 gap-1.5">
-              {TEMPLATES.map((t) => (
+              {TEMPLATE_DEFS.map((t) => (
                 <button
                   key={t.id}
                   type="button"
-                  title={t.hint}
+                  title={tx(t.hint)}
                   onClick={() => applyTemplate(t.build)}
                   className="px-1.5 py-1.5 rounded-lg border border-slate-200 hover:border-brand-500 text-[10.5px] font-bold text-ink-700"
                 >
-                  {t.label}
+                  {tx(t.label)}
                 </button>
               ))}
             </div>
@@ -556,14 +617,14 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
               onClick={() => applyTemplate(zeroPlan)}
               className="px-3 py-2 rounded-xl border border-slate-200 hover:border-brand-500 text-[11px] font-bold text-ink-700 inline-flex items-center justify-center gap-1"
             >
-              <RotateCcw className="w-3.5 h-3.5" /> Tắt hết tin
+              <RotateCcw className="w-3.5 h-3.5" /> {tx({ vi: 'Tắt hết tin', en: 'Pause all', zh: '全部暂停' })}
             </button>
             <button
               type="button"
               onClick={() => setTab('rfm')}
               className="px-3 py-2 rounded-xl border border-slate-200 hover:border-brand-500 text-[11px] font-bold text-ink-700 inline-flex items-center justify-center gap-1"
             >
-              <Users className="w-3.5 h-3.5" /> Sửa 5 nhóm
+              <Users className="w-3.5 h-3.5" /> {tx({ vi: 'Sửa 5 nhóm', en: 'Edit segments', zh: '编辑 5 群' })}
             </button>
             {!campaignActive && (
               <button
@@ -571,28 +632,28 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
                 onClick={handleShare}
                 className="col-span-2 px-3 py-2 rounded-xl border border-slate-200 hover:border-brand-500 text-[11px] font-bold text-ink-700 inline-flex items-center justify-center gap-1"
               >
-                <Link2 className="w-3.5 h-3.5" /> Sao chép link kịch bản (cho giảng viên)
+                <Link2 className="w-3.5 h-3.5" /> {tx({ vi: 'Sao chép link kịch bản (cho giảng viên)', en: 'Copy scenario link (for instructors)', zh: '复制场景链接（供教师分享）' })}
               </button>
             )}
           </div>
 
           <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 text-[11px] space-y-1">
             <div className="flex justify-between">
-              <span className="text-ink-600">Lãi tăng thêm tháng này</span>
+              <span className="text-ink-600">{tx({ vi: 'Lãi tăng thêm tháng này', en: 'Monthly incr. profit', zh: '本月增量利润' })}</span>
               <b className={`tabular-nums ${outcome.incProfitM >= 0 ? 'text-emerald-700' : 'text-rose-600'}`}>{fmtM(outcome.incProfitM, 1)}</b>
             </div>
             {!campaignActive && (
               <div className="flex justify-between">
-                <span className="text-ink-600">Giá trị tạo thêm 12 tháng</span>
+                <span className="text-ink-600">{tx({ vi: 'Giá trị tạo thêm 12 tháng', en: '12-mo value created', zh: '12 个月创造价值' })}</span>
                 <b className={`tabular-nums ${valueCreated >= 0 ? 'text-emerald-700' : 'text-rose-600'}`}>{fmtM(valueCreated)}</b>
               </div>
             )}
             <div className="flex justify-between">
-              <span className="text-ink-600">Chặn / hủy đăng ký</span>
+              <span className="text-ink-600">{tx({ vi: 'Chặn / hủy đăng ký', en: 'Opt-out rate', zh: '退订/拉黑率' })}</span>
               <b className={`tabular-nums ${outcome.optOutPct > 2.5 ? 'text-rose-600' : ''}`}>{fmtPct(outcome.optOutPct, 1)}</b>
             </div>
             <div className="flex justify-between">
-              <span className="text-ink-600">Chi phí tin • voucher</span>
+              <span className="text-ink-600">{tx({ vi: 'Chi phí tin • voucher', en: 'Msg cost • vouchers', zh: '消息成本 • 券额' })}</span>
               <b className="tabular-nums">
                 {fmtM(outcome.msgM, 1)} • {fmtM(outcome.voucherM, 1)}
               </b>
@@ -601,8 +662,8 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
         </aside>
 
         <div className="lg:col-span-8 xl:col-span-9 space-y-5">
-          <div role="tablist" aria-label="Các phần của phòng lab" className="flex flex-wrap gap-2">
-            {TABS.map((t) => (
+          <div role="tablist" aria-label={tx({ vi: 'Các phần của phòng lab', en: 'Lab sections', zh: '实验室板块' })} className="flex flex-wrap gap-2">
+            {TAB_DEFS.map((t) => (
               <button
                 key={t.id}
                 type="button"
@@ -614,21 +675,24 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
                 }`}
               >
                 {t.icon}
-                {t.label}
+                {tx(t.label)}
                 {t.id === 'campaign' && campaignActive && (
                   <span className="ml-1 px-1.5 py-0.5 rounded-md bg-emerald-500 text-white text-[10px]">
                     {mIndex + 1}/{MONTHS}
                   </span>
                 )}
-                {t.id === 'ab' && campaignTest && <span className="ml-1 px-1.5 py-0.5 rounded-md bg-amber-500 text-white text-[10px]">cần quyết định</span>}
+                {t.id === 'ab' && campaignTest && <span className="ml-1 px-1.5 py-0.5 rounded-md bg-amber-500 text-white text-[10px]">{tx({ vi: 'cần quyết định', en: 'action', zh: '待决策' })}</span>}
               </button>
             ))}
           </div>
 
           {campaignActive && tab !== 'campaign' && (
             <div className="bg-brand-50 border border-brand-200 rounded-xl px-4 py-2.5 text-xs text-brand-900">
-              Đang trong chiến dịch: số liệu dùng bối cảnh {MONTH_LABELS[mIndex]} ({ctx.market.event.titleVi}) và tệp khách tích lũy từ các tháng trước. Bấm Chốt ở tab Chiến dịch 6
-              tháng.
+              {tx({
+                vi: `Đang trong chiến dịch: số liệu dùng bối cảnh ${MONTH_LABELS[mIndex]} (${ctx.market.event.titleVi}) và tệp khách tích lũy từ các tháng trước. Bấm Chốt ở tab Chiến dịch 6 tháng.`,
+                en: `Campaign active: metrics use ${crmMonthLabel(mIndex, MONTH_LABELS[mIndex])} (${crmEventTitle(ctx.market.event.id, ctx.market.event.titleVi)}) and accumulated customer state. Lock in on the 6-month campaign tab.`,
+                zh: `战役进行中：数据基于${crmMonthLabel(mIndex, MONTH_LABELS[mIndex])}（${crmEventTitle(ctx.market.event.id, ctx.market.event.titleVi)}）与累计客户状态。请在「6 个月战役」页锁定。`,
+              })}
             </div>
           )}
 

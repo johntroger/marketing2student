@@ -2,6 +2,8 @@ import React, { useMemo } from 'react';
 import { Radio, Users } from 'lucide-react';
 import { LIVE_MODES, type LiveMode } from '../../../services/ecomLive/presets';
 import { liveComparison, sweep, type Ctx, type Outcome } from '../../../services/ecomLive/engine';
+import { useTranslation } from '../../../i18n';
+import { ECOM_LIVE_TEXT } from '../simText';
 import { XYChart } from '../budget/charts';
 import { fmtM, fmtNum, fmtPct, fmtX } from '../budget/format';
 
@@ -10,6 +12,7 @@ export const LivePanel: React.FC<{
   outcome: Outcome;
   onPickLive: (mode: LiveMode) => void;
 }> = ({ ctx, outcome: o, onPickLive }) => {
+  const { tx } = useTranslation();
   const modes = useMemo(() => liveComparison(ctx), [ctx]);
   const affCurve = useMemo(() => {
     const xs = Array.from({ length: 16 }, (_, i) => i * 2);
@@ -26,21 +29,21 @@ export const LivePanel: React.FC<{
       <section className="bg-white rounded-2xl shadow-soft border border-slate-200 p-5 space-y-3">
         <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
           <Radio className="w-4 h-4 text-pink-600" />
-          So sánh 4 phương án livestream (cùng giá, mỗi phương án nhập hàng tối ưu)
+          {tx({ vi: 'So sánh 4 phương án livestream (cùng giá, mỗi phương án nhập hàng tối ưu)', en: 'Comparing 4 livestream modes (same price, optimal stock each)', zh: '4 种直播模式对比（同价下各自动优化备货）' })}
         </h3>
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left [&_td]:whitespace-nowrap [&_th]:whitespace-nowrap min-w-[680px]">
             <thead>
               <tr className="border-b border-slate-200 text-ink-500">
-                <th className="py-2 pr-2">Phương án</th>
-                <th className="py-2 px-2 text-right">Người xem</th>
-                <th className="py-2 px-2 text-right">Đơn từ live</th>
-                <th className="py-2 px-2 text-right">Hoàn hủy</th>
-                <th className="py-2 px-2 text-right">GMV live</th>
-                <th className="py-2 px-2 text-right">Chi phí (cố định + hoa hồng)</th>
-                <th className="py-2 px-2 text-right">ROAS báo cáo</th>
-                <th className="py-2 px-2 text-right">Lãi tăng thêm</th>
-                <th className="py-2 pl-2 text-right">Lợi nhuận đợt</th>
+                <th className="py-2 pr-2">{tx({ vi: 'Phương án', en: 'Mode', zh: '方案' })}</th>
+                <th className="py-2 px-2 text-right">{tx({ vi: 'Người xem', en: 'Viewers', zh: '观看数' })}</th>
+                <th className="py-2 px-2 text-right">{tx({ vi: 'Đơn từ live', en: 'Orders', zh: '直播单量' })}</th>
+                <th className="py-2 px-2 text-right">{tx({ vi: 'Hoàn hủy', en: 'Returns', zh: '退货率' })}</th>
+                <th className="py-2 px-2 text-right">GMV</th>
+                <th className="py-2 px-2 text-right">{tx({ vi: 'Chi phí (cố định + hoa hồng)', en: 'Cost (fixed + comm.)', zh: '成本（固定+佣金）' })}</th>
+                <th className="py-2 px-2 text-right">{tx({ vi: 'ROAS báo cáo', en: 'Reported ROAS', zh: '表观 ROAS' })}</th>
+                <th className="py-2 px-2 text-right">{tx({ vi: 'Lãi tăng thêm', en: 'Incr. profit', zh: '增量利润' })}</th>
+                <th className="py-2 pl-2 text-right">{tx({ vi: 'Lợi nhuận đợt', en: 'Wave profit', zh: '波次利润' })}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -52,10 +55,10 @@ export const LivePanel: React.FC<{
                   <tr key={m.mode} className={active ? 'bg-brand-50/60' : ''}>
                     <td className="py-2 pr-2">
                       <button type="button" onClick={() => onPickLive(m.mode)} className="font-bold text-left hover:text-brand-700">
-                        {spec.titleVi}
-                        {active && <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-brand-600 text-white">đang chọn</span>}
+                        {tx(ECOM_LIVE_TEXT[m.mode].title)}
+                        {active && <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-brand-600 text-white">{tx({ vi: 'đang chọn', en: 'active', zh: '当前' })}</span>}
                       </button>
-                      {short && <div className="text-[10px] text-rose-600">Giảm giá chưa đủ {spec.minDiscountPct}%: host không đẩy mạnh, chuyển đổi −50%</div>}
+                      {short && <div className="text-[10px] text-rose-600">{tx({ vi: `Giảm giá chưa đủ ${spec.minDiscountPct}%: host không đẩy mạnh, chuyển đổi −50%`, en: `Discount < ${spec.minDiscountPct}%: host deprioritizes, CVR −50%`, zh: `折扣低于 ${spec.minDiscountPct}%：主播不主推，转化 −50%` })}</div>}
                     </td>
                     <td className="py-2 px-2 text-right tabular-nums">{fmtNum(m.row.sessions)}</td>
                     <td className="py-2 px-2 text-right tabular-nums">{fmtNum(m.row.orders)}</td>
@@ -76,10 +79,10 @@ export const LivePanel: React.FC<{
         {ctx.plan.liveMode !== 'none' && (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
             {[
-              { label: 'Người xem phiên live', value: fmtNum(live.sessions) },
-              { label: 'Tỷ lệ chốt đơn', value: fmtPct(live.cvr * 100, 1) },
-              { label: 'Đơn giao thành công', value: fmtNum(live.delivered) },
-              { label: 'Người theo dõi mới của shop', value: fmtNum(o.newFollowers) },
+              { label: tx({ vi: 'Người xem phiên live', en: 'Live viewers', zh: '观看人数' }), value: fmtNum(live.sessions) },
+              { label: tx({ vi: 'Tỷ lệ chốt đơn', en: 'Conversion rate', zh: '直播转化率' }), value: fmtPct(live.cvr * 100, 1) },
+              { label: tx({ vi: 'Đơn giao thành công', en: 'Delivered orders', zh: '签收单量' }), value: fmtNum(live.delivered) },
+              { label: tx({ vi: 'Người theo dõi mới của shop', en: 'New followers gained', zh: '新增店铺粉丝' }), value: fmtNum(o.newFollowers) },
             ].map((k) => (
               <div key={k.label} className="rounded-xl border border-slate-200 p-3">
                 <div className="text-ink-500">{k.label}</div>
@@ -89,34 +92,40 @@ export const LivePanel: React.FC<{
           </div>
         )}
         <p className="text-[11px] text-ink-500 leading-relaxed">
-          Phiên KOL lớn kéo GMV và ROAS báo cáo đẹp, nhưng khách săn deal hoàn hủy nhiều, host đòi giá độc quyền và một phần khán giả là khách đằng nào cũng
-          mua. Live in-house reach nhỏ nhưng rẻ và tích lũy người theo dõi cho các đợt sau (trong chiến dịch).
+          {tx({
+            vi: 'Phiên KOL lớn kéo GMV và ROAS báo cáo đẹp, nhưng khách săn deal hoàn hủy nhiều, host đòi giá độc quyền và một phần khán giả là khách đằng nào cũng mua. Live in-house reach nhỏ nhưng rẻ và tích lũy người theo dõi cho các đợt sau (trong chiến dịch).',
+            en: 'Mega KOL streams generate eye-catching GMV, yet deal-hunters return more, hosts require exclusive discounts, and part of the audience overlaps organic buyers. In-house live costs less and compounds shop followers.',
+            zh: '头部 KOL 大场能拉出亮眼 GMV，但羊毛党退货高、坑位要求独家低价且含自然重叠客流。品牌自播成本低，并能持续沉淀店铺粉丝资产。',
+          })}
         </p>
       </section>
 
       <section className="bg-white rounded-2xl shadow-soft border border-slate-200 p-5 space-y-3">
         <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
           <Users className="w-4 h-4 text-amber-500" />
-          Hoa hồng affiliate KOC: trả bao nhiêu?
+          {tx({ vi: 'Hoa hồng affiliate KOC: trả bao nhiêu?', en: 'KOC affiliate commission: how much to pay?', zh: '达人联盟佣金该给多少？' })}
         </h3>
         <XYChart
-          title="Affiliate KOC theo % hoa hồng (số hàng nhập tối ưu lại cho từng mức)"
-          subtitle="Hoa hồng càng cao, càng nhiều KOC nhận quảng bá (đường cong chữ S), nhưng bạn trả % đó trên mọi đơn họ mang về, kể cả khách cũ."
+          title={tx({ vi: 'Affiliate KOC theo % hoa hồng (số hàng nhập tối ưu lại cho từng mức)', en: 'KOC affiliate vs. commission % (re-optimized stock)', zh: '达人联盟收益随佣金率变化（自动重算备货）' })}
+          subtitle={tx({ vi: 'Hoa hồng càng cao, càng nhiều KOC nhận quảng bá (đường cong chữ S), nhưng bạn trả % đó trên mọi đơn họ mang về, kể cả khách cũ.', en: 'Higher commissions recruit more KOCs (S-curve), but you pay that % on every order they touch including organic buyers.', zh: '佣金越高吸引更多达人带货（S 曲线），但需对所有归因订单（含自然老客）抽佣。' })}
           series={[
-            { name: 'Lợi nhuận đợt tăng thêm so với không chạy affiliate', color: '#059669', points: affCurve.map((p) => ({ x: p.x, y: p.delta })) },
-            { name: 'Lãi tăng thêm của affiliate', color: '#f59e0b', dashed: true, points: affCurve.map((p) => ({ x: p.x, y: p.inc })) },
+            { name: tx({ vi: 'Lợi nhuận đợt tăng thêm so với không chạy affiliate', en: 'Wave profit delta vs. 0%', zh: '对比 0% 佣金净增利润' }), color: '#059669', points: affCurve.map((p) => ({ x: p.x, y: p.delta })) },
+            { name: tx({ vi: 'Lãi tăng thêm của affiliate', en: 'Affiliate incr. profit', zh: '联盟自身增量利润' }), color: '#f59e0b', dashed: true, points: affCurve.map((p) => ({ x: p.x, y: p.inc })) },
           ]}
           markers={[
-            { x: bestAff.x, y: bestAff.delta, color: '#059669', label: `Tốt nhất: ${bestAff.x}%`, hollow: true },
+            { x: bestAff.x, y: bestAff.delta, color: '#059669', label: tx({ vi: `Tốt nhất: ${bestAff.x}%`, en: `Best: ${bestAff.x}%`, zh: `最优：${bestAff.x}%` }), hollow: true },
           ]}
-          vLines={[{ x: ctx.plan.affiliatePct, color: '#2563eb', label: `Bạn: ${ctx.plan.affiliatePct}%` }]}
-          xLabel="% hoa hồng"
-          yLabel="Triệu đ"
+          vLines={[{ x: ctx.plan.affiliatePct, color: '#2563eb', label: tx({ vi: `Bạn: ${ctx.plan.affiliatePct}%`, en: `You: ${ctx.plan.affiliatePct}%`, zh: `你：${ctx.plan.affiliatePct}%` }) }]}
+          xLabel={tx({ vi: '% hoa hồng', en: 'Commission %', zh: '佣金率 %' })}
+          yLabel={tx({ vi: 'Triệu đ', en: 'M VND', zh: 'M VND' })}
           zeroLine
         />
         <div className="text-[11px] text-ink-600">
-          Hiện tại: {fmtNum(aff.sessions)} lượt xem từ video KOC, {fmtNum(aff.orders)} đơn, hoa hồng {fmtM(aff.commissionM, 1)}, {fmtPct(aff.incremental * 100)} đơn
-          là tăng thêm thật.
+          {tx({
+            vi: `Hiện tại: ${fmtNum(aff.sessions)} lượt xem từ video KOC, ${fmtNum(aff.orders)} đơn, hoa hồng ${fmtM(aff.commissionM, 1)}, ${fmtPct(aff.incremental * 100)} đơn là tăng thêm thật.`,
+            en: `Current: ${fmtNum(aff.sessions)} KOC video views, ${fmtNum(aff.orders)} orders, commission ${fmtM(aff.commissionM, 1)}, ${fmtPct(aff.incremental * 100)} truly incremental.`,
+            zh: `当前：达人视频流量 ${fmtNum(aff.sessions)}，订单 ${fmtNum(aff.orders)}，佣金 ${fmtM(aff.commissionM, 1)}，真实增量 ${fmtPct(aff.incremental * 100)}。`,
+          })}
         </div>
       </section>
     </div>

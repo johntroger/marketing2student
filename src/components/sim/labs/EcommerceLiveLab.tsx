@@ -44,15 +44,25 @@ import { EcomCampaignPanel, type EcomCampaignReport, type EcomCampaignState } fr
 import { EcomTheoryPanel } from '../ecom/TheoryPanel';
 import type { Mission } from '../budget/TheoryPanel';
 import { fmtM, fmtNum, fmtPct, fmtVnd, fmtX } from '../budget/format';
+import { useTranslation } from '../../../i18n';
+import {
+  ECOM_CATEGORY_TEXT,
+  ECOM_LIVE_TEXT,
+  ECOM_PLATFORM_TEXT,
+  ecomEventDesc,
+  ecomEventTitle,
+  ecomShockDesc,
+  ecomShockTitle,
+} from '../simText';
 
 type TabId = 'pnl' | 'pricing' | 'live' | 'campaign' | 'theory';
 
-const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
-  { id: 'pnl', label: 'P&L đợt sale', icon: <Receipt className="w-4 h-4" /> },
-  { id: 'pricing', label: 'Giá & tồn kho', icon: <Boxes className="w-4 h-4" /> },
-  { id: 'live', label: 'Livestream & KOC', icon: <Radio className="w-4 h-4" /> },
-  { id: 'campaign', label: 'Mùa sale 4 đợt', icon: <CalendarRange className="w-4 h-4" /> },
-  { id: 'theory', label: 'Lý thuyết & bài tập', icon: <BookOpen className="w-4 h-4" /> },
+const TAB_DEFS: { id: TabId; label: { vi: string; en: string; zh: string }; icon: React.ReactNode }[] = [
+  { id: 'pnl', label: { vi: 'P&L đợt sale', en: 'Sale P&L', zh: '大促损益 (P&L)' }, icon: <Receipt className="w-4 h-4" /> },
+  { id: 'pricing', label: { vi: 'Giá & tồn kho', en: 'Pricing & stock', zh: '定价与库存' }, icon: <Boxes className="w-4 h-4" /> },
+  { id: 'live', label: { vi: 'Livestream & KOC', en: 'Livestream & KOC', zh: '直播与达人' }, icon: <Radio className="w-4 h-4" /> },
+  { id: 'campaign', label: { vi: 'Mùa sale 4 đợt', en: '4-wave season', zh: '4 波大促赛季' }, icon: <CalendarRange className="w-4 h-4" /> },
+  { id: 'theory', label: { vi: 'Lý thuyết & bài tập', en: 'Theory & missions', zh: '理论与任务' }, icon: <BookOpen className="w-4 h-4" /> },
 ];
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
@@ -113,6 +123,7 @@ const Slider: React.FC<{
 );
 
 export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
+  const { tx } = useTranslation();
   const [searchParams] = useSearchParams();
   const initial = useMemo(() => readInitial(searchParams), []); // eslint-disable-line react-hooks/exhaustive-deps
   const core = useSimCore<EcomCampaignState, EcomCampaignReport>(lab.slug);
@@ -182,7 +193,11 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     setTab('campaign');
     setNotice({
       ok: true,
-      msg: 'Đã mở mùa sale 4 đợt. Shop bắt đầu với 4,7★, chưa có tồn kho và người theo dõi. Chỉnh phương án cho đợt 9.9 rồi bấm Chốt.',
+      msg: tx({
+        vi: 'Đã mở mùa sale 4 đợt. Shop bắt đầu với 4,7★, chưa có tồn kho và người theo dõi. Chỉnh phương án cho đợt 9.9 rồi bấm Chốt.',
+        en: '4-wave sale season started. Your shop opens at 4.7★ with zero carry-over stock and followers. Set your 9.9 plan and lock it in.',
+        zh: '已开启 4 波大促赛季。店铺初始评分 4.7★、零结转库存与粉丝。调整 9.9 方案后点击锁定。',
+      }),
     });
   };
 
@@ -194,9 +209,14 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     if (decisions.length < WAVES) {
       const realized = simulateCampaign({ cat, shocks: next.shocks, decisions, noiseSeed: next.noiseSeed });
       const last = realized.waves[realized.waves.length - 1];
+      const nextShock = SHOCK_MAP[next.shocks[decisions.length]];
       setNotice({
         ok: true,
-        msg: `Đã chốt ${WAVE_LABELS[decisions.length - 1]}: lợi nhuận thực tế ${fmtM(last.outcome.profitM, 1)}, còn ${fmtNum(last.outcome.leftoverUnits)} sản phẩm tồn. Đợt tiếp theo: ${SHOCK_MAP[next.shocks[decisions.length]].titleVi}.`,
+        msg: tx({
+          vi: `Đã chốt ${WAVE_LABELS[decisions.length - 1]}: lợi nhuận thực tế ${fmtM(last.outcome.profitM, 1)}, còn ${fmtNum(last.outcome.leftoverUnits)} sản phẩm tồn. Đợt tiếp theo: ${nextShock.titleVi}.`,
+          en: `Locked ${WAVE_LABELS[decisions.length - 1]}: realized profit ${fmtM(last.outcome.profitM, 1)}, ${fmtNum(last.outcome.leftoverUnits)} units left. Next shock: ${ecomShockTitle(nextShock.id, nextShock.titleVi)}.`,
+          zh: `已锁定 ${WAVE_LABELS[decisions.length - 1]}：实际利润 ${fmtM(last.outcome.profitM, 1)}，剩余库存 ${fmtNum(last.outcome.leftoverUnits)} 件。下波冲击：${ecomShockTitle(nextShock.id, nextShock.titleVi)}。`,
+        }),
       });
       return;
     }
@@ -224,7 +244,11 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     core.openResearch(campaignActive);
     setNotice({
       ok: true,
-      msg: 'Đã mở Nghiên cứu thị trường: tham số của cả 4 ngành ở tab Lý thuyết và toàn bộ lịch biến cố mùa sale.',
+      msg: tx({
+        vi: 'Đã mở Nghiên cứu thị trường: tham số của cả 4 ngành ở tab Lý thuyết và toàn bộ lịch biến cố mùa sale.',
+        en: 'Market Research unlocked: parameters for all 4 categories under Theory and the full shock schedule.',
+        zh: '已解锁市场调研：可在理论页查看全部 4 个品类参数及完整大促冲击日历。',
+      }),
     });
   };
 
@@ -240,7 +264,11 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     setUsedOptimizer(true);
     setNotice({
       ok: true,
-      msg: `Đã đặt phương án tham chiếu trên ${PLATFORMS[plan.platform].titleVi}: lợi nhuận đợt ${fmtM(before, 1)} → ${fmtM(opt.profitM, 1)}. Thử giải thích vì sao nó chọn mức giảm giá và livestream như vậy.`,
+      msg: tx({
+        vi: `Đã đặt phương án tham chiếu trên ${PLATFORMS[plan.platform].titleVi}: lợi nhuận đợt ${fmtM(before, 1)} → ${fmtM(opt.profitM, 1)}. Thử giải thích vì sao nó chọn mức giảm giá và livestream như vậy.`,
+        en: `Applied reference plan on ${PLATFORMS[plan.platform].titleVi}: wave profit ${fmtM(before, 1)} → ${fmtM(opt.profitM, 1)}. Try explaining its discount and livestream choices.`,
+        zh: `已在 ${PLATFORMS[plan.platform].titleVi} 应用参考方案：波次利润 ${fmtM(before, 1)} → ${fmtM(opt.profitM, 1)}。试着分析其折扣与直播组合逻辑。`,
+      }),
     });
   };
 
@@ -263,9 +291,16 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     const url = `${window.location.origin}/mo-phong-marketing/${lab.slug}?${params.toString()}`;
     try {
       await navigator.clipboard.writeText(url);
-      setNotice({ ok: true, msg: 'Đã sao chép link kịch bản. Gửi cho sinh viên để cả lớp bắt đầu từ cùng một phương án.' });
+      setNotice({
+        ok: true,
+        msg: tx({
+          vi: 'Đã sao chép link kịch bản. Gửi cho sinh viên để cả lớp bắt đầu từ cùng một phương án.',
+          en: 'Scenario link copied. Share it so the class starts from the same baseline.',
+          zh: '已复制场景链接，可发给全班从同一设定开始演练。',
+        }),
+      });
     } catch {
-      setNotice({ ok: true, msg: `Link kịch bản: ${url}` });
+      setNotice({ ok: true, msg: `${tx({ vi: 'Link kịch bản:', en: 'Scenario link:', zh: '场景链接：' })} ${url}` });
     }
   };
 
@@ -352,70 +387,83 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
     return [
       {
         id: 'trap',
-        title: 'Biến đợt Mega Sale thành lợi nhuận thật, không chỉ GMV',
-        detail: 'Ở bối cảnh 9.9–12.12: GMV ≥ 1,5 lần và lợi nhuận cao hơn chính phương án đó vào ngày thường.',
+        title: tx({ vi: 'Biến đợt Mega Sale thành lợi nhuận thật, không chỉ GMV', en: 'Turn Mega Sale into real profit, not just GMV', zh: '把大促变成真实利润而非虚高 GMV' }),
+        detail: tx({ vi: 'Ở bối cảnh 9.9–12.12: GMV ≥ 1,5 lần và lợi nhuận cao hơn chính phương án đó vào ngày thường.', en: 'In 9.9–12.12 waves: GMV ≥ 1.5× and profit beats the same plan on a normal day.', zh: '在 9.9–12.12 场景下：GMV ≥ 平日 1.5 倍且利润高于平日。' }),
         done: isMega && o.gmvM >= normal.gmvM * 1.5 && o.profitM > normal.profitM,
       },
       {
         id: 'unit',
-        title: 'Giữ biên đóng góp mỗi đơn từ 15%',
-        detail: 'Sau giá vốn, phí sàn, hoa hồng, vận hành và hoàn hủy, mỗi đơn giao thành công còn ít nhất 15% doanh thu.',
+        title: tx({ vi: 'Giữ biên đóng góp mỗi đơn từ 15%', en: 'Keep unit contribution margin ≥ 15%', zh: '单笔订单边际贡献率 ≥ 15%' }),
+        detail: tx({ vi: 'Sau giá vốn, phí sàn, hoa hồng, vận hành và hoàn hủy, mỗi đơn giao thành công còn ít nhất 15% doanh thu.', en: 'After COGS, platform fees, commissions, ops, and returns, keep ≥15% of net order revenue.', zh: '扣除成本、平台费、佣金、履约及退货后，每单留存 ≥ 15% 净营收。' }),
         done: revPerOrder > 0 && o.contributionPerOrder >= 0.15 * revPerOrder,
       },
       {
         id: 'quiz',
-        title: 'Tính đúng mức giảm giá hòa vốn bằng tay',
-        detail: 'Làm bài tập ở mục bên dưới, sai số tối đa ±1,5 điểm %.',
+        title: tx({ vi: 'Tính đúng mức giảm giá hòa vốn bằng tay', en: 'Solve breakeven discount manually', zh: '手动算对盈亏平衡折扣率' }),
+        detail: tx({ vi: 'Làm bài tập ở mục bên dưới, sai số tối đa ±1,5 điểm %.', en: 'Complete the exercise in Theory within ±1.5pp.', zh: '在理论页完成计算题，误差 ≤ ±1.5%。' }),
         done: quizSolved,
       },
       {
         id: 'stock',
-        title: 'Nhập hàng sát mức tối ưu',
-        detail: 'Lợi nhuận kỳ vọng đạt ít nhất 98% mức của số lượng nhập tối ưu, tự đặt số lượng (không dùng nút tối ưu).',
+        title: tx({ vi: 'Nhập hàng sát mức tối ưu', en: 'Order inventory near newsvendor optimum', zh: '精准把控备货量逼近最优解' }),
+        detail: tx({ vi: 'Lợi nhuận kỳ vọng đạt ít nhất 98% mức của số lượng nhập tối ưu, tự đặt số lượng (không dùng nút tối ưu).', en: 'Achieve ≥98% of optimal-stock profit manually (without clicking optimizer).', zh: '手动设置备货量，期望利润达到最优备货的 98% 以上。' }),
         done: !usedOptimizer && plan.stockUnits > 0 && stockOpt.profitM > 0 && o.profitM >= stockOpt.profitM * 0.98,
       },
       {
         id: 'affiliate',
-        title: 'Chạy affiliate KOC có lãi tăng thêm',
-        detail: 'Affiliate mang về ít nhất 15% số đơn và lãi tăng thêm của kênh này dương.',
+        title: tx({ vi: 'Chạy affiliate KOC có lãi tăng thêm', en: 'Run profitable incremental KOC affiliate', zh: '实现达人联盟正向增量盈利' }),
+        detail: tx({ vi: 'Affiliate mang về ít nhất 15% số đơn và lãi tăng thêm của kênh này dương.', en: 'Affiliate drives ≥15% of orders with positive incremental profit.', zh: '联盟订单占比 ≥ 15% 且增量利润为正。' }),
         done: o.orders > 0 && affRow.orders >= 0.15 * o.orders && affRow.incProfitM > 0,
       },
       {
         id: 'live',
-        title: 'Phiên live KOC hoặc KOL có lãi thật',
-        detail: 'Chọn KOC tầm trung hoặc KOL Mega Live và đạt lãi tăng thêm dương cho phiên live (gợi ý: ngành, sàn, mức giảm tối thiểu).',
+        title: tx({ vi: 'Phiên live KOC hoặc KOL có lãi thật', en: 'Run a profitable KOC or KOL live session', zh: '让 KOC 或 KOL 直播场次实现净盈利' }),
+        detail: tx({ vi: 'Chọn KOC tầm trung hoặc KOL Mega Live và đạt lãi tăng thêm dương cho phiên live (gợi ý: ngành, sàn, mức giảm tối thiểu).', en: 'Choose Mid-tier KOC or KOL Mega Live with positive incremental live profit.', zh: '选择腰部 KOC 或头部 KOL 并实现直播增量利润 > 0。' }),
         done: (plan.liveMode === 'koc' || plan.liveMode === 'kol') && liveRow.incProfitM > 0,
       },
       {
         id: 'returns',
-        title: 'Kéo tỷ lệ hoàn hủy xuống dưới mức nền của ngành',
-        detail: `Tỷ lệ hoàn hủy chung thấp hơn ${fmtPct(cat.baseReturnPct, 1)} dù có đơn từ livestream, KOC.`,
+        title: tx({ vi: 'Kéo tỷ lệ hoàn hủy xuống dưới mức nền của ngành', en: 'Push return rate below category baseline', zh: '将退货率压至行业基准以下' }),
+        detail: tx({ vi: `Tỷ lệ hoàn hủy chung thấp hơn ${fmtPct(cat.baseReturnPct, 1)} dù có đơn từ livestream, KOC.`, en: `Blended return rate below ${fmtPct(cat.baseReturnPct, 1)} even with live/KOC traffic.`, zh: `即便含直播与达人订单，综合退货率仍低于 ${fmtPct(cat.baseReturnPct, 1)}。` }),
         done: o.orders > 0 && o.returnRate * 100 < cat.baseReturnPct,
       },
       {
         id: 'incremental',
-        title: 'Phát hiện kênh “ROAS đẹp nhưng không tạo thêm”',
-        detail: 'Ở tab P&L, chuyển bảng nguồn đơn sang chế độ Tăng thêm thật và so với ROAS sàn báo cáo.',
+        title: tx({ vi: 'Phát hiện kênh “ROAS đẹp nhưng không tạo thêm”', en: 'Spot high-ROAS low-incrementality channels', zh: '识别“虚高 ROAS 低增量”渠道' }),
+        detail: tx({ vi: 'Ở tab P&L, chuyển bảng nguồn đơn sang chế độ Tăng thêm thật và so với ROAS sàn báo cáo.', en: 'Switch the order-source table on the P&L tab to True Incremental mode.', zh: '在 P&L 页将订单来源表切换至「真实增量」视图对比。' }),
         done: visitedIncremental,
       },
       {
         id: 'campaign',
-        title: 'Hoàn thành mùa sale 4 đợt hạng A trở lên',
-        detail: 'Đạt từ 75/100: thu được ít nhất 75% phần lợi nhuận tăng thêm mà kế hoạch tham chiếu tạo ra.',
+        title: tx({ vi: 'Hoàn thành mùa sale 4 đợt hạng A trở lên', en: 'Finish 4-wave season with Grade A or S', zh: '以 A 或 S 级完成 4 波大促' }),
+        detail: tx({ vi: 'Đạt từ 75/100: thu được ít nhất 75% phần lợi nhuận tăng thêm mà kế hoạch tham chiếu tạo ra.', en: 'Score ≥75/100 relative to the oracle benchmark.', zh: '得分 ≥ 75/100（相对参考最优方案）。' }),
         done: report !== null && (report.grade === 'A' || report.grade === 'S'),
       },
     ];
-  }, [outcome, normal, campaignActive, eventId, quizSolved, usedOptimizer, plan, stockOpt, cat, visitedIncremental, report]);
+  }, [outcome, normal, campaignActive, eventId, quizSolved, usedOptimizer, plan, stockOpt, cat, visitedIncremental, report, tx]);
 
   const selectCls = 'w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold disabled:opacity-60';
-  const live = LIVE_MODES[plan.liveMode];
   const leftoverNote =
-    ctx.leftover === 'clearance' ? `Xả ${fmtNum(outcome.leftoverUnits)} sản phẩm tồn (thu về 50% giá vốn)` : `Lưu kho ${fmtNum(outcome.leftoverUnits)} sản phẩm sang đợt sau (3%)`;
+    ctx.leftover === 'clearance'
+      ? tx({
+          vi: `Xả ${fmtNum(outcome.leftoverUnits)} sản phẩm tồn (thu về 50% giá vốn)`,
+          en: `Clear ${fmtNum(outcome.leftoverUnits)} leftover units (50% COGS recovery)`,
+          zh: `清仓 ${fmtNum(outcome.leftoverUnits)} 件余货（回收 50% 成本）`,
+        })
+      : tx({
+          vi: `Lưu kho ${fmtNum(outcome.leftoverUnits)} sản phẩm sang đợt sau (3%)`,
+          en: `Carry ${fmtNum(outcome.leftoverUnits)} units to next wave (3% holding cost)`,
+          zh: `结转 ${fmtNum(outcome.leftoverUnits)} 件至下波（3% 仓储费）`,
+        });
 
   const { banner: resumeBanner } = useSimAutosave({
     slug: lab.slug,
     data: { ...core.coreSave, categoryId, eventId, shockId, plan, tab, visitedIncremental, quizSolved },
-    label: campaign ? `chiến dịch đang chạy (đã chốt ${campaign.decisions.length} kỳ)` : report ? `đã có kết quả chiến dịch, hạng ${report.grade}` : 'đang thử ở Sandbox',
+    label: campaign
+      ? tx({ vi: `chiến dịch đang chạy (đã chốt ${campaign.decisions.length} kỳ)`, en: `campaign active (${campaign.decisions.length} committed)`, zh: `战役进行中（已确认 ${campaign.decisions.length} 期）` })
+      : report
+        ? tx({ vi: `đã có kết quả chiến dịch, hạng ${report.grade}`, en: `campaign finished, grade ${report.grade}`, zh: `战役已结束，评级 ${report.grade}` })
+        : tx({ vi: 'đang thử ở Sandbox', en: 'exploring in Sandbox', zh: '沙盒演练中' }),
     fromShareLink: [...searchParams.keys()].length > 0,
     apply: (d) => {
       if (d.categoryId !== undefined) setCategoryId(d.categoryId);
@@ -449,11 +497,13 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
         <aside className="lg:col-span-4 xl:col-span-3 bg-white rounded-2xl shadow-soft border border-slate-200 p-5 space-y-4 lg:sticky lg:top-20">
           <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink-900 flex items-center gap-2">
             <Sliders className="w-4 h-4 text-brand-600" />
-            {campaignActive ? `Quyết định ${WAVE_LABELS[wIndex]}` : 'Thiết lập đợt sale'}
+            {campaignActive
+              ? tx({ vi: `Quyết định ${WAVE_LABELS[wIndex]}`, en: `${WAVE_LABELS[wIndex]} decision`, zh: `${WAVE_LABELS[wIndex]} 决策` })
+              : tx({ vi: 'Thiết lập đợt sale', en: 'Sale setup', zh: '大促设定' })}
           </h2>
 
           <label className="block">
-            <span className="text-xs font-semibold text-ink-600 block mb-1">Ngành hàng</span>
+            <span className="text-xs font-semibold text-ink-600 block mb-1">{tx({ vi: 'Ngành hàng', en: 'Category', zh: '类目' })}</span>
             <select
               value={categoryId}
               disabled={campaignActive || computing}
@@ -466,17 +516,18 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
             >
               {CATEGORIES.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.titleVi}
+                  {ECOM_CATEGORY_TEXT[c.id] ? tx(ECOM_CATEGORY_TEXT[c.id].title) : c.titleVi}
                 </option>
               ))}
             </select>
             <span className="text-[11px] text-ink-500 block mt-1 leading-snug">
-              {cat.productVi}: niêm yết {fmtVnd(cat.listPriceVnd)}, giá vốn {fmtVnd(cat.cogsVnd)}. {cat.insightVi}
+              {ECOM_CATEGORY_TEXT[cat.id] ? tx(ECOM_CATEGORY_TEXT[cat.id].product) : cat.productVi}: {tx({ vi: 'niêm yết', en: 'list', zh: '吊牌价' })} {fmtVnd(cat.listPriceVnd)}, {tx({ vi: 'giá vốn', en: 'COGS', zh: '成本' })} {fmtVnd(cat.cogsVnd)}.{' '}
+              {ECOM_CATEGORY_TEXT[cat.id] ? tx(ECOM_CATEGORY_TEXT[cat.id].insight) : cat.insightVi}
             </span>
           </label>
 
           <div className="space-y-1.5">
-            <span className="text-xs font-semibold text-ink-600 block">Sàn</span>
+            <span className="text-xs font-semibold text-ink-600 block">{tx({ vi: 'Sàn', en: 'Platform', zh: '平台' })}</span>
             <div className="grid grid-cols-2 gap-1.5 text-[11px] font-bold">
               {(['shopee', 'tiktok'] as const).map((p) => (
                 <button
@@ -485,75 +536,87 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
                   onClick={() => set({ platform: p })}
                   className={`px-2 py-1.5 rounded-lg border ${plan.platform === p ? 'bg-ink-900 text-white border-ink-900' : 'border-slate-200 text-ink-700'}`}
                 >
-                  {PLATFORMS[p].titleVi}
+                  {tx(ECOM_PLATFORM_TEXT[p].title)}
                 </button>
               ))}
             </div>
             <div className="text-[10.5px] text-ink-500 leading-snug">
-              Phí: {fmtPct(cat.commissionPct[plan.platform], 1)} cố định + {PLATFORMS[plan.platform].transactionPct}% giao dịch
-              {PLATFORMS[plan.platform].perOrderVnd ? ` + ${fmtVnd(PLATFORMS[plan.platform].perOrderVnd)}/đơn` : ''}. {PLATFORMS[plan.platform].insightVi}
+              {tx({ vi: 'Phí:', en: 'Fees:', zh: '费率：' })} {fmtPct(cat.commissionPct[plan.platform], 1)} {tx({ vi: 'cố định', en: 'fixed', zh: '固定' })} + {PLATFORMS[plan.platform].transactionPct}% {tx({ vi: 'giao dịch', en: 'txn', zh: '交易' })}
+              {PLATFORMS[plan.platform].perOrderVnd ? ` + ${fmtVnd(PLATFORMS[plan.platform].perOrderVnd)}/${tx({ vi: 'đơn', en: 'order', zh: '单' })}` : ''}. {tx(ECOM_PLATFORM_TEXT[plan.platform].insight)}
             </div>
           </div>
 
           {!campaignActive && (
             <div className="grid grid-cols-2 gap-2">
               <label className="block">
-                <span className="text-xs font-semibold text-ink-600 block mb-1">Bối cảnh</span>
+                <span className="text-xs font-semibold text-ink-600 block mb-1">{tx({ vi: 'Bối cảnh', en: 'Wave', zh: '大促波次' })}</span>
                 <select value={eventId} disabled={computing} onChange={(e) => setEventId(e.target.value)} className={selectCls}>
                   {MEGA_EVENTS.map((ev) => (
                     <option key={ev.id} value={ev.id}>
-                      {ev.titleVi}
+                      {ecomEventTitle(ev.id, ev.titleVi)}
                     </option>
                   ))}
                 </select>
               </label>
               <label className="block">
-                <span className="text-xs font-semibold text-ink-600 block mb-1">Biến cố</span>
+                <span className="text-xs font-semibold text-ink-600 block mb-1">{tx({ vi: 'Biến cố', en: 'Shock', zh: '突发冲击' })}</span>
                 <select value={shockId} disabled={computing} onChange={(e) => setShockId(e.target.value)} className={selectCls}>
                   {SHOCKS.map((s) => (
                     <option key={s.id} value={s.id}>
-                      {s.titleVi}
+                      {ecomShockTitle(s.id, s.titleVi)}
                     </option>
                   ))}
                 </select>
               </label>
               <span className="col-span-2 text-[10.5px] text-ink-500 leading-snug">
-                {ctx.market.event.descVi} {ctx.market.shock.id !== 'none' ? ctx.market.shock.descVi : ''}
+                {ecomEventDesc(ctx.market.event.id, ctx.market.event.descVi)} {ctx.market.shock.id !== 'none' ? ecomShockDesc(ctx.market.shock.id, ctx.market.shock.descVi) : ''}
               </span>
             </div>
           )}
           {campaignActive && (
             <div className="rounded-xl bg-brand-50 border border-brand-200 p-2.5 text-[11px] text-brand-900 leading-snug">
-              <b>{ctx.market.event.titleVi}</b> • {ctx.market.shock.titleVi}. Tồn đầu đợt {fmtNum(ctx.state.carryUnits)} sản phẩm, điểm shop{' '}
-              {ctx.state.rating.toFixed(2)}★, {fmtNum(ctx.state.followers)} người theo dõi.
+              <b>{ecomEventTitle(ctx.market.event.id, ctx.market.event.titleVi)}</b> • {ecomShockTitle(ctx.market.shock.id, ctx.market.shock.titleVi)}.{' '}
+              {tx({
+                vi: `Tồn đầu đợt ${fmtNum(ctx.state.carryUnits)} sản phẩm, điểm shop ${ctx.state.rating.toFixed(2)}★, ${fmtNum(ctx.state.followers)} người theo dõi.`,
+                en: `Carry-in stock ${fmtNum(ctx.state.carryUnits)} units, rating ${ctx.state.rating.toFixed(2)}★, ${fmtNum(ctx.state.followers)} followers.`,
+                zh: `期初库存 ${fmtNum(ctx.state.carryUnits)} 件，评分 ${ctx.state.rating.toFixed(2)}★，粉丝 ${fmtNum(ctx.state.followers)} 人。`,
+              })}
             </div>
           )}
 
           <div className="pt-2 border-t border-slate-100 space-y-3">
-            <span className="text-xs font-bold text-ink-700">Giá và khuyến mãi</span>
+            <span className="text-xs font-bold text-ink-700">{tx({ vi: 'Giá và khuyến mãi', en: 'Pricing & promos', zh: '价格与促销' })}</span>
             <Slider label="Flash Sale" value={plan.flashPct} display={`${plan.flashPct}%`} min={0} max={50} onChange={(v) => set({ flashPct: v })} />
             <Slider
-              label="Voucher shop (có đơn tối thiểu)"
+              label={tx({ vi: 'Voucher shop (có đơn tối thiểu)', en: 'Shop voucher (min. spend)', zh: '店铺满减券' })}
               value={plan.voucherPct}
               display={`${plan.voucherPct}%`}
               min={0}
               max={25}
               onChange={(v) => set({ voucherPct: v })}
-              hint={`Giá bán ${fmtVnd(outcome.pricePerUnit)} • giảm tổng ${fmtPct(outcome.totalDiscountPct, 1)} • hòa vốn ở ${fmtPct(outcome.breakEvenDiscountPct, 1)}`}
+              hint={tx({
+                vi: `Giá bán ${fmtVnd(outcome.pricePerUnit)} • giảm tổng ${fmtPct(outcome.totalDiscountPct, 1)} • hòa vốn ở ${fmtPct(outcome.breakEvenDiscountPct, 1)}`,
+                en: `Price ${fmtVnd(outcome.pricePerUnit)} • stacked ${fmtPct(outcome.totalDiscountPct, 1)} • breakeven ${fmtPct(outcome.breakEvenDiscountPct, 1)}`,
+                zh: `到手价 ${fmtVnd(outcome.pricePerUnit)} • 叠降 ${fmtPct(outcome.totalDiscountPct, 1)} • 盈亏平衡 ${fmtPct(outcome.breakEvenDiscountPct, 1)}`,
+              })}
             />
             <label className="flex items-start gap-2 text-xs font-semibold text-ink-700 cursor-pointer">
               <input type="checkbox" checked={plan.xtra} onChange={(e) => set({ xtra: e.target.checked })} className="accent-brand-600 mt-0.5" />
               <span>
-                Gói Voucher/Freeship Xtra của sàn (+{PLATFORMS[plan.platform].xtraFeePct}% phí, +{fmtPct(PLATFORMS[plan.platform].xtraLift * 100)} chuyển đổi)
+                {tx({
+                  vi: `Gói Voucher/Freeship Xtra của sàn (+${PLATFORMS[plan.platform].xtraFeePct}% phí, +${fmtPct(PLATFORMS[plan.platform].xtraLift * 100)} chuyển đổi)`,
+                  en: `Platform Voucher/Freeship Xtra (+${PLATFORMS[plan.platform].xtraFeePct}% fee, +${fmtPct(PLATFORMS[plan.platform].xtraLift * 100)} CVR)`,
+                  zh: `平台免邮/券 Xtra 计划（+${PLATFORMS[plan.platform].xtraFeePct}% 费率，+${fmtPct(PLATFORMS[plan.platform].xtraLift * 100)} 转化）`,
+                })}
               </span>
             </label>
           </div>
 
           <div className="pt-2 border-t border-slate-100 space-y-3">
-            <span className="text-xs font-bold text-ink-700">Traffic</span>
-            <Slider label="Quảng cáo nội sàn" value={plan.adsM} display={fmtM(plan.adsM)} min={0} max={MAX_ADS_M} step={5} onChange={(v) => set({ adsM: v })} />
+            <span className="text-xs font-bold text-ink-700">{tx({ vi: 'Traffic', en: 'Traffic', zh: '流量来源' })}</span>
+            <Slider label={tx({ vi: 'Quảng cáo nội sàn', en: 'In-platform ads', zh: '站内广告' })} value={plan.adsM} display={fmtM(plan.adsM)} min={0} max={MAX_ADS_M} step={5} onChange={(v) => set({ adsM: v })} />
             <Slider
-              label="Hoa hồng affiliate KOC"
+              label={tx({ vi: 'Hoa hồng affiliate KOC', en: 'KOC affiliate comm.', zh: '达人联盟佣金' })}
               value={plan.affiliatePct}
               display={`${plan.affiliatePct}%`}
               min={0}
@@ -571,32 +634,36 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
                     onClick={() => set({ liveMode: m })}
                     className={`px-2 py-1.5 rounded-lg border ${plan.liveMode === m ? 'bg-pink-600 text-white border-pink-600' : 'border-slate-200 text-ink-700'}`}
                   >
-                    {LIVE_MODES[m].titleVi}
+                    {tx(ECOM_LIVE_TEXT[m].title)}
                   </button>
                 ))}
               </div>
-              <div className="text-[10.5px] text-ink-500 leading-snug">{live.descVi}</div>
+              <div className="text-[10.5px] text-ink-500 leading-snug">{tx(ECOM_LIVE_TEXT[plan.liveMode].desc)}</div>
               {plan.liveMode === 'inhouse' && (
-                <Slider label="Số giờ live trong đợt" value={plan.liveHours} display={`${plan.liveHours} giờ`} min={0} max={40} step={2} onChange={(v) => set({ liveHours: v })} />
+                <Slider label={tx({ vi: 'Số giờ live trong đợt', en: 'Live hours per wave', zh: '本波直播时长' })} value={plan.liveHours} display={`${plan.liveHours} ${tx({ vi: 'giờ', en: 'hrs', zh: '小时' })}`} min={0} max={40} step={2} onChange={(v) => set({ liveHours: v })} />
               )}
             </div>
           </div>
 
           <div className="pt-2 border-t border-slate-100 space-y-3">
-            <span className="text-xs font-bold text-ink-700">Vận hành và tồn kho</span>
+            <span className="text-xs font-bold text-ink-700">{tx({ vi: 'Vận hành và tồn kho', en: 'Operations & stock', zh: '履约与库存' })}</span>
             <Slider
-              label="Đầu tư vận hành (xác nhận COD, đóng gói, CSKH)"
+              label={tx({ vi: 'Đầu tư vận hành (xác nhận COD, đóng gói, CSKH)', en: 'Ops level (COD check, packing, CS)', zh: '履约投入（COD 确认/打包/客服）' })}
               value={plan.opsLevel}
               display={`${plan.opsLevel}/10`}
               min={0}
               max={10}
               onChange={(v) => set({ opsLevel: v })}
-              hint={`+${fmtVnd(plan.opsLevel * 1000)}/đơn, giảm hoàn hủy ${plan.opsLevel * 3.5}%. Hoàn hủy hiện tại ${fmtPct(outcome.returnRate * 100, 1)}.`}
+              hint={tx({
+                vi: `+${fmtVnd(plan.opsLevel * 1000)}/đơn, giảm hoàn hủy ${plan.opsLevel * 3.5}%. Hoàn hủy hiện tại ${fmtPct(outcome.returnRate * 100, 1)}.`,
+                en: `+${fmtVnd(plan.opsLevel * 1000)}/order, cuts returns ${plan.opsLevel * 3.5}%. Current return rate ${fmtPct(outcome.returnRate * 100, 1)}.`,
+                zh: `+${fmtVnd(plan.opsLevel * 1000)}/单，降退货 ${plan.opsLevel * 3.5}%。当前退货率 ${fmtPct(outcome.returnRate * 100, 1)}。`,
+              })}
             />
             <div className="space-y-1">
               <div className="flex justify-between text-xs font-semibold">
-                <span>Nhập hàng cho đợt</span>
-                <span className="text-[10.5px] text-ink-500">cầu kỳ vọng {fmtNum(outcome.demandUnits)}</span>
+                <span>{tx({ vi: 'Nhập hàng cho đợt', en: 'Stock ordered', zh: '本波备货量' })}</span>
+                <span className="text-[10.5px] text-ink-500">{tx({ vi: `cầu kỳ vọng ${fmtNum(outcome.demandUnits)}`, en: `exp. demand ${fmtNum(outcome.demandUnits)}`, zh: `预期需求 ${fmtNum(outcome.demandUnits)}` })}</span>
               </div>
               <input
                 type="number"
@@ -605,10 +672,14 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
                 value={plan.stockUnits}
                 onChange={(e) => set({ stockUnits: clamp(Math.round(Number(e.target.value) || 0), 0, 100_000) })}
                 className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold tabular-nums"
-                aria-label="Số sản phẩm nhập cho đợt"
+                aria-label={tx({ vi: 'Số sản phẩm nhập cho đợt', en: 'Units ordered', zh: '备货数量' })}
               />
               <div className="text-[10.5px] text-ink-500">
-                Xác suất hết hàng {fmtPct(outcome.stockoutProb * 100)}, tồn sau đợt {fmtNum(outcome.leftoverUnits)}.
+                {tx({
+                  vi: `Xác suất hết hàng ${fmtPct(outcome.stockoutProb * 100)}, tồn sau đợt ${fmtNum(outcome.leftoverUnits)}.`,
+                  en: `Stockout risk ${fmtPct(outcome.stockoutProb * 100)}, leftover ${fmtNum(outcome.leftoverUnits)}.`,
+                  zh: `缺货概率 ${fmtPct(outcome.stockoutProb * 100)}，波末余货 ${fmtNum(outcome.leftoverUnits)}。`,
+                })}
               </div>
             </div>
           </div>
@@ -619,14 +690,14 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
               onClick={() => resetToCategory(categoryId)}
               className="px-3 py-2 rounded-xl border border-slate-200 hover:border-brand-500 text-[11px] font-bold text-ink-700 inline-flex items-center justify-center gap-1"
             >
-              <RotateCcw className="w-3.5 h-3.5" /> Mặc định ngành
+              <RotateCcw className="w-3.5 h-3.5" /> {tx({ vi: 'Mặc định ngành', en: 'Default', zh: '默认' })}
             </button>
             <button
               type="button"
               onClick={() => setTab('pricing')}
               className="px-3 py-2 rounded-xl border border-slate-200 hover:border-brand-500 text-[11px] font-bold text-ink-700 inline-flex items-center justify-center gap-1"
             >
-              <Boxes className="w-3.5 h-3.5" /> Giá & tồn kho
+              <Boxes className="w-3.5 h-3.5" /> {tx({ vi: 'Giá & tồn kho', en: 'Price & stock', zh: '定价库存' })}
             </button>
             {!campaignActive && (
               <button
@@ -634,26 +705,26 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
                 onClick={handleShare}
                 className="col-span-2 px-3 py-2 rounded-xl border border-slate-200 hover:border-brand-500 text-[11px] font-bold text-ink-700 inline-flex items-center justify-center gap-1"
               >
-                <Link2 className="w-3.5 h-3.5" /> Sao chép link kịch bản (cho giảng viên)
+                <Link2 className="w-3.5 h-3.5" /> {tx({ vi: 'Sao chép link kịch bản (cho giảng viên)', en: 'Copy scenario link (for instructors)', zh: '复制场景链接（供教师分享）' })}
               </button>
             )}
           </div>
 
           <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 text-[11px] space-y-1">
             <div className="flex justify-between">
-              <span className="text-ink-600">GMV sàn báo cáo</span>
+              <span className="text-ink-600">{tx({ vi: 'GMV sàn báo cáo', en: 'Reported GMV', zh: '平台表观 GMV' })}</span>
               <b className="tabular-nums">{fmtM(outcome.gmvM)}</b>
             </div>
             <div className="flex justify-between">
-              <span className="text-ink-600">Lợi nhuận đợt</span>
+              <span className="text-ink-600">{tx({ vi: 'Lợi nhuận đợt', en: 'Wave profit', zh: '本波净利润' })}</span>
               <b className={`tabular-nums ${outcome.profitM >= 0 ? 'text-emerald-700' : 'text-rose-600'}`}>{fmtM(outcome.profitM, 1)}</b>
             </div>
           </div>
         </aside>
 
         <div className="lg:col-span-8 xl:col-span-9 space-y-5">
-          <div role="tablist" aria-label="Các phần của phòng lab" className="flex flex-wrap gap-2">
-            {TABS.map((t) => (
+          <div role="tablist" aria-label={tx({ vi: 'Các phần của phòng lab', en: 'Lab sections', zh: '实验室板块' })} className="flex flex-wrap gap-2">
+            {TAB_DEFS.map((t) => (
               <button
                 key={t.id}
                 type="button"
@@ -665,7 +736,7 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
                 }`}
               >
                 {t.icon}
-                {t.label}
+                {tx(t.label)}
                 {t.id === 'campaign' && campaignActive && (
                   <span className="ml-1 px-1.5 py-0.5 rounded-md bg-emerald-500 text-white text-[10px]">
                     {wIndex + 1}/{WAVES}
@@ -677,8 +748,11 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
 
           {campaignActive && tab !== 'campaign' && (
             <div className="bg-brand-50 border border-brand-200 rounded-xl px-4 py-2.5 text-xs text-brand-900">
-              Đang trong mùa sale: số liệu dùng bối cảnh {WAVE_LABELS[wIndex]} ({ctx.market.shock.titleVi}), tồn kho, điểm shop và người theo dõi tích lũy từ các
-              đợt trước. Bấm Chốt ở tab Mùa sale 4 đợt.
+              {tx({
+                vi: `Đang trong mùa sale: số liệu dùng bối cảnh ${WAVE_LABELS[wIndex]} (${ctx.market.shock.titleVi}), tồn kho, điểm shop và người theo dõi tích lũy từ các đợt trước. Bấm Chốt ở tab Mùa sale 4 đợt.`,
+                en: `Season active: numbers reflect ${WAVE_LABELS[wIndex]} (${ecomShockTitle(ctx.market.shock.id, ctx.market.shock.titleVi)}), carry-in stock, rating, and followers. Lock in on the 4-wave season tab.`,
+                zh: `大促赛季中：数据同步 ${WAVE_LABELS[wIndex]}（${ecomShockTitle(ctx.market.shock.id, ctx.market.shock.titleVi)}）、结转库存、评分与粉丝。请在「4 波大促赛季」页锁定。`,
+              })}
             </div>
           )}
 
