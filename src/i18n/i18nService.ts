@@ -16,6 +16,45 @@ const dictionaries: Record<SupportedLanguage, LocaleDictionary> = {
 let currentLanguage: SupportedLanguage = DEFAULT_LANGUAGE;
 const listeners = new Set<(lang: SupportedLanguage) => void>();
 
+export function isEnPathname(pathname?: string): boolean {
+  const path =
+    pathname ?? (typeof window !== 'undefined' ? window.location.pathname || '/' : '/');
+  return /^\/en(\/|$)/i.test(path);
+}
+
+export function isZhPathname(pathname?: string): boolean {
+  const path =
+    pathname ?? (typeof window !== 'undefined' ? window.location.pathname || '/' : '/');
+  return /^\/zh(\/|$)/i.test(path);
+}
+
+export function stripLocalePrefix(pathname: string): string {
+  const cleaned = pathname.replace(/^\/(?:en|zh)(?=\/|$)/i, '');
+  return cleaned === '' ? '/' : cleaned.startsWith('/') ? cleaned : `/${cleaned}`;
+}
+
+export function withEnPrefix(pathname: string): string {
+  const base = stripLocalePrefix(pathname.startsWith('/') ? pathname : `/${pathname}`);
+  return base === '/' ? '/en/' : `/en${base}`;
+}
+
+export function withZhPrefix(pathname: string): string {
+  const base = stripLocalePrefix(pathname.startsWith('/') ? pathname : `/${pathname}`);
+  return base === '/' ? '/zh/' : `/zh${base}`;
+}
+
+export function withLocalePrefix(pathname: string, lang: SupportedLanguage): string {
+  if (lang === 'zh') return withZhPrefix(pathname);
+  if (lang === 'en') return withEnPrefix(pathname);
+  return stripLocalePrefix(pathname.startsWith('/') ? pathname : `/${pathname}`);
+}
+
+export function detectPathnameLanguage(pathname?: string): SupportedLanguage {
+  if (isZhPathname(pathname)) return 'zh';
+  if (isEnPathname(pathname)) return 'en';
+  return 'vi';
+}
+
 export function getLanguage(): SupportedLanguage {
   if (typeof window !== 'undefined') {
     try {
@@ -26,11 +65,9 @@ export function getLanguage(): SupportedLanguage {
         currentLanguage = queryLang;
         return queryLang;
       }
-      const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-      if (saved === 'vi' || saved === 'en' || saved === 'zh') {
-        currentLanguage = saved;
-        return saved;
-      }
+      const pathLang = detectPathnameLanguage(window.location.pathname);
+      currentLanguage = pathLang;
+      return pathLang;
     } catch {
       // Ignore storage access restriction
     }
@@ -50,6 +87,17 @@ export function setLanguage(lang: SupportedLanguage): SupportedLanguage {
     }
     if (document.documentElement) {
       document.documentElement.lang = target === 'zh' ? 'zh-CN' : target;
+    }
+
+    const currentPathLang = detectPathnameLanguage(window.location.pathname);
+    const params = new URLSearchParams(window.location.search);
+    const hadLangParam = params.has('lang');
+    if (target !== currentPathLang || hadLangParam) {
+      params.delete('lang');
+      const nextSearch = params.toString() ? `?${params.toString()}` : '';
+      const nextUrl = `${withLocalePrefix(window.location.pathname, target)}${nextSearch}${window.location.hash}`;
+      window.location.assign(nextUrl);
+      return target;
     }
   }
 

@@ -1,7 +1,15 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
-import { LanguageProvider, useTranslation, localizeArticle, localizeTool, localizeBook } from './i18n';
+import {
+  LanguageProvider,
+  useTranslation,
+  localizeArticle,
+  localizeTool,
+  localizeBook,
+  isEnPathname,
+  isZhPathname,
+} from './i18n';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { Search, X, Clock, Wrench, BookMarked, Newspaper, Building2 } from 'lucide-react';
@@ -320,9 +328,10 @@ function QuickSearchDialog({
 
 export function App() {
   const [searchOpen, setSearchOpen] = useState(false);
+  const routerBasename = isZhPathname() ? '/zh' : isEnPathname() ? '/en' : '/';
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={routerBasename}>
       <LanguageProvider>
       <AuthProvider>
         <ScrollToTop />

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { getLanguage, stripLocalePrefix, withLocalePrefix } from '../i18n/i18nService';
 
 export interface SEOProps {
   title: string;
@@ -14,6 +15,22 @@ export interface SEOProps {
 
 let lastTrackedPath = '';
 
+function localizeCanonicalUrl(rawUrl: string, lang: 'vi' | 'en' | 'zh'): { canonical: string; vi: string; en: string; zh: string } {
+  try {
+    const parsed = new URL(rawUrl, 'https://marketing2student.com');
+    const basePath = stripLocalePrefix(parsed.pathname);
+    const makeUrl = (l: 'vi' | 'en' | 'zh') => `${parsed.origin}${withLocalePrefix(basePath, l)}`;
+    return {
+      canonical: makeUrl(lang),
+      vi: makeUrl('vi'),
+      en: makeUrl('en'),
+      zh: makeUrl('zh'),
+    };
+  } catch {
+    return { canonical: rawUrl, vi: rawUrl, en: rawUrl, zh: rawUrl };
+  }
+}
+
 export function useSEO({
   title,
   description,
@@ -26,6 +43,8 @@ export function useSEO({
   jsonLdSchemas = [],
 }: SEOProps) {
   useEffect(() => {
+    const lang = getLanguage();
+    const localizedUrls = localizeCanonicalUrl(canonicalUrl, lang);
     const finalTitle = title.includes('Marketing2Student') ? title : `${title} | Marketing2Student`;
     document.title = finalTitle;
 
@@ -52,26 +71,46 @@ export function useSEO({
       element.setAttribute('content', content);
     };
 
+    const setLinkTag = (rel: string, href: string, hreflang?: string) => {
+      const selector = hreflang
+        ? `link[rel="${rel}"][hreflang="${hreflang}"]`
+        : `link[rel="${rel}"]:not([hreflang])`;
+      let link = document.querySelector(selector);
+      if (!link) {
+        link = document.createElement('link');
+        link.setAttribute('rel', rel);
+        if (hreflang) link.setAttribute('hreflang', hreflang);
+        document.head.appendChild(link);
+      }
+      link.setAttribute('href', href);
+    };
+
     setMetaTag('name', 'description', description);
     if (keywords && keywords.length > 0) {
       setMetaTag('name', 'keywords', keywords.join(', '));
     }
 
-    let canonicalLink = document.querySelector('link[rel="canonical"]');
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
-    }
-    canonicalLink.setAttribute('href', canonicalUrl);
+    setLinkTag('canonical', localizedUrls.canonical);
+    setLinkTag('alternate', localizedUrls.vi, 'vi');
+    setLinkTag('alternate', localizedUrls.en, 'en');
+    setLinkTag('alternate', localizedUrls.zh, 'zh-Hans');
+    setLinkTag('alternate', localizedUrls.vi, 'x-default');
 
     setMetaTag('property', 'og:title', title);
     setMetaTag('property', 'og:description', description);
-    setMetaTag('property', 'og:url', canonicalUrl);
+    setMetaTag('property', 'og:url', localizedUrls.canonical);
     setMetaTag('property', 'og:image', ogImage);
     setMetaTag('property', 'og:type', ogType);
-    setMetaTag('property', 'og:site_name', 'Marketing2Student — ThS. Trần Thanh Tùng');
-    setMetaTag('property', 'og:locale', 'vi_VN');
+    setMetaTag(
+      'property',
+      'og:site_name',
+      lang === 'zh'
+        ? 'Marketing2Student — Tran Thanh Tung (MBA)'
+        : lang === 'en'
+          ? 'Marketing2Student — Tung Tran, MBA'
+          : 'Marketing2Student — ThS. Trần Thanh Tùng',
+    );
+    setMetaTag('property', 'og:locale', lang === 'zh' ? 'zh_CN' : lang === 'en' ? 'en_US' : 'vi_VN');
 
     if (ogType === 'article') {
       if (publishedTime) setMetaTag('property', 'article:published_time', publishedTime);
