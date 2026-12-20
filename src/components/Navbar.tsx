@@ -688,7 +688,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                       className="w-full text-left px-4 py-2 text-ink-800 hover:bg-brand-50 font-semibold flex items-center gap-2 transition-colors"
                     >
                       <BookMarked className="w-3.5 h-3.5 text-brand-600" />
-                      <span>{isEn ? 'My Personal Bookshelf' : 'Tủ sách Cá nhân của tôi'}</span>
+                      <span>{tx({ vi: 'Tủ sách Cá nhân của tôi', en: 'My Personal Bookshelf', zh: '我的个人书架' })}</span>
                     </Link>
                     {user.email && SUPER_ADMIN_EMAILS.includes(user.email.toLowerCase()) && (
                       <Link
@@ -696,7 +696,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                         className="w-full text-left px-4 py-2 text-brand-700 hover:bg-brand-50 font-bold flex items-center gap-2 transition-colors"
                       >
                         <Settings className="w-3.5 h-3.5 text-brand-600" />
-                        <span>{isEn ? 'Admin CMS' : 'Quản trị Admin CMS'}</span>
+                        <span>{tx({ vi: 'Quản trị Admin CMS', en: 'Admin CMS', zh: '后台管理 CMS' })}</span>
                       </Link>
                     )}
                     <button
@@ -1217,9 +1217,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                                 : 'text-ink-700 hover:bg-slate-50 hover:text-brand-600'
                             }`}
                           >
-                            <div className="font-bold truncate">{isEn ? lab.titleEn : lab.titleVi}</div>
+                            <div className="font-bold truncate">{tx({ vi: lab.titleVi, en: lab.titleEn, zh: lab.titleZh })}</div>
                             <div className="text-[10px] text-ink-400 truncate">
-                              {isEn ? lab.badgeEn : lab.badgeVi} • {isEn ? lab.roundsLabelEn : lab.roundsLabelVi}
+                              {tx({ vi: lab.badgeVi, en: lab.badgeEn, zh: lab.badgeZh })} • {tx({ vi: lab.roundsLabelVi, en: lab.roundsLabelEn, zh: lab.roundsLabelZh })}
                             </div>
                           </Link>
                         );
@@ -1396,7 +1396,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                 onClick={() => setMobileMenuOpen(false)}
                 className="block py-0.5 text-ink-700 hover:text-brand-600 font-medium"
               >
-                • {isEn ? lab.titleEn : lab.titleVi}
+                • {tx({ vi: lab.titleVi, en: lab.titleEn, zh: lab.titleZh })}
               </Link>
             ))}
           </div>
@@ -1415,7 +1415,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               rel="noopener noreferrer"
               className="flex items-center justify-between py-2 px-3 rounded-lg bg-rose-50 text-rose-700 font-semibold border border-rose-200"
             >
-              <span>{isEn ? 'Digital Marketing Course (YouTube)' : 'Khóa học Digital Marketing (YouTube)'}</span>
+              <span>{tx({ vi: 'Khóa học Digital Marketing (YouTube)', en: 'Digital Marketing Course (YouTube)', zh: '数字营销课程（YouTube）' })}</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
             <a
@@ -1424,7 +1424,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               rel="noopener noreferrer"
               className="flex items-center justify-between py-2 px-3 rounded-lg bg-brand-50 text-brand-700 font-semibold border border-brand-200"
             >
-              <span>{isEn ? 'Digital Marketing Competency Quiz' : 'Kiểm tra kiến thức Digital Marketing'}</span>
+              <span>{tx({ vi: 'Kiểm tra kiến thức Digital Marketing', en: 'Digital Marketing Competency Quiz', zh: '数字营销能力自测' })}</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>

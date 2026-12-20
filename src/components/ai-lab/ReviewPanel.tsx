@@ -50,10 +50,8 @@ export const ReviewPanel: React.FC<Props> = ({ isEn, isZh = false, hasKey, onNee
     setBusy(true);
     setError('');
     try {
-      const baseSystem = buildReviewSystemPrompt(mode, isEn);
-      const systemPrompt = isZh
-        ? `${baseSystem}\n\nIMPORTANT OUTPUT LANGUAGE: Write the entire rubric review, scores, strengths, weaknesses, and action plan in Simplified Chinese (zh-CN). Keep standard English marketing terms where helpful. Do NOT output Vietnamese.`
-        : baseSystem;
+      const langCode = isZh ? 'zh' : isEn ? 'en' : 'vi';
+      const systemPrompt = buildReviewSystemPrompt(mode, langCode);
       const res = await chatUserAI({
         messages,
         systemPrompt,
@@ -77,11 +75,13 @@ export const ReviewPanel: React.FC<Props> = ({ isEn, isZh = false, hasKey, onNee
       return;
     }
     const briefLine = brief.trim()
-      ? isEn
-        ? `Assignment brief / requirements: ${brief.trim()}\n\n`
-        : `Đề bài / yêu cầu của môn học: ${brief.trim()}\n\n`
+      ? tr(
+          `Đề bài / yêu cầu của môn học: ${brief.trim()}\n\n`,
+          `Assignment brief / requirements: ${brief.trim()}\n\n`,
+          `作业题目 / 课程要求：${brief.trim()}\n\n`,
+        )
       : '';
-    const content = `${briefLine}${isEn ? 'Student work to review:' : 'Bài của sinh viên cần nhận xét:'}\n\n${draft.slice(0, MAX_CHARS)}`;
+    const content = `${briefLine}${tr('Bài của sinh viên cần nhận xét:', 'Student work to review:', '待批改的学生作品：')}\n\n${draft.slice(0, MAX_CHARS)}`;
     setThread([]);
     void run([{ role: 'user', content }]);
   };
@@ -113,9 +113,9 @@ export const ReviewPanel: React.FC<Props> = ({ isEn, isZh = false, hasKey, onNee
             }`}
           >
             <span className={`block text-xs font-bold ${modeId === m.id ? 'text-brand-700' : 'text-ink-900'}`}>
-              {isEn ? m.labelEn : m.label}
+              {isZh ? m.labelZh : isEn ? m.labelEn : m.label}
             </span>
-            <span className="block text-[10.5px] text-ink-500 mt-0.5 line-clamp-2">{isEn ? m.descEn : m.desc}</span>
+            <span className="block text-[10.5px] text-ink-500 mt-0.5 line-clamp-2">{isZh ? m.descZh : isEn ? m.descEn : m.desc}</span>
           </button>
         ))}
       </div>
@@ -125,7 +125,7 @@ export const ReviewPanel: React.FC<Props> = ({ isEn, isZh = false, hasKey, onNee
           {tr('Tiêu chí chấm (thang 10)', 'Rubric (scored out of 10)', '评分标准（满分 10 分）')}
         </p>
         <ol className="list-decimal pl-5 text-xs text-ink-700 space-y-0.5 marker:text-brand-600 marker:font-bold">
-          {(isEn ? mode.criteriaEn : mode.criteria).map((c) => (
+          {(isZh ? mode.criteriaZh : isEn ? mode.criteriaEn : mode.criteria).map((c) => (
             <li key={c}>{c}</li>
           ))}
         </ol>
@@ -149,7 +149,7 @@ export const ReviewPanel: React.FC<Props> = ({ isEn, isZh = false, hasKey, onNee
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             aria-label={tr('Bài của bạn', 'Your work', '您的作业内容')}
-            placeholder={isEn ? mode.placeholderEn : mode.placeholder}
+            placeholder={isZh ? mode.placeholderZh : isEn ? mode.placeholderEn : mode.placeholder}
             className={`w-full p-3.5 pb-8 rounded-xl border bg-white text-xs sm:text-sm ${over ? 'border-amber-400' : 'border-slate-200'}`}
           />
           <span className={`absolute right-3 bottom-3 text-[10.5px] font-mono ${over ? 'text-amber-700 font-bold' : 'text-ink-400'}`}>
@@ -158,9 +158,11 @@ export const ReviewPanel: React.FC<Props> = ({ isEn, isZh = false, hasKey, onNee
         </div>
         {over && (
           <p className="text-[11px] text-amber-800">
-            {isEn
-              ? `Only the first ${MAX_CHARS.toLocaleString()} characters will be reviewed. Review one chapter at a time for better feedback.`
-              : `Chỉ ${MAX_CHARS.toLocaleString()} ký tự đầu được chấm. Nên chấm từng chương để nhận xét sâu hơn.`}
+            {tr(
+              `Chỉ ${MAX_CHARS.toLocaleString()} ký tự đầu được chấm. Nên chấm từng chương để nhận xét sâu hơn.`,
+              `Only the first ${MAX_CHARS.toLocaleString()} characters will be reviewed. Review one chapter at a time for better feedback.`,
+              `仅批改前 ${MAX_CHARS.toLocaleString()} 个字符。建议按章节分段提交以获得更深入的点评。`,
+            )}
           </p>
         )}
         <div className="flex flex-wrap items-center gap-2">

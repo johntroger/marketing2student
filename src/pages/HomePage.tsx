@@ -71,9 +71,11 @@ export const HomePage: React.FC = () => {
         name: 'Marketing2Student',
         url: `${SITE}/`,
         inLanguage: isZh ? 'zh-CN' : isEn ? 'en' : 'vi',
-        description: isEn
-          ? 'Applied marketing learning platform: tool hubs, simulation labs, case studies and a research library'
-          : 'Nền tảng học Marketing thực chiến: sàn công cụ, lab mô phỏng, case study và thư viện nghiên cứu',
+        description: tx({
+          vi: 'Nền tảng học Marketing thực chiến: sàn công cụ, lab mô phỏng, case study và thư viện nghiên cứu',
+          en: 'Applied marketing learning platform: tool hubs, simulation labs, case studies and a research library',
+          zh: '实战市场营销学习平台：工具库、模拟实验室、经典案例与研究图书馆',
+        }),
         publisher: { '@id': `${SITE}/#organization` },
         potentialAction: {
           '@type': 'SearchAction',
@@ -95,8 +97,8 @@ export const HomePage: React.FC = () => {
         '@context': 'https://schema.org',
         '@type': 'Person',
         '@id': `${SITE}/gioi-thieu#person`,
-        name: isEn ? 'Tung Tran, MBA' : 'ThS. Trần Thanh Tùng',
-        jobTitle: isEn ? 'Marketing Lecturer' : 'Giảng viên Marketing',
+        name: tx({ vi: 'ThS. Trần Thanh Tùng', en: 'Tung Tran, MBA', zh: 'Tung Tran, MBA' }),
+        jobTitle: tx({ vi: 'Giảng viên Marketing', en: 'Marketing Lecturer', zh: '市场营销讲师' }),
         affiliation: {
           '@type': 'CollegeOrUniversity',
           name: 'Nguyen Tat Thanh University (NTTU)',
@@ -112,16 +114,16 @@ export const HomePage: React.FC = () => {
       {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
-        name: isEn ? 'Main sections' : 'Các mục chính',
+        name: tx({ vi: 'Các mục chính', en: 'Main sections', zh: '主要栏目' }),
         itemListElement: [
-          ['/cong-cu', isEn ? 'Martech Hub' : 'Sàn Công Cụ Martech'],
-          ['/ai-tools', isEn ? 'AI Tools Hub' : 'Sàn AI Tools'],
-          ['/mo-phong-marketing', isEn ? 'Marketing Simulation Labs' : 'Lab Mô phỏng Marketing'],
-          ['/category/nghien-cuu-thi-truong', 'Market & Customer Research'],
-          ['/case-study', 'Case Study'],
-          ['/blog', isEn ? 'Knowledge Library' : 'Thư viện Kiến thức'],
-          ['/tin-tuc-marketing', isEn ? 'Marketing News' : 'Tin tức Marketing'],
-          ['/thu-vien-sach', isEn ? 'Book Library' : 'Thư viện Sách'],
+          ['/cong-cu', tx({ vi: 'Sàn Công Cụ Martech', en: 'Martech Hub', zh: 'Martech 工具库' })],
+          ['/ai-tools', tx({ vi: 'Sàn AI Tools', en: 'AI Tools Hub', zh: 'AI 工具库' })],
+          ['/mo-phong-marketing', tx({ vi: 'Lab Mô phỏng Marketing', en: 'Marketing Simulation Labs', zh: '营销模拟实验室' })],
+          ['/category/nghien-cuu-thi-truong', tx({ vi: 'Market & Customer Research', en: 'Market & Customer Research', zh: '市场与客户研究' })],
+          ['/case-study', tx({ vi: 'Case Study', en: 'Case Studies', zh: '经典案例' })],
+          ['/blog', tx({ vi: 'Thư viện Kiến thức', en: 'Knowledge Library', zh: '知识图书馆' })],
+          ['/tin-tuc-marketing', tx({ vi: 'Tin tức Marketing', en: 'Marketing News', zh: '营销资讯' })],
+          ['/thu-vien-sach', tx({ vi: 'Thư viện Sách', en: 'Book Library', zh: '图书库' })],
         ].map(([path, name], i) => ({
           '@type': 'SiteNavigationElement',
           position: i + 1,

@@ -180,7 +180,7 @@ export const CaseStudyDetailPage: React.FC = () => {
                   to={`/case-study?cat=${category.id}`}
                   className="hover:text-brand-600 font-semibold truncate max-w-[200px]"
                 >
-                  {isEn ? category.shortNameEn : category.shortName}
+                  {tx({ vi: category.shortName, en: category.shortNameEn, zh: category.shortNameZh || category.shortNameEn })}
                 </Link>
                 <span>/</span>
               </>
@@ -583,7 +583,7 @@ export const CaseStudyDetailPage: React.FC = () => {
                           : 'bg-slate-100 hover:bg-amber-50 text-ink-700 hover:text-amber-900'
                       }`}
                     >
-                      {isEn ? era.labelEn : era.label}
+                      {tx({ vi: era.label, en: era.labelEn, zh: era.labelZh || era.labelEn })}
                     </Link>
                   );
                 })}
@@ -602,7 +602,7 @@ export const CaseStudyDetailPage: React.FC = () => {
                     to={`/case-study?cat=${cat.id}`}
                     className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-50 text-[11px] font-semibold text-ink-700 hover:text-brand-700 transition-colors"
                   >
-                    {isEn ? cat.shortNameEn : cat.shortName}
+                    {tx({ vi: cat.shortName, en: cat.shortNameEn, zh: cat.shortNameZh || cat.shortNameEn })}
                   </Link>
                 ))}
               </div>

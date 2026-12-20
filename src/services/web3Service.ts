@@ -1,6 +1,7 @@
 import { encodeFunctionData } from 'viem';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { auth, db } from './firebase';
+import { tx } from '../i18n/i18nService';
 import {
   BASE_SEPOLIA_CHAIN_ID_HEX,
   KNOWN_MAINNET_CHAIN_IDS,
@@ -108,7 +109,7 @@ async function describeEvmWallet(eth: Eip1193Provider, address: string): Promise
     chainId,
     networkName:
       NETWORK_METADATA[chainId]?.name ||
-      (isMainnetDanger ? 'MAINNET (CHẶN GIAO DỊCH)' : `Chain ${chainId}`),
+      (isMainnetDanger ? tx({ vi: 'MAINNET (CHẶN GIAO DỊCH)', en: 'MAINNET (BLOCKED)', zh: '主网（已拦截交易）' }) : `Chain ${chainId}`),
     walletName,
     isTestnet,
     isMainnetDanger,
@@ -118,11 +119,15 @@ async function describeEvmWallet(eth: Eip1193Provider, address: string): Promise
 export async function connectEvmTestnetWallet(): Promise<EvmWalletState> {
   const eth = window.ethereum;
   if (!eth) {
-    throw new Error('Không phát hiện ví EVM (MetaMask, Rabby, OKX, Coinbase Wallet).');
+    throw new Error(tx({
+      vi: 'Không phát hiện ví EVM (MetaMask, Rabby, OKX, Coinbase Wallet).',
+      en: 'No EVM wallet detected (MetaMask, Rabby, OKX, Coinbase Wallet).',
+      zh: '未检测到 EVM 钱包（MetaMask、Rabby、OKX、Coinbase Wallet）。',
+    }));
   }
   const accounts = (await eth.request({ method: 'eth_requestAccounts' })) as string[];
   const address = accounts?.[0];
-  if (!address) throw new Error('Không lấy được địa chỉ ví EVM.');
+  if (!address) throw new Error(tx({ vi: 'Không lấy được địa chỉ ví EVM.', en: 'Could not retrieve EVM wallet address.', zh: '无法获取 EVM 钱包地址。' }));
   return describeEvmWallet(eth, address);
 }
 
@@ -156,7 +161,7 @@ export function subscribeEvmWalletEvents(onChange: () => void): () => void {
 
 export async function switchToBaseSepolia(): Promise<void> {
   const eth = window.ethereum;
-  if (!eth) throw new Error('Chưa phát hiện ví EVM.');
+  if (!eth) throw new Error(tx({ vi: 'Chưa phát hiện ví EVM.', en: 'No EVM wallet detected.', zh: '未检测到 EVM 钱包。' }));
   try {
     await eth.request({
       method: 'wallet_switchEthereumChain',
@@ -192,7 +197,11 @@ export function detectCardanoWallets(): string[] {
 export async function connectCardanoWallet(walletId: string): Promise<CardanoWalletState> {
   const provider = window.cardano?.[walletId];
   if (!provider) {
-    throw new Error(`Không tìm thấy ví Cardano (${walletId}). Hãy cài Eternl, Lace hoặc Vespr.`);
+    throw new Error(tx({
+      vi: `Không tìm thấy ví Cardano (${walletId}). Hãy cài Eternl, Lace hoặc Vespr.`,
+      en: `Cardano wallet (${walletId}) not found. Please install Eternl, Lace, or Vespr.`,
+      zh: `未找到 Cardano 钱包（${walletId}），请安装 Eternl、Lace 或 Vespr。`,
+    }));
   }
   const api = await provider.enable();
   const networkId = await api.getNetworkId();
@@ -252,17 +261,25 @@ export async function mintTestnetNft(params: {
 }): Promise<M2sUserNft> {
   if (params.chainFamily === 'evm') {
     if (!params.evmState?.connected) {
-      throw new Error('Vui lòng kết nối ví EVM Testnet trước.');
+      throw new Error(tx({ vi: 'Vui lòng kết nối ví EVM Testnet trước.', en: 'Please connect an EVM Testnet wallet first.', zh: '请先连接 EVM 测试网钱包。' }));
     }
     if (params.evmState.isMainnetDanger || !params.evmState.isTestnet) {
-      throw new Error('AN TOÀN TESTNET: Vui lòng chuyển ví sang Base Sepolia hoặc Ethereum Sepolia (chặn Mainnet).');
+      throw new Error(tx({
+        vi: 'AN TOÀN TESTNET: Vui lòng chuyển ví sang Base Sepolia hoặc Ethereum Sepolia (chặn Mainnet).',
+        en: 'TESTNET SAFETY: Switch your wallet to Base Sepolia or Ethereum Sepolia (Mainnet blocked).',
+        zh: '测试网安全提示：请将钱包切换至 Base Sepolia 或 Ethereum Sepolia（已拦截主网）。',
+      }));
     }
   } else {
     if (!params.cardanoState?.connected) {
-      throw new Error('Vui lòng kết nối ví Cardano (CIP-30) trước.');
+      throw new Error(tx({ vi: 'Vui lòng kết nối ví Cardano (CIP-30) trước.', en: 'Please connect a Cardano (CIP-30) wallet first.', zh: '请先连接 Cardano（CIP-30）钱包。' }));
     }
     if (params.cardanoState.isMainnetDanger) {
-      throw new Error('AN TOÀN TESTNET: Ví Cardano đang ở Mainnet. Vui lòng chuyển sang Preprod Testnet.');
+      throw new Error(tx({
+        vi: 'AN TOÀN TESTNET: Ví Cardano đang ở Mainnet. Vui lòng chuyển sang Preprod Testnet.',
+        en: 'TESTNET SAFETY: Cardano wallet is on Mainnet. Please switch to Preprod Testnet.',
+        zh: '测试网安全提示：Cardano 钱包当前位于主网，请切换至 Preprod 测试网。',
+      }));
     }
   }
 

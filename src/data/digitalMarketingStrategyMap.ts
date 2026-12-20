@@ -23,7 +23,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Define business outcomes, deadlines and available resources.",
           "tagAliases": [
             "Business objectives"
-          ]
+          ],
+          "nameZh": "商业目标",
+          "summaryZh": "明确商业结果、时间期限与可用资源作为营销输入。"
         },
         {
           "id": "muc-tieu-marketing",
@@ -36,7 +38,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           ],
           "articleSlugs": [
             "lam-the-nao-de-tao-ra-cac-chien-luoc-marketing-hieu-qua-cho-doanh-nghiep-cua-ban"
-          ]
+          ],
+          "nameZh": "营销目标",
+          "summaryZh": "将商业目标转化为可衡量、有时限的营销成果。"
         },
         {
           "id": "stp-marketing",
@@ -46,7 +50,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Segment the market, select target customers and establish evidence-based positioning.",
           "tagAliases": [
             "STP Marketing"
-          ]
+          ],
+          "nameZh": "STP 营销",
+          "summaryZh": "基于证据完成市场细分、目标客群选择与品牌定位。"
         },
         {
           "id": "marketing-mix",
@@ -56,7 +62,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Align product, price, place, promotion and service elements with positioning.",
           "tagAliases": [
             "Marketing Mix 4P / 7P"
-          ]
+          ],
+          "nameZh": "4P / 7P 营销组合",
+          "summaryZh": "协同产品、价格、渠道、促销及服务要素以落地定位。"
         },
         {
           "id": "go-to-market",
@@ -66,7 +74,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Choose initial customers, routes to market and launch conditions.",
           "tagAliases": [
             "Go-to-Market Strategy"
-          ]
+          ],
+          "nameZh": "上市策略（GTM）",
+          "summaryZh": "选择首批种子客户、触达路径及产品发布条件。"
         },
         {
           "id": "chien-luoc-b2b",
@@ -79,7 +89,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           ],
           "articleSlugs": [
             "tao-ban-do-hanh-trinh-mua-hang-b2b-trong-8-buoc"
-          ]
+          ],
+          "nameZh": "B2B 战略",
+          "summaryZh": "围绕企业采购决策小组与购买旅程制定获客方案。"
         },
         {
           "id": "chien-luoc-b2c",
@@ -89,9 +101,13 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Choose consumer segments, purchase motivations and relevant routes to market.",
           "tagAliases": [
             "B2C strategy"
-          ]
+          ],
+          "nameZh": "B2C 战略",
+          "summaryZh": "结合消费场景选择细分人群、动机与触达方式。"
         }
-      ]
+      ],
+      "nameZh": "总体战略",
+      "summaryZh": "连接商业目标、目标市场与核心营销决策。"
     },
     {
       "id": "chien-luoc-san-pham",
@@ -109,7 +125,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Look for evidence of demand, use and continued preference within a segment.",
           "tagAliases": [
             "Product–Market Fit"
-          ]
+          ],
+          "nameZh": "产品市场契合度（PMF）",
+          "summaryZh": "在细分市场中寻找真实需求、持续使用与偏好的证据。"
         },
         {
           "id": "usp",
@@ -119,7 +137,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Identify a meaningful, demonstrable reason to choose the product.",
           "tagAliases": [
             "USP"
-          ]
+          ],
+          "nameZh": "独特销售主张（USP）",
+          "summaryZh": "提炼对客户有意义且可被证明的差异化选择理由。"
         },
         {
           "id": "value-proposition",
@@ -132,7 +152,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           ],
           "articleSlugs": [
             "ai-khai-thac-nhu-cau-tu-danh-gia"
-          ]
+          ],
+          "nameZh": "价值主张",
+          "summaryZh": "阐明客户收益、所满足需求及关键信任状。"
         },
         {
           "id": "dinh-vi-san-pham",
@@ -142,7 +164,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Establish the product’s place relative to alternatives in customers’ minds.",
           "tagAliases": [
             "Product positioning"
-          ]
+          ],
+          "nameZh": "产品定位",
+          "summaryZh": "在客户心智中确立相对替代品的独特位置。"
         },
         {
           "id": "chien-luoc-gia",
@@ -155,7 +179,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           ],
           "articleSlugs": [
             "giam-gia-20-phan-tram-ban-them-bao-nhieu-giu-loi-nhuan"
-          ]
+          ],
+          "nameZh": "定价战略",
+          "summaryZh": "结合感知价值、成本与利润影响综合评估定价。"
         },
         {
           "id": "thiet-ke-offer",
@@ -165,7 +191,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Combine product, price, benefits and purchase terms into a clear offer.",
           "tagAliases": [
             "Offer design"
-          ]
+          ],
+          "nameZh": "Offer 方案设计",
+          "summaryZh": "将产品、价格、权益与交易条件打包为清晰主张。"
         },
         {
           "id": "vong-doi-san-pham",
@@ -175,9 +203,13 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Adapt objectives and the marketing mix to the product’s stage of development.",
           "tagAliases": [
             "Product life cycle"
-          ]
+          ],
+          "nameZh": "产品生命周期",
+          "summaryZh": "随产品发展阶段动态调整目标与营销组合。"
         }
-      ]
+      ],
+      "nameZh": "产品战略",
+      "summaryZh": "明确产品服务对象、核心价值及报价设计。"
     },
     {
       "id": "chien-luoc-pheu",
@@ -195,7 +227,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Reach potential customers and help them recognise a need.",
           "tagAliases": [
             "TOFU"
-          ]
+          ],
+          "nameZh": "TOFU（漏斗顶部）",
+          "summaryZh": "触达潜在客户并帮助其识别自身痛点与需求。"
         },
         {
           "id": "mofu",
@@ -205,7 +239,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Help customers learn, compare and evaluate solutions.",
           "tagAliases": [
             "MOFU"
-          ]
+          ],
+          "nameZh": "MOFU（漏斗中部）",
+          "summaryZh": "协助客户了解、比较并评估解决方案的匹配度。"
         },
         {
           "id": "bofu",
@@ -215,7 +251,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Address objections and support purchase decisions with evidence and clear terms.",
           "tagAliases": [
             "BOFU"
-          ]
+          ],
+          "nameZh": "BOFU（漏斗底部）",
+          "summaryZh": "借助证据与清晰条件化解顾虑并促成购买决策。"
         },
         {
           "id": "aida",
@@ -225,7 +263,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Review message structure through Attention, Interest, Desire and Action.",
           "tagAliases": [
             "AIDA"
-          ]
+          ],
+          "nameZh": "AIDA 模型",
+          "summaryZh": "运用注意、兴趣、欲望、行动审视信息结构。"
         },
         {
           "id": "race-framework",
@@ -235,7 +275,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Plan activities and metrics across Plan, Reach, Act, Convert and Engage.",
           "tagAliases": [
             "RACE Framework"
-          ]
+          ],
+          "nameZh": "RACE 框架",
+          "summaryZh": "按 Plan、Reach、Act、Convert、Engage 规划活动与指标。"
         },
         {
           "id": "aarrr-framework",
@@ -245,7 +287,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Track acquisition, activation, retention, referral and revenue to locate growth bottlenecks.",
           "tagAliases": [
             "AARRR Framework"
-          ]
+          ],
+          "nameZh": "AARRR 海盗模型",
+          "summaryZh": "追踪获取、激活、留存、推荐与变现，定位增长瓶颈。"
         },
         {
           "id": "full-funnel-marketing",
@@ -258,9 +302,13 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           ],
           "articleSlugs": [
             "chuyen-doi-cac-chien-dich-thanh-hanh-trinh-ky-nguyen-moi-cua-marketing"
-          ]
+          ],
+          "nameZh": "全漏斗营销",
+          "summaryZh": "统筹从品牌认知、成交到售后关系维系的全链路。"
         }
-      ]
+      ],
+      "nameZh": "漏斗战略",
+      "summaryZh": "围绕客户旅程规划任务、信息与衡量指标。"
     },
     {
       "id": "chien-luoc-kenh",
@@ -281,7 +329,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           ],
           "articleSlugs": [
             "tai-sao-tang-truong-ben-vung-doi-hoi-su-ket-hop-dung-dan-giua-quang-cao-tra-phi-va-truy-cap-tu-nhien"
-          ]
+          ],
+          "nameZh": "付费媒体（Paid Media）",
+          "summaryZh": "合理选择并评估付费广告与其他流量来源的协同。"
         },
         {
           "id": "owned-media",
@@ -294,7 +344,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           ],
           "articleSlugs": [
             "huong-dan-toi-uu-de-tao-chien-luoc-content-marketing"
-          ]
+          ],
+          "nameZh": "自有媒体（Owned Media）",
+          "summaryZh": "系统建设网站、邮件等企业可控的内容与数据资产。"
         },
         {
           "id": "earned-media",
@@ -307,7 +359,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           ],
           "articleSlugs": [
             "phan-hoi-danh-gia-online-do-luong"
-          ]
+          ],
+          "nameZh": "赢得媒体（Earned Media）",
+          "summaryZh": "善用第三方评测、媒体提及与自然口碑推荐。"
         },
         {
           "id": "shared-media",
@@ -320,7 +374,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           ],
           "articleSlugs": [
             "noi-dung-duoc-chia-se-cam-xuc-huu-ich"
-          ]
+          ],
+          "nameZh": "共享媒体（Shared Media）",
+          "summaryZh": "设计促成社群参与、转发与讨论的互动内容。"
         },
         {
           "id": "multi-channel-marketing",
@@ -330,7 +386,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Select multiple channels and assign roles and metrics to each.",
           "tagAliases": [
             "Multi-channel Marketing"
-          ]
+          ],
+          "nameZh": "多渠道营销",
+          "summaryZh": "布局多个渠道并为各渠道分配明确角色与指标。"
         },
         {
           "id": "omnichannel-marketing",
@@ -340,9 +398,13 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Connect touchpoints so customers can continue their journey across channels.",
           "tagAliases": [
             "Omnichannel Marketing"
-          ]
+          ],
+          "nameZh": "全渠道营销（Omnichannel）",
+          "summaryZh": "打通各触点让客户跨渠道无缝延续购买旅程。"
         }
-      ]
+      ],
+      "nameZh": "渠道战略",
+      "summaryZh": "围绕战役目标协同各类媒介与客户触点。"
     },
     {
       "id": "ke-hoach-marketing",
@@ -360,7 +422,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Set annual goals, priorities and resources.",
           "tagAliases": [
             "Annual plan"
-          ]
+          ],
+          "nameZh": "年度计划",
+          "summaryZh": "设定全年核心目标、优先事项与资源配置。"
         },
         {
           "id": "ke-hoach-quy",
@@ -370,7 +434,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Break annual goals into quarterly outcomes and review decisions.",
           "tagAliases": [
             "Quarterly plan"
-          ]
+          ],
+          "nameZh": "季度计划",
+          "summaryZh": "将年度目标拆解为季度成果与复盘节点。"
         },
         {
           "id": "ke-hoach-thang",
@@ -380,7 +446,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Schedule monthly activities, owners and performance reviews.",
           "tagAliases": [
             "Monthly plan"
-          ]
+          ],
+          "nameZh": "月度计划",
+          "summaryZh": "排定当月执行事项、负责人与绩效检查节奏。"
         },
         {
           "id": "ke-hoach-chien-dich",
@@ -393,7 +461,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           ],
           "articleSlugs": [
             "huong-dan-toi-uu-de-tao-chien-luoc-content-marketing"
-          ]
+          ],
+          "nameZh": "战役计划",
+          "summaryZh": "编制涵盖目标、受众、信息、排期与衡量的完整 Brief。"
         },
         {
           "id": "phan-bo-ngan-sach",
@@ -403,7 +473,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Allocate spending using objectives, performance evidence and testing needs.",
           "tagAliases": [
             "Budget allocation"
-          ]
+          ],
+          "nameZh": "预算分配",
+          "summaryZh": "依据目标、效果证据与测试需求分配营销费用。"
         },
         {
           "id": "du-bao-ket-qua",
@@ -413,7 +485,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Estimate outcomes from assumptions about reach, conversion and customer value.",
           "tagAliases": [
             "Forecasting"
-          ]
+          ],
+          "nameZh": "效果预测",
+          "summaryZh": "基于触达、转化与客单价假设估算战役回报。"
         },
         {
           "id": "kpi-okr",
@@ -423,9 +497,13 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Distinguish monitoring metrics, objectives and key results when reviewing progress.",
           "tagAliases": [
             "KPI / OKR management"
-          ]
+          ],
+          "nameZh": "KPI / OKR 管理",
+          "summaryZh": "在进度复盘中区分过程监控指标、目标与关键结果。"
         }
-      ]
+      ],
+      "nameZh": "营销规划",
+      "summaryZh": "将战略选择转化为具体行动、预算与责任分工。"
     },
     {
       "id": "danh-gia-chien-luoc",
@@ -443,7 +521,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Review data, customers, channels and resources to identify priority issues.",
           "tagAliases": [
             "Marketing Audit"
-          ]
+          ],
+          "nameZh": "营销审计（Audit）",
+          "summaryZh": "全面盘点数据、客户、渠道与资源以定位核心问题。"
         },
         {
           "id": "phan-tich-hieu-suat",
@@ -456,7 +536,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           ],
           "articleSlugs": [
             "search-console-hien-thi-tang-luot-nhap-giam"
-          ]
+          ],
+          "nameZh": "绩效分析",
+          "summaryZh": "按细分维度与周期解读指标波动并定位待查事项。"
         },
         {
           "id": "danh-gia-roi",
@@ -470,7 +552,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "articleSlugs": [
             "cach-theo-doi-chung-minh-va-cai-thien-roi-tren-mang-xa-hoi-cua-ban",
             "ai-doc-don-hang-tang-them"
-          ]
+          ],
+          "nameZh": "ROI 评估",
+          "summaryZh": "对照利润与成本、归因规则及增量效应证据。"
         },
         {
           "id": "scenario-planning",
@@ -480,7 +564,9 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           "summaryEn": "Build scenarios with different assumptions to prepare for changing conditions.",
           "tagAliases": [
             "Scenario Planning"
-          ]
+          ],
+          "nameZh": "情景规划",
+          "summaryZh": "在不同假设下构建预案以应对市场条件变化。"
         },
         {
           "id": "toi-uu-chien-luoc",
@@ -493,9 +579,15 @@ export const digitalMarketingStrategyMap: CategoryTopicMap = {
           ],
           "articleSlugs": [
             "ai-ca-nhan-hoa-thong-diep-thu-nghiem"
-          ]
+          ],
+          "nameZh": "战略优化",
+          "summaryZh": "基于数据、实验设计与明确标准持续迭代调整。"
         }
-      ]
+      ],
+      "nameZh": "战略评估",
+      "summaryZh": "检验假设、解读数据结果并动态调整战略。"
     }
-  ]
+  ],
+  "titleZh": "数字营销战略地图",
+  "introZh": "探索从商业目标到战略评估的 6 大知识模块。点击主题查看核心简介与相关文章。"
 };

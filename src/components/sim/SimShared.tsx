@@ -19,7 +19,7 @@ export const SimBreadcrumbBar: React.FC<{
   mode: 'sandbox' | 'campaign';
   onModeChange?: (m: 'sandbox' | 'campaign') => void;
 }> = ({ lab, mode }) => {
-  const { isEn, isZh, tx } = useTranslation();
+  const { tx } = useTranslation();
 
   return (
     <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-5 sm:p-6 space-y-4">
@@ -59,7 +59,7 @@ export const SimBreadcrumbBar: React.FC<{
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-200 text-xs font-bold">
               <FlaskConical className="w-3.5 h-3.5" />
-              <span>{isEn ? lab.badgeEn : lab.badgeVi}</span>
+              <span>{tx({ vi: lab.badgeVi, en: lab.badgeEn, zh: lab.badgeZh })}</span>
             </span>
             <span
               className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${
@@ -82,18 +82,11 @@ export const SimBreadcrumbBar: React.FC<{
             </span>
           </div>
           <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-ink-900">
-            {isEn ? lab.titleEn : lab.titleVi}
+            {tx({ vi: lab.titleVi, en: lab.titleEn, zh: lab.titleZh })}
           </h1>
           <p className="text-xs sm:text-sm text-ink-600 max-w-3xl">
-            {isEn ? lab.shortDescEn : lab.shortDescVi}
+            {tx({ vi: lab.shortDescVi, en: lab.shortDescEn, zh: lab.shortDescZh })}
           </p>
-          {isEn && (
-            <p className="text-[11px] text-sky-900 bg-sky-50 border border-sky-200 rounded-lg px-3 py-2 max-w-3xl">
-              {isZh
-                ? '提示：本实验室内的操作控件、理论与测验暂保留越南语原文，金额单位为 VND（Tr = 百万，tỷ = 十亿）。底部的 AI 报告模块可直接根据您的数据生成简体中文报告、CMO 点评与 PPT 大纲。'
-                : 'This lab’s controls, theory and quiz are in Vietnamese for now, and money is in VND (Tr = million, tỷ = billion). The AI Report section at the bottom can write your report, review or slide outline in English from your numbers.'}
-            </p>
-          )}
         </div>
       </div>
     </div>

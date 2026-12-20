@@ -233,18 +233,23 @@ export interface CaseStudyCategoryInfo {
   slug: CaseStudyAcademicCategoryId;
   name: string;
   nameEn: string;
+  nameZh?: string;
   shortName: string;
   shortNameEn: string;
+  shortNameZh?: string;
   description: string;
   descriptionEn: string;
+  descriptionZh?: string;
 }
 
 export interface CaseStudyEraInfo {
   id: CaseStudyEraId;
   label: string;
   labelEn: string;
+  labelZh?: string;
   subLabel: string;
   subLabelEn: string;
+  subLabelZh?: string;
 }
 
 export type AgencyCategorySlug =
@@ -273,10 +278,13 @@ export interface AgencyCategoryInfo {
   slug: AgencyCategorySlug;
   name: string;
   nameEn: string;
+  nameZh?: string;
   shortName: string;
   shortNameEn: string;
+  shortNameZh?: string;
   description: string;
   descriptionEn: string;
+  descriptionZh?: string;
 }
 
 export interface Agency {

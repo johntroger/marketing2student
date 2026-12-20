@@ -99,15 +99,15 @@ export const AILabPage: React.FC = () => {
         '@type': 'FAQPage',
         mainEntity: LAB_FAQ.map((f) => ({
           '@type': 'Question',
-          name: isEn ? f.qEn : f.q,
-          acceptedAnswer: { '@type': 'Answer', text: isEn ? f.aEn : f.a },
+          name: tx({ vi: f.q, en: f.qEn, zh: f.qZh }),
+          acceptedAnswer: { '@type': 'Answer', text: tx({ vi: f.a, en: f.aEn, zh: f.aZh }) },
         })),
       },
       {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Trang chủ', item: 'https://marketing2student.com/' },
+          { '@type': 'ListItem', position: 1, name: tx({ vi: 'Trang chủ', en: 'Home', zh: '首页' }), item: 'https://marketing2student.com/' },
           { '@type': 'ListItem', position: 2, name: 'AI Lab', item: CANONICAL },
         ],
       },
@@ -330,7 +330,7 @@ export const AILabPage: React.FC = () => {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-[11px] font-bold"
                     >
-                      <span>{isEn ? 'Open Google AI Studio' : 'Mở Google AI Studio'}</span>
+                      <span>{tx({ vi: 'Mở Google AI Studio', en: 'Open Google AI Studio', zh: '打开 Google AI Studio' })}</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
@@ -338,7 +338,7 @@ export const AILabPage: React.FC = () => {
               </div>
 
               <div className="space-y-1.5">
-                <p className="text-xs font-semibold text-ink-600">{isEn ? 'AI provider' : 'Nền tảng AI'}</p>
+                <p className="text-xs font-semibold text-ink-600">{tx({ vi: 'Nền tảng AI', en: 'AI provider', zh: 'AI 服务商' })}</p>
                 <div className="grid grid-cols-3 gap-1.5" role="radiogroup">
                   {(['gemini', 'openai', 'openrouter'] as AIProvider[]).map((pv) => (
                     <button
@@ -352,7 +352,7 @@ export const AILabPage: React.FC = () => {
                       }`}
                     >
                       {PROVIDER_LABEL[pv]}
-                      {pv === 'gemini' && <span className="block text-[9.5px] font-semibold text-emerald-600">{isEn ? 'free tier' : 'có gói free'}</span>}
+                      {pv === 'gemini' && <span className="block text-[9.5px] font-semibold text-emerald-600">{tx({ vi: 'có gói free', en: 'free tier', zh: '免费额度' })}</span>}
                     </button>
                   ))}
                 </div>
@@ -369,7 +369,7 @@ export const AILabPage: React.FC = () => {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-600 hover:underline"
                   >
-                    <span>{isEn ? 'Get key' : 'Lấy key'}</span>
+                    <span>{tx({ vi: 'Lấy key', en: 'Get key', zh: '获取 Key' })}</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
@@ -389,7 +389,7 @@ export const AILabPage: React.FC = () => {
                     type="button"
                     onClick={() => setShowKey((v) => !v)}
                     className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-ink-400 hover:text-ink-800"
-                    aria-label={showKey ? (isEn ? 'Hide key' : 'Ẩn key') : isEn ? 'Show key' : 'Hiện key'}
+                    aria-label={showKey ? tx({ vi: 'Ẩn key', en: 'Hide key', zh: '隐藏 Key' }) : tx({ vi: 'Hiện key', en: 'Show key', zh: '显示 Key' })}
                   >
                     {showKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -402,7 +402,7 @@ export const AILabPage: React.FC = () => {
                 className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-500 hover:text-ink-900"
                 aria-expanded={showAdvanced}
               >
-                <span>{isEn ? 'Advanced options (model & storage)' : 'Tùy chọn nâng cao (model & lưu trữ)'}</span>
+                <span>{tx({ vi: 'Tùy chọn nâng cao (model & lưu trữ)', en: 'Advanced options (model & storage)', zh: '高级选项（模型与存储）' })}</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showAdvanced ? 'rotate-180' : ''}`} />
               </button>
 
@@ -422,10 +422,10 @@ export const AILabPage: React.FC = () => {
                     >
                       {modelOptions.map((m) => (
                         <option key={m.id} value={m.id}>
-                          {isEn ? m.labelEn : m.label}
+                          {tx({ vi: m.label, en: m.labelEn, zh: m.labelZh || m.labelEn })}
                         </option>
                       ))}
-                      <option value="__custom">{isEn ? 'Other (type model id)' : 'Khác (tự nhập mã model)'}</option>
+                      <option value="__custom">{tx({ vi: 'Khác (tự nhập mã model)', en: 'Other (type model id)', zh: '其他（手动输入模型 ID）' })}</option>
                     </select>
                     {isCustomModel ? (
                       <input
@@ -439,13 +439,13 @@ export const AILabPage: React.FC = () => {
                       <p className="text-[10.5px] text-ink-500">
                         {(() => {
                           const m = modelOptions.find((o) => o.id === config.model);
-                          return m ? (isEn ? m.noteEn : m.note) : '';
+                          return m ? tx({ vi: m.note, en: m.noteEn, zh: m.noteZh || m.noteEn }) : '';
                         })()}
                       </p>
                     )}
                   </div>
                   <div className="space-y-1">
-                    <p className="text-[11px] font-bold text-ink-600">{isEn ? 'Remember key' : 'Ghi nhớ key'}</p>
+                    <p className="text-[11px] font-bold text-ink-600">{tx({ vi: 'Ghi nhớ key', en: 'Remember key', zh: '记住 Key' })}</p>
                     <div className="grid grid-cols-2 gap-1.5">
                       {(['local', 'session'] as const).map((mode) => (
                         <button
@@ -456,12 +456,18 @@ export const AILabPage: React.FC = () => {
                             config.storageMode === mode ? 'border-brand-600 bg-brand-50 text-brand-700' : 'border-slate-200 bg-white'
                           }`}
                         >
-                          {mode === 'local' ? (isEn ? 'On this device' : 'Trên máy này') : isEn ? 'This tab only' : 'Chỉ phiên này'}
+                          {mode === 'local'
+                            ? tx({ vi: 'Trên máy này', en: 'On this device', zh: '保存在本设备' })
+                            : tx({ vi: 'Chỉ phiên này', en: 'This tab only', zh: '仅限当前标签页' })}
                         </button>
                       ))}
                     </div>
                     <p className="text-[10.5px] text-ink-500">
-                      {isEn ? 'Use "This tab only" on shared or lab computers.' : 'Dùng "Chỉ phiên này" khi ở máy tính dùng chung, phòng máy.'}
+                      {tx({
+                        vi: 'Dùng "Chỉ phiên này" khi ở máy tính dùng chung, phòng máy.',
+                        en: 'Use "This tab only" on shared or lab computers.',
+                        zh: '在公用电脑或机房使用时建议选择“仅限当前标签页”。',
+                      })}
                     </p>
                   </div>
                 </div>
@@ -577,10 +583,10 @@ export const AILabPage: React.FC = () => {
             {LAB_FAQ.map((f) => (
               <details key={f.q} className="group py-3">
                 <summary className="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-bold text-ink-900">
-                  <span>{isEn ? f.qEn : f.q}</span>
+                  <span>{tx({ vi: f.q, en: f.qEn, zh: f.qZh })}</span>
                   <ChevronDown className="w-4 h-4 text-ink-400 shrink-0 transition-transform group-open:rotate-180" />
                 </summary>
-                <p className="mt-2 text-xs sm:text-sm text-ink-600 leading-relaxed">{isEn ? f.aEn : f.a}</p>
+                <p className="mt-2 text-xs sm:text-sm text-ink-600 leading-relaxed">{tx({ vi: f.a, en: f.aEn, zh: f.aZh })}</p>
               </details>
             ))}
           </div>

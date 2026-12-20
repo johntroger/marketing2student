@@ -21,9 +21,10 @@ export const PromptLibrary: React.FC<Props> = ({ isEn, isZh = false, hasKey, onN
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
 
+  const langCode = isZh ? 'zh' : isEn ? 'en' : 'vi';
   const tpl = PROMPT_TEMPLATES.find((t) => t.id === activeId) ?? PROMPT_TEMPLATES[0];
   const v = values[tpl.id] ?? {};
-  const prompt = useMemo(() => tpl.build(v, isEn), [tpl, v, isEn]);
+  const prompt = useMemo(() => tpl.build(v, langCode), [tpl, v, langCode]);
 
   const setField = (key: string, value: string) =>
     setValues((all) => ({ ...all, [tpl.id]: { ...(all[tpl.id] ?? {}), [key]: value } }));
@@ -89,9 +90,9 @@ export const PromptLibrary: React.FC<Props> = ({ isEn, isZh = false, hasKey, onN
             }`}
           >
             <span className={`block text-xs font-bold ${activeId === t.id ? 'text-brand-700' : 'text-ink-900'}`}>
-              {isEn ? t.titleEn : t.title}
+              {isZh ? t.titleZh : isEn ? t.titleEn : t.title}
             </span>
-            <span className="block text-[10.5px] text-ink-500 mt-0.5 line-clamp-2">{isEn ? t.descEn : t.desc}</span>
+            <span className="block text-[10.5px] text-ink-500 mt-0.5 line-clamp-2">{isZh ? t.descZh : isEn ? t.descEn : t.desc}</span>
           </button>
         ))}
       </div>
@@ -101,7 +102,7 @@ export const PromptLibrary: React.FC<Props> = ({ isEn, isZh = false, hasKey, onN
           {tpl.fields.map((fd) => (
             <div key={fd.key} className="space-y-1">
               <label htmlFor={`pl-${tpl.id}-${fd.key}`} className="text-xs font-bold text-ink-700">
-                {isEn ? fd.labelEn : fd.label}
+                {isZh ? fd.labelZh : isEn ? fd.labelEn : fd.label}
               </label>
               {fd.multiline ? (
                 <textarea
@@ -109,7 +110,7 @@ export const PromptLibrary: React.FC<Props> = ({ isEn, isZh = false, hasKey, onN
                   rows={3}
                   value={v[fd.key] ?? ''}
                   onChange={(e) => setField(fd.key, e.target.value)}
-                  placeholder={isEn ? fd.placeholderEn : fd.placeholder}
+                  placeholder={isZh ? fd.placeholderZh : isEn ? fd.placeholderEn : fd.placeholder}
                   className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm"
                 />
               ) : (
@@ -118,7 +119,7 @@ export const PromptLibrary: React.FC<Props> = ({ isEn, isZh = false, hasKey, onN
                   type="text"
                   value={v[fd.key] ?? ''}
                   onChange={(e) => setField(fd.key, e.target.value)}
-                  placeholder={isEn ? fd.placeholderEn : fd.placeholder}
+                  placeholder={isZh ? fd.placeholderZh : isEn ? fd.placeholderEn : fd.placeholder}
                   className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm"
                 />
               )}

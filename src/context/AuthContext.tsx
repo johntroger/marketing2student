@@ -1,3 +1,4 @@
+import { tx } from '../i18n/i18nService';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { 
   User, 
@@ -46,7 +47,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (error.code === 'auth/popup-blocked') {
         await signInWithRedirect(auth, googleProvider);
       } else if (error.code !== 'auth/popup-closed-by-user') {
-        alert(`Đăng nhập Google: ${error.message}`);
+        alert(`${tx({ vi: 'Đăng nhập Google', en: 'Google Sign-In', zh: 'Google 登录' })}: ${error.message}`);
       }
     }
   };

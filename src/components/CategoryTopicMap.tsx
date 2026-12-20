@@ -43,7 +43,7 @@ interface CategoryTopicMapProps {
 /** Trang hub dạng cây chủ đề, hiển thị trên đầu trang chuyên mục Blog có khai báo topic map. */
 export const CategoryTopicMap: React.FC<CategoryTopicMapProps> = ({
   map,
-  isEn,
+  isEn: _isEn,
   activeLeafId,
   countForLeaf,
   onSelectLeaf,
@@ -73,10 +73,10 @@ export const CategoryTopicMap: React.FC<CategoryTopicMapProps> = ({
             {tx({ vi: 'Bản đồ chủ đề', en: 'Topic map', zh: '主题地图' })}
           </span>
           <h2 id="topic-map-title" className="text-lg sm:text-xl font-extrabold text-ink-900 mt-2">
-            {isEn ? map.titleEn : map.title}
+            {tx({ vi: map.title, en: map.titleEn, zh: map.titleZh || map.titleEn })}
           </h2>
           <p className="text-xs sm:text-sm text-ink-600 mt-1 max-w-3xl leading-relaxed">
-            {isEn ? map.introEn : map.intro}
+            {tx({ vi: map.intro, en: map.introEn, zh: map.introZh || map.introEn })}
           </p>
         </div>
         <div className="flex items-center gap-3 text-center bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 self-start md:self-auto">
@@ -117,10 +117,10 @@ export const CategoryTopicMap: React.FC<CategoryTopicMapProps> = ({
                 <div className="min-w-0">
                   <h3 className="text-sm font-extrabold text-ink-900 leading-snug">
                     <span className="text-ink-400 mr-1">{i + 1}.</span>
-                    {isEn ? branch.nameEn : branch.name}
+                    {tx({ vi: branch.name, en: branch.nameEn, zh: branch.nameZh || branch.nameEn })}
                   </h3>
                   <p className="text-[11px] text-ink-600 leading-relaxed mt-0.5">
-                    {isEn ? branch.summaryEn : branch.summary}
+                    {tx({ vi: branch.summary, en: branch.summaryEn, zh: branch.summaryZh || branch.summaryEn })}
                   </p>
                 </div>
               </div>
@@ -142,7 +142,7 @@ export const CategoryTopicMap: React.FC<CategoryTopicMapProps> = ({
                               : 'bg-slate-50 border-dashed border-slate-300 text-ink-500 hover:border-brand-400 hover:text-brand-700'
                         }`}
                       >
-                        <span>{isEn ? leaf.nameEn : leaf.name}</span>
+                        <span>{tx({ vi: leaf.name, en: leaf.nameEn, zh: leaf.nameZh || leaf.nameEn })}</span>
                         {count > 0 && (
                           <span
                             className={`min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-black flex items-center justify-center ${
@@ -181,14 +181,14 @@ export const CategoryTopicMap: React.FC<CategoryTopicMapProps> = ({
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="text-[11px] text-ink-500 font-semibold">
-                {isEn ? active.branch.nameEn : active.branch.name}
+                {tx({ vi: active.branch.name, en: active.branch.nameEn, zh: active.branch.nameZh || active.branch.nameEn })}
                 <span className="mx-1">›</span>
               </div>
               <h3 className="text-base sm:text-lg font-extrabold text-ink-900">
-                {isEn ? active.leaf.nameEn : active.leaf.name}
+                {tx({ vi: active.leaf.name, en: active.leaf.nameEn, zh: active.leaf.nameZh || active.leaf.nameEn })}
               </h3>
               <p className="text-xs sm:text-sm text-ink-700 mt-1 leading-relaxed max-w-3xl">
-                {isEn ? active.leaf.summaryEn : active.leaf.summary}
+                {tx({ vi: active.leaf.summary, en: active.leaf.summaryEn, zh: active.leaf.summaryZh || active.leaf.summaryEn })}
               </p>
             </div>
             <button

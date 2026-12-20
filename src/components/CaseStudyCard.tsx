@@ -67,7 +67,7 @@ export const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ item }) => {
           </span>
           {cat && (
             <span className="px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 border border-brand-200/70 text-[10px] font-bold">
-              {isEn ? cat.shortNameEn : cat.shortName}
+              {tx({ vi: cat.shortName, en: cat.shortNameEn, zh: cat.shortNameZh || cat.shortNameEn })}
             </span>
           )}
         </div>

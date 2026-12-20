@@ -130,7 +130,11 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
     }
 
     if (!commentText.trim()) {
-      alert(isEn ? 'Please enter your discussion note or question.' : 'Vui lòng nhập nội dung thảo luận hoặc câu hỏi của bạn.');
+      alert(tx({
+        vi: 'Vui lòng nhập nội dung thảo luận hoặc câu hỏi của bạn.',
+        en: 'Please enter your discussion note or question.',
+        zh: '请输入您的讨论内容或问题。',
+      }));
       return;
     }
 
@@ -140,7 +144,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
         productSlug: storageSlug,
         productTitle: articleTitle,
         userId: user.uid,
-        userName: user.displayName || user.email?.split('@')[0] || (isEn ? 'Marketing Student' : 'Sinh viên Marketing'),
+        userName: user.displayName || user.email?.split('@')[0] || tx({ vi: 'Sinh viên Marketing', en: 'Marketing Student', zh: '市场营销学生' }),
         userAvatar: user.photoURL || '',
         rating: selectedRating,
         comment: commentText.trim(),
@@ -316,7 +320,11 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ articleSlug, artic
             <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs rounded-xl flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
               <span>
-                {isEn ? 'Thank you! Your discussion has been posted.' : 'Cảm ơn bạn! Thảo luận của bạn đã được đăng thành công.'}
+                {tx({
+                  vi: 'Cảm ơn bạn! Thảo luận của bạn đã được đăng thành công.',
+                  en: 'Thank you! Your discussion has been posted.',
+                  zh: '感谢！您的讨论已成功发布。',
+                })}
               </span>
             </div>
           )}

@@ -151,17 +151,21 @@ export const CopilotChat: React.FC<Props> = ({ isEn, isZh = false, hasKey, onNee
             {tr('Thử một câu hỏi', 'Try a question', '试试这些问题')}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            {SUGGESTED_QUESTIONS.map((s) => (
-              <button
-                key={s.q}
-                type="button"
-                onClick={() => void ask(isEn ? s.qEn : s.q)}
-                className="text-left p-3 rounded-xl border border-slate-200 bg-white hover:border-brand-500 hover:bg-brand-50/40 transition-colors"
-              >
-                <span className="text-[10px] font-bold uppercase text-brand-600">{isEn ? s.topicEn : s.topic}</span>
-                <span className="block text-xs text-ink-800 mt-0.5">{isEn ? s.qEn : s.q}</span>
-              </button>
-            ))}
+            {SUGGESTED_QUESTIONS.map((s) => {
+              const qText = isZh ? s.qZh : isEn ? s.qEn : s.q;
+              const topicText = isZh ? s.topicZh : isEn ? s.topicEn : s.topic;
+              return (
+                <button
+                  key={s.q}
+                  type="button"
+                  onClick={() => void ask(qText)}
+                  className="text-left p-3 rounded-xl border border-slate-200 bg-white hover:border-brand-500 hover:bg-brand-50/40 transition-colors"
+                >
+                  <span className="text-[10px] font-bold uppercase text-brand-600">{topicText}</span>
+                  <span className="block text-xs text-ink-800 mt-0.5">{qText}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       ) : (

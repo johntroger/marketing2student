@@ -25,7 +25,9 @@ import {
   claimDailyQuestReward,
   CORE_FLASHCARDS,
   CORE_PRACTICE_QUESTIONS,
-  DIAGNOSTIC_TAG_LABELS,
+  getDiagnosticTagLabel,
+  localizeFlashcard,
+  localizePracticeQuestion,
   fetchArticlePracticeQuestions,
   getDailyQuests,
   getMistakeVault,
@@ -46,7 +48,7 @@ type PracticeTab = 'arena' | 'flashcards' | 'mistakes' | 'quests' | 'analytics';
 type ArenaMode = 'classic' | 'blitz60';
 
 export const PracticeArenaPage: React.FC = () => {
-  const { tx } = useTranslation();
+  const { tx, lang } = useTranslation();
   useSEO({
     title: tx({
       vi: 'Đấu trường Luyện tập Digital Marketing & AI | Marketing2Student',
@@ -112,8 +114,8 @@ export const PracticeArenaPage: React.FC = () => {
   }, []);
 
   const allQuestions = useMemo(
-    () => [...CORE_PRACTICE_QUESTIONS, ...articleQuestions],
-    [articleQuestions],
+    () => [...CORE_PRACTICE_QUESTIONS, ...articleQuestions].map((q) => localizePracticeQuestion(q)),
+    [articleQuestions, lang],
   );
 
   const questions = useMemo(
@@ -127,15 +129,16 @@ export const PracticeArenaPage: React.FC = () => {
 
   const srsMap = useMemo(() => getSrsMap(), [srsVersion]);
   const flashcards = useMemo(() => {
+    const localized = CORE_FLASHCARDS.map((c) => localizeFlashcard(c));
     const filtered =
       domainFilter === 'all'
-        ? CORE_FLASHCARDS
-        : CORE_FLASHCARDS.filter((c) => c.domain === domainFilter);
-    const list = filtered.length > 0 ? filtered : CORE_FLASHCARDS;
+        ? localized
+        : localized.filter((c) => c.domain === domainFilter);
+    const list = filtered.length > 0 ? filtered : localized;
     return [...list].sort(
       (a, b) => Number(isSrsDue(srsMap[b.slug])) - Number(isSrsDue(srsMap[a.slug])),
     );
-  }, [domainFilter, srsMap]);
+  }, [domainFilter, srsMap, lang]);
 
   const currentCard = flashcards[cardIndex % Math.max(1, flashcards.length)];
 
@@ -705,7 +708,7 @@ export const PracticeArenaPage: React.FC = () => {
                       vi: `Sai ${currentMistake.mistakeCount} lần`,
                       en: `Missed ${currentMistake.mistakeCount}x`,
                       zh: `错 ${currentMistake.mistakeCount} 次`,
-                    })} • {DIAGNOSTIC_TAG_LABELS[currentMistake.question.diagnosticTag]}
+                    })} • {getDiagnosticTagLabel(currentMistake.question.diagnosticTag)}
                   </span>
                   <span className="text-ink-500 font-semibold">
                     {(revengeIndex % mistakes.length) + 1} / {mistakes.length}
@@ -841,7 +844,7 @@ export const PracticeArenaPage: React.FC = () => {
               </h3>
               {(Object.keys(analyticsStats.tagCounts) as DiagnosticTag[]).map((tag) => (
                 <div key={tag} className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                  <span className="font-semibold text-ink-800">{DIAGNOSTIC_TAG_LABELS[tag]}</span>
+                  <span className="font-semibold text-ink-800">{getDiagnosticTagLabel(tag)}</span>
                   <span className="font-black text-rose-600">
                     {analyticsStats.tagCounts[tag]} {tx({ vi: 'lỗi', en: 'misses', zh: '次错误' })}
                   </span>

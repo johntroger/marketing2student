@@ -4,6 +4,7 @@ import { caseStudies } from '../data/caseStudies';
 import { getStaticMarketingBooks } from './booksCatalogService';
 import { getPublishedArticles } from '../utils/blog';
 import { normalizeVietnamese } from '../utils/search';
+import { getLanguage, type SupportedLanguage } from '../i18n/i18nService';
 
 export type AIProvider = 'gemini' | 'openai' | 'openrouter';
 
@@ -23,8 +24,10 @@ export interface AIModelOption {
   id: string;
   label: string;
   labelEn: string;
+  labelZh?: string;
   note: string;
   noteEn: string;
+  noteZh?: string;
 }
 
 const KEY_PROVIDER = 'm2s_ai_provider';
@@ -42,18 +45,18 @@ export const DEFAULT_MODELS: Record<AIProvider, string> = {
 
 export const MODEL_OPTIONS: Record<AIProvider, AIModelOption[]> = {
   gemini: [
-    { id: 'gemini-3.6-flash', label: 'Gemini 3.6 Flash', labelEn: 'Gemini 3.6 Flash', note: 'Khuyên dùng, cân bằng chất lượng và tốc độ', noteEn: 'Recommended: balanced quality and speed' },
-    { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash', labelEn: 'Gemini 3.8 Flash', note: 'Mạnh nhất dòng Flash, hợp chấm bài dài', noteEn: 'Strongest Flash model, good for long reviews' },
-    { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite', labelEn: 'Gemini 3.5 Flash-Lite', note: 'Nhanh, tiết kiệm hạn mức miễn phí', noteEn: 'Fast, saves free-tier quota' },
-    { id: 'gemini-3.1-flash-lite', label: 'Gemini 3.1 Flash-Lite', labelEn: 'Gemini 3.1 Flash-Lite', note: 'Dự phòng khi model khác hết hạn mức', noteEn: 'Fallback when other models hit quota' },
+    { id: 'gemini-3.6-flash', label: 'Gemini 3.6 Flash', labelEn: 'Gemini 3.6 Flash', labelZh: 'Gemini 3.6 Flash', note: 'Khuyên dùng, cân bằng chất lượng và tốc độ', noteEn: 'Recommended: balanced quality and speed', noteZh: '推荐：兼顾质量与速度' },
+    { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash', labelEn: 'Gemini 3.8 Flash', labelZh: 'Gemini 3.8 Flash', note: 'Mạnh nhất dòng Flash, hợp chấm bài dài', noteEn: 'Strongest Flash model, good for long reviews', noteZh: '最强 Flash 模型，适合长篇批改' },
+    { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite', labelEn: 'Gemini 3.5 Flash-Lite', labelZh: 'Gemini 3.5 Flash-Lite', note: 'Nhanh, tiết kiệm hạn mức miễn phí', noteEn: 'Fast, saves free-tier quota', noteZh: '响应快，节省免费额度' },
+    { id: 'gemini-3.1-flash-lite', label: 'Gemini 3.1 Flash-Lite', labelEn: 'Gemini 3.1 Flash-Lite', labelZh: 'Gemini 3.1 Flash-Lite', note: 'Dự phòng khi model khác hết hạn mức', noteEn: 'Fallback when other models hit quota', noteZh: '其他模型超额时的备用模型' },
   ],
   openai: [
-    { id: 'gpt-6-luna', label: 'GPT-6 Luna', labelEn: 'GPT-6 Luna', note: 'Khuyên dùng, rẻ nhất ($0,10/$0,50 mỗi 1M token)', noteEn: 'Recommended, lowest cost ($0.10/$0.50 per 1M tokens)' },
-    { id: 'gpt-5-mini', label: 'GPT-5 mini', labelEn: 'GPT-5 mini', note: 'Rẻ, đủ tốt cho hỏi đáp và chấm bài', noteEn: 'Low cost, good for Q&A and reviews' },
-    { id: 'gpt-4o-mini', label: 'GPT-4o mini', labelEn: 'GPT-4o mini', note: 'Model cũ, phản hồi nhanh', noteEn: 'Older model, fast replies' },
+    { id: 'gpt-6-luna', label: 'GPT-6 Luna', labelEn: 'GPT-6 Luna', labelZh: 'GPT-6 Luna', note: 'Khuyên dùng, rẻ nhất ($0,10/$0,50 mỗi 1M token)', noteEn: 'Recommended, lowest cost ($0.10/$0.50 per 1M tokens)', noteZh: '推荐，成本最低（每百万 Token $0.10/$0.50）' },
+    { id: 'gpt-5-mini', label: 'GPT-5 mini', labelEn: 'GPT-5 mini', labelZh: 'GPT-5 mini', note: 'Rẻ, đủ tốt cho hỏi đáp và chấm bài', noteEn: 'Low cost, good for Q&A and reviews', noteZh: '经济实惠，适合问答与批改' },
+    { id: 'gpt-4o-mini', label: 'GPT-4o mini', labelEn: 'GPT-4o mini', labelZh: 'GPT-4o mini', note: 'Model cũ, phản hồi nhanh', noteEn: 'Older model, fast replies', noteZh: '较旧模型，响应迅速' },
   ],
   openrouter: [
-    { id: 'openrouter/auto', label: 'Auto (OpenRouter chọn)', labelEn: 'Auto (OpenRouter picks)', note: 'OpenRouter tự chọn model phù hợp', noteEn: 'OpenRouter routes to a suitable model' },
+    { id: 'openrouter/auto', label: 'Auto (OpenRouter chọn)', labelEn: 'Auto (OpenRouter picks)', labelZh: 'Auto（OpenRouter 自动路由）', note: 'OpenRouter tự chọn model phù hợp', noteEn: 'OpenRouter routes to a suitable model', noteZh: 'OpenRouter 自动选择合适模型' },
   ],
 };
 
@@ -175,6 +178,8 @@ export class UserAIError extends Error {
 }
 
 function friendlyMessage(kind: AIErrorKind, provider: AIProvider, model: string, isEn: boolean): string {
+  const activeLang: SupportedLanguage = getLanguage();
+  const isZh = activeLang === 'zh';
   const vi: Record<AIErrorKind, string> = {
     no_key: 'Bạn chưa nhập AI API Key cá nhân. Vui lòng cài đặt tại trang AI Lab (/ai-lab).',
     invalid_key: 'API Key không hợp lệ hoặc đã bị thu hồi. Hãy sao chép lại key (không thừa dấu cách) hoặc tạo key mới.',
@@ -195,7 +200,17 @@ function friendlyMessage(kind: AIErrorKind, provider: AIProvider, model: string,
     empty: 'The AI returned no content. Retry or shorten your request.',
     other: `Error calling ${provider.toUpperCase()}.`,
   };
-  return (isEn ? en : vi)[kind];
+  const zh: Record<AIErrorKind, string> = {
+    no_key: '您尚未配置个人 AI API Key，请前往 AI Lab (/ai-lab) 添加。',
+    invalid_key: 'API Key 无效或已失效，请重新复制（注意勿含多余空格）或创建新密钥。',
+    quota: '已触及 Key 的速率限制（免费额度限制每分钟/每日请求数）。请等待 1 分钟后重试，或切换为 Flash-Lite 模型。',
+    model: `当前 Key 无法使用模型“${model}”，请在“高级选项”中选择其他模型。`,
+    network: '无法连接到 AI 服务器。请检查网络、关闭广告拦截或 VPN 后重试。',
+    blocked: 'AI 根据安全策略拒绝了此请求，请调整表述后重试。',
+    empty: 'AI 未返回内容，请重试或精简提示词。',
+    other: `调用 ${provider.toUpperCase()} 出错。`,
+  };
+  return (isZh ? zh : isEn ? en : vi)[kind];
 }
 
 function classifyHttp(status: number, msg: string): AIErrorKind {
@@ -346,8 +361,16 @@ export async function testUserAIKey(
   config: UserAIConfig,
   isEn = false,
 ): Promise<{ ok: boolean; message: string; model?: string }> {
+  const isZh = getLanguage() === 'zh';
   if (!config.apiKey.trim()) {
-    return { ok: false, message: isEn ? 'Please paste an API Key first.' : 'Vui lòng nhập API Key trước khi kiểm tra.' };
+    return {
+      ok: false,
+      message: isZh
+        ? '请先粘贴 API Key 后再测试。'
+        : isEn
+          ? 'Please paste an API Key first.'
+          : 'Vui lòng nhập API Key trước khi kiểm tra.',
+    };
   }
   try {
     const { model } = await chatUserAI({
@@ -361,14 +384,23 @@ export async function testUserAIKey(
     return {
       ok: true,
       model,
-      message: isEn
-        ? `Connected to ${config.provider.toUpperCase()} (${model}).${switched ? ' Your chosen model was unavailable, so the fallback model answered.' : ''}`
-        : `Kết nối ${config.provider.toUpperCase()} (${model}) thành công!${switched ? ' Model bạn chọn không khả dụng nên hệ thống đã dùng model dự phòng.' : ''}`,
+      message: isZh
+        ? `已成功连接 ${config.provider.toUpperCase()}（${model}）。${switched ? ' 所选模型不可用，已自动切换为备用模型。' : ''}`
+        : isEn
+          ? `Connected to ${config.provider.toUpperCase()} (${model}).${switched ? ' Your chosen model was unavailable, so the fallback model answered.' : ''}`
+          : `Kết nối ${config.provider.toUpperCase()} (${model}) thành công!${switched ? ' Model bạn chọn không khả dụng nên hệ thống đã dùng model dự phòng.' : ''}`,
     };
   } catch (err) {
     return {
       ok: false,
-      message: err instanceof Error ? err.message : isEn ? 'Could not reach the API.' : 'Không thể kết nối tới API.',
+      message:
+        err instanceof Error
+          ? err.message
+          : isZh
+            ? '无法连接到 API。'
+            : isEn
+              ? 'Could not reach the API.'
+              : 'Không thể kết nối tới API.',
     };
   }
 }

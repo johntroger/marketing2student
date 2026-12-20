@@ -12,18 +12,16 @@ const LabView: React.FC<{ lab: (typeof SIM_LAB_CATALOG)[number] }> = ({ lab }) =
 
 export const MarketingSimLabPage: React.FC = () => {
   const { labSlug } = useParams<{ labSlug: string }>();
-  const { isEn, tx } = useTranslation();
+  const { tx } = useTranslation();
 
   const lab = SIM_LAB_CATALOG.find((item) => item.slug === labSlug);
 
   useSEO({
     title: lab
-      ? `${isEn ? lab.titleEn : lab.titleVi} | Marketing2Student`
+      ? `${tx({ vi: lab.titleVi, en: lab.titleEn, zh: lab.titleZh })} | Marketing2Student`
       : 'Marketing Simulation Lab | Marketing2Student',
     description: lab
-      ? isEn
-        ? lab.shortDescEn
-        : lab.shortDescVi
+      ? tx({ vi: lab.shortDescVi, en: lab.shortDescEn, zh: lab.shortDescZh })
       : tx({
           vi: 'Phòng Lab Mô phỏng Marketing & Digital Marketing thực chiến.',
           en: 'Applied Marketing & Digital Marketing Simulation Lab.',

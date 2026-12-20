@@ -70,11 +70,11 @@ export const AgencyDetailPage: React.FC = () => {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Trang chủ', item: 'https://marketing2student.com/' },
+        { '@type': 'ListItem', position: 1, name: tx({ vi: 'Trang chủ', en: 'Home', zh: '首页' }), item: 'https://marketing2student.com/' },
         {
           '@type': 'ListItem',
           position: 2,
-          name: isEn ? 'Vietnam Agency Directory' : 'Sàn Agency Việt Nam',
+          name: tx({ vi: 'Sàn Agency Việt Nam', en: 'Vietnam Agency Directory', zh: '越南 Agency 名录' }),
           item: 'https://marketing2student.com/san-agency',
         },
         {

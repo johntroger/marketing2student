@@ -77,7 +77,7 @@ const ToolLogo: React.FC<{ name: string; slug: string; url: string }> = ({ name,
 };
 
 export const ToolCard: React.FC<ToolCardProps> = ({ tool: rawTool }) => {
-  const { lang, isEn } = useTranslation();
+  const { lang, isEn, tx } = useTranslation();
   const tool = isEn ? localizeTool(rawTool, lang) : rawTool;
   const pricingText = localizePricingLabel(rawTool.pricing, lang);
   const levelText = localizeLevelLabel(rawTool.level, lang);
@@ -113,25 +113,25 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool: rawTool }) => {
           {tool.featured && (
             <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-brand-600 text-white">
               <Sparkles className="w-2.5 h-2.5" />
-              {isEn ? 'Pick' : 'Khuyên dùng'}
+              {tx({ vi: 'Khuyên dùng', en: 'Pick', zh: '精选推荐' })}
             </span>
           )}
           {edu && (
             <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">
               <GraduationCap className="w-2.5 h-2.5" />
-              {isEn ? 'Student perk' : 'Ưu đãi SV'}
+              {tx({ vi: 'Ưu đãi SV', en: 'Student perk', zh: '学生优惠' })}
             </span>
           )}
           {cert && (
             <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">
               <Award className="w-2.5 h-2.5" />
-              {isEn ? 'Free cert' : 'Chứng chỉ'}
+              {tx({ vi: 'Chứng chỉ', en: 'Free cert', zh: '免费证书' })}
             </span>
           )}
           {isVn && (
             <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">
               <Flag className="w-2.5 h-2.5" />
-              Make-in-VN
+              {tx({ vi: 'Make-in-VN', en: 'Make-in-VN', zh: '越南本土' })}
             </span>
           )}
         </div>

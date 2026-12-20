@@ -24,10 +24,16 @@ import { useTranslation } from '../i18n';
 interface CareerItem {
   roleVi: string;
   roleEn: string;
-  org: string;
+  roleZh: string;
+  orgVi: string;
+  orgEn: string;
+  orgZh: string;
   deptVi: string;
   deptEn: string;
-  period: string;
+  deptZh: string;
+  periodVi: string;
+  periodEn: string;
+  periodZh: string;
   type: 'academic' | 'industry';
   url?: string;
 }
@@ -36,66 +42,108 @@ const CAREER_TIMELINE: CareerItem[] = [
   {
     roleVi: 'Phó Trưởng Bộ môn Kinh tế số',
     roleEn: 'Deputy Head of Department — Digital Economics',
-    org: 'Trường Đại học Nguyễn Tất Thành (NTTU)',
+    roleZh: '数字经济系副主任',
+    orgVi: 'Trường Đại học Nguyễn Tất Thành (NTTU)',
+    orgEn: 'Nguyen Tat Thanh University (NTTU)',
+    orgZh: '阮必成大学（NTTU）',
     deptVi: 'Khoa Quản trị Kinh doanh • TP. Hồ Chí Minh',
     deptEn: 'Faculty of Business Administration • Ho Chi Minh City',
-    period: '10/2025 – Hiện tại',
+    deptZh: '工商管理学院 • 胡志明市',
+    periodVi: '10/2025 – Hiện tại',
+    periodEn: '10/2025 – Present',
+    periodZh: '2025/10 – 至今',
     type: 'academic',
     url: 'https://fba.ntt.edu.vn/kinh-te-so/',
   },
   {
     roleVi: 'Giảng viên cơ hữu Digital Marketing',
     roleEn: 'Full-time Lecturer in Digital Marketing',
-    org: 'Trường Đại học Nguyễn Tất Thành (NTTU)',
+    roleZh: '数字营销全职讲师',
+    orgVi: 'Trường Đại học Nguyễn Tất Thành (NTTU)',
+    orgEn: 'Nguyen Tat Thanh University (NTTU)',
+    orgZh: '阮必成大学（NTTU）',
     deptVi: 'Khoa Quản trị Kinh doanh • TP. Hồ Chí Minh',
     deptEn: 'Faculty of Business Administration • Ho Chi Minh City',
-    period: '08/2022 – Hiện tại',
+    deptZh: '工商管理学院 • 胡志明市',
+    periodVi: '08/2022 – Hiện tại',
+    periodEn: '08/2022 – Present',
+    periodZh: '2022/08 – 至今',
     type: 'academic',
   },
   {
     roleVi: 'Nhà sáng lập & Chủ biên (Founder & Editor)',
     roleEn: 'Founder & Editor',
-    org: 'VNEconomics & Marketing2Student',
+    roleZh: '创始人与主编（Founder & Editor）',
+    orgVi: 'VNEconomics & Marketing2Student',
+    orgEn: 'VNEconomics & Marketing2Student',
+    orgZh: 'VNEconomics & Marketing2Student',
     deptVi: 'Nền tảng nghiên cứu & giáo dục mở về Kinh tế số & Marketing',
     deptEn: 'Open Research & Educational Platform on Digital Economics & Marketing',
-    period: '02/2021 – Hiện tại',
+    deptZh: '数字经济与市场营销开放研究及教育平台',
+    periodVi: '02/2021 – Hiện tại',
+    periodEn: '02/2021 – Present',
+    periodZh: '2021/02 – 至今',
     type: 'academic',
     url: 'https://vneconomics.com',
   },
   {
     roleVi: 'Senior Digital Marketing Specialist',
     roleEn: 'Senior Digital Marketing Specialist',
-    org: 'KPMG Vietnam',
+    roleZh: '资深数字营销专员（Senior Digital Marketing Specialist）',
+    orgVi: 'KPMG Vietnam',
+    orgEn: 'KPMG Vietnam',
+    orgZh: 'KPMG Vietnam',
     deptVi: 'Phòng Marketing & Truyền thông',
     deptEn: 'Marketing & Communications',
-    period: '11/2021 – 06/2022',
+    deptZh: '市场与传播部',
+    periodVi: '11/2021 – 06/2022',
+    periodEn: '11/2021 – 06/2022',
+    periodZh: '2021/11 – 2022/06',
     type: 'industry',
   },
   {
     roleVi: 'Digital Marketing & Association Specialist',
     roleEn: 'Digital Marketing & Association Specialist',
-    org: 'VeXeRe Joint Stock Company',
+    roleZh: '数字营销与合作专员（Digital Marketing & Association Specialist）',
+    orgVi: 'VeXeRe Joint Stock Company',
+    orgEn: 'VeXeRe Joint Stock Company',
+    orgZh: 'VeXeRe Joint Stock Company',
     deptVi: 'Phòng Marketing (SaaS & Platform)',
     deptEn: 'Marketing Department (SaaS & Platform)',
-    period: '11/2020 – 11/2021',
+    deptZh: '市场部（SaaS 与平台）',
+    periodVi: '11/2020 – 11/2021',
+    periodEn: '11/2020 – 11/2021',
+    periodZh: '2020/11 – 2021/11',
     type: 'industry',
   },
   {
     roleVi: 'Senior Digital Planning Officer',
     roleEn: 'Senior Digital Planning Officer',
-    org: 'Chailease International Leasing Co., Ltd.',
+    roleZh: '资深数字策划专员（Senior Digital Planning Officer）',
+    orgVi: 'Chailease International Leasing Co., Ltd.',
+    orgEn: 'Chailease International Leasing Co., Ltd.',
+    orgZh: 'Chailease International Leasing Co., Ltd.',
     deptVi: 'Phòng Marketing & Kế hoạch',
     deptEn: 'Marketing & Planning Department',
-    period: '10/2017 – 04/2020',
+    deptZh: '市场与企划部',
+    periodVi: '10/2017 – 04/2020',
+    periodEn: '10/2017 – 04/2020',
+    periodZh: '2017/10 – 2020/04',
     type: 'industry',
   },
   {
     roleVi: 'Marketing Executive',
     roleEn: 'Marketing Executive',
-    org: 'Prime Group',
+    roleZh: '市场营销执行专员（Marketing Executive）',
+    orgVi: 'Prime Group',
+    orgEn: 'Prime Group',
+    orgZh: 'Prime Group',
     deptVi: 'Phòng Marketing',
     deptEn: 'Marketing Department',
-    period: '12/2016 – 09/2017',
+    deptZh: '市场部',
+    periodVi: '12/2016 – 09/2017',
+    periodEn: '12/2016 – 09/2017',
+    periodZh: '2016/12 – 2017/09',
     type: 'industry',
   },
 ];
@@ -117,9 +165,13 @@ const PUBLICATIONS = [
     year: '2026',
     typeVi: 'Sách chuyên khảo',
     typeEn: 'Book',
-    title: 'Thập kỷ Tài sản số Việt Nam: Pháp lý, Quản trị, Giáo dục, Marketing',
+    typeZh: '专著',
+    titleVi: 'Thập kỷ Tài sản số Việt Nam: Pháp lý, Quản trị, Giáo dục, Marketing',
+    titleEn: 'Vietnam’s Digital Asset Decade: Law, Governance, Education & Marketing',
+    titleZh: '越南数字资产十年：法律、治理、教育与市场营销',
     venueVi: 'Nhà xuất bản / Nền tảng VNEconomics',
     venueEn: 'VNEconomics',
+    venueZh: 'VNEconomics 平台出版',
     url: 'https://vneconomics.com/product/thap-ky-tai-san-so-viet-nam-phap-ly-quan-tri-giao-duc-marketing/',
     identifier: 'VNEconomics',
   },
@@ -127,9 +179,13 @@ const PUBLICATIONS = [
     year: '2023',
     typeVi: 'Chương sách / Giáo trình',
     typeEn: 'Book Chapter',
-    title: 'Chapter 9: Digital Marketing',
+    typeZh: '教材章节',
+    titleVi: 'Chapter 9: Digital Marketing',
+    titleEn: 'Chapter 9: Digital Marketing',
+    titleZh: 'Chapter 9: Digital Marketing（营销学原理教材）',
     venueVi: 'Principles of Marketing (Giáo trình Nguyên lý Marketing)',
-    venueEn: 'Principles of Marketing (Giáo trình Nguyên lý Marketing)',
+    venueEn: 'Principles of Marketing Textbook',
+    venueZh: '《Principles of Marketing》教材',
     url: null,
     identifier: null,
   },
@@ -137,16 +193,20 @@ const PUBLICATIONS = [
     year: '2022',
     typeVi: 'Bài báo khoa học',
     typeEn: 'Journal Article',
-    title: 'Ứng dụng mạng xã hội trong việc định hướng dư luận sinh viên tại các trường đại học ở Việt Nam',
+    typeZh: '期刊论文',
+    titleVi: 'Ứng dụng mạng xã hội trong việc định hướng dư luận sinh viên tại các trường đại học ở Việt Nam',
+    titleEn: 'Applying Social Media to Guide Student Public Opinion at Vietnamese Universities',
+    titleZh: '社交媒体在引导越南高校学生舆论中的应用研究',
     venueVi: 'Tạp chí Khoa học và Công nghệ - Trường Đại học Nguyễn Tất Thành (ISSN: 2615-9015)',
     venueEn: 'NTTU Journal of Science and Technology (ISSN: 2615-9015)',
+    venueZh: '阮必成大学《科技期刊》（ISSN: 2615-9015）',
     url: 'https://jst.ntt.edu.vn/index.php/jst/article/view/80',
     identifier: 'DOI: 10.55401/75z0j675',
   },
 ];
 
 export const AboutPage: React.FC = () => {
-  const { isEn, tx } = useTranslation();
+  const { isEn, isZh, tx } = useTranslation();
 
   useSEO({
     title: tx({
@@ -318,7 +378,19 @@ export const AboutPage: React.FC = () => {
             </div>
 
             <div className="space-y-3 text-xs sm:text-sm text-ink-700 leading-relaxed">
-              {isEn ? (
+              {isZh ? (
+                <>
+                  <p>
+                    Tran Thanh Tung, MBA 现任越南胡志明市<strong>阮必成大学（NTTU）</strong>工商管理学院数字经济系副主任及全职讲师。本科（BBA）与工商管理硕士（MBA）均毕业于<strong>胡志明市经济大学（UEH）</strong>。
+                  </p>
+                  <p>
+                    在投身高校教学与科研之前，他拥有逾十年企业实战管理经验，曾任职于 <strong>KPMG Vietnam</strong>、<strong>Chailease International Leasing</strong>、<strong>VeXeRe</strong> 与 <strong>Prime Group</strong> 等跨国及科技企业，负责数字营销、营销战略与 CRM/Analytics。
+                  </p>
+                  <p>
+                    在 NTTU，他主导数字经济专业课程体系建设，并参与高等教育质量保障与专业认证工作。同时他是开放学术平台 <strong>VNEconomics</strong>（<a href="https://vneconomics.com" target="_blank" rel="noopener noreferrer" className="text-brand-600 underline font-semibold">vneconomics.com</a>）与 <strong>Marketing2Student</strong> 的创始人。
+                  </p>
+                </>
+              ) : isEn ? (
                 <>
                   <p>
                     Tran Thanh Tung, MBA, serves as the Deputy Head of the Digital Economics Department and a full-time Lecturer in the Faculty of Business Administration at <strong>Nguyen Tat Thanh University (NTTU)</strong>, Ho Chi Minh City, Vietnam. He holds both a Master of Business Administration (MBA) and a Bachelor of Business Administration from the <strong>University of Economics Ho Chi Minh City (UEH)</strong>.
@@ -432,9 +504,11 @@ export const AboutPage: React.FC = () => {
                 Master of Business Administration (MBA)
               </h3>
               <p className="text-xs text-ink-600 mt-0.5">
-                {isEn
-                  ? 'Business Administration & Management — School of Business Administration'
-                  : 'Quản trị Kinh doanh — Khoa Quản trị, ĐH Kinh tế TP.HCM'}
+                {tx({
+                  vi: 'Quản trị Kinh doanh — Khoa Quản trị, ĐH Kinh tế TP.HCM',
+                  en: 'Business Administration & Management — School of Business Administration',
+                  zh: '工商管理 — 胡志明市经济大学商学院',
+                })}
               </p>
             </div>
             <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
@@ -446,9 +520,11 @@ export const AboutPage: React.FC = () => {
                 Bachelor of Business Administration (BBA)
               </h3>
               <p className="text-xs text-ink-600 mt-0.5">
-                {isEn
-                  ? 'Business Administration & Management — School of Business Administration'
-                  : 'Quản trị Kinh doanh — Khoa Quản trị, ĐH Kinh tế TP.HCM'}
+                {tx({
+                  vi: 'Quản trị Kinh doanh — Khoa Quản trị, ĐH Kinh tế TP.HCM',
+                  en: 'Business Administration & Management — School of Business Administration',
+                  zh: '工商管理 — 胡志明市经济大学商学院',
+                })}
               </p>
             </div>
           </div>
@@ -489,7 +565,7 @@ export const AboutPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {CAREER_TIMELINE.map((item) => (
             <div
-              key={`${item.org}-${item.period}`}
+              key={`${item.orgEn}-${item.periodEn}`}
               className="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/60 hover:bg-white hover:border-brand-200 transition-colors space-y-1.5"
             >
               <div className="flex items-center justify-between gap-2">
@@ -501,33 +577,31 @@ export const AboutPage: React.FC = () => {
                   }`}
                 >
                   {item.type === 'academic'
-                    ? isEn
-                      ? 'Academic / Founder'
-                      : 'Học thuật / Sáng lập'
-                    : isEn
-                    ? 'Industry'
-                    : 'Doanh nghiệp'}
+                    ? tx({ vi: 'Học thuật / Sáng lập', en: 'Academic / Founder', zh: '学术 / 创始人' })
+                    : tx({ vi: 'Doanh nghiệp', en: 'Industry', zh: '企业实战' })}
                 </span>
-                <span className="text-xs font-mono font-semibold text-ink-500">{item.period}</span>
+                <span className="text-xs font-mono font-semibold text-ink-500">
+                  {tx({ vi: item.periodVi, en: item.periodEn, zh: item.periodZh })}
+                </span>
               </div>
               <h3 className="text-sm sm:text-base font-bold text-ink-900">
-                {isEn ? item.roleEn : item.roleVi}
+                {tx({ vi: item.roleVi, en: item.roleEn, zh: item.roleZh })}
               </h3>
               <div className="text-xs sm:text-sm font-semibold text-brand-700 flex items-center gap-1.5">
-                <span>{item.org}</span>
+                <span>{tx({ vi: item.orgVi, en: item.orgEn, zh: item.orgZh })}</span>
                 {item.url && (
                   <a
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={item.org}
+                    aria-label={tx({ vi: item.orgVi, en: item.orgEn, zh: item.orgZh })}
                     className="text-brand-600 hover:text-brand-800"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 )}
               </div>
-              <p className="text-xs text-ink-600">{isEn ? item.deptEn : item.deptVi}</p>
+              <p className="text-xs text-ink-600">{tx({ vi: item.deptVi, en: item.deptEn, zh: item.deptZh })}</p>
             </div>
           ))}
         </div>
@@ -556,7 +630,7 @@ export const AboutPage: React.FC = () => {
         <div className="space-y-3">
           {PUBLICATIONS.map((pub) => (
             <article
-              key={pub.title}
+              key={pub.titleEn}
               className="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               <div className="space-y-1">
@@ -565,7 +639,7 @@ export const AboutPage: React.FC = () => {
                     {pub.year}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full bg-slate-200 text-ink-800 text-[11px] font-semibold">
-                    {isEn ? pub.typeEn : pub.typeVi}
+                    {tx({ vi: pub.typeVi, en: pub.typeEn, zh: pub.typeZh })}
                   </span>
                   {pub.identifier && (
                     <span className="text-[11px] font-mono font-semibold text-emerald-700">
@@ -574,9 +648,9 @@ export const AboutPage: React.FC = () => {
                   )}
                 </div>
                 <h3 className="text-sm sm:text-base font-bold text-ink-900 leading-snug">
-                  {pub.title}
+                  {tx({ vi: pub.titleVi, en: pub.titleEn, zh: pub.titleZh })}
                 </h3>
-                <p className="text-xs text-ink-600">{isEn ? pub.venueEn : pub.venueVi}</p>
+                <p className="text-xs text-ink-600">{tx({ vi: pub.venueVi, en: pub.venueEn, zh: pub.venueZh })}</p>
               </div>
               {pub.url && (
                 <a
@@ -586,7 +660,7 @@ export const AboutPage: React.FC = () => {
                   className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-brand-500 text-xs font-bold text-brand-600 transition-colors"
                 >
                   <Globe className="w-3.5 h-3.5" />
-                  <span>{isEn ? 'Read Source' : 'Xem nguồn'}</span>
+                  <span>{tx({ vi: 'Xem nguồn', en: 'Read Source', zh: '查看来源' })}</span>
                 </a>
               )}
             </article>

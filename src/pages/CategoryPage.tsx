@@ -211,12 +211,12 @@ export const CategoryPage: React.FC = () => {
       ...(topicMap ? [{
         '@context': 'https://schema.org',
         '@type': 'DefinedTermSet',
-        'name': isEn ? topicMap.titleEn : topicMap.title,
+        'name': tx({ vi: topicMap.title, en: topicMap.titleEn, zh: topicMap.titleZh || topicMap.titleEn }),
         'url': `https://marketing2student.com/category/${category.slug}`,
         'hasDefinedTerm': topicMap.branches.flatMap((b) => b.leaves.map((l) => ({
           '@type': 'DefinedTerm',
-          'name': isEn ? l.nameEn : l.name,
-          'description': isEn ? l.summaryEn : l.summary,
+          'name': tx({ vi: l.name, en: l.nameEn, zh: l.nameZh || l.nameEn }),
+          'description': tx({ vi: l.summary, en: l.summaryEn, zh: l.summaryZh || l.summaryEn }),
           'url': `https://marketing2student.com/category/${category.slug}?chu-de=${l.id}`,
         }))),
       }] : []),

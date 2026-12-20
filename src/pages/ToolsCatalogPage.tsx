@@ -137,22 +137,31 @@ const OptionRow: React.FC<{ on: boolean; label: React.ReactNode; count: number; 
   );
 };
 
-const GroupTitle: React.FC<{ vi: string; en: string; selected?: number; onClear?: () => void; isEn: boolean }> = ({ vi, en, selected, onClear, isEn }) => (
+const PLATFORM_ZH: Record<PlatformKey, string> = {
+  web: 'Web / 云端',
+  extension: '浏览器插件',
+  mobile: '移动应用',
+  desktop: '桌面客户端',
+  wordpress: 'WordPress 插件',
+  api: '支持 API / 集成',
+};
+
+const GroupTitle: React.FC<{ vi: string; en: string; zh: string; selected?: number; onClear?: () => void; tx: <T>(v: { vi: T; en: T; zh?: T }) => T }> = ({ vi, en, zh, selected, onClear, tx }) => (
   <div className="flex items-center justify-between mb-2">
     <h4 className="text-xs font-bold uppercase text-ink-900">
-      {isEn ? en : vi}
+      {tx({ vi, en, zh })}
       {selected ? <span className="ml-1 text-brand-600">({selected})</span> : null}
     </h4>
     {selected && onClear ? (
       <button type="button" onClick={onClear} className="text-[10px] font-semibold text-ink-500 hover:text-brand-600">
-        {isEn ? 'Clear' : 'Bỏ chọn'}
+        {tx({ vi: 'Bỏ chọn', en: 'Clear', zh: '清除' })}
       </button>
     ) : null}
   </div>
 );
 
 export const ToolsCatalogPage: React.FC = () => {
-  const { lang, isEn } = useTranslation();
+  const { lang, isEn, tx } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [showAllCats, setShowAllCats] = useState(false);
@@ -249,24 +258,32 @@ export const ToolsCatalogPage: React.FC = () => {
   );
 
   useSEO({
-    title: isEn
-      ? 'Digital Marketing & Martech Tools Directory — Marketing2Student'
-      : 'Sàn Công Cụ Digital Marketing & AI Cho Sinh Viên — Marketing2Student',
-    description: isEn
-      ? `Explore ${marketingTools.length}+ EEAT-verified Digital Marketing, SEO, GA4 Analytics, Design, CRM, and Make-in-Vietnam tools curated by Tung Tran, MBA.`
-      : `Khám phá ${marketingTools.length}+ công cụ Digital Marketing, AI Content, SEO, Đo lường GA4 và Tự động hóa được ThS. Trần Thanh Tùng tuyển chọn và thẩm định cho sinh viên.`,
+    title: tx({
+      vi: 'Sàn Công Cụ Digital Marketing & AI Cho Sinh Viên — Marketing2Student',
+      en: 'Digital Marketing & Martech Tools Directory — Marketing2Student',
+      zh: '数字营销与 Martech 工具库 — Marketing2Student',
+    }),
+    description: tx({
+      vi: `Khám phá ${marketingTools.length}+ công cụ Digital Marketing, AI Content, SEO, Đo lường GA4 và Tự động hóa được ThS. Trần Thanh Tùng tuyển chọn và thẩm định cho sinh viên.`,
+      en: `Explore ${marketingTools.length}+ EEAT-verified Digital Marketing, SEO, GA4 Analytics, Design, CRM, and Make-in-Vietnam tools curated by Tung Tran, MBA.`,
+      zh: `探索 ${marketingTools.length}+ 款经 EEAT 审核的数字营销、SEO、GA4 分析、设计、CRM 及越南本土工具，由 ThS. Trần Thanh Tùng 精选。`,
+    }),
     canonicalUrl: 'https://marketing2student.com/cong-cu',
     keywords: ['marketing tools', 'AI marketing tools', 'free SEO tools', 'GA4', 'Meta Ad Library', 'marketing2student'],
     jsonLdSchemas: [
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: isEn
-          ? 'Digital Marketing & Martech Tools Directory — Marketing2Student'
-          : 'Sàn Công Cụ Digital Marketing & AI Cho Sinh Viên — Marketing2Student',
-        description: isEn
-          ? `Directory of ${marketingTools.length}+ EEAT-verified Digital Marketing and Analytics tools for students and practitioners.`
-          : `Danh mục ${marketingTools.length}+ công cụ Digital Marketing và AI đã qua thẩm định EEAT dành cho sinh viên và Marketer thực chiến.`,
+        name: tx({
+          vi: 'Sàn Công Cụ Digital Marketing & AI Cho Sinh Viên — Marketing2Student',
+          en: 'Digital Marketing & Martech Tools Directory — Marketing2Student',
+          zh: '数字营销与 Martech 工具库 — Marketing2Student',
+        }),
+        description: tx({
+          vi: `Danh mục ${marketingTools.length}+ công cụ Digital Marketing và AI đã qua thẩm định EEAT dành cho sinh viên và Marketer thực chiến.`,
+          en: `Directory of ${marketingTools.length}+ EEAT-verified Digital Marketing and Analytics tools for students and practitioners.`,
+          zh: `收录 ${marketingTools.length}+ 款经 EEAT 审核的数字营销与数据分析工具目录。`,
+        }),
         url: 'https://marketing2student.com/cong-cu',
       },
     ],
@@ -339,37 +356,57 @@ export const ToolsCatalogPage: React.FC = () => {
     return pages;
   }, [totalPages, currentPage]);
 
-  const flagMeta: Record<FlagKey, { vi: string; en: string; icon: React.ReactNode; hint: [string, string] }> = {
+  const flagMeta: Record<FlagKey, { vi: string; en: string; zh: string; icon: React.ReactNode; hint: { vi: string; en: string; zh: string } }> = {
     picks: {
       vi: 'Khuyên dùng',
       en: 'Student picks',
+      zh: '精选推荐',
       icon: <Sparkles className="w-3.5 h-3.5" />,
-      hint: ['Được tuyển chọn nổi bật cho sinh viên', 'Highlighted picks for students'],
+      hint: {
+        vi: 'Được tuyển chọn nổi bật cho sinh viên',
+        en: 'Highlighted picks for students',
+        zh: '为大学生精选的重点工具',
+      },
     },
     edu: {
       vi: 'Ưu đãi sinh viên',
       en: 'Student perks',
+      zh: '学生优惠',
       icon: <GraduationCap className="w-3.5 h-3.5" />,
-      hint: ['Có gói Education, giá sinh viên hoặc dùng email trường', 'Education plans, student pricing or school email access'],
+      hint: {
+        vi: 'Có gói Education, giá sinh viên hoặc dùng email trường',
+        en: 'Education plans, student pricing or school email access',
+        zh: '提供教育版、学生折扣或校园邮箱免费权益',
+      },
     },
     cert: {
       vi: 'Có chứng chỉ miễn phí',
       en: 'Free courses & certs',
+      zh: '免费课程与证书',
       icon: <Award className="w-3.5 h-3.5" />,
-      hint: ['Có học viện, khóa học hoặc chứng chỉ miễn phí chính chủ', 'Official free academy, courses or certificates'],
+      hint: {
+        vi: 'Có học viện, khóa học hoặc chứng chỉ miễn phí chính chủ',
+        en: 'Official free academy, courses or certificates',
+        zh: '提供官方免费学院、课程或认证证书',
+      },
     },
     vn: {
       vi: 'Giao diện tiếng Việt',
       en: 'Vietnamese UI',
+      zh: '支持越南语界面',
       icon: <Languages className="w-3.5 h-3.5" />,
-      hint: ['Giao diện tiếng Việt hoặc công cụ Make-in-VN', 'Vietnamese interface or Make-in-Vietnam tool'],
+      hint: {
+        vi: 'Giao diện tiếng Việt hoặc công cụ Make-in-VN',
+        en: 'Vietnamese interface or Make-in-Vietnam tool',
+        zh: '支持越南语界面或越南本土工具',
+      },
     },
   };
 
   const catName = (slug: string) => localizedToolCats.find((c) => c.slug === slug)?.name || slug;
   const platformLabel = (k: string) => {
     const o = PLATFORM_OPTIONS.find((p) => p.key === k);
-    return o ? (isEn ? o.en : o.vi) : k;
+    return o ? tx({ vi: o.vi, en: o.en, zh: PLATFORM_ZH[o.key] || o.en }) : k;
   };
 
   const activeChips: { key: string; label: string; onRemove: () => void }[] = [
@@ -382,7 +419,7 @@ export const ToolsCatalogPage: React.FC = () => {
     ...filters.platform.map((v) => ({ key: `pl-${v}`, label: platformLabel(v), onRemove: () => toggleListValue('platform', v) })),
     ...(['picks', 'edu', 'cert', 'vn'] as FlagKey[])
       .filter((k) => filters[k])
-      .map((k) => ({ key: k, label: isEn ? flagMeta[k].en : flagMeta[k].vi, onRemove: () => toggleFlag(k) })),
+      .map((k) => ({ key: k, label: tx({ vi: flagMeta[k].vi, en: flagMeta[k].en, zh: flagMeta[k].zh }), onRemove: () => toggleFlag(k) })),
   ];
   const hasActiveFilters = activeChips.length > 0;
 
@@ -406,18 +443,18 @@ export const ToolsCatalogPage: React.FC = () => {
       <div className="filter-head flex items-center justify-between pb-3 border-b border-slate-200">
         <div className="flex items-center gap-2 font-extrabold text-xs uppercase tracking-wider text-ink-900">
           <Filter className="w-4 h-4 text-brand-600" />
-          <span>{isEn ? 'TOOL FILTERS' : 'BỘ LỌC CÔNG CỤ'}</span>
+          <span>{tx({ vi: 'BỘ LỌC CÔNG CỤ', en: 'TOOL FILTERS', zh: '工具筛选' })}</span>
         </div>
         {hasActiveFilters && (
           <button type="button" onClick={handleClearFilters} className="text-[10px] font-bold text-rose-600 hover:underline">
-            {isEn ? 'Reset all' : 'Xóa tất cả'}
+            {tx({ vi: 'Xóa tất cả', en: 'Reset all', zh: '重置全部' })}
           </button>
         )}
       </div>
 
       {/* Student essentials */}
       <div>
-        <GroupTitle isEn={isEn} vi="Dành cho Sinh viên" en="For Students" />
+        <GroupTitle tx={tx} vi="Dành cho Sinh viên" en="For Students" zh="学生专属" />
         <div className="space-y-1 text-xs">
           {(['picks', 'edu', 'cert', 'vn'] as FlagKey[]).map((k) => (
             <OptionRow
@@ -425,11 +462,11 @@ export const ToolsCatalogPage: React.FC = () => {
               on={filters[k]}
               count={counts[k]}
               onClick={() => toggleFlag(k)}
-              title={isEn ? flagMeta[k].hint[1] : flagMeta[k].hint[0]}
+              title={tx(flagMeta[k].hint)}
               label={
                 <span className="inline-flex items-center gap-1.5">
                   {flagMeta[k].icon}
-                  {isEn ? flagMeta[k].en : flagMeta[k].vi}
+                  {tx({ vi: flagMeta[k].vi, en: flagMeta[k].en, zh: flagMeta[k].zh })}
                 </span>
               }
             />
@@ -439,7 +476,7 @@ export const ToolsCatalogPage: React.FC = () => {
 
       {/* Category */}
       <div className="pt-3 border-t border-slate-200">
-        <GroupTitle isEn={isEn} vi="Nhóm Công Cụ" en="Tool Category" selected={filters.cat.length} onClear={() => clearGroup('cat')} />
+        <GroupTitle tx={tx} vi="Nhóm Công Cụ" en="Tool Category" zh="工具分类" selected={filters.cat.length} onClear={() => clearGroup('cat')} />
         <div className="space-y-1 text-xs">
           {visibleCats.map((c) => (
             <OptionRow
@@ -459,8 +496,8 @@ export const ToolsCatalogPage: React.FC = () => {
             >
               <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showAllCats ? 'rotate-180' : ''}`} />
               {showAllCats
-                ? isEn ? 'Show less' : 'Thu gọn'
-                : isEn ? `Show all ${sortedCats.length} categories` : `Xem đủ ${sortedCats.length} nhóm`}
+                ? tx({ vi: 'Thu gọn', en: 'Show less', zh: '收起' })
+                : tx({ vi: `Xem đủ ${sortedCats.length} nhóm`, en: `Show all ${sortedCats.length} categories`, zh: `查看全部 ${sortedCats.length} 个分类` })}
             </button>
           )}
         </div>
@@ -468,7 +505,7 @@ export const ToolsCatalogPage: React.FC = () => {
 
       {/* Pricing */}
       <div className="pt-3 border-t border-slate-200">
-        <GroupTitle isEn={isEn} vi="Chi Phí & Bản Quyền" en="Pricing & License" selected={filters.pricing.length} onClear={() => clearGroup('pricing')} />
+        <GroupTitle tx={tx} vi="Chi Phí & Bản Quyền" en="Pricing & License" zh="价格与许可" selected={filters.pricing.length} onClear={() => clearGroup('pricing')} />
         <div className="space-y-1 text-xs">
           {PRICING_OPTIONS.map((p) => (
             <OptionRow
@@ -484,7 +521,7 @@ export const ToolsCatalogPage: React.FC = () => {
 
       {/* Level */}
       <div className="pt-3 border-t border-slate-200">
-        <GroupTitle isEn={isEn} vi="Mức Độ Tiếp Cận" en="Difficulty Level" selected={filters.level.length} onClear={() => clearGroup('level')} />
+        <GroupTitle tx={tx} vi="Mức Độ Tiếp Cận" en="Difficulty Level" zh="上手难度" selected={filters.level.length} onClear={() => clearGroup('level')} />
         <div className="space-y-1 text-xs">
           {LEVEL_OPTIONS.map((lvl) => (
             <OptionRow
@@ -500,7 +537,7 @@ export const ToolsCatalogPage: React.FC = () => {
 
       {/* Platform */}
       <div className="pt-3 border-t border-slate-200">
-        <GroupTitle isEn={isEn} vi="Nền Tảng Sử Dụng" en="Platform" selected={filters.platform.length} onClear={() => clearGroup('platform')} />
+        <GroupTitle tx={tx} vi="Nền Tảng Sử Dụng" en="Platform" zh="支持平台" selected={filters.platform.length} onClear={() => clearGroup('platform')} />
         <div className="space-y-1 text-xs">
           {PLATFORM_OPTIONS.map((p) => (
             <OptionRow
@@ -508,7 +545,7 @@ export const ToolsCatalogPage: React.FC = () => {
               on={filters.platform.includes(p.key)}
               count={counts.platform[p.key] || 0}
               onClick={() => toggleListValue('platform', p.key)}
-              label={isEn ? p.en : p.vi}
+              label={tx({ vi: p.vi, en: p.en, zh: PLATFORM_ZH[p.key] || p.en })}
             />
           ))}
         </div>
@@ -522,14 +559,16 @@ export const ToolsCatalogPage: React.FC = () => {
           <div className="flex items-center justify-between text-xs font-extrabold">
             <span className="flex items-center gap-1.5">
               <Bot className="w-3.5 h-3.5 text-amber-300" />
-              <span>{isEn ? `AI Tools Hub (${aiTools.length}+)` : `Sàn AI Tools (${aiTools.length}+)`}</span>
+              <span>{tx({ vi: `Sàn AI Tools (${aiTools.length}+)`, en: `AI Tools Hub (${aiTools.length}+)`, zh: `AI 工具库 (${aiTools.length}+)` })}</span>
             </span>
             <ChevronRight className="w-3.5 h-3.5 text-white" />
           </div>
           <p className="text-[11px] text-slate-200 leading-snug">
-            {isEn
-              ? 'Explore ChatGPT, NotebookLM, AI Image/Video, Slide Decks & Vibe Coding in our dedicated AI Hub.'
-              : 'Tìm ChatGPT, NotebookLM, Tạo ảnh/Video AI, Làm Slide & Vibe Coding tại Sàn AI riêng biệt.'}
+            {tx({
+              vi: 'Tìm ChatGPT, NotebookLM, Tạo ảnh/Video AI, Làm Slide & Vibe Coding tại Sàn AI riêng biệt.',
+              en: 'Explore ChatGPT, NotebookLM, AI Image/Video, Slide Decks & Vibe Coding in our dedicated AI Hub.',
+              zh: '在专属 AI 工具库探索 ChatGPT、NotebookLM、AI 生图/视频、PPT 制作与 Vibe Coding 工具。',
+            })}
           </p>
         </Link>
       </div>
@@ -537,11 +576,11 @@ export const ToolsCatalogPage: React.FC = () => {
   );
 
   const vnCatOn = filters.cat.length === 1 && filters.cat[0] === 'vietnam-martech';
-  const sortLabels: Record<SortKey, [string, string]> = {
-    featured: ['Khuyên dùng trước', 'Student picks first'],
-    free_first: ['Miễn phí lên trước', 'Free first'],
-    newest: ['Mới thêm gần đây', 'Recently added'],
-    name: ['Tên A–Z', 'Name A–Z'],
+  const sortLabels: Record<SortKey, { vi: string; en: string; zh: string }> = {
+    featured: { vi: 'Khuyên dùng trước', en: 'Student picks first', zh: '精选推荐优先' },
+    free_first: { vi: 'Miễn phí lên trước', en: 'Free first', zh: '免费优先' },
+    newest: { vi: 'Mới thêm gần đây', en: 'Recently added', zh: '最新收录' },
+    name: { vi: 'Tên A–Z', en: 'Name A–Z', zh: '名称 A–Z' },
   };
 
   return (
@@ -549,10 +588,10 @@ export const ToolsCatalogPage: React.FC = () => {
       <div className="bg-white border-b border-slate-200/90 py-5 sm:py-7 shadow-xs">
         <div className="w-full px-4 sm:px-6 lg:px-10">
           <div className="flex items-center gap-2 text-xs text-ink-500 mb-3">
-            <Link to="/" className="text-brand-600 hover:underline">{isEn ? 'Home' : 'Trang chủ'}</Link>
+            <Link to="/" className="text-brand-600 hover:underline">{tx({ vi: 'Trang chủ', en: 'Home', zh: '首页' })}</Link>
             <span>›</span>
             <span className="text-ink-900 font-bold">
-              {isEn ? 'Marketing & Martech Tools Hub' : 'Sàn Công Cụ Marketing & AI'}
+              {tx({ vi: 'Sàn Công Cụ Marketing & AI', en: 'Marketing & Martech Tools Hub', zh: '营销与 Martech 工具库' })}
             </span>
           </div>
 
@@ -563,14 +602,18 @@ export const ToolsCatalogPage: React.FC = () => {
                 <span>MARKETING TOOLS DIRECTORY FOR STUDENTS</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-ink-900 tracking-tight">
-                {isEn
-                  ? 'Curated Digital Marketing & Martech Tools Hub'
-                  : 'Sàn Công Cụ Digital Marketing & Martech Tuyển Chọn'}
+                {tx({
+                  vi: 'Sàn Công Cụ Digital Marketing & Martech Tuyển Chọn',
+                  en: 'Curated Digital Marketing & Martech Tools Hub',
+                  zh: '精选数字营销与 Martech 工具库',
+                })}
               </h1>
               <p className="text-xs sm:text-sm text-ink-600 mt-1 max-w-2xl leading-relaxed line-clamp-2 sm:line-clamp-none">
-                {isEn
-                  ? `Structured directory of ${marketingTools.length}+ SEO, GA4 Analytics, Design, E-commerce, Ads, PR & CRM platforms — documenting pricing, free-tier caps, and student project tips.`
-                  : `Tổng hợp, phân loại và thẩm định ${marketingTools.length}+ nền tảng SEO, Đo lường GA4, Thiết kế, TMĐT, Quảng cáo, PR & CRM — nói rõ chi phí, giới hạn bản miễn phí và mẹo áp dụng vào đồ án.`}
+                {tx({
+                  vi: `Tổng hợp, phân loại và thẩm định ${marketingTools.length}+ nền tảng SEO, Đo lường GA4, Thiết kế, TMĐT, Quảng cáo, PR & CRM — nói rõ chi phí, giới hạn bản miễn phí và mẹo áp dụng vào đồ án.`,
+                  en: `Structured directory of ${marketingTools.length}+ SEO, GA4 Analytics, Design, E-commerce, Ads, PR & CRM platforms — documenting pricing, free-tier caps, and student project tips.`,
+                  zh: `系统整理 ${marketingTools.length}+ 款 SEO、GA4 分析、设计、电商、广告、PR 与 CRM 平台，标明定价、免费额度与课程项目实用技巧。`,
+                })}
               </p>
             </div>
 
@@ -578,14 +621,14 @@ export const ToolsCatalogPage: React.FC = () => {
               <div className="text-center px-2">
                 <div className="text-lg font-black text-brand-600">{marketingTools.length}+</div>
                 <div className="text-[10px] uppercase text-ink-600 font-bold">
-                  {isEn ? 'Verified Tools' : 'Công cụ chuẩn'}
+                  {tx({ vi: 'Công cụ chuẩn', en: 'Verified Tools', zh: '已验证工具' })}
                 </div>
               </div>
               <div className="w-px h-8 bg-brand-200" />
               <div className="text-center px-2">
                 <div className="text-lg font-black text-emerald-600">EEAT</div>
                 <div className="text-[10px] uppercase text-ink-600 font-bold">
-                  {isEn ? 'Transparent' : 'Minh bạch'}
+                  {tx({ vi: 'Minh bạch', en: 'Transparent', zh: '透明可信' })}
                 </div>
               </div>
             </div>
@@ -608,8 +651,8 @@ export const ToolsCatalogPage: React.FC = () => {
                 aria-modal="true"
               >
                 <div className="flex items-center justify-between p-4 border-b border-slate-200">
-                  <span className="font-bold text-sm text-brand-600">{isEn ? 'TOOL FILTERS' : 'BỘ LỌC CÔNG CỤ'}</span>
-                  <button onClick={() => setMobileFilterOpen(false)} className="p-1" aria-label={isEn ? 'Close' : 'Đóng'}>
+                  <span className="font-bold text-sm text-brand-600">{tx({ vi: 'BỘ LỌC CÔNG CỤ', en: 'TOOL FILTERS', zh: '工具筛选' })}</span>
+                  <button onClick={() => setMobileFilterOpen(false)} className="p-1" aria-label={tx({ vi: 'Đóng', en: 'Close', zh: '关闭' })}>
                     <X className="w-5 h-5 text-slate-500" />
                   </button>
                 </div>
@@ -627,7 +670,7 @@ export const ToolsCatalogPage: React.FC = () => {
                     onClick={() => setMobileFilterOpen(false)}
                     className="flex-1 py-2.5 bg-brand-600 text-white font-bold text-xs uppercase rounded-lg"
                   >
-                    {isEn ? `Show ${filteredTools.length} tools` : `Xem ${filteredTools.length} công cụ`}
+                    {tx({ vi: `Xem ${filteredTools.length} công cụ`, en: `Show ${filteredTools.length} tools`, zh: `查看 ${filteredTools.length} 款工具` })}
                   </button>
                 </div>
               </div>
@@ -644,7 +687,7 @@ export const ToolsCatalogPage: React.FC = () => {
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
                 <span>
-                  {isEn ? 'Filters' : 'Bộ lọc'}
+                  {tx({ vi: 'Bộ lọc', en: 'Filters', zh: '筛选' })}
                   {hasActiveFilters ? ` (${activeChips.length})` : ''}
                 </span>
               </button>
@@ -654,12 +697,12 @@ export const ToolsCatalogPage: React.FC = () => {
                   type="search"
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
-                  aria-label={isEn ? 'Search tools' : 'Tìm công cụ'}
-                  placeholder={
-                    isEn
-                      ? 'Search GA4, Canva, Semrush, Heatmaps, CRM...'
-                      : 'Tìm GA4, Canva, Semrush, Heatmap, CRM, khảo sát...'
-                  }
+                  aria-label={tx({ vi: 'Tìm công cụ', en: 'Search tools', zh: '搜索工具' })}
+                  placeholder={tx({
+                    vi: 'Tìm GA4, Canva, Semrush, Heatmap, CRM, khảo sát...',
+                    en: 'Search GA4, Canva, Semrush, Heatmaps, CRM...',
+                    zh: '搜索 GA4、Canva、Semrush、热力图、CRM...',
+                  })}
                   className="w-full pl-9 pr-8 py-2 text-xs border border-slate-200 rounded-lg text-ink-900 focus:outline-none focus:border-brand-600"
                 />
                 {searchInput && (
@@ -668,7 +711,7 @@ export const ToolsCatalogPage: React.FC = () => {
                       setSearchInput('');
                       updateParams((p) => p.delete('q'));
                     }}
-                    aria-label={isEn ? 'Clear search' : 'Xóa từ khóa'}
+                    aria-label={tx({ vi: 'Xóa từ khóa', en: 'Clear search', zh: '清除搜索' })}
                     className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -678,12 +721,12 @@ export const ToolsCatalogPage: React.FC = () => {
               </div>
               <div className="flex w-full sm:w-auto items-center justify-between sm:justify-end gap-3 text-xs text-ink-500 font-medium">
                 <span aria-live="polite">
-                  {isEn ? 'Showing ' : 'Hiển thị '}
+                  {tx({ vi: 'Hiển thị ', en: 'Showing ', zh: '显示 ' })}
                   <span className="font-bold text-brand-600">{filteredTools.length}</span>
-                  {isEn ? ` of ${marketingTools.length} tools` : ` / ${marketingTools.length} công cụ`}
+                  {tx({ vi: ` / ${marketingTools.length} công cụ`, en: ` of ${marketingTools.length} tools`, zh: ` / ${marketingTools.length} 款工具` })}
                 </span>
                 <label className="flex items-center gap-1.5">
-                  <span className="hidden sm:inline">{isEn ? 'Sort:' : 'Sắp xếp:'}</span>
+                  <span className="hidden sm:inline">{tx({ vi: 'Sắp xếp:', en: 'Sort:', zh: '排序：' })}</span>
                   <select
                     value={sortBy}
                     onChange={(e) => setSort(e.target.value as SortKey)}
@@ -691,7 +734,7 @@ export const ToolsCatalogPage: React.FC = () => {
                   >
                     {SORT_OPTIONS.map((s) => (
                       <option key={s} value={s}>
-                        {isEn ? sortLabels[s][1] : sortLabels[s][0]}
+                        {tx(sortLabels[s])}
                       </option>
                     ))}
                   </select>
@@ -701,13 +744,13 @@ export const ToolsCatalogPage: React.FC = () => {
 
             {/* Quick filters */}
             <div className="bg-slate-200/70 p-2.5 sm:p-3 rounded-lg flex flex-nowrap sm:flex-wrap items-center gap-2 text-xs overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              <span className="hidden sm:inline text-ink-600 font-medium mr-1">{isEn ? 'Quick filters:' : 'Lọc nhanh:'}</span>
+              <span className="hidden sm:inline text-ink-600 font-medium mr-1">{tx({ vi: 'Lọc nhanh:', en: 'Quick filters:', zh: '快速筛选：' })}</span>
               {(['picks', 'edu', 'cert', 'vn'] as FlagKey[]).map((k) => (
                 <button
                   key={k}
                   type="button"
                   aria-pressed={filters[k]}
-                  title={isEn ? flagMeta[k].hint[1] : flagMeta[k].hint[0]}
+                  title={tx(flagMeta[k].hint)}
                   onClick={() => toggleFlag(k)}
                   className={`px-3 py-1.5 shrink-0 rounded font-semibold transition-all flex items-center gap-1 ${
                     filters[k] ? 'bg-brand-600 text-white shadow-xs' : 'bg-white text-ink-800 hover:text-brand-600'
@@ -715,7 +758,7 @@ export const ToolsCatalogPage: React.FC = () => {
                 >
                   {flagMeta[k].icon}
                   <span>
-                    {isEn ? flagMeta[k].en : flagMeta[k].vi} ({counts[k]})
+                    {tx({ vi: flagMeta[k].vi, en: flagMeta[k].en, zh: flagMeta[k].zh })} ({counts[k]})
                   </span>
                 </button>
               ))}
@@ -735,7 +778,7 @@ export const ToolsCatalogPage: React.FC = () => {
                     : 'bg-white text-emerald-700 hover:bg-emerald-50'
                 }`}
               >
-                {isEn ? '0 VND (free & open source)' : '0 đồng (miễn phí & mã nguồn mở)'}
+                {tx({ vi: '0 đồng (miễn phí & mã nguồn mở)', en: '0 VND (free & open source)', zh: '免费与开源' })}
               </button>
               <button
                 type="button"
@@ -752,39 +795,49 @@ export const ToolsCatalogPage: React.FC = () => {
               >
                 <Flag className="w-3.5 h-3.5" />
                 <span>
-                  {isEn
-                    ? `Make-in-VN (${marketingTools.filter((t) => t.categorySlug === 'vietnam-martech').length})`
-                    : `Công cụ Việt Nam (${marketingTools.filter((t) => t.categorySlug === 'vietnam-martech').length})`}
+                  {tx({
+                    vi: `Công cụ Việt Nam (${marketingTools.filter((t) => t.categorySlug === 'vietnam-martech').length})`,
+                    en: `Make-in-VN (${marketingTools.filter((t) => t.categorySlug === 'vietnam-martech').length})`,
+                    zh: `越南本土 (${marketingTools.filter((t) => t.categorySlug === 'vietnam-martech').length})`,
+                  })}
                 </span>
               </button>
             </div>
 
             {hasActiveFilters && (
               <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                <span className="text-ink-500 font-medium mr-1">{isEn ? 'Active:' : 'Đang lọc:'}</span>
+                <span className="text-ink-500 font-medium mr-1">{tx({ vi: 'Đang lọc:', en: 'Active:', zh: '当前筛选：' })}</span>
                 {activeChips.map((chip) => (
                   <button
                     key={chip.key}
                     type="button"
                     onClick={chip.onRemove}
                     className="inline-flex items-center gap-1 pl-2.5 pr-1.5 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-700 font-semibold hover:bg-brand-100"
-                    aria-label={(isEn ? 'Remove filter ' : 'Bỏ lọc ') + chip.label}
+                    aria-label={tx({ vi: `Bỏ lọc ${chip.label}`, en: `Remove filter ${chip.label}`, zh: `移除筛选 ${chip.label}` })}
                   >
                     <span className="max-w-[14rem] truncate">{chip.label}</span>
                     <X className="w-3 h-3" />
                   </button>
                 ))}
                 <button type="button" onClick={handleClearFilters} className="ml-1 font-bold text-rose-600 hover:underline">
-                  {isEn ? 'Reset all' : 'Xóa tất cả'}
+                  {tx({ vi: 'Xóa tất cả', en: 'Reset all', zh: '重置全部' })}
                 </button>
                 <button
                   type="button"
                   onClick={copyLink}
                   className="ml-auto inline-flex items-center gap-1 font-semibold text-ink-600 hover:text-brand-600"
-                  title={isEn ? 'Copy a link to this filtered list' : 'Sao chép đường dẫn danh sách đang lọc để gửi cho lớp'}
+                  title={tx({
+                    vi: 'Sao chép đường dẫn danh sách đang lọc để gửi cho lớp',
+                    en: 'Copy a link to this filtered list',
+                    zh: '复制当前筛选结果链接',
+                  })}
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Link2 className="w-3.5 h-3.5" />}
-                  <span>{copied ? (isEn ? 'Link copied' : 'Đã sao chép') : isEn ? 'Copy filter link' : 'Sao chép link bộ lọc'}</span>
+                  <span>
+                    {copied
+                      ? tx({ vi: 'Đã sao chép', en: 'Link copied', zh: '已复制链接' })
+                      : tx({ vi: 'Sao chép link bộ lọc', en: 'Copy filter link', zh: '复制筛选链接' })}
+                  </span>
                 </button>
               </div>
             )}
@@ -798,11 +851,11 @@ export const ToolsCatalogPage: React.FC = () => {
                 </div>
 
                 {totalPages > 1 && (
-                  <nav className="py-6 flex items-center justify-center gap-2 flex-wrap" aria-label={isEn ? 'Pagination' : 'Phân trang'}>
+                  <nav className="py-6 flex items-center justify-center gap-2 flex-wrap" aria-label={tx({ vi: 'Phân trang', en: 'Pagination', zh: '分页' })}>
                     <button
                       disabled={currentPage <= 1}
                       onClick={() => setPage(currentPage - 1)}
-                      aria-label={isEn ? 'Previous page' : 'Trang trước'}
+                      aria-label={tx({ vi: 'Trang trước', en: 'Previous page', zh: '上一页' })}
                       className="p-2 border border-slate-300 bg-white text-ink-600 rounded hover:bg-slate-50 disabled:opacity-40"
                     >
                       <ChevronLeft className="w-4 h-4" />
@@ -830,7 +883,7 @@ export const ToolsCatalogPage: React.FC = () => {
                     <button
                       disabled={currentPage >= totalPages}
                       onClick={() => setPage(currentPage + 1)}
-                      aria-label={isEn ? 'Next page' : 'Trang sau'}
+                      aria-label={tx({ vi: 'Trang sau', en: 'Next page', zh: '下一页' })}
                       className="p-2 border border-slate-300 bg-white text-ink-600 rounded hover:bg-slate-50 disabled:opacity-40"
                     >
                       <ChevronRight className="w-4 h-4" />
@@ -842,18 +895,20 @@ export const ToolsCatalogPage: React.FC = () => {
               <div className="bg-white p-12 text-center rounded-xl border border-slate-200 shadow-soft">
                 <Wrench className="w-12 h-12 text-slate-300 mx-auto mb-3" />
                 <h3 className="text-sm font-bold text-ink-900">
-                  {isEn ? 'No matching tools found' : 'Không tìm thấy công cụ phù hợp'}
+                  {tx({ vi: 'Không tìm thấy công cụ phù hợp', en: 'No matching tools found', zh: '未找到匹配的工具' })}
                 </h3>
                 <p className="text-xs text-ink-500 mt-1">
-                  {isEn
-                    ? 'Try removing a filter above, or search with a shorter keyword.'
-                    : 'Thử bỏ bớt một bộ lọc ở trên, hoặc tìm với từ khóa ngắn hơn.'}
+                  {tx({
+                    vi: 'Thử bỏ bớt một bộ lọc ở trên, hoặc tìm với từ khóa ngắn hơn.',
+                    en: 'Try removing a filter above, or search with a shorter keyword.',
+                    zh: '请尝试移除上方部分筛选条件，或使用更简短的关键词搜索。',
+                  })}
                 </p>
                 <button
                   onClick={handleClearFilters}
                   className="mt-4 px-5 py-2 bg-brand-600 text-white text-xs font-bold rounded-lg uppercase"
                 >
-                  {isEn ? 'Reset filters' : 'Xóa bộ lọc'}
+                  {tx({ vi: 'Xóa bộ lọc', en: 'Reset filters', zh: '重置筛选' })}
                 </button>
               </div>
             )}

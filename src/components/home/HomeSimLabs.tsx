@@ -29,7 +29,7 @@ const LAB_ICONS: Record<SimLabSlug, React.ReactNode> = {
 
 /** Giới thiệu 6 lab mô phỏng Marketing và thử thách CMO trong ngày. */
 export const HomeSimLabs: React.FC = () => {
-  const { isEn, tx } = useTranslation();
+  const { tx } = useTranslation();
   const daily = useMemo(() => getDailyCmoChallenge(), []);
 
   return (
@@ -68,7 +68,7 @@ export const HomeSimLabs: React.FC = () => {
             <span>{tx({ vi: 'Thử thách CMO hôm nay', en: "Today's CMO challenge", zh: '今日 CMO 挑战' })}</span>
           </span>
           <p className="text-sm font-bold mt-1 leading-snug line-clamp-2">
-            {isEn ? daily.lab.titleEn : daily.lab.titleVi}
+            {tx({ vi: daily.lab.titleVi, en: daily.lab.titleEn, zh: daily.lab.titleZh })}
           </p>
           <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-100 group-hover:text-white">
             {daily.completedToday
@@ -92,15 +92,15 @@ export const HomeSimLabs: React.FC = () => {
               </div>
               <div className="min-w-0">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-ink-500">
-                  {isEn ? lab.badgeEn : lab.badgeVi} · {isEn ? lab.difficultyEn : lab.difficultyVi}
+                  {tx({ vi: lab.badgeVi, en: lab.badgeEn, zh: lab.badgeZh })} · {tx({ vi: lab.difficultyVi, en: lab.difficultyEn, zh: lab.difficultyZh })}
                 </span>
                 <h3 className="text-sm font-extrabold text-ink-900 leading-snug group-hover:text-brand-700 transition-colors">
-                  {isEn ? lab.titleEn : lab.titleVi}
+                  {tx({ vi: lab.titleVi, en: lab.titleEn, zh: lab.titleZh })}
                 </h3>
               </div>
             </div>
             <p className="text-xs text-ink-600 mt-2 leading-relaxed line-clamp-3">
-              {isEn ? lab.shortDescEn : lab.shortDescVi}
+              {tx({ vi: lab.shortDescVi, en: lab.shortDescEn, zh: lab.shortDescZh })}
             </p>
             <div className="mt-auto pt-3 flex flex-wrap gap-1">
               {lab.frameworks.slice(0, 3).map((f) => (

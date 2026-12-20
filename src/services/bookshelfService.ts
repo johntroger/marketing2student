@@ -3,6 +3,7 @@ import { auth, db } from './firebase';
 import { getMarketingBooks, type MarketingBook } from './booksCatalogService';
 import { getAllBookNfts } from './bookNftRegistryService';
 import { claimPracticePoints, isItemUnlocked } from './vnePointsService';
+import { tx } from '../i18n/i18nService';
 
 export const BOOKSHELF_UPDATED_EVENT = 'm2s:bookshelf-updated';
 
@@ -159,12 +160,16 @@ export function getMyReaderProfile(): PublicBookshelfOwner {
   return {
     handle,
     uid: u?.uid || saved?.uid,
-    displayName: saved?.displayName || u?.displayName || 'Độc giả Marketing2Student',
+    displayName: saved?.displayName || u?.displayName || tx({ vi: 'Độc giả Marketing2Student', en: 'Marketing2Student Reader', zh: 'Marketing2Student 读者' }),
     bio:
       saved?.bio ||
-      'Không gian đọc sách Marketing cá nhân: lưu trữ ghi chú thực chiến, trích dẫn tâm đắc và thảo luận học thuật cùng cộng đồng sinh viên Marketing2Student.',
-    location: saved?.location || 'Việt Nam',
-    specialtyTag: saved?.specialtyTag || 'Marketer & Độc giả Thực chiến',
+      tx({
+        vi: 'Không gian đọc sách Marketing cá nhân: lưu trữ ghi chú thực chiến, trích dẫn tâm đắc và thảo luận học thuật cùng cộng đồng sinh viên Marketing2Student.',
+        en: 'Personal marketing reading space: saving practical notes, favourite quotes, and academic discussions with the Marketing2Student community.',
+        zh: '个人市场营销阅读空间：记录实战读书笔记、精选金句并与 Marketing2Student 社群开展学术交流。',
+      }),
+    location: saved?.location || tx({ vi: 'Việt Nam', en: 'Vietnam', zh: '越南' }),
+    specialtyTag: saved?.specialtyTag || tx({ vi: 'Marketer & Độc giả Thực chiến', en: 'Practicing Marketer & Reader', zh: '实战营销人与阅读者' }),
     avatarUrl: saved?.avatarUrl || u?.photoURL || '',
   };
 }
@@ -199,15 +204,15 @@ export function calculateReaderRank(totalExp: number): {
   nextThreshold: number;
 } {
   if (totalExp >= 600) {
-    return { level: 4, title: 'Học giả Marketing Thực chiến', nextThreshold: 1000 };
+    return { level: 4, title: tx({ vi: 'Học giả Marketing Thực chiến', en: 'Applied Marketing Scholar', zh: '实战营销学者' }), nextThreshold: 1000 };
   }
   if (totalExp >= 300) {
-    return { level: 3, title: 'Chiến lược gia Đọc Sâu', nextThreshold: 600 };
+    return { level: 3, title: tx({ vi: 'Chiến lược gia Đọc Sâu', en: 'Deep-Reading Strategist', zh: '深度阅读战略师' }), nextThreshold: 600 };
   }
   if (totalExp >= 100) {
-    return { level: 2, title: 'Người Sưu tầm Sách Marketing', nextThreshold: 300 };
+    return { level: 2, title: tx({ vi: 'Người Sưu tầm Sách Marketing', en: 'Marketing Book Curator', zh: '营销书籍收藏家' }), nextThreshold: 300 };
   }
-  return { level: 1, title: 'Độc giả Marketing Khởi đầu', nextThreshold: 100 };
+  return { level: 1, title: tx({ vi: 'Độc giả Marketing Khởi đầu', en: 'Emerging Marketing Reader', zh: '初阶营销读者' }), nextThreshold: 100 };
 }
 
 export function getBookshelfBooks(): BookshelfBook[] {
@@ -532,24 +537,43 @@ export function claimDailyReadingBonus(): {
   if (!allDone) {
     return {
       ok: false,
-      message: 'Hãy hoàn thành đủ 3 thói quen đọc sách hôm nay trước khi nhận thưởng +25 VNE Points.',
+      message: tx({
+        vi: 'Hãy hoàn thành đủ 3 thói quen đọc sách hôm nay trước khi nhận thưởng +25 VNE Points.',
+        en: 'Complete all 3 daily reading habits before claiming the +25 VNE Points bonus.',
+        zh: '请先完成今日全部 3 项阅读任务，再领取 +25 VNE Points 奖励。',
+      }),
       quests,
     };
   }
   if (quests.bonusClaimed) {
     return {
       ok: false,
-      message: 'Bạn đã nhận thưởng đọc sách hôm nay rồi. Hẹn gặp lại vào ngày mai!',
+      message: tx({
+        vi: 'Bạn đã nhận thưởng đọc sách hôm nay rồi. Hẹn gặp lại vào ngày mai!',
+        en: 'You have already claimed today’s reading bonus. Come back tomorrow!',
+        zh: '您今日已领取阅读奖励，请明天再来！',
+      }),
       quests,
     };
   }
 
-  claimPracticePoints(25, 'Hoàn thành 3/3 Nhiệm vụ Đọc sách Tủ sách Marketing');
+  claimPracticePoints(
+    25,
+    tx({
+      vi: 'Hoàn thành 3/3 Nhiệm vụ Đọc sách Tủ sách Marketing',
+      en: 'Completed 3/3 Daily Marketing Reading Quests',
+      zh: '完成 3/3 每日营销阅读任务',
+    }),
+  );
   const nextQuests: DailyReadingQuestsState = { ...quests, bonusClaimed: true };
   safeWrite(KEY_SHELF_QUESTS, nextQuests);
   return {
     ok: true,
-    message: '+25 VNE Points đã cộng vào ví của bạn nhờ hoàn thành 3/3 Nhiệm vụ Đọc sách!',
+    message: tx({
+      vi: '+25 VNE Points đã cộng vào ví của bạn nhờ hoàn thành 3/3 Nhiệm vụ Đọc sách!',
+      en: '+25 VNE Points added for completing 3/3 Reading Quests!',
+      zh: '完成 3/3 阅读任务！+25 VNE Points 已发放至您的钱包！',
+    }),
     quests,
   };
 }
@@ -632,7 +656,11 @@ export async function toggleNoteLike(params: {
   const u = auth.currentUser;
   const myHandle = getCurrentUserHandle();
   if (!u || !myHandle) {
-    throw new Error('Vui lòng đăng nhập Google để thả tim cho cảm nhận đọc sách.');
+    throw new Error(tx({
+      vi: 'Vui lòng đăng nhập Google để thả tim cho cảm nhận đọc sách.',
+      en: 'Please sign in with Google to like reading notes.',
+      zh: '请先使用 Google 登录以点赞读书笔记。',
+    }));
   }
 
   const key = makeSocialKey(params.ownerHandle, params.noteId);
@@ -667,12 +695,20 @@ export async function addNoteDiscussion(params: {
   const u = auth.currentUser;
   const myHandle = getCurrentUserHandle();
   if (!u || !myHandle) {
-    throw new Error('Vui lòng đăng nhập Google để bình luận trao đổi.');
+    throw new Error(tx({
+      vi: 'Vui lòng đăng nhập Google để bình luận trao đổi.',
+      en: 'Please sign in with Google to post a discussion comment.',
+      zh: '请先使用 Google 登录以发表评论。',
+    }));
   }
 
   const cleanBody = params.body.trim();
   if (cleanBody.length < 2) {
-    throw new Error('Nội dung thảo luận cần ít nhất 2 ký tự.');
+    throw new Error(tx({
+      vi: 'Nội dung thảo luận cần ít nhất 2 ký tự.',
+      en: 'Comment must be at least 2 characters.',
+      zh: '评论内容至少需要 2 个字符。',
+    }));
   }
 
   const myProfile = getMyReaderProfile();

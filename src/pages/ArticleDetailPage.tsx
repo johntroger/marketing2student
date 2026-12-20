@@ -148,6 +148,24 @@ export const ArticleDetailPage: React.FC = () => {
 
   const faqItems = useMemo(() => {
     if (!article) return [];
+    if (isZh) {
+      return [
+        {
+          q: `《${article.title}》的核心重点是什么？`,
+          a: `${article.excerpt} 本文归属于“${categoryDisplayName}”栏目（主题：${article.topic}）。`,
+        },
+        {
+          q: '这篇文章适合哪些读者？',
+          a: '适合市场营销与工商管理专业学生、增长营销从业者以及希望基于数据与科学证据做决策的企业主。',
+        },
+        {
+          q: '如何将文章知识应用到实际项目中？',
+          a: article.hasPracticalExercise
+            ? '文末已附分步“实战练习”。请按指引完成并在下方讨论区分享结果以供交流。'
+            : '可将文中分析框架对照您当前的营销活动，并结合 GA4 数据追踪与 A/B 测试进行验证。',
+        },
+      ];
+    }
     if (isEn) {
       return [
         {
@@ -182,19 +200,19 @@ export const ArticleDetailPage: React.FC = () => {
           : 'Bạn có thể đối chiếu khung lý thuyết trong bài với chiến dịch hiện tại của thương hiệu, đồng thời kết hợp công cụ đo lường GA4 và thử nghiệm A/B.',
       },
     ];
-  }, [article, rawArticle, categoryDisplayName, isEn]);
+  }, [article, rawArticle, categoryDisplayName, isEn, isZh]);
 
   useSEO({
     title: article
       ? `${article.title} | Marketing2Student`
-      : isEn
-        ? 'Marketing Article | Marketing2Student'
-        : 'Bài viết Marketing2Student',
+      : tx({ vi: 'Bài viết Marketing2Student', en: 'Marketing Article | Marketing2Student', zh: '市场营销文章 | Marketing2Student' }),
     description:
       article?.excerpt ||
-      (isEn
-        ? 'EEAT-verified practical Marketing knowledge library.'
-        : 'Thư viện kiến thức Marketing thực chiến chuẩn EEAT.'),
+      tx({
+        vi: 'Thư viện kiến thức Marketing thực chiến chuẩn EEAT.',
+        en: 'EEAT-verified practical Marketing knowledge library.',
+        zh: '符合 EEAT 标准的实战市场营销知识库。',
+      }),
     canonicalUrl: article ? `https://marketing2student.com/${article.slug}` : 'https://marketing2student.com/blog',
     ogImage: coverUrl || 'https://marketing2student.com/og-cover.png',
     ogType: 'article',

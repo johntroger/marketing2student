@@ -224,10 +224,7 @@ export const SimAiPanel: React.FC<{
     setPending(mode);
     setError('');
     try {
-      const baseSystem = buildSimSystemPrompt(lab, isEn);
-      const systemPrompt = isZh
-        ? `${baseSystem}\n\nIMPORTANT OUTPUT LANGUAGE: Write the entire simulation report, CMO critique, appendix, and slide outline in Simplified Chinese (zh-CN). Keep standard English marketing metrics (ROI, ROAS, CAC, LTV, CTR, CPC, etc.) and keep exact numbers from the snapshot unchanged. Do NOT output Vietnamese.`
-        : baseSystem;
+      const systemPrompt = buildSimSystemPrompt(lab, lang);
       const { text, model } = await chatUserAI({
         messages: next,
         systemPrompt,
@@ -250,7 +247,7 @@ export const SimAiPanel: React.FC<{
     const snapshot = getSnapshot();
     setPreview(snapshot);
     setFollowUp('');
-    void run([{ role: 'user', content: buildSimFirstMessage(snapshot, type, isEn, extra) }], type.maxTokens, 'gen');
+    void run([{ role: 'user', content: buildSimFirstMessage(snapshot, type, lang, extra) }], type.maxTokens, 'gen');
   };
 
   const ask = () => {
@@ -321,8 +318,8 @@ export const SimAiPanel: React.FC<{
                     : 'border-slate-200 bg-white hover:border-violet-300'
               }`}
             >
-              <div className="text-xs font-extrabold text-ink-900">{isEn ? t.labelEn : t.labelVi}</div>
-              <div className="text-[11px] text-ink-600 mt-0.5">{isEn ? t.descEn : t.descVi}</div>
+              <div className="text-xs font-extrabold text-ink-900">{tx({ vi: t.labelVi, en: t.labelEn, zh: t.labelZh })}</div>
+              <div className="text-[11px] text-ink-600 mt-0.5">{tx({ vi: t.descVi, en: t.descEn, zh: t.descZh })}</div>
               {locked && (
                 <div className="text-[10.5px] font-bold text-amber-700 mt-1">
                   {tx({ vi: 'Chạy xong Chiến dịch CMO trước', en: 'Finish the CMO campaign first', zh: '请先完成 CMO 战役' })}

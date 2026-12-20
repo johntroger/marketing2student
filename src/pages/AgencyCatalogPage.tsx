@@ -141,7 +141,7 @@ const GroupTitle: React.FC<{
 );
 
 export const AgencyCatalogPage: React.FC = () => {
-  const { isEn, tx } = useTranslation();
+  const { tx } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [showAllCats, setShowAllCats] = useState(false);
@@ -337,7 +337,7 @@ export const AgencyCatalogPage: React.FC = () => {
 
   const catName = (slug: string) => {
     const found = agencyCategories.find((c) => c.slug === slug);
-    return found ? (isEn ? found.shortNameEn : found.shortName) : slug;
+    return found ? tx({ vi: found.shortName, en: found.shortNameEn, zh: found.shortNameZh || found.shortNameEn }) : slug;
   };
 
   const activeChips = [
@@ -373,12 +373,16 @@ export const AgencyCatalogPage: React.FC = () => {
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: isEn
-          ? `Vietnam Marketing & Advertising Agency Directory (${agencies.length}+)`
-          : `Sàn Agency Truyền thông, Quảng cáo & Marketing Việt Nam (${agencies.length}+)`,
-        description: isEn
-          ? 'Curated directory of Vietnam’s leading Creative, Digital, Performance, PR, Media, Branding, SEO, Social/KOL, Event, and Production agencies with official links.'
-          : 'Tổng hợp hơn 60 công ty Agency truyền thông, quảng cáo, sáng tạo, digital, PR, media, branding, SEO, sự kiện và sản xuất phim hàng đầu tại Việt Nam kèm link website chính thức.',
+        name: tx({
+          vi: `Sàn Agency Truyền thông, Quảng cáo & Marketing Việt Nam (${agencies.length}+)`,
+          en: `Vietnam Marketing & Advertising Agency Directory (${agencies.length}+)`,
+          zh: `越南营销与广告 Agency 名录 (${agencies.length}+)`,
+        }),
+        description: tx({
+          vi: 'Tổng hợp hơn 60 công ty Agency truyền thông, quảng cáo, sáng tạo, digital, PR, media, branding, SEO, sự kiện và sản xuất phim hàng đầu tại Việt Nam kèm link website chính thức.',
+          en: 'Curated directory of Vietnam’s leading Creative, Digital, Performance, PR, Media, Branding, SEO, Social/KOL, Event, and Production agencies with official links.',
+          zh: '精选越南领先的创意、数字、效果广告、PR、媒介、品牌、SEO、社媒/达人、活动与影视制作代理机构，附官方网址。',
+        }),
         url: 'https://marketing2student.com/san-agency',
         numberOfItems: agencies.length,
       },
@@ -386,17 +390,17 @@ export const AgencyCatalogPage: React.FC = () => {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Trang chủ', item: 'https://marketing2student.com/' },
+          { '@type': 'ListItem', position: 1, name: tx({ vi: 'Trang chủ', en: 'Home', zh: '首页' }), item: 'https://marketing2student.com/' },
           {
             '@type': 'ListItem',
             position: 2,
-            name: isEn ? 'Vietnam Agency Directory' : 'Sàn Agency Việt Nam',
+            name: tx({ vi: 'Sàn Agency Việt Nam', en: 'Vietnam Agency Directory', zh: '越南 Agency 名录' }),
             item: 'https://marketing2student.com/san-agency',
           },
         ],
       },
     ],
-    [isEn],
+    [tx],
   );
 
   useSEO({
@@ -467,8 +471,8 @@ export const AgencyCatalogPage: React.FC = () => {
               on={filters.cat.includes(c.slug)}
               count={counts.cat[c.slug] || 0}
               onClick={() => toggleListValue('cat', c.slug)}
-              title={isEn ? c.nameEn : c.name}
-              label={isEn ? c.nameEn : c.name}
+              title={tx({ vi: c.name, en: c.nameEn, zh: c.nameZh || c.nameEn })}
+              label={tx({ vi: c.name, en: c.nameEn, zh: c.nameZh || c.nameEn })}
             />
           ))}
           {agencyCategories.length > 7 && (
@@ -735,7 +739,7 @@ export const AgencyCatalogPage: React.FC = () => {
                       : 'bg-white text-ink-700 border-slate-200 hover:border-brand-400 hover:text-brand-700'
                   }`}
                 >
-                  {isEn ? c.shortNameEn : c.shortName}
+                  {tx({ vi: c.shortName, en: c.shortNameEn, zh: c.shortNameZh || c.shortNameEn })}
                   <span className={`ml-1 text-[10px] ${active ? 'text-brand-100' : 'text-ink-400'}`}>
                     {counts.cat[c.slug] || 0}
                   </span>

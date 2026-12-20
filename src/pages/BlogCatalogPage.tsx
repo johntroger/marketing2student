@@ -336,7 +336,7 @@ export const BlogCatalogPage: React.FC = () => {
                   to={`/category/chien-luoc-marketing#nhanh-${branch.id}`}
                   className="inline-flex items-center gap-1 py-1 text-sm font-semibold text-brand-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"
                 >
-                  {isEn ? branch.nameEn : branch.name}
+                  {tx({ vi: branch.name, en: branch.nameEn, zh: branch.nameZh || branch.nameEn })}
                   <ChevronRight aria-hidden="true" className="h-3.5 w-3.5" />
                 </Link>
               </li>

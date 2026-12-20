@@ -42,7 +42,7 @@ type EraFilter = 'all' | CaseStudyEraId;
 type CaseSortOption = 'curated' | 'newest' | 'oldest';
 
 export const CaseStudiesCatalogPage: React.FC = () => {
-  const { isEn, tx } = useTranslation();
+  const { tx } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const initialScope = (searchParams.get('scope') as ScopeFilter) || 'all';
@@ -311,14 +311,14 @@ export const CaseStudiesCatalogPage: React.FC = () => {
               key={era.id}
               type="button"
               onClick={() => setEraFilter(era.id)}
-              title={isEn ? era.subLabelEn : era.subLabel}
+              title={tx({ vi: era.subLabel, en: era.subLabelEn, zh: era.subLabelZh || era.subLabelEn })}
               className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg font-semibold transition-colors cursor-pointer ${
                 eraFilter === era.id
                   ? 'bg-amber-600 text-white'
                   : 'text-amber-900 bg-amber-50/60 hover:bg-amber-100/80'
               }`}
             >
-              <span>{isEn ? era.labelEn : era.label}</span>
+              <span>{tx({ vi: era.label, en: era.labelEn, zh: era.labelZh || era.labelEn })}</span>
               <span className="opacity-80">({eraCounts[era.id]})</span>
             </button>
           ))}
@@ -356,7 +356,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
                     : 'text-ink-700 hover:bg-slate-100'
                 }`}
               >
-                <span className="truncate pr-1">• {isEn ? cat.shortNameEn : cat.shortName}</span>
+                <span className="truncate pr-1">• {tx({ vi: cat.shortName, en: cat.shortNameEn, zh: cat.shortNameZh || cat.shortNameEn })}</span>
                 {active && <ChevronRight className="w-3.5 h-3.5 text-brand-600 shrink-0" />}
               </button>
             );

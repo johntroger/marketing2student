@@ -127,22 +127,54 @@ const OptionRow: React.FC<{ on: boolean; label: React.ReactNode; count: number; 
   );
 };
 
-const GroupTitle: React.FC<{ vi: string; en: string; selected?: number; onClear?: () => void; isEn: boolean }> = ({ vi, en, selected, onClear, isEn }) => (
+const AI_OPT_ZH: Record<string, string> = {
+  // Needs
+  content: '内容写作与文案',
+  social: '社媒与短视频',
+  ads: '广告与电商',
+  seo: 'SEO 与 GEO（AI 搜索）',
+  research: '论文与科研',
+  data: '数据与问卷分析',
+  present: 'PPT、图表与报告',
+  design: '设计与品牌',
+  auto: '自动化与 AI Agent',
+  lang: '英语学习与翻译',
+  meeting: '会议、访谈与转写',
+  // Platforms
+  web: 'Web / 云端',
+  extension: '浏览器插件',
+  mobile: '移动应用',
+  desktop: '桌面客户端',
+  wordpress: 'WordPress 插件',
+  api: '支持 API / 集成',
+  // VN language support
+  vi: '越南语体验良好',
+  en: '建议配合英语使用',
+  none: '无需输入文字',
+};
+
+const VN_HINT_ZH: Record<string, string> = {
+  vi: '越南语提示词、阅读理解或输出效果良好',
+  en: '使用英语提示词或素材时效果明显更佳',
+  none: '拖拽或点击操作，不依赖输入语言',
+};
+
+const GroupTitle: React.FC<{ vi: string; en: string; zh: string; selected?: number; onClear?: () => void; tx: <T>(v: { vi: T; en: T; zh?: T }) => T }> = ({ vi, en, zh, selected, onClear, tx }) => (
   <div className="flex items-center justify-between mb-2">
     <h4 className="text-xs font-bold uppercase text-ink-900">
-      {isEn ? en : vi}
+      {tx({ vi, en, zh })}
       {selected ? <span className="ml-1 text-brand-600">({selected})</span> : null}
     </h4>
     {selected && onClear ? (
       <button type="button" onClick={onClear} className="text-[10px] font-semibold text-ink-500 hover:text-brand-600">
-        {isEn ? 'Clear' : 'Bỏ chọn'}
+        {tx({ vi: 'Bỏ chọn', en: 'Clear', zh: '清除' })}
       </button>
     ) : null}
   </div>
 );
 
 export const AiToolsCatalogPage: React.FC = () => {
-  const { lang, isEn } = useTranslation();
+  const { lang, isEn, isZh, tx } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [showAllNeeds, setShowAllNeeds] = useState(false);
@@ -244,26 +276,34 @@ export const AiToolsCatalogPage: React.FC = () => {
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: isEn
-          ? 'AI Tools Hub for Students, Academic Research & Creators — Marketing2Student'
-          : 'Sàn AI Tools Cho Sinh Viên, NCKH & Sáng Tạo — Marketing2Student',
-        description: isEn
-          ? `Directory of ${aiTools.length}+ EEAT-verified AI tools for students, researchers and marketers, grouped into ${aiToolCategories.length} categories.`
-          : `Danh mục ${aiTools.length}+ công cụ AI đã thẩm định EEAT cho sinh viên, nhà nghiên cứu và Marketer, chia thành ${aiToolCategories.length} chuyên mục.`,
+        name: tx({
+          vi: 'Sàn AI Tools Cho Sinh Viên, NCKH & Sáng Tạo — Marketing2Student',
+          en: 'AI Tools Hub for Students, Academic Research & Creators — Marketing2Student',
+          zh: 'AI 工具库：学习、科研、创意与 Vibe Coding — Marketing2Student',
+        }),
+        description: tx({
+          vi: `Danh mục ${aiTools.length}+ công cụ AI đã thẩm định EEAT cho sinh viên, nhà nghiên cứu và Marketer, chia thành ${aiToolCategories.length} chuyên mục.`,
+          en: `Directory of ${aiTools.length}+ EEAT-verified AI tools for students, researchers and marketers, grouped into ${aiToolCategories.length} categories.`,
+          zh: `收录 ${aiTools.length}+ 款经 EEAT 审核的 AI 工具，分为 ${aiToolCategories.length} 个分类，适合学生、研究者与营销人员。`,
+        }),
         url: 'https://marketing2student.com/ai-tools',
-        inLanguage: isEn ? 'en' : 'vi',
+        inLanguage: isZh ? 'zh-CN' : isEn ? 'en' : 'vi',
       },
     ],
-    [isEn]
+    [isEn, isZh, tx]
   );
 
   useSEO({
-    title: isEn
-      ? 'AI Tools Hub for Students, Academic Research & Creators — Marketing2Student'
-      : 'Sàn AI Tools Cho Sinh Viên, NCKH & Sáng Tạo — Marketing2Student',
-    description: isEn
-      ? `Explore ${aiTools.length}+ EEAT-verified AI tools (LLMs, Academic Research SLR, Image/Video/Audio, Slide Decks, Vibe Coding & AI Agents) with .edu.vn student perks.`
-      : `Khám phá ${aiTools.length}+ công cụ Trí tuệ Nhân tạo (LLM, AI Nghiên cứu khoa học, Tạo ảnh/Video/Nhạc, Làm Slide, Vibe Coding & AI Agents) đã thẩm định EEAT kèm ưu đãi .edu.vn.`,
+    title: tx({
+      vi: 'Sàn AI Tools Cho Sinh Viên, NCKH & Sáng Tạo — Marketing2Student',
+      en: 'AI Tools Hub for Students, Academic Research & Creators — Marketing2Student',
+      zh: 'AI 工具库：学习、科研、创意与 Vibe Coding — Marketing2Student',
+    }),
+    description: tx({
+      vi: `Khám phá ${aiTools.length}+ công cụ Trí tuệ Nhân tạo (LLM, AI Nghiên cứu khoa học, Tạo ảnh/Video/Nhạc, Làm Slide, Vibe Coding & AI Agents) đã thẩm định EEAT kèm ưu đãi .edu.vn.`,
+      en: `Explore ${aiTools.length}+ EEAT-verified AI tools (LLMs, Academic Research SLR, Image/Video/Audio, Slide Decks, Vibe Coding & AI Agents) with .edu.vn student perks.`,
+      zh: `探索 ${aiTools.length}+ 款经 EEAT 审核的 AI 工具（大语言模型、学术科研、生图/视频/音乐、PPT、Vibe Coding 与 AI Agent），附 .edu.vn 学生权益说明。`,
+    }),
     canonicalUrl: 'https://marketing2student.com/ai-tools',
     keywords: ['ai tools hub', 'free AI tools for students', 'academic research AI', 'ChatGPT', 'Claude', 'NotebookLM', 'Vibe Coding', 'marketing2student'],
     jsonLdSchemas: aiHubJsonLd,
@@ -343,34 +383,46 @@ export const AiToolsCatalogPage: React.FC = () => {
     return pages;
   }, [totalPages, currentPage]);
 
-  const flagMeta: Record<FlagKey, { vi: string; en: string; icon: React.ReactNode; hint: [string, string] }> = {
+  const flagMeta: Record<FlagKey, { vi: string; en: string; zh: string; icon: React.ReactNode; hint: { vi: string; en: string; zh: string } }> = {
     picks: {
       vi: 'Khuyên dùng',
       en: 'Student picks',
+      zh: '精选推荐',
       icon: <Sparkles className="w-3.5 h-3.5" />,
-      hint: ['Được tuyển chọn nổi bật cho sinh viên', 'Highlighted picks for students'],
+      hint: {
+        vi: 'Được tuyển chọn nổi bật cho sinh viên',
+        en: 'Highlighted picks for students',
+        zh: '为大学生精选的重点 AI 工具',
+      },
     },
     edu: {
       vi: 'Ưu đãi sinh viên',
       en: 'Student perks',
+      zh: '学生优惠',
       icon: <GraduationCap className="w-3.5 h-3.5" />,
-      hint: [
-        'Có gói Student/Education, giảm giá hoặc Pro miễn phí khi xác minh email trường',
-        'Student/Education plan, discount or free Pro with a school email',
-      ],
+      hint: {
+        vi: 'Có gói Student/Education, giảm giá hoặc Pro miễn phí khi xác minh email trường',
+        en: 'Student/Education plan, discount or free Pro with a school email',
+        zh: '提供学生版/教育版、折扣或校园邮箱认证免费 Pro',
+      },
     },
     daily: {
       vi: 'Credits free mỗi ngày',
       en: 'Daily free credits',
+      zh: '每日免费额度',
       icon: <CalendarClock className="w-3.5 h-3.5" />,
-      hint: ['Bản miễn phí có hạn mức làm mới mỗi ngày', 'Free plan with a quota that resets every day'],
+      hint: {
+        vi: 'Bản miễn phí có hạn mức làm mới mỗi ngày',
+        en: 'Free plan with a quota that resets every day',
+        zh: '免费方案提供每日重置的额度/Credits',
+      },
     },
   };
 
   const catName = (slug: string) => localizedAiCats.find((c) => c.slug === slug)?.name || slug;
   const optLabel = (opts: { key: string; vi: string; en: string }[], k: string) => {
     const o = opts.find((x) => x.key === k);
-    return o ? (isEn ? o.en : o.vi) : k;
+    return o ? tx({ vi: o.vi, en: o.en, zh: AI_OPT_ZH[o.key] || o.en }) : k;
   };
 
   const activeChips: { key: string; label: string; onRemove: () => void }[] = [
@@ -379,7 +431,7 @@ export const AiToolsCatalogPage: React.FC = () => {
       : []),
     ...FLAG_KEYS.filter((k) => filters[k]).map((k) => ({
       key: k,
-      label: isEn ? flagMeta[k].en : flagMeta[k].vi,
+      label: tx({ vi: flagMeta[k].vi, en: flagMeta[k].en, zh: flagMeta[k].zh }),
       onRemove: () => toggleFlag(k),
     })),
     ...filters.need.map((v) => ({ key: `nd-${v}`, label: optLabel(NEED_OPTIONS, v), onRemove: () => toggleListValue('need', v) })),
@@ -410,18 +462,18 @@ export const AiToolsCatalogPage: React.FC = () => {
       <div className="filter-head flex items-center justify-between pb-3 border-b border-slate-200">
         <div className="flex items-center gap-2 font-extrabold text-xs uppercase tracking-wider text-ink-900">
           <Filter className="w-4 h-4 text-brand-600" />
-          <span>{isEn ? 'AI TOOLS FILTERS' : 'BỘ LỌC SÀN AI TOOLS'}</span>
+          <span>{tx({ vi: 'BỘ LỌC SÀN AI TOOLS', en: 'AI TOOLS FILTERS', zh: 'AI 工具筛选' })}</span>
         </div>
         {hasActiveFilters && (
           <button type="button" onClick={handleClearFilters} className="text-[10px] font-bold text-rose-600 hover:underline">
-            {isEn ? 'Reset all' : 'Xóa tất cả'}
+            {tx({ vi: 'Xóa tất cả', en: 'Reset all', zh: '重置全部' })}
           </button>
         )}
       </div>
 
       {/* Student essentials */}
       <div>
-        <GroupTitle isEn={isEn} vi="Dành cho Sinh viên" en="For Students" />
+        <GroupTitle tx={tx} vi="Dành cho Sinh viên" en="For Students" zh="学生专属" />
         <div className="space-y-1 text-xs">
           {FLAG_KEYS.map((k) => (
             <OptionRow
@@ -429,11 +481,11 @@ export const AiToolsCatalogPage: React.FC = () => {
               on={filters[k]}
               count={counts[k]}
               onClick={() => toggleFlag(k)}
-              title={isEn ? flagMeta[k].hint[1] : flagMeta[k].hint[0]}
+              title={tx(flagMeta[k].hint)}
               label={
                 <span className="inline-flex items-center gap-1.5">
                   {flagMeta[k].icon}
-                  {isEn ? flagMeta[k].en : flagMeta[k].vi}
+                  {tx({ vi: flagMeta[k].vi, en: flagMeta[k].en, zh: flagMeta[k].zh })}
                 </span>
               }
             />
@@ -443,7 +495,7 @@ export const AiToolsCatalogPage: React.FC = () => {
 
       {/* Use case */}
       <div className="pt-3 border-t border-slate-200">
-        <GroupTitle isEn={isEn} vi="Bạn Cần AI Để" en="I Need AI For" selected={filters.need.length} onClear={() => clearGroup('need')} />
+        <GroupTitle tx={tx} vi="Bạn Cần AI Để" en="I Need AI For" zh="使用场景" selected={filters.need.length} onClear={() => clearGroup('need')} />
         <div className="space-y-1 text-xs">
           {visibleNeeds.map((n) => (
             <OptionRow
@@ -451,7 +503,7 @@ export const AiToolsCatalogPage: React.FC = () => {
               on={filters.need.includes(n.key)}
               count={counts.need[n.key] || 0}
               onClick={() => toggleListValue('need', n.key)}
-              label={isEn ? n.en : n.vi}
+              label={tx({ vi: n.vi, en: n.en, zh: AI_OPT_ZH[n.key] || n.en })}
             />
           ))}
           {NEED_OPTIONS.length > 7 && (
@@ -462,8 +514,8 @@ export const AiToolsCatalogPage: React.FC = () => {
             >
               <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showAllNeeds ? 'rotate-180' : ''}`} />
               {showAllNeeds
-                ? isEn ? 'Show less' : 'Thu gọn'
-                : isEn ? `Show all ${NEED_OPTIONS.length} needs` : `Xem đủ ${NEED_OPTIONS.length} nhu cầu`}
+                ? tx({ vi: 'Thu gọn', en: 'Show less', zh: '收起' })
+                : tx({ vi: `Xem đủ ${NEED_OPTIONS.length} nhu cầu`, en: `Show all ${NEED_OPTIONS.length} needs`, zh: `查看全部 ${NEED_OPTIONS.length} 个场景` })}
             </button>
           )}
         </div>
@@ -471,7 +523,7 @@ export const AiToolsCatalogPage: React.FC = () => {
 
       {/* Category */}
       <div className="pt-3 border-t border-slate-200">
-        <GroupTitle isEn={isEn} vi="Chuyên Mục AI" en="AI Category" selected={filters.cat.length} onClear={() => clearGroup('cat')} />
+        <GroupTitle tx={tx} vi="Chuyên Mục AI" en="AI Category" zh="AI 分类" selected={filters.cat.length} onClear={() => clearGroup('cat')} />
         <div className="space-y-1 text-xs">
           {localizedAiCats.map((c) => (
             <OptionRow
@@ -488,7 +540,7 @@ export const AiToolsCatalogPage: React.FC = () => {
 
       {/* Pricing */}
       <div className="pt-3 border-t border-slate-200">
-        <GroupTitle isEn={isEn} vi="Chi Phí & Hạn Mức" en="Pricing & Quotas" selected={filters.pricing.length} onClear={() => clearGroup('pricing')} />
+        <GroupTitle tx={tx} vi="Chi Phí & Hạn Mức" en="Pricing & Quotas" zh="价格与额度" selected={filters.pricing.length} onClear={() => clearGroup('pricing')} />
         <div className="space-y-1 text-xs">
           {PRICING_OPTIONS.map((p) => (
             <OptionRow
@@ -504,7 +556,7 @@ export const AiToolsCatalogPage: React.FC = () => {
 
       {/* Vietnamese */}
       <div className="pt-3 border-t border-slate-200">
-        <GroupTitle isEn={isEn} vi="Tiếng Việt" en="Vietnamese Support" selected={filters.lang.length} onClear={() => clearGroup('lang')} />
+        <GroupTitle tx={tx} vi="Tiếng Việt" en="Vietnamese Support" zh="语言支持" selected={filters.lang.length} onClear={() => clearGroup('lang')} />
         <div className="space-y-1 text-xs">
           {VN_OPTIONS.map((o) => (
             <OptionRow
@@ -512,8 +564,8 @@ export const AiToolsCatalogPage: React.FC = () => {
               on={filters.lang.includes(o.key)}
               count={counts.lang[o.key] || 0}
               onClick={() => toggleListValue('lang', o.key)}
-              title={isEn ? o.hint[1] : o.hint[0]}
-              label={isEn ? o.en : o.vi}
+              title={tx({ vi: o.hint[0], en: o.hint[1], zh: VN_HINT_ZH[o.key] || o.hint[1] })}
+              label={tx({ vi: o.vi, en: o.en, zh: AI_OPT_ZH[o.key] || o.en })}
             />
           ))}
         </div>
@@ -521,7 +573,7 @@ export const AiToolsCatalogPage: React.FC = () => {
 
       {/* Level */}
       <div className="pt-3 border-t border-slate-200">
-        <GroupTitle isEn={isEn} vi="Mức Độ Tiếp Cận" en="Difficulty Level" selected={filters.level.length} onClear={() => clearGroup('level')} />
+        <GroupTitle tx={tx} vi="Mức Độ Tiếp Cận" en="Difficulty Level" zh="上手难度" selected={filters.level.length} onClear={() => clearGroup('level')} />
         <div className="space-y-1 text-xs">
           {LEVEL_OPTIONS.map((lvl) => (
             <OptionRow
@@ -537,7 +589,7 @@ export const AiToolsCatalogPage: React.FC = () => {
 
       {/* Platform */}
       <div className="pt-3 border-t border-slate-200">
-        <GroupTitle isEn={isEn} vi="Nền Tảng Sử Dụng" en="Platform" selected={filters.platform.length} onClear={() => clearGroup('platform')} />
+        <GroupTitle tx={tx} vi="Nền Tảng Sử Dụng" en="Platform" zh="支持平台" selected={filters.platform.length} onClear={() => clearGroup('platform')} />
         <div className="space-y-1 text-xs">
           {platformOptions.map((p) => (
             <OptionRow
@@ -545,7 +597,7 @@ export const AiToolsCatalogPage: React.FC = () => {
               on={filters.platform.includes(p.key)}
               count={counts.platform[p.key] || 0}
               onClick={() => toggleListValue('platform', p.key)}
-              label={isEn ? p.en : p.vi}
+              label={tx({ vi: p.vi, en: p.en, zh: AI_OPT_ZH[p.key] || p.en })}
             />
           ))}
         </div>
@@ -559,14 +611,16 @@ export const AiToolsCatalogPage: React.FC = () => {
           <div className="flex items-center justify-between text-xs font-extrabold text-ink-900">
             <span className="flex items-center gap-1.5">
               <Wrench className="w-3.5 h-3.5 text-brand-600" />
-              <span>{isEn ? 'Martech Tools Hub' : 'Sàn Công Cụ Martech'}</span>
+              <span>{tx({ vi: 'Sàn Công Cụ Martech', en: 'Martech Tools Hub', zh: 'Martech 工具库' })}</span>
             </span>
             <ChevronRight className="w-3.5 h-3.5 text-brand-600" />
           </div>
           <p className="text-[11px] text-ink-500 leading-snug">
-            {isEn
-              ? `Browse ${marketingTools.length}+ SEO, GA4, Ads, CRM, E-commerce & Make-in-VN tools.`
-              : `Tra cứu thêm ${marketingTools.length}+ công cụ SEO, GA4, Ads, CRM, TMĐT & Make-in-VN.`}
+            {tx({
+              vi: `Tra cứu thêm ${marketingTools.length}+ công cụ SEO, GA4, Ads, CRM, TMĐT & Make-in-VN.`,
+              en: `Browse ${marketingTools.length}+ SEO, GA4, Ads, CRM, E-commerce & Make-in-VN tools.`,
+              zh: `浏览另外 ${marketingTools.length}+ 款 SEO、GA4、广告、CRM、电商与越南本土工具。`,
+            })}
           </p>
         </Link>
       </div>
@@ -581,11 +635,11 @@ export const AiToolsCatalogPage: React.FC = () => {
       else p.set('cat', slug);
     });
   const catTotal = (slug: string) => aiTools.filter((t) => t.categorySlug === slug).length;
-  const sortLabels: Record<SortKey, [string, string]> = {
-    featured: ['Khuyên dùng trước', 'Student picks first'],
-    free_first: ['Miễn phí lên trước', 'Free first'],
-    newest: ['Mới thêm gần đây', 'Recently added'],
-    name: ['Tên A–Z', 'Name A–Z'],
+  const sortLabels: Record<SortKey, { vi: string; en: string; zh: string }> = {
+    featured: { vi: 'Khuyên dùng trước', en: 'Student picks first', zh: '精选推荐优先' },
+    free_first: { vi: 'Miễn phí lên trước', en: 'Free first', zh: '免费优先' },
+    newest: { vi: 'Mới thêm gần đây', en: 'Recently added', zh: '最新收录' },
+    name: { vi: 'Tên A–Z', en: 'Name A–Z', zh: '名称 A–Z' },
   };
 
   return (
@@ -594,11 +648,11 @@ export const AiToolsCatalogPage: React.FC = () => {
         <div className="w-full px-4 sm:px-6 lg:px-10">
           <div className="flex items-center gap-2 text-xs text-brand-100 mb-3">
             <Link to="/" className="hover:underline font-semibold">
-              {isEn ? 'Home' : 'Trang chủ'}
+              {tx({ vi: 'Trang chủ', en: 'Home', zh: '首页' })}
             </Link>
             <span>›</span>
             <span className="text-white font-bold">
-              {isEn ? `AI Tools Hub (${aiTools.length}+)` : `Sàn AI Tools (${aiTools.length}+)`}
+              {tx({ vi: `Sàn AI Tools (${aiTools.length}+)`, en: `AI Tools Hub (${aiTools.length}+)`, zh: `AI 工具库 (${aiTools.length}+)` })}
             </span>
           </div>
 
@@ -609,14 +663,18 @@ export const AiToolsCatalogPage: React.FC = () => {
                 <span>AI TOOLS DIRECTORY FOR STUDENTS & RESEARCHERS</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                {isEn
-                  ? 'Comprehensive AI Tools Hub — Study, Research, Creative & Vibe Coding'
-                  : 'Sàn AI Tools Toàn Diện — Học Tập, NCKH, Sáng Tạo & Vibe Coding'}
+                {tx({
+                  vi: 'Sàn AI Tools Toàn Diện — Học Tập, NCKH, Sáng Tạo & Vibe Coding',
+                  en: 'Comprehensive AI Tools Hub — Study, Research, Creative & Vibe Coding',
+                  zh: '全方位 AI 工具库 — 学习、科研、创意与 Vibe Coding',
+                })}
               </h1>
               <p className="text-xs sm:text-sm text-slate-200 mt-1.5 max-w-3xl leading-relaxed">
-                {isEn
-                  ? `Curated ecosystem of ${aiTools.length}+ Artificial Intelligence tools documenting daily free quotas, university .edu.vn student perks, language support, and practical prompts.`
-                  : `Hệ sinh thái ${aiTools.length}+ công cụ Trí tuệ Nhân tạo tuyển chọn: ghi rõ hạn mức miễn phí hàng ngày, đặc quyền email sinh viên (.edu.vn), độ chuẩn tiếng Việt và mẫu câu lệnh thực hành.`}
+                {tx({
+                  vi: `Hệ sinh thái ${aiTools.length}+ công cụ Trí tuệ Nhân tạo tuyển chọn: ghi rõ hạn mức miễn phí hàng ngày, đặc quyền email sinh viên (.edu.vn), độ chuẩn tiếng Việt và mẫu câu lệnh thực hành.`,
+                  en: `Curated ecosystem of ${aiTools.length}+ Artificial Intelligence tools documenting daily free quotas, university .edu.vn student perks, language support, and practical prompts.`,
+                  zh: `精选 ${aiTools.length}+ 款人工智能工具生态：标明每日免费额度、.edu.vn 学生权益、语言支持度与实用提示词示例。`,
+                })}
               </p>
             </div>
 
@@ -629,7 +687,7 @@ export const AiToolsCatalogPage: React.FC = () => {
               <div className="text-center px-2">
                 <div className="text-lg font-black text-emerald-300">{aiToolCategories.length}</div>
                 <div className="text-[10px] uppercase text-slate-200 font-bold">
-                  {isEn ? 'Categories' : 'Chuyên mục'}
+                  {tx({ vi: 'Chuyên mục', en: 'Categories', zh: '分类' })}
                 </div>
               </div>
             </div>
@@ -652,8 +710,8 @@ export const AiToolsCatalogPage: React.FC = () => {
                 aria-modal="true"
               >
                 <div className="flex items-center justify-between p-4 border-b border-slate-200">
-                  <span className="font-bold text-sm text-brand-600">{isEn ? 'AI TOOLS FILTERS' : 'BỘ LỌC SÀN AI TOOLS'}</span>
-                  <button onClick={() => setMobileFilterOpen(false)} className="p-1" aria-label={isEn ? 'Close' : 'Đóng'}>
+                  <span className="font-bold text-sm text-brand-600">{tx({ vi: 'BỘ LỌC SÀN AI TOOLS', en: 'AI TOOLS FILTERS', zh: 'AI 工具筛选' })}</span>
+                  <button onClick={() => setMobileFilterOpen(false)} className="p-1" aria-label={tx({ vi: 'Đóng', en: 'Close', zh: '关闭' })}>
                     <X className="w-5 h-5 text-slate-500" />
                   </button>
                 </div>
@@ -662,7 +720,7 @@ export const AiToolsCatalogPage: React.FC = () => {
                   {hasActiveFilters && (
                     <button
                       onClick={handleClearFilters}
-                      aria-label={isEn ? 'Reset filters' : 'Xóa bộ lọc'}
+                      aria-label={tx({ vi: 'Xóa bộ lọc', en: 'Reset filters', zh: '重置筛选' })}
                       className="px-3 py-2.5 border border-slate-300 text-ink-700 font-bold text-xs uppercase rounded-lg"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
@@ -672,7 +730,7 @@ export const AiToolsCatalogPage: React.FC = () => {
                     onClick={() => setMobileFilterOpen(false)}
                     className="flex-1 py-2.5 bg-brand-600 text-white font-bold text-xs uppercase rounded-lg"
                   >
-                    {isEn ? `Show ${filteredTools.length} AI tools` : `Xem ${filteredTools.length} công cụ AI`}
+                    {tx({ vi: `Xem ${filteredTools.length} công cụ AI`, en: `Show ${filteredTools.length} AI tools`, zh: `查看 ${filteredTools.length} 款 AI 工具` })}
                   </button>
                 </div>
               </div>
@@ -689,7 +747,7 @@ export const AiToolsCatalogPage: React.FC = () => {
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5" />
                   <span>
-                    {isEn ? 'Filters' : 'Bộ lọc'}
+                    {tx({ vi: 'Bộ lọc', en: 'Filters', zh: '筛选' })}
                     {hasActiveFilters ? ` (${activeChips.length})` : ''}
                   </span>
                 </button>
@@ -699,12 +757,12 @@ export const AiToolsCatalogPage: React.FC = () => {
                     type="search"
                     value={searchInput}
                     onChange={(e) => setSearchInput(e.target.value)}
-                    aria-label={isEn ? 'Search AI tools' : 'Tìm công cụ AI'}
-                    placeholder={
-                      isEn
-                        ? 'Search NotebookLM, Gamma, CapCut, SciSpace, agents...'
-                        : 'Tìm NotebookLM, Gamma, viết caption, làm slide, bóc băng...'
-                    }
+                    aria-label={tx({ vi: 'Tìm công cụ AI', en: 'Search AI tools', zh: '搜索 AI 工具' })}
+                    placeholder={tx({
+                      vi: 'Tìm NotebookLM, Gamma, viết caption, làm slide, bóc băng...',
+                      en: 'Search NotebookLM, Gamma, CapCut, SciSpace, agents...',
+                      zh: '搜索 NotebookLM、Gamma、CapCut、SciSpace、AI Agent...',
+                    })}
                     className="w-full pl-9 pr-8 py-2 text-xs border border-slate-200 rounded-lg text-ink-900 focus:outline-none focus:border-brand-600"
                   />
                   {searchInput && (
@@ -713,7 +771,7 @@ export const AiToolsCatalogPage: React.FC = () => {
                         setSearchInput('');
                         updateParams((p) => p.delete('q'));
                       }}
-                      aria-label={isEn ? 'Clear search' : 'Xóa từ khóa'}
+                      aria-label={tx({ vi: 'Xóa từ khóa', en: 'Clear search', zh: '清除搜索' })}
                       className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -723,12 +781,12 @@ export const AiToolsCatalogPage: React.FC = () => {
               </div>
               <div className="flex w-full sm:w-auto items-center justify-between sm:justify-end gap-3 text-xs text-ink-500 font-medium">
                 <span aria-live="polite">
-                  {isEn ? 'Showing ' : 'Hiển thị '}
+                  {tx({ vi: 'Hiển thị ', en: 'Showing ', zh: '显示 ' })}
                   <span className="font-bold text-brand-600">{filteredTools.length}</span>
-                  {isEn ? ` of ${aiTools.length} AI tools` : ` / ${aiTools.length} công cụ AI`}
+                  {tx({ vi: ` / ${aiTools.length} công cụ AI`, en: ` of ${aiTools.length} AI tools`, zh: ` / ${aiTools.length} 款 AI 工具` })}
                 </span>
                 <label className="flex items-center gap-1.5">
-                  <span className="hidden sm:inline">{isEn ? 'Sort:' : 'Sắp xếp:'}</span>
+                  <span className="hidden sm:inline">{tx({ vi: 'Sắp xếp:', en: 'Sort:', zh: '排序：' })}</span>
                   <select
                     value={sortBy}
                     onChange={(e) => setSort(e.target.value as SortKey)}
@@ -736,7 +794,7 @@ export const AiToolsCatalogPage: React.FC = () => {
                   >
                     {SORT_OPTIONS.map((s) => (
                       <option key={s} value={s}>
-                        {isEn ? sortLabels[s][1] : sortLabels[s][0]}
+                        {tx(sortLabels[s])}
                       </option>
                     ))}
                   </select>
@@ -746,13 +804,13 @@ export const AiToolsCatalogPage: React.FC = () => {
 
             {/* Quick filters */}
             <div className="bg-slate-200/70 p-2.5 sm:p-3 rounded-lg flex flex-nowrap sm:flex-wrap items-center gap-2 text-xs overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              <span className="hidden sm:inline text-ink-600 font-medium mr-1">{isEn ? 'Quick filters:' : 'Lọc nhanh:'}</span>
+              <span className="hidden sm:inline text-ink-600 font-medium mr-1">{tx({ vi: 'Lọc nhanh:', en: 'Quick filters:', zh: '快速筛选：' })}</span>
               {FLAG_KEYS.map((k) => (
                 <button
                   key={k}
                   type="button"
                   aria-pressed={filters[k]}
-                  title={isEn ? flagMeta[k].hint[1] : flagMeta[k].hint[0]}
+                  title={tx(flagMeta[k].hint)}
                   onClick={() => toggleFlag(k)}
                   className={`px-3 py-1.5 shrink-0 rounded font-semibold transition-all flex items-center gap-1 ${
                     filters[k] ? 'bg-brand-600 text-white shadow-xs' : 'bg-white text-ink-800 hover:text-brand-600'
@@ -760,7 +818,7 @@ export const AiToolsCatalogPage: React.FC = () => {
                 >
                   {flagMeta[k].icon}
                   <span>
-                    {isEn ? flagMeta[k].en : flagMeta[k].vi} ({counts[k]})
+                    {tx({ vi: flagMeta[k].vi, en: flagMeta[k].en, zh: flagMeta[k].zh })} ({counts[k]})
                   </span>
                 </button>
               ))}
@@ -777,7 +835,11 @@ export const AiToolsCatalogPage: React.FC = () => {
                   freeOn ? 'bg-emerald-600 text-white shadow-xs' : 'bg-white text-emerald-700 hover:bg-emerald-50'
                 }`}
               >
-                {isEn ? `0 VND (free & open source) (${counts.free})` : `0 đồng (miễn phí & mã nguồn mở) (${counts.free})`}
+                {tx({
+                  vi: `0 đồng (miễn phí & mã nguồn mở) (${counts.free})`,
+                  en: `0 VND (free & open source) (${counts.free})`,
+                  zh: `免费与开源 (${counts.free})`,
+                })}
               </button>
               <button
                 type="button"
@@ -791,7 +853,11 @@ export const AiToolsCatalogPage: React.FC = () => {
               >
                 <GraduationCap className="w-3.5 h-3.5" />
                 <span>
-                  {isEn ? `Research AI (${catTotal('ai-research-academic')})` : `AI NCKH (${catTotal('ai-research-academic')})`}
+                  {tx({
+                    vi: `AI NCKH (${catTotal('ai-research-academic')})`,
+                    en: `Research AI (${catTotal('ai-research-academic')})`,
+                    zh: `科研 AI (${catTotal('ai-research-academic')})`,
+                  })}
                 </span>
               </button>
               <button
@@ -806,14 +872,18 @@ export const AiToolsCatalogPage: React.FC = () => {
               >
                 <Flag className="w-3.5 h-3.5" />
                 <span>
-                  {isEn ? `Vietnam AI (${catTotal('vietnam-ai-tools')})` : `AI Việt Nam (${catTotal('vietnam-ai-tools')})`}
+                  {tx({
+                    vi: `AI Việt Nam (${catTotal('vietnam-ai-tools')})`,
+                    en: `Vietnam AI (${catTotal('vietnam-ai-tools')})`,
+                    zh: `越南 AI (${catTotal('vietnam-ai-tools')})`,
+                  })}
                 </span>
               </button>
             </div>
 
             {/* Need chips: lối tắt theo nhu cầu, cuộn ngang trên điện thoại */}
             <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 text-xs overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              <span className="text-ink-500 font-medium mr-1 shrink-0">{isEn ? 'I need AI for:' : 'Cần AI để:'}</span>
+              <span className="text-ink-500 font-medium mr-1 shrink-0">{tx({ vi: 'Cần AI để:', en: 'I need AI for:', zh: '我想用 AI 来：' })}</span>
               {NEED_OPTIONS.map((n) => {
                 const on = filters.need.includes(n.key);
                 const cnt = counts.need[n.key] || 0;
@@ -832,7 +902,7 @@ export const AiToolsCatalogPage: React.FC = () => {
                           : 'bg-white border-slate-300 text-ink-700 hover:border-brand-400 hover:text-brand-600'
                     }`}
                   >
-                    {isEn ? n.en : n.vi}
+                    {tx({ vi: n.vi, en: n.en, zh: AI_OPT_ZH[n.key] || n.en })}
                     <span className={`ml-1 tabular-nums ${on ? 'text-slate-300' : 'text-ink-400'}`}>{cnt}</span>
                   </button>
                 );
@@ -841,30 +911,38 @@ export const AiToolsCatalogPage: React.FC = () => {
 
             {hasActiveFilters && (
               <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                <span className="text-ink-500 font-medium mr-1">{isEn ? 'Active:' : 'Đang lọc:'}</span>
+                <span className="text-ink-500 font-medium mr-1">{tx({ vi: 'Đang lọc:', en: 'Active:', zh: '当前筛选：' })}</span>
                 {activeChips.map((chip) => (
                   <button
                     key={chip.key}
                     type="button"
                     onClick={chip.onRemove}
                     className="inline-flex items-center gap-1 pl-2.5 pr-1.5 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-700 font-semibold hover:bg-brand-100"
-                    aria-label={(isEn ? 'Remove filter ' : 'Bỏ lọc ') + chip.label}
+                    aria-label={tx({ vi: `Bỏ lọc ${chip.label}`, en: `Remove filter ${chip.label}`, zh: `移除筛选 ${chip.label}` })}
                   >
                     <span className="max-w-[14rem] truncate">{chip.label}</span>
                     <X className="w-3 h-3" />
                   </button>
                 ))}
                 <button type="button" onClick={handleClearFilters} className="ml-1 font-bold text-rose-600 hover:underline">
-                  {isEn ? 'Reset all' : 'Xóa tất cả'}
+                  {tx({ vi: 'Xóa tất cả', en: 'Reset all', zh: '重置全部' })}
                 </button>
                 <button
                   type="button"
                   onClick={copyLink}
                   className="ml-auto inline-flex items-center gap-1 font-semibold text-ink-600 hover:text-brand-600"
-                  title={isEn ? 'Copy a link to this filtered list' : 'Sao chép đường dẫn danh sách đang lọc để gửi cho lớp'}
+                  title={tx({
+                    vi: 'Sao chép đường dẫn danh sách đang lọc để gửi cho lớp',
+                    en: 'Copy a link to this filtered list',
+                    zh: '复制当前筛选结果链接',
+                  })}
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Link2 className="w-3.5 h-3.5" />}
-                  <span>{copied ? (isEn ? 'Link copied' : 'Đã sao chép') : isEn ? 'Copy filter link' : 'Sao chép link bộ lọc'}</span>
+                  <span>
+                    {copied
+                      ? tx({ vi: 'Đã sao chép', en: 'Link copied', zh: '已复制链接' })
+                      : tx({ vi: 'Sao chép link bộ lọc', en: 'Copy filter link', zh: '复制筛选链接' })}
+                  </span>
                 </button>
               </div>
             )}
@@ -878,11 +956,11 @@ export const AiToolsCatalogPage: React.FC = () => {
                 </div>
 
                 {totalPages > 1 && (
-                  <nav className="py-6 flex items-center justify-center gap-2 flex-wrap" aria-label={isEn ? 'Pagination' : 'Phân trang'}>
+                  <nav className="py-6 flex items-center justify-center gap-2 flex-wrap" aria-label={tx({ vi: 'Phân trang', en: 'Pagination', zh: '分页' })}>
                     <button
                       disabled={currentPage <= 1}
                       onClick={() => setPage(currentPage - 1)}
-                      aria-label={isEn ? 'Previous page' : 'Trang trước'}
+                      aria-label={tx({ vi: 'Trang trước', en: 'Previous page', zh: '上一页' })}
                       className="p-2 border border-slate-300 bg-white text-ink-600 rounded hover:bg-slate-50 disabled:opacity-40"
                     >
                       <ChevronLeft className="w-4 h-4" />
@@ -910,7 +988,7 @@ export const AiToolsCatalogPage: React.FC = () => {
                     <button
                       disabled={currentPage >= totalPages}
                       onClick={() => setPage(currentPage + 1)}
-                      aria-label={isEn ? 'Next page' : 'Trang sau'}
+                      aria-label={tx({ vi: 'Trang sau', en: 'Next page', zh: '下一页' })}
                       className="p-2 border border-slate-300 bg-white text-ink-600 rounded hover:bg-slate-50 disabled:opacity-40"
                     >
                       <ChevronRight className="w-4 h-4" />
@@ -922,18 +1000,20 @@ export const AiToolsCatalogPage: React.FC = () => {
               <div className="bg-white p-12 text-center rounded-xl border border-slate-200 shadow-soft">
                 <Bot className="w-12 h-12 text-slate-300 mx-auto mb-3" />
                 <h3 className="text-sm font-bold text-ink-900">
-                  {isEn ? 'No matching AI tools found' : 'Không tìm thấy công cụ AI phù hợp'}
+                  {tx({ vi: 'Không tìm thấy công cụ AI phù hợp', en: 'No matching AI tools found', zh: '未找到匹配的 AI 工具' })}
                 </h3>
                 <p className="text-xs text-ink-500 mt-1">
-                  {isEn
-                    ? 'Try removing a filter above, or search with a shorter keyword.'
-                    : 'Thử bỏ bớt một bộ lọc ở trên, hoặc tìm với từ khóa ngắn hơn.'}
+                  {tx({
+                    vi: 'Thử bỏ bớt một bộ lọc ở trên, hoặc tìm với từ khóa ngắn hơn.',
+                    en: 'Try removing a filter above, or search with a shorter keyword.',
+                    zh: '请尝试移除上方部分筛选条件，或使用更简短的关键词搜索。',
+                  })}
                 </p>
                 <button
                   onClick={handleClearFilters}
                   className="mt-4 px-5 py-2 bg-brand-600 text-white text-xs font-bold rounded-lg uppercase"
                 >
-                  {isEn ? 'Reset filters' : 'Xóa bộ lọc'}
+                  {tx({ vi: 'Xóa bộ lọc', en: 'Reset filters', zh: '重置筛选' })}
                 </button>
               </div>
             )}
