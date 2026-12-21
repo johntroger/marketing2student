@@ -311,8 +311,8 @@ export const AgencyDetailPage: React.FC = () => {
               <p className="text-sm text-ink-700 leading-relaxed">{studentOpportunity}</p>
             </section>
 
-            {/* Community Reviews */}
-            <ReviewSection articleSlug={`agency-${agency.slug}`} articleTitle={agency.name} />
+            {/* Community Reviews & Discussion */}
+            <ReviewSection articleSlug={`agency-${agency.slug}`} articleTitle={agency.name} variant="agency" />
           </div>
 
           {/* Right Sidebar: Quick Facts Card */}
