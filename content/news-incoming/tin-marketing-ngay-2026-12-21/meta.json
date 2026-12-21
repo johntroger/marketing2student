@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-marketing-ngay-2026-12-21",
+  "published_at": "2026-12-21T08:32:50+07:00",
+  "reading_minutes": 5,
+  "author_name": "Marketing2Student Editorial Team",
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-21",
+    "period_range": {
+      "from": "2026-12-21",
+      "to": "2026-12-21"
+    },
+    "focus_tags": [
+      "thi-truong-tieu-dung",
+      "thuong-mai-dien-tu-social"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Bán lẻ Anh theo lượng",
+          "en": "British retail sales volumes",
+          "zh": "英国零售销售量"
+        },
+        "value": "+0.3%",
+        "change": {
+          "vi": "Tháng 11 so với tháng 10",
+          "en": "November versus October",
+          "zh": "11月较10月"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Giá theo giờ MediaMart",
+          "en": "MediaMart hourly offers",
+          "zh": "MediaMart限时优惠"
+        },
+        "value": "36",
+        "change": {
+          "vi": "Siêu thị trong danh sách",
+          "en": "Stores on the list",
+          "zh": "名单内门店"
+        },
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "uk-retail-volume",
+      "type": "bar",
+      "title": {
+        "vi": "Lượng hàng bán lẻ Anh so với tháng trước",
+        "en": "British retail volume versus previous month",
+        "zh": "英国零售销售量环比变化"
+      },
+      "subtitle": {
+        "vi": "Đã điều chỉnh mùa vụ, gồm nhiên liệu",
+        "en": "Seasonally adjusted, including fuel",
+        "zh": "经季节调整，含燃料"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%",
+        "zh": "%"
+      },
+      "x_labels": {
+        "vi": [
+          "Tháng 9",
+          "Tháng 10",
+          "Tháng 11"
+        ],
+        "en": [
+          "September",
+          "October",
+          "November"
+        ],
+        "zh": [
+          "9月",
+          "10月",
+          "11月"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Thay đổi hàng tháng",
+            "en": "Monthly change",
+            "zh": "月度变化"
+          },
+          "values": [
+            -0.7,
+            0.6,
+            0.3
+          ]
+        }
+      ],
+      "source": {
+        "vi": "ONS, công bố ngày 18/12/2026",
+        "en": "ONS, released December 18, 2026",
+        "zh": "英国国家统计局，2026年12月18日"
+      },
+      "as_of": "2026-11-28"
+    }
+  ],
+  "title": {
+    "vi": "Tin Marketing 21/12: Shopee điều chỉnh quảng cáo, bán lẻ Anh tăng",
+    "en": "Marketing news, Dec 21: Shopee ad settings and British retail",
+    "zh": "12月21日营销简报：Shopee广告与英国零售"
+  },
+  "excerpt": {
+    "vi": "Shopee công bố lịch tối ưu quảng cáo, MediaMart có ưu đãi theo giờ và dữ liệu bán lẻ Anh tăng.",
+    "en": "Shopee publishes its ad optimization schedule, MediaMart offers hourly deals and British retail volumes rise.",
+    "zh": "Shopee公布广告优化日程，MediaMart推出限时优惠，英国零售销售量上升。"
+  },
+  "tldr": {
+    "vi": "Ngày hội thành viên Shopee 20/12 có trong lịch tối ưu giá thầu. MediaMart ưu đãi theo giờ. Lượng hàng bán lẻ Anh tháng 11 tăng 0,3%.",
+    "en": "Shopee lists December 20 for bid optimization. MediaMart ran hourly deals. British retail volumes rose 0.3% in November.",
+    "zh": "Shopee将12月20日列入竞价优化日程，MediaMart推出限时优惠，英国11月零售销售量上升0.3%。"
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "Lượng hàng bán lẻ Anh so với kỳ nào?",
+        "a": "Tháng 11/2026 so với tháng 10, sau điều chỉnh mùa vụ."
+      },
+      {
+        "q": "Có thể coi doanh thu tăng là lượng hàng tăng không?",
+        "a": "Cần xem số lượng riêng vì giá và cơ cấu sản phẩm cũng ảnh hưởng doanh thu."
+      }
+    ],
+    "en": [
+      {
+        "q": "What period does the British retail volume figure compare?",
+        "a": "November 2026 compared with October, seasonally adjusted."
+      },
+      {
+        "q": "Does higher revenue prove units increased?",
+        "a": "Units should be checked separately because price and product mix also affect revenue."
+      }
+    ],
+    "zh": [
+      {
+        "q": "英国零售销售量比较哪个期间？",
+        "a": "比较2026年11月和10月，数据经过季节调整。 "
+      },
+      {
+        "q": "销售额增加能证明销量增加吗？",
+        "a": "需要单独检查销量，因为价格和产品组合也会影响销售额。"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Lượng hàng bán lẻ Anh tháng 11 tăng bao nhiêu so với tháng 10?",
+      "options": [
+        "0,3%",
+        "0,6%",
+        "0,7%"
+      ],
+      "correctIndex": 0,
+      "explanation": "ONS ước tính mức tăng 0,3% sau điều chỉnh mùa vụ.",
+      "diagnosticTag": "retail-measurement"
+    },
+    "en": {
+      "prompt": "How much did British retail volumes rise in November from October?",
+      "options": [
+        "0.3%",
+        "0.6%",
+        "0.7%"
+      ],
+      "correctIndex": 0,
+      "explanation": "The ONS estimated a 0.3% seasonally adjusted monthly rise.",
+      "diagnosticTag": "retail-measurement"
+    },
+    "zh": {
+      "prompt": "英国11月零售销售量较10月上升多少？",
+      "options": [
+        "0.3%",
+        "0.6%",
+        "0.7%"
+      ],
+      "correctIndex": 0,
+      "explanation": "英国国家统计局估计经季节调整后环比上升0.3%。",
+      "diagnosticTag": "retail-measurement"
+    }
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://ads.shopee.vn/news/557",
+        "publisher": "Shopee Ads",
+        "title": "Shopee Ads",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://mediamart.vn/tin-khuyen-mai/sale-chot-nam-2-ngay-vang-giam-sau",
+        "publisher": "MediaMart",
+        "title": "MediaMart",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://fbdepartment.com/article/eggland-s-best-buys-into-hallmark-s-holiday-audience",
+        "publisher": "F&B Department",
+        "title": "F&B Department",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/november2026",
+        "publisher": "Office for National Statistics",
+        "title": "Office for National Statistics",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "UAN",
+        "title": "Stakeholder Management & Influence",
+        "url": "https://ticket.evnx.community/events/uan-training-03/buy",
+        "accessed_at": "2026-12-21"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://ads.shopee.vn/news/557",
+        "publisher": "Shopee Ads",
+        "title": "Shopee Ads",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://mediamart.vn/tin-khuyen-mai/sale-chot-nam-2-ngay-vang-giam-sau",
+        "publisher": "MediaMart",
+        "title": "MediaMart",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://fbdepartment.com/article/eggland-s-best-buys-into-hallmark-s-holiday-audience",
+        "publisher": "F&B Department",
+        "title": "F&B Department",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/november2026",
+        "publisher": "Office for National Statistics",
+        "title": "Office for National Statistics",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "UAN",
+        "title": "Stakeholder Management & Influence",
+        "url": "https://ticket.evnx.community/events/uan-training-03/buy",
+        "accessed_at": "2026-12-21"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://ads.shopee.vn/news/557",
+        "publisher": "Shopee Ads",
+        "title": "Shopee Ads",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://mediamart.vn/tin-khuyen-mai/sale-chot-nam-2-ngay-vang-giam-sau",
+        "publisher": "MediaMart",
+        "title": "MediaMart",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://fbdepartment.com/article/eggland-s-best-buys-into-hallmark-s-holiday-audience",
+        "publisher": "F&B Department",
+        "title": "F&B Department",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/november2026",
+        "publisher": "英国国家统计局",
+        "title": "英国国家统计局",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "UAN",
+        "title": "利益相关方管理与影响力活动",
+        "url": "https://ticket.evnx.community/events/uan-training-03/buy",
+        "accessed_at": "2026-12-21"
+      }
+    ]
+  },
+  "seo": {
+    "title": {
+      "vi": "Tin Marketing 21/12: Shopee điều chỉnh quảng cáo, bán lẻ Anh tăng",
+      "en": "Marketing news, Dec 21: Shopee ad settings and British retail",
+      "zh": "12月21日营销简报：Shopee广告与英国零售"
+    },
+    "description": {
+      "vi": "Shopee công bố lịch tối ưu quảng cáo, MediaMart có ưu đãi theo giờ và dữ liệu bán lẻ Anh tăng.",
+      "en": "Shopee publishes its ad optimization schedule, MediaMart offers hourly deals and British retail volumes rise.",
+      "zh": "Shopee公布广告优化日程，MediaMart推出限时优惠，英国零售销售量上升。"
+    }
+  }
+}

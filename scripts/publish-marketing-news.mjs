@@ -39,7 +39,7 @@ const PERIOD_KEY_RE = {
   yearly: /^\d{4}$/,
 };
 const MIN_CHARTS_BY_CADENCE = { daily: 1, weekly: 2, monthly: 3, yearly: 4 };
-const REQUIRED_LANGS = ['vi', 'en'];
+let REQUIRED_LANGS = ['vi', 'en'];
 const STATUSES = ['draft', 'ready', 'archived'];
 const IMG_EXT = /\.(webp|jpe?g|png)$/i;
 const MAX_IMG_BYTES = 600 * 1024;
@@ -61,13 +61,16 @@ function bilingual(errors, obj, label, { min = 1, max = 0 } = {}) {
     if (!str(v)) {
       errors.push(`${label}.${l} bắt buộc (chuỗi không rỗng)`);
     } else {
-      if (v.length < min) errors.push(`${label}.${l} quá ngắn (< ${min} ký tự)`);
+      const minLength = l === 'zh' ? Math.ceil(min * 0.4) : min;
+      if (v.length < minLength) errors.push(`${label}.${l} quá ngắn (< ${minLength} ký tự)`);
       if (max && v.length > max) errors.push(`${label}.${l} quá dài (${v.length} > ${max} ký tự)`);
     }
   }
   if (str(obj.en) && VN_RE.test(obj.en)) {
     errors.push(`${label}.en chứa ký tự tiếng Việt có dấu`);
   }
+  if (str(obj.en) && /[\u3400-\u9fff]/u.test(obj.en)) errors.push(`${label}.en chứa ký tự tiếng Trung`);
+  if (str(obj.zh) && VN_RE.test(obj.zh)) errors.push(`${label}.zh chứa ký tự tiếng Việt có dấu`);
 }
 
 function validateHtml(html, label, errors) {
@@ -82,13 +85,15 @@ function validateHtml(html, label, errors) {
   if (label.endsWith('.en.html') && VN_RE.test(html)) {
     errors.push(`${label}: phát hiện ký tự tiếng Việt có dấu trong bản tiếng Anh`);
   }
+  if (label.endsWith('.en.html') && /[\u3400-\u9fff]/u.test(html)) errors.push(`${label}: chứa ký tự tiếng Trung`);
+  if (label.endsWith('.zh.html') && VN_RE.test(html)) errors.push(`${label}: chứa ký tự tiếng Việt`);
 }
 
 function registrationLinks(html, lang, errors) {
-  const title = lang === 'vi' ? 'Sự kiện Marketing sắp diễn ra' : 'Upcoming marketing events';
+  const title = lang === 'vi' ? 'Sự kiện Marketing sắp diễn ra' : lang === 'zh' ? '即将举行的营销活动' : 'Upcoming marketing events';
   const empty = lang === 'vi'
     ? 'Chưa có sự kiện nào được xác minh là đang mở đăng ký.'
-    : 'No upcoming events with open registration could be verified.';
+    : lang === 'zh' ? '暂无已核实开放报名的活动。' : 'No upcoming events with open registration could be verified.';
   const sections = html.split(/<h2\b[^>]*>/i).slice(1)
     .filter(s => s.split(/<\/h2>/i)[0].trim() === title);
   if (sections.length !== 1) {
@@ -107,7 +112,7 @@ function registrationLinks(html, lang, errors) {
     const url = href && URL.canParse(href) ? new URL(href) : null;
     const label = anchor.replace(/<[^>]+>/g, '').trim();
     if (anchors.length !== 1 || !url || url.protocol !== 'https:' || url.username || url.password ||
-        (url.pathname === '/' && !url.search) || !label.startsWith(lang === 'vi' ? 'Đăng ký ' : 'Register ') ||
+        (url.pathname === '/' && !url.search) || !label.startsWith(lang === 'vi' ? 'Đăng ký ' : lang === 'zh' ? '报名' : 'Register ') ||
         !event.split(/<\/h3>/i)[0].trim() || !/<\/h3>/i.test(event)) {
       errors.push(`body.${lang} cần tên sự kiện và một liên kết đăng ký HTTPS trực tiếp cho mỗi sự kiện`);
     } else {
@@ -135,10 +140,14 @@ function validateEditorial(meta, bodies, errors) {
       if (vi.length !== en.length || vi.some((link, i) => link !== en[i])) {
         errors.push('Liên kết đăng ký VI và EN phải khớp từng sự kiện');
       }
+      if (REQUIRED_LANGS.includes('zh')) {
+        const zh = registrationLinks(bodies.zh || '', 'zh', errors);
+        if (vi.length !== zh.length || vi.some((link, i) => link !== zh[i])) errors.push('Liên kết đăng ký VI và ZH phải khớp từng sự kiện');
+      }
     }
   }
   for (const lang of REQUIRED_LANGS) {
-    const headings = lang === 'vi' ? ['Việt Nam', 'Quốc tế'] : ['Vietnam', 'International'];
+    const headings = lang === 'vi' ? ['Việt Nam', 'Quốc tế'] : lang === 'zh' ? ['越南', '国际'] : ['Vietnam', 'International'];
     const sections = (bodies[lang] || '').split(/<h2\b[^>]*>/i).slice(1);
     for (const heading of headings) {
       const section = sections.find(s => s.split(/<\/h2>/i)[0].trim() === heading);
@@ -165,9 +174,17 @@ function validateEditorial(meta, bodies, errors) {
         !str(q.options[q.correctIndex])) {
       errors.push(`quiz.${lang} thiếu nội dung hoặc đáp án không hợp lệ`);
     }
+    if (lang === 'zh' || lang === 'en') {
+      const localizedText = [faq, q, refs?.map(({ publisher, title }) => ({ publisher, title }))].map(v => JSON.stringify(v || '')).join(' ');
+      if (VN_RE.test(localizedText)) errors.push(`Nội dung FAQ, quiz hoặc nguồn ${lang} chứa tiếng Việt`);
+      if (lang === 'en' && /[\u3400-\u9fff]/u.test(localizedText)) errors.push('Nội dung FAQ, quiz hoặc nguồn EN chứa tiếng Trung');
+    }
   }
   if (meta.quiz?.vi?.correctIndex !== meta.quiz?.en?.correctIndex) {
     errors.push('Đáp án quiz VI và EN không cùng vị trí');
+  }
+  if (REQUIRED_LANGS.includes('zh') && meta.quiz?.vi?.correctIndex !== meta.quiz?.zh?.correctIndex) {
+    errors.push('Đáp án quiz VI và ZH không cùng vị trí');
   }
 }
 
@@ -236,6 +253,7 @@ function validatePackage(pkgDir) {
   } catch (err) {
     return { ok: false, dirName, errors: [`meta.json lỗi JSON: ${err.message}`] };
   }
+  REQUIRED_LANGS = meta.published_at?.slice(0, 10) >= '2026-12-21' ? ['vi', 'en', 'zh'] : ['vi', 'en'];
 
   if (meta.schema_version !== 1) errors.push('schema_version phải bằng 1');
   if (!STATUSES.includes(meta.status)) errors.push(`status không hợp lệ: ${meta.status}`);
@@ -348,6 +366,9 @@ function validatePackage(pkgDir) {
       }
       if (c.x_labels.en.some((x) => VN_RE.test(String(x)))) {
         errors.push(`${pfx}.x_labels.en chứa ký tự tiếng Việt`);
+      }
+      if (REQUIRED_LANGS.includes('zh') && (!Array.isArray(c.x_labels.zh) || c.x_labels.zh.length !== c.x_labels.vi.length || c.x_labels.zh.some(x => VN_RE.test(String(x))))) {
+        errors.push(`${pfx}.x_labels.zh phải khớp nhãn VI và không chứa tiếng Việt`);
       }
     }
 
@@ -499,8 +520,9 @@ function main() {
   fs.mkdirSync(imgOutDir, { recursive: true });
 
   const readyPackages = results.filter((r) => r.meta?.status === 'ready');
+  let previous = { items: [] };
   if (fs.existsSync(catalogPath)) {
-    const previous = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+    previous = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
     const nextSlugs = new Set(readyPackages.map(pkg => pkg.meta.slug));
     const missing = previous.items.filter(item => !nextSlugs.has(item.slug) && !archived.has(item.slug));
     if (missing.length) {
@@ -545,6 +567,7 @@ function main() {
       chart_count: charts.length,
       vi: buildLocaleMeta('vi'),
       en: buildLocaleMeta('en'),
+      ...(bodies.zh ? { zh: buildLocaleMeta('zh') } : previous.items.find(item => item.slug === meta.slug)?.zh ? { zh: previous.items.find(item => item.slug === meta.slug).zh } : {}),
     });
 
     const bodyPayload = {
@@ -564,6 +587,21 @@ function main() {
         ...(meta.quiz?.en ? { quiz: meta.quiz.en } : {}),
       },
     };
+    if (bodies.zh) {
+      bodyPayload.zh = {
+        body_html: bodies.zh,
+        charts: charts.map((c) => localizeChart(c, 'zh')),
+        faq: meta.faq?.zh || [],
+        citations: meta.citations?.zh || [],
+        ...(meta.quiz?.zh ? { quiz: meta.quiz.zh } : {}),
+      };
+    } else {
+      const existingBodyPath = path.join(bodyOutDir, `${meta.slug}.json`);
+      if (fs.existsSync(existingBodyPath)) {
+        const existing = JSON.parse(fs.readFileSync(existingBodyPath, 'utf8'));
+        if (existing.zh) bodyPayload.zh = existing.zh;
+      }
+    }
 
     fs.writeFileSync(
       path.join(bodyOutDir, `${meta.slug}.json`),

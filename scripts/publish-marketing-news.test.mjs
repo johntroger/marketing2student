@@ -30,7 +30,7 @@ function sandbox({ onTestFinished }) {
   function run(...args) {
     return spawnSync(process.execPath, [script, ...args], { cwd, encoding: 'utf8' });
   }
-  return { add, run, read: () => JSON.parse(fs.readFileSync(catalog, 'utf8')) };
+  return { add, run, cwd, read: () => JSON.parse(fs.readFileSync(catalog, 'utf8')) };
 }
 
 test('full publication is repeatable and partial runs cannot erase the archive', ctx => {
@@ -46,6 +46,62 @@ test('full publication is repeatable and partial runs cannot erase the archive',
   add('2026-12-12', m => { m.status = 'draft'; });
   expect(run('--apply').status).toBe(1);
   expect(read()).toEqual(before);
+});
+
+test('new editions require Chinese and preserve existing Chinese content on rebuild', ctx => {
+  const { add, run, cwd, read } = sandbox(ctx);
+  const old = add('2026-12-13');
+  expect(run('--apply').status).toBe(0);
+  const catalogPath = path.join(cwd, 'src/data/marketingNewsCatalog.json');
+  const bodyPath = path.join(cwd, 'public/news-content', old + '.json');
+  const catalog = read();
+  catalog.items[0].zh = { title: '旧版中文' };
+  fs.writeFileSync(catalogPath, JSON.stringify(catalog));
+  const body = JSON.parse(fs.readFileSync(bodyPath, 'utf8'));
+  body.zh = { body_html: '<p>旧内容</p>' };
+  fs.writeFileSync(bodyPath, JSON.stringify(body));
+  expect(run('--apply').status).toBe(0);
+  expect(read().items[0].zh).toEqual({ title: '旧版中文' });
+  expect(JSON.parse(fs.readFileSync(bodyPath, 'utf8')).zh).toEqual({ body_html: '<p>旧内容</p>' });
+  add('2026-12-21');
+  const result = run('--check');
+  expect(result.status).toBe(1);
+  expect(result.stderr).toContain('body.zh.html');
+  expect(result.stderr).toContain('title.zh');
+});
+
+test('publishes complete Chinese metadata, charts and body', ctx => {
+  const { add, run, cwd, read } = sandbox(ctx);
+  const slug = add('2026-12-21', (m, dir) => {
+    const addZh = value => {
+      if (!value || typeof value !== 'object') return;
+      if (Array.isArray(value)) return value.forEach(addZh);
+      if ('vi' in value && 'en' in value) {
+        if (typeof value.en === 'string') value.zh = '营销资讯中文版本内容完整信息';
+        else if (Array.isArray(value.en)) value.zh = value.en.map(() => '中文');
+      }
+      for (const v of Object.values(value)) addZh(v);
+    };
+    addZh(m);
+    m.faq.zh = [{ q: '什么是营销？', a: '这是营销资讯。' }];
+    m.citations.zh = m.citations.en.map(x => ({ ...x, publisher: '来源', title: '营销资讯' }));
+    m.quiz.zh = { prompt: '哪个答案正确？', options: ['第一项', '第二项', '第三项'], correctIndex: m.quiz.vi.correctIndex, explanation: '这是正确答案。' };
+    const anchors = m.charts.map(c => `<figure data-m2s-chart="${c.id}"></figure>`).join('');
+    fs.writeFileSync(path.join(dir, 'body.zh.html'), '<h2>越南</h2><h3>新闻</h3><p>新闻内容。</p><h2>国际</h2><h3>新闻</h3><p>国际内容。</p>' + anchors + '<h2>即将举行的营销活动</h2><p>暂无已核实开放报名的活动。</p>');
+    for (const [lang, message] of [['vi', 'Chưa có sự kiện nào được xác minh là đang mở đăng ký.'], ['en', 'No upcoming events with open registration could be verified.']]) {
+      const file = path.join(dir, `body.${lang}.html`);
+      const body = fs.readFileSync(file, 'utf8');
+      fs.writeFileSync(file, body.slice(0, body.lastIndexOf('</h2>') + 5) + '<p>' + message + '</p>');
+    }
+  });
+  const result = run('--apply');
+  expect(result.stderr).toBe('');
+  expect(result.status).toBe(0);
+  expect(read().items[0].zh.title).toContain('营销');
+  const body = JSON.parse(fs.readFileSync(path.join(cwd, 'public/news-content', slug + '.json'), 'utf8'));
+  expect(body.zh.body_html).toContain('越南');
+  expect(body.zh.charts).toHaveLength(2);
+  expect(body.zh.quiz.correctIndex).toBe(body.vi.quiz.correctIndex);
 });
 
 test('daily event links must match and an explicit no-events notice is allowed', ctx => {

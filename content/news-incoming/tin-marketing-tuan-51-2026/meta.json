@@ -1,0 +1,374 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-marketing-tuan-51-2026",
+  "published_at": "2026-12-21T08:32:50+07:00",
+  "reading_minutes": 7,
+  "author_name": "Marketing2Student Editorial Team",
+  "news_meta": {
+    "cadence": "weekly",
+    "period_key": "2026-W51",
+    "period_range": {
+      "from": "2026-12-14",
+      "to": "2026-12-20"
+    },
+    "focus_tags": [
+      "thi-truong-tieu-dung",
+      "thuong-mai-dien-tu-social"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Bán lẻ Anh theo lượng",
+          "en": "British retail sales volumes",
+          "zh": "英国零售销售量"
+        },
+        "value": "+0.3%",
+        "change": {
+          "vi": "Tháng 11 so với tháng 10",
+          "en": "November versus October",
+          "zh": "11月较10月"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Tâm lý tiêu dùng Mỹ",
+          "en": "US consumer sentiment",
+          "zh": "美国消费者信心"
+        },
+        "value": "56.4",
+        "change": {
+          "vi": "Tháng 12/2026",
+          "en": "December 2026",
+          "zh": "2026年12月"
+        },
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "us-sentiment-week",
+      "type": "bar",
+      "title": {
+        "vi": "Chỉ số tâm lý tiêu dùng Mỹ",
+        "en": "US Consumer Sentiment Index",
+        "zh": "美国消费者信心指数"
+      },
+      "subtitle": {
+        "vi": "Kết quả cuối kỳ tháng 12/2026",
+        "en": "Final December 2026 results",
+        "zh": "2026年12月最终结果"
+      },
+      "unit": {
+        "vi": "điểm",
+        "en": "points",
+        "zh": "点"
+      },
+      "x_labels": {
+        "vi": [
+          "12/2025",
+          "11/2026",
+          "12/2026"
+        ],
+        "en": [
+          "Dec 2025",
+          "Nov 2026",
+          "Dec 2026"
+        ],
+        "zh": [
+          "2025年12月",
+          "2026年11月",
+          "2026年12月"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Chỉ số",
+            "en": "Index",
+            "zh": "指数"
+          },
+          "values": [
+            52.9,
+            51.5,
+            56.4
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Đại học Michigan, công bố 18/12/2026",
+        "en": "University of Michigan, released December 18, 2026",
+        "zh": "密歇根大学，2026年12月18日"
+      },
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "uk-retail-week",
+      "type": "bar",
+      "title": {
+        "vi": "Lượng hàng bán lẻ Anh so với tháng trước",
+        "en": "British retail volume versus previous month",
+        "zh": "英国零售销售量环比变化"
+      },
+      "subtitle": {
+        "vi": "Đã điều chỉnh mùa vụ, gồm nhiên liệu",
+        "en": "Seasonally adjusted, including fuel",
+        "zh": "经季节调整，含燃料"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%",
+        "zh": "%"
+      },
+      "x_labels": {
+        "vi": [
+          "Tháng 9",
+          "Tháng 10",
+          "Tháng 11"
+        ],
+        "en": [
+          "September",
+          "October",
+          "November"
+        ],
+        "zh": [
+          "9月",
+          "10月",
+          "11月"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Thay đổi hàng tháng",
+            "en": "Monthly change",
+            "zh": "月度变化"
+          },
+          "values": [
+            -0.7,
+            0.6,
+            0.3
+          ]
+        }
+      ],
+      "source": {
+        "vi": "ONS, công bố ngày 18/12/2026",
+        "en": "ONS, released December 18, 2026",
+        "zh": "英国国家统计局，2026年12月18日"
+      },
+      "as_of": "2026-11-28"
+    }
+  ],
+  "title": {
+    "vi": "Tin Marketing tuần 14–20/12: Giao thương Tết và tín hiệu tiêu dùng quốc tế",
+    "en": "Marketing week, Dec 14–20: Tet trade and consumer signals",
+    "zh": "营销周报：春节贸易与国际消费信号"
+  },
+  "excerpt": {
+    "vi": "Giao thương Tết tại TP.HCM, giao hàng điện tại Đà Nẵng và dữ liệu tiêu dùng Mỹ, Anh trong tuần.",
+    "en": "Tet trade in Ho Chi Minh City, electric delivery in Da Nang and US and British consumer data.",
+    "zh": "胡志明市春节贸易、岘港电动配送与美英消费数据。"
+  },
+  "tldr": {
+    "vi": "Tuần 14–20/12, giao thương Tết có 49 gian hàng, chỉ số tâm lý Mỹ đạt 56,4 điểm và bán lẻ Anh tăng 0,3% trong tháng 11.",
+    "en": "In the week of December 14–20, a Tet event had 49 booths, US sentiment reached 56.4 and British retail volumes rose 0.3% in November.",
+    "zh": "12月14日至20日，春节贸易活动设49个展位，美国消费者信心指数为56.4，英国11月零售销售量上升0.3%。"
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "Lượng hàng bán lẻ Anh so với kỳ nào?",
+        "a": "Tháng 11/2026 so với tháng 10, sau điều chỉnh mùa vụ."
+      },
+      {
+        "q": "Có thể coi doanh thu tăng là lượng hàng tăng không?",
+        "a": "Cần xem số lượng riêng vì giá và cơ cấu sản phẩm cũng ảnh hưởng doanh thu."
+      }
+    ],
+    "en": [
+      {
+        "q": "What period does the British retail volume figure compare?",
+        "a": "November 2026 compared with October, seasonally adjusted."
+      },
+      {
+        "q": "Does higher revenue prove units increased?",
+        "a": "Units should be checked separately because price and product mix also affect revenue."
+      }
+    ],
+    "zh": [
+      {
+        "q": "英国零售销售量比较哪个期间？",
+        "a": "比较2026年11月和10月，数据经过季节调整。 "
+      },
+      {
+        "q": "销售额增加能证明销量增加吗？",
+        "a": "需要单独检查销量，因为价格和产品组合也会影响销售额。"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Lượng hàng bán lẻ Anh tháng 11 tăng bao nhiêu so với tháng 10?",
+      "options": [
+        "0,3%",
+        "0,6%",
+        "0,7%"
+      ],
+      "correctIndex": 0,
+      "explanation": "ONS ước tính mức tăng 0,3% sau điều chỉnh mùa vụ.",
+      "diagnosticTag": "retail-measurement"
+    },
+    "en": {
+      "prompt": "How much did British retail volumes rise in November from October?",
+      "options": [
+        "0.3%",
+        "0.6%",
+        "0.7%"
+      ],
+      "correctIndex": 0,
+      "explanation": "The ONS estimated a 0.3% seasonally adjusted monthly rise.",
+      "diagnosticTag": "retail-measurement"
+    },
+    "zh": {
+      "prompt": "英国11月零售销售量较10月上升多少？",
+      "options": [
+        "0.3%",
+        "0.6%",
+        "0.7%"
+      ],
+      "correctIndex": 0,
+      "explanation": "英国国家统计局估计经季节调整后环比上升0.3%。",
+      "diagnosticTag": "retail-measurement"
+    }
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://www.sggp.org.vn/ket-noi-giao-thuong-mo-rong-co-hoi-hop-tac-dip-tet-dinh-mui-2027-post887086.html",
+        "publisher": "Báo Sài Gòn Giải Phóng",
+        "title": "Báo Sài Gòn Giải Phóng",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://nhandan.vn/da-nang-ra-mat-nen-tang-giao-hang-bang-xe-tai-dien-5sao-move-huong-den-thanh-pho-xanh-post1011576.html",
+        "publisher": "Báo Nhân Dân",
+        "title": "Báo Nhân Dân",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://mediamart.vn/tin-khuyen-mai/sale-chot-nam-2-ngay-vang-giam-sau",
+        "publisher": "MediaMart",
+        "title": "MediaMart",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://isr.umich.edu/news-events/news-releases/sentiment-improves-while-uncertainty-keeps-consumers-cautious/",
+        "publisher": "Đại học Michigan",
+        "title": "Đại học Michigan",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/november2026",
+        "publisher": "Office for National Statistics",
+        "title": "Office for National Statistics",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "UAN",
+        "title": "Stakeholder Management & Influence",
+        "url": "https://ticket.evnx.community/events/uan-training-03/buy",
+        "accessed_at": "2026-12-21"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://www.sggp.org.vn/ket-noi-giao-thuong-mo-rong-co-hoi-hop-tac-dip-tet-dinh-mui-2027-post887086.html",
+        "publisher": "Sai Gon Giai Phong",
+        "title": "Sai Gon Giai Phong",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://nhandan.vn/da-nang-ra-mat-nen-tang-giao-hang-bang-xe-tai-dien-5sao-move-huong-den-thanh-pho-xanh-post1011576.html",
+        "publisher": "Nhan Dan",
+        "title": "Nhan Dan",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://mediamart.vn/tin-khuyen-mai/sale-chot-nam-2-ngay-vang-giam-sau",
+        "publisher": "MediaMart",
+        "title": "MediaMart",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://isr.umich.edu/news-events/news-releases/sentiment-improves-while-uncertainty-keeps-consumers-cautious/",
+        "publisher": "University of Michigan",
+        "title": "University of Michigan",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/november2026",
+        "publisher": "Office for National Statistics",
+        "title": "Office for National Statistics",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "UAN",
+        "title": "Stakeholder Management & Influence",
+        "url": "https://ticket.evnx.community/events/uan-training-03/buy",
+        "accessed_at": "2026-12-21"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://www.sggp.org.vn/ket-noi-giao-thuong-mo-rong-co-hoi-hop-tac-dip-tet-dinh-mui-2027-post887086.html",
+        "publisher": "西贡解放日报",
+        "title": "西贡解放日报",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://nhandan.vn/da-nang-ra-mat-nen-tang-giao-hang-bang-xe-tai-dien-5sao-move-huong-den-thanh-pho-xanh-post1011576.html",
+        "publisher": "人民报",
+        "title": "人民报",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://mediamart.vn/tin-khuyen-mai/sale-chot-nam-2-ngay-vang-giam-sau",
+        "publisher": "MediaMart",
+        "title": "MediaMart",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://isr.umich.edu/news-events/news-releases/sentiment-improves-while-uncertainty-keeps-consumers-cautious/",
+        "publisher": "密歇根大学",
+        "title": "密歇根大学",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/november2026",
+        "publisher": "英国国家统计局",
+        "title": "英国国家统计局",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "UAN",
+        "title": "利益相关方管理与影响力活动",
+        "url": "https://ticket.evnx.community/events/uan-training-03/buy",
+        "accessed_at": "2026-12-21"
+      }
+    ]
+  },
+  "seo": {
+    "title": {
+      "vi": "Tin Marketing tuần 14–20/12: Giao thương Tết và tín hiệu tiêu dùng quốc tế",
+      "en": "Marketing week, Dec 14–20: Tet trade and consumer signals",
+      "zh": "营销周报：春节贸易与国际消费信号"
+    },
+    "description": {
+      "vi": "Giao thương Tết tại TP.HCM, giao hàng điện tại Đà Nẵng và dữ liệu tiêu dùng Mỹ, Anh trong tuần.",
+      "en": "Tet trade in Ho Chi Minh City, electric delivery in Da Nang and US and British consumer data.",
+      "zh": "胡志明市春节贸易、岘港电动配送与美英消费数据。"
+    }
+  }
+}
