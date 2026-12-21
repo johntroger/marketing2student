@@ -92,11 +92,23 @@ export const AgencyLogo: React.FC<{ name: string; slug: string; url: string; siz
 };
 
 export const AgencyCard: React.FC<AgencyCardProps> = ({ agency, variant = 'grid' }) => {
-  const { isEn, tx } = useTranslation();
+  const { isEn, isZh, tx } = useTranslation();
   const detailPath = `/san-agency/${agency.slug}`;
-  const categoryLabel = isEn ? agency.categoryEn : agency.category;
-  const excerptText = isEn ? agency.excerptEn : agency.excerpt;
-  const servicesList = isEn ? agency.servicesEn : agency.services;
+  const categoryLabel = isZh
+    ? agency.categoryZh || agency.categoryEn
+    : isEn
+      ? agency.categoryEn
+      : agency.category;
+  const excerptText = isZh
+    ? agency.excerptZh || agency.excerptEn
+    : isEn
+      ? agency.excerptEn
+      : agency.excerpt;
+  const servicesList = isZh
+    ? agency.servicesZh || agency.servicesEn
+    : isEn
+      ? agency.servicesEn
+      : agency.services;
   const host = getHost(agency.officialUrl).replace(/^www\./, '');
 
   const typeLabel =

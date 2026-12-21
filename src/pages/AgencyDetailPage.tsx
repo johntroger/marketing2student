@@ -107,7 +107,7 @@ export const AgencyDetailPage: React.FC = () => {
       ? tx({
           vi: `${agency.name}: ${agency.excerpt} Xem chi tiết dịch vụ thế mạnh, khách hàng tiêu biểu, cơ hội thực tập cho sinh viên và link website chính thức.`,
           en: `${agency.name}: ${agency.excerptEn} Explore services, notable clients, internship opportunities, and visit the official website.`,
-          zh: `${agency.name}：${agency.excerptEn} 查看核心服务、代表客户、实习机会与官网链接。`,
+          zh: `${agency.name}：${agency.excerptZh || agency.excerptEn} 查看核心服务、代表客户、实习机会与官网链接。`,
         })
       : tx({
           vi: 'Khám phá các công ty Agency truyền thông, quảng cáo và marketing hàng đầu Việt Nam.',
@@ -146,13 +146,41 @@ export const AgencyDetailPage: React.FC = () => {
   }
 
   const zhOv = isZh && agency ? getAgencyZhOverride(agency.slug) : undefined;
-  const categoryLabel = zhOv ? zhOv.category : isEn ? agency.categoryEn : agency.category;
-  const tagline = zhOv ? zhOv.tagline : isEn ? agency.taglineEn : agency.tagline;
-  const description = zhOv ? zhOv.description : isEn ? agency.descriptionEn : agency.description;
-  const services = zhOv ? zhOv.services : isEn ? agency.servicesEn : agency.services;
-  const strengths = zhOv ? zhOv.strengths : isEn ? agency.strengthsEn : agency.strengths;
-  const studentOpportunity = zhOv ? zhOv.studentOpportunity : isEn ? agency.studentOpportunityEn : agency.studentOpportunity;
-  const hq = zhOv ? zhOv.headquarters : isEn ? agency.headquartersEn : agency.headquarters;
+  const categoryLabel = isZh
+    ? zhOv?.category || agency.categoryZh || agency.categoryEn
+    : isEn
+      ? agency.categoryEn
+      : agency.category;
+  const tagline = isZh
+    ? zhOv?.tagline || agency.taglineZh || agency.taglineEn
+    : isEn
+      ? agency.taglineEn
+      : agency.tagline;
+  const description = isZh
+    ? zhOv?.description || agency.descriptionZh || agency.descriptionEn
+    : isEn
+      ? agency.descriptionEn
+      : agency.description;
+  const services = isZh
+    ? zhOv?.services || agency.servicesZh || agency.servicesEn
+    : isEn
+      ? agency.servicesEn
+      : agency.services;
+  const strengths = isZh
+    ? zhOv?.strengths || agency.strengthsZh || agency.strengthsEn
+    : isEn
+      ? agency.strengthsEn
+      : agency.strengths;
+  const studentOpportunity = isZh
+    ? zhOv?.studentOpportunity || agency.studentOpportunityZh || agency.studentOpportunityEn
+    : isEn
+      ? agency.studentOpportunityEn
+      : agency.studentOpportunity;
+  const hq = isZh
+    ? zhOv?.headquarters || agency.headquartersZh || agency.headquartersEn
+    : isEn
+      ? agency.headquartersEn
+      : agency.headquarters;
   const agencyTypeLabel = zhOv ? zhOv.agencyType : agency.agencyType;
 
   let displayHost = agency.officialUrl;
