@@ -30,7 +30,8 @@ import {
   Zap,
 } from 'lucide-react';
 import { AgencyCard, AgencyLogo } from '../components/AgencyCard';
-import { agencies, agencyCategories } from '../data/agencies';
+import { agencyCategories } from '../data/agencies/categories';
+import { agencyList, useAgencyList } from '../services/agencyList';
 import catalogStats from '../data/catalogStats.json';
 import { useSEO } from '../utils/useSEO';
 import { AgencyCity, AgencySize, AgencyType } from '../types';
@@ -191,9 +192,6 @@ export const AgencyCatalogPage: React.FC = () => {
   const toggleSection = (key: SectionKey) =>
     setOpenSections((prev) => ({ ...prev, [key]: !prev[key] }));
 
-  // Pre-build search/filter index once for all 503 agencies
-  const indexedAgencies = useMemo(() => buildAgencyIndex(agencies), []);
-
   const filters: AgencyFilters = useMemo(
     () => ({
       q: searchParams.get('q') || '',
@@ -246,6 +244,9 @@ export const AgencyCatalogPage: React.FC = () => {
   useEffect(() => {
     setSearchInput(filters.q);
   }, [filters.q]);
+
+  const agencies = useAgencyList(Boolean(searchInput.trim()));
+  const indexedAgencies = useMemo(() => buildAgencyIndex(agencies), [agencies]);
 
   // Keyboard shortcut: "/" to focus search, "Escape" to close autocomplete/drawer
   useEffect(() => {
@@ -715,17 +716,17 @@ export const AgencyCatalogPage: React.FC = () => {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         name: tx({
-          vi: `Sàn Agency Truyền thông, Quảng cáo & Marketing Việt Nam (${agencies.length}+)`,
-          en: `Vietnam Marketing & Advertising Agency Directory (${agencies.length}+)`,
-          zh: `越南营销与广告 Agency 名录 (${agencies.length}+)`,
+          vi: `Sàn Agency Truyền thông, Quảng cáo & Marketing Việt Nam (${agencyList.length}+)`,
+          en: `Vietnam Marketing & Advertising Agency Directory (${agencyList.length}+)`,
+          zh: `越南营销与广告 Agency 名录 (${agencyList.length}+)`,
         }),
         description: tx({
-          vi: `Tổng hợp hơn ${agencies.length} công ty Agency truyền thông, quảng cáo, sáng tạo, digital, PR, media, branding, SEO, sự kiện và sản xuất phim hàng đầu tại Việt Nam kèm bộ lọc chuyên sâu và link website chính thức.`,
-          en: `Curated directory of ${agencies.length}+ leading Creative, Digital, Performance, PR, Media, Branding, SEO, Social/KOL, Event, and Production agencies in Vietnam with advanced faceted search and official links.`,
-          zh: `精选越南 ${agencies.length}+ 家领先创意、数字、效果广告、PR、媒介、品牌、SEO、社媒/达人、活动与影视制作代理机构，支持多维筛选并附官网链接。`,
+          vi: `Tổng hợp hơn ${agencyList.length} công ty Agency truyền thông, quảng cáo, sáng tạo, digital, PR, media, branding, SEO, sự kiện và sản xuất phim hàng đầu tại Việt Nam kèm bộ lọc chuyên sâu và link website chính thức.`,
+          en: `Curated directory of ${agencyList.length}+ leading Creative, Digital, Performance, PR, Media, Branding, SEO, Social/KOL, Event, and Production agencies in Vietnam with advanced faceted search and official links.`,
+          zh: `精选越南 ${agencyList.length}+ 家领先创意、数字、效果广告、PR、媒介、品牌、SEO、社媒/达人、活动与影视制作代理机构，支持多维筛选并附官网链接。`,
         }),
         url: 'https://marketing2student.com/san-agency',
-        numberOfItems: agencies.length,
+        numberOfItems: agencyList.length,
       },
       {
         '@context': 'https://schema.org',
@@ -746,14 +747,14 @@ export const AgencyCatalogPage: React.FC = () => {
 
   useSEO({
     title: tx({
-      vi: `Sàn Agency Việt Nam (${agencies.length}+ Công Ty Truyền Thông, Quảng Cáo & Marketing) | Marketing2Student`,
-      en: `Vietnam Marketing & Advertising Agency Directory (${agencies.length}+) | Marketing2Student`,
-      zh: `越南营销与广告代理商目录（${agencies.length}+） | Marketing2Student`,
+      vi: `Sàn Agency Việt Nam (${agencyList.length}+ Công Ty Truyền Thông, Quảng Cáo & Marketing) | Marketing2Student`,
+      en: `Vietnam Marketing & Advertising Agency Directory (${agencyList.length}+) | Marketing2Student`,
+      zh: `越南营销与广告代理商目录（${agencyList.length}+） | Marketing2Student`,
     }),
     description: tx({
-      vi: `Tra cứu ${agencies.length}+ công ty Agency truyền thông, quảng cáo, digital marketing, PR, media, branding, SEO, sự kiện và production house uy tín tại Việt Nam với bộ lọc đa chiều và link website chính thức.`,
-      en: `Explore ${agencies.length}+ top advertising, PR, digital, media, branding, SEO, and event agencies in Vietnam with multi-faceted filters, internship tips, and official websites.`,
-      zh: `浏览越南 ${agencies.length}+ 家顶尖广告、公关、数字营销、媒介、品牌、SEO 与活动策划机构，支持多维筛选、实习指引与官网直达。`,
+      vi: `Tra cứu ${agencyList.length}+ công ty Agency truyền thông, quảng cáo, digital marketing, PR, media, branding, SEO, sự kiện và production house uy tín tại Việt Nam với bộ lọc đa chiều và link website chính thức.`,
+      en: `Explore ${agencyList.length}+ top advertising, PR, digital, media, branding, SEO, and event agencies in Vietnam with multi-faceted filters, internship tips, and official websites.`,
+      zh: `浏览越南 ${agencyList.length}+ 家顶尖广告、公关、数字营销、媒介、品牌、SEO 与活动策划机构，支持多维筛选、实习指引与官网直达。`,
     }),
     canonicalUrl: 'https://marketing2student.com/san-agency',
     jsonLdSchemas: jsonLd,
@@ -1169,9 +1170,9 @@ export const AgencyCatalogPage: React.FC = () => {
                 <Building2 className="w-3.5 h-3.5" />
                 <span>
                   {tx({
-                    vi: `${agencies.length} Agency Uy Tín • ${agencyCategories.length} Chuyên Môn • ${SERVICE_CLUSTERS.length} Nhóm Dịch Vụ`,
-                    en: `${agencies.length} Verified Agencies • ${agencyCategories.length} Specialties • ${SERVICE_CLUSTERS.length} Services`,
-                    zh: `${agencies.length} 家精选代理商 • ${agencyCategories.length} 大专长 • ${SERVICE_CLUSTERS.length} 类服务`,
+                    vi: `${agencyList.length} Agency Uy Tín • ${agencyCategories.length} Chuyên Môn • ${SERVICE_CLUSTERS.length} Nhóm Dịch Vụ`,
+                    en: `${agencyList.length} Verified Agencies • ${agencyCategories.length} Specialties • ${SERVICE_CLUSTERS.length} Services`,
+                    zh: `${agencyList.length} 家精选代理商 • ${agencyCategories.length} 大专长 • ${SERVICE_CLUSTERS.length} 类服务`,
                   })}
                 </span>
               </div>
@@ -1342,7 +1343,7 @@ export const AgencyCatalogPage: React.FC = () => {
                   : 'bg-white text-ink-700 border-slate-200 hover:border-brand-400 hover:text-brand-700'
               }`}
             >
-              {tx({ vi: `Tất cả (${agencies.length})`, en: `All (${agencies.length})`, zh: `全部（${agencies.length}）` })}
+              {tx({ vi: `Tất cả (${agencyList.length})`, en: `All (${agencyList.length})`, zh: `全部（${agencyList.length}）` })}
             </button>
             {agencyCategories.map((c) => {
               const active = filters.cat.includes(c.slug);
@@ -1399,19 +1400,19 @@ export const AgencyCatalogPage: React.FC = () => {
                     vi: (
                       <>
                         Hiển thị <strong className="text-ink-900 tabular-nums">{rangeFrom}–{rangeTo}</strong> trong{' '}
-                        <strong className="text-brand-700 tabular-nums">{filteredEntries.length}</strong> / {agencies.length} agency
+                        <strong className="text-brand-700 tabular-nums">{filteredEntries.length}</strong> / {agencyList.length} agency
                       </>
                     ),
                     en: (
                       <>
                         Showing <strong className="text-ink-900 tabular-nums">{rangeFrom}–{rangeTo}</strong> of{' '}
-                        <strong className="text-brand-700 tabular-nums">{filteredEntries.length}</strong> ({agencies.length} total)
+                        <strong className="text-brand-700 tabular-nums">{filteredEntries.length}</strong> ({agencyList.length} total)
                       </>
                     ),
                     zh: (
                       <>
                         显示第 <strong className="text-ink-900 tabular-nums">{rangeFrom}–{rangeTo}</strong> 家，共{' '}
-                        <strong className="text-brand-700 tabular-nums">{filteredEntries.length}</strong> / {agencies.length} 家机构
+                        <strong className="text-brand-700 tabular-nums">{filteredEntries.length}</strong> / {agencyList.length} 家机构
                       </>
                     ),
                   })}

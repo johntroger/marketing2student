@@ -1,4 +1,4 @@
-import type { MarketingTool } from '../../types';
+import type { MarketingTool, ToolListItem } from '../../types';
 import { normalizeVietnamese } from '../../utils/search';
 import {
   ALPHABET_LETTERS,
@@ -441,8 +441,8 @@ export interface AiFilters {
   letter: string;
 }
 
-export interface AiToolFacet {
-  tool: MarketingTool;
+/** Nhóm lọc tính sẵn khi build (scripts/vite-content-split.ts), vì phép phân nhóm cần toàn bộ dữ liệu công cụ. */
+export interface AiToolFacets {
   platforms: PlatformKey[];
   needs: AiNeedKey[];
   modalities: AiModalityKey[];
@@ -452,6 +452,12 @@ export interface AiToolFacet {
   edu: boolean;
   daily: boolean;
   oss: boolean;
+}
+
+export type AiToolListItem = ToolListItem & { facets: AiToolFacets };
+
+export interface AiToolFacet extends AiToolFacets {
+  tool: AiToolListItem;
   letter: string;
   normName: string;
   normSlug: string;
@@ -560,8 +566,8 @@ const NEED_REGEX_MAP: Record<AiNeedKey, RegExp> = Object.fromEntries(
   ]),
 ) as Record<AiNeedKey, RegExp>;
 
-export function getAiToolFacet(tool: MarketingTool): AiToolFacet {
-  const combinedRaw = [
+function aiToolSearchText(tool: ToolListItem): string {
+  return [
     tool.name,
     tool.tagline,
     tool.taglineEn || '',
@@ -571,17 +577,16 @@ export function getAiToolFacet(tool: MarketingTool): AiToolFacet {
     tool.excerptZh || '',
     tool.category,
     tool.pricing,
-    tool.pricingDetail,
+    tool.pricingDetail || '',
     tool.studentPerk || '',
-    tool.studentTip,
+    tool.studentTip || '',
     tool.platforms || '',
     tool.tags.join(' '),
   ].join(' ');
+}
 
-  const normText = normalizeVietnamese(combinedRaw);
-  const normName = normalizeVietnamese(tool.name);
-  const normSlug = normalizeVietnamese(tool.slug.replace(/-/g, ' '));
-  const normTags = normalizeVietnamese(tool.tags.join(' '));
+export function classifyAiTool(tool: MarketingTool): AiToolFacets {
+  const combinedRaw = aiToolSearchText(tool);
   const tagAndMetaNorm = normalizeVietnamese(
     `${tool.name} ${tool.tagline} ${tool.taglineEn || ''} ${tool.excerpt} ${tool.excerptEn || ''} ${tool.tags.join(' ')}`,
   );
@@ -627,7 +632,6 @@ export function getAiToolFacet(tool: MarketingTool): AiToolFacet {
   const oss = tool.pricing === 'Mã nguồn mở' || OSS_REGEX.test(`${tool.tags.join(' ')} ${tool.pricingDetail || ''}`);
 
   return {
-    tool,
     platforms: detectAiPlatforms(tool, combinedRaw),
     needs: [...needSet],
     modalities: [...modSet],
@@ -637,16 +641,19 @@ export function getAiToolFacet(tool: MarketingTool): AiToolFacet {
     edu,
     daily,
     oss,
-    letter: getInitialLetter(tool.name),
-    normName,
-    normSlug,
-    normTags,
-    normText,
   };
 }
 
-export function buildAiToolIndex(tools: MarketingTool[]): AiToolFacet[] {
-  return tools.map(getAiToolFacet);
+export function buildAiToolIndex(tools: AiToolListItem[]): AiToolFacet[] {
+  return tools.map((tool) => ({
+    ...tool.facets,
+    tool,
+    letter: getInitialLetter(tool.name),
+    normName: normalizeVietnamese(tool.name),
+    normSlug: normalizeVietnamese(tool.slug.replace(/-/g, ' ')),
+    normTags: normalizeVietnamese(tool.tags.join(' ')),
+    normText: normalizeVietnamese(aiToolSearchText(tool)),
+  }));
 }
 
 /** Chấm điểm độ khớp tìm kiếm (0 = không khớp), hỗ trợ tiếng Việt không dấu, tiếng Anh & tiếng Trung (CJK). */

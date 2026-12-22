@@ -156,6 +156,21 @@ export interface MarketingTool {
   limitationsZh?: string;
 }
 
+/** Công cụ rút gọn cho danh sách, thẻ và tìm kiếm. */
+export type ToolListItem = Pick<
+  MarketingTool,
+  | 'id' | 'slug' | 'name' | 'tagline' | 'excerpt' | 'category' | 'categorySlug'
+  | 'pricing' | 'level' | 'officialUrl' | 'tags' | 'featured' | 'isAiTool'
+> &
+  // Chỉ có sau khi tải phần bổ sung (`services/martechToolList`, `services/aiToolList`).
+  Partial<
+    Pick<
+      MarketingTool,
+      | 'taglineEn' | 'taglineZh' | 'excerptEn' | 'excerptZh'
+      | 'pricingDetail' | 'studentTip' | 'studentPerk' | 'platforms'
+    >
+  >;
+
 export interface ToolCategoryInfo {
   id: string;
   slug: string;
@@ -395,5 +410,22 @@ export interface Agency {
   tags: string[];
   verifiedAt: string;
 }
+
+/** Agency rút gọn cho danh sách, thẻ và tìm kiếm. */
+export type AgencyListItem = Pick<
+  Agency,
+  | 'id' | 'slug' | 'name' | 'excerpt' | 'category' | 'categorySlug' | 'secondaryCategories'
+  | 'agencyType' | 'cities' | 'companySize' | 'foundedYear' | 'officialUrl' | 'services'
+  | 'hiringInterns' | 'featured'
+> &
+  // Chỉ có sau khi tải phần bổ sung (`services/agencyList`).
+  Partial<
+    Pick<
+      Agency,
+      | 'tagline' | 'taglineEn' | 'excerptEn' | 'excerptZh' | 'categoryEn' | 'categoryZh'
+      | 'headquarters' | 'headquartersEn' | 'servicesEn' | 'servicesZh'
+      | 'notableClients' | 'parentGroup' | 'tags'
+    >
+  >;
 
 

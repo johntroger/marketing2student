@@ -4,6 +4,7 @@ import type {
   ArticleFormatInfo,
   CategoryInfo,
   MarketingTool,
+  ToolListItem,
   ToolCategoryInfo,
 } from '../types';
 import type { BookCategoryInfo, MarketingBook } from '../services/booksCatalogService';
@@ -745,7 +746,8 @@ export function localizeArticle(article: ArticleListItem, lang?: SupportedLangua
   };
 }
 
-export function localizeTool(tool: MarketingTool, lang?: SupportedLanguage): MarketingTool {
+/** Bản dịch các trường hiện trên thẻ và danh sách công cụ. */
+export function localizeToolListItem<T extends ToolListItem>(tool: T, lang?: SupportedLanguage): T {
   const active = lang || getLanguage();
   if (active === 'vi') return tool;
   if (!cachedCatalogEn) {
@@ -753,14 +755,25 @@ export function localizeTool(tool: MarketingTool, lang?: SupportedLanguage): Mar
   }
   const enEntry = cachedCatalogEn?.tools?.[tool.slug];
   const locCat = active === 'zh' ? TOOL_CATEGORIES_ZH[tool.categorySlug] || TOOL_CATEGORIES_EN[tool.categorySlug] : TOOL_CATEGORIES_EN[tool.categorySlug];
-  const tagline =
-    active === 'zh'
-      ? tool.taglineZh || enEntry?.tagline || tool.taglineEn || tool.tagline
-      : tool.taglineEn || enEntry?.tagline || tool.tagline;
-  const excerpt =
-    active === 'zh'
-      ? tool.excerptZh || enEntry?.excerpt || tool.excerptEn || tool.excerpt
-      : tool.excerptEn || enEntry?.excerpt || tool.excerpt;
+  return {
+    ...tool,
+    tagline:
+      active === 'zh'
+        ? tool.taglineZh || enEntry?.tagline || tool.taglineEn || tool.tagline
+        : tool.taglineEn || enEntry?.tagline || tool.tagline,
+    excerpt:
+      active === 'zh'
+        ? tool.excerptZh || enEntry?.excerpt || tool.excerptEn || tool.excerpt
+        : tool.excerptEn || enEntry?.excerpt || tool.excerpt,
+    category: locCat?.name || tool.category,
+  };
+}
+
+export function localizeTool(tool: MarketingTool, lang?: SupportedLanguage): MarketingTool {
+  const active = lang || getLanguage();
+  if (active === 'vi') return tool;
+  const { tagline, excerpt, category: catName } = localizeToolListItem(tool, active);
+  const enEntry = cachedCatalogEn?.tools?.[tool.slug];
   const pricingDetail =
     active === 'zh'
       ? tool.pricingDetailZh || enEntry?.pricingDetail || tool.pricingDetailEn || tool.pricingDetail
@@ -773,7 +786,6 @@ export function localizeTool(tool: MarketingTool, lang?: SupportedLanguage): Mar
     active === 'zh'
       ? tool.limitationsZh || enEntry?.limitations || tool.limitationsEn || tool.limitations
       : tool.limitationsEn || enEntry?.limitations || tool.limitations;
-  const catName = locCat?.name || tool.category;
   const pricingLoc = localizePricingLabel(tool.pricing, active);
   const levelLoc = localizeLevelLabel(tool.level, active);
 

@@ -4,13 +4,13 @@ import { build as esbuild } from 'esbuild';
 import type { Plugin } from 'vite';
 
 /**
- * Tách kho Case Study và Blog khi build (và khi chạy `npm run dev`).
+ * Tách kho Blog, Case Study, công cụ và agency khi build (và khi chạy `npm run dev`).
  *
- * Người viết nội dung vẫn chỉ sửa `src/data/articles.ts`, `src/data/blog/`, `src/data/case-studies/`.
- * Từ đó plugin tạo:
- * - `virtual:m2s/article-list`, `virtual:m2s/case-list`: danh sách nhẹ, không có nội dung đầy đủ.
- * - `virtual:m2s/case-translations`: tên, tóm tắt Anh/Trung của case study, chỉ tải khi cần.
- * - `/data/blog/<slug>.json`, `/data/case-study/<slug>.json`: nội dung đầy đủ của từng mục.
+ * Người viết nội dung vẫn chỉ sửa các tệp trong `src/data/`. Từ đó plugin tạo:
+ * - `virtual:m2s/*-list`: danh sách nhẹ, không có nội dung đầy đủ.
+ * - `virtual:m2s/case-translations`, `virtual:m2s/*-extra`: bản dịch và nội dung để tìm kiếm, chỉ tải khi cần.
+ * - `virtual:m2s/tool-rag`: phần mô tả công cụ mà trợ lý AI dùng để tra cứu.
+ * - `/data/<loại>/<slug>.json`: nội dung đầy đủ của từng mục.
  */
 const LIST_FIELDS = [
   'id', 'slug', 'brand', 'scope', 'outcome', 'academicCategorySlug', 'title', 'executiveSummary',
@@ -19,11 +19,33 @@ const LIST_FIELDS = [
 const TRANSLATED_FIELDS = ['title', 'executiveSummary', 'industry', 'countryOrRegion', 'headlineMetric'].flatMap(
   (f) => [`${f}En`, `${f}Zh`],
 );
+const TOOL_FIELDS = [
+  'id', 'slug', 'name', 'tagline', 'excerpt', 'category', 'categorySlug',
+  'pricing', 'level', 'officialUrl', 'tags', 'featured', 'isAiTool',
+];
+const TOOL_CARD_TRANSLATIONS = ['taglineEn', 'taglineZh', 'excerptEn', 'excerptZh'];
+const TOOL_EXTRA_FIELDS = [...TOOL_CARD_TRANSLATIONS, 'pricingDetail', 'studentTip', 'platforms'];
+const AGENCY_FIELDS = [
+  'id', 'slug', 'name', 'excerpt', 'category', 'categorySlug', 'secondaryCategories',
+  'agencyType', 'cities', 'companySize', 'foundedYear', 'officialUrl', 'services', 'hiringInterns', 'featured',
+];
+const AGENCY_CARD_TRANSLATIONS = ['excerptEn', 'excerptZh', 'categoryEn', 'categoryZh', 'servicesEn', 'servicesZh'];
+const AGENCY_EXTRA_FIELDS = [
+  ...AGENCY_CARD_TRANSLATIONS, 'tagline', 'taglineEn', 'headquarters', 'headquartersEn',
+  'notableClients', 'parentGroup', 'tags',
+];
+const DETAIL_KINDS = ['blog', 'case-study', 'tool', 'ai-tool', 'agency'];
 
 const ENTRY = `
   export { articles } from './src/data/articles.ts';
   export { caseStudies } from './src/data/caseStudies.ts';
-  export { allPlatformTools } from './src/services/platformTools.ts';
+  export { marketingTools } from './src/data/tools.ts';
+  export { aiTools } from './src/data/aiTools.ts';
+  export { agencies } from './src/data/agencies.ts';
+  export { classifyTool } from './src/data/tools/toolFacets.ts';
+  export { classifyAiTool } from './src/data/ai-tools/aiToolFacets.ts';
+  export { classifyAgency } from './src/utils/agencyFilters.ts';
+  export { createToolArticleMatcher, relatedToolsFor } from './src/utils/toolRelations.ts';
   export { getPublishedArticles } from './src/utils/blog.ts';
   export { classifyRegion, classifyIndustries, classifyFrameworks } from './src/utils/caseStudyFilters.ts';
 `;
@@ -51,6 +73,8 @@ async function generate(root: string): Promise<Content> {
 
   const articles: Row[] = mod.getPublishedArticles(mod.articles);
   const cases: Row[] = mod.caseStudies;
+  const allTools: Row[] = [...mod.marketingTools, ...mod.aiTools];
+  const agencies: Row[] = mod.agencies;
   const files = new Map<string, string>();
   const addFile = (kind: string, slug: string, data: unknown) => {
     const name = `data/${kind}/${slug}.json`;
@@ -75,10 +99,46 @@ async function generate(root: string): Promise<Content> {
         .filter((a) => item.relatedArticleSlugs?.includes(a.slug))
         .slice(0, 3)
         .map((a) => pick(a, ['id', 'slug', 'title'])),
-      relatedTools: mod.allPlatformTools
-        .filter((t: Row) => item.relatedToolSlugs?.includes(t.slug))
+      relatedTools: allTools
+        .filter((t) => item.relatedToolSlugs?.includes(t.slug))
         .slice(0, 3)
-        .map((t: Row) => pick(t, ['id', 'slug', 'name', 'tagline', 'isAiTool'])),
+        .map((t) => pick(t, ['id', 'slug', 'name', 'tagline', 'isAiTool'])),
+    });
+  }
+
+  const articleList = articles.map(({ content: _content, ...rest }) => rest);
+  const relatedArticlesFor = mod.createToolArticleMatcher(articleList);
+  // Slug trùng ở hai sàn: ưu tiên sàn Martech.
+  const toolPaths = new Map<string, string>(
+    [...allTools].reverse().map((t) => [t.slug, `/${t.isAiTool ? 'ai-tools' : 'cong-cu'}/${t.slug}`]),
+  );
+  for (const [kind, hubTools] of [['tool', mod.marketingTools], ['ai-tool', mod.aiTools]] as [string, Row[]][]) {
+    for (const item of hubTools) {
+      addFile(kind, item.slug, {
+        item,
+        relatedTools: mod.relatedToolsFor(item, hubTools).map((t: Row) => pick(t, [...TOOL_FIELDS, ...TOOL_CARD_TRANSLATIONS])),
+        relatedArticles: relatedArticlesFor(item),
+        alternativeLinks: Object.fromEntries(
+          (item.alternatives || [])
+            .filter((alt: Row) => toolPaths.has(alt.slug))
+            .map((alt: Row) => [alt.slug, toolPaths.get(alt.slug)]),
+        ),
+      });
+    }
+  }
+
+  for (const item of agencies) {
+    const others = agencies.filter((a) => a.slug !== item.slug);
+    addFile('agency', item.slug, {
+      item,
+      relatedAgencies: [
+        ...others.filter((a) => a.categorySlug === item.categorySlug),
+        ...others.filter(
+          (a) => a.categorySlug !== item.categorySlug && a.secondaryCategories?.includes(item.categorySlug),
+        ),
+      ]
+        .slice(0, 4)
+        .map((a) => pick(a, [...AGENCY_FIELDS, ...AGENCY_CARD_TRANSLATIONS])),
     });
   }
 
@@ -86,23 +146,27 @@ async function generate(root: string): Promise<Content> {
   for (const [name, text] of files) hash.update(name).update(text);
 
   const asModule = (data: unknown) => `export default JSON.parse(${JSON.stringify(JSON.stringify(data))});`;
+  const listModule = (rows: Row[], fields: string[], classify: (row: Row) => unknown) =>
+    asModule(rows.map((row) => ({ ...pick(row, fields), facets: classify(row) })));
+  const extraModule = (rows: Row[], fields: string[]) =>
+    asModule(Object.fromEntries(rows.map((row) => [row.slug, pick(row, fields)])));
   return {
     files,
     modules: {
-      'virtual:m2s/article-list': asModule(articles.map(({ content: _content, ...rest }) => rest)),
-      'virtual:m2s/case-list': asModule(
-        cases.map((c) => ({
-          ...pick(c, LIST_FIELDS),
-          facets: {
-            region: mod.classifyRegion(c),
-            industries: [...mod.classifyIndustries(c)],
-            frameworks: [...mod.classifyFrameworks(c)],
-          },
-        })),
-      ),
-      'virtual:m2s/case-translations': asModule(
-        Object.fromEntries(cases.map((c) => [c.slug, pick(c, TRANSLATED_FIELDS)])),
-      ),
+      'virtual:m2s/article-list': asModule(articleList),
+      'virtual:m2s/case-list': listModule(cases, LIST_FIELDS, (c) => ({
+        region: mod.classifyRegion(c),
+        industries: [...mod.classifyIndustries(c)],
+        frameworks: [...mod.classifyFrameworks(c)],
+      })),
+      'virtual:m2s/case-translations': extraModule(cases, TRANSLATED_FIELDS),
+      'virtual:m2s/martech-list': listModule(mod.marketingTools, TOOL_FIELDS, mod.classifyTool),
+      'virtual:m2s/martech-extra': extraModule(mod.marketingTools, TOOL_EXTRA_FIELDS),
+      'virtual:m2s/ai-tool-list': listModule(mod.aiTools, TOOL_FIELDS, mod.classifyAiTool),
+      'virtual:m2s/ai-tool-extra': extraModule(mod.aiTools, [...TOOL_EXTRA_FIELDS, 'studentPerk']),
+      'virtual:m2s/tool-rag': asModule(allTools.map((t) => pick(t, ['studentTip', 'whatIsIt']))),
+      'virtual:m2s/agency-list': listModule(agencies, AGENCY_FIELDS, mod.classifyAgency),
+      'virtual:m2s/agency-extra': extraModule(agencies, AGENCY_EXTRA_FIELDS),
       'virtual:m2s/content-version': `export default ${JSON.stringify(hash.digest('hex').slice(0, 10))};`,
     },
   };
@@ -135,7 +199,7 @@ export function contentSplit(): Plugin {
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
         const name = decodeURIComponent((req.url || '').split('?')[0]).slice(1);
-        if (!/^data\/(blog|case-study)\//.test(name)) return next();
+        if (!DETAIL_KINDS.some((kind) => name.startsWith(`data/${kind}/`))) return next();
         try {
           const text = (await content()).files.get(name);
           res.statusCode = text ? 200 : 404;

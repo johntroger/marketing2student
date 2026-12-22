@@ -35,17 +35,19 @@ export default defineConfig({
           }
           if (norm.includes('virtual:m2s/article-list')) return 'data-article-list';
           if (norm.includes('virtual:m2s/case-list')) return 'data-case-list';
+          if (norm.includes('virtual:m2s/martech-list')) return 'data-martech-list';
+          if (norm.includes('virtual:m2s/ai-tool-list')) return 'data-ai-tool-list';
+          if (norm.includes('virtual:m2s/agency-list')) return 'data-agency-list';
           if (norm.includes('src/data/')) {
             if (norm.endsWith('/catalogStats.json')) return 'data-stats';
             if (norm.endsWith('/homeHighlights.json')) return 'data-home';
             if (norm.endsWith('/toolFacets.ts')) return 'data-tool-facets';
+            // Chỉ trang danh sách tương ứng dùng: để đi cùng trang đó.
+            if (/\/(toolCategories|aiToolCategories|aiToolFacets)\.ts$|\/agencies\/categories\.ts$/.test(norm)) return undefined;
             if (norm.includes('catalog.en.json')) return 'data-i18n-en';
             if (norm.includes('booksCatalog.json')) return 'data-books';
-            if (norm.includes('/agencies/') || norm.endsWith('/agencies.ts')) return 'data-agencies';
             if (norm.endsWith('/caseStudyMeta.ts')) return 'data-case-meta';
             if (norm.includes('/case-studies/') || norm.endsWith('/caseStudies.ts')) return 'data-case-studies';
-            if (norm.includes('/ai-tools/') || norm.endsWith('/aiTools.ts')) return 'data-ai-tools';
-            if (norm.includes('/tools/') || norm.endsWith('/tools.ts')) return 'data-martech';
             if (norm.includes('/blog/') || norm.endsWith('/articles.ts')) return 'data-blog';
             return 'data-core';
           }
