@@ -15,6 +15,9 @@ import { expansionAiDataBiTools } from './ai-tools/expansionAiDataBi';
 import { expansionAiEcommerceRetailTools } from './ai-tools/expansionAiEcommerceRetail';
 import { expansionAiCustomerSupportTools } from './ai-tools/expansionAiCustomerSupport';
 import { expansionAiDevMlopsTools } from './ai-tools/expansionAiDevMlops';
+import { expansionLlmChatbotsTools } from './ai-tools/expansionLlmChatbots';
+import { expansionAiWritingContentTools } from './ai-tools/expansionAiWritingContent';
+import { expansionAiImageDesignTools } from './ai-tools/expansionAiImageDesign';
 
 export const aiToolCategories: ToolCategoryInfo[] = [
   {
@@ -140,6 +143,9 @@ export const aiTools: MarketingTool[] = [
   ...expansionAiEcommerceRetailTools,
   ...expansionAiCustomerSupportTools,
   ...expansionAiDevMlopsTools,
+  ...expansionLlmChatbotsTools,
+  ...expansionAiWritingContentTools,
+  ...expansionAiImageDesignTools,
 ].map((t) => ({ ...t, isAiTool: true })).sort((a, b) => a.id - b.id);
 
 export const allPlatformTools: MarketingTool[] = [...marketingTools, ...aiTools];
