@@ -25,6 +25,16 @@ import { classicsBatch4BCases } from './case-studies/classicsBatch4B';
 import { batch5ACases } from './case-studies/batch5A';
 import { batch5BCases } from './case-studies/batch5B';
 import { failuresAndCrisisCases } from './case-studies/failuresAndCrisis';
+import { expansionVietnamFmcgFnbCases } from './case-studies/expansionVietnamFmcgFnb';
+import { expansionVietnamTechRetailFinanceCases } from './case-studies/expansionVietnamTechRetailFinance';
+import { expansionAsiaChampionsCases } from './case-studies/expansionAsiaChampions';
+import { expansionGlobalTechSaasPlatformCases } from './case-studies/expansionGlobalTechSaasPlatform';
+import { expansionGlobalFmcgRetailFnbCases } from './case-studies/expansionGlobalFmcgRetailFnb';
+import { expansionLuxuryFashionBeautyCases } from './case-studies/expansionLuxuryFashionBeauty';
+import { expansionAutoTravelMediaSportsCases } from './case-studies/expansionAutoTravelMediaSports';
+import { expansionB2bFinanceHealthcareCases } from './case-studies/expansionB2bFinanceHealthcare';
+import { expansionIconicCampaignsCannesCases } from './case-studies/expansionIconicCampaignsCannes';
+import { expansionClassicFailuresCrisesCases } from './case-studies/expansionClassicFailuresCrises';
 
 export const CASE_STUDY_CATEGORIES: CaseStudyCategoryInfo[] = [
   {
@@ -167,6 +177,16 @@ export const caseStudies: MarketingCaseStudy[] = [
   ...batch5ACases,
   ...batch5BCases,
   ...failuresAndCrisisCases,
+  ...expansionVietnamFmcgFnbCases,
+  ...expansionVietnamTechRetailFinanceCases,
+  ...expansionAsiaChampionsCases,
+  ...expansionGlobalTechSaasPlatformCases,
+  ...expansionGlobalFmcgRetailFnbCases,
+  ...expansionLuxuryFashionBeautyCases,
+  ...expansionAutoTravelMediaSportsCases,
+  ...expansionB2bFinanceHealthcareCases,
+  ...expansionIconicCampaignsCannesCases,
+  ...expansionClassicFailuresCrisesCases,
 ];
 
 export function getCaseStudyCategoryById(id: CaseStudyAcademicCategoryId): CaseStudyCategoryInfo | undefined {

@@ -41,31 +41,65 @@ import { useTranslation } from '../i18n';
 import { getCaseStudyOverride } from '../i18n/staticContentOverrides';
 
 export const CaseStudyDetailPage: React.FC = () => {
-  const { lang, isEn, tx } = useTranslation();
+  const { lang, tx } = useTranslation();
   const { slug } = useParams<{ slug: string }>();
 
   const rawItem = useMemo(() => caseStudies.find((c) => c.slug === slug), [slug]);
   const caseOverride = useMemo(() => getCaseStudyOverride(slug, lang), [slug, lang]);
+  const activeOverride = useMemo(
+    () =>
+      caseOverride ??
+      (lang === 'en' || lang === 'zh' ? rawItem?.localizedBody?.[lang] : undefined),
+    [caseOverride, lang, rawItem],
+  );
   const item = useMemo(() => {
     if (!rawItem) return undefined;
-    if (!caseOverride) return rawItem;
+    if (!activeOverride) {
+      return {
+        ...rawItem,
+        title:
+          lang === 'zh'
+            ? rawItem.titleZh || rawItem.titleEn || rawItem.title
+            : lang === 'en'
+              ? rawItem.titleEn || rawItem.title
+              : rawItem.title,
+        executiveSummary:
+          lang === 'zh'
+            ? rawItem.executiveSummaryZh || rawItem.executiveSummaryEn || rawItem.executiveSummary
+            : lang === 'en'
+              ? rawItem.executiveSummaryEn || rawItem.executiveSummary
+              : rawItem.executiveSummary,
+        industry:
+          lang === 'zh'
+            ? rawItem.industryZh || rawItem.industryEn || rawItem.industry
+            : lang === 'en'
+              ? rawItem.industryEn || rawItem.industry
+              : rawItem.industry,
+        countryOrRegion:
+          lang === 'zh'
+            ? rawItem.countryOrRegionZh || rawItem.countryOrRegionEn || rawItem.countryOrRegion
+            : lang === 'en'
+              ? rawItem.countryOrRegionEn || rawItem.countryOrRegion
+              : rawItem.countryOrRegion,
+      };
+    }
     return {
       ...rawItem,
-      title: caseOverride.title,
-      executiveSummary: caseOverride.executiveSummary,
-      industry: caseOverride.industry,
-      countryOrRegion: caseOverride.countryOrRegion,
-      frameworksUsed: caseOverride.frameworksUsed,
-      keyMetrics: caseOverride.keyMetrics,
-      contextHtml: caseOverride.contextHtml,
-      insightAnatomy: caseOverride.insightAnatomy,
-      cmoDilemma: caseOverride.cmoDilemma,
-      strategyAndExecutionHtml: caseOverride.strategyAndExecutionHtml,
-      resultsAndImpactHtml: caseOverride.resultsAndImpactHtml,
-      criticalReviewHtml: caseOverride.criticalReviewHtml,
-      studentToolkit: caseOverride.studentToolkit,
+      title: activeOverride.title,
+      executiveSummary: activeOverride.executiveSummary,
+      industry: activeOverride.industry,
+      countryOrRegion: activeOverride.countryOrRegion,
+      frameworksUsed: activeOverride.frameworksUsed,
+      keyMetrics: activeOverride.keyMetrics,
+      contextHtml: activeOverride.contextHtml,
+      insightAnatomy: activeOverride.insightAnatomy,
+      cmoDilemma: activeOverride.cmoDilemma,
+      strategyAndExecutionHtml: activeOverride.strategyAndExecutionHtml,
+      resultsAndImpactHtml: activeOverride.resultsAndImpactHtml,
+      criticalReviewHtml: activeOverride.criticalReviewHtml,
+      studentToolkit: activeOverride.studentToolkit,
     };
-  }, [rawItem, caseOverride]);
+  }, [rawItem, activeOverride, lang]);
 
   const relatedCases = useMemo(() => {
     if (!item) return [];
@@ -97,15 +131,13 @@ export const CaseStudyDetailPage: React.FC = () => {
 
   useSEO({
     title: item
-      ? isEn && item.titleEn
-        ? `${item.titleEn} | Case Study`
-        : `${item.title} | Case Study Marketing`
+      ? lang === 'zh'
+        ? `${item.title} | 经典营销案例`
+        : lang === 'en'
+          ? `${item.title} | Case Study`
+          : `${item.title} | Case Study Marketing`
       : 'Case Study Marketing',
-    description: item
-      ? isEn && item.executiveSummaryEn
-        ? item.executiveSummaryEn
-        : item.executiveSummary
-      : '',
+    description: item ? item.executiveSummary : '',
     keywords: item ? [item.brand, ...item.frameworksUsed, 'case study marketing'] : [],
     canonicalUrl: item
       ? `https://marketing2student.com/case-study/${item.slug}`
@@ -171,13 +203,15 @@ export const CaseStudyDetailPage: React.FC = () => {
   }[item.outcome];
   const OutcomeIcon = outcomeBadge.Icon;
 
-  const displayTitle = caseOverride ? caseOverride.title : isEn && item.titleEn ? item.titleEn : item.title;
-  const displaySummary = caseOverride
-    ? caseOverride.executiveSummary
-    : isEn && item.executiveSummaryEn
-      ? item.executiveSummaryEn
-      : item.executiveSummary;
-  const displayMetrics = caseOverride ? caseOverride.keyMetrics : isEn && item.keyMetricsEn ? item.keyMetricsEn : item.keyMetrics;
+  const displayTitle = item.title;
+  const displaySummary = item.executiveSummary;
+  const displayMetrics = activeOverride
+    ? activeOverride.keyMetrics
+    : lang === 'zh'
+      ? item.keyMetricsZh || item.keyMetricsEn || item.keyMetrics
+      : lang === 'en'
+        ? item.keyMetricsEn || item.keyMetrics
+        : item.keyMetrics;
 
   const combinedBodyForAi = `
     ${item.executiveSummary}
@@ -267,7 +301,7 @@ export const CaseStudyDetailPage: React.FC = () => {
                 <p>{displaySummary}</p>
               </div>
 
-              {isEn && !caseOverride && (
+              {(lang === 'en' || lang === 'zh') && !activeOverride && (
                 <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs text-amber-900 font-medium">
                   {tx({
                     vi: '',

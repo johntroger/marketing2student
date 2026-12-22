@@ -10,7 +10,7 @@ interface CaseStudyCardProps {
 }
 
 export const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ item }) => {
-  const { isEn, tx } = useTranslation();
+  const { lang, tx } = useTranslation();
   const cat = getCaseStudyCategoryById(item.academicCategorySlug);
 
   const outcomeConfig = {
@@ -32,9 +32,30 @@ export const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ item }) => {
   }[item.outcome];
 
   const OutcomeIcon = outcomeConfig.Icon;
-  const displayTitle = isEn && item.titleEn ? item.titleEn : item.title;
-  const displaySummary = isEn && item.executiveSummaryEn ? item.executiveSummaryEn : item.executiveSummary;
-  const displayMetric = isEn && item.headlineMetricEn ? item.headlineMetricEn : item.headlineMetric;
+  const displayTitle =
+    lang === 'zh'
+      ? item.titleZh || item.titleEn || item.title
+      : lang === 'en'
+        ? item.titleEn || item.title
+        : item.title;
+  const displaySummary =
+    lang === 'zh'
+      ? item.executiveSummaryZh || item.executiveSummaryEn || item.executiveSummary
+      : lang === 'en'
+        ? item.executiveSummaryEn || item.executiveSummary
+        : item.executiveSummary;
+  const displayMetric =
+    lang === 'zh'
+      ? item.headlineMetricZh || item.headlineMetricEn || item.headlineMetric
+      : lang === 'en'
+        ? item.headlineMetricEn || item.headlineMetric
+        : item.headlineMetric;
+  const displayRegion =
+    lang === 'zh'
+      ? item.countryOrRegionZh || item.countryOrRegionEn || item.countryOrRegion
+      : lang === 'en'
+        ? item.countryOrRegionEn || item.countryOrRegion
+        : item.countryOrRegion;
 
   return (
     <Link
@@ -54,7 +75,7 @@ export const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ item }) => {
               ) : (
                 <Globe2 className="w-3 h-3 text-brand-600 shrink-0" />
               )}
-              <span className="truncate">{item.countryOrRegion} • {item.eraOrYear}</span>
+              <span className="truncate">{displayRegion} • {item.eraOrYear}</span>
             </span>
           </div>
         </div>

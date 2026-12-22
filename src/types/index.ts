@@ -193,27 +193,13 @@ export interface CaseStudySource {
   url?: string;
 }
 
-export interface MarketingCaseStudy {
-  id: number;
-  slug: string;
+export interface CaseStudyLocalizedBody {
   title: string;
-  titleEn?: string;
-  brand: string;
-  countryOrRegion: string;
-  industry: string;
-  scope: CaseStudyScope;
-  outcome: CaseStudyOutcome;
-  eraOrYear: string;
-  /** Năm cột mốc chính của chiến dịch/sự kiện để lọc giai đoạn & sắp xếp niên đại */
-  milestoneYear?: number;
-  academicCategorySlug: CaseStudyAcademicCategoryId;
-  frameworksUsed: string[];
-  headlineMetric: string;
-  headlineMetricEn?: string;
-  keyMetrics: CaseStudyMetric[];
-  keyMetricsEn?: CaseStudyMetric[];
   executiveSummary: string;
-  executiveSummaryEn?: string;
+  industry: string;
+  countryOrRegion: string;
+  frameworksUsed: string[];
+  keyMetrics: CaseStudyMetric[];
   contextHtml: string;
   insightAnatomy: {
     observation: string;
@@ -232,6 +218,56 @@ export interface MarketingCaseStudy {
     discussionQuestions: string[];
     apaReference: string;
   };
+}
+
+export interface MarketingCaseStudy {
+  id: number;
+  slug: string;
+  title: string;
+  titleEn?: string;
+  titleZh?: string;
+  brand: string;
+  countryOrRegion: string;
+  countryOrRegionEn?: string;
+  countryOrRegionZh?: string;
+  industry: string;
+  industryEn?: string;
+  industryZh?: string;
+  scope: CaseStudyScope;
+  outcome: CaseStudyOutcome;
+  eraOrYear: string;
+  /** Năm cột mốc chính của chiến dịch/sự kiện để lọc giai đoạn & sắp xếp niên đại */
+  milestoneYear?: number;
+  academicCategorySlug: CaseStudyAcademicCategoryId;
+  frameworksUsed: string[];
+  headlineMetric: string;
+  headlineMetricEn?: string;
+  headlineMetricZh?: string;
+  keyMetrics: CaseStudyMetric[];
+  keyMetricsEn?: CaseStudyMetric[];
+  keyMetricsZh?: CaseStudyMetric[];
+  executiveSummary: string;
+  executiveSummaryEn?: string;
+  executiveSummaryZh?: string;
+  contextHtml: string;
+  insightAnatomy: {
+    observation: string;
+    tension: string;
+    consumerTruth: string;
+  };
+  cmoDilemma: {
+    situationPrompt: string;
+    options: CaseStudyDilemmaOption[];
+  };
+  strategyAndExecutionHtml: string;
+  resultsAndImpactHtml: string;
+  criticalReviewHtml: string;
+  studentToolkit: {
+    slideOutline: string[];
+    discussionQuestions: string[];
+    apaReference: string;
+  };
+  localizedBody?: Partial<Record<'en' | 'zh', CaseStudyLocalizedBody>>;
   faqs?: ToolFAQItem[];
   relatedArticleSlugs?: string[];
   relatedToolSlugs?: string[];

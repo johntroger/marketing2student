@@ -175,7 +175,7 @@ export function matchCaseStudy(item: MarketingCaseStudy, query: string): boolean
   if (!query || !query.trim()) return true;
   const normQuery = normalizeVietnamese(query);
   const full = normalizeVietnamese(
-    `${item.title} ${item.titleEn || ''} ${item.brand} ${item.industry} ${item.executiveSummary} ${item.frameworksUsed.join(' ')} ${item.slug}`
+    `${item.title} ${item.titleEn || ''} ${item.titleZh || ''} ${item.brand} ${item.industry} ${item.industryEn || ''} ${item.industryZh || ''} ${item.countryOrRegion} ${item.countryOrRegionEn || ''} ${item.countryOrRegionZh || ''} ${item.executiveSummary} ${item.executiveSummaryEn || ''} ${item.executiveSummaryZh || ''} ${item.frameworksUsed.join(' ')} ${item.slug}`
   );
   if (full.includes(normQuery)) return true;
   const tokens = normQuery.split(/\s+/).filter(Boolean);
@@ -193,11 +193,13 @@ export function searchCaseStudies(
   const scored: { item: MarketingCaseStudy; score: number }[] = [];
 
   for (const item of items) {
-    const normTitle = normalizeVietnamese(item.title);
+    const normTitle = normalizeVietnamese(`${item.title} ${item.titleEn || ''} ${item.titleZh || ''}`);
     const normBrand = normalizeVietnamese(item.brand);
-    const normSummary = normalizeVietnamese(item.executiveSummary);
+    const normSummary = normalizeVietnamese(
+      `${item.executiveSummary} ${item.executiveSummaryEn || ''} ${item.executiveSummaryZh || ''}`
+    );
     const normFrameworks = normalizeVietnamese(item.frameworksUsed.join(' '));
-    const normIndustry = normalizeVietnamese(item.industry);
+    const normIndustry = normalizeVietnamese(`${item.industry} ${item.industryEn || ''} ${item.industryZh || ''}`);
     const full = `${normTitle} ${normBrand} ${normSummary} ${normFrameworks} ${normIndustry} ${item.slug}`;
 
     let score = 0;
