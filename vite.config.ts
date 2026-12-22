@@ -35,6 +35,7 @@ export default defineConfig({
           if (norm.includes('src/data/')) {
             if (norm.endsWith('/catalogStats.json')) return 'data-stats';
             if (norm.endsWith('/homeHighlights.json')) return 'data-home';
+            if (norm.endsWith('/toolFacets.ts')) return 'data-tool-facets';
             if (norm.includes('catalog.en.json')) return 'data-i18n-en';
             if (norm.includes('booksCatalog.json')) return 'data-books';
             if (norm.includes('/agencies/') || norm.endsWith('/agencies.ts')) return 'data-agencies';

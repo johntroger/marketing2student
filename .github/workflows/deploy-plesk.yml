@@ -66,8 +66,8 @@ jobs:
           cp public/.htaccess dist/.htaccess 2>/dev/null || true
           echo "marketing2student.com SPA build completed at $(date -u) (${GITHUB_SHA::7})" > dist/build-info.txt
 
-      - name: 7. Deploy to Plesk via FTPS (SHA-256 Delta + Atomic Cutover)
-        if: env.PLESK_FTP_SERVER != '' && env.PLESK_FTP_USERNAME != '' && env.PLESK_FTP_PASSWORD != '' && env.PLESK_FTP_TARGET_DIR != ''
+      - name: 7. Deploy to Plesk via FTPS (Fallback or manual force_full_sync only)
+        if: (env.PLESK_WEBHOOK == '' || inputs.force_full_sync == true) && env.PLESK_FTP_SERVER != '' && env.PLESK_FTP_USERNAME != '' && env.PLESK_FTP_PASSWORD != '' && env.PLESK_FTP_TARGET_DIR != ''
         env:
           FORCE_FULL_SYNC: ${{ inputs.force_full_sync || false }}
         run: |

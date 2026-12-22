@@ -110,8 +110,8 @@ export const vietnamAsiaSuccessCases: MarketingCaseStudy[] = [
       apaReference:
         'Dentsu Redder & MMA Global. (2017). Biti’s Hunter — Đi Để Trở Về (Go To Return) Case Study. MMA Smarties Awards Vietnam.',
     },
-    relatedArticleSlugs: ['customer-interview-insight'],
-    relatedToolSlugs: ['younet-media', 'tiktok-creative-center'],
+    relatedArticleSlugs: ['insight-for-strategy'],
+    relatedToolSlugs: ['younet-eci', 'tiktok-creative-center'],
     sources: [
       {
         title: "Case Study: Biti's Hunter – Đi Để Trở Về",
