@@ -1,5 +1,3 @@
-import { doc, getDoc, setDoc } from 'firebase/firestore';
-import { auth, db } from './firebase';
 import { tx } from '../i18n/i18nService';
 
 export const POINTS_UPDATED_EVENT = 'm2s:points-updated';
@@ -39,6 +37,9 @@ export interface TestnetSwapRecord {
   pointsAdded: number;
   createdAt: string;
 }
+
+// Tải Firebase khi cần đồng bộ để gói JS đầu trang không kèm SDK này.
+const loadRemoteStore = () => import('./pointsRemoteStore');
 
 function getLocalDateKey(): string {
   try {
@@ -167,12 +168,13 @@ export function hasCheckedInToday(): boolean {
 }
 
 async function pushPointsSnapshotToFirestore(): Promise<void> {
-  const user = auth.currentUser;
-  if (!user) return;
   try {
+    const { getCurrentUser, writePoints } = await loadRemoteStore();
+    const user = getCurrentUser();
+    if (!user) return;
     const state = getPointsState();
-    await setDoc(
-      doc(db, 'm2s_user_points', user.uid),
+    await writePoints(
+      user.uid,
       {
         uid: user.uid,
         displayName: user.displayName || '',
@@ -186,7 +188,6 @@ async function pushPointsSnapshotToFirestore(): Promise<void> {
         recentEvents: getPointEvents().slice(0, 25),
         updatedAt: new Date().toISOString(),
       },
-      { merge: true },
     );
   } catch {
     // Offline or Firestore rules fallback
@@ -194,15 +195,15 @@ async function pushPointsSnapshotToFirestore(): Promise<void> {
 }
 
 export async function syncPointsFromFirestore(uid?: string): Promise<void> {
-  const targetUid = uid || auth.currentUser?.uid;
-  if (!targetUid) return;
   try {
-    const snap = await getDoc(doc(db, 'm2s_user_points', targetUid));
-    if (!snap.exists()) {
+    const { getCurrentUser, readPoints } = await loadRemoteStore();
+    const targetUid = uid || getCurrentUser()?.uid;
+    if (!targetUid) return;
+    const data = await readPoints(targetUid);
+    if (!data) {
       await pushPointsSnapshotToFirestore();
       return;
     }
-    const data = snap.data();
     const localState = getPointsState();
     const remotePts = typeof data.totalPoints === 'number' ? data.totalPoints : 0;
     const mergedPts = Math.max(localState.totalPoints, remotePts);

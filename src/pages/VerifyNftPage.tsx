@@ -13,7 +13,7 @@ import {
   getBookNftByVerifyCode,
   syncBookNftsFromFirestore,
 } from '../services/bookNftRegistryService';
-import { handleBookCoverError, resolveBookCover } from '../services/booksCatalogService';
+import { handleBookCoverError, resolveBookCover } from '../services/booksCatalogCore';
 import { fetchNftByVerifyCode, type M2sUserNft } from '../services/web3Service';
 import { useSEO } from '../utils/useSEO';
 import { useTranslation } from '../i18n/LanguageContext';

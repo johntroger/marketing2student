@@ -6,7 +6,7 @@ import {
   getMarketingBooks,
   handleBookCoverError,
   resolveBookCover,
-} from '../../services/booksCatalogService';
+} from '../../services/booksCatalogCore';
 
 /** Khối Thư viện sách trên trang chủ (giữ nguyên giao diện cũ, tách thành component). */
 export const HomeBooks: React.FC = () => {

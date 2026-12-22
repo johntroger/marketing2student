@@ -17,8 +17,7 @@ import {
   Globe,
 } from 'lucide-react';
 import { useSEO } from '../utils/useSEO';
-import { articles } from '../data/articles';
-import { marketingTools } from '../data/tools';
+import catalogStats from '../data/catalogStats.json';
 import { useTranslation } from '../i18n';
 
 interface CareerItem {
@@ -426,13 +425,13 @@ export const AboutPage: React.FC = () => {
                 </div>
               </div>
               <div>
-                <div className="text-xl font-black text-ink-900">{marketingTools.length}+</div>
+                <div className="text-xl font-black text-ink-900">{catalogStats.marketingTools}+</div>
                 <div className="text-xs text-ink-500">
                   {tx({ vi: 'Công cụ Marketing & AI', en: 'Martech & AI Tools', zh: '营销与 AI 工具' })}
                 </div>
               </div>
               <div>
-                <div className="text-xl font-black text-ink-900">{articles.length}+</div>
+                <div className="text-xl font-black text-ink-900">{catalogStats.publishedArticles}+</div>
                 <div className="text-xs text-ink-500">
                   {tx({ vi: 'Chuyên đề & Bài phân tích', en: 'Applied Analyses', zh: '深度分析专题' })}
                 </div>

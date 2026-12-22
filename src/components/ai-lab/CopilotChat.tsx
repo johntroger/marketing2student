@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, KeyRound, RotateCcw, Send, Sparkles } from 'lucide-react';
 import { chatUserAI, type AIChatMessage } from '../../services/userAIService';
-import { searchPlatformContext, type RagContextItem } from '../../services/platformRagService';
+import type { RagContextItem } from '../../services/platformRagService';
 import { AiMarkdown } from './AiMarkdown';
 import { AnswerActions, ErrorBox, ThinkingRow } from './AnswerActions';
 import { SUGGESTED_QUESTIONS } from './labData';
@@ -17,6 +17,9 @@ interface ChatTurn {
 
 const STORE_KEY = 'm2s_ai_lab_chat';
 const MAX_HISTORY_TURNS = 6;
+
+// Kho tri thức nặng khoảng 3 MB nén: chỉ tải khi người dùng bắt đầu gõ hoặc gửi câu hỏi.
+const loadRag = () => import('../../services/platformRagService');
 
 const KIND_EN: Record<RagContextItem['kind'], string> = {
   'Bài viết': 'Article',
@@ -76,17 +79,31 @@ export const CopilotChat: React.FC<Props> = ({ isEn, isZh = false, hasKey, onNee
     setInput('');
     setError('');
 
-    const sources = searchPlatformContext(question, 6);
-    const userTurn: ChatTurn = { role: 'user', content: question };
+    const history = turns.filter((t) => !t.noKey && t.content);
+    setTurns((t) => [...t, { role: 'user', content: question }]);
+    setBusy(true);
 
-    if (!hasKey) {
-      setTurns((t) => [...t, userTurn, { role: 'assistant', content: '', sources, noKey: true }]);
+    let sources: RagContextItem[];
+    try {
+      const { searchPlatformContext } = await loadRag();
+      sources = searchPlatformContext(question, 6);
+    } catch {
+      setError(
+        tr(
+          'Không tải được kho tri thức. Hãy kiểm tra mạng rồi hỏi lại.',
+          'Could not load the library. Check your connection and ask again.',
+          '知识库加载失败，请检查网络后重试。',
+        ),
+      );
+      setBusy(false);
       return;
     }
 
-    const history = turns.filter((t) => !t.noKey && t.content);
-    setTurns((t) => [...t, userTurn]);
-    setBusy(true);
+    if (!hasKey) {
+      setTurns((t) => [...t, { role: 'assistant', content: '', sources, noKey: true }]);
+      setBusy(false);
+      return;
+    }
 
     const contextBlock = sources.length
       ? sources.map((s, i) => `[${i + 1}] (${s.kind}) ${s.title} — ${s.url}\n${s.snippet}`).join('\n\n')
@@ -246,7 +263,10 @@ export const CopilotChat: React.FC<Props> = ({ isEn, isZh = false, hasKey, onNee
           <textarea
             rows={2}
             value={input}
-            onChange={(e) => setInput(e.target.value)}
+            onChange={(e) => {
+              if (!input) loadRag().catch(() => {});
+              setInput(e.target.value);
+            }}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
                 e.preventDefault();

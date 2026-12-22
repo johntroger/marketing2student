@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTranslation } from '../i18n';
-import { handleBookCoverError, resolveBookCover, type MarketingBook } from '../services/booksCatalogService';
+import { handleBookCoverError, resolveBookCover, type MarketingBook } from '../services/booksCatalogCore';
 import { getCurrentUserHandle } from '../services/bookshelfService';
 import {
   formatShortWallet,

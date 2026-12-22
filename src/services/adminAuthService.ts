@@ -1,13 +1,11 @@
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { auth, db } from './firebase';
+import { SUPER_ADMIN_EMAILS } from './adminEmails';
 import { computeSha256Hex } from './web3Service';
 
 const COLLECTION_ADMIN = 'm2s_admin_config';
 const DOC_SETTINGS = 'settings';
 const KEY_ADMIN_SESSION = 'm2s_admin_session_unlocked';
-
-// Super Admin email của ThS. Trần Thanh Tùng (đồng bộ với hệ sinh thái VNEconomics)
-export const SUPER_ADMIN_EMAILS = ['tranthanhtung37@gmail.com'];
 
 export interface AdminConfigDoc {
   extraAdminEmails: string[];

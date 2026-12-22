@@ -25,12 +25,12 @@ import { useAuth } from '../context/AuthContext';
 import { aiTools } from '../data/aiTools';
 import { articles } from '../data/articles';
 import { marketingTools } from '../data/tools';
+import { SUPER_ADMIN_EMAILS } from '../services/adminEmails';
 import {
   fetchAdminConfig,
   getSavedAdminPasscodeSession,
   isEmailWhitelistedAdmin,
   setSavedAdminPasscodeSession,
-  SUPER_ADMIN_EMAILS,
   updateAdminConfig,
   verifyAdminPasscode,
 } from '../services/adminAuthService';

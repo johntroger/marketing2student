@@ -27,7 +27,7 @@ import {
 } from 'lucide-react';
 import { ToolCard, ToolLogo } from '../components/ToolCard';
 import { aiTools, aiToolCategories } from '../data/aiTools';
-import { marketingTools } from '../data/tools';
+import catalogStats from '../data/catalogStats.json';
 import {
   AI_AUDIENCE_OPTIONS,
   AI_DEPLOY_OPTIONS,
@@ -1061,9 +1061,9 @@ export const AiToolsCatalogPage: React.FC = () => {
           </div>
           <p className="text-[11px] text-ink-500 leading-snug">
             {tx({
-              vi: `Tra cứu thêm ${marketingTools.length.toLocaleString('vi-VN')}+ công cụ SEO, GA4, Ads, CRM, TMĐT & Make-in-VN.`,
-              en: `Browse ${marketingTools.length.toLocaleString('en-US')}+ SEO, GA4, Ads, CRM, E-commerce & Make-in-VN tools.`,
-              zh: `浏览另外 ${marketingTools.length.toLocaleString('en-US')}+ 款 SEO、GA4、广告、CRM、电商与越南本土工具。`,
+              vi: `Tra cứu thêm ${catalogStats.marketingTools.toLocaleString('vi-VN')}+ công cụ SEO, GA4, Ads, CRM, TMĐT & Make-in-VN.`,
+              en: `Browse ${catalogStats.marketingTools.toLocaleString('en-US')}+ SEO, GA4, Ads, CRM, E-commerce & Make-in-VN tools.`,
+              zh: `浏览另外 ${catalogStats.marketingTools.toLocaleString('en-US')}+ 款 SEO、GA4、广告、CRM、电商与越南本土工具。`,
             })}
           </p>
         </Link>

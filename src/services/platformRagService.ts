@@ -1,7 +1,7 @@
 import { articles } from '../data/articles';
-import { allPlatformTools } from '../data/aiTools';
+import { allPlatformTools } from './platformTools';
 import { caseStudies } from '../data/caseStudies';
-import { getStaticMarketingBooks } from './booksCatalogService';
+import { getStaticMarketingBooks } from './booksCatalogCore';
 import { getPublishedArticles } from '../utils/blog';
 import { normalizeVietnamese } from '../utils/search';
 

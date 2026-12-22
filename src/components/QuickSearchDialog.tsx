@@ -9,9 +9,9 @@ import {
 } from '../i18n';
 import { articles } from '../data/articles';
 import { caseStudies } from '../data/caseStudies';
-import { allPlatformTools } from '../data/aiTools';
+import { allPlatformTools } from '../services/platformTools';
 import { agencies } from '../data/agencies';
-import { getStaticMarketingBooks } from '../services/booksCatalogService';
+import { getStaticMarketingBooks } from '../services/booksCatalogCore';
 import {
   getMarketingNewsList,
   searchMarketingNews,

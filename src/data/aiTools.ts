@@ -1,5 +1,4 @@
 import { MarketingTool, ToolCategoryInfo } from '../types';
-import { marketingTools } from './tools';
 import { vietnamAiTools } from './ai-tools/vietnamAiTools';
 import { llmChatbotsTools } from './ai-tools/llmChatbots';
 import { aiResearchAcademicTools } from './ai-tools/aiResearchAcademic';
@@ -159,5 +158,3 @@ export const aiTools: MarketingTool[] = [
   ...expansionAiCodingAgentsTools,
   ...expansionVietnamAndVerticalAiTools,
 ].map((t) => ({ ...t, isAiTool: true })).sort((a, b) => a.id - b.id);
-
-export const allPlatformTools: MarketingTool[] = [...marketingTools, ...aiTools];

@@ -41,14 +41,14 @@ import {
 import { getPointsState, POINTS_UPDATED_EVENT } from '../services/vnePointsService';
 import { getUserAIConfig, AI_UPDATED_EVENT } from '../services/userAIService';
 import { KNOWN_MAINNET_CHAIN_IDS } from '../services/web3Contracts';
-import { SUPER_ADMIN_EMAILS } from '../services/adminAuthService';
+import { SUPER_ADMIN_EMAILS } from '../services/adminEmails';
 import { SIM_LAB_CATALOG } from '../services/simEconomyService';
 import catalogStats from '../data/catalogStats.json';
 import { categories } from '../data/categories';
 import { searchAgencies, searchArticles, searchCaseStudies, searchTools } from '../utils/search';
 import { getPublishedArticles } from '../utils/blog';
 import type { Article, MarketingTool, MarketingCaseStudy, Agency } from '../types';
-import type { MarketingBook } from '../services/booksCatalogService';
+import type { MarketingBook } from '../services/booksCatalogCore';
 import {
   CADENCE_META,
   getCadenceLabel,
@@ -198,6 +198,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
     } else {
       navigate('/blog');
     }
+    window.scrollTo(0, 0);
   };
 
   const [searchPools, setSearchPools] = useState<{
@@ -214,15 +215,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
     let cancelled = false;
     Promise.all([
       import('../data/articles'),
-      import('../data/aiTools'),
-      import('../services/booksCatalogService'),
+      import('../services/platformTools'),
+      import('../services/booksCatalogCore'),
       import('../data/caseStudies'),
       import('../data/agencies'),
-    ]).then(([artMod, aiMod, booksMod, csMod, agMod]) => {
+    ]).then(([artMod, toolsMod, booksMod, csMod, agMod]) => {
       if (cancelled) return;
       setSearchPools({
         articles: getPublishedArticles(artMod.articles),
-        tools: aiMod.allPlatformTools,
+        tools: toolsMod.allPlatformTools,
         books: booksMod.getStaticMarketingBooks(),
         caseStudies: csMod.caseStudies,
         agencies: agMod.agencies,

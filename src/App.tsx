@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import {
@@ -10,6 +10,7 @@ import {
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { markFirstRender } from './utils/firstRender';
 
 const QuickSearchDialog = lazy(() =>
   import('./components/QuickSearchDialog').then((m) => ({ default: m.QuickSearchDialog })),
@@ -46,7 +47,7 @@ const AgencyDetailPage = lazy(() => import('./pages/AgencyDetailPage').then((m) 
 function PageLoader() {
   const { tx } = useTranslation();
   return (
-    <div className="min-h-[55vh] flex items-center justify-center px-4">
+    <div className="min-h-screen flex items-center justify-center px-4">
       <div className="flex items-center gap-3 text-xs font-semibold text-ink-500">
         <div className="w-5 h-5 rounded-full border-2 border-brand-600 border-t-transparent animate-spin" />
         <span>{tx({ vi: 'Đang tải nội dung...', en: 'Loading content...', zh: '正在加载内容...' })}</span>
@@ -55,11 +56,44 @@ function PageLoader() {
   );
 }
 
+// Nằm cùng Suspense với các trang nên effect chỉ chạy khi trang đã tải xong.
+function FirstRenderSignal() {
+  useEffect(markFirstRender, []);
+  return null;
+}
+
+function isPageChange(before: string, after: string): boolean {
+  const a = new URLSearchParams(before);
+  const b = new URLSearchParams(after);
+  if (a.get('page') === b.get('page')) return false;
+  a.delete('page');
+  b.delete('page');
+  return a.toString() === b.toString();
+}
+
 function ScrollToTop() {
   const { pathname, search } = useLocation();
+  const previous = useRef<{ pathname: string; search: string } | null>(null);
+  const linkClicked = useRef(false);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const onClick = (e: MouseEvent) => {
+      linkClicked.current = e.target instanceof Element && e.target.closest('a[href]') !== null;
+    };
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, []);
+
+  // Về đầu trang khi đổi đường dẫn, bấm liên kết hoặc chuyển trang.
+  // Lọc và gõ tìm kiếm chỉ đổi tham số URL nên giữ nguyên vị trí cuộn.
+  useEffect(() => {
+    const before = previous.current;
+    previous.current = { pathname, search };
+    const viaLink = linkClicked.current;
+    linkClicked.current = false;
+    if (!before || before.pathname !== pathname || viaLink || isPageChange(before.search, search)) {
+      window.scrollTo(0, 0);
+    }
   }, [pathname, search]);
 
   return null;
@@ -90,6 +124,7 @@ export function App() {
             <main className="flex-grow">
               <ErrorBoundary>
                 <Suspense fallback={<PageLoader />}>
+                  <FirstRenderSignal />
                   <Routes>
                     <Route path="/" element={<HomePage />} />
                     <Route path="/cong-cu" element={<ToolsCatalogPage />} />
