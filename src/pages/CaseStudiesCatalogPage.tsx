@@ -1,13 +1,11 @@
-import React, { useMemo, useState, useEffect, useCallback, useRef } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import React, { useMemo, useState, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowUpDown,
   Award,
   BookOpenCheck,
   Briefcase,
-  Check,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Filter,
@@ -32,6 +30,9 @@ import { caseStudyList, useCaseStudyList } from '../services/caseStudyList';
 import { CaseStudyCard } from '../components/CaseStudyCard';
 import { useSEO } from '../utils/useSEO';
 import { useTranslation } from '../i18n';
+import { useCatalogControls } from '../hooks/useCatalogControls';
+import { CatalogPagination } from '../components/catalog/CatalogPagination';
+import { CollapsibleGroup, OptionRow } from '../components/catalog/FilterControls';
 import { normalizeVietnamese } from '../utils/search';
 import {
   ALPHABET_LETTERS,
@@ -48,7 +49,6 @@ import {
   SortKey,
   ViewMode,
   buildCaseStudyIndex,
-  buildPaginationRange,
   matchesCaseStudyFilters,
   scoreCaseStudyQuery,
   splitParam,
@@ -73,114 +73,31 @@ const VALID_OUTCOMES = new Set<string>(OUTCOME_OPTIONS.map((o) => o.id));
 const VALID_INDUSTRIES = new Set<string>(INDUSTRY_CLUSTERS.map((c) => c.id));
 const VALID_FRAMEWORKS = new Set<string>(FRAMEWORK_CLUSTERS.map((c) => c.id));
 
-const CheckBox: React.FC<{ on: boolean }> = ({ on }) => (
-  <span
-    className={`w-3.5 h-3.5 border rounded flex items-center justify-center shrink-0 transition-colors ${
-      on ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-300 bg-white'
-    }`}
-  >
-    {on && <Check className="w-2.5 h-2.5 stroke-[3]" />}
-  </span>
-);
-
-const OptionRow: React.FC<{
-  on: boolean;
-  label: React.ReactNode;
-  count: number;
-  onClick: () => void;
-  title?: string;
-}> = ({ on, label, count, onClick, title }) => {
-  const disabled = !on && count === 0;
-  return (
-    <button
-      type="button"
-      role="checkbox"
-      aria-checked={on}
-      disabled={disabled}
-      title={title}
-      onClick={onClick}
-      className={`w-full flex items-center gap-2 py-1 px-1.5 rounded-md text-left transition-colors ${
-        on
-          ? 'text-brand-700 font-bold bg-brand-50 cursor-pointer'
-          : disabled
-            ? 'text-slate-400 cursor-not-allowed'
-            : 'text-ink-700 hover:bg-slate-50 hover:text-brand-600 cursor-pointer'
-      }`}
-    >
-      <CheckBox on={on} />
-      <span className="flex-1 min-w-0 truncate">{label}</span>
-      <span
-        className={`text-[10px] tabular-nums px-1.5 py-0.5 rounded-full ${
-          on ? 'bg-brand-100 text-brand-700 font-bold' : 'text-ink-400'
-        }`}
-      >
-        {count}
-      </span>
-    </button>
-  );
-};
-
-const CollapsibleGroup: React.FC<{
-  vi: string;
-  en: string;
-  zh: string;
-  open: boolean;
-  onToggle: () => void;
-  selected?: number;
-  onClear?: () => void;
-  tx: <T,>(v: { vi: T; en: T; zh?: T }) => T;
-  children: React.ReactNode;
-  topBorder?: boolean;
-}> = ({ vi, en, zh, open, onToggle, selected, onClear, tx, children, topBorder = true }) => (
-  <div className={topBorder ? 'pt-3 border-t border-slate-200/80' : ''}>
-    <div className="flex items-center justify-between gap-1 mb-1.5">
-      <button
-        type="button"
-        onClick={onToggle}
-        aria-expanded={open}
-        className="flex items-center gap-1.5 text-left group flex-1 min-w-0 cursor-pointer"
-      >
-        <ChevronDown
-          className={`w-3.5 h-3.5 text-ink-400 group-hover:text-brand-600 transition-transform shrink-0 ${
-            open ? '' : '-rotate-90'
-          }`}
-        />
-        <h4 className="text-[11px] font-extrabold uppercase tracking-wide text-ink-900 group-hover:text-brand-600 truncate">
-          {tx({ vi, en, zh })}
-        </h4>
-        {selected ? (
-          <span className="px-1.5 py-0.5 rounded-full bg-brand-600 text-white text-[9px] font-bold tabular-nums shrink-0 leading-none">
-            {selected}
-          </span>
-        ) : null}
-      </button>
-      {selected && onClear ? (
-        <button
-          type="button"
-          onClick={onClear}
-          className="text-[10px] font-semibold text-ink-500 hover:text-rose-600 shrink-0 cursor-pointer"
-        >
-          {tx({ vi: 'Bỏ chọn', en: 'Clear', zh: '清除' })}
-        </button>
-      ) : null}
-    </div>
-    {open && <div className="space-y-1 text-xs pt-0.5">{children}</div>}
-  </div>
-);
-
 export const CaseStudiesCatalogPage: React.FC = () => {
   const { lang, tx } = useTranslation();
-  const [searchParams, setSearchParams] = useSearchParams();
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const {
+    searchParams,
+    setSearchParams,
+    updateParams,
+    searchInput,
+    setSearchInput,
+    searchFocused,
+    setSearchFocused,
+    searchInputRef,
+    searchBoxRef,
+    copied,
+    copyLink,
+  } = useCatalogControls({
+    pushHistory: true,
+    searchDelayMs: 180,
+    onEscape: () => setMobileFilterOpen(false),
+  });
   const [showAllIndustries, setShowAllIndustries] = useState(false);
   const [showAllFrameworks, setShowAllFrameworks] = useState(false);
   const [industrySearch, setIndustrySearch] = useState('');
   const [frameworkSearch, setFrameworkSearch] = useState('');
   const [showAlphaBar, setShowAlphaBar] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [searchFocused, setSearchFocused] = useState(false);
-  const searchInputRef = useRef<HTMLInputElement>(null);
-  const searchBoxRef = useRef<HTMLDivElement>(null);
 
   const [openSections, setOpenSections] = useState<Record<SectionKey, boolean>>({
     scope: true,
@@ -252,73 +169,6 @@ export const CaseStudiesCatalogPage: React.FC = () => {
 
   const pageParam = Math.max(1, parseInt(searchParams.get('page') || '1', 10) || 1);
 
-  const [searchInput, setSearchInput] = useState(filters.q);
-  useEffect(() => {
-    setSearchInput(filters.q);
-  }, [filters.q]);
-
-  // Keyboard shortcuts: "/" focuses search, "Escape" closes dropdown/drawer
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      const isInput =
-        target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
-      if (e.key === '/' && !isInput) {
-        e.preventDefault();
-        searchInputRef.current?.focus();
-      } else if (e.key === 'Escape') {
-        setSearchFocused(false);
-        setMobileFilterOpen(false);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
-
-  // Close autocomplete on outside click
-  useEffect(() => {
-    const onClickOutside = (e: MouseEvent) => {
-      if (searchBoxRef.current && !searchBoxRef.current.contains(e.target as Node)) {
-        setSearchFocused(false);
-      }
-    };
-    document.addEventListener('mousedown', onClickOutside);
-    return () => document.removeEventListener('mousedown', onClickOutside);
-  }, []);
-
-  const updateParams = useCallback(
-    (mutate: (p: URLSearchParams) => void, resetPage = true) => {
-      setSearchParams(
-        (prev) => {
-          const next = new URLSearchParams(prev);
-          mutate(next);
-          if (resetPage) next.delete('page');
-          return next;
-        },
-        { replace: false }
-      );
-    },
-    [setSearchParams]
-  );
-
-  // Sync search input to URL with 180ms debounce
-  useEffect(() => {
-    if (searchInput === filters.q) return;
-    const id = window.setTimeout(() => {
-      setSearchParams(
-        (prev) => {
-          const next = new URLSearchParams(prev);
-          if (searchInput.trim()) next.set('q', searchInput.trim());
-          else next.delete('q');
-          next.delete('page');
-          return next;
-        },
-        { replace: true }
-      );
-    }, 180);
-    return () => window.clearTimeout(id);
-  }, [searchInput, filters.q, setSearchParams]);
-
   const toggleListParam = useCallback(
     (key: ListParamKey, val: string) => {
       updateParams((p) => {
@@ -372,14 +222,6 @@ export const CaseStudiesCatalogPage: React.FC = () => {
     },
     [searchParams, resetAll, setSearchParams, viewMode, casesPerPage]
   );
-
-  const copyFilterLink = useCallback(() => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(window.location.href).catch(() => {});
-    }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
-  }, []);
 
   // Filtered & sorted results
   const filteredCases = useMemo(() => {
@@ -472,17 +314,12 @@ export const CaseStudiesCatalogPage: React.FC = () => {
     return filteredCases.slice(start, start + casesPerPage);
   }, [filteredCases, safeCasePage, casesPerPage]);
 
-  const paginationRange = useMemo(
-    () => buildPaginationRange(safeCasePage, totalCasePages),
-    [safeCasePage, totalCasePages]
-  );
-
   const goToPage = useCallback(
     (pNum: number, scrollTop = false) => {
       updateParams((p) => {
         if (pNum <= 1) p.delete('page');
         else p.set('page', String(pNum));
-      }, false);
+      }, true);
       if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
     },
     [updateParams]
@@ -1224,7 +1061,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
                 <div className="ml-auto flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={copyFilterLink}
+                    onClick={copyLink}
                     className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-700 hover:underline cursor-pointer"
                   >
                     <Link2 className="w-3 h-3" />
@@ -1335,7 +1172,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
                 <div className="inline-flex items-center border border-slate-200 rounded-lg overflow-hidden bg-white">
                   <button
                     type="button"
-                    onClick={() => updateParams((p) => p.delete('view'), false)}
+                    onClick={() => updateParams((p) => p.delete('view'), true)}
                     aria-label={tx({ vi: 'Dạng lưới', en: 'Grid view', zh: '网格视图' })}
                     title={tx({ vi: 'Dạng lưới', en: 'Grid view', zh: '网格视图' })}
                     className={`p-1.5 cursor-pointer ${
@@ -1346,7 +1183,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
                   </button>
                   <button
                     type="button"
-                    onClick={() => updateParams((p) => p.set('view', 'list'), false)}
+                    onClick={() => updateParams((p) => p.set('view', 'list'), true)}
                     aria-label={tx({ vi: 'Dạng danh sách', en: 'List view', zh: '列表视图' })}
                     title={tx({ vi: 'Dạng danh sách', en: 'List view', zh: '列表视图' })}
                     className={`p-1.5 cursor-pointer ${
@@ -1405,51 +1242,7 @@ export const CaseStudiesCatalogPage: React.FC = () => {
                   </div>
                 )}
 
-                {/* Smart Ellipsis Pagination */}
-                {totalCasePages > 1 && (
-                  <div className="py-6 flex items-center justify-center gap-1.5 flex-wrap">
-                    <button
-                      type="button"
-                      disabled={safeCasePage <= 1}
-                      onClick={() => goToPage(Math.max(1, safeCasePage - 1), true)}
-                      aria-label={tx({ vi: 'Trang trước', en: 'Previous page', zh: '上一页' })}
-                      className="p-2 border border-slate-300 bg-white text-ink-600 rounded-lg hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-default"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                    </button>
-
-                    {paginationRange.map((entry, idx) =>
-                      entry === 'ellipsis' ? (
-                        <span key={`e-${idx}`} className="px-2 text-xs font-bold text-ink-400">
-                          …
-                        </span>
-                      ) : (
-                        <button
-                          key={entry}
-                          type="button"
-                          onClick={() => goToPage(entry, true)}
-                          className={`min-w-[36px] h-9 px-2.5 text-xs font-bold rounded-lg transition-all cursor-pointer tabular-nums ${
-                            safeCasePage === entry
-                              ? 'bg-brand-600 text-white shadow-xs'
-                              : 'bg-white border border-slate-300 text-ink-700 hover:bg-slate-50'
-                          }`}
-                        >
-                          {entry}
-                        </button>
-                      )
-                    )}
-
-                    <button
-                      type="button"
-                      disabled={safeCasePage >= totalCasePages}
-                      onClick={() => goToPage(Math.min(totalCasePages, safeCasePage + 1), true)}
-                      aria-label={tx({ vi: 'Trang sau', en: 'Next page', zh: '下一页' })}
-                      className="p-2 border border-slate-300 bg-white text-ink-600 rounded-lg hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-default"
-                    >
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                )}
+                <CatalogPagination page={safeCasePage} totalPages={totalCasePages} onChange={(n) => goToPage(n, true)} />
               </>
             ) : (
               <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">

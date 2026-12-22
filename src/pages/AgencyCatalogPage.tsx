@@ -1,15 +1,13 @@
-import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
+import React, { useState, useMemo, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Search,
   Filter,
   ChevronRight,
-  ChevronLeft,
   ChevronDown,
   RotateCcw,
   SlidersHorizontal,
   X,
-  Check,
   Sparkles,
   Building2,
   GraduationCap,
@@ -36,6 +34,9 @@ import catalogStats from '../data/catalogStats.json';
 import { useSEO } from '../utils/useSEO';
 import { AgencyCity, AgencySize, AgencyType } from '../types';
 import { useTranslation } from '../i18n';
+import { useCatalogControls } from '../hooks/useCatalogControls';
+import { CatalogPagination } from '../components/catalog/CatalogPagination';
+import { CollapsibleGroup, OptionRow } from '../components/catalog/FilterControls';
 import {
   ALPHABET_LETTERS,
   AgencyFilters,
@@ -56,7 +57,6 @@ import {
   TYPE_OPTIONS,
   ViewMode,
   buildAgencyIndex,
-  buildPaginationRange,
   matchesAgencyFilters,
   scoreAgencyQuery,
   sizeRank,
@@ -69,113 +69,31 @@ const PER_PAGE_OPTIONS = [24, 48, 96] as const;
 type ListParamKey = 'cat' | 'service' | 'city' | 'hq' | 'type' | 'size' | 'group' | 'era';
 type SectionKey = 'highlights' | 'cat' | 'service' | 'city' | 'hq' | 'type' | 'group' | 'size' | 'era';
 
-const CheckBox: React.FC<{ on: boolean }> = ({ on }) => (
-  <span
-    className={`w-3.5 h-3.5 border rounded flex items-center justify-center shrink-0 transition-colors ${
-      on ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-300 bg-white'
-    }`}
-  >
-    {on && <Check className="w-2.5 h-2.5 stroke-[3]" />}
-  </span>
-);
-
-const OptionRow: React.FC<{
-  on: boolean;
-  label: React.ReactNode;
-  count: number;
-  onClick: () => void;
-  title?: string;
-}> = ({ on, label, count, onClick, title }) => {
-  const disabled = !on && count === 0;
-  return (
-    <button
-      type="button"
-      role="checkbox"
-      aria-checked={on}
-      disabled={disabled}
-      title={title}
-      onClick={onClick}
-      className={`w-full flex items-center gap-2 py-1 px-1.5 rounded-md text-left transition-colors ${
-        on
-          ? 'text-brand-700 font-bold bg-brand-50'
-          : disabled
-            ? 'text-slate-400 cursor-not-allowed'
-            : 'text-ink-600 hover:bg-slate-50 hover:text-brand-600'
-      }`}
-    >
-      <CheckBox on={on} />
-      <span className="flex-1 min-w-0 truncate">{label}</span>
-      <span
-        className={`text-[10px] tabular-nums px-1.5 py-0.2 rounded-full ${
-          on ? 'bg-brand-100 text-brand-700 font-bold' : 'text-ink-400'
-        }`}
-      >
-        {count}
-      </span>
-    </button>
-  );
-};
-
-const CollapsibleGroup: React.FC<{
-  vi: string;
-  en: string;
-  zh: string;
-  open: boolean;
-  onToggle: () => void;
-  selected?: number;
-  onClear?: () => void;
-  tx: <T,>(v: { vi: T; en: T; zh?: T }) => T;
-  children: React.ReactNode;
-  topBorder?: boolean;
-}> = ({ vi, en, zh, open, onToggle, selected, onClear, tx, children, topBorder = true }) => (
-  <div className={topBorder ? 'pt-3 border-t border-slate-200/80' : ''}>
-    <div className="flex items-center justify-between gap-1 mb-1.5">
-      <button
-        type="button"
-        onClick={onToggle}
-        aria-expanded={open}
-        className="flex items-center gap-1.5 text-left group flex-1 min-w-0"
-      >
-        <ChevronDown
-          className={`w-3.5 h-3.5 text-ink-400 group-hover:text-brand-600 transition-transform shrink-0 ${
-            open ? '' : '-rotate-90'
-          }`}
-        />
-        <h4 className="text-[11px] font-extrabold uppercase tracking-wide text-ink-900 group-hover:text-brand-600 truncate">
-          {tx({ vi, en, zh })}
-        </h4>
-        {selected ? (
-          <span className="px-1.5 py-0.2 rounded-full bg-brand-600 text-white text-[9px] font-bold tabular-nums shrink-0">
-            {selected}
-          </span>
-        ) : null}
-      </button>
-      {selected && onClear ? (
-        <button
-          type="button"
-          onClick={onClear}
-          className="text-[10px] font-semibold text-ink-500 hover:text-rose-600 shrink-0"
-        >
-          {tx({ vi: 'Bỏ chọn', en: 'Clear', zh: '清除' })}
-        </button>
-      ) : null}
-    </div>
-    {open && <div className="space-y-1 text-xs pt-0.5">{children}</div>}
-  </div>
-);
-
 export const AgencyCatalogPage: React.FC = () => {
   const { tx, isEn } = useTranslation();
-  const [searchParams, setSearchParams] = useSearchParams();
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const {
+    searchParams,
+    setSearchParams,
+    updateParams,
+    searchInput,
+    setSearchInput,
+    searchFocused,
+    setSearchFocused,
+    searchInputRef,
+    searchBoxRef,
+    copied,
+    copyLink,
+  } = useCatalogControls({
+    onEscape: () => {
+      setMobileFilterOpen(false);
+      searchInputRef.current?.blur();
+    },
+  });
   const [showAllCats, setShowAllCats] = useState(false);
   const [showAllServices, setShowAllServices] = useState(false);
   const [serviceSearch, setServiceSearch] = useState('');
   const [showAlphaBar, setShowAlphaBar] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [searchFocused, setSearchFocused] = useState(false);
-  const searchInputRef = useRef<HTMLInputElement>(null);
-  const searchBoxRef = useRef<HTMLDivElement>(null);
 
   const [openSections, setOpenSections] = useState<Record<SectionKey, boolean>>({
     highlights: true,
@@ -240,69 +158,8 @@ export const AgencyCatalogPage: React.FC = () => {
 
   const pageParam = parseInt(searchParams.get('page') || '1', 10);
 
-  const [searchInput, setSearchInput] = useState(filters.q);
-  useEffect(() => {
-    setSearchInput(filters.q);
-  }, [filters.q]);
-
   const agencies = useAgencyList(Boolean(searchInput.trim()));
   const indexedAgencies = useMemo(() => buildAgencyIndex(agencies), [agencies]);
-
-  // Keyboard shortcut: "/" to focus search, "Escape" to close autocomplete/drawer
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      const isInput =
-        target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
-      if (e.key === '/' && !isInput) {
-        e.preventDefault();
-        searchInputRef.current?.focus();
-      } else if (e.key === 'Escape') {
-        setSearchFocused(false);
-        setMobileFilterOpen(false);
-        searchInputRef.current?.blur();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
-
-  // Close search autocomplete when clicking outside
-  useEffect(() => {
-    const onClickOutside = (e: MouseEvent) => {
-      if (searchBoxRef.current && !searchBoxRef.current.contains(e.target as Node)) {
-        setSearchFocused(false);
-      }
-    };
-    document.addEventListener('mousedown', onClickOutside);
-    return () => document.removeEventListener('mousedown', onClickOutside);
-  }, []);
-
-  const updateParams = useCallback(
-    (mutate: (p: URLSearchParams) => void, keepPage = false) => {
-      setSearchParams(
-        (prev) => {
-          const next = new URLSearchParams(prev);
-          mutate(next);
-          if (!keepPage) next.delete('page');
-          return next;
-        },
-        { replace: true },
-      );
-    },
-    [setSearchParams],
-  );
-
-  useEffect(() => {
-    if (searchInput === filters.q) return;
-    const id = window.setTimeout(() => {
-      updateParams((p) => {
-        if (searchInput.trim()) p.set('q', searchInput.trim());
-        else p.delete('q');
-      });
-    }, 250);
-    return () => window.clearTimeout(id);
-  }, [searchInput, filters.q, updateParams]);
 
   const toggleListValue = (key: ListParamKey, value: string) =>
     updateParams((p) => {
@@ -512,7 +369,6 @@ export const AgencyCatalogPage: React.FC = () => {
   const currentPage = Math.min(Math.max(1, Number.isNaN(pageParam) ? 1 : pageParam), totalPages);
   const startIdx = (currentPage - 1) * itemsPerPage;
   const paginatedAgencies = filteredEntries.slice(startIdx, startIdx + itemsPerPage).map((e) => e.agency);
-  const paginationRange = useMemo(() => buildPaginationRange(currentPage, totalPages), [currentPage, totalPages]);
 
   // Trilingual label helpers
   const cityLabel = (c: AgencyCity) => {
@@ -684,16 +540,6 @@ export const AgencyCatalogPage: React.FC = () => {
   const hasActiveFilters = activeChips.length > 0;
   const hasMultiSelectable =
     filters.cat.length > 1 || filters.service.length > 1 || filters.city.length > 1;
-
-  const copyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      /* ignore clipboard error */
-    }
-  };
 
   const visibleCats = showAllCats
     ? agencyCategories
@@ -1638,49 +1484,7 @@ export const AgencyCatalogPage: React.FC = () => {
               </div>
             )}
 
-            {/* Smart Ellipsis Pagination */}
-            {totalPages > 1 && (
-              <div className="flex flex-wrap items-center justify-center gap-1.5 pt-4">
-                <button
-                  type="button"
-                  disabled={currentPage <= 1}
-                  onClick={() => setPage(currentPage - 1)}
-                  className="p-2 rounded-lg border border-slate-200 bg-white text-ink-700 hover:border-brand-500 disabled:opacity-40 disabled:cursor-not-allowed"
-                  aria-label={tx({ vi: 'Trang trước', en: 'Previous page', zh: '上一页' })}
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                {paginationRange.map((item, idx) =>
-                  item === 'ellipsis' ? (
-                    <span key={`el-${idx}`} className="px-2 text-xs font-bold text-ink-400 select-none">
-                      …
-                    </span>
-                  ) : (
-                    <button
-                      key={item}
-                      type="button"
-                      onClick={() => setPage(item)}
-                      className={`min-w-[36px] h-9 px-2.5 rounded-lg text-xs font-bold border tabular-nums transition-colors ${
-                        item === currentPage
-                          ? 'bg-brand-600 text-white border-brand-600'
-                          : 'bg-white text-ink-700 border-slate-200 hover:border-brand-400'
-                      }`}
-                    >
-                      {item}
-                    </button>
-                  ),
-                )}
-                <button
-                  type="button"
-                  disabled={currentPage >= totalPages}
-                  onClick={() => setPage(currentPage + 1)}
-                  className="p-2 rounded-lg border border-slate-200 bg-white text-ink-700 hover:border-brand-500 disabled:opacity-40 disabled:cursor-not-allowed"
-                  aria-label={tx({ vi: 'Trang sau', en: 'Next page', zh: '下一页' })}
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            )}
+            <CatalogPagination page={currentPage} totalPages={totalPages} onChange={setPage} />
           </div>
         </div>
       </div>

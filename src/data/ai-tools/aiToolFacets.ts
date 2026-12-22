@@ -5,7 +5,6 @@ import {
   PLATFORM_OPTIONS,
   PlatformKey,
   TrilingualText,
-  buildPaginationRange,
   freeRank,
   splitParam,
 } from '../tools/toolFacets';
@@ -17,7 +16,7 @@ import {
  * Kiểu triển khai & độ mở, Đối tượng/Vai trò, Chi phí, Tiếng Việt, Mức độ, Nền tảng & A–Z.
  */
 
-export { ALPHABET_LETTERS, buildPaginationRange, freeRank, splitParam };
+export { ALPHABET_LETTERS, freeRank, splitParam };
 export type { PlatformKey, TrilingualText };
 
 export const AI_PRICING_OPTIONS = ['Miễn phí 100%', 'Freemium', 'Mã nguồn mở', 'Dùng thử / Trả phí'] as const;
