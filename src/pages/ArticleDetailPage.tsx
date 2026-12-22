@@ -16,9 +16,11 @@ import {
   ExternalLink,
   Globe
 } from 'lucide-react';
-import { articles } from '../data/articles';
+import articles from 'virtual:m2s/article-list';
 import { getCategoryDisplayName, resolveCategoryBySlugOrName } from '../data/categories';
 import { getArticleCover } from '../utils/imageGenerator';
+import { ContentDetailStatus } from '../components/ContentDetailStatus';
+import { useContentDetail } from '../services/contentDetail';
 import { ArticleCard } from '../components/ArticleCard';
 import { useSEO } from '../utils/useSEO';
 import { ReviewSection } from '../components/ReviewSection';
@@ -58,6 +60,9 @@ export const ArticleDetailPage: React.FC = () => {
     if (!slug) return undefined;
     return sortedPublishedArticles.find((a) => a.slug === slug);
   }, [slug, sortedPublishedArticles]);
+
+  const body = useContentDetail('blog', rawArticle?.slug);
+  const bodyHtml = body.status === 'ready' ? body.data.content : '';
 
   const article = useMemo(() => {
     if (!rawArticle) return undefined;
@@ -231,11 +236,11 @@ export const ArticleDetailPage: React.FC = () => {
   });
 
   const handleTranslateFullArticle = async () => {
-    if (!rawArticle || !article || !slug) return;
+    if (!rawArticle || !article || !slug || !bodyHtml) return;
     setTranslatingFull(true);
     setTranslateError('');
     try {
-      const sourcePlain = rawArticle.content
+      const sourcePlain = bodyHtml
         .replace(/<[^>]+>/g, ' ')
         .replace(/\s+/g, ' ')
         .trim()
@@ -482,7 +487,7 @@ export const ArticleDetailPage: React.FC = () => {
                         <div className="flex flex-wrap gap-2.5">
                           <button
                             type="button"
-                            disabled={translatingFull}
+                            disabled={translatingFull || !bodyHtml}
                             onClick={handleTranslateFullArticle}
                             className="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold inline-flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
                           >
@@ -508,11 +513,13 @@ export const ArticleDetailPage: React.FC = () => {
                       </div>
                     )}
                   </>
-                ) : (
+                ) : bodyHtml ? (
                   <div
                     className="article-prose text-sm sm:text-base text-ink-800 leading-relaxed"
-                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(rawArticle.content) }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(bodyHtml) }}
                   />
+                ) : (
+                  <ContentDetailStatus onRetry={body.status === 'error' ? body.retry : undefined} />
                 )}
 
                 <div className="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
@@ -671,7 +678,7 @@ export const ArticleDetailPage: React.FC = () => {
             <ArticleAiCompanion
               title={article.title}
               excerpt={article.excerpt}
-              contentHtml={enBodyHtml || rawArticle.content}
+              contentHtml={enBodyHtml || bodyHtml}
             />
 
             <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-5">

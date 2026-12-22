@@ -6,7 +6,7 @@ import {
   resolveCategoryBySlugOrName,
   resolveFormatBySlugOrName,
 } from '../data/categories';
-import { articles } from '../data/articles';
+import articles from 'virtual:m2s/article-list';
 import { ArticleCard } from '../components/ArticleCard';
 import { CategoryTopicMap } from '../components/CategoryTopicMap';
 import { articleMatchesLeaf, findTopicLeaf, getTopicMap, TopicMapLeaf } from '../data/topicMaps';

@@ -4,12 +4,12 @@ import { ChevronRight, FileText } from 'lucide-react';
 import { ArticleCard } from '../ArticleCard';
 import { categories } from '../../data/categories';
 import { useTranslation, localizeCategory } from '../../i18n';
-import type { Article } from '../../types';
+import type { ArticleListItem } from '../../types';
 
 const PAGE = 12;
 
 /** Bài mới nhất, lọc nhanh theo chuyên mục ngay trên trang chủ. */
-export const HomeLatestArticles: React.FC<{ articles: Article[] }> = ({ articles }) => {
+export const HomeLatestArticles: React.FC<{ articles: ArticleListItem[] }> = ({ articles }) => {
   const { lang, isEn, tx } = useTranslation();
   const [activeCat, setActiveCat] = useState<string>('');
   const [limit, setLimit] = useState(PAGE);

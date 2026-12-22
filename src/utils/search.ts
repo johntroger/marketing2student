@@ -1,4 +1,4 @@
-import { Agency, Article, MarketingCaseStudy, MarketingTool } from '../types';
+import { Agency, ArticleListItem, CaseStudyListItem, MarketingTool } from '../types';
 
 /**
  * Remove Vietnamese accents and normalize for flexible search
@@ -17,7 +17,7 @@ export function normalizeVietnamese(str: string): string {
 /**
  * Check if an article matches a search query with accent-insensitive and word-by-word matching
  */
-export function matchArticle(item: Article, query: string): boolean {
+export function matchArticle(item: ArticleListItem, query: string): boolean {
   if (!query || !query.trim()) return true;
 
   const rawQuery = query.toLowerCase().trim();
@@ -65,13 +65,13 @@ export function matchArticle(item: Article, query: string): boolean {
 /**
  * Score and rank matching articles for quick search dropdown / autocomplete
  */
-export function searchArticles(items: Article[], query: string, limit = 8): Article[] {
+export function searchArticles(items: ArticleListItem[], query: string, limit = 8): ArticleListItem[] {
   if (!query || !query.trim()) return [];
 
   const normQuery = normalizeVietnamese(query);
   const queryTokens = normQuery.split(/\s+/).filter(Boolean);
 
-  const scored: { item: Article; score: number }[] = [];
+  const scored: { item: ArticleListItem; score: number }[] = [];
 
   for (const item of items) {
     const normTitle = normalizeVietnamese(item.title);
@@ -171,7 +171,7 @@ export function searchTools(items: MarketingTool[], query: string, limit = 6): M
   return scored.slice(0, limit).map((s) => s.item);
 }
 
-export function matchCaseStudy(item: MarketingCaseStudy, query: string): boolean {
+export function matchCaseStudy(item: CaseStudyListItem, query: string): boolean {
   if (!query || !query.trim()) return true;
   const normQuery = normalizeVietnamese(query);
   const full = normalizeVietnamese(
@@ -183,14 +183,14 @@ export function matchCaseStudy(item: MarketingCaseStudy, query: string): boolean
 }
 
 export function searchCaseStudies(
-  items: MarketingCaseStudy[],
+  items: CaseStudyListItem[],
   query: string,
   limit = 6
-): MarketingCaseStudy[] {
+): CaseStudyListItem[] {
   if (!query || !query.trim()) return [];
   const normQuery = normalizeVietnamese(query);
   const tokens = normQuery.split(/\s+/).filter(Boolean);
-  const scored: { item: MarketingCaseStudy; score: number }[] = [];
+  const scored: { item: CaseStudyListItem; score: number }[] = [];
 
   for (const item of items) {
     const normTitle = normalizeVietnamese(`${item.title} ${item.titleEn || ''} ${item.titleZh || ''}`);

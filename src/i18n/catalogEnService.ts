@@ -1,5 +1,5 @@
 import type {
-  Article,
+  ArticleListItem,
   ArticleFormat,
   ArticleFormatInfo,
   CategoryInfo,
@@ -54,6 +54,19 @@ export function ensureEnglishCatalogLoaded(): Promise<void> {
       });
   }
   return loadingCatalogEnPromise;
+}
+
+let catalogEnTried = false;
+
+/**
+ * Dùng trong Suspense: trang EN/ZH chờ bản dịch trước khi vẽ, nếu không các useMemo theo `lang`
+ * giữ mãi tên tiếng Việt. Tải lỗi thì vẫn cho vẽ bằng tiếng Việt.
+ */
+export function suspendUntilEnglishCatalog(lang: SupportedLanguage): void {
+  if (lang === 'vi' || cachedCatalogEn || catalogEnTried) return;
+  throw ensureEnglishCatalogLoaded().then(() => {
+    catalogEnTried = true;
+  });
 }
 
 const BLOG_CATEGORIES_EN: Record<string, { name: string; shortName: string; description: string }> = {
@@ -711,7 +724,7 @@ export function localizeBookCategory(bc: BookCategoryInfo, lang?: SupportedLangu
   };
 }
 
-export function localizeArticle(article: Article, lang?: SupportedLanguage): Article {
+export function localizeArticle(article: ArticleListItem, lang?: SupportedLanguage): ArticleListItem {
   const active = lang || getLanguage();
   if (active === 'vi') return article;
   if (!cachedCatalogEn) {

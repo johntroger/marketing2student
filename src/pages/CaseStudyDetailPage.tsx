@@ -24,13 +24,12 @@ import {
 import {
   CASE_STUDY_CATEGORIES,
   CASE_STUDY_ERAS,
-  caseStudies,
   getCaseStudyCategoryById,
   getCaseStudyEraId,
-} from '../data/caseStudies';
+} from '../data/caseStudyMeta';
 import { sanitizeHtml } from '../utils/sanitizeHtml';
-import { articles } from '../data/articles';
-import { allPlatformTools } from '../services/platformTools';
+import { useContentDetail, type ContentDetail } from '../services/contentDetail';
+import { ContentDetailStatus } from '../components/ContentDetailStatus';
 import { CmoDilemmaBox } from '../components/CmoDilemmaBox';
 import { VneUnlockGate } from '../components/VneUnlockGate';
 import { ArticleAiCompanion } from '../components/ArticleAiCompanion';
@@ -41,19 +40,38 @@ import { useTranslation } from '../i18n';
 import { getCaseStudyOverride } from '../i18n/staticContentOverrides';
 
 export const CaseStudyDetailPage: React.FC = () => {
-  const { lang, tx } = useTranslation();
   const { slug } = useParams<{ slug: string }>();
+  const detail = useContentDetail('case-study', slug);
 
-  const rawItem = useMemo(() => caseStudies.find((c) => c.slug === slug), [slug]);
+  if (detail.status === 'missing') return <Navigate to="/case-study" replace />;
+  if (detail.status === 'ready') return <CaseStudyDetailView {...detail.data} />;
+  return (
+    <div className="min-h-screen bg-slate-50/70">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+        <ContentDetailStatus onRetry={detail.status === 'error' ? detail.retry : undefined} />
+      </div>
+    </div>
+  );
+};
+
+type CaseStudyDetailData = Extract<ContentDetail<'case-study'>, { status: 'ready' }>['data'];
+
+const CaseStudyDetailView: React.FC<CaseStudyDetailData> = ({
+  item: rawItem,
+  relatedCases,
+  relatedArticles,
+  relatedTools,
+}) => {
+  const { lang, tx } = useTranslation();
+  const slug = rawItem.slug;
   const caseOverride = useMemo(() => getCaseStudyOverride(slug, lang), [slug, lang]);
   const activeOverride = useMemo(
     () =>
       caseOverride ??
-      (lang === 'en' || lang === 'zh' ? rawItem?.localizedBody?.[lang] : undefined),
+      (lang === 'en' || lang === 'zh' ? rawItem.localizedBody?.[lang] : undefined),
     [caseOverride, lang, rawItem],
   );
   const item = useMemo(() => {
-    if (!rawItem) return undefined;
     if (!activeOverride) {
       return {
         ...rawItem,
@@ -101,51 +119,21 @@ export const CaseStudyDetailPage: React.FC = () => {
     };
   }, [rawItem, activeOverride, lang]);
 
-  const relatedCases = useMemo(() => {
-    if (!item) return [];
-    return caseStudies
-      .filter((c) => c.slug !== item.slug)
-      .sort((a, b) => {
-        const scoreA =
-          (a.academicCategorySlug === item.academicCategorySlug ? 2 : 0) +
-          (a.scope === item.scope ? 1 : 0);
-        const scoreB =
-          (b.academicCategorySlug === item.academicCategorySlug ? 2 : 0) +
-          (b.scope === item.scope ? 1 : 0);
-        return scoreB - scoreA;
-      })
-      .slice(0, 3);
-  }, [item]);
-
-  const relatedArticles = useMemo(() => {
-    if (!item?.relatedArticleSlugs?.length) return [];
-    return articles.filter((a) => item.relatedArticleSlugs?.includes(a.slug)).slice(0, 3);
-  }, [item]);
-
-  const relatedTools = useMemo(() => {
-    if (!item?.relatedToolSlugs?.length) return [];
-    return allPlatformTools.filter((t) => item.relatedToolSlugs?.includes(t.slug)).slice(0, 3);
-  }, [item]);
-
-  const category = item ? getCaseStudyCategoryById(item.academicCategorySlug) : undefined;
+  const category = getCaseStudyCategoryById(item.academicCategorySlug);
 
   useSEO({
-    title: item
-      ? lang === 'zh'
+    title:
+      lang === 'zh'
         ? `${item.title} | 经典营销案例`
         : lang === 'en'
           ? `${item.title} | Case Study`
-          : `${item.title} | Case Study Marketing`
-      : 'Case Study Marketing',
-    description: item ? item.executiveSummary : '',
-    keywords: item ? [item.brand, ...item.frameworksUsed, 'case study marketing'] : [],
-    canonicalUrl: item
-      ? `https://marketing2student.com/case-study/${item.slug}`
-      : 'https://marketing2student.com/case-study',
+          : `${item.title} | Case Study Marketing`,
+    description: item.executiveSummary,
+    keywords: [item.brand, ...item.frameworksUsed, 'case study marketing'],
+    canonicalUrl: `https://marketing2student.com/case-study/${item.slug}`,
     ogType: 'article',
-    modifiedTime: item?.verifiedAt,
-    jsonLdSchemas: item
-      ? [
+    modifiedTime: item.verifiedAt,
+    jsonLdSchemas: [
           {
             '@context': 'https://schema.org',
             '@type': 'Article',
@@ -176,13 +164,8 @@ export const CaseStudyDetailPage: React.FC = () => {
               },
             ],
           },
-        ]
-      : [],
+    ],
   });
-
-  if (!item) {
-    return <Navigate to="/case-study" replace />;
-  }
 
   const outcomeBadge = {
     iconic_success: {

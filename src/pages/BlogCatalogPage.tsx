@@ -13,7 +13,7 @@ import {
   BookOpen
 } from 'lucide-react';
 import { ArticleCard } from '../components/ArticleCard';
-import { articles } from '../data/articles';
+import articles from 'virtual:m2s/article-list';
 import { digitalMarketingStrategyMap } from '../data/digitalMarketingStrategyMap';
 import {
   articleFormats,

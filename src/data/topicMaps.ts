@@ -1,4 +1,4 @@
-import type { Article } from '../types';
+import type { ArticleListItem } from '../types';
 import { digitalMarketingStrategyMap } from './digitalMarketingStrategyMap';
 
 /**
@@ -756,7 +756,7 @@ export const normalizeTopicKey = (value: string): string =>
     .trim();
 
 /** Bài viết thuộc một chủ đề con: khớp slug khai báo hoặc khớp thẻ với tên / tagAliases. */
-export function articleMatchesLeaf(article: Article, leaf: TopicMapLeaf): boolean {
+export function articleMatchesLeaf(article: ArticleListItem, leaf: TopicMapLeaf): boolean {
   if (leaf.articleSlugs?.includes(article.slug)) return true;
   const keys = new Set([leaf.name, ...(leaf.tagAliases || [])].map(normalizeTopicKey));
   return (article.tags || []).some((tag) => keys.has(normalizeTopicKey(tag)));

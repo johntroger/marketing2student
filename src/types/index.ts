@@ -47,6 +47,9 @@ export interface Article {
   sourceVerifiedAt?: string;
 }
 
+/** Bài viết không kèm nội dung, dùng cho danh sách, thẻ và tìm kiếm. */
+export type ArticleListItem = Omit<Article, 'content'>;
+
 export interface StudentProject {
   id: string;
   wpId: number;
@@ -275,6 +278,21 @@ export interface MarketingCaseStudy {
   sources: CaseStudySource[];
   verifiedAt: string;
 }
+
+/** Case study rút gọn cho danh sách, thẻ và tìm kiếm. */
+export type CaseStudyListItem = Pick<
+  MarketingCaseStudy,
+  | 'id' | 'slug' | 'brand' | 'scope' | 'outcome' | 'academicCategorySlug'
+  | 'title' | 'titleEn' | 'titleZh'
+  | 'executiveSummary' | 'executiveSummaryEn' | 'executiveSummaryZh'
+  | 'industry' | 'industryEn' | 'industryZh'
+  | 'countryOrRegion' | 'countryOrRegionEn' | 'countryOrRegionZh'
+  | 'headlineMetric' | 'headlineMetricEn' | 'headlineMetricZh'
+  | 'eraOrYear' | 'milestoneYear' | 'frameworksUsed'
+> & {
+  /** Nhóm lọc tính sẵn khi build, vì phép phân nhóm cần cả tên tiếng Anh. */
+  facets?: { region: string; industries: string[]; frameworks: string[] };
+};
 
 export interface CaseStudyCategoryInfo {
   id: CaseStudyAcademicCategoryId;

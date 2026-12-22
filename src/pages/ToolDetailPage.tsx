@@ -25,7 +25,7 @@ import {
 import { marketingTools } from '../data/tools';
 import { aiTools } from '../data/aiTools';
 import { allPlatformTools } from '../services/platformTools';
-import { articles } from '../data/articles';
+import articles from 'virtual:m2s/article-list';
 import { ToolCard } from '../components/ToolCard';
 import { ArticleCard } from '../components/ArticleCard';
 import { ReviewSection } from '../components/ReviewSection';

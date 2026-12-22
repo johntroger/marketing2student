@@ -47,7 +47,7 @@ import catalogStats from '../data/catalogStats.json';
 import { categories } from '../data/categories';
 import { searchAgencies, searchArticles, searchCaseStudies, searchTools } from '../utils/search';
 import { getPublishedArticles } from '../utils/blog';
-import type { Article, MarketingTool, MarketingCaseStudy, Agency } from '../types';
+import type { ArticleListItem, MarketingTool, CaseStudyListItem, Agency } from '../types';
 import type { MarketingBook } from '../services/booksCatalogCore';
 import {
   CADENCE_META,
@@ -202,10 +202,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
   };
 
   const [searchPools, setSearchPools] = useState<{
-    articles: Article[];
+    articles: ArticleListItem[];
     tools: MarketingTool[];
     books: MarketingBook[];
-    caseStudies: MarketingCaseStudy[];
+    caseStudies: CaseStudyListItem[];
     agencies: Agency[];
   } | null>(null);
 
@@ -214,18 +214,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
     if (!shouldLoadSearch || searchPools) return;
     let cancelled = false;
     Promise.all([
-      import('../data/articles'),
+      import('virtual:m2s/article-list'),
       import('../services/platformTools'),
       import('../services/booksCatalogCore'),
-      import('../data/caseStudies'),
+      import('../services/caseStudyList').then((m) => m.loadCaseStudyTranslations()),
       import('../data/agencies'),
-    ]).then(([artMod, toolsMod, booksMod, csMod, agMod]) => {
+    ]).then(([artMod, toolsMod, booksMod, caseStudies, agMod]) => {
       if (cancelled) return;
       setSearchPools({
-        articles: getPublishedArticles(artMod.articles),
+        articles: getPublishedArticles(artMod.default),
         tools: toolsMod.allPlatformTools,
         books: booksMod.getStaticMarketingBooks(),
-        caseStudies: csMod.caseStudies,
+        caseStudies,
         agencies: agMod.agencies,
       });
     });

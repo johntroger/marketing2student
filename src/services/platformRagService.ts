@@ -1,6 +1,6 @@
-import { articles } from '../data/articles';
+import articles from 'virtual:m2s/article-list';
 import { allPlatformTools } from './platformTools';
-import { caseStudies } from '../data/caseStudies';
+import caseStudies from 'virtual:m2s/case-list';
 import { getStaticMarketingBooks } from './booksCatalogCore';
 import { getPublishedArticles } from '../utils/blog';
 import { normalizeVietnamese } from '../utils/search';

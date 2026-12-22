@@ -21,7 +21,7 @@ import {
 import { AdminLibraryManager } from '../components/AdminLibraryManager';
 import { useAuth } from '../context/AuthContext';
 import { aiTools } from '../data/aiTools';
-import { articles } from '../data/articles';
+import articles from 'virtual:m2s/article-list';
 import { marketingTools } from '../data/tools';
 import { SUPER_ADMIN_EMAILS } from '../services/adminEmails';
 import {
