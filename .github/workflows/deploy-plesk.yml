@@ -140,19 +140,7 @@ jobs:
         if: env.PLESK_WEBHOOK != ''
         run: |
           sleep 3
-          if curl -fsS --retry 3 --retry-delay 3 -X POST "$PLESK_WEBHOOK"; then
-            echo "Webhook triggered (TLS verified)"
-          else
-            # 60/35/51: chứng chỉ không hợp lệ. Vẫn gọi để không chặn triển khai, nhưng lượt gọi này không chống được giả mạo máy chủ.
-            CODE=$?
-            case "$CODE" in
-              35|51|60)
-                echo "::warning::Chứng chỉ TLS của webhook Plesk không hợp lệ (curl $CODE). Hãy cài chứng chỉ cho Plesk rồi bỏ nhánh -k này."
-                curl -fsS -k --retry 3 --retry-delay 3 -X POST "$PLESK_WEBHOOK" && echo "Webhook triggered (TLS NOT verified)"
-                ;;
-              *) exit "$CODE" ;;
-            esac
-          fi
+          curl -fsS --retry 3 --retry-delay 3 -X POST "$PLESK_WEBHOOK" && echo "Webhook triggered"
 
       - name: 10. Verify live deployment build-info
         run: |

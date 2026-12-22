@@ -1,18 +1,12 @@
 rules_version = '2';
 
-// Quy tắc Firestore cho phần dữ liệu của Marketing2Student (tiền tố m2s_ và bình luận m2s_*).
-//
-// CẢNH BÁO: project Firebase `vibelab-store` dùng chung với web khác, còn mỗi project chỉ có
-// MỘT bộ quy tắc. KHÔNG dán đè cả tệp này lên Firebase Console. Hãy chép phần giữa hai dòng
-// "BẮT ĐẦU M2S" và "KẾT THÚC M2S" vào bộ quy tắc đang chạy, và bỏ mọi quy tắc rộng kiểu
-// `match /{document=**} { allow read, write: if true; }`: Firestore cho phép khi chỉ cần MỘT
-// quy tắc khớp, nên quy tắc rộng làm toàn bộ phần dưới mất tác dụng.
+// Toàn bộ quy tắc Firestore của project `vibelab-store`, đã ghép với bộ chạy trước 22/12/2026.
+// Project dùng chung với web khác; web đó chỉ dùng `reviews`, và quyền của nó được giữ nguyên bên dưới.
+// Nếu trên Firebase Console có bộ dữ liệu không nằm trong tệp này thì phải chép thêm vào trước khi dán đè.
 // Cách thử và cách áp dụng: docs/FIRESTORE_RULES_CHECKLIST.md.
 
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // ===== BẮT ĐẦU M2S =====
 
     function m2sSignedIn() {
       return request.auth != null;
@@ -165,23 +159,25 @@ service cloud.firestore {
             && (m2sOwnsHandle(removed[0].authorHandle) || m2sOwnsHandle(key.split('__')[0]) || m2sIsAdmin()));
     }
 
-    // Bộ sưu tập `reviews` dùng chung với web khác: phần này chỉ mở cho bình luận m2s_*.
-    match /reviews/{reviewId} {
-      allow read: if resource.data.productSlug >= 'm2s_' && resource.data.productSlug < 'm2s`';
-      allow create: if m2sSignedIn()
-        && request.resource.data.productSlug is string
-        && request.resource.data.productSlug.matches('m2s_.+')
-        && request.resource.data.userId == request.auth.uid
-        && request.resource.data.rating is int
-        && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
-        && request.resource.data.comment is string
-        && request.resource.data.comment.size() >= 1 && request.resource.data.comment.size() <= 5000
-        && m2sText(request.resource.data, 'userName', 200)
-        && request.resource.data.createdAt == request.time;
-      allow delete: if resource.data.productSlug.matches('m2s_.+')
-        && (m2sIsAdmin() || (m2sSignedIn() && resource.data.userId == request.auth.uid));
+    // `reviews` dùng chung với web khác: bình luận m2s_* bị kiểm tra chặt, còn lại giữ như quy tắc cũ.
+    function m2sReviewSlug(data) {
+      return data.get('productSlug', '') is string && data.get('productSlug', '').matches('m2s_.*');
     }
 
-    // ===== KẾT THÚC M2S =====
+    function m2sValidReview(data) {
+      return data.userId == request.auth.uid
+        && data.rating is int && data.rating >= 1 && data.rating <= 5
+        && data.comment is string && data.comment.size() >= 1 && data.comment.size() <= 5000
+        && m2sText(data, 'userName', 200)
+        && data.createdAt == request.time;
+    }
+
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if m2sSignedIn()
+        && (!m2sReviewSlug(request.resource.data) || m2sValidReview(request.resource.data));
+      allow delete: if m2sReviewSlug(resource.data)
+        && (m2sIsAdmin() || (m2sSignedIn() && resource.data.userId == request.auth.uid));
+    }
   }
 }
