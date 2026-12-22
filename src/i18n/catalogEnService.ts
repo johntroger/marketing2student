@@ -200,7 +200,7 @@ const TOOL_CATEGORIES_EN: Record<string, { name: string; description: string }> 
   // AI Tool Categories
   'vietnam-ai-tools': {
     name: 'Vietnam AI Tools (Make-in-VN)',
-    description: '26+ Vietnamese-built AI platforms: AI Hay, Vbee, FPT.AI, Viettel AI, VNPT AI, GreenNode, Filum AI, PREP AI, eJOY, AIKTP, ELSA Speak.',
+    description: '46+ Vietnamese-built AI platforms: AI Hay, Vbee, FPT.AI, Viettel AI, VNPT AI, VinAI, GreenNode, Filum AI, Base.vn, MISA, Pancake, TopCV, ELSA Speak.',
   },
   'llm-chatbots': {
     name: 'Foundation LLMs & AI Chatbots',
@@ -208,7 +208,7 @@ const TOOL_CATEGORIES_EN: Record<string, { name: string; description: string }> 
   },
   'ai-research-academic': {
     name: 'AI for Academic Research & SLR',
-    description: '46+ Q1/Q2 research AI tools: citation mapping, PRISMA SLR (Rayyan, ASReview), VOSviewer, qualitative coding, and APA 7 checks.',
+    description: '105+ Q1/Q2 research & study AI tools: citation graphs, PRISMA SLR, Deep Research, VOSviewer, qualitative coding, STEM tutors, and APA 7 checks.',
   },
   'ai-writing-content': {
     name: 'AI Copywriting, Editing & Translation',
@@ -436,7 +436,7 @@ const TOOL_CATEGORIES_ZH: Record<string, { name: string; description: string }> 
   },
   'vietnam-ai-tools': {
     name: '越南本土 AI 工具',
-    description: 'AI Hay、Vbee、FPT.AI、Viettel AI、VNPT AI、Filum AI、AIKTP 等越南 AI 平台。',
+    description: '收录 46+ 款越南本土 AI 平台：AI Hay、Vbee、FPT.AI、Viettel AI、VNPT AI、VinAI、Base.vn、MISA、Pancake、TopCV 等。',
   },
   'llm-chatbots': {
     name: '基础大模型与 AI 聊天助手',
@@ -444,7 +444,7 @@ const TOOL_CATEGORIES_ZH: Record<string, { name: string; description: string }> 
   },
   'ai-research-academic': {
     name: '学术研究与文献综述 AI',
-    description: '引文图谱、PRISMA 系统综述、VOSviewer、质性编码与 APA 7 核查工具。',
+    description: '收录 105+ 款科研与学习 AI 工具：引文图谱、PRISMA 系统综述、深度研究、VOSviewer、质性编码与 APA 7 核查。',
   },
   'ai-writing-content': {
     name: 'AI 文案、编辑与翻译',

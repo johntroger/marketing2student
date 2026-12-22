@@ -21,13 +21,16 @@ import { expansionAiImageDesignTools } from './ai-tools/expansionAiImageDesign';
 import { expansionAiVideoAvatarTools } from './ai-tools/expansionAiVideoAvatar';
 import { expansionAiAudioMusicTools } from './ai-tools/expansionAiAudioMusic';
 import { expansionAiSlidesProductivityTools } from './ai-tools/expansionAiSlidesProductivity';
+import { expansionAiResearchAcademicTools } from './ai-tools/expansionAiResearchAcademic';
+import { expansionAiCodingAgentsTools } from './ai-tools/expansionAiCodingAgents';
+import { expansionVietnamAndVerticalAiTools } from './ai-tools/expansionVietnamAndVerticalAi';
 
 export const aiToolCategories: ToolCategoryInfo[] = [
   {
     id: 'vietnam-ai-tools',
     slug: 'vietnam-ai-tools',
     name: 'Công cụ AI Việt Nam (Make-in-VN)',
-    description: 'Hệ sinh thái 26+ công cụ AI do người Việt phát triển: AI Hay, Vbee, FPT.AI, Viettel AI, VNPT AI, GreenNode, Filum AI, PREP AI, eJOY, AIKTP, ELSA Speak.',
+    description: 'Hệ sinh thái 46+ công cụ AI do người Việt phát triển: AI Hay, Vbee, FPT.AI, Viettel AI, VNPT AI, GreenNode, Filum AI, PREP AI, eJOY, AIKTP, ELSA Speak, VinAI, Base.vn, MISA, Pancake, TopCV.',
     iconName: 'Flag'
   },
   {
@@ -41,7 +44,7 @@ export const aiToolCategories: ToolCategoryInfo[] = [
     id: 'ai-research-academic',
     slug: 'ai-research-academic',
     name: 'AI Nghiên cứu Khoa học & Học tập',
-    description: 'Trọn bộ 46+ công cụ AI cho NCKH chuẩn Q1/Q2: Tìm kiếm đệ quy, PRISMA SLR (Rayyan, ASReview), VOSviewer, Định tính (ATLAS.ti, MAXQDA), Thống kê R & Kiểm định APA 7.',
+    description: 'Trọn bộ 105+ công cụ AI cho NCKH chuẩn Q1/Q2 & Học tập: Connected Papers, ResearchRabbit, PRISMA SLR, VOSviewer, Định tính, Thống kê R, Deep Research & Kiểm định APA 7.',
     iconName: 'GraduationCap'
   },
   {
@@ -152,6 +155,9 @@ export const aiTools: MarketingTool[] = [
   ...expansionAiVideoAvatarTools,
   ...expansionAiAudioMusicTools,
   ...expansionAiSlidesProductivityTools,
+  ...expansionAiResearchAcademicTools,
+  ...expansionAiCodingAgentsTools,
+  ...expansionVietnamAndVerticalAiTools,
 ].map((t) => ({ ...t, isAiTool: true })).sort((a, b) => a.id - b.id);
 
 export const allPlatformTools: MarketingTool[] = [...marketingTools, ...aiTools];
