@@ -155,7 +155,7 @@ const ARTICLE_FORMATS_EN: Record<string, { name: string; description: string }> 
 const TOOL_CATEGORIES_EN: Record<string, { name: string; description: string }> = {
   'vietnam-martech': {
     name: 'Vietnam Martech (Make-in-VN)',
-    description: '139+ Make-in-Vietnam tools: Social Listening, CDP, CRM, DMS, Omnichannel POS, OOH/Wi-Fi, Web Hosting, VietQR, Affiliate & Local Reports.',
+    description: '185+ Make-in-Vietnam tools: Social Listening, CDP, CRM, DMS, Omnichannel POS, OOH/Wi-Fi, Web Hosting, VietQR, Affiliate & Local Reports.',
   },
   'seo-keyword-research': {
     name: 'SEO & Keyword Research',
@@ -368,7 +368,7 @@ const ARTICLE_FORMATS_ZH: Record<string, { name: string; description: string }> 
 const TOOL_CATEGORIES_ZH: Record<string, { name: string; description: string }> = {
   'vietnam-martech': {
     name: '越南本土营销技术',
-    description: '越南本土营销工具：社媒聆听、CDP、CRM、DMS、POS、户外广告与本地报告。',
+    description: '185+ 款越南本土营销工具：社媒聆听、CDP、CRM、DMS、POS、户外广告、支付与本地报告。',
   },
   'seo-keyword-research': {
     name: 'SEO 与关键词研究',
@@ -692,11 +692,26 @@ export function localizeTool(tool: MarketingTool, lang?: SupportedLanguage): Mar
   }
   const enEntry = cachedCatalogEn?.tools?.[tool.slug];
   const locCat = active === 'zh' ? TOOL_CATEGORIES_ZH[tool.categorySlug] || TOOL_CATEGORIES_EN[tool.categorySlug] : TOOL_CATEGORIES_EN[tool.categorySlug];
-  const tagline = enEntry?.tagline || tool.tagline;
-  const excerpt = enEntry?.excerpt || tool.excerpt;
-  const pricingDetail = enEntry?.pricingDetail || tool.pricingDetail;
-  const studentTip = enEntry?.studentTip || tool.studentTip;
-  const limitations = enEntry?.limitations || tool.limitations;
+  const tagline =
+    active === 'zh'
+      ? tool.taglineZh || enEntry?.tagline || tool.taglineEn || tool.tagline
+      : tool.taglineEn || enEntry?.tagline || tool.tagline;
+  const excerpt =
+    active === 'zh'
+      ? tool.excerptZh || enEntry?.excerpt || tool.excerptEn || tool.excerpt
+      : tool.excerptEn || enEntry?.excerpt || tool.excerpt;
+  const pricingDetail =
+    active === 'zh'
+      ? tool.pricingDetailZh || enEntry?.pricingDetail || tool.pricingDetailEn || tool.pricingDetail
+      : tool.pricingDetailEn || enEntry?.pricingDetail || tool.pricingDetail;
+  const studentTip =
+    active === 'zh'
+      ? tool.studentTipZh || enEntry?.studentTip || tool.studentTipEn || tool.studentTip
+      : tool.studentTipEn || enEntry?.studentTip || tool.studentTip;
+  const limitations =
+    active === 'zh'
+      ? tool.limitationsZh || enEntry?.limitations || tool.limitationsEn || tool.limitations
+      : tool.limitationsEn || enEntry?.limitations || tool.limitations;
   const catName = locCat?.name || tool.category;
   const pricingLoc = localizePricingLabel(tool.pricing, active);
   const levelLoc = localizeLevelLabel(tool.level, active);

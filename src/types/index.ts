@@ -139,6 +139,18 @@ export interface MarketingTool {
   relatedArticleSlugs?: string[];
   /** [Long-form SEO Body] Nội dung bài viết HTML chuyên sâu (nếu muốn xuất bản bài review dài 1.000–2.000 từ) */
   contentHtml?: string;
+
+  // --- Trường đa ngôn ngữ nội tuyến (VI / EN / ZH) ---
+  taglineEn?: string;
+  taglineZh?: string;
+  excerptEn?: string;
+  excerptZh?: string;
+  pricingDetailEn?: string;
+  pricingDetailZh?: string;
+  studentTipEn?: string;
+  studentTipZh?: string;
+  limitationsEn?: string;
+  limitationsZh?: string;
 }
 
 export interface ToolCategoryInfo {

@@ -17,13 +17,24 @@ import { b2bCdpRetentionTools } from './tools/b2bCdpRetention';
 import { martechDec2026ATools } from './tools/martechDec2026A';
 import { martechDec2026BTools } from './tools/martechDec2026B';
 import { martechDec2026CTools } from './tools/martechDec2026C';
+import { expansionSeoTools } from './tools/expansionSeo';
+import { expansionAnalyticsTools } from './tools/expansionAnalytics';
+import { expansionCrmEmailTools } from './tools/expansionCrmEmail';
+import { expansionDesignVideoTools } from './tools/expansionDesignVideo';
+import { expansionSocialAdsTools } from './tools/expansionSocialAds';
+import { expansionEcommerceTools } from './tools/expansionEcommerce';
+import { expansionPerfAdsAffiliateTools } from './tools/expansionPerfAdsAffiliate';
+import { expansionPrEventInfluencerTools } from './tools/expansionPrEventInfluencer';
+import { expansionB2bCdpRetentionTools } from './tools/expansionB2bCdpRetention';
+import { expansionResearchAcademicTools } from './tools/expansionResearchAcademic';
+import { expansionVietnamMartechTools } from './tools/expansionVietnamMartech';
 
 export const toolCategories: ToolCategoryInfo[] = [
   {
     id: 'vietnam-martech',
     slug: 'vietnam-martech',
     name: 'Công cụ Việt Nam (Make-in-VN)',
-    description: 'Hệ sinh thái 139+ công cụ Make-in-Vietnam: Social Listening, CDP, CRM, DMS, POS đa kênh, OOH/Wi-Fi, Hạ tầng Web, VietQR, Affiliate & Báo cáo ngành nội địa.',
+    description: 'Hệ sinh thái 185+ công cụ Make-in-Vietnam: Social Listening, CDP, CRM, DMS, POS đa kênh, OOH/Wi-Fi, Hạ tầng Web, VietQR, Affiliate & Báo cáo ngành nội địa.',
     iconName: 'Flag'
   },
   {
@@ -117,4 +128,15 @@ export const marketingTools: MarketingTool[] = [
   ...martechDec2026ATools,
   ...martechDec2026BTools,
   ...martechDec2026CTools,
+  ...expansionSeoTools,
+  ...expansionAnalyticsTools,
+  ...expansionCrmEmailTools,
+  ...expansionDesignVideoTools,
+  ...expansionSocialAdsTools,
+  ...expansionEcommerceTools,
+  ...expansionPerfAdsAffiliateTools,
+  ...expansionPrEventInfluencerTools,
+  ...expansionB2bCdpRetentionTools,
+  ...expansionResearchAcademicTools,
+  ...expansionVietnamMartechTools,
 ].map((t) => ({ ...t, isAiTool: false })).sort((a, b) => a.id - b.id);
