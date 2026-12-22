@@ -1,14 +1,10 @@
 import React, { useMemo } from 'react';
-import { articles } from '../data/articles';
-import { marketingTools } from '../data/tools';
-import { aiTools } from '../data/aiTools';
-import { caseStudies } from '../data/caseStudies';
-import { agencies } from '../data/agencies';
+import catalogStats from '../data/catalogStats.json';
+import homeHighlights from '../data/homeHighlights.json';
 import { useSEO } from '../utils/useSEO';
-import { getPublishedArticles, sortArticles } from '../utils/blog';
-import { getMarketingBooks } from '../services/booksCatalogService';
 import { SIM_LAB_CATALOG } from '../services/simEconomyService';
 import { useTranslation } from '../i18n';
+import type { Article } from '../types';
 import { HomeHero, type HomeStats } from '../components/home/HomeHero';
 import { HomePillars } from '../components/home/HomePillars';
 import { HomeMarketingNews } from '../components/home/HomeMarketingNews';
@@ -24,20 +20,17 @@ const SITE = 'https://marketing2student.com';
 
 export const HomePage: React.FC = () => {
   const { isEn, isZh, tx } = useTranslation();
-  const publishedArticles = useMemo(
-    () => sortArticles(getPublishedArticles(articles), 'latest'),
-    [],
-  );
+  const publishedArticles = homeHighlights.latestArticles as Article[];
   const stats: HomeStats = useMemo(
     () => ({
-      tools: marketingTools.length,
-      aiTools: aiTools.length,
+      tools: catalogStats.marketingTools,
+      aiTools: catalogStats.aiTools,
       labs: SIM_LAB_CATALOG.length,
-      articles: publishedArticles.length,
-      caseStudies: caseStudies.length,
-      books: getMarketingBooks().length,
+      articles: catalogStats.publishedArticles,
+      caseStudies: catalogStats.caseStudies,
+      books: catalogStats.books,
     }),
-    [publishedArticles],
+    [],
   );
 
   useSEO({
@@ -139,7 +132,7 @@ export const HomePage: React.FC = () => {
       <HomeHero stats={stats} />
 
       <div className="w-full px-4 sm:px-6 lg:px-10 space-y-8 pt-6">
-        <HomePillars stats={stats} agencies={agencies.length} />
+        <HomePillars stats={stats} agencies={catalogStats.agencies} />
         <HomeMarketingNews />
         <HomeSimLabs />
         <HomeResearchMaps />

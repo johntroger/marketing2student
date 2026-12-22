@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, KeyRound, RotateCcw, Send, Sparkles } from 'lucide-react';
-import { chatUserAI, searchPlatformContext, type AIChatMessage, type RagContextItem } from '../../services/userAIService';
+import { chatUserAI, type AIChatMessage } from '../../services/userAIService';
+import { searchPlatformContext, type RagContextItem } from '../../services/platformRagService';
 import { AiMarkdown } from './AiMarkdown';
 import { AnswerActions, ErrorBox, ThinkingRow } from './AnswerActions';
 import { SUGGESTED_QUESTIONS } from './labData';

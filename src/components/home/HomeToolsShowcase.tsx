@@ -2,46 +2,50 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Bot, ChevronRight, Wrench } from 'lucide-react';
 import { ToolCard } from '../ToolCard';
-import { marketingTools, toolCategories } from '../../data/tools';
-import { aiTools, aiToolCategories } from '../../data/aiTools';
+import catalogStats from '../../data/catalogStats.json';
+import homeHighlights from '../../data/homeHighlights.json';
 import { useTranslation, localizeToolCategory } from '../../i18n';
+import type { MarketingTool, ToolCategoryInfo } from '../../types';
 
 type Hub = 'martech' | 'ai';
 
 /** Một khối chung cho Sàn Công Cụ và Sàn AI Tools, chuyển qua lại bằng tab. */
 export const HomeToolsShowcase: React.FC = () => {
-  const { lang, isEn, tx } = useTranslation();
+  const { lang, tx } = useTranslation();
+  const isLocalized = lang !== 'vi';
   const [hub, setHub] = useState<Hub>('martech');
 
   const featured = useMemo(
     () => ({
-      martech: marketingTools.filter((t) => t.featured).slice(0, 8),
-      ai: aiTools.filter((t) => t.featured).slice(0, 8),
+      martech: homeHighlights.featuredMartechTools as MarketingTool[],
+      ai: homeHighlights.featuredAiTools as MarketingTool[],
     }),
     [],
   );
   const categories = useMemo(() => {
-    const list = hub === 'martech' ? toolCategories : aiToolCategories;
-    return isEn ? list.map((c) => localizeToolCategory(c, lang)) : list;
-  }, [hub, isEn, lang]);
+    const list = (hub === 'martech'
+      ? homeHighlights.martechCategories
+      : homeHighlights.aiCategories) as ToolCategoryInfo[];
+    return isLocalized ? list.map((c) => localizeToolCategory(c, lang)) : list;
+  }, [hub, isLocalized, lang]);
 
   const base = hub === 'martech' ? '/cong-cu' : '/ai-tools';
   const tabs: { id: Hub; label: string; icon: React.ReactNode }[] = [
     {
       id: 'martech',
       label: tx({
-        vi: `Sàn Công Cụ (${marketingTools.length}+)`,
-        en: `Martech Hub (${marketingTools.length}+)`,
-        zh: `Martech 工具库（${marketingTools.length}+）`,
+        vi: `Sàn Công Cụ (${catalogStats.marketingTools}+)`,
+        en: `Martech Hub (${catalogStats.marketingTools}+)`,
+        zh: `Martech 工具库（${catalogStats.marketingTools}+）`,
       }),
       icon: <Wrench className="w-4 h-4" />,
     },
     {
       id: 'ai',
       label: tx({
-        vi: `Sàn AI Tools (${aiTools.length}+)`,
-        en: `AI Tools Hub (${aiTools.length}+)`,
-        zh: `AI 工具库（${aiTools.length}+）`,
+        vi: `Sàn AI Tools (${catalogStats.aiTools}+)`,
+        en: `AI Tools Hub (${catalogStats.aiTools}+)`,
+        zh: `AI 工具库（${catalogStats.aiTools}+）`,
       }),
       icon: <Bot className="w-4 h-4" />,
     },

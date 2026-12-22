@@ -111,8 +111,8 @@ jobs:
           git commit -m "deploy: sync production SPA build to Plesk (${GITHUB_SHA::7})"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" release-production
 
-      - name: 9. Trigger Plesk Git Webhook
-        if: env.PLESK_WEBHOOK != ''
+      - name: 9. Trigger Plesk Git Webhook (Fallback when FTPS is not configured)
+        if: env.PLESK_WEBHOOK != '' && (env.PLESK_FTP_SERVER == '' || env.PLESK_FTP_USERNAME == '' || env.PLESK_FTP_PASSWORD == '' || env.PLESK_FTP_TARGET_DIR == '')
         run: |
           sleep 3
           curl -fsS -k --retry 3 --retry-delay 3 -X POST "$PLESK_WEBHOOK" && echo "Webhook triggered"

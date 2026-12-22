@@ -1,37 +1,16 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { Briefcase, ChevronRight, TrendingUp } from 'lucide-react';
 import { useTranslation } from '../../i18n';
-import {
-  caseStudies,
-  getCaseStudyCategoryById,
-  getCaseStudyMilestoneYear,
-} from '../../data/caseStudies';
-import type { MarketingCaseStudy } from '../../types';
-
-/** Chọn mỗi nhóm học thuật một case, ưu tiên case mới nhất, xen kẽ Việt Nam/châu Á và quốc tế. */
-function pickShowcase(list: MarketingCaseStudy[], count: number): MarketingCaseStudy[] {
-  const sorted = [...list].sort((a, b) => getCaseStudyMilestoneYear(b) - getCaseStudyMilestoneYear(a));
-  const picked: MarketingCaseStudy[] = [];
-  const usedCategories = new Set<string>();
-  let wantScope: MarketingCaseStudy['scope'] = 'vietnam-asia';
-  for (let pass = 0; pass < 2 && picked.length < count; pass++) {
-    for (const item of sorted) {
-      if (picked.length >= count) break;
-      if (picked.includes(item)) continue;
-      if (pass === 0 && (usedCategories.has(item.academicCategorySlug) || item.scope !== wantScope)) continue;
-      picked.push(item);
-      usedCategories.add(item.academicCategorySlug);
-      wantScope = wantScope === 'vietnam-asia' ? 'global' : 'vietnam-asia';
-    }
-  }
-  return picked;
-}
+import catalogStats from '../../data/catalogStats.json';
+import homeHighlights from '../../data/homeHighlights.json';
 
 export const HomeCaseStudies: React.FC = () => {
-  const { isEn, tx } = useTranslation();
-  const showcase = useMemo(() => pickShowcase(caseStudies, 4), []);
-  const vnCount = useMemo(() => caseStudies.filter((c) => c.scope === 'vietnam-asia').length, []);
+  const { lang, tx } = useTranslation();
+  const isLocalized = lang !== 'vi';
+  const showcase = homeHighlights.showcaseCaseStudies;
+  const vnCount = homeHighlights.caseStudyVnCount;
+  const totalCases = catalogStats.caseStudies;
 
   return (
     <section
@@ -46,9 +25,9 @@ export const HomeCaseStudies: React.FC = () => {
           </span>
           <h2 id="home-case-studies" className="text-lg sm:text-xl font-extrabold text-ink-900 tracking-tight mt-1.5">
             {tx({
-              vi: `${caseStudies.length} chiến dịch để phân tích như một CMO`,
-              en: `${caseStudies.length} campaigns to analyse like a CMO`,
-              zh: `${caseStudies.length} 个经典营销战役供您像 CMO 一样剖析`,
+              vi: `${totalCases} chiến dịch để phân tích như một CMO`,
+              en: `${totalCases} campaigns to analyse like a CMO`,
+              zh: `${totalCases} 个经典营销战役供您像 CMO 一样剖析`,
             })}
           </h2>
           <p className="text-sm text-ink-600 mt-1">
@@ -69,31 +48,30 @@ export const HomeCaseStudies: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
-        {showcase.map((item) => {
-          const cat = getCaseStudyCategoryById(item.academicCategorySlug);
-          return (
-            <Link
-              key={item.slug}
-              to={`/case-study/${item.slug}`}
-              className="group rounded-xl border border-slate-200 p-4 hover:border-brand-400 hover:bg-brand-50/30 transition-colors flex flex-col"
-            >
-              <div className="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider">
-                <span className="text-rose-700 truncate">{cat ? (isEn ? cat.shortNameEn : cat.shortName) : item.industry}</span>
-                <span className="text-ink-500 shrink-0">{item.eraOrYear}</span>
-              </div>
-              <p className="text-xs font-bold text-ink-500 mt-2">{item.brand}</p>
-              <h3 className="text-sm font-extrabold text-ink-900 leading-snug mt-0.5 line-clamp-3 group-hover:text-brand-700 transition-colors">
-                {isEn && item.titleEn ? item.titleEn : item.title}
-              </h3>
-              <p className="mt-auto pt-3 flex items-start gap-1.5 text-xs font-semibold text-emerald-700">
-                <TrendingUp className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                <span className="line-clamp-2">
-                  {isEn && item.headlineMetricEn ? item.headlineMetricEn : item.headlineMetric}
-                </span>
-              </p>
-            </Link>
-          );
-        })}
+        {showcase.map((item) => (
+          <Link
+            key={item.slug}
+            to={`/case-study/${item.slug}`}
+            className="group rounded-xl border border-slate-200 p-4 hover:border-brand-400 hover:bg-brand-50/30 transition-colors flex flex-col"
+          >
+            <div className="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider">
+              <span className="text-rose-700 truncate">
+                {isLocalized ? item.categoryShortNameEn : item.categoryShortName}
+              </span>
+              <span className="text-ink-500 shrink-0">{item.eraOrYear}</span>
+            </div>
+            <p className="text-xs font-bold text-ink-500 mt-2">{item.brand}</p>
+            <h3 className="text-sm font-extrabold text-ink-900 leading-snug mt-0.5 line-clamp-3 group-hover:text-brand-700 transition-colors">
+              {isLocalized && item.titleEn ? item.titleEn : item.title}
+            </h3>
+            <p className="mt-auto pt-3 flex items-start gap-1.5 text-xs font-semibold text-emerald-700">
+              <TrendingUp className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+              <span className="line-clamp-2">
+                {isLocalized && item.headlineMetricEn ? item.headlineMetricEn : item.headlineMetric}
+              </span>
+            </p>
+          </Link>
+        ))}
       </div>
     </section>
   );

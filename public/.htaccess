@@ -19,12 +19,19 @@ DirectorySlash Off
     </FilesMatch>
   </IfModule>
 
-  # Route mọi đường dẫn không phải file tĩnh & không phải /api/ qua og-router.php
-  # để inject OG/SEO meta theo đúng route mà không cần 980+ file <route>/index.html
+  # Chỉ định tuyến crawler / bot mạng xã hội qua og-router.php để inject OG/SEO meta
+  # (trình duyệt người dùng thật nhận thẳng index.html tĩnh từ Apache — 0 ms PHP overhead)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_URI} !^/api/
   RewriteCond %{REQUEST_URI} !^/og-router\.php$
+  RewriteCond %{HTTP_USER_AGENT} (googlebot|bingbot|yandex|baiduspider|duckduckbot|slurp|applebot|facebookexternalhit|facebot|twitterbot|linkedinbot|zalo|whatsapp|telegrambot|discordbot|slackbot|pinterest|skypeuripreview|vkshare|embedly|ahrefsbot|semrushbot|chatgpt-user|oai-searchbot|claudebot|perplexitybot) [NC]
   RewriteRule ^ og-router.php [L]
+
+  # Trình duyệt người dùng thật: phục vụ thẳng index.html của SPA
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} !^/api/
+  RewriteCond %{REQUEST_URI} !^/og-router\.php$
+  RewriteRule ^ index.html [L]
 </IfModule>
 
 # Chặn truy cập trực tiếp file nhạy cảm
