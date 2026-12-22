@@ -7,9 +7,7 @@ import {
   CheckCircle2,
   ExternalLink,
   FileText,
-  KeyRound,
   LayoutDashboard,
-  Loader2,
   Lock,
   LogIn,
   LogOut,
@@ -28,11 +26,8 @@ import { marketingTools } from '../data/tools';
 import { SUPER_ADMIN_EMAILS } from '../services/adminEmails';
 import {
   fetchAdminConfig,
-  getSavedAdminPasscodeSession,
   isEmailWhitelistedAdmin,
-  setSavedAdminPasscodeSession,
   updateAdminConfig,
-  verifyAdminPasscode,
 } from '../services/adminAuthService';
 import {
   formatShortWallet,
@@ -74,14 +69,10 @@ export const AdminPage: React.FC = () => {
     typeof window !== 'undefined' &&
     (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
 
-  const [isUnlocked, setIsUnlocked] = useState<boolean>(
-    () => isLocalhost || getSavedAdminPasscodeSession(),
+  const [isUnlocked, setIsUnlocked] = useState<boolean>(isLocalhost);
+  const [authMethod, setAuthMethod] = useState<'localhost' | 'google' | null>(
+    isLocalhost ? 'localhost' : null,
   );
-  const [authMethod, setAuthMethod] = useState<'localhost' | 'google' | 'passcode' | null>(() =>
-    isLocalhost ? 'localhost' : getSavedAdminPasscodeSession() ? 'passcode' : null,
-  );
-  const [passcodeInput, setPasscodeInput] = useState('');
-  const [authBusy, setAuthBusy] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
 
   const [booksCount, setBooksCount] = useState(() => getMarketingBooks({ includeDrafts: true }).length);
@@ -93,8 +84,7 @@ export const AdminPage: React.FC = () => {
   // Settings tab states
   const [extraEmails, setExtraEmails] = useState<string[]>([]);
   const [newEmailInput, setNewEmailInput] = useState('');
-  const [newPasscodeInput, setNewPasscodeInput] = useState('');
-  const [settingsNotice, setSettingsNotice] = useState<string | null>(null);
+  const [settingsNotice, setSettingsNotice] = useState<{ ok: boolean; text: string } | null>(null);
 
   useEffect(() => {
     void syncBooksOverridesFromFirestore().then(() => {
@@ -106,7 +96,13 @@ export const AdminPage: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (!user?.email) return;
+    if (!user?.email) {
+      if (!isLocalhost) {
+        setIsUnlocked(false);
+        setAuthMethod(null);
+      }
+      return;
+    }
     let cancelled = false;
     void isEmailWhitelistedAdmin(user.email).then((allowed) => {
       if (cancelled) return;
@@ -114,12 +110,14 @@ export const AdminPage: React.FC = () => {
         setIsUnlocked(true);
         setAuthMethod('google');
         setAuthError(null);
-      } else if (!isLocalhost && !getSavedAdminPasscodeSession()) {
+      } else if (!isLocalhost) {
+        setIsUnlocked(false);
+        setAuthMethod(null);
         setAuthError(
           tx({
-            vi: `Email "${user.email}" chưa nằm trong danh sách Admin được cấp quyền. Hãy đăng nhập bằng email Quản trị viên hoặc nhập mã Admin Passcode dự phòng.`,
-            en: `Email "${user.email}" is not on the authorized Admin whitelist. Sign in with an admin account or use the backup passcode.`,
-            zh: `邮箱“${user.email}”不在授权管理员白名单中，请使用管理员账号登录或输入备用口令。`,
+            vi: `Email "${user.email}" chưa nằm trong danh sách Admin được cấp quyền. Hãy đăng nhập bằng email Quản trị viên.`,
+            en: `Email "${user.email}" is not on the authorized Admin whitelist. Sign in with an admin account.`,
+            zh: `邮箱“${user.email}”不在授权管理员白名单中，请使用管理员账号登录。`,
           }),
         );
       }
@@ -134,27 +132,7 @@ export const AdminPage: React.FC = () => {
     void fetchAdminConfig().then((cfg) => setExtraEmails(cfg.extraAdminEmails));
   }, [isUnlocked]);
 
-  const handlePasscodeSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setAuthBusy(true);
-    setAuthError(null);
-    try {
-      const ok = await verifyAdminPasscode(passcodeInput);
-      if (!ok) {
-        setAuthError(tx({ vi: 'Mã Admin Passcode không chính xác.', en: 'Incorrect Admin Passcode.', zh: '管理员口令不正确。' }));
-        return;
-      }
-      setSavedAdminPasscodeSession(true);
-      setIsUnlocked(true);
-      setAuthMethod('passcode');
-      setPasscodeInput('');
-    } finally {
-      setAuthBusy(false);
-    }
-  };
-
   const handleAdminLock = async () => {
-    setSavedAdminPasscodeSession(false);
     if (authMethod === 'google') {
       await logout();
     }
@@ -169,48 +147,44 @@ export const AdminPage: React.FC = () => {
     setSearchParams({ tab }, { replace: true });
   };
 
+  const saveAdminEmails = async (next: string[], successText: string): Promise<boolean> => {
+    try {
+      await updateAdminConfig({ extraAdminEmails: next });
+      setExtraEmails(next);
+      setSettingsNotice({ ok: true, text: successText });
+      return true;
+    } catch {
+      setSettingsNotice({
+        ok: false,
+        text: tx({
+          vi: 'Chưa lưu được danh sách Admin. Chỉ Super Admin đã đăng nhập Google mới được sửa danh sách này.',
+          en: 'Could not save the Admin list. Only a Super Admin signed in with Google can edit it.',
+          zh: '未能保存管理员名单。只有已使用 Google 登录的超级管理员才能修改。',
+        }),
+      });
+      return false;
+    }
+  };
+
   const handleAddAdminEmail = async (e: React.FormEvent) => {
     e.preventDefault();
     const clean = newEmailInput.trim().toLowerCase();
     if (!clean || !clean.includes('@')) return;
     const next = Array.from(new Set([...extraEmails, clean]));
-    await updateAdminConfig({ extraAdminEmails: next });
-    setExtraEmails(next);
-    setNewEmailInput('');
-    setSettingsNotice(tx({
+    const saved = await saveAdminEmails(next, tx({
       vi: `Đã cấp quyền Admin cho email ${clean}!`,
       en: `Granted Admin access to ${clean}!`,
       zh: `已授予 ${clean} 管理员权限！`,
     }));
+    if (saved) setNewEmailInput('');
   };
 
   const handleRemoveAdminEmail = async (emailToRemove: string) => {
     const next = extraEmails.filter((e) => e !== emailToRemove);
-    await updateAdminConfig({ extraAdminEmails: next });
-    setExtraEmails(next);
-    setSettingsNotice(tx({
+    await saveAdminEmails(next, tx({
       vi: `Đã thu hồi quyền Admin của ${emailToRemove}.`,
       en: `Revoked Admin access for ${emailToRemove}.`,
       zh: `已撤销 ${emailToRemove} 的管理员权限。`,
-    }));
-  };
-
-  const handleChangePasscode = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (newPasscodeInput.trim().length < 6) {
-      setSettingsNotice(tx({
-        vi: 'Mã Passcode mới cần tối thiểu 6 ký tự.',
-        en: 'New passcode must be at least 6 characters.',
-        zh: '新口令至少需要 6 个字符。',
-      }));
-      return;
-    }
-    await updateAdminConfig({ newPasscode: newPasscodeInput.trim() });
-    setNewPasscodeInput('');
-    setSettingsNotice(tx({
-      vi: 'Đã cập nhật mã Admin Passcode dự phòng (lưu băm SHA-256 trên Firestore)!',
-      en: 'Updated backup Admin Passcode (stored as SHA-256 hash on Firestore)!',
-      zh: '已更新备用管理员口令（以 SHA-256 哈希存储于 Firestore）！',
     }));
   };
 
@@ -235,9 +209,9 @@ export const AdminPage: React.FC = () => {
             </h1>
             <p className="text-xs text-ink-500 leading-relaxed">
               {tx({
-                vi: 'Đăng nhập bằng tài khoản Google Admin được cấp quyền (whitelist) hoặc nhập mã Admin Passcode dự phòng để quản lý Thư viện Sách Marketing.',
-                en: 'Sign in with a whitelisted Google Admin account or enter the backup Admin Passcode to manage the book library.',
-                zh: '请使用白名单内的 Google 管理员账号登录，或输入备用口令以管理营销图书库。',
+                vi: 'Đăng nhập bằng tài khoản Google Admin được cấp quyền (whitelist) để quản lý Thư viện Sách Marketing.',
+                en: 'Sign in with a whitelisted Google Admin account to manage the book library.',
+                zh: '请使用白名单内的 Google 管理员账号登录，以管理营销图书库。',
               })}
             </p>
           </div>
@@ -258,37 +232,6 @@ export const AdminPage: React.FC = () => {
             <span>{tx({ vi: 'Đăng nhập bằng Google Admin', en: 'Sign in with Google Admin', zh: '使用 Google 管理员登录' })}</span>
           </button>
 
-          <div className="relative flex py-1 items-center">
-            <div className="flex-grow border-t border-slate-200" />
-            <span className="shrink mx-3 text-[11px] font-semibold text-ink-400 uppercase">
-              {tx({ vi: 'Hoặc dùng Mã Passcode dự phòng', en: 'Or use backup passcode', zh: '或使用备用口令' })}
-            </span>
-            <div className="flex-grow border-t border-slate-200" />
-          </div>
-
-          <form onSubmit={(e) => void handlePasscodeSubmit(e)} className="space-y-3">
-            <div className="relative">
-              <KeyRound className="w-4 h-4 text-ink-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="password"
-                name="admin-passcode"
-                autoComplete="current-password"
-                required
-                value={passcodeInput}
-                onChange={(e) => setPasscodeInput(e.target.value)}
-                placeholder={tx({ vi: 'Nhập mã Admin Passcode...', en: 'Enter Admin Passcode...', zh: '输入管理员口令...' })}
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm text-ink-900 focus:outline-none focus:border-brand-600"
-              />
-            </div>
-            <button
-              type="submit"
-              disabled={authBusy}
-              className="w-full py-2.5 rounded-xl bg-ink-900 hover:bg-ink-800 text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-            >
-              {authBusy && <Loader2 className="w-4 h-4 animate-spin" />}
-              <span>{tx({ vi: 'Mở khóa Bảng Quản Trị', en: 'Unlock Admin Panel', zh: '解锁管理后台' })}</span>
-            </button>
-          </form>
         </div>
       </div>
     );
@@ -306,9 +249,9 @@ export const AdminPage: React.FC = () => {
             <ShieldCheck className="w-4 h-4" />
             <span>
               {tx({
-                vi: `Admin CMS Đã Xác Thực (${authMethod === 'google' ? user?.email : authMethod === 'localhost' ? 'Localhost Dev' : 'Admin Passcode'})`,
-                en: `Admin CMS Authenticated (${authMethod === 'google' ? user?.email : authMethod === 'localhost' ? 'Localhost Dev' : 'Admin Passcode'})`,
-                zh: `已验证管理员身份（${authMethod === 'google' ? user?.email : authMethod === 'localhost' ? 'Localhost Dev' : 'Admin Passcode'}）`,
+                vi: `Admin CMS Đã Xác Thực (${authMethod === 'google' ? user?.email : 'Localhost Dev'})`,
+                en: `Admin CMS Authenticated (${authMethod === 'google' ? user?.email : 'Localhost Dev'})`,
+                zh: `已验证管理员身份（${authMethod === 'google' ? user?.email : 'Localhost Dev'}）`,
               })}
             </span>
           </div>
@@ -560,9 +503,19 @@ export const AdminPage: React.FC = () => {
             </p>
 
             {settingsNotice && (
-              <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800 flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
-                <span>{settingsNotice}</span>
+              <div
+                className={`p-3 rounded-xl border text-xs font-semibold flex items-center gap-2 ${
+                  settingsNotice.ok
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                    : 'bg-rose-50 border-rose-200 text-rose-700'
+                }`}
+              >
+                {settingsNotice.ok ? (
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                ) : (
+                  <ShieldAlert className="w-4 h-4 shrink-0" />
+                )}
+                <span>{settingsNotice.text}</span>
               </div>
             )}
 
@@ -616,37 +569,6 @@ export const AdminPage: React.FC = () => {
             </form>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-soft space-y-4">
-            <h2 className="text-base font-extrabold text-ink-900">
-              {tx({ vi: 'Đổi Mã Admin Passcode Dự Phòng', en: 'Change Backup Admin Passcode', zh: '修改备用管理员口令' })}
-            </h2>
-            <p className="text-xs text-ink-500">
-              {tx({
-                vi: <>Mã dự phòng chỉ lưu dưới dạng hàm băm một chiều SHA-256 trên Cloud Firestore (mặc định ban đầu: <code className="bg-slate-100 px-1 rounded">M2S-ADMIN-2026</code>).</>,
-                en: <>Stored only as a one-way SHA-256 hash on Cloud Firestore (initial default: <code className="bg-slate-100 px-1 rounded">M2S-ADMIN-2026</code>).</>,
-                zh: <>备用口令仅以单向 SHA-256 哈希存储于 Cloud Firestore（初始默认：<code className="bg-slate-100 px-1 rounded">M2S-ADMIN-2026</code>）。</>,
-              })}
-            </p>
-            <form onSubmit={(e) => void handleChangePasscode(e)} className="space-y-3">
-              <input
-                type="password"
-                name="new-admin-passcode"
-                autoComplete="new-password"
-                minLength={6}
-                required
-                value={newPasscodeInput}
-                onChange={(e) => setNewPasscodeInput(e.target.value)}
-                placeholder={tx({ vi: 'Nhập mã Passcode mới (tối thiểu 6 ký tự)...', en: 'Enter new passcode (min 6 chars)...', zh: '输入新口令（至少 6 位）...' })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs"
-              />
-              <button
-                type="submit"
-                className="px-5 py-2.5 rounded-xl bg-ink-900 hover:bg-ink-800 text-white text-xs font-bold cursor-pointer"
-              >
-                {tx({ vi: 'Cập nhật Passcode Mới', en: 'Update Passcode', zh: '更新口令' })}
-              </button>
-            </form>
-          </div>
         </div>
       )}
     </div>

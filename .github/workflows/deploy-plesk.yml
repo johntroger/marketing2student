@@ -12,6 +12,11 @@ on:
         required: false
         default: false
         type: boolean
+      rollback_sha:
+        description: 'Quay lui: SHA đầy đủ của commit cũ trên main cần đưa lên lại (để trống = bản mới nhất)'
+        required: false
+        default: ''
+        type: string
 
 concurrency:
   group: deploy-plesk-marketing2student
@@ -32,8 +37,26 @@ jobs:
       PLESK_WEBHOOK: ${{ secrets.PLESK_GIT_WEBHOOK_URL }}
 
     steps:
+      - name: 0. Check rollback commit
+        if: inputs.rollback_sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ROLLBACK_SHA: ${{ inputs.rollback_sha }}
+        run: |
+          if ! [[ "$ROLLBACK_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::rollback_sha phải là SHA đầy đủ 40 ký tự."
+            exit 1
+          fi
+          STATUS=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$ROLLBACK_SHA" -q .status)
+          if [ "$STATUS" != "behind" ] && [ "$STATUS" != "identical" ]; then
+            echo "::error::Commit này không nằm trong lịch sử main (status: $STATUS)."
+            exit 1
+          fi
+
       - name: 1. Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.rollback_sha || github.sha }}
 
       - name: 2. Setup Node.js 22.x
         uses: actions/setup-node@v4
@@ -64,7 +87,9 @@ jobs:
       - name: 6. Prepare Payload Info & Routing
         run: |
           cp public/.htaccess dist/.htaccess 2>/dev/null || true
-          echo "marketing2student.com SPA build completed at $(date -u) (${GITHUB_SHA::7})" > dist/build-info.txt
+          BUILT_SHA=$(git rev-parse HEAD)
+          echo "BUILT_SHA=$BUILT_SHA" >> "$GITHUB_ENV"
+          echo "marketing2student.com SPA build completed at $(date -u) (${BUILT_SHA::7})" > dist/build-info.txt
 
       - name: 7. Deploy to Plesk via FTPS (Fallback or manual force_full_sync only)
         if: (env.PLESK_WEBHOOK == '' || inputs.force_full_sync == true) && env.PLESK_FTP_SERVER != '' && env.PLESK_FTP_USERNAME != '' && env.PLESK_FTP_PASSWORD != '' && env.PLESK_FTP_TARGET_DIR != ''
@@ -108,18 +133,30 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "deploy: sync production SPA build to Plesk (${GITHUB_SHA::7})"
+          git commit -m "deploy: sync production SPA build to Plesk (${BUILT_SHA::7})"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" release-production
 
       - name: 9. Trigger Plesk Git Webhook
         if: env.PLESK_WEBHOOK != ''
         run: |
           sleep 3
-          curl -fsS -k --retry 3 --retry-delay 3 -X POST "$PLESK_WEBHOOK" && echo "Webhook triggered"
+          if curl -fsS --retry 3 --retry-delay 3 -X POST "$PLESK_WEBHOOK"; then
+            echo "Webhook triggered (TLS verified)"
+          else
+            # 60/35/51: chứng chỉ không hợp lệ. Vẫn gọi để không chặn triển khai, nhưng lượt gọi này không chống được giả mạo máy chủ.
+            CODE=$?
+            case "$CODE" in
+              35|51|60)
+                echo "::warning::Chứng chỉ TLS của webhook Plesk không hợp lệ (curl $CODE). Hãy cài chứng chỉ cho Plesk rồi bỏ nhánh -k này."
+                curl -fsS -k --retry 3 --retry-delay 3 -X POST "$PLESK_WEBHOOK" && echo "Webhook triggered (TLS NOT verified)"
+                ;;
+              *) exit "$CODE" ;;
+            esac
+          fi
 
       - name: 10. Verify live deployment build-info
         run: |
-          for attempt in $(seq 1 12); do
+          for attempt in $(seq 1 30); do
             if curl -fsS "https://marketing2student.com/build-info.txt?run=${GITHUB_RUN_ID}" -o "$RUNNER_TEMP/live-build-info.txt" && cmp -s dist/build-info.txt "$RUNNER_TEMP/live-build-info.txt"; then
               exit 0
             fi

@@ -259,6 +259,13 @@ export async function mintTestnetNft(params: {
   evmState?: EvmWalletState | null;
   cardanoState?: CardanoWalletState | null;
 }): Promise<M2sUserNft> {
+  if (!auth.currentUser) {
+    throw new Error(tx({
+      vi: 'Vui lòng đăng nhập Google trước khi đúc, để chứng chỉ được lưu và tra cứu được bằng mã.',
+      en: 'Please sign in with Google before minting so the certificate is saved and can be looked up by code.',
+      zh: '铸造前请先使用 Google 登录，以便保存证书并可凭验证码查询。',
+    }));
+  }
   if (params.chainFamily === 'evm') {
     if (!params.evmState?.connected) {
       throw new Error(tx({ vi: 'Vui lòng kết nối ví EVM Testnet trước.', en: 'Please connect an EVM Testnet wallet first.', zh: '请先连接 EVM 测试网钱包。' }));

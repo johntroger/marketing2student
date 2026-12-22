@@ -1,4 +1,4 @@
-import { collection, doc, getDoc, getDocs, limit, query, setDoc } from 'firebase/firestore';
+import { collection, doc, getDoc, getDocs, limit, query, runTransaction, setDoc } from 'firebase/firestore';
 import { auth, db } from './firebase';
 import { getMarketingBooks, type MarketingBook } from './booksCatalogService';
 import { getAllBookNfts } from './bookNftRegistryService';
@@ -276,6 +276,19 @@ export async function syncBookshelfFromFirestore(): Promise<void> {
       return;
     }
     const data = snap.data();
+    const uid = auth.currentUser?.uid;
+    if (!uid) return;
+    if (data.uid && data.uid !== uid) {
+      // Tên này đã thuộc tủ sách của người khác (hai email trùng phần trước @): dùng tên riêng,
+      // không trộn dữ liệu của họ vào tủ của mình.
+      const base = normalizeHandle(auth.currentUser?.email?.split('@')[0]) || 'reader';
+      const own = `${base.slice(0, 25)}-${normalizeHandle(uid).slice(0, 6)}`;
+      if (handle === own) return;
+      const nextHandle = handle === base || base.length < 3 ? own : base;
+      safeWrite(KEY_MY_PROFILE, { ...getMyReaderProfile(), handle: nextHandle, uid });
+      await syncBookshelfFromFirestore();
+      return;
+    }
     if (Array.isArray(data.books) && data.books.length > 0) {
       const localMap = new Map(getBookshelfBooks().map((b) => [b.id, b]));
       for (const sb of data.books as BookshelfBook[]) {
@@ -649,6 +662,40 @@ export function getNoteSocialSummary(ownerHandle: string, noteId: string): {
   };
 }
 
+/**
+ * Sửa tim/bình luận dựa trên bản mới nhất trên máy chủ, để hai người thao tác cùng lúc không ghi đè nhau.
+ * Ghi không được thì báo lỗi, không giả vờ đã lưu.
+ */
+async function updateNoteSocial(
+  key: string,
+  change: (current: NoteSocialState) => NoteSocialState,
+): Promise<NoteSocialState> {
+  const ref = doc(db, COLLECTION_SOCIAL, key);
+  let next: NoteSocialState;
+  try {
+    next = await runTransaction(db, async (t) => {
+      const snap = await t.get(ref);
+      const d = (snap.exists() ? snap.data() : {}) as Partial<NoteSocialState>;
+      const changed = change({
+        likesCount: 0,
+        likedHandles: Array.isArray(d.likedHandles) ? d.likedHandles : [],
+        discussions: Array.isArray(d.discussions) ? d.discussions : [],
+      });
+      const result = { ...changed, likesCount: changed.likedHandles.length };
+      t.set(ref, result);
+      return result;
+    });
+  } catch {
+    throw new Error(tx({
+      vi: 'Chưa lưu được lên máy chủ. Hãy kiểm tra kết nối mạng rồi thử lại.',
+      en: 'Could not save to the server. Check your connection and try again.',
+      zh: '未能保存到服务器，请检查网络后重试。',
+    }));
+  }
+  safeWrite(KEY_SHELF_SOCIAL, { ...getAllLocalSocial(), [key]: next });
+  return next;
+}
+
 export async function toggleNoteLike(params: {
   ownerHandle: string;
   noteId: string;
@@ -664,27 +711,13 @@ export async function toggleNoteLike(params: {
   }
 
   const key = makeSocialKey(params.ownerHandle, params.noteId);
-  const all = getAllLocalSocial();
-  const current = all[key] || { likesCount: 0, likedHandles: [], discussions: [] };
-  const already = current.likedHandles.includes(myHandle);
-  const nextHandles = already
-    ? current.likedHandles.filter((h) => h !== myHandle)
-    : [...current.likedHandles, myHandle];
-  const nextState: NoteSocialState = {
+  const next = await updateNoteSocial(key, (current) => ({
     ...current,
-    likesCount: nextHandles.length,
-    likedHandles: nextHandles,
-  };
-  all[key] = nextState;
-  safeWrite(KEY_SHELF_SOCIAL, all);
-
-  try {
-    await setDoc(doc(db, COLLECTION_SOCIAL, key), nextState, { merge: true });
-  } catch {
-    // Offline fallback
-  }
-
-  return { count: nextState.likesCount, likedByMe: !already };
+    likedHandles: current.likedHandles.includes(myHandle)
+      ? current.likedHandles.filter((h) => h !== myHandle)
+      : [...current.likedHandles, myHandle],
+  }));
+  return { count: next.likesCount, likedByMe: next.likedHandles.includes(myHandle) };
 }
 
 export async function addNoteDiscussion(params: {
@@ -724,20 +757,10 @@ export async function addNoteDiscussion(params: {
   };
 
   const key = makeSocialKey(params.ownerHandle, params.noteId);
-  const all = getAllLocalSocial();
-  const current = all[key] || { likesCount: 0, likedHandles: [], discussions: [] };
-  const nextState: NoteSocialState = {
+  await updateNoteSocial(key, (current) => ({
     ...current,
     discussions: [...current.discussions, item],
-  };
-  all[key] = nextState;
-  safeWrite(KEY_SHELF_SOCIAL, all);
-
-  try {
-    await setDoc(doc(db, COLLECTION_SOCIAL, key), nextState, { merge: true });
-  } catch {
-    // Offline fallback
-  }
+  }));
 
   return item;
 }
@@ -748,21 +771,10 @@ export async function deleteNoteDiscussion(params: {
   discussionId: string;
 }): Promise<void> {
   const key = makeSocialKey(params.ownerHandle, params.noteId);
-  const all = getAllLocalSocial();
-  const current = all[key];
-  if (!current) return;
-  const nextState: NoteSocialState = {
+  await updateNoteSocial(key, (current) => ({
     ...current,
     discussions: current.discussions.filter((d) => d.id !== params.discussionId),
-  };
-  all[key] = nextState;
-  safeWrite(KEY_SHELF_SOCIAL, all);
-
-  try {
-    await setDoc(doc(db, COLLECTION_SOCIAL, key), nextState, { merge: true });
-  } catch {
-    // Offline fallback
-  }
+  }));
 }
 
 export async function fetchPublicBookshelf(handle: string): Promise<PublicBookshelfPayload> {

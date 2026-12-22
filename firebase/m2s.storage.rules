@@ -1,0 +1,16 @@
+rules_version = '2';
+
+// Quy tắc Storage cho ảnh bìa sách. Cũng dùng chung project `vibelab-store`: chỉ chép khối
+// `match /m2s/...` vào bộ quy tắc đang chạy, không dán đè cả tệp.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /m2s/book-covers/{fileName} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.auth.token.email == 'tranthanhtung37@gmail.com'
+        && request.auth.token.email_verified == true
+        && request.resource.size < 6 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+  }
+}

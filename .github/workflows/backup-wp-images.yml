@@ -1,0 +1,32 @@
+name: Backup old /wp-content images
+
+# Ảnh cũ chỉ nằm trên máy chủ Plesk, không có trong repo. Chạy tay để gom ảnh mà web đang dùng
+# thành một tệp nén trong GitHub Releases.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download images
+        run: node scripts/backup-wp-images.mjs "$RUNNER_TEMP/wp-backup"
+      - name: Publish archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="wp-images-$(date -u +%Y%m%d-%H%M)"
+          cd "$RUNNER_TEMP"
+          tar -cf - -C wp-backup . | split -b 1900M - "$TAG.tar.part-"
+          sha256sum "$TAG".tar.part-* > "$TAG.sha256"
+          gh release create "$TAG" "$TAG".tar.part-* "$TAG.sha256" wp-backup/report.json \
+            --repo "$GITHUB_REPOSITORY" --latest=false --title "Sao lưu ảnh /wp-content ($TAG)" \
+            --notes "Khôi phục: cat $TAG.tar.part-* | tar -xf - rồi chép thư mục wp-content lên httpdocs. report.json liệt kê ảnh tải được và ảnh lỗi."

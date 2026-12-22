@@ -1190,7 +1190,9 @@ export const MyBookshelfPage: React.FC = () => {
                                       ownerHandle: effectiveOwnerHandle,
                                       noteId: note.id,
                                       discussionId: disc.id,
-                                    }).then(() => setSocialTick((t) => t + 1));
+                                    })
+                                      .then(() => setSocialTick((t) => t + 1))
+                                      .catch((err: Error) => setToast({ ok: false, msg: err.message }));
                                   }}
                                   className="text-slate-400 hover:text-rose-600 cursor-pointer"
                                 >
