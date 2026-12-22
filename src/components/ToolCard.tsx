@@ -38,7 +38,12 @@ const getHost = (url: string) => {
   }
 };
 
-const ToolLogo: React.FC<{ name: string; slug: string; url: string }> = ({ name, slug, url }) => {
+export const ToolLogo: React.FC<{ name: string; slug: string; url: string; size?: 'sm' | 'md' }> = ({
+  name,
+  slug,
+  url,
+  size = 'md',
+}) => {
   const [failed, setFailed] = useState(false);
   const host = getHost(url);
   const initials = name
@@ -49,28 +54,30 @@ const ToolLogo: React.FC<{ name: string; slug: string; url: string }> = ({ name,
     .map((w) => w[0])
     .join('')
     .toUpperCase();
+  const boxCls = size === 'sm' ? 'w-8 h-8 rounded-md text-xs' : 'w-10 h-10 rounded-lg text-sm';
+  const imgCls = size === 'sm' ? 'w-5 h-5' : 'w-6 h-6';
 
   if (!host || failed) {
     return (
       <span
         aria-hidden="true"
-        className={`w-10 h-10 shrink-0 rounded-lg ${monogramColors[hashSlug(slug) % monogramColors.length]} text-white text-sm font-black flex items-center justify-center`}
+        className={`${boxCls} shrink-0 ${monogramColors[hashSlug(slug) % monogramColors.length]} text-white font-black flex items-center justify-center`}
       >
         {initials || '•'}
       </span>
     );
   }
   return (
-    <span className="w-10 h-10 shrink-0 rounded-lg bg-white border border-slate-200 flex items-center justify-center overflow-hidden">
+    <span className={`${boxCls} shrink-0 bg-white border border-slate-200 flex items-center justify-center overflow-hidden`}>
       <img
         src={`https://www.google.com/s2/favicons?domain=${host}&sz=64`}
         alt=""
-        width={24}
-        height={24}
+        width={size === 'sm' ? 20 : 24}
+        height={size === 'sm' ? 20 : 24}
         loading="lazy"
         decoding="async"
         onError={() => setFailed(true)}
-        className="w-6 h-6 object-contain"
+        className={`${imgCls} object-contain`}
       />
     </span>
   );
