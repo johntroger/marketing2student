@@ -1,14 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, BookOpen, Sparkles, ArrowUpRight, Tag, CheckCircle2 } from 'lucide-react';
-import { Article } from '../types';
+import { ArticleListItem } from '../types';
 import { getArticleCover } from '../utils/imageGenerator';
 import { getCategoryDisplayName } from '../data/categories';
 import { useTranslation, localizeArticle, localizeCategoryShortName } from '../i18n';
 
 interface ArticleCardProps {
-  article: Article;
-  onSelect?: (article: Article) => void;
+  article: ArticleListItem;
+  onSelect?: (article: ArticleListItem) => void;
 }
 
 export const ArticleCard: React.FC<ArticleCardProps> = ({ article: rawArticle, onSelect }) => {

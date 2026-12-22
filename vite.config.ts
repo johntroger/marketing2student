@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { contentSplit } from './scripts/vite-content-split';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), contentSplit()],
   server: {
     host: '0.0.0.0',
     port: 3000,
@@ -32,6 +33,8 @@ export default defineConfig({
               return 'vendor-viem';
             }
           }
+          if (norm.includes('virtual:m2s/article-list')) return 'data-article-list';
+          if (norm.includes('virtual:m2s/case-list')) return 'data-case-list';
           if (norm.includes('src/data/')) {
             if (norm.endsWith('/catalogStats.json')) return 'data-stats';
             if (norm.endsWith('/homeHighlights.json')) return 'data-home';
@@ -39,6 +42,7 @@ export default defineConfig({
             if (norm.includes('catalog.en.json')) return 'data-i18n-en';
             if (norm.includes('booksCatalog.json')) return 'data-books';
             if (norm.includes('/agencies/') || norm.endsWith('/agencies.ts')) return 'data-agencies';
+            if (norm.endsWith('/caseStudyMeta.ts')) return 'data-case-meta';
             if (norm.includes('/case-studies/') || norm.endsWith('/caseStudies.ts')) return 'data-case-studies';
             if (norm.includes('/ai-tools/') || norm.endsWith('/aiTools.ts')) return 'data-ai-tools';
             if (norm.includes('/tools/') || norm.endsWith('/tools.ts')) return 'data-martech';

@@ -1,4 +1,4 @@
-import { Article } from '../types';
+import { ArticleListItem } from '../types';
 import {
   LEGACY_TOPIC_CATEGORY_MAP,
   resolveCategoryBySlugOrName,
@@ -7,11 +7,11 @@ import {
 
 export type ArticleSortOption = 'latest' | 'practical' | 'academic';
 
-export function isPublishedArticle(article: Article): boolean {
+export function isPublishedArticle(article: ArticleListItem): boolean {
   return article.publicationStatus !== 'draft' && article.publicationStatus !== 'archived';
 }
 
-export function getPublishedArticles(items: Article[]): Article[] {
+export function getPublishedArticles(items: ArticleListItem[]): ArticleListItem[] {
   return items.filter(isPublishedArticle);
 }
 
@@ -19,7 +19,7 @@ export function getPublishedArticles(items: Article[]): Article[] {
  * So sánh 2 bài viết theo ngày đăng (publishedAt) giảm dần,
  * có khóa phụ ổn định để thứ tự luôn nhất quán giữa các trang.
  */
-export function compareArticlesByLatest(a: Article, b: Article): number {
+export function compareArticlesByLatest(a: ArticleListItem, b: ArticleListItem): number {
   const pubDiff = (b.publishedAt || '').localeCompare(a.publishedAt || '');
   if (pubDiff !== 0) return pubDiff;
 
@@ -30,7 +30,7 @@ export function compareArticlesByLatest(a: Article, b: Article): number {
   return b.id - a.id;
 }
 
-export function sortArticles(items: Article[], sortBy: ArticleSortOption = 'latest'): Article[] {
+export function sortArticles(items: ArticleListItem[], sortBy: ArticleSortOption = 'latest'): ArticleListItem[] {
   return [...items].sort((a, b) => {
     if (sortBy === 'practical' && a.hasPracticalExercise !== b.hasPracticalExercise) {
       return a.hasPracticalExercise ? -1 : 1;
@@ -42,7 +42,7 @@ export function sortArticles(items: Article[], sortBy: ArticleSortOption = 'late
   });
 }
 
-export function matchesCategoryFilter(article: Article, selectedCategory?: string): boolean {
+export function matchesCategoryFilter(article: ArticleListItem, selectedCategory?: string): boolean {
   if (!selectedCategory || !selectedCategory.trim()) return true;
   const resolved = resolveCategoryBySlugOrName(selectedCategory);
   if (resolved) {
@@ -59,7 +59,7 @@ export function matchesCategoryFilter(article: Article, selectedCategory?: strin
   );
 }
 
-export function matchesFormatFilter(article: Article, selectedFormat?: string): boolean {
+export function matchesFormatFilter(article: ArticleListItem, selectedFormat?: string): boolean {
   if (!selectedFormat || !selectedFormat.trim()) return true;
   const resolved = resolveFormatBySlugOrName(selectedFormat);
   if (!article.articleFormat) return false;
@@ -69,7 +69,7 @@ export function matchesFormatFilter(article: Article, selectedFormat?: string): 
   return article.articleFormat.toLowerCase() === selectedFormat.trim().toLowerCase();
 }
 
-export function matchesLegacyTopicFilter(article: Article, selectedTopic?: string): boolean {
+export function matchesLegacyTopicFilter(article: ArticleListItem, selectedTopic?: string): boolean {
   if (!selectedTopic || !selectedTopic.trim()) return true;
   const needle = selectedTopic.trim().toLowerCase();
   if ((article.topic || '').toLowerCase() === needle) return true;
@@ -85,10 +85,10 @@ export function matchesLegacyTopicFilter(article: Article, selectedTopic?: strin
  * sau đó sắp xếp theo ngày đăng mới nhất.
  */
 export function getRelatedArticles(
-  article: Article,
-  allArticles: Article[],
+  article: ArticleListItem,
+  allArticles: ArticleListItem[],
   limit = 6
-): Article[] {
+): ArticleListItem[] {
   const articleTags = new Set((article.tags || []).map((t) => t.toLowerCase()));
 
   return getPublishedArticles(allArticles)

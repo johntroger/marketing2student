@@ -4,7 +4,7 @@ import homeHighlights from '../data/homeHighlights.json';
 import { useSEO } from '../utils/useSEO';
 import { SIM_LAB_CATALOG } from '../services/simEconomyService';
 import { useTranslation } from '../i18n';
-import type { Article } from '../types';
+import type { ArticleListItem } from '../types';
 import { HomeHero, type HomeStats } from '../components/home/HomeHero';
 import { HomePillars } from '../components/home/HomePillars';
 import { HomeMarketingNews } from '../components/home/HomeMarketingNews';
@@ -20,7 +20,7 @@ const SITE = 'https://marketing2student.com';
 
 export const HomePage: React.FC = () => {
   const { isEn, isZh, tx } = useTranslation();
-  const publishedArticles = homeHighlights.latestArticles as Article[];
+  const publishedArticles = homeHighlights.latestArticles as ArticleListItem[];
   const stats: HomeStats = useMemo(
     () => ({
       tools: catalogStats.marketingTools,

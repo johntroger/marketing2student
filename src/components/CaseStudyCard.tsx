@@ -1,12 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Award, Globe2, MapPin, TrendingUp, AlertTriangle, RefreshCw } from 'lucide-react';
-import type { MarketingCaseStudy } from '../types';
-import { getCaseStudyCategoryById } from '../data/caseStudies';
+import type { CaseStudyListItem } from '../types';
+import { getCaseStudyCategoryById } from '../data/caseStudyMeta';
 import { useTranslation } from '../i18n';
 
 interface CaseStudyCardProps {
-  item: MarketingCaseStudy;
+  item: CaseStudyListItem;
   variant?: 'grid' | 'list';
 }
 

@@ -3,9 +3,9 @@ import type {
   CaseStudyEraId,
   CaseStudyOutcome,
   CaseStudyScope,
-  MarketingCaseStudy,
+  CaseStudyListItem,
 } from '../types';
-import { getCaseStudyEraId, getCaseStudyMilestoneYear } from '../data/caseStudies';
+import { getCaseStudyEraId, getCaseStudyMilestoneYear } from '../data/caseStudyMeta';
 import { normalizeVietnamese } from './search';
 
 export interface TrilingualLabel {
@@ -341,7 +341,7 @@ export const splitParam = (v: string | null): string[] =>
         .filter(Boolean)
     : [];
 
-export function classifyRegion(item: MarketingCaseStudy): RegionId {
+export function classifyRegion(item: CaseStudyListItem): RegionId {
   const hay = normalizeVietnamese(`${item.countryOrRegion} ${item.countryOrRegionEn || ''}`);
   if (/\bviet nam\b|\bvietnam\b/.test(hay)) return 'vietnam';
   if (/\bnhat ban\b|\bjapan\b/.test(hay)) return 'japan';
@@ -382,7 +382,7 @@ function hasKeywordMatch(hay: string, kw: string): boolean {
   return hay.includes(kw);
 }
 
-export function classifyIndustries(item: MarketingCaseStudy): Set<string> {
+export function classifyIndustries(item: CaseStudyListItem): Set<string> {
   const hay = normalizeVietnamese(`${item.industry} ${item.industryEn || ''}`);
   const matched = new Set<string>();
   for (const cluster of INDUSTRY_CLUSTERS) {
@@ -405,7 +405,7 @@ export function classifyIndustries(item: MarketingCaseStudy): Set<string> {
   return matched;
 }
 
-export function classifyFrameworks(item: MarketingCaseStudy): Set<string> {
+export function classifyFrameworks(item: CaseStudyListItem): Set<string> {
   const hay = normalizeVietnamese(
     `${item.frameworksUsed.join(' ')} ${item.academicCategorySlug} ${item.outcome === 'classic_failure' ? 'failure crisis' : item.outcome === 'turnaround' ? 'turnaround' : ''}`
   );
@@ -437,7 +437,7 @@ export function extractBrandLetter(brand: string): string {
 }
 
 export interface IndexedCaseStudy {
-  item: MarketingCaseStudy;
+  item: CaseStudyListItem;
   year: number;
   era: CaseStudyEraId;
   region: RegionId;
@@ -450,7 +450,7 @@ export interface IndexedCaseStudy {
   searchText: string;
 }
 
-export function buildCaseStudyIndex(items: MarketingCaseStudy[]): IndexedCaseStudy[] {
+export function buildCaseStudyIndex(items: CaseStudyListItem[]): IndexedCaseStudy[] {
   return items.map((item) => {
     const normBrand = normalizeVietnamese(item.brand);
     const normTitle = normalizeVietnamese(`${item.title} ${item.titleEn || ''} ${item.titleZh || ''}`);
@@ -462,9 +462,9 @@ export function buildCaseStudyIndex(items: MarketingCaseStudy[]): IndexedCaseStu
       item,
       year: getCaseStudyMilestoneYear(item),
       era: getCaseStudyEraId(item),
-      region: classifyRegion(item),
-      industries: classifyIndustries(item),
-      frameworks: classifyFrameworks(item),
+      region: (item.facets?.region as RegionId | undefined) ?? classifyRegion(item),
+      industries: item.facets ? new Set(item.facets.industries) : classifyIndustries(item),
+      frameworks: item.facets ? new Set(item.facets.frameworks) : classifyFrameworks(item),
       letter: extractBrandLetter(item.brand),
       normBrand,
       normTitle,

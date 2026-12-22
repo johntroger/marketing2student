@@ -27,8 +27,8 @@ import {
 import {
   CASE_STUDY_CATEGORIES,
   CASE_STUDY_ERAS,
-  caseStudies,
-} from '../data/caseStudies';
+} from '../data/caseStudyMeta';
+import { caseStudyList, useCaseStudyList } from '../services/caseStudyList';
 import { CaseStudyCard } from '../components/CaseStudyCard';
 import { useSEO } from '../utils/useSEO';
 import { useTranslation } from '../i18n';
@@ -196,7 +196,8 @@ export const CaseStudiesCatalogPage: React.FC = () => {
     setOpenSections((prev) => ({ ...prev, [key]: !prev[key] }));
 
   // Pre-build search & multi-facet index once for all 500 case studies
-  const indexedCases = useMemo(() => buildCaseStudyIndex(caseStudies), []);
+  const caseStudies = useCaseStudyList(Boolean(searchParams.get('q')?.trim()));
+  const indexedCases = useMemo(() => buildCaseStudyIndex(caseStudies), [caseStudies]);
 
   const filters: CaseStudyFilters = useMemo(() => {
     const rawOutcomes = splitParam(searchParams.get('outcome')).map((v) =>
@@ -488,11 +489,11 @@ export const CaseStudiesCatalogPage: React.FC = () => {
   );
 
   const vnAsiaCount = useMemo(
-    () => caseStudies.filter((c) => c.scope === 'vietnam-asia').length,
+    () => caseStudyList.filter((c) => c.scope === 'vietnam-asia').length,
     []
   );
   const globalCount = useMemo(
-    () => caseStudies.filter((c) => c.scope === 'global').length,
+    () => caseStudyList.filter((c) => c.scope === 'global').length,
     []
   );
 

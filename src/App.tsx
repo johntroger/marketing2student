@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import {
@@ -7,6 +7,7 @@ import {
   isEnPathname,
   isZhPathname,
 } from './i18n';
+import { suspendUntilEnglishCatalog } from './i18n/catalogEnService';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -60,6 +61,11 @@ function PageLoader() {
 function FirstRenderSignal() {
   useEffect(markFirstRender, []);
   return null;
+}
+
+function TranslationGate({ children }: { children: ReactNode }) {
+  suspendUntilEnglishCatalog(useTranslation().lang);
+  return <>{children}</>;
 }
 
 function isPageChange(before: string, after: string): boolean {
@@ -125,6 +131,7 @@ export function App() {
               <ErrorBoundary>
                 <Suspense fallback={<PageLoader />}>
                   <FirstRenderSignal />
+                  <TranslationGate>
                   <Routes>
                     <Route path="/" element={<HomePage />} />
                     <Route path="/cong-cu" element={<ToolsCatalogPage />} />
@@ -176,6 +183,7 @@ export function App() {
 
                     <Route path="*" element={<NotFoundPage />} />
                   </Routes>
+                  </TranslationGate>
                 </Suspense>
               </ErrorBoundary>
             </main>

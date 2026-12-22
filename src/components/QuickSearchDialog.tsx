@@ -7,8 +7,8 @@ import {
   localizeTool,
   localizeBook,
 } from '../i18n';
-import { articles } from '../data/articles';
-import { caseStudies } from '../data/caseStudies';
+import articles from 'virtual:m2s/article-list';
+import { useCaseStudyList } from '../services/caseStudyList';
 import { allPlatformTools } from '../services/platformTools';
 import { agencies } from '../data/agencies';
 import { getStaticMarketingBooks } from '../services/booksCatalogCore';
@@ -47,6 +47,7 @@ export function QuickSearchDialog({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
+  const caseStudies = useCaseStudyList(true);
   const publishedArticles = useMemo(() => getPublishedArticles(articles), []);
   const localizedPool = useMemo(
     () => (isLocalized ? publishedArticles.map((a) => localizeArticle(a, lang)) : publishedArticles),
