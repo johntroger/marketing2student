@@ -1,4 +1,4 @@
-import { Agency, ArticleListItem, CaseStudyListItem, MarketingTool } from '../types';
+import { Agency, AgencyListItem, ArticleListItem, CaseStudyListItem, ToolListItem } from '../types';
 
 /**
  * Remove Vietnamese accents and normalize for flexible search
@@ -123,7 +123,7 @@ export function searchArticles(items: ArticleListItem[], query: string, limit = 
 /**
  * Check if a marketing tool matches a search query
  */
-export function matchTool(tool: MarketingTool, query: string): boolean {
+export function matchTool(tool: ToolListItem, query: string): boolean {
   if (!query || !query.trim()) return true;
   const normQuery = normalizeVietnamese(query);
   const full = normalizeVietnamese(
@@ -137,11 +137,11 @@ export function matchTool(tool: MarketingTool, query: string): boolean {
 /**
  * Score and rank matching marketing tools for quick search
  */
-export function searchTools(items: MarketingTool[], query: string, limit = 6): MarketingTool[] {
+export function searchTools(items: ToolListItem[], query: string, limit = 6): ToolListItem[] {
   if (!query || !query.trim()) return [];
   const normQuery = normalizeVietnamese(query);
   const tokens = normQuery.split(/\s+/).filter(Boolean);
-  const scored: { item: MarketingTool; score: number }[] = [];
+  const scored: { item: ToolListItem; score: number }[] = [];
 
   for (const item of items) {
     const normName = normalizeVietnamese(item.name);
@@ -234,18 +234,18 @@ export function matchAgency(agency: Agency, query: string): boolean {
   return tokens.length > 1 && tokens.every((t) => full.includes(t));
 }
 
-export function searchAgencies(items: Agency[], query: string, limit = 6): Agency[] {
+export function searchAgencies(items: AgencyListItem[], query: string, limit = 6): AgencyListItem[] {
   if (!query || !query.trim()) return [];
   const normQuery = normalizeVietnamese(query);
   const tokens = normQuery.split(/\s+/).filter(Boolean);
-  const scored: { item: Agency; score: number }[] = [];
+  const scored: { item: AgencyListItem; score: number }[] = [];
 
   for (const item of items) {
     const normName = normalizeVietnamese(item.name);
-    const normTagline = normalizeVietnamese(`${item.tagline} ${item.taglineEn}`);
-    const normCat = normalizeVietnamese(`${item.category} ${item.categoryEn}`);
-    const normServices = normalizeVietnamese(`${item.services.join(' ')} ${item.servicesEn.join(' ')}`);
-    const normTags = normalizeVietnamese(`${item.tags.join(' ')} ${item.cities.join(' ')} ${item.parentGroup || ''}`);
+    const normTagline = normalizeVietnamese(`${item.tagline || ''} ${item.taglineEn || ''}`);
+    const normCat = normalizeVietnamese(`${item.category} ${item.categoryEn || ''}`);
+    const normServices = normalizeVietnamese(`${item.services.join(' ')} ${(item.servicesEn || []).join(' ')}`);
+    const normTags = normalizeVietnamese(`${(item.tags || []).join(' ')} ${item.cities.join(' ')} ${item.parentGroup || ''}`);
     const full = `${normName} ${normTagline} ${normCat} ${normServices} ${normTags} ${item.slug}`;
 
     let score = 0;

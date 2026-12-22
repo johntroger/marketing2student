@@ -4,13 +4,14 @@ import { Search, X, Clock, Wrench, BookMarked, Newspaper, Building2 } from 'luci
 import {
   useTranslation,
   localizeArticle,
-  localizeTool,
+  localizeToolListItem,
   localizeBook,
 } from '../i18n';
 import articles from 'virtual:m2s/article-list';
-import { useCaseStudyList } from '../services/caseStudyList';
-import { allPlatformTools } from '../services/platformTools';
-import { agencies } from '../data/agencies';
+import { preloadCaseStudyTranslations, useCaseStudyList } from '../services/caseStudyList';
+import { preloadMartechToolExtras, useMartechToolList } from '../services/martechToolList';
+import { preloadAiToolExtras, useAiToolList } from '../services/aiToolList';
+import { preloadAgencyExtras, useAgencyList } from '../services/agencyList';
 import { getStaticMarketingBooks } from '../services/booksCatalogCore';
 import {
   getMarketingNewsList,
@@ -47,15 +48,26 @@ export function QuickSearchDialog({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
+  if (isLocalized) {
+    // Tải song song; nếu không, từng danh sách bên dưới lần lượt chờ nhau trong Suspense.
+    preloadCaseStudyTranslations();
+    preloadAgencyExtras();
+    preloadMartechToolExtras();
+    preloadAiToolExtras();
+  }
   const caseStudies = useCaseStudyList(true);
+  const agencies = useAgencyList(true);
+  // Tìm công cụ bằng tiếng Việt chỉ cần tên, mô tả ngắn, nhóm và thẻ, đã có sẵn trong danh sách nhẹ.
+  const martechTools = useMartechToolList(false);
+  const aiTools = useAiToolList(false);
   const publishedArticles = useMemo(() => getPublishedArticles(articles), []);
   const localizedPool = useMemo(
     () => (isLocalized ? publishedArticles.map((a) => localizeArticle(a, lang)) : publishedArticles),
     [isLocalized, lang, publishedArticles],
   );
   const localizedToolsPool = useMemo(
-    () => (isLocalized ? allPlatformTools.map((tl) => localizeTool(tl, lang)) : allPlatformTools),
-    [isLocalized, lang],
+    () => [...martechTools, ...aiTools].map((tl) => localizeToolListItem(tl, lang)),
+    [lang, martechTools, aiTools],
   );
   const staticBooks = useMemo(() => getStaticMarketingBooks(), []);
   const localizedBooksPool = useMemo(
@@ -278,9 +290,9 @@ export function QuickSearchDialog({
           <div className="p-4 bg-slate-50 text-[11px] text-ink-400 flex items-center justify-between">
             <span>
               {tx({
-                vi: `Tìm nhanh trong ${allPlatformTools.length}+ Công cụ, ${caseStudies.length} Case Study, ${staticBooks.length} Sách & ${publishedArticles.length} Bài viết`,
-                en: `Search across ${allPlatformTools.length}+ Tools, ${caseStudies.length} Case Studies, ${staticBooks.length} Books & ${publishedArticles.length} Articles`,
-                zh: `快速搜索 ${allPlatformTools.length}+ 款工具、${caseStudies.length} 个案例、${staticBooks.length} 本图书与 ${publishedArticles.length} 篇文章`,
+                vi: `Tìm nhanh trong ${localizedToolsPool.length}+ Công cụ, ${caseStudies.length} Case Study, ${staticBooks.length} Sách & ${publishedArticles.length} Bài viết`,
+                en: `Search across ${localizedToolsPool.length}+ Tools, ${caseStudies.length} Case Studies, ${staticBooks.length} Books & ${publishedArticles.length} Articles`,
+                zh: `快速搜索 ${localizedToolsPool.length}+ 款工具、${caseStudies.length} 个案例、${staticBooks.length} 本图书与 ${publishedArticles.length} 篇文章`,
               })}
             </span>
             <span className="font-mono">{tx({ vi: 'ESC để đóng', en: 'ESC to close', zh: '按 ESC 关闭' })}</span>

@@ -20,9 +20,8 @@ import {
 } from 'lucide-react';
 import { AdminLibraryManager } from '../components/AdminLibraryManager';
 import { useAuth } from '../context/AuthContext';
-import { aiTools } from '../data/aiTools';
 import articles from 'virtual:m2s/article-list';
-import { marketingTools } from '../data/tools';
+import catalogStats from '../data/catalogStats.json';
 import { SUPER_ADMIN_EMAILS } from '../services/adminEmails';
 import {
   fetchAdminConfig,
@@ -189,7 +188,7 @@ export const AdminPage: React.FC = () => {
   };
 
   const totalPlatformAssets = useMemo(
-    () => booksCount + articles.length + marketingTools.length + aiTools.length,
+    () => booksCount + articles.length + catalogStats.marketingTools + catalogStats.aiTools,
     [booksCount],
   );
 
@@ -372,10 +371,10 @@ export const AdminPage: React.FC = () => {
                 </div>
               </div>
               <div className="text-2xl font-black text-ink-900">
-                {marketingTools.length + aiTools.length}
+                {catalogStats.marketingTools + catalogStats.aiTools}
               </div>
               <div className="text-[11px] text-ink-500">
-                {marketingTools.length} MarTech • {aiTools.length} AI Tools
+                {catalogStats.marketingTools} MarTech • {catalogStats.aiTools} AI Tools
               </div>
             </div>
           </div>

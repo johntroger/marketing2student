@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Sparkles, ArrowUpRight, Flag, GraduationCap, Award, Signal } from 'lucide-react';
-import { MarketingTool } from '../types';
+import { MarketingTool, ToolListItem } from '../types';
 import { hasEduPerk, hasFreeCert } from '../data/tools/toolFacets';
-import { useTranslation, localizeTool, localizePricingLabel, localizeLevelLabel } from '../i18n';
+import { useTranslation, localizeToolListItem, localizePricingLabel, localizeLevelLabel } from '../i18n';
 
 interface ToolCardProps {
-  tool: MarketingTool;
+  tool: ToolListItem;
 }
 
 const pricingBadgeColors: Record<MarketingTool['pricing'], string> = {
@@ -85,7 +85,7 @@ export const ToolLogo: React.FC<{ name: string; slug: string; url: string; size?
 
 export const ToolCard: React.FC<ToolCardProps> = ({ tool: rawTool }) => {
   const { lang, isEn, tx } = useTranslation();
-  const tool = isEn ? localizeTool(rawTool, lang) : rawTool;
+  const tool = isEn ? localizeToolListItem(rawTool, lang) : rawTool;
   const pricingText = localizePricingLabel(rawTool.pricing, lang);
   const levelText = localizeLevelLabel(rawTool.level, lang);
   const detailPath = tool.isAiTool ? `/ai-tools/${tool.slug}` : `/cong-cu/${tool.slug}`;

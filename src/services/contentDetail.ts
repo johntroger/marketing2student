@@ -1,6 +1,23 @@
 import { useCallback, useEffect, useState } from 'react';
 import version from 'virtual:m2s/content-version';
-import type { Article, CaseStudyListItem, MarketingCaseStudy, MarketingTool } from '../types';
+import type {
+  Agency,
+  AgencyListItem,
+  Article,
+  ArticleListItem,
+  CaseStudyListItem,
+  MarketingCaseStudy,
+  MarketingTool,
+  ToolListItem,
+} from '../types';
+
+interface ToolDetail {
+  item: MarketingTool;
+  relatedTools: ToolListItem[];
+  relatedArticles: ArticleListItem[];
+  /** Đường dẫn trang của công cụ thay thế, theo slug; chỉ có công cụ đang có trên web. */
+  alternativeLinks: Record<string, string>;
+}
 
 interface DetailTypes {
   blog: Pick<Article, 'content'>;
@@ -10,6 +27,9 @@ interface DetailTypes {
     relatedArticles: Pick<Article, 'id' | 'slug' | 'title'>[];
     relatedTools: Pick<MarketingTool, 'id' | 'slug' | 'name' | 'tagline' | 'isAiTool'>[];
   };
+  tool: ToolDetail;
+  'ai-tool': ToolDetail;
+  agency: { item: Agency; relatedAgencies: AgencyListItem[] };
 }
 type Kind = keyof DetailTypes;
 
@@ -29,7 +49,7 @@ async function fetchDetail(key: string): Promise<unknown> {
   return res.json();
 }
 
-/** Nội dung đầy đủ của một bài viết hoặc case study (tệp do scripts/vite-content-split.ts tạo). */
+/** Nội dung đầy đủ của một mục: bài viết, case study, công cụ, agency (tệp do scripts/vite-content-split.ts tạo). */
 export function useContentDetail<K extends Kind>(kind: K, slug: string | undefined): ContentDetail<K> {
   const key = slug && /^[a-z0-9_-]+$/i.test(slug) ? `${kind}/${slug}` : null;
   const [failedKey, setFailedKey] = useState<string | null>(null);

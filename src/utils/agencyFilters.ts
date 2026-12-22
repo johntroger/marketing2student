@@ -1,4 +1,4 @@
-import { Agency, AgencyCity, AgencySize, AgencyType } from '../types';
+import { Agency, AgencyListItem, AgencyCity, AgencySize, AgencyType } from '../types';
 import { normalizeVietnamese } from './search';
 
 export interface TrilingualText {
@@ -160,8 +160,17 @@ export interface AgencyFilters {
   multiSpec: boolean;
 }
 
+/** Nhóm lọc tính sẵn khi build (scripts/vite-content-split.ts), vì phép phân nhóm cần toàn bộ dữ liệu agency. */
+export interface AgencyFacets {
+  hqId: HqId;
+  groupId: HoldingGroupId;
+  serviceIds: string[];
+}
+
+export type AgencyCatalogItem = AgencyListItem & { facets: AgencyFacets };
+
 export interface AgencyIndexEntry {
-  agency: Agency;
+  agency: AgencyCatalogItem;
   hqId: HqId;
   eraId: EraId | null;
   groupId: HoldingGroupId;
@@ -334,18 +343,30 @@ export function getInitialLetter(name: string): string {
   return '0-9';
 }
 
-export function buildAgencyIndex(list: Agency[]): AgencyIndexEntry[] {
+export function classifyAgency(agency: Agency): AgencyFacets {
+  return {
+    hqId: classifyHq(agency.headquarters),
+    groupId: classifyHoldingGroup(agency),
+    serviceIds: [...classifyServices(agency)],
+  };
+}
+
+export function buildAgencyIndex(list: AgencyCatalogItem[]): AgencyIndexEntry[] {
   return list.map((agency) => {
     const normName = normalizeVietnamese(agency.name);
     const searchBlob = normalizeVietnamese(
-      `${agency.name} ${agency.tagline} ${agency.taglineEn} ${agency.excerpt} ${agency.excerptEn} ${agency.category} ${agency.categoryEn} ${agency.agencyType} ${agency.cities.join(' ')} ${agency.headquarters} ${agency.headquartersEn} ${agency.services.join(' ')} ${agency.servicesEn.join(' ')} ${agency.notableClients.join(' ')} ${agency.parentGroup || ''} ${agency.tags.join(' ')} ${agency.slug}`,
+      [
+        agency.name, agency.tagline, agency.taglineEn, agency.excerpt, agency.excerptEn, agency.category, agency.categoryEn,
+        agency.agencyType, ...agency.cities, agency.headquarters, agency.headquartersEn, ...agency.services,
+        ...(agency.servicesEn || []), ...(agency.notableClients || []), agency.parentGroup, ...(agency.tags || []), agency.slug,
+      ].map((part) => part || '').join(' '),
     );
     return {
       agency,
-      hqId: classifyHq(agency.headquarters),
+      hqId: agency.facets.hqId,
       eraId: classifyEra(agency.foundedYear),
-      groupId: classifyHoldingGroup(agency),
-      serviceIds: classifyServices(agency),
+      groupId: agency.facets.groupId,
+      serviceIds: new Set(agency.facets.serviceIds),
       allCats: new Set<string>([agency.categorySlug, ...(agency.secondaryCategories || [])]),
       letter: getInitialLetter(agency.name),
       multiCity: agency.cities.length > 1 || agency.cities.includes('Toàn quốc'),

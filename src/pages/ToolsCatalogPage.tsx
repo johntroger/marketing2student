@@ -26,7 +26,8 @@ import {
   Zap,
 } from 'lucide-react';
 import { ToolCard, ToolLogo } from '../components/ToolCard';
-import { marketingTools, toolCategories } from '../data/tools';
+import { toolCategories } from '../data/toolCategories';
+import { martechToolList, useMartechToolList } from '../services/martechToolList';
 import catalogStats from '../data/catalogStats.json';
 import {
   ALPHABET_LETTERS,
@@ -52,11 +53,11 @@ import {
 } from '../data/tools/toolFacets';
 import { useSEO } from '../utils/useSEO';
 import { normalizeVietnamese } from '../utils/search';
-import { MarketingTool } from '../types';
+import { MarketingTool, ToolListItem } from '../types';
 import {
   useTranslation,
   localizeToolCategory,
-  localizeTool,
+  localizeToolListItem,
   localizePricingLabel,
   localizeLevelLabel,
 } from '../i18n';
@@ -65,8 +66,6 @@ const PER_PAGE_OPTIONS = [24, 48, 96] as const;
 
 type ListParamKey = 'cat' | 'cap' | 'pricing' | 'level' | 'eco' | 'aud' | 'platform';
 type SectionKey = 'students' | 'cat' | 'cap' | 'pricing' | 'level' | 'eco' | 'aud' | 'platform';
-
-const indexedTools = buildToolIndex(marketingTools);
 
 const pricingBadgeColors: Record<MarketingTool['pricing'], string> = {
   'Miễn phí 100%': 'bg-emerald-50 text-emerald-700 border-emerald-200',
@@ -238,6 +237,9 @@ export const ToolsCatalogPage: React.FC = () => {
     setSearchInput(filters.q);
   }, [filters.q]);
 
+  const tools = useMartechToolList(Boolean(searchInput.trim()));
+  const indexedTools = useMemo(() => buildToolIndex(tools), [tools]);
+
   // Phím tắt '/' để tìm nhanh và 'Escape' để đóng autocomplete.
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -392,9 +394,9 @@ export const ToolsCatalogPage: React.FC = () => {
       zh: '数字营销与 Martech 工具库 — Marketing2Student',
     }),
     description: tx({
-      vi: `Khám phá ${marketingTools.length}+ công cụ Digital Marketing, SEO, Đo lường GA4, Thiết kế, TMĐT, CRM và Tự động hóa được ThS. Trần Thanh Tùng tuyển chọn và thẩm định cho sinh viên.`,
-      en: `Explore ${marketingTools.length}+ EEAT-verified Digital Marketing, SEO, GA4 Analytics, Design, E-commerce, CRM, and Make-in-Vietnam tools curated by Tung Tran, MBA.`,
-      zh: `探索 ${marketingTools.length}+ 款经 EEAT 审核的数字营销、SEO、GA4 分析、设计、电商、CRM 及越南本土工具，由 Tran Thanh Tung (MBA) 精选。`,
+      vi: `Khám phá ${martechToolList.length}+ công cụ Digital Marketing, SEO, Đo lường GA4, Thiết kế, TMĐT, CRM và Tự động hóa được ThS. Trần Thanh Tùng tuyển chọn và thẩm định cho sinh viên.`,
+      en: `Explore ${martechToolList.length}+ EEAT-verified Digital Marketing, SEO, GA4 Analytics, Design, E-commerce, CRM, and Make-in-Vietnam tools curated by Tung Tran, MBA.`,
+      zh: `探索 ${martechToolList.length}+ 款经 EEAT 审核的数字营销、SEO、GA4 分析、设计、电商、CRM 及越南本土工具，由 Tran Thanh Tung (MBA) 精选。`,
     }),
     canonicalUrl: 'https://marketing2student.com/cong-cu',
     keywords: ['marketing tools', 'martech directory', 'free SEO tools', 'GA4', 'Meta Ad Library', 'marketing2student'],
@@ -408,9 +410,9 @@ export const ToolsCatalogPage: React.FC = () => {
           zh: '数字营销与 Martech 工具库 — Marketing2Student',
         }),
         description: tx({
-          vi: `Danh mục ${marketingTools.length}+ công cụ Digital Marketing và Martech đã qua thẩm định EEAT dành cho sinh viên và Marketer thực chiến.`,
-          en: `Directory of ${marketingTools.length}+ EEAT-verified Digital Marketing and Martech tools for students and practitioners.`,
-          zh: `收录 ${marketingTools.length}+ 款经 EEAT 审核的数字营销与 Martech 工具目录。`,
+          vi: `Danh mục ${martechToolList.length}+ công cụ Digital Marketing và Martech đã qua thẩm định EEAT dành cho sinh viên và Marketer thực chiến.`,
+          en: `Directory of ${martechToolList.length}+ EEAT-verified Digital Marketing and Martech tools for students and practitioners.`,
+          zh: `收录 ${martechToolList.length}+ 款经 EEAT 审核的数字营销与 Martech 工具目录。`,
         }),
         url: 'https://marketing2student.com/cong-cu',
       },
@@ -426,13 +428,13 @@ export const ToolsCatalogPage: React.FC = () => {
       if (s > 0) map.set(f.tool.id, s);
     }
     return map;
-  }, [filters.q]);
+  }, [indexedTools, filters.q]);
 
   // Gợi ý Autocomplete trực tiếp khi người dùng gõ trong ô tìm kiếm.
   const autocompleteSuggestions = useMemo(() => {
     const q = searchInput.trim();
-    if (!q || q.length < 1) return { tools: [] as MarketingTool[], caps: [] as typeof CAPABILITY_CLUSTERS };
-    const matchedTools: { tool: MarketingTool; score: number }[] = [];
+    if (!q || q.length < 1) return { tools: [] as ToolListItem[], caps: [] as typeof CAPABILITY_CLUSTERS };
+    const matchedTools: { tool: ToolListItem; score: number }[] = [];
     for (const f of indexedTools) {
       const s = scoreToolQuery(f, q);
       if (s > 0) matchedTools.push({ tool: f.tool, score: s + (f.tool.featured ? 8 : 0) });
@@ -452,7 +454,7 @@ export const ToolsCatalogPage: React.FC = () => {
       tools: matchedTools.slice(0, 6).map((m) => m.tool),
       caps: matchedCaps,
     };
-  }, [searchInput]);
+  }, [indexedTools, searchInput]);
 
   const filteredTools = useMemo(() => {
     const list = indexedTools
@@ -473,7 +475,7 @@ export const ToolsCatalogPage: React.FC = () => {
       if (sortBy === 'name_desc') return b.name.localeCompare(a.name);
       return a.name.localeCompare(b.name);
     });
-  }, [filters, scoreMap, sortBy]);
+  }, [indexedTools, filters, scoreMap, sortBy]);
 
   // Số lượng theo từng lựa chọn (faceted count), tính trên các bộ lọc khác đang bật.
   const counts = useMemo(() => {
@@ -517,7 +519,7 @@ export const ToolsCatalogPage: React.FC = () => {
       if (f.vn && matchesToolFilters(f, filters, ok, 'vn')) c.vn++;
     }
     return c;
-  }, [filters, scoreMap]);
+  }, [indexedTools, filters, scoreMap]);
 
   const totalPages = Math.ceil(filteredTools.length / itemsPerPage) || 1;
   const currentPage = Math.min(Math.max(1, Number.isFinite(pageParam) ? pageParam : 1), totalPages);
@@ -1008,16 +1010,16 @@ export const ToolsCatalogPage: React.FC = () => {
               </h1>
               <p className="text-xs sm:text-sm text-ink-600 mt-1 max-w-2xl leading-relaxed line-clamp-2 sm:line-clamp-none">
                 {tx({
-                  vi: `Tổng hợp, phân loại và thẩm định ${marketingTools.length.toLocaleString('vi-VN')}+ nền tảng SEO, Đo lường GA4, Thiết kế, TMĐT, Quảng cáo, PR & CRM — nói rõ chi phí, giới hạn bản miễn phí và mẹo áp dụng vào đồ án.`,
-                  en: `Structured directory of ${marketingTools.length.toLocaleString('en-US')}+ SEO, GA4 Analytics, Design, E-commerce, Ads, PR & CRM platforms — documenting pricing, free-tier caps, and student project tips.`,
-                  zh: `系统整理 ${marketingTools.length.toLocaleString('en-US')}+ 款 SEO、GA4 分析、设计、电商、广告、PR 与 CRM 平台，标明定价、免费额度与课程项目实用技巧。`,
+                  vi: `Tổng hợp, phân loại và thẩm định ${martechToolList.length.toLocaleString('vi-VN')}+ nền tảng SEO, Đo lường GA4, Thiết kế, TMĐT, Quảng cáo, PR & CRM — nói rõ chi phí, giới hạn bản miễn phí và mẹo áp dụng vào đồ án.`,
+                  en: `Structured directory of ${martechToolList.length.toLocaleString('en-US')}+ SEO, GA4 Analytics, Design, E-commerce, Ads, PR & CRM platforms — documenting pricing, free-tier caps, and student project tips.`,
+                  zh: `系统整理 ${martechToolList.length.toLocaleString('en-US')}+ 款 SEO、GA4 分析、设计、电商、广告、PR 与 CRM 平台，标明定价、免费额度与课程项目实用技巧。`,
                 })}
               </p>
             </div>
 
             <div className="hidden md:flex items-center gap-3 bg-brand-50/80 p-3.5 rounded-xl border border-brand-200 self-start md:self-auto">
               <div className="text-center px-2">
-                <div className="text-lg font-black text-brand-600 tabular-nums">{marketingTools.length.toLocaleString('en-US')}</div>
+                <div className="text-lg font-black text-brand-600 tabular-nums">{martechToolList.length.toLocaleString('en-US')}</div>
                 <div className="text-[10px] uppercase text-ink-600 font-bold">
                   {tx({ vi: 'Công cụ chuẩn', en: 'Verified Tools', zh: '已验证工具' })}
                 </div>
@@ -1171,7 +1173,7 @@ export const ToolsCatalogPage: React.FC = () => {
                             {tx({ vi: 'Mở nhanh trang công cụ', en: 'Jump directly to tool', zh: '直达工具详情' })}
                           </div>
                           {autocompleteSuggestions.tools.map((raw) => {
-                            const loc = isEn ? localizeTool(raw, lang) : raw;
+                            const loc = isEn ? localizeToolListItem(raw, lang) : raw;
                             return (
                               <Link
                                 key={raw.id}
@@ -1201,7 +1203,7 @@ export const ToolsCatalogPage: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between xl:justify-end gap-2 text-xs text-ink-500 font-medium">
                 <span aria-live="polite" className="mr-1">
                   <span className="font-extrabold text-brand-600 tabular-nums">{filteredTools.length.toLocaleString('en-US')}</span>
-                  <span className="text-ink-400"> / {marketingTools.length.toLocaleString('en-US')}</span>
+                  <span className="text-ink-400"> / {martechToolList.length.toLocaleString('en-US')}</span>
                 </span>
 
                 <button
@@ -1384,7 +1386,7 @@ export const ToolsCatalogPage: React.FC = () => {
                 ) : (
                   <div className="bg-white border border-slate-200/90 rounded-xl shadow-soft divide-y divide-slate-100 overflow-hidden">
                     {paginatedTools.map((rawTool) => {
-                      const tool = isEn ? localizeTool(rawTool, lang) : rawTool;
+                      const tool = isEn ? localizeToolListItem(rawTool, lang) : rawTool;
                       const isVn = rawTool.categorySlug === 'vietnam-martech';
                       return (
                         <div

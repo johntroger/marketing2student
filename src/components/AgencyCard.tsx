@@ -9,11 +9,11 @@ import {
   Globe2,
   Building2,
 } from 'lucide-react';
-import { Agency, AgencyType } from '../types';
+import { AgencyListItem, AgencyType } from '../types';
 import { useTranslation } from '../i18n';
 
 interface AgencyCardProps {
-  agency: Agency;
+  agency: AgencyListItem;
   variant?: 'grid' | 'list';
 }
 
@@ -95,19 +95,19 @@ export const AgencyCard: React.FC<AgencyCardProps> = ({ agency, variant = 'grid'
   const { isEn, isZh, tx } = useTranslation();
   const detailPath = `/san-agency/${agency.slug}`;
   const categoryLabel = isZh
-    ? agency.categoryZh || agency.categoryEn
+    ? agency.categoryZh || agency.categoryEn || agency.category
     : isEn
-      ? agency.categoryEn
+      ? agency.categoryEn || agency.category
       : agency.category;
   const excerptText = isZh
-    ? agency.excerptZh || agency.excerptEn
+    ? agency.excerptZh || agency.excerptEn || agency.excerpt
     : isEn
-      ? agency.excerptEn
+      ? agency.excerptEn || agency.excerpt
       : agency.excerpt;
   const servicesList = isZh
-    ? agency.servicesZh || agency.servicesEn
+    ? agency.servicesZh || agency.servicesEn || agency.services
     : isEn
-      ? agency.servicesEn
+      ? agency.servicesEn || agency.services
       : agency.services;
   const host = getHost(agency.officialUrl).replace(/^www\./, '');
 

@@ -34,7 +34,7 @@ import { useAuth } from '../context/AuthContext';
 import {
   useTranslation,
   localizeArticle,
-  localizeTool,
+  localizeToolListItem,
   localizeCategory,
   localizeBook,
 } from '../i18n';
@@ -47,7 +47,7 @@ import catalogStats from '../data/catalogStats.json';
 import { categories } from '../data/categories';
 import { searchAgencies, searchArticles, searchCaseStudies, searchTools } from '../utils/search';
 import { getPublishedArticles } from '../utils/blog';
-import type { ArticleListItem, MarketingTool, CaseStudyListItem, Agency } from '../types';
+import type { AgencyListItem, ArticleListItem, CaseStudyListItem, ToolListItem } from '../types';
 import type { MarketingBook } from '../services/booksCatalogCore';
 import {
   CADENCE_META,
@@ -201,40 +201,43 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
     window.scrollTo(0, 0);
   };
 
+  const isLocalized = lang !== 'vi';
   const [searchPools, setSearchPools] = useState<{
     articles: ArticleListItem[];
-    tools: MarketingTool[];
+    tools: ToolListItem[];
     books: MarketingBook[];
     caseStudies: CaseStudyListItem[];
-    agencies: Agency[];
+    agencies: AgencyListItem[];
+    translated: boolean;
   } | null>(null);
 
   const shouldLoadSearch = topSearchQuery.trim().length >= 2;
   useEffect(() => {
-    if (!shouldLoadSearch || searchPools) return;
+    if (!shouldLoadSearch || (searchPools && (searchPools.translated || !isLocalized))) return;
     let cancelled = false;
     Promise.all([
       import('virtual:m2s/article-list'),
-      import('../services/platformTools'),
+      import('../services/martechToolList').then((m) => (isLocalized ? m.loadMartechToolExtras() : m.martechToolList)),
+      import('../services/aiToolList').then((m) => (isLocalized ? m.loadAiToolExtras() : m.aiToolList)),
       import('../services/booksCatalogCore'),
       import('../services/caseStudyList').then((m) => m.loadCaseStudyTranslations()),
-      import('../data/agencies'),
-    ]).then(([artMod, toolsMod, booksMod, caseStudies, agMod]) => {
+      import('../services/agencyList').then((m) => m.loadAgencyExtras()),
+    ]).then(([artMod, martechTools, aiTools, booksMod, caseStudies, agencies]) => {
       if (cancelled) return;
       setSearchPools({
         articles: getPublishedArticles(artMod.default),
-        tools: toolsMod.allPlatformTools,
+        tools: [...martechTools, ...aiTools],
         books: booksMod.getStaticMarketingBooks(),
         caseStudies,
-        agencies: agMod.agencies,
+        agencies,
+        translated: isLocalized,
       });
     });
     return () => {
       cancelled = true;
     };
-  }, [shouldLoadSearch, searchPools]);
+  }, [shouldLoadSearch, searchPools, isLocalized]);
 
-  const isLocalized = lang !== 'vi';
   const localizedArticlesPool = React.useMemo(
     () =>
       !searchPools
@@ -249,7 +252,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
       !searchPools
         ? []
         : isLocalized
-          ? searchPools.tools.map((tl) => localizeTool(tl, lang))
+          ? searchPools.tools.map((tl) => localizeToolListItem(tl, lang))
           : searchPools.tools,
     [isLocalized, lang, searchPools],
   );

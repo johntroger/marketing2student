@@ -22,10 +22,9 @@ import {
   Users,
   Gift,
 } from 'lucide-react';
-import { marketingTools } from '../data/tools';
-import { aiTools } from '../data/aiTools';
-import { allPlatformTools } from '../services/platformTools';
-import articles from 'virtual:m2s/article-list';
+import catalogStats from '../data/catalogStats.json';
+import { useContentDetail, type ContentDetail } from '../services/contentDetail';
+import { ContentDetailStatus } from '../components/ContentDetailStatus';
 import { ToolCard } from '../components/ToolCard';
 import { ArticleCard } from '../components/ArticleCard';
 import { ReviewSection } from '../components/ReviewSection';
@@ -33,7 +32,6 @@ import { sanitizeHtml } from '../utils/sanitizeHtml';
 import { VneUnlockGate } from '../components/VneUnlockGate';
 import { getArticleCover } from '../utils/imageGenerator';
 import { useSEO } from '../utils/useSEO';
-import { normalizeVietnamese } from '../utils/search';
 import {
   useTranslation,
   localizeTool,
@@ -42,16 +40,35 @@ import {
 } from '../i18n';
 
 export const ToolDetailPage: React.FC = () => {
-  const { lang, isEn, tx } = useTranslation();
   const { slug } = useParams<{ slug: string }>();
-  const location = useLocation();
-  const isAiRoute = location.pathname.startsWith('/ai-tools');
+  const isAiRoute = useLocation().pathname.startsWith('/ai-tools');
+  const own = useContentDetail(isAiRoute ? 'ai-tool' : 'tool', slug);
+  // Công cụ có thể thuộc sàn còn lại: chuyển hướng sang đúng đường dẫn thay vì báo không tìm thấy.
+  const other = useContentDetail(isAiRoute ? 'tool' : 'ai-tool', own.status === 'missing' ? slug : undefined);
+  const detail = own.status === 'missing' ? other : own;
+
+  if (other.status === 'ready') return <Navigate to={`${isAiRoute ? '/cong-cu' : '/ai-tools'}/${slug}`} replace />;
+  if (detail.status === 'ready') return <ToolDetailView isAiRoute={isAiRoute} data={detail.data} />;
+  if (detail.status === 'missing') return <ToolDetailView isAiRoute={isAiRoute} />;
+  return (
+    <div className="bg-surface-100 min-h-[70vh] py-16">
+      <div className="max-w-4xl mx-auto px-4">
+        <ContentDetailStatus onRetry={detail.status === 'error' ? detail.retry : undefined} />
+      </div>
+    </div>
+  );
+};
+
+type ToolDetailData = Extract<ContentDetail<'tool'>, { status: 'ready' }>['data'];
+
+/** Không có `data` nghĩa là không tìm thấy công cụ. */
+const ToolDetailView: React.FC<{ isAiRoute: boolean; data?: ToolDetailData }> = ({ isAiRoute, data }) => {
+  const { lang, isEn, tx } = useTranslation();
   const [copiedPrompt, setCopiedPrompt] = useState(false);
 
-  const matchedMartech = useMemo(() => marketingTools.find((t) => t.slug === slug), [slug]);
-  const matchedAi = useMemo(() => aiTools.find((t) => t.slug === slug), [slug]);
-
-  const rawTool = isAiRoute ? (matchedAi || matchedMartech) : (matchedMartech || matchedAi);
+  const rawTool = data?.item;
+  const relatedTools = data?.relatedTools ?? [];
+  const relatedAcademicArticles = data?.relatedArticles ?? [];
   const tool = useMemo(() => (rawTool ? localizeTool(rawTool, lang) : undefined), [rawTool, lang]);
 
   const isAiHub = Boolean(rawTool?.isAiTool);
@@ -59,62 +76,6 @@ export const ToolDetailPage: React.FC = () => {
   const hubName = isAiHub
     ? tx({ vi: 'Sàn AI Tools', en: 'AI Tools Hub', zh: 'AI 工具库' })
     : tx({ vi: 'Sàn Công Cụ Marketing', en: 'Marketing Tools Hub', zh: '营销工具库' });
-
-  const relatedTools = useMemo(() => {
-    if (!rawTool) return [];
-    const pool = rawTool.isAiTool ? aiTools : marketingTools;
-    return pool
-      .filter((t) => t.categorySlug === rawTool.categorySlug && t.id !== rawTool.id)
-      .slice(0, 4);
-  }, [rawTool]);
-
-  const relatedAcademicArticles = useMemo(() => {
-    if (!rawTool) return [];
-    if (rawTool.relatedArticleSlugs && rawTool.relatedArticleSlugs.length > 0) {
-      const explicit = articles.filter((a) => rawTool.relatedArticleSlugs?.includes(a.slug));
-      if (explicit.length >= 4) return explicit.slice(0, 4);
-    }
-
-    const toolCatToArticleCat: Record<string, string> = {
-      'vietnam-martech': 'quang-cao-b2b-tang-truong',
-      'seo-keyword-research': 'seo-content-marketing',
-      'analytics-tracking': 'do-luong-marketing',
-      'design-video-ai': 'social-video-marketing',
-      'social-ads-research': 'quang-cao-b2b-tang-truong',
-      'crm-email-automation': 'ai-marketing',
-      'ecommerce-landing-page': 'quang-cao-b2b-tang-truong',
-      'market-research-academic': 'thuong-hieu-hanh-vi-khach-hang',
-      'performance-ads-affiliate': 'quang-cao-b2b-tang-truong',
-      'pr-event-influencer': 'social-video-marketing',
-      'b2b-cdp-retention': 'quang-cao-b2b-tang-truong',
-      'vietnam-ai-tools': 'ai-marketing',
-      'llm-chatbots': 'ai-marketing',
-      'ai-research-academic': 'do-luong-marketing',
-      'ai-writing-content': 'seo-content-marketing',
-      'ai-image-design': 'social-video-marketing',
-      'ai-video-avatar': 'social-video-marketing',
-      'ai-audio-music': 'social-video-marketing',
-      'ai-slides-productivity': 'ai-marketing',
-      'ai-coding-agents': 'ai-marketing',
-    };
-
-    const targetArticleCat = toolCatToArticleCat[rawTool.categorySlug] || 'ai-marketing';
-    const normTokens = rawTool.tags.map((t) => normalizeVietnamese(t));
-
-    const scored = articles.map((art) => {
-      let score = 0;
-      const hay = normalizeVietnamese(`${art.title} ${art.excerpt} ${art.topic} ${art.tags.join(' ')}`);
-      for (const tk of normTokens) {
-        if (tk.length >= 2 && hay.includes(tk)) score += 3;
-      }
-      if (art.categorySlug === targetArticleCat) score += 2;
-      if (art.hasPracticalExercise) score += 1;
-      return { art, score };
-    });
-
-    scored.sort((a, b) => b.score - a.score);
-    return scored.slice(0, 4).map((s) => s.art);
-  }, [rawTool]);
 
   const pricingText = rawTool ? localizePricingLabel(rawTool.pricing, lang) : '';
   const levelText = rawTool ? localizeLevelLabel(rawTool.level, lang) : '';
@@ -298,25 +259,13 @@ export const ToolDetailPage: React.FC = () => {
     jsonLdSchemas: toolJsonLd,
   });
 
-  if (slug && !isAiRoute && !matchedMartech && matchedAi) {
-    return <Navigate to={`/ai-tools/${slug}`} replace />;
-  }
-  if (slug && isAiRoute && !matchedAi && matchedMartech) {
-    return <Navigate to={`/cong-cu/${slug}`} replace />;
-  }
-
   const handleCopyPrompt = (text: string) => {
     navigator.clipboard.writeText(text);
     setCopiedPrompt(true);
     setTimeout(() => setCopiedPrompt(false), 2000);
   };
 
-  const resolveAlternativeLink = (altSlug?: string) => {
-    if (!altSlug) return null;
-    const found = allPlatformTools.find((item) => item.slug === altSlug);
-    if (!found) return null;
-    return found.isAiTool ? `/ai-tools/${found.slug}` : `/cong-cu/${found.slug}`;
-  };
+  const resolveAlternativeLink = (altSlug?: string) => (altSlug && data?.alternativeLinks[altSlug]) || null;
 
   if (!tool || !rawTool) {
     return (
@@ -715,9 +664,9 @@ export const ToolDetailPage: React.FC = () => {
               </h2>
               <Link to="/blog" className="text-xs text-brand-600 font-bold hover:underline">
                 {tx({
-                  vi: `Xem kho ${articles.length} bài viết ›`,
-                  en: `Browse all ${articles.length} articles ›`,
-                  zh: `浏览全部 ${articles.length} 篇文章 ›`,
+                  vi: `Xem kho ${catalogStats.publishedArticles} bài viết ›`,
+                  en: `Browse all ${catalogStats.publishedArticles} articles ›`,
+                  zh: `浏览全部 ${catalogStats.publishedArticles} 篇文章 ›`,
                 })}
               </Link>
             </div>

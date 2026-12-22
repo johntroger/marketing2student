@@ -1,4 +1,4 @@
-import type { MarketingTool } from '../../types';
+import type { MarketingTool, ToolListItem } from '../../types';
 import { normalizeVietnamese } from '../../utils/search';
 
 /**
@@ -305,16 +305,22 @@ export function hasVietnameseUI(tool: MarketingTool): boolean {
   );
 }
 
-export const hasEduPerk = (tool: MarketingTool) => EDU_PERK_SLUGS.has(tool.slug);
-export const hasFreeCert = (tool: MarketingTool) => FREE_CERT_SLUGS.has(tool.slug);
+export const hasEduPerk = (tool: Pick<MarketingTool, 'slug'>) => EDU_PERK_SLUGS.has(tool.slug);
+export const hasFreeCert = (tool: Pick<MarketingTool, 'slug'>) => FREE_CERT_SLUGS.has(tool.slug);
 
-export interface IndexedTool {
-  tool: MarketingTool;
+/** Nhóm lọc tính sẵn khi build (scripts/vite-content-split.ts), vì phép phân nhóm cần toàn bộ dữ liệu công cụ. */
+export interface ToolFacets {
   platforms: PlatformKey[];
   ecosystems: EcosystemKey[];
   audiences: AudienceKey[];
   capabilities: string[];
   vn: boolean;
+}
+
+export type MartechListItem = ToolListItem & { facets: ToolFacets };
+
+export interface IndexedTool extends ToolFacets {
+  tool: MartechListItem;
   edu: boolean;
   cert: boolean;
   letter: string;
@@ -330,82 +336,80 @@ function getInitialLetter(name: string): string {
   return /^[A-Z]$/.test(first) ? first : '#';
 }
 
-export function buildToolIndex(tools: MarketingTool[]): IndexedTool[] {
-  return tools.map((tool) => {
-    const combinedRaw = [
-      tool.name,
-      tool.tagline,
-      tool.taglineEn || '',
-      tool.taglineZh || '',
-      tool.excerpt,
-      tool.excerptEn || '',
-      tool.excerptZh || '',
-      tool.category,
-      tool.pricing,
-      tool.pricingDetail,
-      tool.studentTip,
-      tool.platforms || '',
-      tool.tags.join(' '),
-    ].join(' ');
+function toolSearchText(tool: ToolListItem): string {
+  return [
+    tool.name,
+    tool.tagline,
+    tool.taglineEn || '',
+    tool.taglineZh || '',
+    tool.excerpt,
+    tool.excerptEn || '',
+    tool.excerptZh || '',
+    tool.category,
+    tool.pricing,
+    tool.pricingDetail || '',
+    tool.studentTip || '',
+    tool.platforms || '',
+    tool.tags.join(' '),
+  ].join(' ');
+}
 
-    const normText = normalizeVietnamese(combinedRaw);
-    const normName = normalizeVietnamese(tool.name);
-    const normSlug = normalizeVietnamese(tool.slug.replace(/-/g, ' '));
-    const normTags = normalizeVietnamese(tool.tags.join(' '));
+export function classifyTool(tool: MarketingTool): ToolFacets {
+  const combinedRaw = toolSearchText(tool);
+  const normText = normalizeVietnamese(combinedRaw);
 
-    const platforms = getToolPlatforms(tool);
-    const ecosystems = ECOSYSTEM_OPTIONS.filter((e) => e.test.test(combinedRaw)).map((e) => e.key);
-    const audiences = AUDIENCE_OPTIONS.filter((a) => a.test.test(combinedRaw)).map((a) => a.key);
-    const capabilities = CAPABILITY_CLUSTERS.filter((c) =>
-      c.keywords.some((kw) => normText.includes(normalizeVietnamese(kw))),
-    ).map((c) => c.id);
+  const platforms = getToolPlatforms(tool);
+  const ecosystems = ECOSYSTEM_OPTIONS.filter((e) => e.test.test(combinedRaw)).map((e) => e.key);
+  const audiences = AUDIENCE_OPTIONS.filter((a) => a.test.test(combinedRaw)).map((a) => a.key);
+  const capabilities = CAPABILITY_CLUSTERS.filter((c) =>
+    c.keywords.some((kw) => normText.includes(normalizeVietnamese(kw))),
+  ).map((c) => c.id);
 
-    // Ensure every tool maps to at least one capability cluster via its primary category
-    if (capabilities.length === 0) {
-      const catFallback: Record<string, string> = {
-        'seo-keyword-research': 'keyword-content-seo',
-        'analytics-tracking': 'web-analytics',
-        'design-video-ai': 'design-uiux',
-        'social-ads-research': 'social-listening',
-        'crm-email-automation': 'crm-b2b',
-        'ecommerce-landing-page': 'ecommerce-ops',
-        'market-research-academic': 'research-academic',
-        'performance-ads-affiliate': 'paid-affiliate',
-        'pr-event-influencer': 'backlinks-pr',
-        'b2b-cdp-retention': 'retention-loyalty',
-        'vietnam-martech': 'ecommerce-ops',
-      };
-      const fb = catFallback[tool.categorySlug];
-      if (fb) capabilities.push(fb);
-    }
-
-    // Ensure every tool has at least one audience bucket based on pricing/level
-    if (audiences.length === 0) {
-      if (tool.pricing === 'Miễn phí 100%' || tool.pricing === 'Mã nguồn mở' || tool.level === 'Cơ bản') {
-        audiences.push('student-solo');
-      } else if (tool.level === 'Nâng cao') {
-        audiences.push('enterprise');
-      } else {
-        audiences.push('sme-startup');
-      }
-    }
-
-    return {
-      tool,
-      platforms,
-      ecosystems,
-      audiences,
-      capabilities,
-      vn: hasVietnameseUI(tool),
-      edu: hasEduPerk(tool),
-      cert: hasFreeCert(tool),
-      letter: getInitialLetter(tool.name),
-      normName,
-      normSlug,
-      normTags,
-      normText,
+  // Ensure every tool maps to at least one capability cluster via its primary category
+  if (capabilities.length === 0) {
+    const catFallback: Record<string, string> = {
+      'seo-keyword-research': 'keyword-content-seo',
+      'analytics-tracking': 'web-analytics',
+      'design-video-ai': 'design-uiux',
+      'social-ads-research': 'social-listening',
+      'crm-email-automation': 'crm-b2b',
+      'ecommerce-landing-page': 'ecommerce-ops',
+      'market-research-academic': 'research-academic',
+      'performance-ads-affiliate': 'paid-affiliate',
+      'pr-event-influencer': 'backlinks-pr',
+      'b2b-cdp-retention': 'retention-loyalty',
+      'vietnam-martech': 'ecommerce-ops',
     };
-  });
+    const fb = catFallback[tool.categorySlug];
+    if (fb) capabilities.push(fb);
+  }
+
+  // Ensure every tool has at least one audience bucket based on pricing/level
+  if (audiences.length === 0) {
+    if (tool.pricing === 'Miễn phí 100%' || tool.pricing === 'Mã nguồn mở' || tool.level === 'Cơ bản') {
+      audiences.push('student-solo');
+    } else if (tool.level === 'Nâng cao') {
+      audiences.push('enterprise');
+    } else {
+      audiences.push('sme-startup');
+    }
+  }
+
+  return { platforms, ecosystems, audiences, capabilities, vn: hasVietnameseUI(tool) };
+}
+
+export function buildToolIndex(tools: MartechListItem[]): IndexedTool[] {
+  return tools.map((tool) => ({
+    ...tool.facets,
+    tool,
+    edu: hasEduPerk(tool),
+    cert: hasFreeCert(tool),
+    letter: getInitialLetter(tool.name),
+    normName: normalizeVietnamese(tool.name),
+    normSlug: normalizeVietnamese(tool.slug.replace(/-/g, ' ')),
+    normTags: normalizeVietnamese(tool.tags.join(' ')),
+    normText: normalizeVietnamese(toolSearchText(tool)),
+  }));
 }
 
 /** Chấm điểm độ khớp tìm kiếm (0 = không khớp) hỗ trợ tiếng Việt không dấu, tiếng Anh & tiếng Trung. */

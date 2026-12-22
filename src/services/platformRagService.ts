@@ -1,6 +1,8 @@
 import articles from 'virtual:m2s/article-list';
-import { allPlatformTools } from './platformTools';
+import toolDetails from 'virtual:m2s/tool-rag';
 import caseStudies from 'virtual:m2s/case-list';
+import { martechToolList } from './martechToolList';
+import { aiToolList } from './aiToolList';
 import { getStaticMarketingBooks } from './booksCatalogCore';
 import { getPublishedArticles } from '../utils/blog';
 import { normalizeVietnamese } from '../utils/search';
@@ -47,18 +49,20 @@ function getCorpus(): IndexedItem[] {
       `${art.title} ${art.excerpt} ${art.category} ${art.topic} ${art.tags.join(' ')}`,
     );
   }
-  for (const tool of allPlatformTools) {
+  // `tool-rag` được tạo theo đúng thứ tự: công cụ Martech trước, công cụ AI sau.
+  [...martechToolList, ...aiToolList].forEach((tool, i) => {
+    const { studentTip, whatIsIt } = toolDetails[i];
     add(
       {
         kind: tool.isAiTool ? 'Công cụ AI' : 'Công cụ MarTech',
         title: `${tool.name} (${tool.pricing})`,
         url: tool.isAiTool ? `/ai-tools/${tool.slug}` : `/cong-cu/${tool.slug}`,
-        snippet: `${tool.tagline}. ${tool.studentTip}`,
+        snippet: `${tool.tagline}. ${studentTip}`,
       },
       tool.name,
-      `${tool.name} ${tool.tagline} ${tool.excerpt} ${tool.category} ${tool.tags.join(' ')} ${tool.whatIsIt || ''}`,
+      `${tool.name} ${tool.tagline} ${tool.excerpt} ${tool.category} ${tool.tags.join(' ')} ${whatIsIt || ''}`,
     );
-  }
+  });
   for (const cs of caseStudies) {
     add(
       { kind: 'Case Study', title: `${cs.brand} — ${cs.title}`, url: `/case-study/${cs.slug}`, snippet: cs.executiveSummary },

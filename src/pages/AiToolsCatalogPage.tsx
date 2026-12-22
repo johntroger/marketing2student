@@ -26,7 +26,8 @@ import {
   Code2,
 } from 'lucide-react';
 import { ToolCard, ToolLogo } from '../components/ToolCard';
-import { aiTools, aiToolCategories } from '../data/aiTools';
+import { aiToolCategories } from '../data/aiToolCategories';
+import { aiToolList, useAiToolList } from '../services/aiToolList';
 import catalogStats from '../data/catalogStats.json';
 import {
   AI_AUDIENCE_OPTIONS,
@@ -45,7 +46,6 @@ import {
   AiListKey,
   AiMatchMode,
   AiSortKey,
-  AiToolFacet,
   AiViewMode,
   buildAiToolIndex,
   buildPaginationRange,
@@ -56,11 +56,11 @@ import {
 } from '../data/ai-tools/aiToolFacets';
 import { useSEO } from '../utils/useSEO';
 import { normalizeVietnamese } from '../utils/search';
-import { MarketingTool } from '../types';
+import { MarketingTool, ToolListItem } from '../types';
 import {
   useTranslation,
   localizeToolCategory,
-  localizeTool,
+  localizeToolListItem,
   localizePricingLabel,
   localizeLevelLabel,
 } from '../i18n';
@@ -80,8 +80,7 @@ type SectionKey =
   | 'level'
   | 'platform';
 
-const aiFacets: AiToolFacet[] = buildAiToolIndex(aiTools);
-const platformOptions = AI_PLATFORM_OPTIONS.filter((p) => aiFacets.some((f) => f.platforms.includes(p.key)));
+const platformOptions = AI_PLATFORM_OPTIONS.filter((p) => aiToolList.some((t) => t.facets.platforms.includes(p.key)));
 
 const pricingBadgeColors: Record<MarketingTool['pricing'], string> = {
   'Miễn phí 100%': 'bg-emerald-50 text-emerald-700 border-emerald-200',
@@ -258,6 +257,9 @@ export const AiToolsCatalogPage: React.FC = () => {
     setSearchInput(filters.q);
   }, [filters.q]);
 
+  const tools = useAiToolList(Boolean(searchInput.trim()));
+  const aiFacets = useMemo(() => buildAiToolIndex(tools), [tools]);
+
   // Phím tắt '/' để tìm nhanh và 'Escape' để đóng autocomplete.
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -405,9 +407,9 @@ export const AiToolsCatalogPage: React.FC = () => {
           zh: 'AI 工具库：学习、科研、创意与 Vibe Coding — Marketing2Student',
         }),
         description: tx({
-          vi: `Danh mục ${aiTools.length.toLocaleString('vi-VN')}+ công cụ AI đã thẩm định EEAT cho sinh viên, nhà nghiên cứu và Marketer, chia thành ${aiToolCategories.length} chuyên mục.`,
-          en: `Directory of ${aiTools.length.toLocaleString('en-US')}+ EEAT-verified AI tools for students, researchers and marketers, grouped into ${aiToolCategories.length} categories.`,
-          zh: `收录 ${aiTools.length.toLocaleString('en-US')}+ 款经 EEAT 审核的 AI 工具，分为 ${aiToolCategories.length} 个分类，适合学生、研究者与营销人员。`,
+          vi: `Danh mục ${aiToolList.length.toLocaleString('vi-VN')}+ công cụ AI đã thẩm định EEAT cho sinh viên, nhà nghiên cứu và Marketer, chia thành ${aiToolCategories.length} chuyên mục.`,
+          en: `Directory of ${aiToolList.length.toLocaleString('en-US')}+ EEAT-verified AI tools for students, researchers and marketers, grouped into ${aiToolCategories.length} categories.`,
+          zh: `收录 ${aiToolList.length.toLocaleString('en-US')}+ 款经 EEAT 审核的 AI 工具，分为 ${aiToolCategories.length} 个分类，适合学生、研究者与营销人员。`,
         }),
         url: 'https://marketing2student.com/ai-tools',
         inLanguage: isZh ? 'zh-CN' : isEn ? 'en' : 'vi',
@@ -423,9 +425,9 @@ export const AiToolsCatalogPage: React.FC = () => {
       zh: 'AI 工具库：学习、科研、创意与 Vibe Coding — Marketing2Student',
     }),
     description: tx({
-      vi: `Khám phá ${aiTools.length.toLocaleString('vi-VN')}+ công cụ Trí tuệ Nhân tạo (LLM, AI NCKH, Tạo ảnh/Video/Nhạc, Làm Slide, Vibe Coding, Marketing & AI Agents) kèm bộ lọc đa chiều và ưu đãi .edu.vn.`,
-      en: `Explore ${aiTools.length.toLocaleString('en-US')}+ EEAT-verified AI tools (LLMs, Academic Research, Image/Video/Audio, Slides, Vibe Coding, Marketing & AI Agents) with multi-facet filters and .edu.vn student perks.`,
-      zh: `探索 ${aiTools.length.toLocaleString('en-US')}+ 款经 EEAT 审核的 AI 工具（大语言模型、学术科研、生图/视频/音乐、PPT、Vibe Coding、营销与 AI Agent），支持多维筛选并附 .edu.vn 学生权益。`,
+      vi: `Khám phá ${aiToolList.length.toLocaleString('vi-VN')}+ công cụ Trí tuệ Nhân tạo (LLM, AI NCKH, Tạo ảnh/Video/Nhạc, Làm Slide, Vibe Coding, Marketing & AI Agents) kèm bộ lọc đa chiều và ưu đãi .edu.vn.`,
+      en: `Explore ${aiToolList.length.toLocaleString('en-US')}+ EEAT-verified AI tools (LLMs, Academic Research, Image/Video/Audio, Slides, Vibe Coding, Marketing & AI Agents) with multi-facet filters and .edu.vn student perks.`,
+      zh: `探索 ${aiToolList.length.toLocaleString('en-US')}+ 款经 EEAT 审核的 AI 工具（大语言模型、学术科研、生图/视频/音乐、PPT、Vibe Coding、营销与 AI Agent），支持多维筛选并附 .edu.vn 学生权益。`,
     }),
     canonicalUrl: 'https://marketing2student.com/ai-tools',
     keywords: [
@@ -452,14 +454,14 @@ export const AiToolsCatalogPage: React.FC = () => {
       if (s > 0) scores.set(f.tool.id, s);
     }
     return scores;
-  }, [filters.q]);
+  }, [aiFacets, filters.q]);
 
   const hasQuery = filters.q.trim().length > 0;
 
   // Gợi ý tức thì khi đang gõ tìm kiếm (autocomplete).
   const autocompleteSuggestions = useMemo(() => {
     const q = searchInput.trim();
-    if (q.length < 1) return { tools: [] as MarketingTool[], needs: [] as typeof NEED_OPTIONS };
+    if (q.length < 1) return { tools: [] as ToolListItem[], needs: [] as typeof NEED_OPTIONS };
     const normQ = normalizeVietnamese(q);
     const matchedNeeds = NEED_OPTIONS.filter(
       (n) =>
@@ -469,7 +471,7 @@ export const AiToolsCatalogPage: React.FC = () => {
         n.keywords.some((kw) => normalizeVietnamese(kw).includes(normQ)),
     ).slice(0, 4);
 
-    const scored: { tool: MarketingTool; score: number }[] = [];
+    const scored: { tool: ToolListItem; score: number }[] = [];
     for (const f of aiFacets) {
       const s = scoreAiToolQuery(f, q);
       if (s > 0) scored.push({ tool: f.tool, score: s + (f.tool.featured ? 8 : 0) });
@@ -479,7 +481,7 @@ export const AiToolsCatalogPage: React.FC = () => {
       tools: scored.slice(0, 6).map((x) => x.tool),
       needs: matchedNeeds,
     };
-  }, [searchInput]);
+  }, [aiFacets, searchInput]);
 
   const filteredTools = useMemo(() => {
     const list = aiFacets
@@ -503,7 +505,7 @@ export const AiToolsCatalogPage: React.FC = () => {
       if (sortBy === 'name_desc') return b.name.localeCompare(a.name);
       return a.name.localeCompare(b.name);
     });
-  }, [filters, hasQuery, queryScores, sortBy]);
+  }, [aiFacets, filters, hasQuery, queryScores, sortBy]);
 
   // Faceted counts cho từng nhóm bộ lọc.
   const counts = useMemo(() => {
@@ -544,7 +546,7 @@ export const AiToolsCatalogPage: React.FC = () => {
       if (f.oss && matchesAiFilters(f, filters, ok, 'oss')) c.oss++;
     }
     return c;
-  }, [filters, hasQuery, queryScores]);
+  }, [aiFacets, filters, hasQuery, queryScores]);
 
   const totalPages = Math.ceil(filteredTools.length / itemsPerPage) || 1;
   const currentPage = Math.min(Math.max(1, Number.isFinite(pageParam) ? pageParam : 1), totalPages);
@@ -1106,9 +1108,9 @@ export const AiToolsCatalogPage: React.FC = () => {
             <span>›</span>
             <span className="text-white font-bold">
               {tx({
-                vi: `Sàn AI Tools (${aiTools.length.toLocaleString('vi-VN')}+)`,
-                en: `AI Tools Hub (${aiTools.length.toLocaleString('en-US')}+)`,
-                zh: `AI 工具库 (${aiTools.length.toLocaleString('en-US')}+)`,
+                vi: `Sàn AI Tools (${aiToolList.length.toLocaleString('vi-VN')}+)`,
+                en: `AI Tools Hub (${aiToolList.length.toLocaleString('en-US')}+)`,
+                zh: `AI 工具库 (${aiToolList.length.toLocaleString('en-US')}+)`,
               })}
             </span>
           </div>
@@ -1128,16 +1130,16 @@ export const AiToolsCatalogPage: React.FC = () => {
               </h1>
               <p className="text-xs sm:text-sm text-slate-200 mt-1.5 max-w-3xl leading-relaxed">
                 {tx({
-                  vi: `Hệ sinh thái ${aiTools.length.toLocaleString('vi-VN')}+ công cụ Trí tuệ Nhân tạo tuyển chọn: lọc đa chiều theo đầu ra AI, nhu cầu thực chiến, Open Source/Local, hạn mức miễn phí hàng ngày và ưu đãi .edu.vn.`,
-                  en: `Curated ecosystem of ${aiTools.length.toLocaleString('en-US')}+ Artificial Intelligence tools: filter by AI modality, practical use cases, Open Source/Local deployment, daily free quotas, and university .edu.vn perks.`,
-                  zh: `精选 ${aiTools.length.toLocaleString('en-US')}+ 款人工智能工具生态：支持按 AI 模态、实用场景、开源/本地部署、每日免费额度与 .edu.vn 学生权益多维筛选。`,
+                  vi: `Hệ sinh thái ${aiToolList.length.toLocaleString('vi-VN')}+ công cụ Trí tuệ Nhân tạo tuyển chọn: lọc đa chiều theo đầu ra AI, nhu cầu thực chiến, Open Source/Local, hạn mức miễn phí hàng ngày và ưu đãi .edu.vn.`,
+                  en: `Curated ecosystem of ${aiToolList.length.toLocaleString('en-US')}+ Artificial Intelligence tools: filter by AI modality, practical use cases, Open Source/Local deployment, daily free quotas, and university .edu.vn perks.`,
+                  zh: `精选 ${aiToolList.length.toLocaleString('en-US')}+ 款人工智能工具生态：支持按 AI 模态、实用场景、开源/本地部署、每日免费额度与 .edu.vn 学生权益多维筛选。`,
                 })}
               </p>
             </div>
 
             <div className="flex items-center gap-3 bg-white/10 backdrop-blur-xs p-3.5 rounded-xl border border-white/20 self-start md:self-auto shrink-0">
               <div className="text-center px-2">
-                <div className="text-lg font-black text-amber-300 tabular-nums">{aiTools.length.toLocaleString('en-US')}</div>
+                <div className="text-lg font-black text-amber-300 tabular-nums">{aiToolList.length.toLocaleString('en-US')}</div>
                 <div className="text-[10px] uppercase text-slate-200 font-bold">AI Tools</div>
               </div>
               <div className="w-px h-8 bg-white/20" />
@@ -1299,7 +1301,7 @@ export const AiToolsCatalogPage: React.FC = () => {
                               {tx({ vi: 'Mở nhanh công cụ AI', en: 'Jump directly to AI tool', zh: '直达 AI 工具详情' })}
                             </div>
                             {autocompleteSuggestions.tools.map((raw) => {
-                              const loc = lang !== 'vi' ? localizeTool(raw, lang) : raw;
+                              const loc = lang !== 'vi' ? localizeToolListItem(raw, lang) : raw;
                               return (
                                 <Link
                                   key={raw.id}
@@ -1329,7 +1331,7 @@ export const AiToolsCatalogPage: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between xl:justify-end gap-2 text-xs text-ink-500 font-medium">
                 <span aria-live="polite" className="mr-1">
                   <span className="font-extrabold text-brand-600 tabular-nums">{filteredTools.length.toLocaleString('en-US')}</span>
-                  <span className="text-ink-400"> / {aiTools.length.toLocaleString('en-US')}</span>
+                  <span className="text-ink-400"> / {aiToolList.length.toLocaleString('en-US')}</span>
                 </span>
 
                 <button
@@ -1540,7 +1542,7 @@ export const AiToolsCatalogPage: React.FC = () => {
                 ) : (
                   <div className="bg-white border border-slate-200/90 rounded-xl shadow-soft divide-y divide-slate-100 overflow-hidden">
                     {paginatedTools.map((rawTool) => {
-                      const tool = lang !== 'vi' ? localizeTool(rawTool, lang) : rawTool;
+                      const tool = lang !== 'vi' ? localizeToolListItem(rawTool, lang) : rawTool;
                       const isVn = rawTool.categorySlug === 'vietnam-ai-tools';
                       return (
                         <div

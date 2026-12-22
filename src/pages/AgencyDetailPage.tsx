@@ -16,7 +16,9 @@ import {
   ShieldCheck,
   ChevronRight,
 } from 'lucide-react';
-import { agencies, getAgencyBySlug } from '../data/agencies';
+import catalogStats from '../data/catalogStats.json';
+import { useContentDetail, type ContentDetail } from '../services/contentDetail';
+import { ContentDetailStatus } from '../components/ContentDetailStatus';
 import { AgencyCard, AgencyLogo } from '../components/AgencyCard';
 import { ReviewSection } from '../components/ReviewSection';
 import { useSEO } from '../utils/useSEO';
@@ -24,25 +26,27 @@ import { useTranslation } from '../i18n';
 import { getAgencyZhOverride } from '../i18n/staticContentOverrides';
 
 export const AgencyDetailPage: React.FC = () => {
-  const { isEn, isZh, tx } = useTranslation();
   const { slug } = useParams<{ slug: string }>();
+  const detail = useContentDetail('agency', slug);
 
-  const agency = useMemo(() => (slug ? getAgencyBySlug(slug) : undefined), [slug]);
+  if (detail.status === 'ready') return <AgencyDetailView data={detail.data} />;
+  if (detail.status === 'missing') return <AgencyDetailView />;
+  return (
+    <div className="bg-surface-100 min-h-[60vh] py-16">
+      <div className="max-w-4xl mx-auto px-4">
+        <ContentDetailStatus onRetry={detail.status === 'error' ? detail.retry : undefined} />
+      </div>
+    </div>
+  );
+};
 
-  const relatedAgencies = useMemo(() => {
-    if (!agency) return [];
-    const samePrimary = agencies.filter(
-      (a) => a.slug !== agency.slug && a.categorySlug === agency.categorySlug,
-    );
-    if (samePrimary.length >= 4) return samePrimary.slice(0, 4);
-    const sameSecondary = agencies.filter(
-      (a) =>
-        a.slug !== agency.slug &&
-        a.categorySlug !== agency.categorySlug &&
-        a.secondaryCategories?.includes(agency.categorySlug),
-    );
-    return [...samePrimary, ...sameSecondary].slice(0, 4);
-  }, [agency]);
+type AgencyDetailData = Extract<ContentDetail<'agency'>, { status: 'ready' }>['data'];
+
+/** Không có `data` nghĩa là không tìm thấy agency. */
+const AgencyDetailView: React.FC<{ data?: AgencyDetailData }> = ({ data }) => {
+  const { isEn, isZh, tx } = useTranslation();
+  const agency = data?.item;
+  const relatedAgencies = data?.relatedAgencies ?? [];
 
   const canonicalUrl = agency
     ? `https://marketing2student.com/san-agency/${agency.slug}`
@@ -461,9 +465,9 @@ export const AgencyDetailPage: React.FC = () => {
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>
                 {tx({
-                  vi: `Xem toàn bộ ${agencies.length} Agency`,
-                  en: `Back to all ${agencies.length} Agencies`,
-                  zh: `返回全部 ${agencies.length} 家 Agency`,
+                  vi: `Xem toàn bộ ${catalogStats.agencies} Agency`,
+                  en: `Back to all ${catalogStats.agencies} Agencies`,
+                  zh: `返回全部 ${catalogStats.agencies} 家 Agency`,
                 })}
               </span>
             </Link>
