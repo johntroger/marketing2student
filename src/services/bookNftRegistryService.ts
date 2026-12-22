@@ -1,5 +1,6 @@
 import { encodeFunctionData } from 'viem';
 import { collection, doc, getDocs, runTransaction, setDoc } from 'firebase/firestore';
+import { tx as t } from '../i18n/i18nService';
 import { auth, db } from './firebase';
 import { claimPracticePoints } from './vnePointsService';
 import { VNE_CERTIFICATE_NFT_ABI, VNE_CONTRACT_ADDRESSES } from './web3Contracts';
@@ -153,6 +154,18 @@ export async function mintExclusiveBookNft(params: {
   record?: BookNftRecord;
   existingOwner?: BookNftRecord;
 }> {
+  // Sổ cái chung chỉ nhận lượt ghi đã đăng nhập, nên kiểm tra trước khi mở ví.
+  if (!auth.currentUser) {
+    return {
+      ok: false,
+      message: t({
+        vi: 'Vui lòng đăng nhập Google trước khi đúc để ghi tên bạn lên sổ cái chung.',
+        en: 'Please sign in with Google before minting so your name can be recorded on the public ledger.',
+        zh: '铸造前请先使用 Google 登录，以便将您的名字记入公共账本。',
+      }),
+    };
+  }
+
   const bookKey = normalizeBookKey(params.bookSlug);
   const onChainBookKey = `m2s:${bookKey}`;
 
@@ -180,6 +193,7 @@ export async function mintExclusiveBookNft(params: {
   let network = '';
   let contractAddress = '';
   let isOnchain = false;
+  let sentToContract = false;
 
   if (params.mode === 'evm') {
     evmState = await connectEvmTestnetWallet();
@@ -268,6 +282,7 @@ export async function mintExclusiveBookNft(params: {
       })) as string;
       contractAddress = realContract;
       isOnchain = true;
+      sentToContract = true;
 
       // Extract ERC-721 tokenId from Transfer event log topic[3]
       const transferTopic = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';
@@ -277,7 +292,17 @@ export async function mintExclusiveBookNft(params: {
           const receipt = (await window.ethereum.request({
             method: 'eth_getTransactionReceipt',
             params: [txHash],
-          })) as { logs?: Array<{ topics?: string[] }> } | null;
+          })) as { status?: string; logs?: Array<{ topics?: string[] }> } | null;
+          if (receipt?.status === '0x0') {
+            return {
+              ok: false,
+              message: t({
+                vi: 'Giao dịch bị hợp đồng từ chối, có thể sách đã có người đúc trước.',
+                en: 'The contract rejected the transaction; the book may already have been minted.',
+                zh: '合约拒绝了该交易，此书可能已被他人铸造。',
+              }),
+            };
+          }
           if (receipt?.logs) {
             const transferLog = receipt.logs.find(
               (l) => l.topics && l.topics[0]?.toLowerCase() === transferTopic && l.topics.length >= 4,
@@ -354,46 +379,74 @@ export async function mintExclusiveBookNft(params: {
     status: 'ACTIVE_ORIGINAL',
   };
 
-  // 2. Atomic Write-Once 1-of-1 Guard in Cloud Firestore
-  try {
-    const bookNftRef = doc(db, COLLECTION_BOOK_NFTS, bookKey);
-    await runTransaction(db, async (tx) => {
-      const existingSnap = await tx.get(bookNftRef);
-      if (existingSnap.exists()) {
-        throw new Error('FIRESTORE_ALREADY_CLAIMED');
+  // 2. Ghi một lần duy nhất vào sổ cái chung. Thử lại vài lần vì ví có thể đã ký xong.
+  const bookNftRef = doc(db, COLLECTION_BOOK_NFTS, bookKey);
+  let ledgerSaved = false;
+  for (let attempt = 0; attempt < 3 && !ledgerSaved; attempt += 1) {
+    if (attempt > 0) await new Promise((r) => setTimeout(r, 1500 * attempt));
+    try {
+      await runTransaction(db, async (tx) => {
+        const existingSnap = await tx.get(bookNftRef);
+        if (existingSnap.exists()) {
+          // Lần thử trước có thể đã ghi xong nhưng mất phản hồi.
+          if (existingSnap.data().verify_code === verifyCode) return;
+          throw new Error('FIRESTORE_ALREADY_CLAIMED');
+        }
+        tx.set(bookNftRef, record);
+      });
+      ledgerSaved = true;
+    } catch (err) {
+      if (err instanceof Error && err.message === 'FIRESTORE_ALREADY_CLAIMED') {
+        await syncBookNftsFromFirestore();
+        const winner = getBookNftBySlug(bookKey);
+        return {
+          ok: false,
+          existingOwner: winner,
+          message: 'Một độc giả khác vừa đúc NFT cuốn sách này trước bạn vài giây! Nguyên tắc ai đúc trước sở hữu trước.',
+        };
       }
-      tx.set(bookNftRef, record);
-    });
+      console.warn('Chưa ghi được sổ cái NFT sách:', err);
+    }
+  }
 
-    // Also register in m2s_user_nfts for /verify/:code unified certificate lookup
-    const verifyDoc: M2sUserNft = {
-      verifyCode,
-      nftType: 'book',
-      title: `Sách NFT Độc bản 1/1: ${params.bookTitle}`,
-      chainFamily: params.mode,
-      network,
-      tokenId,
-      txHash,
-      sha256Proof,
-      ownerName,
-      walletAddress: ownerAddress,
-      contractAddress,
-      bookSlug: params.bookSlug,
-      coverImage: absoluteCoverUrl,
-      mintedAt,
+  if (!ledgerSaved) {
+    return {
+      ok: false,
+      message: sentToContract
+        ? t({
+            vi: `Giao dịch đã gửi lên mạng Testnet (${txHash}) nhưng chưa ghi được vào sổ cái chung của web. Hãy giữ mã giao dịch này và liên hệ quản trị viên để được ghi nhận; đừng đúc lại.`,
+            en: `The transaction was sent to the Testnet (${txHash}) but could not be recorded on the site's public ledger. Keep this hash and contact the admin to have it recorded; do not mint again.`,
+            zh: `交易已发送至测试网（${txHash}），但未能写入网站公共账本。请保存此哈希并联系管理员登记，请勿重复铸造。`,
+          })
+        : t({
+            vi: 'Chưa ghi được vào sổ cái chung nên cuốn sách chưa thuộc về bạn. Hãy kiểm tra kết nối mạng rồi đúc lại.',
+            en: 'Could not write to the public ledger, so the book is not yours yet. Check your connection and mint again.',
+            zh: '未能写入公共账本，因此此书尚未归您所有。请检查网络后重新铸造。',
+          }),
     };
+  }
+
+  // Bản ghi để tra cứu ở /verify/:code. Lỗi ở đây không làm mất quyền sở hữu đã ghi trên sổ cái.
+  const verifyDoc: M2sUserNft = {
+    verifyCode,
+    nftType: 'book',
+    title: `Sách NFT Độc bản 1/1: ${params.bookTitle}`,
+    chainFamily: params.mode,
+    network,
+    tokenId,
+    txHash,
+    sha256Proof,
+    ownerName,
+    walletAddress: ownerAddress,
+    contractAddress,
+    bookSlug: params.bookSlug,
+    coverImage: absoluteCoverUrl,
+    mintedAt,
+  };
+  try {
     await setDoc(doc(db, 'm2s_user_nfts', verifyCode.toUpperCase()), verifyDoc);
   } catch (err) {
-    if (err instanceof Error && err.message === 'FIRESTORE_ALREADY_CLAIMED') {
-      await syncBookNftsFromFirestore();
-      const winner = getBookNftBySlug(bookKey);
-      return {
-        ok: false,
-        existingOwner: winner,
-        message: 'Một độc giả khác vừa đúc NFT cuốn sách này trước bạn vài giây! Nguyên tắc ai đúc trước sở hữu trước.',
-      };
-    }
-    // Offline fallback continues cleanly with local registry
+    console.warn('Chưa lưu được chứng nhận tra cứu:', err);
   }
 
   const current = safeReadRegistry();

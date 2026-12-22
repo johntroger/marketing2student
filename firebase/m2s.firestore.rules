@@ -1,0 +1,187 @@
+rules_version = '2';
+
+// Quy tắc Firestore cho phần dữ liệu của Marketing2Student (tiền tố m2s_ và bình luận m2s_*).
+//
+// CẢNH BÁO: project Firebase `vibelab-store` dùng chung với web khác, còn mỗi project chỉ có
+// MỘT bộ quy tắc. KHÔNG dán đè cả tệp này lên Firebase Console. Hãy chép phần giữa hai dòng
+// "BẮT ĐẦU M2S" và "KẾT THÚC M2S" vào bộ quy tắc đang chạy, và bỏ mọi quy tắc rộng kiểu
+// `match /{document=**} { allow read, write: if true; }`: Firestore cho phép khi chỉ cần MỘT
+// quy tắc khớp, nên quy tắc rộng làm toàn bộ phần dưới mất tác dụng.
+// Cách thử và cách áp dụng: docs/FIRESTORE_RULES_CHECKLIST.md.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===== BẮT ĐẦU M2S =====
+
+    function m2sSignedIn() {
+      return request.auth != null;
+    }
+
+    function m2sVerifiedEmail() {
+      return m2sSignedIn()
+        && request.auth.token.get('email_verified', false) == true
+        ? request.auth.token.get('email', '').lower() : '';
+    }
+
+    function m2sIsSuperAdmin() {
+      return m2sVerifiedEmail() == 'tranthanhtung37@gmail.com';
+    }
+
+    function m2sIsAdmin() {
+      let settings = /databases/$(database)/documents/m2s_admin_config/settings;
+      return m2sIsSuperAdmin()
+        || (m2sVerifiedEmail() != '' && exists(settings)
+            && m2sVerifiedEmail() in get(settings).data.get('extraAdminEmails', []));
+    }
+
+    // Tên tủ sách: lấy từ phần trước @ của email, hoặc hồ sơ công khai do chính người đó tạo.
+    function m2sOwnsHandle(handle) {
+      let profile = /databases/$(database)/documents/m2s_public_profiles/$(handle);
+      return m2sVerifiedEmail().split('@')[0].replace('[^a-z0-9_-]', '') == handle
+        || (exists(profile) && get(profile).data.get('uid', '') == request.auth.uid);
+    }
+
+    function m2sText(data, field, max) {
+      return !(field in data) || (data[field] is string && data[field].size() <= max);
+    }
+
+    match /m2s_admin_config/{docId} {
+      allow read: if m2sIsAdmin();
+      allow write: if m2sIsSuperAdmin();
+    }
+
+    match /m2s_books/{slug} {
+      allow read: if true;
+      allow write: if m2sIsAdmin();
+    }
+
+    match /m2s_user_points/{uid} {
+      allow get: if m2sSignedIn() && request.auth.uid == uid;
+      allow create, update: if m2sSignedIn() && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && request.resource.data.totalPoints is number
+        && request.resource.data.totalPoints >= 0
+        && request.resource.data.get('readPostSlugs', []).size() <= 500
+        && request.resource.data.get('unlockedItems', []).size() <= 300
+        && request.resource.data.get('recentEvents', []).size() <= 25;
+    }
+
+    // Sổ cái sách 1/1: người ghi đầu tiên giữ, không sửa đè.
+    match /m2s_book_nfts/{bookKey} {
+      allow read: if true;
+      allow create: if m2sSignedIn()
+        && request.resource.data.book_key == bookKey
+        && request.resource.data.status == 'ACTIVE_ORIGINAL'
+        && request.resource.data.verify_code is string
+        && request.resource.data.owner_address is string
+        && m2sText(request.resource.data, 'owner_name', 60)
+        && m2sText(request.resource.data, 'book_title', 400);
+      allow update, delete: if m2sIsAdmin();
+    }
+
+    // Chứng nhận tra theo mã: không cho liệt kê cả bộ.
+    match /m2s_user_nfts/{code} {
+      allow get: if true;
+      allow create: if m2sSignedIn()
+        && request.resource.data.verifyCode is string
+        && request.resource.data.verifyCode.upper() == code
+        && m2sText(request.resource.data, 'ownerName', 200)
+        && m2sText(request.resource.data, 'title', 500);
+      allow list, update, delete: if m2sIsAdmin();
+    }
+
+    match /m2s_public_profiles/{handle} {
+      allow get: if true;
+      allow list: if request.query.limit <= 50;
+      allow create: if m2sOwnedShelfDoc(handle);
+      allow update: if m2sOwnedShelfDoc(handle) && resource.data.uid == request.auth.uid;
+      allow delete: if m2sIsAdmin() || (m2sSignedIn() && resource.data.uid == request.auth.uid);
+    }
+
+    match /m2s_bookshelves/{handle} {
+      allow get: if true;
+      allow create: if m2sOwnedShelfDoc(handle) && m2sShelfSize();
+      allow update: if m2sOwnedShelfDoc(handle) && m2sShelfSize()
+        && resource.data.uid == request.auth.uid;
+      allow delete: if m2sIsAdmin() || (m2sSignedIn() && resource.data.uid == request.auth.uid);
+    }
+
+    function m2sOwnedShelfDoc(handle) {
+      return m2sSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.handle == handle
+        && handle.matches('[a-z0-9_-]{3,32}');
+    }
+
+    function m2sShelfSize() {
+      return request.resource.data.get('books', []).size() <= 150
+        && request.resource.data.get('notes', []).size() <= 150;
+    }
+
+    // Tim và bình luận dưới ghi chú: mỗi lần ghi chỉ thêm hoặc bớt đúng một mục của chính mình.
+    // Chủ tủ sách được xóa bình luận trong tủ của mình.
+    match /m2s_bookshelf_social/{key} {
+      allow get: if true;
+      allow create: if m2sSignedIn()
+        && m2sSocialShape()
+        && m2sLikesChange([], request.resource.data.likedHandles)
+        && m2sDiscussionChange([], request.resource.data.discussions, key);
+      allow update: if m2sSignedIn()
+        && m2sSocialShape()
+        && m2sLikesChange(resource.data.get('likedHandles', []), request.resource.data.likedHandles)
+        && m2sDiscussionChange(resource.data.get('discussions', []), request.resource.data.discussions, key);
+      allow delete: if m2sIsAdmin();
+    }
+
+    function m2sSocialShape() {
+      return request.resource.data.keys().hasOnly(['likesCount', 'likedHandles', 'discussions'])
+        && request.resource.data.likedHandles is list
+        && request.resource.data.discussions is list
+        && request.resource.data.discussions.size() <= 300
+        && request.resource.data.likesCount == request.resource.data.likedHandles.size();
+    }
+
+    function m2sLikesChange(before, after) {
+      let added = after.removeAll(before);
+      let removed = before.removeAll(after);
+      return after == before
+        || (added.size() == 1 && removed.size() == 0
+            && after.size() == before.size() + 1 && m2sOwnsHandle(added[0]))
+        || (removed.size() == 1 && added.size() == 0
+            && after.size() == before.size() - 1 && m2sOwnsHandle(removed[0]));
+    }
+
+    function m2sDiscussionChange(before, after, key) {
+      let added = after.removeAll(before);
+      let removed = before.removeAll(after);
+      return after == before
+        || (added.size() == 1 && removed.size() == 0
+            && after.size() == before.size() + 1
+            && added[0].body is string && added[0].body.size() >= 2 && added[0].body.size() <= 1000
+            && m2sOwnsHandle(added[0].authorHandle))
+        || (removed.size() == 1 && added.size() == 0
+            && after.size() == before.size() - 1
+            && (m2sOwnsHandle(removed[0].authorHandle) || m2sOwnsHandle(key.split('__')[0]) || m2sIsAdmin()));
+    }
+
+    // Bộ sưu tập `reviews` dùng chung với web khác: phần này chỉ mở cho bình luận m2s_*.
+    match /reviews/{reviewId} {
+      allow read: if resource.data.productSlug >= 'm2s_' && resource.data.productSlug < 'm2s`';
+      allow create: if m2sSignedIn()
+        && request.resource.data.productSlug is string
+        && request.resource.data.productSlug.matches('m2s_.+')
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() >= 1 && request.resource.data.comment.size() <= 5000
+        && m2sText(request.resource.data, 'userName', 200)
+        && request.resource.data.createdAt == request.time;
+      allow delete: if resource.data.productSlug.matches('m2s_.+')
+        && (m2sIsAdmin() || (m2sSignedIn() && resource.data.userId == request.auth.uid));
+    }
+
+    // ===== KẾT THÚC M2S =====
+  }
+}
