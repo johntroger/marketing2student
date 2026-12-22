@@ -1,7 +1,88 @@
 {
-  "generated_at": "2026-12-21T01:33:58.207Z",
-  "count": 11,
+  "generated_at": "2026-12-22T00:53:41.297Z",
+  "count": 12,
   "items": [
+    {
+      "slug": "tin-marketing-ngay-2026-12-22",
+      "published_at": "2026-12-22T07:53:27+07:00",
+      "reading_minutes": 6,
+      "author_name": "Marketing2Student Editorial Team",
+      "cadence": "daily",
+      "period_key": "2026-12-22",
+      "period_range": {
+        "from": "2026-12-22",
+        "to": "2026-12-22"
+      },
+      "focus_tags": [
+        "thi-truong-tieu-dung",
+        "thuong-mai-dien-tu-social",
+        "ai-martech"
+      ],
+      "chart_count": 1,
+      "vi": {
+        "title": "Tin Marketing 22/12: Bán lẻ cuối năm và AI marketing",
+        "excerpt": "Ưu đãi bán lẻ Việt Nam, quy mô thương mại điện tử, AI marketing và sự kiện tại TP.HCM.",
+        "tldr": "Bán lẻ Việt Nam đẩy mạnh ưu đãi; thị trường trực tuyến năm 2026 được ước tính vượt 37 tỷ USD. OpenAI và Optimizely giới thiệu cách làm marketing mới.",
+        "seo_title": "Tin Marketing 22/12: Bán lẻ cuối năm và AI marketing",
+        "seo_description": "Ưu đãi bán lẻ Việt Nam, quy mô thương mại điện tử, AI marketing và sự kiện tại TP.HCM.",
+        "kpi_strip": [
+          {
+            "label": "Bán lẻ trực tuyến Việt Nam",
+            "value": ">37B USD",
+            "change": "Ước tính năm 2026",
+            "trend": "up"
+          },
+          {
+            "label": "Tăng trưởng bán lẻ trực tuyến",
+            "value": "~21%",
+            "change": "Ước tính 2026 so với 2025",
+            "trend": "up"
+          }
+        ]
+      },
+      "en": {
+        "title": "Marketing news, Dec 22: Year-end retail and AI tools",
+        "excerpt": "Vietnamese retail offers, e-commerce estimates, AI marketing and an event in Ho Chi Minh City.",
+        "tldr": "Vietnamese retailers expand promotions; online retail is estimated above $37 billion in 2026. OpenAI and Optimizely present new marketing approaches.",
+        "seo_title": "Marketing news, Dec 22: Year-end retail and AI tools",
+        "seo_description": "Vietnamese retail offers, e-commerce estimates, AI marketing and an event in Ho Chi Minh City.",
+        "kpi_strip": [
+          {
+            "label": "Vietnam online retail",
+            "value": ">37B USD",
+            "change": "2026 estimate",
+            "trend": "up"
+          },
+          {
+            "label": "Online retail growth",
+            "value": "~21%",
+            "change": "2026 estimate versus 2025",
+            "trend": "up"
+          }
+        ]
+      },
+      "zh": {
+        "title": "12月22日营销简报：年末零售与AI工具",
+        "excerpt": "越南零售优惠、电商规模估计、AI营销及胡志明市活动。",
+        "tldr": "越南零售商扩大促销，2026年网络零售规模预计超过370亿美元；OpenAI和Optimizely展示新营销实践。",
+        "seo_title": "12月22日营销简报：年末零售与AI工具",
+        "seo_description": "越南零售优惠、电商规模估计、AI营销及胡志明市活动。",
+        "kpi_strip": [
+          {
+            "label": "越南网络零售",
+            "value": ">37B USD",
+            "change": "2026年估计值",
+            "trend": "up"
+          },
+          {
+            "label": "网络零售增长",
+            "value": "~21%",
+            "change": "2026年较2025年估计值",
+            "trend": "up"
+          }
+        ]
+      }
+    },
     {
       "slug": "tin-marketing-ngay-2026-12-21",
       "published_at": "2026-12-21T08:32:50+07:00",

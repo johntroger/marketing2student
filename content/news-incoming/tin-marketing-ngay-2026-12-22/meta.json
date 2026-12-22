@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-marketing-ngay-2026-12-22",
+  "published_at": "2026-12-22T07:53:27+07:00",
+  "reading_minutes": 6,
+  "author_name": "Marketing2Student Editorial Team",
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-22",
+    "period_range": {
+      "from": "2026-12-22",
+      "to": "2026-12-22"
+    },
+    "focus_tags": [
+      "thi-truong-tieu-dung",
+      "thuong-mai-dien-tu-social",
+      "ai-martech"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Bán lẻ trực tuyến Việt Nam",
+          "en": "Vietnam online retail",
+          "zh": "越南网络零售"
+        },
+        "value": ">37B USD",
+        "change": {
+          "vi": "Ước tính năm 2026",
+          "en": "2026 estimate",
+          "zh": "2026年估计值"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Tăng trưởng bán lẻ trực tuyến",
+          "en": "Online retail growth",
+          "zh": "网络零售增长"
+        },
+        "value": "~21%",
+        "change": {
+          "vi": "Ước tính 2026 so với 2025",
+          "en": "2026 estimate versus 2025",
+          "zh": "2026年较2025年估计值"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "us-creator-news",
+      "type": "bar",
+      "title": {
+        "vi": "Người Mỹ nhận tin từ nhà sáng tạo",
+        "en": "Americans receiving news from creators",
+        "zh": "从创作者获取新闻的美国人"
+      },
+      "subtitle": {
+        "vi": "Ít nhất một phần tin tức; nhóm tuổi có giao nhau",
+        "en": "At least some news; age groups overlap",
+        "zh": "至少部分新闻；年龄组有重叠"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%",
+        "zh": "%"
+      },
+      "x_labels": {
+        "vi": [
+          "Từ 13 tuổi",
+          "13–17 tuổi"
+        ],
+        "en": [
+          "Ages 13+",
+          "Ages 13–17"
+        ],
+        "zh": [
+          "13岁及以上",
+          "13至17岁"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Tỷ lệ người được hỏi",
+            "en": "Share of respondents",
+            "zh": "受访者比例"
+          },
+          "values": [
+            57,
+            81
+          ]
+        }
+      ],
+      "source": {
+        "vi": "AP-NORC, khảo sát tháng 2/2026, công bố tháng 4/2026",
+        "en": "AP-NORC, surveyed February 2026, released April 2026",
+        "zh": "AP-NORC，2026年2月调查，4月公布"
+      },
+      "as_of": "2026-02-16"
+    }
+  ],
+  "title": {
+    "vi": "Tin Marketing 22/12: Bán lẻ cuối năm và AI marketing",
+    "en": "Marketing news, Dec 22: Year-end retail and AI tools",
+    "zh": "12月22日营销简报：年末零售与AI工具"
+  },
+  "excerpt": {
+    "vi": "Ưu đãi bán lẻ Việt Nam, quy mô thương mại điện tử, AI marketing và sự kiện tại TP.HCM.",
+    "en": "Vietnamese retail offers, e-commerce estimates, AI marketing and an event in Ho Chi Minh City.",
+    "zh": "越南零售优惠、电商规模估计、AI营销及胡志明市活动。"
+  },
+  "tldr": {
+    "vi": "Bán lẻ Việt Nam đẩy mạnh ưu đãi; thị trường trực tuyến năm 2026 được ước tính vượt 37 tỷ USD. OpenAI và Optimizely giới thiệu cách làm marketing mới.",
+    "en": "Vietnamese retailers expand promotions; online retail is estimated above $37 billion in 2026. OpenAI and Optimizely present new marketing approaches.",
+    "zh": "越南零售商扩大促销，2026年网络零售规模预计超过370亿美元；OpenAI和Optimizely展示新营销实践。"
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "Con số 37 tỷ USD đo lường điều gì?",
+        "a": "Đó là ước tính quy mô thị trường bán lẻ trực tuyến Việt Nam cả năm 2026, không phải doanh thu của một sàn."
+      },
+      {
+        "q": "Khảo sát người sáng tạo có đại diện Việt Nam không?",
+        "a": "Không. Khảo sát được thực hiện tại Mỹ vào tháng 2/2026."
+      }
+    ],
+    "en": [
+      {
+        "q": "What does the $37 billion figure measure?",
+        "a": "It is an estimate of Vietnam's 2026 online retail market, not one platform's revenue."
+      },
+      {
+        "q": "Does the creator survey represent Vietnam?",
+        "a": "No. The survey was conducted in the United States in February 2026."
+      }
+    ],
+    "zh": [
+      {
+        "q": "370亿美元指的是什么？",
+        "a": "这是越南2026年全年网络零售市场规模的估计值，不是单一平台收入。"
+      },
+      {
+        "q": "创作者调查能代表越南吗？",
+        "a": "不能。该调查于2026年2月在美国开展。"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Theo ước tính được dẫn, thị trường bán lẻ trực tuyến Việt Nam năm 2026 đạt quy mô nào?",
+      "options": [
+        "Trên 37 tỷ USD",
+        "Đúng 21 tỷ USD",
+        "Dưới 10 tỷ USD"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nguồn ước tính quy mô vượt 37 tỷ USD; 21% là mức tăng khoảng so với năm 2025.",
+      "diagnosticTag": "retail-measurement"
+    },
+    "en": {
+      "prompt": "What was the estimated size of Vietnam's online retail market in 2026?",
+      "options": [
+        "Above $37 billion",
+        "Exactly $21 billion",
+        "Below $10 billion"
+      ],
+      "correctIndex": 0,
+      "explanation": "The estimate exceeds $37 billion; approximately 21% is the growth rate from 2025.",
+      "diagnosticTag": "retail-measurement"
+    },
+    "zh": {
+      "prompt": "越南2026年网络零售市场预计达到什么规模？",
+      "options": [
+        "超过370亿美元",
+        "恰好210亿美元",
+        "低于100亿美元"
+      ],
+      "correctIndex": 0,
+      "explanation": "估计规模超过370亿美元；约21%是相较2025年的增长率。",
+      "diagnosticTag": "retail-measurement"
+    }
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://thoibaotaichinhvietnam.vn/soi-dong-mua-mua-sam-cuoi-nam-chuong-trinh-uu-dai-phu-rong-thi-truong-208806-208806.html",
+        "publisher": "Vietnam Financial Times",
+        "title": "Vietnam Financial Times",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://asemconnectvietnam.gov.vn/default.aspx/assets/vendor/assets/assets/vendor/animsition/vendor/owl-carousel/js/images/default.aspx?ID1=1&ID8=153010&ZID1=23",
+        "publisher": "AsemconnectVietnam",
+        "title": "AsemconnectVietnam",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://openai.com/index/market-beyond-your-means/",
+        "publisher": "OpenAI",
+        "title": "OpenAI",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://www.adexchanger.com/streamlined/brand-sponsors-in-my-microdrama-its-more-likely-than-you-think/",
+        "publisher": "AdExchanger",
+        "title": "AdExchanger",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://time.com/article/2026/12/18/2026-revealed-about-the-creator-economy/",
+        "publisher": "TIME",
+        "title": "TIME",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://apnorc.org/projects/the-evolving-news-landscape-comparing-media-habits-and-trust-between-teens-and-adults/",
+        "publisher": "AP-NORC",
+        "title": "AP-NORC",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/",
+        "publisher": "Quan Su Marketing",
+        "title": "Quan Su Marketing",
+        "accessed_at": "2026-12-22"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://thoibaotaichinhvietnam.vn/soi-dong-mua-mua-sam-cuoi-nam-chuong-trinh-uu-dai-phu-rong-thi-truong-208806-208806.html",
+        "publisher": "Vietnam Financial Times",
+        "title": "Vietnam Financial Times",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://asemconnectvietnam.gov.vn/default.aspx/assets/vendor/assets/assets/vendor/animsition/vendor/owl-carousel/js/images/default.aspx?ID1=1&ID8=153010&ZID1=23",
+        "publisher": "AsemconnectVietnam",
+        "title": "AsemconnectVietnam",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://openai.com/index/market-beyond-your-means/",
+        "publisher": "OpenAI",
+        "title": "OpenAI",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://www.adexchanger.com/streamlined/brand-sponsors-in-my-microdrama-its-more-likely-than-you-think/",
+        "publisher": "AdExchanger",
+        "title": "AdExchanger",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://time.com/article/2026/12/18/2026-revealed-about-the-creator-economy/",
+        "publisher": "TIME",
+        "title": "TIME",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://apnorc.org/projects/the-evolving-news-landscape-comparing-media-habits-and-trust-between-teens-and-adults/",
+        "publisher": "AP-NORC",
+        "title": "AP-NORC",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/",
+        "publisher": "Quan Su Marketing",
+        "title": "Quan Su Marketing",
+        "accessed_at": "2026-12-22"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://thoibaotaichinhvietnam.vn/soi-dong-mua-mua-sam-cuoi-nam-chuong-trinh-uu-dai-phu-rong-thi-truong-208806-208806.html",
+        "publisher": "Vietnam Financial Times",
+        "title": "Vietnam Financial Times",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://asemconnectvietnam.gov.vn/default.aspx/assets/vendor/assets/assets/vendor/animsition/vendor/owl-carousel/js/images/default.aspx?ID1=1&ID8=153010&ZID1=23",
+        "publisher": "AsemconnectVietnam",
+        "title": "AsemconnectVietnam",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://openai.com/index/market-beyond-your-means/",
+        "publisher": "OpenAI",
+        "title": "OpenAI",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://www.adexchanger.com/streamlined/brand-sponsors-in-my-microdrama-its-more-likely-than-you-think/",
+        "publisher": "AdExchanger",
+        "title": "AdExchanger",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://time.com/article/2026/12/18/2026-revealed-about-the-creator-economy/",
+        "publisher": "TIME",
+        "title": "TIME",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://apnorc.org/projects/the-evolving-news-landscape-comparing-media-habits-and-trust-between-teens-and-adults/",
+        "publisher": "AP-NORC",
+        "title": "AP-NORC",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/",
+        "publisher": "Quan Su Marketing",
+        "title": "Quan Su Marketing",
+        "accessed_at": "2026-12-22"
+      }
+    ]
+  },
+  "seo": {
+    "title": {
+      "vi": "Tin Marketing 22/12: Bán lẻ cuối năm và AI marketing",
+      "en": "Marketing news, Dec 22: Year-end retail and AI tools",
+      "zh": "12月22日营销简报：年末零售与AI工具"
+    },
+    "description": {
+      "vi": "Ưu đãi bán lẻ Việt Nam, quy mô thương mại điện tử, AI marketing và sự kiện tại TP.HCM.",
+      "en": "Vietnamese retail offers, e-commerce estimates, AI marketing and an event in Ho Chi Minh City.",
+      "zh": "越南零售优惠、电商规模估计、AI营销及胡志明市活动。"
+    }
+  }
+}
