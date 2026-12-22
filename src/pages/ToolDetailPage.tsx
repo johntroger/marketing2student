@@ -23,7 +23,8 @@ import {
   Gift,
 } from 'lucide-react';
 import { marketingTools } from '../data/tools';
-import { aiTools, allPlatformTools } from '../data/aiTools';
+import { aiTools } from '../data/aiTools';
+import { allPlatformTools } from '../services/platformTools';
 import { articles } from '../data/articles';
 import { ToolCard } from '../components/ToolCard';
 import { ArticleCard } from '../components/ArticleCard';

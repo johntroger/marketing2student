@@ -31,8 +31,7 @@ import {
 } from 'lucide-react';
 import { AgencyCard, AgencyLogo } from '../components/AgencyCard';
 import { agencies, agencyCategories } from '../data/agencies';
-import { marketingTools } from '../data/tools';
-import { aiTools } from '../data/aiTools';
+import catalogStats from '../data/catalogStats.json';
 import { useSEO } from '../utils/useSEO';
 import { AgencyCity, AgencySize, AgencyType } from '../types';
 import { useTranslation } from '../i18n';
@@ -1110,7 +1109,7 @@ export const AgencyCatalogPage: React.FC = () => {
           <div className="flex items-center justify-between text-xs font-extrabold">
             <span className="flex items-center gap-1.5">
               <Wrench className="w-3.5 h-3.5 text-sky-300" />
-              <span>{tx({ vi: `Sàn Công Cụ (${marketingTools.length}+)`, en: `MarTech Hub (${marketingTools.length}+)`, zh: `营销工具库（${marketingTools.length}+）` })}</span>
+              <span>{tx({ vi: `Sàn Công Cụ (${catalogStats.marketingTools}+)`, en: `MarTech Hub (${catalogStats.marketingTools}+)`, zh: `营销工具库（${catalogStats.marketingTools}+）` })}</span>
             </span>
             <ChevronRight className="w-3.5 h-3.5 text-white" />
           </div>
@@ -1129,7 +1128,7 @@ export const AgencyCatalogPage: React.FC = () => {
           <div className="flex items-center justify-between text-xs font-extrabold">
             <span className="flex items-center gap-1.5">
               <Bot className="w-3.5 h-3.5 text-amber-300" />
-              <span>{tx({ vi: `Sàn AI Tools (${aiTools.length}+)`, en: `AI Tools Hub (${aiTools.length}+)`, zh: `AI 工具库（${aiTools.length}+）` })}</span>
+              <span>{tx({ vi: `Sàn AI Tools (${catalogStats.aiTools}+)`, en: `AI Tools Hub (${catalogStats.aiTools}+)`, zh: `AI 工具库（${catalogStats.aiTools}+）` })}</span>
             </span>
             <ChevronRight className="w-3.5 h-3.5 text-white" />
           </div>

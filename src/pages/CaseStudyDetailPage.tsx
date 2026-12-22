@@ -30,7 +30,7 @@ import {
 } from '../data/caseStudies';
 import { sanitizeHtml } from '../utils/sanitizeHtml';
 import { articles } from '../data/articles';
-import { allPlatformTools } from '../data/aiTools';
+import { allPlatformTools } from '../services/platformTools';
 import { CmoDilemmaBox } from '../components/CmoDilemmaBox';
 import { VneUnlockGate } from '../components/VneUnlockGate';
 import { ArticleAiCompanion } from '../components/ArticleAiCompanion';

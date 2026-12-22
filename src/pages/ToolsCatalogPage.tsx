@@ -27,7 +27,7 @@ import {
 } from 'lucide-react';
 import { ToolCard, ToolLogo } from '../components/ToolCard';
 import { marketingTools, toolCategories } from '../data/tools';
-import { aiTools } from '../data/aiTools';
+import catalogStats from '../data/catalogStats.json';
 import {
   ALPHABET_LETTERS,
   AUDIENCE_OPTIONS,
@@ -941,7 +941,7 @@ export const ToolsCatalogPage: React.FC = () => {
           <div className="flex items-center justify-between text-xs font-extrabold">
             <span className="flex items-center gap-1.5">
               <Bot className="w-3.5 h-3.5 text-amber-300" />
-              <span>{tx({ vi: `Sàn AI Tools (${aiTools.length}+)`, en: `AI Tools Hub (${aiTools.length}+)`, zh: `AI 工具库 (${aiTools.length}+)` })}</span>
+              <span>{tx({ vi: `Sàn AI Tools (${catalogStats.aiTools}+)`, en: `AI Tools Hub (${catalogStats.aiTools}+)`, zh: `AI 工具库 (${catalogStats.aiTools}+)` })}</span>
             </span>
             <ChevronRight className="w-3.5 h-3.5 text-white" />
           </div>

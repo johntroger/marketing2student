@@ -1,14 +1,19 @@
 import { tx } from '../i18n/i18nService';
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { 
-  User, 
-  signInWithPopup, 
-  signInWithRedirect,
-  signOut, 
-  onAuthStateChanged 
-} from 'firebase/auth';
-import { auth, googleProvider } from '../services/firebase';
+import type { User } from 'firebase/auth';
 import { syncPointsFromFirestore } from '../services/vnePointsService';
+import { firstRender } from '../utils/firstRender';
+
+const loadAuth = () => import('../services/firebaseAuthClient');
+
+// Chờ trang đầu hiện nội dung và trình duyệt rảnh rồi mới tải Firebase.
+async function whenPageIdle(): Promise<void> {
+  await firstRender;
+  await new Promise<void>((resolve) => {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(() => resolve(), { timeout: 2000 });
+    else setTimeout(resolve, 300);
+  });
+}
 
 interface AuthContextType {
   user: User | null;
@@ -29,23 +34,39 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
-      setLoading(false);
-      if (currentUser) {
-        void syncPointsFromFirestore(currentUser.uid);
-      }
-    });
-    return () => unsubscribe();
+    let cancelled = false;
+    let unsubscribe = () => {};
+    whenPageIdle()
+      .then(() => (cancelled ? null : loadAuth()))
+      .then((client) => {
+        if (cancelled || !client) return;
+        unsubscribe = client.watchAuth((currentUser) => {
+          setUser(currentUser);
+          setLoading(false);
+          if (currentUser) {
+            void syncPointsFromFirestore(currentUser.uid);
+          }
+        });
+      })
+      .catch((error) => {
+        console.warn('Firebase Auth load error:', error);
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+      unsubscribe();
+    };
   }, []);
 
   const signInWithGoogle = async () => {
     try {
-      await signInWithPopup(auth, googleProvider);
+      const { signInPopup } = await loadAuth();
+      await signInPopup();
     } catch (error: any) {
       console.warn('Google Sign-In Popup Warning/Error:', error);
       if (error.code === 'auth/popup-blocked') {
-        await signInWithRedirect(auth, googleProvider);
+        const { signInRedirect } = await loadAuth();
+        await signInRedirect();
       } else if (error.code !== 'auth/popup-closed-by-user') {
         alert(`${tx({ vi: 'Đăng nhập Google', en: 'Google Sign-In', zh: 'Google 登录' })}: ${error.message}`);
       }
@@ -54,7 +75,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const logout = async () => {
     try {
-      await signOut(auth);
+      const { signOutUser } = await loadAuth();
+      await signOutUser();
     } catch (error) {
       console.error('Sign Out Error:', error);
     }
