@@ -1,0 +1,22 @@
+name: Site health check
+
+# GitHub gửi email khi lần chạy thất bại. Mỗi 6 giờ; chạy tay được ở tab Actions.
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check marketing2student.com
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-live-health.mjs

@@ -1,10 +1,11 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { contentSplit } from './scripts/vite-content-split';
+import { bundleBudget } from './scripts/vite-bundle-budget';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), contentSplit()],
+  plugins: [react(), contentSplit(), bundleBudget()],
   server: {
     host: '0.0.0.0',
     port: 3000,

@@ -6,11 +6,15 @@ import { pathToFileURL } from 'node:url';
 import { build as esbuild } from 'esbuild';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
+import sharp from 'sharp';
 
 const BASE_URL = 'https://marketing2student.com';
 const DIST_DIR = path.resolve('dist');
 const PUBLIC_DIR = path.resolve('public');
 const OG_CACHE_DIR = path.resolve('.cache/og');
+// Tăng số này khi đổi bố cục ảnh trong buildOgElement hoặc cách nén, để ảnh cũ trong cache không bị dùng lại.
+const OG_CACHE_VERSION = 2;
+const usedCacheFiles = new Set();
 
 function truncateText(str, maxLen) {
   const clean = String(str || '').replace(/\s+/g, ' ').trim();
@@ -350,10 +354,12 @@ async function renderOgPng(outputPath, cardConfig, fonts) {
   fs.mkdirSync(OG_CACHE_DIR, { recursive: true });
   const cacheKey = crypto
     .createHash('sha256')
-    .update(JSON.stringify(cardConfig))
+    .update(JSON.stringify([OG_CACHE_VERSION, cardConfig]))
     .digest('hex')
     .slice(0, 24);
-  const cachedPath = path.join(OG_CACHE_DIR, `${cacheKey}.png`);
+  const cacheFile = `${cacheKey}.png`;
+  const cachedPath = path.join(OG_CACHE_DIR, cacheFile);
+  usedCacheFiles.add(cacheFile);
   if (fs.existsSync(cachedPath)) {
     fs.copyFileSync(cachedPath, outputPath);
     return true;
@@ -367,10 +373,21 @@ async function renderOgPng(outputPath, cardConfig, fonts) {
     fitTo: { mode: 'width', value: 1200 },
     font: { loadSystemFonts: false },
   });
-  const pngBuffer = resvg.render().asPng();
+  // Bảng màu 256 màu: nhẹ hơn khoảng 5 lần mà mắt thường không thấy khác, vẫn giữ đuôi .png nên link cũ không hỏng.
+  const pngBuffer = await sharp(resvg.render().asPng())
+    .png({ palette: true, colours: 256, dither: 1, effort: 7 })
+    .toBuffer();
   fs.writeFileSync(cachedPath, pngBuffer);
   fs.writeFileSync(outputPath, pngBuffer);
   return false;
+}
+
+/** Xóa ảnh trong cache không còn trang nào dùng, để cache không phình dần qua mỗi lần build. */
+function pruneOgCache() {
+  if (!fs.existsSync(OG_CACHE_DIR)) return 0;
+  const stale = fs.readdirSync(OG_CACHE_DIR).filter((f) => f.endsWith('.png') && !usedCacheFiles.has(f));
+  for (const file of stale) fs.rmSync(path.join(OG_CACHE_DIR, file));
+  return stale.length;
 }
 
 function hasLocalPublicImage(imageUrl) {
@@ -848,9 +865,10 @@ async function main() {
     'utf8'
   );
 
+  const prunedImages = pruneOgCache();
   const elapsedSec = ((Date.now() - startedAt) / 1000).toFixed(2);
   console.log(
-    `OG metadata & thumbnails complete in ${elapsedSec}s: ${Object.keys(sortedRoutes).length} routes in og-routes.json, ${generatedImages} rendered + ${cachedImages} cached 1200x630 PNGs, ${reusedImages} reused existing blog banners.`
+    `OG metadata & thumbnails complete in ${elapsedSec}s: ${Object.keys(sortedRoutes).length} routes in og-routes.json, ${generatedImages} rendered + ${cachedImages} cached 1200x630 PNGs, ${reusedImages} reused existing blog banners, ${prunedImages} stale cache files removed.`
   );
 }
 
