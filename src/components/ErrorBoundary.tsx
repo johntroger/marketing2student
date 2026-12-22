@@ -1,5 +1,6 @@
 import React from 'react';
 import { RefreshCw, Home, AlertTriangle } from 'lucide-react';
+import { reportError } from '../utils/monitoring';
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -50,6 +51,7 @@ export class ErrorBoundary extends React.Component<
   }
 
   componentDidCatch(error: Error): void {
+    reportError(error, { fatal: true });
     if (isChunkLoadError(error) && typeof window !== 'undefined') {
       try {
         const lastReload = Number(sessionStorage.getItem(CHUNK_RELOAD_KEY) || '0');
