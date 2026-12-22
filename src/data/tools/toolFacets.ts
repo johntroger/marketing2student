@@ -488,12 +488,3 @@ export const splitParam = (v: string | null) =>
     : [];
 
 export const freeRank = (p: string) => (p === 'Miễn phí 100%' ? 0 : p === 'Mã nguồn mở' ? 1 : p === 'Freemium' ? 2 : 3);
-
-export function buildPaginationRange(current: number, total: number): (number | '…')[] {
-  const pages: (number | '…')[] = [];
-  for (let i = 1; i <= total; i++) {
-    if (i === 1 || i === total || Math.abs(i - current) <= 1) pages.push(i);
-    else if (pages[pages.length - 1] !== '…') pages.push('…');
-  }
-  return pages;
-}
