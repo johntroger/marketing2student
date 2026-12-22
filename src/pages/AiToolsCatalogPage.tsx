@@ -267,8 +267,8 @@ export const AiToolsCatalogPage: React.FC = () => {
   };
 
   const localizedAiCats = useMemo(
-    () => (isEn ? aiToolCategories.map((ac) => localizeToolCategory(ac, lang)) : aiToolCategories),
-    [isEn, lang],
+    () => (lang !== 'vi' ? aiToolCategories.map((ac) => localizeToolCategory(ac, lang)) : aiToolCategories),
+    [lang],
   );
 
   const aiHubJsonLd = useMemo(
@@ -314,10 +314,10 @@ export const AiToolsCatalogPage: React.FC = () => {
     const ok = new Set<number>();
     for (const f of aiFacets) {
       const t = f.tool;
-      if (!filters.q || matchTool(t, filters.q) || (isEn && matchTool(localizeTool(t, lang), filters.q))) ok.add(t.id);
+      if (!filters.q || matchTool(t, filters.q) || (lang !== 'vi' && matchTool(localizeTool(t, lang), filters.q))) ok.add(t.id);
     }
     return ok;
-  }, [filters.q, isEn, lang]);
+  }, [filters.q, lang]);
 
   const filteredTools = useMemo(() => {
     const list = aiFacets.filter((f) => matchesFilters(f, filters, searchOk.has(f.tool.id))).map((f) => f.tool);

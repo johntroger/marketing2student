@@ -234,6 +234,30 @@ const TOOL_CATEGORIES_EN: Record<string, { name: string; description: string }> 
     name: 'Vibe Coding, GEO & AI Agents',
     description: 'No-code AI web/app builders, autonomous workflow agents, and Generative Engine Optimization (GEO) trackers.',
   },
+  'ai-marketing-sales': {
+    name: 'AI Marketing, SEO, Ads & Sales',
+    description: 'AI content optimization, ad creative generation, social scheduling, B2B outbound prospecting, and revenue intelligence.',
+  },
+  'ai-automation-workflow': {
+    name: 'AI Automation & Workflows',
+    description: 'No-code automation platforms, multi-agent orchestration frameworks, intelligent RPA, and browser automation agents.',
+  },
+  'ai-data-bi': {
+    name: 'AI Data, BI & Analytics',
+    description: 'Natural-language spreadsheets, Text-to-SQL copilots, BI assistants, predictive ML, and product analytics AI.',
+  },
+  'ai-ecommerce-retail': {
+    name: 'AI E-Commerce & Retail',
+    description: 'AI product page optimization, personalized recommendations, dynamic pricing, inventory forecasting, and retail merchandising.',
+  },
+  'ai-customer-support': {
+    name: 'AI Support, CRM & Communication',
+    description: 'Automated customer support agents, contact-center copilots, sentiment analysis, and intelligent CRM workflows.',
+  },
+  'ai-dev-mlops': {
+    name: 'AI Coding, MLOps & Infrastructure',
+    description: 'AI coding tools, LLM evaluation, vector databases, observability, and scalable model deployment infrastructure.',
+  },
 };
 
 const BOOK_CATEGORIES_EN: Record<string, { name: string; shortName: string; description: string }> = {
@@ -445,6 +469,30 @@ const TOOL_CATEGORIES_ZH: Record<string, { name: string; description: string }> 
   'ai-coding-agents': {
     name: 'AI 编程、GEO 与智能体',
     description: '无代码 AI 建站/应用工具、自主工作流智能体与 GEO 追踪工具。',
+  },
+  'ai-marketing-sales': {
+    name: 'AI 营销、SEO、广告与销售',
+    description: 'AI 内容与 SEO/GEO 优化、广告创意生成、社媒自动化、B2B 拓客与销售赋能平台。',
+  },
+  'ai-automation-workflow': {
+    name: 'AI 自动化与工作流',
+    description: '无代码应用集成、多智能体编排框架、智能 RPA 与浏览器自动化工具。',
+  },
+  'ai-data-bi': {
+    name: 'AI 数据、BI 与分析',
+    description: '自然语言表格分析、Text-to-SQL 助手、BI Copilot、预测性机器学习与产品分析工具。',
+  },
+  'ai-ecommerce-retail': {
+    name: 'AI 电商与零售',
+    description: '商品页优化、个性化推荐、动态定价、库存预测与全渠道零售内容生成。',
+  },
+  'ai-customer-support': {
+    name: 'AI 客服、CRM 与沟通',
+    description: '自动化客服机器人、呼叫中心助手、情感分析与智能 CRM 工作流。',
+  },
+  'ai-dev-mlops': {
+    name: 'AI 开发、MLOps 与基础设施',
+    description: 'AI 编程助手、大模型评测、向量数据库、LLMOps 可观测性与规模化部署设施。',
   },
 };
 

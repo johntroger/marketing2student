@@ -9,6 +9,9 @@ import { aiVideoAvatarTools } from './ai-tools/aiVideoAvatar';
 import { aiAudioMusicTools } from './ai-tools/aiAudioMusic';
 import { aiSlidesProductivityTools } from './ai-tools/aiSlidesProductivity';
 import { aiCodingAgentsTools } from './ai-tools/aiCodingAgents';
+import { expansionAiMarketingSalesTools } from './ai-tools/expansionAiMarketingSales';
+import { expansionAiAutomationWorkflowTools } from './ai-tools/expansionAiAutomationWorkflow';
+import { expansionAiDataBiTools } from './ai-tools/expansionAiDataBi';
 
 export const aiToolCategories: ToolCategoryInfo[] = [
   {
@@ -73,6 +76,48 @@ export const aiToolCategories: ToolCategoryInfo[] = [
     name: 'AI Dựng Web/App, GEO & AI Agents',
     description: 'Vibe Coding tạo Landing Page/App không cần biết lập trình, xây dựng AI Agent tự động hóa và theo dõi thứ hạng GEO.',
     iconName: 'Cpu'
+  },
+  {
+    id: 'ai-marketing-sales',
+    slug: 'ai-marketing-sales',
+    name: 'AI Marketing, SEO, Ads & Sales',
+    description: 'Tối ưu nội dung SEO/GEO, sáng tạo quảng cáo AI, tự động hóa Social Media, tìm kiếm khách hàng B2B và hỗ trợ chốt đơn.',
+    iconName: 'TrendingUp'
+  },
+  {
+    id: 'ai-automation-workflow',
+    slug: 'ai-automation-workflow',
+    name: 'AI Tự động hóa & Workflow',
+    description: 'Nền tảng kết nối ứng dụng, xây dựng AI Agent đa tác tử, RPA thông minh và tự động hóa trình duyệt không cần code.',
+    iconName: 'Workflow'
+  },
+  {
+    id: 'ai-data-bi',
+    slug: 'ai-data-bi',
+    name: 'AI Dữ liệu, BI & Phân tích',
+    description: 'Phân tích bảng tính bằng ngôn ngữ tự nhiên, Text-to-SQL, BI Copilot, dự báo ML và phân tích hành vi sản phẩm.',
+    iconName: 'BarChart3'
+  },
+  {
+    id: 'ai-ecommerce-retail',
+    slug: 'ai-ecommerce-retail',
+    name: 'AI Thương mại điện tử & Bán lẻ',
+    description: 'Tối ưu trang sản phẩm, gợi ý cá nhân hóa, định giá động, dự báo tồn kho và tạo nội dung bán hàng đa kênh.',
+    iconName: 'ShoppingBag'
+  },
+  {
+    id: 'ai-customer-support',
+    slug: 'ai-customer-support',
+    name: 'AI CSKH, CRM & Giao tiếp',
+    description: 'Chatbot chăm sóc khách hàng tự động, trợ lý tổng đài, phân tích cảm xúc và đồng bộ CRM thông minh.',
+    iconName: 'Headphones'
+  },
+  {
+    id: 'ai-dev-mlops',
+    slug: 'ai-dev-mlops',
+    name: 'AI Lập trình, MLOps & Hạ tầng',
+    description: 'IDE AI, đánh giá mô hình, vector database, quan sát LLM (LLMOps) và hạ tầng triển khai AI quy mô lớn.',
+    iconName: 'Server'
   }
 ];
 
@@ -86,6 +131,9 @@ export const aiTools: MarketingTool[] = [
   ...aiAudioMusicTools,
   ...aiSlidesProductivityTools,
   ...aiCodingAgentsTools,
+  ...expansionAiMarketingSalesTools,
+  ...expansionAiAutomationWorkflowTools,
+  ...expansionAiDataBiTools,
 ].map((t) => ({ ...t, isAiTool: true })).sort((a, b) => a.id - b.id);
 
 export const allPlatformTools: MarketingTool[] = [...marketingTools, ...aiTools];

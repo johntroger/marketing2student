@@ -122,10 +122,32 @@ export interface AiToolFacet {
   daily: boolean;
 }
 
+const CATEGORY_DEFAULT_NEEDS: Record<string, AiNeedKey[]> = {
+  'vietnam-ai-tools': ['content'],
+  'llm-chatbots': ['content'],
+  'ai-research-academic': ['research'],
+  'ai-writing-content': ['content'],
+  'ai-image-design': ['design'],
+  'ai-video-avatar': ['social'],
+  'ai-audio-music': ['meeting'],
+  'ai-slides-productivity': ['present'],
+  'ai-coding-agents': ['auto'],
+  'ai-marketing-sales': ['content', 'ads', 'seo'],
+  'ai-automation-workflow': ['auto'],
+  'ai-data-bi': ['data'],
+  'ai-ecommerce-retail': ['ads'],
+  'ai-customer-support': ['auto'],
+  'ai-dev-mlops': ['auto'],
+};
+
 export function getAiToolFacet(tool: MarketingTool): AiToolFacet {
-  const needs = NEED_OPTIONS.map((n) => n.key).filter(
+  const explicitNeeds = NEED_OPTIONS.map((n) => n.key).filter(
     (k) => NEED_SLUGS[k].has(tool.slug) || (k === 'research' && tool.categorySlug === 'ai-research-academic'),
   );
+  const needs =
+    explicitNeeds.length > 0
+      ? explicitNeeds
+      : CATEGORY_DEFAULT_NEEDS[tool.categorySlug] || [];
   const vn: VnLevel = NO_TEXT_SLUGS.has(tool.slug) ? 'none' : EN_FIRST_SLUGS.has(tool.slug) ? 'en' : 'vi';
   return {
     tool,
