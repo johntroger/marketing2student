@@ -8,7 +8,7 @@ import { build as esbuild } from 'esbuild';
  * Generates two lightweight build-time JSON artifacts:
  * 1. `src/data/catalogStats.json` (~250 bytes) for Navbar / Footer / HomePage counts.
  * 2. `src/data/homeHighlights.json` containing ONLY the homepage showcase items
- *    (8 featured tools per hub, up to 4 tools per category as light list items,
+ *    (8 featured tools per hub and 8 featured agencies, up to 4 items per category as light list items,
  *    a pool of case studies the homepage rotates by day, tool categories, and
  *    published article metadata without full HTML body) so HomePage does not
  *    eagerly load the full catalog datasets.
@@ -25,13 +25,26 @@ function toToolListItem(tool) {
   return out;
 }
 
+const AGENCY_LIST_FIELDS = [
+  'id', 'slug', 'name', 'excerpt', 'category', 'categorySlug', 'secondaryCategories', 'agencyType',
+  'cities', 'companySize', 'foundedYear', 'officialUrl', 'services', 'hiringInterns', 'featured',
+  'excerptEn', 'excerptZh', 'categoryEn', 'categoryZh', 'servicesEn', 'servicesZh',
+];
+
+/** Chỉ giữ các trường AgencyCard cần (kiểu AgencyListItem). */
+function toAgencyListItem(agency) {
+  const out = {};
+  for (const key of AGENCY_LIST_FIELDS) if (agency[key] !== undefined) out[key] = agency[key];
+  return out;
+}
+
 /** Mỗi nhóm công cụ: tối đa `perCategory` công cụ, ưu tiên công cụ khuyên dùng, giữ thứ tự gốc. */
-function pickToolsByCategory(list, categories, perCategory) {
+function pickToolsByCategory(list, categories, perCategory, toItem = toToolListItem) {
   const byCat = {};
   for (const cat of categories) {
     const inCat = list.filter((t) => t.categorySlug === cat.slug);
     const ordered = [...inCat.filter((t) => t.featured), ...inCat.filter((t) => !t.featured)];
-    byCat[cat.slug] = ordered.slice(0, perCategory).map(toToolListItem);
+    byCat[cat.slug] = ordered.slice(0, perCategory).map(toItem);
   }
   return byCat;
 }
@@ -100,7 +113,7 @@ async function main() {
     export { marketingTools, toolCategories } from './src/data/tools.ts';
     export { aiTools, aiToolCategories } from './src/data/aiTools.ts';
     export { caseStudies, getCaseStudyCategoryById, getCaseStudyMilestoneYear } from './src/data/caseStudies.ts';
-    export { agencies } from './src/data/agencies.ts';
+    export { agencies, agencyCategories } from './src/data/agencies.ts';
     export { getPublishedArticles, sortArticles } from './src/utils/blog.ts';
   `;
 
@@ -152,6 +165,8 @@ async function main() {
     const aiCategories = mod.aiToolCategories || [];
     const martechByCategory = pickToolsByCategory(martechList, martechCategories, 4);
     const aiByCategory = pickToolsByCategory(aiList, aiCategories, 4);
+    const agencyCategories = mod.agencyCategories || [];
+    const agencyByCategory = pickToolsByCategory(agencyList, agencyCategories, 4, toAgencyListItem);
     const stripArticleBody = (article) => ({ ...article, content: '' });
 
     const homeHighlights = {
@@ -161,6 +176,9 @@ async function main() {
       aiCategories: aiCategories.filter((c) => aiByCategory[c.slug]?.length),
       martechToolsByCategory: martechByCategory,
       aiToolsByCategory: aiByCategory,
+      featuredAgencies: agencyList.filter((a) => a.featured).slice(0, 8).map(toAgencyListItem),
+      agencyCategories: agencyCategories.filter((c) => agencyByCategory[c.slug]?.length),
+      agenciesByCategory: agencyByCategory,
       showcaseCaseStudies: pickCaseStudyPool(
         caseList,
         mod.getCaseStudyMilestoneYear,
