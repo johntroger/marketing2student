@@ -7,11 +7,57 @@ import { build as esbuild } from 'esbuild';
 /**
  * Generates two lightweight build-time JSON artifacts:
  * 1. `src/data/catalogStats.json` (~250 bytes) for Navbar / Footer / HomePage counts.
- * 2. `src/data/homeHighlights.json` (~90 KB) containing ONLY the homepage showcase
- *    items (8 featured Martech tools, 8 featured AI tools, 4 showcase case studies,
- *    tool categories, and published article metadata without full HTML body) so
- *    HomePage does not eagerly load ~12 MB of full catalog datasets.
+ * 2. `src/data/homeHighlights.json` containing ONLY the homepage showcase items
+ *    (8 featured tools per hub, up to 4 tools per category as light list items,
+ *    a pool of case studies the homepage rotates by day, tool categories, and
+ *    published article metadata without full HTML body) so HomePage does not
+ *    eagerly load the full catalog datasets.
  */
+const TOOL_LIST_FIELDS = [
+  'id', 'slug', 'name', 'tagline', 'excerpt', 'category', 'categorySlug', 'pricing', 'level',
+  'officialUrl', 'tags', 'featured', 'isAiTool', 'taglineEn', 'taglineZh', 'excerptEn', 'excerptZh',
+];
+
+/** Chỉ giữ các trường ToolCard cần (kiểu ToolListItem). */
+function toToolListItem(tool) {
+  const out = {};
+  for (const key of TOOL_LIST_FIELDS) if (tool[key] !== undefined) out[key] = tool[key];
+  return out;
+}
+
+/** Mỗi nhóm công cụ: tối đa `perCategory` công cụ, ưu tiên công cụ khuyên dùng, giữ thứ tự gốc. */
+function pickToolsByCategory(list, categories, perCategory) {
+  const byCat = {};
+  for (const cat of categories) {
+    const inCat = list.filter((t) => t.categorySlug === cat.slug);
+    const ordered = [...inCat.filter((t) => t.featured), ...inCat.filter((t) => !t.featured)];
+    byCat[cat.slug] = ordered.slice(0, perCategory).map(toToolListItem);
+  }
+  return byCat;
+}
+
+/**
+ * Bộ case study để trang chủ xoay vòng theo ngày: mỗi lượt chọn một case mới nhất chưa dùng
+ * cho từng nhóm học thuật, xen kẽ Việt Nam/châu Á và quốc tế, đến khi đủ `count`.
+ */
+function pickCaseStudyPool(list, getYear, getCategory, count) {
+  const sorted = [...list].sort((a, b) => getYear(b) - getYear(a));
+  const pool = [];
+  const used = new Set();
+  while (pool.length < count && used.size < sorted.length) {
+    const round = pickShowcaseCaseStudies(
+      sorted.filter((c) => !used.has(c.slug)),
+      getYear,
+      getCategory,
+      Math.min(4, count - pool.length),
+    );
+    if (!round.length) break;
+    for (const item of round) used.add(item.slug);
+    pool.push(...round);
+  }
+  return pool;
+}
+
 function pickShowcaseCaseStudies(list, getYear, getCategory, count) {
   const sorted = [...list].sort((a, b) => getYear(b) - getYear(a));
   const picked = [];
@@ -102,19 +148,24 @@ async function main() {
     const statsPath = path.resolve('src/data/catalogStats.json');
     fs.writeFileSync(statsPath, `${JSON.stringify(stats, null, 2)}\n`, 'utf8');
 
-    const stripToolBody = (tool) => ({ ...tool, contentHtml: '' });
+    const martechCategories = mod.toolCategories || [];
+    const aiCategories = mod.aiToolCategories || [];
+    const martechByCategory = pickToolsByCategory(martechList, martechCategories, 4);
+    const aiByCategory = pickToolsByCategory(aiList, aiCategories, 4);
     const stripArticleBody = (article) => ({ ...article, content: '' });
 
     const homeHighlights = {
-      featuredMartechTools: martechList.filter((t) => t.featured).slice(0, 8).map(stripToolBody),
-      featuredAiTools: aiList.filter((t) => t.featured).slice(0, 8).map(stripToolBody),
-      martechCategories: mod.toolCategories || [],
-      aiCategories: mod.aiToolCategories || [],
-      showcaseCaseStudies: pickShowcaseCaseStudies(
+      featuredMartechTools: martechList.filter((t) => t.featured).slice(0, 8).map(toToolListItem),
+      featuredAiTools: aiList.filter((t) => t.featured).slice(0, 8).map(toToolListItem),
+      martechCategories: martechCategories.filter((c) => martechByCategory[c.slug]?.length),
+      aiCategories: aiCategories.filter((c) => aiByCategory[c.slug]?.length),
+      martechToolsByCategory: martechByCategory,
+      aiToolsByCategory: aiByCategory,
+      showcaseCaseStudies: pickCaseStudyPool(
         caseList,
         mod.getCaseStudyMilestoneYear,
         mod.getCaseStudyCategoryById,
-        4,
+        28,
       ),
       caseStudyVnCount: caseList.filter((c) => c.scope === 'vietnam-asia').length,
       latestArticles: publishedSorted.map(stripArticleBody),

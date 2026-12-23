@@ -5,7 +5,7 @@ import { ToolCard } from '../ToolCard';
 import catalogStats from '../../data/catalogStats.json';
 import homeHighlights from '../../data/homeHighlights.json';
 import { useTranslation, localizeToolCategory } from '../../i18n';
-import type { MarketingTool, ToolCategoryInfo } from '../../types';
+import type { ToolCategoryInfo, ToolListItem } from '../../types';
 
 type Hub = 'martech' | 'ai';
 
@@ -15,21 +15,30 @@ export const HomeToolsShowcase: React.FC = () => {
   const isLocalized = lang !== 'vi';
   const [hub, setHub] = useState<Hub>('martech');
 
-  const featured = useMemo(
-    () => ({
-      martech: homeHighlights.featuredMartechTools as MarketingTool[],
-      ai: homeHighlights.featuredAiTools as MarketingTool[],
-    }),
-    [],
-  );
+  // '' = Khuyên dùng (8 công cụ nổi bật); còn lại là slug nhóm, mỗi nhóm tối đa 4 công cụ.
+  const [cat, setCat] = useState('');
   const categories = useMemo(() => {
     const list = (hub === 'martech'
       ? homeHighlights.martechCategories
       : homeHighlights.aiCategories) as ToolCategoryInfo[];
     return isLocalized ? list.map((c) => localizeToolCategory(c, lang)) : list;
   }, [hub, isLocalized, lang]);
+  const tools = useMemo(() => {
+    if (!cat) {
+      return (hub === 'martech' ? homeHighlights.featuredMartechTools : homeHighlights.featuredAiTools) as ToolListItem[];
+    }
+    const byCat = (hub === 'martech'
+      ? homeHighlights.martechToolsByCategory
+      : homeHighlights.aiToolsByCategory) as Record<string, ToolListItem[]>;
+    return byCat[cat] ?? [];
+  }, [hub, cat]);
+  const selectHub = (next: Hub) => {
+    setHub(next);
+    setCat('');
+  };
 
   const base = hub === 'martech' ? '/cong-cu' : '/ai-tools';
+  const moreLink = cat ? `${base}?cat=${cat}` : base;
   const tabs: { id: Hub; label: string; icon: React.ReactNode }[] = [
     {
       id: 'martech',
@@ -83,7 +92,7 @@ export const HomeToolsShowcase: React.FC = () => {
               type="button"
               role="tab"
               aria-selected={hub === t.id}
-              onClick={() => setHub(t.id)}
+              onClick={() => selectHub(t.id)}
               className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold border transition-colors ${
                 hub === t.id
                   ? 'bg-ink-900 text-white border-ink-900'
@@ -97,20 +106,33 @@ export const HomeToolsShowcase: React.FC = () => {
         </div>
       </div>
 
-      <div className="flex gap-2 overflow-x-auto pb-2 mb-3 snap-x -mx-1 px-1 [scrollbar-width:thin]">
-        {categories.map((c) => (
-          <Link
-            key={c.id}
-            to={hub === 'martech' ? `/cong-cu?cat=${c.slug}` : `/ai-tools?cat=${c.slug}`}
-            className="shrink-0 px-3 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-xs font-semibold text-ink-700 hover:border-brand-400 hover:text-brand-700 transition-colors whitespace-nowrap"
-          >
-            {c.name}
-          </Link>
-        ))}
+      <div
+        role="group"
+        aria-label={tx({ vi: 'Nhóm công cụ', en: 'Tool categories', zh: '工具分类' })}
+        className="flex gap-2 overflow-x-auto pb-2 mb-3 snap-x -mx-1 px-1 [scrollbar-width:thin]"
+      >
+        {[{ slug: '', name: tx({ vi: 'Khuyên dùng', en: 'Top picks', zh: '精选推荐' }) }, ...categories].map((c) => {
+          const active = cat === c.slug;
+          return (
+            <button
+              key={c.slug || 'picks'}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setCat(c.slug)}
+              className={`shrink-0 px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors whitespace-nowrap ${
+                active
+                  ? 'bg-brand-600 text-white border-brand-600'
+                  : 'bg-slate-50 text-ink-700 border-slate-200 hover:border-brand-400 hover:text-brand-700'
+              }`}
+            >
+              {c.name}
+            </button>
+          );
+        })}
       </div>
 
-      <div role="tabpanel" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
-        {featured[hub].map((tool, i) => (
+      <div role="tabpanel" aria-live="polite" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+        {tools.map((tool, i) => (
           <div key={tool.id} className={`[&>*]:h-full ${i >= 4 ? 'hidden sm:block' : ''}`}>
             <ToolCard tool={tool} />
           </div>
@@ -118,11 +140,17 @@ export const HomeToolsShowcase: React.FC = () => {
       </div>
 
       <div className="pt-4 text-right">
-        <Link to={base} className="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline">
+        <Link to={moreLink} className="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline">
           <span>
-            {hub === 'martech'
-              ? tx({ vi: 'Xem toàn bộ Sàn Công Cụ', en: 'Browse the whole Martech Hub', zh: '浏览全部 Martech 工具' })
-              : tx({ vi: 'Xem toàn bộ Sàn AI Tools', en: 'Browse the whole AI Tools Hub', zh: '浏览全部 AI 工具' })}
+            {cat
+              ? tx({
+                  vi: `Xem cả nhóm ${categories.find((c) => c.slug === cat)?.name ?? ''}`,
+                  en: `See all in ${categories.find((c) => c.slug === cat)?.name ?? ''}`,
+                  zh: `查看「${categories.find((c) => c.slug === cat)?.name ?? ''}」全部工具`,
+                })
+              : hub === 'martech'
+                ? tx({ vi: 'Xem toàn bộ Sàn Công Cụ', en: 'Browse the whole Martech Hub', zh: '浏览全部 Martech 工具' })
+                : tx({ vi: 'Xem toàn bộ Sàn AI Tools', en: 'Browse the whole AI Tools Hub', zh: '浏览全部 AI 工具' })}
           </span>
           <ChevronRight className="w-3.5 h-3.5" />
         </Link>
