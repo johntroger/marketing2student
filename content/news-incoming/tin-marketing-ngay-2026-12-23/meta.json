@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-marketing-ngay-2026-12-23",
+  "published_at": "2026-12-23T08:42:50+07:00",
+  "reading_minutes": 6,
+  "author_name": "Marketing2Student Editorial Team",
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-23",
+    "period_range": {
+      "from": "2026-12-23",
+      "to": "2026-12-23"
+    },
+    "focus_tags": [
+      "thi-truong-tieu-dung",
+      "thuong-mai-dien-tu-social",
+      "ai-martech"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Lượt khách trung tâm thương mại",
+          "en": "Mall-store visits",
+          "zh": "购物中心门店客流"
+        },
+        "value": "+5.4%",
+        "change": {
+          "vi": "Tháng 11, so với cùng kỳ",
+          "en": "November year over year",
+          "zh": "11月同比"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Doanh số cửa hàng trung tâm thương mại",
+          "en": "Mall-store sales",
+          "zh": "购物中心门店销售额"
+        },
+        "value": "-1%",
+        "change": {
+          "vi": "Tháng 11, so với cùng kỳ",
+          "en": "November year over year",
+          "zh": "11月同比"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "holiday-ai-trust",
+      "type": "bar",
+      "title": {
+        "vi": "Người nói sẽ giảm tin tưởng nếu quảng cáo Giáng sinh tạo bằng AI",
+        "en": "Respondents who would trust a brand less over an AI-made Christmas ad",
+        "zh": "表示AI圣诞广告会降低品牌信任的受访者"
+      },
+      "subtitle": {
+        "vi": "Người trưởng thành khảo sát tại Anh và Mỹ, tháng 12/2026",
+        "en": "Adults surveyed in the UK and US, December 2026",
+        "zh": "2026年12月英美成年受访者"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%",
+        "zh": "%"
+      },
+      "x_labels": {
+        "vi": [
+          "Anh",
+          "Mỹ"
+        ],
+        "en": [
+          "UK",
+          "US"
+        ],
+        "zh": [
+          "英国",
+          "美国"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Tỷ lệ người trả lời",
+            "en": "Share of respondents",
+            "zh": "受访者比例"
+          },
+          "values": [
+            44,
+            36
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Pureprofile, công bố ngày 22/12/2026",
+        "en": "Pureprofile, released December 22, 2026",
+        "zh": "Pureprofile，2026年12月22日公布"
+      },
+      "as_of": "2026-12-22"
+    }
+  ],
+  "title": {
+    "vi": "Tin Marketing 23/12: Khách đến đông, bán lẻ phân hóa",
+    "en": "Marketing news, Dec 23: Mall traffic and retail sales",
+    "zh": "12月23日营销简报：客流与零售销售分化"
+  },
+  "excerpt": {
+    "vi": "Doanh số cửa hàng tại trung tâm thương mại, hàng Tết và khảo sát quảng cáo AI tại Anh, Mỹ.",
+    "en": "Mall-store sales, Tet inventory and a UK-US survey on AI advertising.",
+    "zh": "购物中心门店销售、春节备货及英美AI广告调查。"
+  },
+  "tldr": {
+    "vi": "Trong mẫu Palexy, khách đến cửa hàng trung tâm thương mại tháng 11 tăng 5,4% nhưng doanh số giảm 1%. Pureprofile khảo sát thái độ với quảng cáo AI tại Anh và Mỹ.",
+    "en": "In Palexy's sample, November mall-store visits rose 5.4% but sales fell 1%. Pureprofile surveyed attitudes to AI ads in the UK and US.",
+    "zh": "Palexy样本显示，11月购物中心门店客流增长5.4%，销售额下降1%；Pureprofile调查英美消费者对AI广告的态度。"
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "Doanh số giảm 1% áp dụng cho toàn thị trường Việt Nam không?",
+        "a": "Không. Đây là doanh số tháng 11 của các cửa hàng trong trung tâm thương mại thuộc mẫu Palexy, so với cùng kỳ."
+      },
+      {
+        "q": "Khảo sát AI có đo doanh số thực tế không?",
+        "a": "Không. Khảo sát ghi nhận câu trả lời tự báo cáo về một tình huống giả định tại Anh và Mỹ."
+      }
+    ],
+    "en": [
+      {
+        "q": "Does the 1% sales decline represent all Vietnamese retail?",
+        "a": "No. It concerns November sales at shopping-mall stores in Palexy's sample, compared with a year earlier."
+      },
+      {
+        "q": "Did the AI survey measure actual sales?",
+        "a": "No. It recorded self-reported responses to a hypothetical situation in the UK and US."
+      }
+    ],
+    "zh": [
+      {
+        "q": "销售额下降1%代表整个越南零售市场吗？",
+        "a": "不代表。该数据为Palexy样本中购物中心门店11月的同比销售变化。"
+      },
+      {
+        "q": "AI调查衡量了实际销售额吗？",
+        "a": "没有。调查记录的是英美受访者对假设情境的自述。"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Doanh số tháng 11 tại cửa hàng trung tâm thương mại trong mẫu Palexy thay đổi thế nào so với cùng kỳ?",
+      "options": [
+        "Giảm 1%",
+        "Tăng 5,4%",
+        "Tăng 44%"
+      ],
+      "correctIndex": 0,
+      "explanation": "Doanh số giảm 1%; 5,4% là mức tăng lượt khách.",
+      "diagnosticTag": "retail-measurement"
+    },
+    "en": {
+      "prompt": "How did November sales at mall stores in Palexy's sample change year over year?",
+      "options": [
+        "Fell 1%",
+        "Rose 5.4%",
+        "Rose 44%"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sales fell 1%; visits rose 5.4%.",
+      "diagnosticTag": "retail-measurement"
+    },
+    "zh": {
+      "prompt": "Palexy样本中，购物中心门店11月销售额同比如何变化？",
+      "options": [
+        "下降1%",
+        "增长5.4%",
+        "增长44%"
+      ],
+      "correctIndex": 0,
+      "explanation": "销售额下降1%；5.4%是客流增幅。",
+      "diagnosticTag": "retail-measurement"
+    }
+  },
+  "citations": {
+    "vi": [
+      {
+        "publisher": "Znews",
+        "title": "Znews",
+        "url": "https://znews.vn/khach-den-trung-tam-thuong-mai-van-tang-nhung-it-xuong-tien-post1705146.html",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "VietnamBiz",
+        "title": "VietnamBiz",
+        "url": "https://vietnambiz.vn/buon-cua-ban-le-2026-khach-den-cua-hang-tang-nhung-ty-le-mua-hang-giam-11-thang-lien-tiep-20261221154737217.htm",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "Znews",
+        "title": "Znews",
+        "url": "https://znews.vn/sieu-thi-chuan-bi-60000-tan-hang-tet-giam-gia-lien-tuc-dip-cuoi-nam-post1704982.html",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "ADPIA",
+        "title": "ADPIA",
+        "url": "https://adpia.vn/shopee-sale-22.12-25.12.html",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "Pureprofile",
+        "title": "Pureprofile",
+        "url": "https://business.pureprofile.com/christmas-gifting-in-the-digital-age/",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "Amazon Ads",
+        "title": "Amazon Ads",
+        "url": "https://advertising.amazon.com/library/expert-advice/full-funnel-growth-playbook-india",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "Quan Su Marketing",
+        "title": "Quan Su Marketing",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2026-12-23"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "Znews",
+        "title": "Znews",
+        "url": "https://znews.vn/khach-den-trung-tam-thuong-mai-van-tang-nhung-it-xuong-tien-post1705146.html",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "VietnamBiz",
+        "title": "VietnamBiz",
+        "url": "https://vietnambiz.vn/buon-cua-ban-le-2026-khach-den-cua-hang-tang-nhung-ty-le-mua-hang-giam-11-thang-lien-tiep-20261221154737217.htm",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "Znews",
+        "title": "Znews",
+        "url": "https://znews.vn/sieu-thi-chuan-bi-60000-tan-hang-tet-giam-gia-lien-tuc-dip-cuoi-nam-post1704982.html",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "ADPIA",
+        "title": "ADPIA",
+        "url": "https://adpia.vn/shopee-sale-22.12-25.12.html",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "Pureprofile",
+        "title": "Pureprofile",
+        "url": "https://business.pureprofile.com/christmas-gifting-in-the-digital-age/",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "Amazon Ads",
+        "title": "Amazon Ads",
+        "url": "https://advertising.amazon.com/library/expert-advice/full-funnel-growth-playbook-india",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "Quan Su Marketing",
+        "title": "Quan Su Marketing",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2026-12-23"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "Znews",
+        "title": "Znews",
+        "url": "https://znews.vn/khach-den-trung-tam-thuong-mai-van-tang-nhung-it-xuong-tien-post1705146.html",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "VietnamBiz",
+        "title": "VietnamBiz",
+        "url": "https://vietnambiz.vn/buon-cua-ban-le-2026-khach-den-cua-hang-tang-nhung-ty-le-mua-hang-giam-11-thang-lien-tiep-20261221154737217.htm",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "Znews",
+        "title": "Znews",
+        "url": "https://znews.vn/sieu-thi-chuan-bi-60000-tan-hang-tet-giam-gia-lien-tuc-dip-cuoi-nam-post1704982.html",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "ADPIA",
+        "title": "ADPIA",
+        "url": "https://adpia.vn/shopee-sale-22.12-25.12.html",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "Pureprofile",
+        "title": "Pureprofile",
+        "url": "https://business.pureprofile.com/christmas-gifting-in-the-digital-age/",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "Amazon Ads",
+        "title": "Amazon Ads",
+        "url": "https://advertising.amazon.com/library/expert-advice/full-funnel-growth-playbook-india",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "Quan Su Marketing",
+        "title": "Quan Su Marketing",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2026-12-23"
+      }
+    ]
+  },
+  "seo": {
+    "title": {
+      "vi": "Tin Marketing 23/12: Khách đến đông, bán lẻ phân hóa",
+      "en": "Marketing news, Dec 23: Mall traffic and retail sales",
+      "zh": "12月23日营销简报：客流与零售销售分化"
+    },
+    "description": {
+      "vi": "Doanh số cửa hàng tại trung tâm thương mại, hàng Tết và khảo sát quảng cáo AI tại Anh, Mỹ.",
+      "en": "Mall-store sales, Tet inventory and a UK-US survey on AI advertising.",
+      "zh": "购物中心门店销售、春节备货及英美AI广告调查。"
+    }
+  }
+}

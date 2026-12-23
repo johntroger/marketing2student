@@ -1,7 +1,88 @@
 {
-  "generated_at": "2026-12-22T00:53:41.297Z",
-  "count": 12,
+  "generated_at": "2026-12-23T01:42:52.535Z",
+  "count": 13,
   "items": [
+    {
+      "slug": "tin-marketing-ngay-2026-12-23",
+      "published_at": "2026-12-23T08:42:50+07:00",
+      "reading_minutes": 6,
+      "author_name": "Marketing2Student Editorial Team",
+      "cadence": "daily",
+      "period_key": "2026-12-23",
+      "period_range": {
+        "from": "2026-12-23",
+        "to": "2026-12-23"
+      },
+      "focus_tags": [
+        "thi-truong-tieu-dung",
+        "thuong-mai-dien-tu-social",
+        "ai-martech"
+      ],
+      "chart_count": 1,
+      "vi": {
+        "title": "Tin Marketing 23/12: Khách đến đông, bán lẻ phân hóa",
+        "excerpt": "Doanh số cửa hàng tại trung tâm thương mại, hàng Tết và khảo sát quảng cáo AI tại Anh, Mỹ.",
+        "tldr": "Trong mẫu Palexy, khách đến cửa hàng trung tâm thương mại tháng 11 tăng 5,4% nhưng doanh số giảm 1%. Pureprofile khảo sát thái độ với quảng cáo AI tại Anh và Mỹ.",
+        "seo_title": "Tin Marketing 23/12: Khách đến đông, bán lẻ phân hóa",
+        "seo_description": "Doanh số cửa hàng tại trung tâm thương mại, hàng Tết và khảo sát quảng cáo AI tại Anh, Mỹ.",
+        "kpi_strip": [
+          {
+            "label": "Lượt khách trung tâm thương mại",
+            "value": "+5.4%",
+            "change": "Tháng 11, so với cùng kỳ",
+            "trend": "up"
+          },
+          {
+            "label": "Doanh số cửa hàng trung tâm thương mại",
+            "value": "-1%",
+            "change": "Tháng 11, so với cùng kỳ",
+            "trend": "down"
+          }
+        ]
+      },
+      "en": {
+        "title": "Marketing news, Dec 23: Mall traffic and retail sales",
+        "excerpt": "Mall-store sales, Tet inventory and a UK-US survey on AI advertising.",
+        "tldr": "In Palexy's sample, November mall-store visits rose 5.4% but sales fell 1%. Pureprofile surveyed attitudes to AI ads in the UK and US.",
+        "seo_title": "Marketing news, Dec 23: Mall traffic and retail sales",
+        "seo_description": "Mall-store sales, Tet inventory and a UK-US survey on AI advertising.",
+        "kpi_strip": [
+          {
+            "label": "Mall-store visits",
+            "value": "+5.4%",
+            "change": "November year over year",
+            "trend": "up"
+          },
+          {
+            "label": "Mall-store sales",
+            "value": "-1%",
+            "change": "November year over year",
+            "trend": "down"
+          }
+        ]
+      },
+      "zh": {
+        "title": "12月23日营销简报：客流与零售销售分化",
+        "excerpt": "购物中心门店销售、春节备货及英美AI广告调查。",
+        "tldr": "Palexy样本显示，11月购物中心门店客流增长5.4%，销售额下降1%；Pureprofile调查英美消费者对AI广告的态度。",
+        "seo_title": "12月23日营销简报：客流与零售销售分化",
+        "seo_description": "购物中心门店销售、春节备货及英美AI广告调查。",
+        "kpi_strip": [
+          {
+            "label": "购物中心门店客流",
+            "value": "+5.4%",
+            "change": "11月同比",
+            "trend": "up"
+          },
+          {
+            "label": "购物中心门店销售额",
+            "value": "-1%",
+            "change": "11月同比",
+            "trend": "down"
+          }
+        ]
+      }
+    },
     {
       "slug": "tin-marketing-ngay-2026-12-22",
       "published_at": "2026-12-22T07:53:27+07:00",
