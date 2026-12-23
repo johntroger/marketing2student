@@ -88,7 +88,7 @@ export const HomeToolsShowcase: React.FC = () => {
       aria-labelledby="home-tools"
       className="bg-white rounded-xl shadow-soft border border-slate-200 p-5 sm:p-6"
     >
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 pb-4 border-b border-slate-100 mb-4">
+      <div className="flex flex-col gap-4 pb-4 border-b border-slate-100 mb-4">
         <div>
           <span className="text-[10px] font-extrabold uppercase tracking-wider bg-brand-600 text-white px-2 py-0.5 rounded">
             {tx({ vi: 'Sàn công cụ & Agency', en: 'Tool & agency hubs', zh: '工具与代理商平台' })}
@@ -108,7 +108,7 @@ export const HomeToolsShowcase: React.FC = () => {
             })}
           </p>
         </div>
-        <div role="tablist" aria-label={tx({ vi: 'Sàn công cụ', en: 'Tool hubs', zh: '工具平台' })} className="flex flex-wrap gap-2">
+        <div role="tablist" aria-label={tx({ vi: 'Sàn công cụ', en: 'Tool hubs', zh: '工具平台' })} className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100 w-full sm:w-fit">
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -116,14 +116,17 @@ export const HomeToolsShowcase: React.FC = () => {
               role="tab"
               aria-selected={hub === t.id}
               onClick={() => selectHub(t.id)}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold border transition-colors ${
+              className={`inline-flex items-center justify-center gap-1.5 px-2 sm:px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition-colors ${
                 hub === t.id
-                  ? 'bg-ink-900 text-white border-ink-900'
-                  : 'bg-white text-ink-700 border-slate-200 hover:border-brand-400'
+                  ? 'bg-white text-ink-900 shadow-sm'
+                  : 'text-ink-600 hover:text-ink-900'
               }`}
             >
-              {t.icon}
-              <span>{t.label}</span>
+              <span className="hidden sm:inline-flex">{t.icon}</span>
+              <span>{t.label.replace(/\s*[（(].*$/, '')}</span>
+              <span className="hidden sm:inline font-semibold opacity-70 tabular-nums">
+                {t.label.match(/[（(](.*)[)）]/)?.[1]}
+              </span>
             </button>
           ))}
         </div>
