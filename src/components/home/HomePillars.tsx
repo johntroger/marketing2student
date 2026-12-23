@@ -58,6 +58,18 @@ export const HomePillars: React.FC<{ stats: HomeStats; agencies: number }> = ({ 
       badge: `${stats.aiTools}+`,
     },
     {
+      to: '/san-agency',
+      icon: <Building2 className="w-5 h-5 text-slate-700" />,
+      iconBg: 'bg-slate-100 border-slate-300',
+      title: tx({ vi: 'Sàn Agency', en: 'Agency Directory', zh: '代理商目录' }),
+      desc: tx({
+        vi: 'Agency Việt Nam theo dịch vụ, thành phố, quy mô; lọc nơi đang nhận thực tập sinh.',
+        en: 'Vietnamese agencies by service, city and size; filter those hiring interns.',
+        zh: '按服务、城市与规模查找越南代理商，可筛选正在招聘实习生的公司。',
+      }),
+      badge: `${agencies}+`,
+    },
+    {
       to: '/mo-phong-marketing',
       icon: <FlaskConical className="w-5 h-5 text-amber-700" />,
       iconBg: 'bg-amber-50 border-amber-200',
@@ -133,7 +145,6 @@ export const HomePillars: React.FC<{ stats: HomeStats; agencies: number }> = ({ 
     { to: '/tin-tuc-marketing', label: tx({ vi: 'Tin tức Marketing', en: 'Marketing News', zh: '营销资讯' }), icon: <Newspaper className="w-4 h-4 text-brand-600" /> },
     { to: '/thu-vien-sach', label: tx({ vi: `Sách Marketing (${stats.books}+)`, en: `Books (${stats.books}+)`, zh: `营销图书（${stats.books}+）` }), icon: <BookOpen className="w-4 h-4 text-amber-600" /> },
     { to: '/tu-sach-cong-cong', label: tx({ vi: 'Tủ sách NFT 1/1', en: '1/1 NFT Shelf', zh: '1/1 NFT 书架' }), icon: <Award className="w-4 h-4 text-brand-600" /> },
-    { to: '/san-agency', label: tx({ vi: `Sàn Agency (${agencies}+)`, en: `Agency Directory (${agencies}+)`, zh: `Agency 名录（${agencies}+）` }), icon: <Building2 className="w-4 h-4 text-slate-600" /> },
   ];
 
   return (
@@ -153,7 +164,7 @@ export const HomePillars: React.FC<{ stats: HomeStats; agencies: number }> = ({ 
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
         {pillars.map((p) => (
           <Link
             key={p.to}

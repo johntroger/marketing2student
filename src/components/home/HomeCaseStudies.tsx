@@ -1,14 +1,26 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Briefcase, ChevronRight, TrendingUp } from 'lucide-react';
+import { Briefcase, ChevronRight, RefreshCw, TrendingUp } from 'lucide-react';
 import { useTranslation } from '../../i18n';
 import catalogStats from '../../data/catalogStats.json';
 import homeHighlights from '../../data/homeHighlights.json';
 
+const SHOW = 4;
+
+function dayIndex(): number {
+  const now = new Date();
+  return Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86_400_000);
+}
+
 export const HomeCaseStudies: React.FC = () => {
   const { lang, tx } = useTranslation();
   const isLocalized = lang !== 'vi';
-  const showcase = homeHighlights.showcaseCaseStudies;
+  const pool = homeHighlights.showcaseCaseStudies;
+  // Đổi bộ 4 case mỗi ngày (theo ngày giờ máy người xem); nút "Bộ khác" xem tiếp trong ngày.
+  const groupCount = Math.max(1, Math.floor(pool.length / SHOW));
+  const [offset, setOffset] = useState(0);
+  const group = (dayIndex() + offset) % groupCount;
+  const showcase = useMemo(() => pool.slice(group * SHOW, group * SHOW + SHOW), [pool, group]);
   const vnCount = homeHighlights.caseStudyVnCount;
   const totalCases = catalogStats.caseStudies;
 
@@ -38,16 +50,28 @@ export const HomeCaseStudies: React.FC = () => {
             })}
           </p>
         </div>
-        <Link
-          to="/case-study"
-          className="shrink-0 inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline"
-        >
-          <span>{tx({ vi: 'Xem tất cả case study', en: 'All case studies', zh: '查看全部案例' })}</span>
-          <ChevronRight className="w-3.5 h-3.5" />
-        </Link>
+        <div className="shrink-0 flex items-center gap-4">
+          {groupCount > 1 && (
+            <button
+              type="button"
+              onClick={() => setOffset((o) => o + 1)}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-ink-700 hover:text-brand-700"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+              <span>{tx({ vi: 'Bộ khác', en: 'Show others', zh: '换一组' })}</span>
+            </button>
+          )}
+          <Link
+            to="/case-study"
+            className="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline"
+          >
+            <span>{tx({ vi: 'Xem tất cả case study', en: 'All case studies', zh: '查看全部案例' })}</span>
+            <ChevronRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+      <div aria-live="polite" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
         {showcase.map((item) => (
           <Link
             key={item.slug}
