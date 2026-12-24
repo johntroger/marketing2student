@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Calculator } from 'lucide-react';
 import { useTranslation } from '../i18n';
 import { DataStamp, MarketShell, Panel } from '../components/market/MarketShell';
 import { TrendDayTable, TrendsPlaceholder, TrendWeekTable, weekLabel } from '../components/market/SearchTrendTables';
@@ -67,6 +67,24 @@ export const MarketPage: React.FC = () => {
       })}
       keywords={KEYWORDS}
     >
+      <Link
+        to="/thi-truong/phan-tich"
+        className="group flex flex-wrap items-center gap-x-4 gap-y-2 max-w-4xl rounded-2xl border border-brand-200 bg-brand-50 px-5 py-4 hover:border-brand-500"
+      >
+        <Calculator className="w-5 h-5 text-brand-700 shrink-0" />
+        <span className="flex-1 min-w-[14rem]">
+          <span className="block text-sm font-extrabold text-ink-900">
+            {tx({ vi: 'Phân tích thị trường cho sản phẩm của bạn', en: 'Analyse the market for your product', zh: '分析您产品的市场' })}
+          </span>
+          <span className="block text-xs text-ink-600 mt-0.5">
+            {tx({ vi: 'Tính quy mô, hòa vốn, kênh nên chọn và lưu báo cáo Word, PDF, Excel về máy.', en: 'Estimate size, break-even and channels, then save a Word, PDF or Excel report.', zh: '测算规模、盈亏平衡与渠道，并保存 Word、PDF 或 Excel 报告。' })}
+          </span>
+        </span>
+        <span className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-700 group-hover:underline">
+          {tx({ vi: 'Mở công cụ', en: 'Open the tool', zh: '打开工具' })} <ArrowRight className="w-4 h-4" />
+        </span>
+      </Link>
+
       <div
         role="group"
         aria-label={tx({ vi: 'Chọn khung thời gian', en: 'Choose a time frame', zh: '选择时间范围' })}

@@ -49,6 +49,8 @@ export interface SimReportDoc {
   /** Tên file không dấu, không có đuôi. */
   fileBase: string;
   lang: string;
+  /** Dòng ghi chú đơn vị dưới tên mỗi bảng Excel; bỏ trống thì dùng câu mặc định của các lab. */
+  sheetNote?: string;
   blocks: Block[];
 }
 

@@ -665,6 +665,15 @@ async function main() {
       footerTag: 'Nguồn: Cục Thống kê',
       theme: 'brand',
     },
+    {
+      route: '/thi-truong/phan-tich',
+      ogFile: 'og/hub/thi-truong-phan-tich.png',
+      title: 'Công cụ phân tích thị trường miễn phí',
+      description: 'Tính TAM, SAM, SOM, hòa vốn, khả năng có lãi và kênh nên chọn. Xuất Word, PDF, Excel về máy.',
+      badge: 'THỊ TRƯỜNG • CÔNG CỤ PHÂN TÍCH',
+      footerTag: 'Không cần key AI, không cần đăng ký',
+      theme: 'brand',
+    },
   ];
 
   for (const page of hubPages) {

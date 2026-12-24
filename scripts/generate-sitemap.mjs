@@ -216,6 +216,7 @@ Sitemap: ${BASE_URL}/sitemap.xml
     { loc: `${BASE_URL}/thi-truong/thuong-mai-dien-tu`, priority: '0.8', changefreq: 'monthly' },
     { loc: `${BASE_URL}/thi-truong/mang-xa-hoi`, priority: '0.8', changefreq: 'daily' },
     { loc: `${BASE_URL}/thi-truong/nguoi-tieu-dung`, priority: '0.8', changefreq: 'monthly' },
+    { loc: `${BASE_URL}/thi-truong/phan-tich`, priority: '0.8', changefreq: 'monthly' },
     { loc: `${BASE_URL}/blog`, priority: '0.9', changefreq: 'daily' },
     { loc: `${BASE_URL}/luyen-tap`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${BASE_URL}/ai-lab`, priority: '0.9', changefreq: 'weekly' },
