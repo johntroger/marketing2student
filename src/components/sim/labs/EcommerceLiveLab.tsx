@@ -36,6 +36,7 @@ import {
 } from '../../../services/simEconomyService';
 import { SimBreadcrumbBar, SimActionBar } from '../SimShared';
 import { SimAiPanel } from '../ai/SimAiPanel';
+import { SimReportPanel } from '../report/SimReportPanel';
 import { useSimAutosave, useSimCore } from '../useSimCore';
 import { PnlPanel, type SourceView } from '../ecom/PnlPanel';
 import { PricingStockPanel } from '../ecom/PricingStockPanel';
@@ -795,6 +796,11 @@ export const EcommerceLiveLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
           )}
         </div>
       </div>
+      <SimReportPanel
+        getReport={async () => (await import('../report/adapters/ecom')).buildEcomReport(lab, { ctx, campaignActive, report, process: core.processInfo(missions, quizSolved) })}
+        campaignDone={Boolean(report)}
+        campaignActive={campaignActive}
+      />
       <SimAiPanel lab={lab} getSnapshot={buildAppendixMd} campaignDone={Boolean(report)} />
     </div>
   );

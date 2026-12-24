@@ -10,6 +10,7 @@ import {
   type SimGrade,
   type SimLabSlug,
 } from '../../services/simEconomyService';
+import type { ProcessInfo } from './report/types';
 
 /**
  * Phần lõi dùng chung của mọi phòng lab: trạng thái chiến dịch, luật chơi
@@ -95,6 +96,16 @@ export function useSimCore<TCampaign, TReport>(labSlug: SimLabSlug) {
       ruleNote,
     });
 
+  /** Dữ liệu quá trình làm bài cho báo cáo phân tích. */
+  const processInfo = (missions: { done: boolean }[], quizSolved?: boolean): ProcessInfo => ({
+    optimizer: usedOptimizer,
+    research: intelUnlocked,
+    campaignFlags,
+    missionsDone: missions.filter((m) => m.done).length,
+    missionsTotal: missions.length,
+    quizSolved,
+  });
+
   /** Phần trạng thái lõi cần tự lưu. */
   const coreSave = { campaign, report, intelUnlocked, campaignFlags, ruleNote, usedOptimizer };
   const restoreCore = (d: Partial<typeof coreSave>) => {
@@ -127,6 +138,7 @@ export function useSimCore<TCampaign, TReport>(labSlug: SimLabSlug) {
     openResearch,
     gradeAndFinish,
     processMd,
+    processInfo,
     coreSave,
     restoreCore,
   };

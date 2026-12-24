@@ -46,6 +46,7 @@ import {
 } from '../../../services/simEconomyService';
 import { SimBreadcrumbBar, SimActionBar } from '../SimShared';
 import { SimAiPanel } from '../ai/SimAiPanel';
+import { SimReportPanel } from '../report/SimReportPanel';
 import { useSimAutosave, useSimCore } from '../useSimCore';
 import { SandboxPanel, STATUS_LABEL, useMmmStatusText } from '../budget/SandboxPanel';
 import { AttributionPanel } from '../budget/AttributionPanel';
@@ -736,6 +737,11 @@ export const BudgetMmmLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
           )}
         </div>
       </div>
+      <SimReportPanel
+        getReport={async () => (await import('../report/adapters/mmm')).buildMmmReport(lab, { industry, scaleId, scaleMult: scale.mult, event: ctx.event, voucherPct: ctx.voucherPct, spend, campaignActive, report, process: core.processInfo(missions) })}
+        campaignDone={Boolean(report)}
+        campaignActive={campaignActive}
+      />
       <SimAiPanel lab={lab} getSnapshot={buildAppendixMd} campaignDone={Boolean(report)} />
     </div>
   );
