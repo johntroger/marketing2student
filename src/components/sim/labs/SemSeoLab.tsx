@@ -47,6 +47,7 @@ import {
 } from '../../../services/simEconomyService';
 import { SimBreadcrumbBar, SimActionBar } from '../SimShared';
 import { SimAiPanel } from '../ai/SimAiPanel';
+import { SimReportPanel } from '../report/SimReportPanel';
 import { useSimAutosave, useSimCore } from '../useSimCore';
 import { AuctionPanel, type ReportView } from '../semseo/AuctionPanel';
 import { SeoPanel } from '../semseo/SeoPanel';
@@ -745,6 +746,11 @@ export const SemSeoLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
           {tab === 'theory' && <SemTheoryPanel missions={missions} ind={ind} intelUnlocked={intelUnlocked} />}
         </div>
       </div>
+      <SimReportPanel
+        getReport={async () => (await import('../report/adapters/sem')).buildSemReport(lab, { ind, paid, seo, auth, market, evalMonth, campaignActive, report, process: core.processInfo(missions) })}
+        campaignDone={Boolean(report)}
+        campaignActive={campaignActive}
+      />
       <SimAiPanel lab={lab} getSnapshot={buildAppendixMd} campaignDone={Boolean(report)} />
     </div>
   );

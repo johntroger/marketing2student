@@ -57,6 +57,8 @@ export interface QuarterResult {
   authStart: Authority;
   authEnd: Authority;
   rivalMult: Record<string, number>;
+  /** Quyết định đã dùng trong quý (thiếu ở kết quả lưu trước khi có báo cáo phân tích). */
+  decision?: QuarterDecision;
 }
 
 export interface CampaignResult {
@@ -114,6 +116,7 @@ function runCampaign(
       authStart,
       authEnd: auth,
       rivalMult,
+      decision,
     });
     // Rivals react to how aggressively you held the top spot.
     const last = months[months.length - 1];

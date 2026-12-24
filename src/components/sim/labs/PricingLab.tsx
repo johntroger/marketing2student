@@ -33,6 +33,7 @@ import {
 } from '../../../services/simEconomyService';
 import { SimBreadcrumbBar, SimActionBar } from '../SimShared';
 import { SimAiPanel } from '../ai/SimAiPanel';
+import { SimReportPanel } from '../report/SimReportPanel';
 import { useSimAutosave, useSimCore } from '../useSimCore';
 import { LineupPanel } from '../pricing/LineupPanel';
 import { SurveyPanel, type SurveyState } from '../pricing/SurveyPanel';
@@ -694,6 +695,11 @@ export const PricingLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
           )}
         </div>
       </div>
+      <SimReportPanel
+        getReport={async () => (await import('../report/adapters/pricing')).buildPricingReport(lab, { ctx, campaignActive, report, process: core.processInfo(missions, quizSolved) })}
+        campaignDone={Boolean(report)}
+        campaignActive={campaignActive}
+      />
       <SimAiPanel lab={lab} getSnapshot={buildAppendixMd} campaignDone={Boolean(report)} />
     </div>
   );

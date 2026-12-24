@@ -48,6 +48,7 @@ import {
 } from '../../../services/simEconomyService';
 import { SimBreadcrumbBar, SimActionBar } from '../SimShared';
 import { SimAiPanel } from '../ai/SimAiPanel';
+import { SimReportPanel } from '../report/SimReportPanel';
 import { useSimAutosave, useSimCore } from '../useSimCore';
 import { RfmPanel } from '../crm/RfmPanel';
 import { ClvPanel } from '../crm/ClvPanel';
@@ -735,6 +736,11 @@ export const CrmAbTestLab: React.FC<{ lab: SimLabMeta }> = ({ lab }) => {
           )}
         </div>
       </div>
+      <SimReportPanel
+        getReport={async () => (await import('../report/adapters/crm')).buildCrmReport(lab, { ctx, campaignActive, report, process: core.processInfo(missions, quizSolved) })}
+        campaignDone={Boolean(report)}
+        campaignActive={campaignActive}
+      />
       <SimAiPanel lab={lab} getSnapshot={buildAppendixMd} campaignDone={Boolean(report)} />
     </div>
   );

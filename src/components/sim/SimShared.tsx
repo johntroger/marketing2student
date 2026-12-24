@@ -5,6 +5,7 @@ import {
   Bot,
   Download,
   Eye,
+  FileText,
   FlaskConical,
   Play,
   Sparkles,
@@ -13,6 +14,10 @@ import {
 } from 'lucide-react';
 import { type SimGrade, type SimLabMeta } from '../../services/simEconomyService';
 import { useTranslation } from '../../i18n';
+
+/** Mục Báo cáo phân tích (thuật toán, không cần AI key) ở cuối mỗi lab. */
+export const SIM_REPORT_SECTION_ID = 'bao-cao-phan-tich';
+const scrollToSection = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
 export const SimBreadcrumbBar: React.FC<{
   lab: SimLabMeta;
@@ -34,10 +39,21 @@ export const SimBreadcrumbBar: React.FC<{
 
         <div className="flex flex-wrap items-center gap-2">
           <a
+            href={`#${SIM_REPORT_SECTION_ID}`}
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection(SIM_REPORT_SECTION_ID);
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-50 border border-brand-200 text-brand-800 text-xs font-bold hover:border-brand-500"
+          >
+            <FileText className="w-3.5 h-3.5 text-brand-600" />
+            <span>{tx({ vi: 'Báo cáo phân tích', en: 'Analysis report', zh: '分析报告' })}</span>
+          </a>
+          <a
             href="#ai-bao-cao"
             onClick={(e) => {
               e.preventDefault();
-              document.getElementById('ai-bao-cao')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              scrollToSection('ai-bao-cao');
             }}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-violet-50 border border-violet-200 text-violet-800 text-xs font-bold hover:border-violet-400"
           >
@@ -188,9 +204,17 @@ export const SimActionBar: React.FC<{
             </div>
             <button
               type="button"
+              onClick={() => scrollToSection(SIM_REPORT_SECTION_ID)}
+              className="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold inline-flex items-center gap-1.5"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              {tx({ vi: 'Phân tích điểm số', en: 'Analyse my score', zh: '解析得分' })}
+            </button>
+            <button
+              type="button"
               onClick={() => {
                 window.dispatchEvent(new CustomEvent(SIM_AI_PRESET_EVENT, { detail: 'report' }));
-                document.getElementById('ai-bao-cao')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                scrollToSection('ai-bao-cao');
               }}
               className="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold inline-flex items-center gap-1.5"
             >
