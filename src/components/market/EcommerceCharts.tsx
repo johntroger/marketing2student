@@ -1,6 +1,7 @@
 import React from 'react';
 import { TrendingDown, TrendingUp } from 'lucide-react';
 import { useTranslation } from '../../i18n';
+import { Bar } from './MarketShell';
 import {
   CATEGORY_LEADERS,
   ECOMMERCE_KPIS,
@@ -96,12 +97,6 @@ export const GmvByQuarterChart: React.FC = () => {
     </ol>
   );
 };
-
-const Bar: React.FC<{ width: number; muted?: boolean }> = ({ width, muted }) => (
-  <div className="h-3 flex-1">
-    <div className={`h-full rounded-r ${muted ? 'bg-slate-400' : 'bg-brand-600'}`} style={{ width: `${width}%` }} />
-  </div>
-);
 
 export const PriceSegmentChart: React.FC = () => {
   const { lang, tx } = useTranslation();

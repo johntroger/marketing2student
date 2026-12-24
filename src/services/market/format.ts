@@ -37,3 +37,15 @@ export function formatQuarter(quarter: number, year: number, lang: Language): st
   if (lang === 'zh') return `${year} 年第${['一', '二', '三', '四'][quarter - 1]}季度`;
   return `Q${quarter} ${year}`;
 }
+
+export function formatMonth(month: number, year: number, lang: Language): string {
+  if (lang === 'vi') return `Tháng ${month}/${year}`;
+  if (lang === 'zh') return `${year} 年 ${month} 月`;
+  return new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month - 1, 1)));
+}
+
+/** Nhận số tính bằng triệu; tiếng Trung đổi sang 万. */
+export function formatMillions(value: number, lang: Language, digits = 1): string {
+  if (lang === 'zh') return `${formatNumber(value * 100, lang, 0)} 万`;
+  return `${formatNumber(value, lang, digits)} ${lang === 'vi' ? 'triệu' : 'million'}`;
+}

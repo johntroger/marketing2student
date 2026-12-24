@@ -1,14 +1,14 @@
 # Mục Thị trường (`/thi-truong`)
 
-Số liệu thị trường marketing Việt Nam, đủ VI / EN / ZH. Chủ dự án duyệt ngày 24/12/2026, Claude Code dựng đợt 1.
+Số liệu thị trường marketing Việt Nam, đủ VI / EN / ZH. Chủ dự án duyệt ngày 24/12/2026, Claude Code dựng (đợt 1 và đợt 2).
 
 | Trang | Nhịp | Dữ liệu |
 |---|---|---|
-| `/thi-truong` | Ngày, tuần, quý | Gộp từ hai trang dưới |
+| `/thi-truong` | Ngày, tuần, tháng, quý, năm | Gộp từ các trang dưới |
 | `/thi-truong/xu-huong-tim-kiem` | Ngày, tuần | Tự động, RSS Google Trends |
+| `/thi-truong/mang-xa-hoi` | Ngày, năm | Tự động (App Store, YouTube) và nhập tay trong `src/services/market/social.ts` |
+| `/thi-truong/nguoi-tieu-dung` | Tháng | Nhập tay trong `src/services/market/consumer.ts` |
 | `/thi-truong/thuong-mai-dien-tu` | Quý | Nhập tay trong `src/services/market/ecommerce.ts` |
-
-Đợt 2 dự kiến: Mạng xã hội & ứng dụng (ngày, năm), Người tiêu dùng (tháng). Chưa thêm vào menu.
 
 ## Xu hướng tìm kiếm (tự động)
 
@@ -20,6 +20,24 @@ Số liệu thị trường marketing Việt Nam, đủ VI / EN / ZH. Chủ dự
 - Workflow không tự triển khai khi web không chạy đúng bản main mới nhất, để không ghi đè một lần quay lui.
 - Phải ghi nguồn Google Trends trên trang.
 - Xem tại máy: tạo `public/data/market/trends.json` từ nhánh `market-data` (`git show origin/market-data:trends.json`).
+
+## Ứng dụng và video (tự động, mỗi ngày)
+
+Cùng workflow, `scripts/collect-platform-charts.mjs` ghi `charts.json`. Một nguồn lỗi thì các nguồn khác vẫn được lưu, workflow báo thất bại ở bước cuối.
+
+- Ứng dụng: RSS công khai của Apple, 25 ứng dụng iPhone miễn phí. So hạng với lần thu thập cuối của ngày trước.
+- Video YouTube: chỉ chạy khi kho mã có secret `YOUTUBE_API_KEY` (YouTube Data API v3, miễn phí). Chưa có thì trang ẩn khối này. Không giữ dữ liệu quá 7 ngày (chính sách YouTube cho tối đa 30 ngày), phải ghi nguồn YouTube và dẫn Điều khoản dịch vụ.
+
+## Người tiêu dùng (mỗi tháng)
+
+Cục Thống kê thường công bố khoảng ngày 3 tháng sau; tháng cuối quý có thể khác. Lấy từ "Báo cáo tình hình kinh tế - xã hội" trên nso.gov.vn:
+
+1. Sửa `src/services/market/consumer.ts`: `CONSUMER_META`, thêm tháng mới vào `RETAIL_BY_MONTH` (giữ 6 đến 12 tháng, dùng % do Cục Thống kê công bố, không tự chia), lũy kế, nhóm, CPI, khách quốc tế, nguồn.
+2. Đọc lại phần "Ý nghĩa với người làm marketing" trong `src/pages/MarketConsumerPage.tsx`.
+
+## Mạng xã hội (mỗi năm)
+
+DataReportal công bố báo cáo Việt Nam khoảng cuối năm. Sửa `src/services/market/social.ts` và đọc lại phần nhận định trong `src/pages/MarketSocialPage.tsx`. Chỉ trích vài số chính, dẫn liên kết, không chép nguyên báo cáo; nêu rõ mỗi nền tảng đo gì (tệp quảng cáo khác người dùng hằng tháng).
 
 ## Thương mại điện tử (mỗi quý)
 
