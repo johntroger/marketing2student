@@ -1,11 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, Clock, LayoutDashboard, Search, ShoppingCart, type LucideIcon } from 'lucide-react';
+import { ChevronRight, Clock, LayoutDashboard, Search, ShoppingBasket, ShoppingCart, Smartphone, type LucideIcon } from 'lucide-react';
 import { useTranslation } from '../../i18n';
 import { useSEO } from '../../utils/useSEO';
 import type { LocalText } from '../../services/market/ecommerce';
 
-type MarketPageId = 'overview' | 'search' | 'ecommerce';
+type MarketPageId = 'overview' | 'search' | 'social' | 'ecommerce' | 'consumer';
 
 export const MARKET_PAGES: { id: MarketPageId; path: string; icon: LucideIcon; label: LocalText; cadence?: LocalText }[] = [
   { id: 'overview', path: '/thi-truong', icon: LayoutDashboard, label: { vi: 'Tổng quan', en: 'Overview', zh: '总览' } },
@@ -17,11 +17,25 @@ export const MARKET_PAGES: { id: MarketPageId; path: string; icon: LucideIcon; l
     cadence: { vi: 'Ngày, tuần', en: 'Daily, weekly', zh: '每日、每周' },
   },
   {
+    id: 'social',
+    path: '/thi-truong/mang-xa-hoi',
+    icon: Smartphone,
+    label: { vi: 'Mạng xã hội & ứng dụng', en: 'Social & apps', zh: '社交与应用' },
+    cadence: { vi: 'Ngày, năm', en: 'Daily, yearly', zh: '每日、每年' },
+  },
+  {
     id: 'ecommerce',
     path: '/thi-truong/thuong-mai-dien-tu',
     icon: ShoppingCart,
     label: { vi: 'Thương mại điện tử', en: 'E-commerce', zh: '电子商务' },
     cadence: { vi: 'Quý', en: 'Quarterly', zh: '每季度' },
+  },
+  {
+    id: 'consumer',
+    path: '/thi-truong/nguoi-tieu-dung',
+    icon: ShoppingBasket,
+    label: { vi: 'Người tiêu dùng', en: 'Consumers', zh: '消费者' },
+    cadence: { vi: 'Tháng', en: 'Monthly', zh: '每月' },
   },
 ];
 
@@ -65,6 +79,12 @@ function schemasFor(url: string, name: string, description: string, home: string
   ];
   schemaCache.set(key, made);
   return made;
+}
+
+/** Màn hình hẹp: cuộn thanh trang để thấy trang đang mở. */
+function showInNav(link: HTMLAnchorElement | null) {
+  const nav = link?.parentElement;
+  if (link && nav) nav.scrollLeft = link.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft - 24;
 }
 
 export const MarketShell: React.FC<MarketShellProps> = ({
@@ -119,6 +139,7 @@ export const MarketShell: React.FC<MarketShellProps> = ({
               key={id}
               to={path}
               aria-current={id === page ? 'page' : undefined}
+              ref={id === page ? showInNav : undefined}
               className={`flex items-center gap-2 px-3 py-2.5 border-b-2 text-sm whitespace-nowrap transition-colors ${
                 id === page
                   ? 'border-brand-600 text-brand-700 font-bold'
@@ -163,4 +184,10 @@ export const Panel: React.FC<{ title: string; note?: string; children: React.Rea
     </div>
     {children}
   </section>
+);
+
+export const Bar: React.FC<{ width: number; muted?: boolean }> = ({ width, muted }) => (
+  <div className="h-3 flex-1">
+    <div className={`h-full rounded-r ${muted ? 'bg-slate-400' : 'bg-brand-600'}`} style={{ width: `${width}%` }} />
+  </div>
 );

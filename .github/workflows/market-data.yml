@@ -1,4 +1,4 @@
-name: Market data (Google Trends)
+name: Market data
 
 # Thu thập nhiều lần trong ngày vì RSS chỉ giữ từ khóa gần nhất; đưa lên web 2 lần/ngày.
 # Dữ liệu nằm ở nhánh riêng `market-data` (chỉ 1 commit), không đụng vào main. Xem docs/MARKET_DATA.md.
@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   collect:
-    name: Collect search trends
+    name: Collect market data
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -38,10 +38,25 @@ jobs:
           if [ -n "$REFS" ]; then
             git fetch --depth=1 origin market-data
             git show FETCH_HEAD:store.json > "$RUNNER_TEMP/data/store.json"
+            for NAME in trends charts; do
+              if git cat-file -e "FETCH_HEAD:$NAME.json" 2>/dev/null; then
+                git show "FETCH_HEAD:$NAME.json" > "$RUNNER_TEMP/data/$NAME.json"
+              fi
+            done
           fi
 
-      - name: Collect
+      # Một nguồn lỗi không chặn nguồn kia; bước cuối báo thất bại để có email.
+      - name: Collect search trends
+        id: trends
+        continue-on-error: true
         run: node scripts/collect-search-trends.mjs "$RUNNER_TEMP/data"
+
+      - name: Collect app and video charts
+        id: charts
+        continue-on-error: true
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: node scripts/collect-platform-charts.mjs "$RUNNER_TEMP/data"
 
       - name: Save to market-data branch
         run: |
@@ -49,8 +64,8 @@ jobs:
           git init -q -b market-data
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add store.json trends.json
-          git commit -q -m "data: search trends $(date -u +%FT%RZ)"
+          git add -A
+          git commit -q -m "data: market $(date -u +%FT%RZ)"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" market-data
 
       - name: Publish to website
@@ -70,3 +85,9 @@ jobs:
             exit 0
           fi
           gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-plesk.yml/dispatches" -f ref=main
+
+      - name: Report failed sources
+        if: steps.trends.outcome == 'failure' || steps.charts.outcome == 'failure'
+        run: |
+          echo "::error::Có nguồn không lấy được: xu hướng tìm kiếm ${{ steps.trends.outcome }}, bảng xếp hạng ${{ steps.charts.outcome }}."
+          exit 1
