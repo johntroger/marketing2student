@@ -1,11 +1,11 @@
 name: Market data
 
-# Thu thập nhiều lần trong ngày vì RSS chỉ giữ từ khóa gần nhất; đưa lên web 2 lần/ngày.
+# Thu thập mỗi giờ vì RSS chỉ giữ 10 từ khóa gần nhất; trang web đọc bản mới từ nhánh dữ liệu, bản kèm web làm mới 2 lần/ngày.
 # Dữ liệu nằm ở nhánh riêng `market-data` (chỉ 1 commit), không đụng vào main. Xem docs/MARKET_DATA.md.
 on:
   schedule:
     - cron: '23 0,12 * * *' # 07:23 và 19:23 giờ Việt Nam: thu thập và cập nhật web
-    - cron: '23 4,8,16,20 * * *' # chỉ thu thập
+    - cron: '23 1-11,13-23 * * *' # chỉ thu thập
   workflow_dispatch:
 
 concurrency:

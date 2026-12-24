@@ -42,4 +42,29 @@ describe('collect-search-trends', () => {
     expect(before).toMatchObject({ comparable: false, daysCovered: 5 });
     expect(before.items[0].previousTraffic).toBeNull();
   });
+
+  it('bỏ từ khóa người lớn nhưng giữ từ gần giống', () => {
+    const feed = ['phim sex', 'javascript', 'essex'].map((k) => `<item><title>${k}</title><pubDate>Wed, 23 Dec 2026 06:00:00 -0800</pubDate></item>`).join('');
+    expect(parseFeed(feed).map((i) => i.keyword)).toEqual(['javascript', 'essex']);
+  });
+
+  it('xuất số liệu từng thành phố và bỏ nơi chưa có dữ liệu', () => {
+    const news = [1, 2, 3].map((n) => ({ title: `t${n}`, url: 'https://a.vn', source: 'A' }));
+    const day = (d) => [{ ...item('noel', 100, `${d}T01:00:00Z`), news }];
+    const store = {
+      updatedAt: 'x',
+      days: { '2026-12-22': day('2026-12-22'), '2026-12-23': day('2026-12-23'), '2026-12-24': day('2026-12-24') },
+      regions: { 'VN-HN': { updatedAt: 'y', days: { '2026-12-24': day('2026-12-24') } }, 'VN-DN': { days: {} } },
+    };
+    const out = buildPublished(store);
+    expect(out.days.map((d) => d.items[0].news.length)).toEqual([3, 3, 1]);
+    expect(out.weeks[0].items[0].news).toHaveLength(1);
+    expect(Object.keys(out.regions)).toEqual(['VN-HN']);
+    expect(out.regions['VN-HN']).toMatchObject({ updatedAt: 'y', days: [{ total: 1 }] });
+  });
+
+  it('gộp số liệu mới không làm mất số liệu thành phố đã lưu', () => {
+    const regions = { 'VN-SG': { days: {} } };
+    expect(mergeIntoStore({ days: {}, regions }, [], Date.now()).regions).toBe(regions);
+  });
 });
