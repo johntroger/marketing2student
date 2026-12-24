@@ -9,6 +9,15 @@ Số liệu thị trường marketing Việt Nam, đủ VI / EN / ZH. Chủ dự
 | `/thi-truong/mang-xa-hoi` | Ngày, năm | Tự động (App Store, YouTube) và nhập tay trong `src/services/market/social.ts` |
 | `/thi-truong/nguoi-tieu-dung` | Tháng | Nhập tay trong `src/services/market/consumer.ts` |
 | `/thi-truong/thuong-mai-dien-tu` | Quý | Nhập tay trong `src/services/market/ecommerce.ts` |
+| `/thi-truong/phan-tich` | Theo các trang trên | Công cụ phân tích, dùng số liệu của các trang trên và số người dùng nhập |
+
+## Công cụ phân tích thị trường
+
+- Tính toán: `src/services/market/analysis/model.ts` (TAM/SAM/SOM từ dân số, 4.000 lần mô phỏng, độ nhạy, hòa vốn, HHI, chấm điểm kênh). Báo cáo: `src/components/market/analysis/buildMarketReport.ts`. Xuất file dùng chung với phòng lab: `src/components/sim/report/`.
+- Báo cáo chỉ lưu về máy người dùng. Không thêm chức năng lưu báo cáo lên website hay Firestore (hosting có giới hạn lưu trữ). Bản nháp của form nằm trong `localStorage` (`m2s_market_analysis`).
+- AI là tùy chọn, dùng key của người dùng, chỉ nhận bản chữ của báo cáo.
+- Bảng `FIT` (độ phù hợp kênh với mục tiêu) là đánh giá của Marketing2Student, báo cáo ghi rõ điều này.
+- Cập nhật số liệu các trang thì công cụ tự dùng số mới. Dân số theo tuổi (`POPULATION` trong `social.ts`) cập nhật cùng DataReportal mỗi năm.
 
 ## Xu hướng tìm kiếm (tự động)
 

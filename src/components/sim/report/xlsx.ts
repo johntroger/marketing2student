@@ -48,7 +48,7 @@ export function buildXlsx(doc: SimReportDoc): Uint8Array<ArrayBuffer> {
       const t = b.table;
       sheets.push({
         name: t.title,
-        rows: [{ cells: [t.title], bold: true }, { cells: [simL('Ô tiền tệ tính bằng triệu đồng, trừ khi cột ghi khác.', 'Money cells are in million VND unless the column says otherwise.', '金额单元格以百万越南盾计，另有标注除外。')] }, { cells: t.cols.map((c) => c.label), bold: true }, ...t.rows.map((cells) => ({ cells })), ...(t.note ? [{ cells: [t.note] }] : [])],
+        rows: [{ cells: [t.title], bold: true }, { cells: [doc.sheetNote ?? simL('Ô tiền tệ tính bằng triệu đồng, trừ khi cột ghi khác.', 'Money cells are in million VND unless the column says otherwise.', '金额单元格以百万越南盾计，另有标注除外。')] }, { cells: t.cols.map((c) => c.label), bold: true }, ...t.rows.map((cells) => ({ cells })), ...(t.note ? [{ cells: [t.note] }] : [])],
       });
     }
   });

@@ -56,3 +56,10 @@ export const SOCIAL_SOURCES: MarketSource[] = [
     published: '2026-11-05',
   },
 ];
+
+/** Dân số Việt Nam tháng 10/2026, triệu người, và tỷ trọng theo tuổi, giới tính (%). Nguồn: Liên Hợp Quốc qua DataReportal. */
+export const POPULATION = {
+  total: 102,
+  ages: { '13-17': 8.1, '18-24': 9.4, '25-34': 13.8, '35-44': 16.6, '45-54': 12.8, '55-64': 10.6, '65+': 9.9 },
+  gender: { all: 100, female: 51, male: 49 },
+};

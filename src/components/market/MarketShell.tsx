@@ -1,11 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, Clock, LayoutDashboard, Search, ShoppingBasket, ShoppingCart, Smartphone, type LucideIcon } from 'lucide-react';
+import { Calculator, ChevronRight, Clock, LayoutDashboard, Search, ShoppingBasket, ShoppingCart, Smartphone, type LucideIcon } from 'lucide-react';
 import { useTranslation } from '../../i18n';
 import { useSEO } from '../../utils/useSEO';
 import type { LocalText } from '../../services/market/ecommerce';
 
-type MarketPageId = 'overview' | 'search' | 'social' | 'ecommerce' | 'consumer';
+type MarketPageId = 'overview' | 'search' | 'social' | 'ecommerce' | 'consumer' | 'analysis';
 
 export const MARKET_PAGES: { id: MarketPageId; path: string; icon: LucideIcon; label: LocalText; cadence?: LocalText }[] = [
   { id: 'overview', path: '/thi-truong', icon: LayoutDashboard, label: { vi: 'Tổng quan', en: 'Overview', zh: '总览' } },
@@ -36,6 +36,12 @@ export const MARKET_PAGES: { id: MarketPageId; path: string; icon: LucideIcon; l
     icon: ShoppingBasket,
     label: { vi: 'Người tiêu dùng', en: 'Consumers', zh: '消费者' },
     cadence: { vi: 'Tháng', en: 'Monthly', zh: '每月' },
+  },
+  {
+    id: 'analysis',
+    path: '/thi-truong/phan-tich',
+    icon: Calculator,
+    label: { vi: 'Công cụ phân tích', en: 'Analysis tool', zh: '分析工具' },
   },
 ];
 
@@ -148,7 +154,7 @@ export const MarketShell: React.FC<MarketShellProps> = ({
             >
               <Icon className="w-4 h-4" />
               {tx(label)}
-              {cadence && <span className="hidden sm:inline text-xs font-medium text-ink-500">{tx(cadence)}</span>}
+              {cadence && <span className="hidden min-[1360px]:inline text-xs font-medium text-ink-500">{tx(cadence)}</span>}
             </Link>
           ))}
         </nav>

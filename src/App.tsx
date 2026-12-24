@@ -46,6 +46,7 @@ const MarketPage = lazy(() => import('./pages/MarketPage').then((m) => ({ defaul
 const MarketSearchTrendsPage = lazy(() => import('./pages/MarketSearchTrendsPage').then((m) => ({ default: m.MarketSearchTrendsPage })));
 const MarketEcommercePage = lazy(() => import('./pages/MarketEcommercePage').then((m) => ({ default: m.MarketEcommercePage })));
 const MarketSocialPage = lazy(() => import('./pages/MarketSocialPage').then((m) => ({ default: m.MarketSocialPage })));
+const MarketAnalysisPage = lazy(() => import('./pages/MarketAnalysisPage').then((m) => ({ default: m.MarketAnalysisPage })));
 const MarketConsumerPage = lazy(() => import('./pages/MarketConsumerPage').then((m) => ({ default: m.MarketConsumerPage })));
 const AgencyCatalogPage = lazy(() => import('./pages/AgencyCatalogPage').then((m) => ({ default: m.AgencyCatalogPage })));
 const AgencyDetailPage = lazy(() => import('./pages/AgencyDetailPage').then((m) => ({ default: m.AgencyDetailPage })));
@@ -158,6 +159,7 @@ export function App() {
                     <Route path="/thi-truong/thuong-mai-dien-tu" element={<MarketEcommercePage />} />
                     <Route path="/thi-truong/mang-xa-hoi" element={<MarketSocialPage />} />
                     <Route path="/thi-truong/nguoi-tieu-dung" element={<MarketConsumerPage />} />
+                    <Route path="/thi-truong/phan-tich" element={<MarketAnalysisPage />} />
                     <Route path="/blog" element={<BlogCatalogPage />} />
                     <Route path="/tai-nguyen" element={<ToolsCatalogPage />} />
 
