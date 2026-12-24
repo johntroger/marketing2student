@@ -7,3 +7,6 @@ dist-ssr
 .env.*
 !.env.example
 .DS_Store
+
+# Do workflow market-data tạo, lấy từ nhánh market-data khi build
+public/data/market/

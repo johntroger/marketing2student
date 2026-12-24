@@ -28,7 +28,8 @@ import {
   MapPin,
   AlertTriangle,
   Newspaper,
-  Building2
+  Building2,
+  LineChart
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -310,6 +311,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
   const isWeb3Active = pathname === '/web3' || pathname === '/vne-points' || pathname.startsWith('/verify/');
   const isCaseStudyActive = pathname === '/case-study' || pathname.startsWith('/case-study/');
   const isNewsActive = pathname === '/tin-tuc-marketing' || pathname.startsWith('/tin-tuc-marketing/');
+  const isMarketActive = pathname === '/thi-truong' || pathname.startsWith('/thi-truong/');
   const isBlogActive =
     pathname === '/blog' ||
     pathname.startsWith('/bai-viet/') ||
@@ -320,6 +322,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
       !isBooksActive &&
       !isCaseStudyActive &&
       !isNewsActive &&
+      !isMarketActive &&
       !isAboutActive &&
       !isPracticeActive &&
       !isAiLabActive &&
@@ -1008,9 +1011,31 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                       </Link>
                     ))}
                   </div>
+                  <Link
+                    to="/thi-truong"
+                    onClick={() => setOpenNavDropdown(null)}
+                    className={`min-[1360px]:hidden flex items-center gap-2.5 p-2.5 rounded-lg text-xs font-bold transition-colors ${
+                      isMarketActive ? 'bg-brand-50 text-brand-700' : 'hover:bg-slate-50 text-ink-800'
+                    }`}
+                  >
+                    <LineChart className="w-4 h-4 text-emerald-600 shrink-0" />
+                    {tx({ vi: 'Số liệu thị trường marketing', en: 'Marketing Market Data', zh: '营销市场数据' })}
+                  </Link>
                 </div>
               )}
             </div>
+
+            <Link
+              to="/thi-truong"
+              className={`hidden min-[1360px]:flex items-center gap-1 ${
+                isMarketActive
+                  ? activePillClass
+                  : 'font-extrabold text-ink-900 hover:text-brand-600 transition-colors'
+              }`}
+            >
+              <LineChart className="w-3.5 h-3.5 text-emerald-600" />
+              <span>{tx({ vi: 'THỊ TRƯỜNG', en: 'MARKET', zh: '市场数据' })}</span>
+            </Link>
 
             {/* Dropdown: Case Study Kinh điển */}
             <div className="relative">
@@ -1294,7 +1319,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               <span>{t('nav.about')}</span>
             </Link>
           </div>
-          <div className="text-[11px] text-ink-500 hidden xl:block shrink-0">
+          <div className="text-[11px] text-ink-500 hidden min-[1600px]:block shrink-0">
             <span>{t('nav.taglineRight')}</span>
           </div>
         </div>
@@ -1399,6 +1424,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             >
               <Newspaper className="w-4 h-4 text-sky-600" />
               <span>{tx({ vi: 'Tin tức Marketing (Ngày • Tuần • Tháng • Năm)', en: 'Marketing News (4 Cadences)', zh: '营销资讯（日 / 周 / 月 / 年）' })}</span>
+            </Link>
+            <Link
+              to="/thi-truong"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`flex items-center gap-1.5 py-1.5 font-extrabold ${isMarketActive ? 'bg-brand-50 text-brand-700 px-2.5 rounded-lg border border-brand-200' : 'text-ink-900'}`}
+            >
+              <LineChart className="w-4 h-4 text-emerald-600" />
+              <span>{tx({ vi: 'Số liệu thị trường marketing', en: 'Marketing Market Data', zh: '营销市场数据' })}</span>
             </Link>
             <Link
               to="/case-study"

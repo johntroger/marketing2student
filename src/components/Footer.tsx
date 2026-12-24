@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Heart, ExternalLink, Youtube, Linkedin, Facebook, Wrench, Bot, BookOpen, Award, BookMarked, Newspaper, Building2 } from 'lucide-react';
+import { ShieldCheck, Heart, ExternalLink, Youtube, Linkedin, Facebook, Wrench, Bot, BookOpen, Award, BookMarked, Newspaper, Building2, LineChart } from 'lucide-react';
 import catalogStats from '../data/catalogStats.json';
 import { categories } from '../data/categories';
 import { useTranslation, localizeCategory } from '../i18n';
@@ -149,6 +149,12 @@ export const Footer: React.FC = () => {
                 <Link to="/tin-tuc-marketing" className="text-sky-700 font-bold hover:underline flex items-center gap-1.5">
                   <Newspaper className="w-4 h-4 shrink-0" />
                   <span>{tx({ vi: 'Tin tức Marketing (4 Chu kỳ)', en: 'Marketing News (Daily–Annual)', zh: '营销资讯（日 / 周 / 月 / 年）' })}</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/thi-truong" className="text-emerald-700 font-bold hover:underline flex items-center gap-1.5">
+                  <LineChart className="w-4 h-4 shrink-0" />
+                  <span>{tx({ vi: 'Số liệu thị trường marketing', en: 'Marketing Market Data', zh: '营销市场数据' })}</span>
                 </Link>
               </li>
               <li>
