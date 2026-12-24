@@ -112,14 +112,14 @@ export const MarketShell: React.FC<MarketShellProps> = ({
         </div>
         <nav
           aria-label={tx({ vi: 'Các trang số liệu thị trường', en: 'Market data pages', zh: '市场数据页面' })}
-          className="flex gap-1 overflow-x-auto border-b border-slate-200"
+          className="flex gap-1 overflow-x-auto overflow-y-hidden border-b border-slate-200"
         >
           {MARKET_PAGES.map(({ id, path, icon: Icon, label, cadence }) => (
             <Link
               key={id}
               to={path}
               aria-current={id === page ? 'page' : undefined}
-              className={`flex items-center gap-2 px-3 py-2.5 -mb-px border-b-2 text-sm whitespace-nowrap transition-colors ${
+              className={`flex items-center gap-2 px-3 py-2.5 border-b-2 text-sm whitespace-nowrap transition-colors ${
                 id === page
                   ? 'border-brand-600 text-brand-700 font-bold'
                   : 'border-transparent text-ink-600 hover:text-brand-600 font-semibold'
