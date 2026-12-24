@@ -1,5 +1,5 @@
 /**
- * Thu thập từ khóa đang tăng tại Việt Nam từ RSS công khai của Google Trends.
+ * Thu thập từ khóa đang tăng tại Việt Nam, Hà Nội, TP.HCM và Đà Nẵng từ RSS công khai của Google Trends.
  * Chạy theo lịch trong .github/workflows/market-data.yml, dữ liệu nằm ở nhánh `market-data`.
  *
  *   node scripts/collect-search-trends.mjs <thư mục dữ liệu>
@@ -10,15 +10,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const FEED_URL = 'https://trends.google.com/trending/rss?geo=VN';
+const feedUrl = (geo) => `https://trends.google.com/trending/rss?geo=${geo}`;
+export const REGIONS = ['VN-HN', 'VN-SG', 'VN-DN'];
 const KEEP_DAYS = 63;
-const PUBLISH_DAYS = 7;
-const PUBLISH_WEEKS = 8;
-const TOP_DAY = 30;
-const TOP_WEEK = 20;
+/** Số ngày, số tuần và số từ khóa đưa lên web; giữ file đủ nhẹ cho điện thoại. */
+const NATIONAL = { days: 10, weeks: 8, topDay: 60, topWeek: 40 };
+const REGIONAL = { days: 7, weeks: 2, topDay: 30, topWeek: 30 };
+const KEEP_NEWS = 3;
 /** Tuần trước phải có ít nhất chừng này ngày dữ liệu thì mới so sánh. */
 const MIN_DAYS_TO_COMPARE = 5;
 const DAY_MS = 86_400_000;
+
+/** Không đưa từ khóa người lớn lên trang học tập. */
+const ADULT = /(^|[^\p{L}\p{N}])(sex|porn|pornhub|xnxx|xvideos|xxx|jav|hentai|khiêu dâm|phim cấp 3|phim 18\+)(?=$|[^\p{L}\p{N}])/iu;
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 
@@ -49,7 +53,7 @@ export function parseFeed(xml) {
     const own = block.replace(/<ht:news_item(?:\s[^>]*)?>[\s\S]*?<\/ht:news_item>/g, '');
     const keyword = tag(own, 'title');
     const time = Date.parse(tag(own, 'pubDate'));
-    if (!keyword || Number.isNaN(time)) continue;
+    if (!keyword || Number.isNaN(time) || ADULT.test(keyword)) continue;
     const news = blocks(block, 'ht:news_item')
       .map((n) => ({
         title: tag(n, 'ht:news_item_title'),
@@ -61,7 +65,7 @@ export function parseFeed(xml) {
       keyword,
       traffic: Number(tag(own, 'ht:approx_traffic').replace(/\D/g, '')) || 0,
       firstSeen: new Date(time).toISOString(),
-      news: news.slice(0, 1),
+      news: news.slice(0, KEEP_NEWS),
     });
   }
   return items;
@@ -102,7 +106,7 @@ export function mergeIntoStore(store, items, now) {
     }
     days[date] = list;
   }
-  return { updatedAt: new Date(now).toISOString(), days };
+  return { ...store, updatedAt: new Date(now).toISOString(), days };
 }
 
 function weekSummary(days, start) {
@@ -112,26 +116,32 @@ function weekSummary(days, start) {
     const list = days[addDays(start, i)];
     if (!list?.length) continue;
     daysCovered += 1;
-    for (const { keyword, traffic } of list) {
+    for (const { keyword, traffic, news } of list) {
       const key = keyword.toLocaleLowerCase('vi');
-      const seen = byKey.get(key) ?? { keyword, days: 0, traffic: 0 };
-      byKey.set(key, { ...seen, days: seen.days + 1, traffic: Math.max(seen.traffic, traffic) });
+      const seen = byKey.get(key) ?? { keyword, days: 0, traffic: 0, news: [] };
+      byKey.set(key, {
+        ...seen,
+        days: seen.days + 1,
+        traffic: Math.max(seen.traffic, traffic),
+        news: news?.length ? news.slice(0, 1) : seen.news,
+      });
     }
   }
   return { byKey, daysCovered };
 }
 
-export function buildPublished(store) {
+function buildPlace(store, limit) {
   const dates = Object.keys(store.days).sort().reverse();
-  const starts = [...new Set(dates.map(weekStart))].slice(0, PUBLISH_WEEKS);
+  const starts = [...new Set(dates.map(weekStart))].slice(0, limit.weeks);
   return {
-    updatedAt: store.updatedAt,
-    days: dates.slice(0, PUBLISH_DAYS).map((date) => ({
+    days: dates.slice(0, limit.days).map((date, i) => ({
       date,
       total: store.days[date].length,
       items: [...store.days[date]]
         .sort((a, b) => b.traffic - a.traffic || b.firstSeen.localeCompare(a.firstSeen))
-        .slice(0, TOP_DAY),
+        .slice(0, limit.topDay)
+        // Hai ngày mới nhất giữ đủ tin liên quan, ngày cũ hơn chỉ giữ một tin.
+        .map((item) => (i < 2 ? item : { ...item, news: item.news.slice(0, 1) })),
     })),
     weeks: starts.map((start) => {
       const current = weekSummary(store.days, start);
@@ -145,7 +155,7 @@ export function buildPublished(store) {
         total: current.byKey.size,
         items: [...current.byKey.entries()]
           .sort(([, a], [, b]) => b.traffic - a.traffic || b.days - a.days || a.keyword.localeCompare(b.keyword, 'vi'))
-          .slice(0, TOP_WEEK)
+          .slice(0, limit.topWeek)
           .map(([key, item]) => ({
             ...item,
             previousTraffic: comparable ? (before.byKey.get(key)?.traffic ?? 0) : null,
@@ -155,11 +165,20 @@ export function buildPublished(store) {
   };
 }
 
-async function fetchFeed() {
+export function buildPublished(store) {
+  const regions = Object.entries(store.regions ?? {}).filter(([, region]) => Object.keys(region.days ?? {}).length > 0);
+  return {
+    updatedAt: store.updatedAt,
+    ...buildPlace(store, NATIONAL),
+    regions: Object.fromEntries(regions.map(([geo, region]) => [geo, { updatedAt: region.updatedAt, ...buildPlace(region, REGIONAL) }])),
+  };
+}
+
+async function fetchFeed(geo) {
   let lastError;
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const res = await fetch(FEED_URL, { signal: AbortSignal.timeout(30_000) });
+      const res = await fetch(feedUrl(geo), { signal: AbortSignal.timeout(30_000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const items = parseFeed(await res.text());
       if (items.length === 0) throw new Error('RSS không có từ khóa nào (có thể Google đã đổi định dạng)');
@@ -178,11 +197,23 @@ async function main() {
   const storePath = path.join(dir, 'store.json');
   // File hỏng thì dừng lại, không ghi đè lịch sử.
   const store = fs.existsSync(storePath) ? JSON.parse(fs.readFileSync(storePath, 'utf8')) : { days: {} };
-  const items = await fetchFeed();
+  const items = await fetchFeed('VN');
   const next = mergeIntoStore(store, items, Date.now());
+  // Một thành phố lỗi thì giữ số liệu cũ của nơi đó, vẫn ghi phần còn lại rồi báo lỗi ở cuối.
+  const failed = [];
+  next.regions = { ...store.regions };
+  for (const geo of REGIONS) {
+    try {
+      const { updatedAt, days } = mergeIntoStore(next.regions[geo] ?? { days: {} }, await fetchFeed(geo), Date.now());
+      next.regions[geo] = { updatedAt, days };
+    } catch (error) {
+      failed.push(`${geo}: ${error.message}`);
+    }
+  }
   fs.writeFileSync(storePath, JSON.stringify(next));
   fs.writeFileSync(path.join(dir, 'trends.json'), JSON.stringify(buildPublished(next)));
   console.log(`Nhận ${items.length} từ khóa; đang lưu ${Object.keys(next.days).length} ngày.`);
+  if (failed.length > 0) throw new Error(failed.join('; '));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

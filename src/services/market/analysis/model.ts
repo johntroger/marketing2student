@@ -176,7 +176,7 @@ const words = (s: string) => s.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 export function matchTrends(keywords: string, trends: SearchTrends | null) {
   const terms = keywords.split(/[,;\n]/).map((k) => k.trim().toLowerCase().normalize('NFC')).filter(Boolean).slice(0, 10);
   const hits = new Map<string, { keyword: string; term: string; traffic: number; date: string }>();
-  for (const day of trends?.days ?? []) {
+  for (const day of trends?.days.slice(0, 7) ?? []) {
     for (const item of day.items) {
       const key = item.keyword.toLowerCase().normalize('NFC');
       const term = terms.find((t) => {

@@ -114,7 +114,7 @@ export const TrendWeekTable: React.FC<{ week: TrendWeek; limit?: number }> = ({ 
   );
 };
 
-const WeekChange: React.FC<{ now: number; before: number | null }> = ({ now, before }) => {
+export const WeekChange: React.FC<{ now: number; before: number | null }> = ({ now, before }) => {
   const { lang, tx } = useTranslation();
   if (!before) return <span className="text-brand-700">{tx({ vi: 'Mới', en: 'New', zh: '新上榜' })}</span>;
   if (now === before) return <span className="text-ink-500">{tx({ vi: 'Không đổi', en: 'Same', zh: '持平' })}</span>;

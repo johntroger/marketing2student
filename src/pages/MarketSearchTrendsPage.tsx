@@ -2,35 +2,37 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from '../i18n';
 import { DataStamp, MarketShell, Panel } from '../components/market/MarketShell';
-import { TrendDayTable, TrendsPlaceholder, TrendWeekTable, weekLabel } from '../components/market/SearchTrendTables';
+import { TrendsPlaceholder } from '../components/market/SearchTrendTables';
+import { TrendExplorer } from '../components/market/trends/TrendExplorer';
+import { KeywordResearch, type ResearchRequest } from '../components/market/trends/KeywordResearch';
+import { SeasonPlanner } from '../components/market/trends/SeasonPlanner';
 import { useSearchTrends } from '../services/market/searchTrends';
-import { formatClock, formatDay, formatVnDate } from '../services/market/format';
+import { formatClock, formatVnDate } from '../services/market/format';
 
 const KEYWORDS = ['xu hướng tìm kiếm', 'google trends việt nam', 'từ khóa hot hôm nay', 'trending searches vietnam'];
 
-const pillClass = (active: boolean) =>
-  `px-3 py-1.5 rounded-lg border text-xs whitespace-nowrap transition-colors ${
-    active ? 'border-brand-600 bg-brand-600 text-white font-bold' : 'border-slate-200 bg-white text-ink-700 font-semibold hover:border-brand-400'
-  }`;
+/** YYYY-MM-DD theo giờ Việt Nam. */
+const vnToday = () => new Date(Date.now() + 7 * 3_600_000).toISOString().slice(0, 10);
 
 export const MarketSearchTrendsPage: React.FC = () => {
   const { lang, tx } = useTranslation();
   const trends = useSearchTrends();
-  const [date, setDate] = useState<string | null>(null);
-  const [start, setStart] = useState<string | null>(null);
-
+  const [request, setRequest] = useState<ResearchRequest | null>(null);
   const data = trends.status === 'ready' ? trends.data : null;
-  const day = data && (data.days.find((d) => d.date === date) ?? data.days[0]);
-  const week = data && (data.weeks.find((w) => w.start === start) ?? data.weeks[0]);
+
+  const research = (next: Omit<ResearchRequest, 'id'>) => {
+    setRequest((old) => ({ ...next, id: (old?.id ?? 0) + 1 }));
+    document.getElementById('tra-cuu')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
     <MarketShell
       page="search"
       title={tx({ vi: 'Xu hướng tìm kiếm tại Việt Nam', en: 'Search trends in Vietnam', zh: '越南搜索趋势' })}
       intro={tx({
-        vi: 'Những từ khóa có lượt tìm trên Google tăng mạnh tại Việt Nam, tổng hợp theo ngày và theo tuần.',
-        en: 'Google searches rising fast in Vietnam, grouped by day and by week. Keywords and headlines are shown in their original Vietnamese.',
-        zh: '越南 Google 搜索量快速上升的关键词，按日与按周汇总。关键词与新闻标题保留原文。',
+        vi: 'Xem từ khóa nào đang tăng trên Google, từ khóa nào thương hiệu dùng được, tra xu hướng dài hạn và lên lịch nội dung theo mùa.',
+        en: 'See which Google searches are rising, which ones a brand can use, check long-term interest and plan seasonal content. Keywords and headlines stay in their original language.',
+        zh: '了解 Google 上升关键词及品牌可用性，查询长期趋势并规划季节内容。关键词与新闻标题保留原文。',
       })}
       seoTitle={tx({
         vi: 'Xu hướng tìm kiếm Việt Nam hôm nay và trong tuần',
@@ -38,15 +40,13 @@ export const MarketSearchTrendsPage: React.FC = () => {
         zh: '越南搜索趋势：今日与本周',
       })}
       seoDescription={tx({
-        vi: 'Từ khóa đang tăng trên Google tại Việt Nam theo ngày và tuần, kèm tin liên quan và cách dùng để lên ý tưởng nội dung.',
-        en: 'Rising Google searches in Vietnam by day and week, with related news and tips for turning them into content ideas.',
-        zh: '按日与按周查看越南 Google 上升关键词，附相关新闻与内容选题方法。',
+        vi: 'Từ khóa đang tăng trên Google tại Việt Nam, Hà Nội, TP.HCM, Đà Nẵng. Lọc theo chủ đề, so sánh từ khóa 5 năm, lịch mùa vụ và tải CSV miễn phí.',
+        en: 'Rising Google searches in Vietnam, Hanoi, Ho Chi Minh City and Da Nang. Filter by topic, compare keywords over 5 years, plan seasons and export CSV.',
+        zh: '查看越南全国、河内、胡志明市与岘港的 Google 上升关键词，按主题筛选、对比 5 年趋势、规划营销节点并导出 CSV。',
       })}
       keywords={KEYWORDS}
     >
-      {!data || !day || !week ? (
-        <TrendsPlaceholder status={trends.status === 'empty' ? 'empty' : 'loading'} />
-      ) : (
+      {data ? (
         <>
           <DataStamp
             items={[
@@ -56,74 +56,27 @@ export const MarketSearchTrendsPage: React.FC = () => {
               },
               {
                 label: tx({ vi: 'Nhịp cập nhật', en: 'Frequency', zh: '更新频率' }),
-                value: tx({ vi: 'Sáng và tối mỗi ngày', en: 'Every morning and evening (Vietnam time)', zh: '每天早晚各一次（越南时间）' }),
+                value: tx({ vi: 'Khoảng mỗi giờ', en: 'About every hour', zh: '约每小时一次' }),
               },
               { label: tx({ vi: 'Nguồn', en: 'Source', zh: '来源' }), value: 'Google Trends' },
             ]}
           />
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 items-start">
-            <Panel
-              title={tx({ vi: 'Theo ngày', en: 'By day', zh: '按日' })}
-              note={tx({
-                vi: 'Lượt tìm là mức tối thiểu do Google công bố: 500+ nghĩa là từ 500 lượt trở lên.',
-                en: 'Searches are minimums reported by Google: 500+ means at least 500 searches.',
-                zh: '搜索量为 Google 公布的下限：500+ 表示至少 500 次。',
-              })}
-            >
-              <div className="flex gap-2 overflow-x-auto pb-1">
-                {data.days.map((d) => (
-                  <button key={d.date} type="button" aria-pressed={d === day} onClick={() => setDate(d.date)} className={pillClass(d === day)}>
-                    {formatDay(d.date, lang, false)}
-                  </button>
-                ))}
-              </div>
-              <TrendDayTable day={day} />
-            </Panel>
-            <Panel
-              title={tx({ vi: 'Theo tuần', en: 'By week', zh: '按周' })}
-              note={
-                week.comparable
-                  ? tx({
-                      vi: 'Xếp theo lượt tìm cao nhất trong tuần, so với tuần liền trước.',
-                      en: 'Ranked by peak searches in the week, compared with the week before.',
-                      zh: '按当周搜索峰值排序，并与前一周比较。',
-                    })
-                  : tx({
-                      vi: 'Xếp theo lượt tìm cao nhất trong tuần. Phần so sánh hiện khi tuần liền trước có từ 5 ngày dữ liệu.',
-                      en: 'Ranked by peak searches in the week. Comparison appears once the previous week has at least 5 days of data.',
-                      zh: '按当周搜索峰值排序。前一周数据满 5 天后显示对比。',
-                    })
-              }
-            >
-              <div className="flex gap-2 overflow-x-auto pb-1">
-                {data.weeks.map((w) => (
-                  <button key={w.start} type="button" aria-pressed={w === week} onClick={() => setStart(w.start)} className={pillClass(w === week)}>
-                    {weekLabel(w, lang)}
-                  </button>
-                ))}
-              </div>
-              {week.daysCovered < 7 && (
-                <p className="text-xs text-ink-600">
-                  {tx({
-                    vi: `Tuần này đang có ${week.daysCovered}/7 ngày dữ liệu.`,
-                    en: `This week has ${week.daysCovered} of 7 days of data.`,
-                    zh: `本周已有 ${week.daysCovered}/7 天数据。`,
-                  })}
-                </p>
-              )}
-              <TrendWeekTable week={week} />
-            </Panel>
-          </div>
+          <TrendExplorer data={data} onResearch={(keyword, geo) => research({ terms: [keyword], geo, range: 'today 12-m' })} />
         </>
+      ) : (
+        <TrendsPlaceholder status={trends.status === 'empty' ? 'empty' : 'loading'} />
       )}
+
+      <KeywordResearch request={request} />
+      <SeasonPlanner today={vnToday()} onResearch={(terms) => research({ terms, geo: 'VN', range: 'today 5-y' })} />
 
       <Panel title={tx({ vi: 'Dùng số liệu này thế nào', en: 'How to use this data', zh: '如何使用这些数据' })} className="max-w-4xl">
         <ul className="list-disc pl-5 space-y-2 text-sm text-ink-700 leading-relaxed">
           <li>
             {tx({
-              vi: 'Bấm vào từ khóa để mở Google Trends, xem xu hướng dài hạn trước khi quyết định viết bài hay chạy quảng cáo.',
-              en: 'Click a keyword to open Google Trends and check the long-term pattern before writing content or running ads.',
-              zh: '点击关键词可打开 Google Trends，先查看长期走势，再决定是否制作内容或投放广告。',
+              vi: 'Xem xu hướng dài hạn trước khi viết bài hay chạy quảng cáo. Từ khóa tăng vọt rồi tắt hợp với bài mạng xã hội; từ khóa lặp lại mỗi năm hợp với bài SEO.',
+              en: 'Check the long-term pattern before writing or advertising. One-off spikes suit social posts; searches that return every year suit SEO articles.',
+              zh: '制作内容或投放广告前先查看长期走势。一次性热点适合社交帖文，每年重复的搜索适合 SEO 文章。',
             })}
           </li>
           <li>
@@ -156,6 +109,12 @@ export const MarketSearchTrendsPage: React.FC = () => {
         <a href="https://www.google.com/trends" target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-600">
           Google Trends
         </a>
+        {'. '}
+        {tx({
+          vi: 'Google chỉ công bố 10 từ khóa mới nhất mỗi lần, nên danh sách gom lại qua từng giờ và có thể sót từ khóa.',
+          en: 'Google publishes only the 10 latest keywords at a time, so this list is collected hour by hour and may miss some.',
+          zh: 'Google 每次仅公布最新 10 个关键词，本列表按小时累积，可能有遗漏。',
+        })}
       </p>
     </MarketShell>
   );

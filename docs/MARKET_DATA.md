@@ -21,10 +21,14 @@ Số liệu thị trường marketing Việt Nam, đủ VI / EN / ZH. Chủ dự
 
 ## Xu hướng tìm kiếm (tự động)
 
-`.github/workflows/market-data.yml` thu thập 6 lần/ngày bằng `scripts/collect-search-trends.mjs`, lưu vào nhánh `market-data` (luôn chỉ 1 commit nên repo không phình), rồi triển khai lại web lúc khoảng 07:23 và 19:23 giờ Việt Nam. GitHub có thể chạy trễ.
+`.github/workflows/market-data.yml` thu thập mỗi giờ bằng `scripts/collect-search-trends.mjs` (cả nước, Hà Nội, TP.HCM, Đà Nẵng; RSS mỗi lần chỉ có 10 từ khóa mới nhất nên phải lấy dày), lưu vào nhánh `market-data` (luôn chỉ 1 commit nên repo không phình), rồi triển khai lại web lúc khoảng 07:23 và 19:23 giờ Việt Nam. GitHub có thể chạy trễ.
 
 - `deploy-plesk.yml` bước 4c chép `trends.json` vào `public/data/market/` trước khi build. Thư mục này không commit vào main.
-- Lưu 63 ngày; web nhận 7 ngày và 8 tuần gần nhất.
+- Trình duyệt đọc bản kèm web trước, rồi đọc bản mới nhất ở nhánh `market-data` qua raw.githubusercontent.com; không đọc được thì dùng bản kèm web.
+- Lưu 63 ngày; web nhận 10 ngày và 8 tuần gần nhất của cả nước, 7 ngày và 2 tuần của mỗi thành phố.
+- Chủ đề và mức an toàn thương hiệu: từ điển trong `src/services/market/trendTopics.ts`, chạy trên trình duyệt. Thấy từ khóa gắn sai thì thêm hoặc bớt `terms` và thêm ca kiểm thử trong `__tests__/trendView.test.ts`.
+- Tra cứu, so sánh từ khóa: biểu đồ nhúng chính thức của Google Trends, chỉ tải khi người dùng bấm.
+- Lịch mùa vụ: `src/services/market/seasons.ts`. Ngày âm lịch và Black Friday nhập sẵn tới hết 2028, cần thêm năm mới sau đó.
 - Google Trends lỗi thì workflow báo thất bại, web giữ số liệu cũ kèm giờ cập nhật cũ.
 - Workflow không tự triển khai khi web không chạy đúng bản main mới nhất, để không ghi đè một lần quay lui.
 - Phải ghi nguồn Google Trends trên trang.
