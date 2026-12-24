@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-marketing-ngay-2026-12-24",
+  "published_at": "2026-12-24T07:45:56+07:00",
+  "reading_minutes": 6,
+  "author_name": "Marketing2Student Editorial Team",
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-24",
+    "period_range": {
+      "from": "2026-12-24",
+      "to": "2026-12-24"
+    },
+    "focus_tags": [
+      "thi-truong-tieu-dung",
+      "thuong-mai-dien-tu-social",
+      "thuong-hieu-chien-dich"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Mua sắm trực tuyến Mỹ",
+          "en": "US online sales",
+          "zh": "美国线上销售"
+        },
+        "value": "+13.7%",
+        "change": {
+          "vi": "1/11–20/12, so với cùng kỳ",
+          "en": "Nov 1–Dec 20, year over year",
+          "zh": "11月1日至12月20日同比"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Mua sắm tại cửa hàng Mỹ",
+          "en": "US in-store sales",
+          "zh": "美国实体店销售"
+        },
+        "value": "+2.9%",
+        "change": {
+          "vi": "1/11–20/12, so với cùng kỳ",
+          "en": "Nov 1–Dec 20, year over year",
+          "zh": "11月1日至12月20日同比"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "us-holiday-channel-growth",
+      "type": "bar",
+      "title": {
+        "vi": "Tăng trưởng doanh số mùa lễ tại Mỹ theo kênh",
+        "en": "US holiday sales growth by channel",
+        "zh": "美国节日销售按渠道的同比增长"
+      },
+      "subtitle": {
+        "vi": "1/11–20/12/2026 so với cùng kỳ; chưa điều chỉnh lạm phát",
+        "en": "November 1–December 20, 2026 versus a year earlier; not inflation-adjusted",
+        "zh": "2026年11月1日至12月20日同比；未调整通胀"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%",
+        "zh": "%"
+      },
+      "x_labels": {
+        "vi": [
+          "Trực tuyến",
+          "Tại cửa hàng"
+        ],
+        "en": [
+          "Online",
+          "In store"
+        ],
+        "zh": [
+          "线上",
+          "实体店"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Thay đổi so với cùng kỳ",
+            "en": "Year-over-year change",
+            "zh": "同比变化"
+          },
+          "values": [
+            13.7,
+            2.9
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Mastercard SpendingPulse, theo Associated Press ngày 22/12/2026",
+        "en": "Mastercard SpendingPulse, via Associated Press, December 22, 2026",
+        "zh": "Mastercard SpendingPulse，美联社2026年12月22日报道"
+      },
+      "as_of": "2026-12-20"
+    }
+  ],
+  "title": {
+    "vi": "Tin Marketing 24/12: Sàn chuẩn bị Tết, mua sắm Mỹ tăng",
+    "en": "Marketing news, Dec 24: Tet campaigns and US retail",
+    "zh": "12月24日营销简报：春节促销与美国零售"
+  },
+  "excerpt": {
+    "vi": "Lazada lên lịch Tết, Café PHỐ quảng bá ngoài trời và dữ liệu mua sắm mùa lễ tại Mỹ, Canada.",
+    "en": "Lazada plans a Tet campaign, Cafe PHO promotes outdoors and holiday sales data arrive from the US and Canada.",
+    "zh": "Lazada筹备春节促销，Cafe PHO开展户外推广，美国与加拿大公布节日销售数据。"
+  },
+  "tldr": {
+    "vi": "Lazada lên lịch chiến dịch Tết; Café PHỐ kết thúc quảng bá ngoài trời. Mastercard ghi nhận tăng trưởng mua sắm trực tuyến Mỹ nhanh hơn tại cửa hàng trong kỳ đo.",
+    "en": "Lazada schedules a Tet campaign and Cafe PHO concludes an outdoor promotion. Mastercard reports faster US online sales growth in the measured period.",
+    "zh": "Lazada安排春节促销，Cafe PHO结束户外推广；Mastercard报告美国线上销售在统计期内增长较快。"
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "Tăng trưởng 13,7% đo điều gì?",
+        "a": "Doanh số trực tuyến tại Mỹ từ 1/11 đến 20/12/2026 so với cùng kỳ, theo Mastercard SpendingPulse dẫn bởi AP."
+      },
+      {
+        "q": "Số liệu này đã điều chỉnh lạm phát chưa?",
+        "a": "Chưa. Ước tính không điều chỉnh lạm phát và không bao gồm toàn bộ mùa lễ."
+      }
+    ],
+    "en": [
+      {
+        "q": "What does the 13.7% increase measure?",
+        "a": "US online sales from November 1 to December 20, 2026, versus a year earlier, according to Mastercard SpendingPulse cited by AP."
+      },
+      {
+        "q": "Are the figures adjusted for inflation?",
+        "a": "No. The estimates are not inflation-adjusted and do not cover the full holiday season."
+      }
+    ],
+    "zh": [
+      {
+        "q": "13.7%的增长衡量什么？",
+        "a": "美联社援引Mastercard SpendingPulse的数据，衡量美国2026年11月1日至12月20日线上销售同比变化。"
+      },
+      {
+        "q": "数据是否调整通胀？",
+        "a": "没有。估计值未经通胀调整，也未覆盖整个节日购物季。"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Theo Mastercard SpendingPulse, doanh số trực tuyến Mỹ tăng bao nhiêu trong kỳ đo mùa lễ?",
+      "options": [
+        "13,7%",
+        "2,9%",
+        "86%"
+      ],
+      "correctIndex": 0,
+      "explanation": "13,7% là mức tăng trực tuyến; 2,9% là mức tăng tại cửa hàng.",
+      "diagnosticTag": "retail-measurement"
+    },
+    "en": {
+      "prompt": "How much did Mastercard estimate US online sales grew in the holiday period measured?",
+      "options": [
+        "13.7%",
+        "2.9%",
+        "86%"
+      ],
+      "correctIndex": 0,
+      "explanation": "Online sales grew 13.7%; in-store sales grew 2.9%.",
+      "diagnosticTag": "retail-measurement"
+    },
+    "zh": {
+      "prompt": "Mastercard估计美国线上销售在统计的节日期间增长多少？",
+      "options": [
+        "13.7%",
+        "2.9%",
+        "86%"
+      ],
+      "correctIndex": 0,
+      "explanation": "线上销售增长13.7%，实体店销售增长2.9%。",
+      "diagnosticTag": "retail-measurement"
+    }
+  },
+  "citations": {
+    "vi": [
+      {
+        "publisher": "Tuoi Tre",
+        "title": "Tuoi Tre",
+        "url": "https://tuoitre.vn/cac-san-sale-tet-ram-ro-nguoi-dan-quan-tam-mua-gi-100261223211137086.htm",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "publisher": "LGC",
+        "title": "LGC",
+        "url": "https://lgcvn.com.vn/roadshow-cafe-pho-2026-khuay-dong-nhip-pho-cuoi-nam/",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "publisher": "Tiep Thi & Gia Dinh",
+        "title": "Tiep Thi & Gia Dinh",
+        "url": "https://tiepthigiadinh.vn/hon-mot-nua-nguoi-viet-du-dinh-tang-chi-tieu-tet-2027-san-online-tang-toc-d38324.html",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "publisher": "VietVance",
+        "title": "VietVance",
+        "url": "https://vietvance.com/en/posts/vietnam-tet-online-sales-forecast-2027-17986",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "publisher": "Associated Press",
+        "title": "Associated Press",
+        "url": "https://apnews.com/article/holiday-sales-inflation-92b5e74a89c5ac9f01c9c49f797cea67",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "publisher": "CityNews",
+        "title": "CityNews",
+        "url": "https://vancouver.citynews.ca/2026/12/23/holiday-spending-stays-resilient-as-economy-strengthens-visa-report-shows/",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "publisher": "Quan Su Marketing",
+        "title": "Quan Su Marketing",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "Tuoi Tre",
+        "title": "Tuoi Tre",
+        "url": "https://tuoitre.vn/cac-san-sale-tet-ram-ro-nguoi-dan-quan-tam-mua-gi-100261223211137086.htm",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "publisher": "LGC",
+        "title": "LGC",
+        "url": "https://lgcvn.com.vn/roadshow-cafe-pho-2026-khuay-dong-nhip-pho-cuoi-nam/",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "publisher": "Tiep Thi & Gia Dinh",
+        "title": "Tiep Thi & Gia Dinh",
+        "url": "https://tiepthigiadinh.vn/hon-mot-nua-nguoi-viet-du-dinh-tang-chi-tieu-tet-2027-san-online-tang-toc-d38324.html",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "publisher": "VietVance",
+        "title": "VietVance",
+        "url": "https://vietvance.com/en/posts/vietnam-tet-online-sales-forecast-2027-17986",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "publisher": "Associated Press",
+        "title": "Associated Press",
+        "url": "https://apnews.com/article/holiday-sales-inflation-92b5e74a89c5ac9f01c9c49f797cea67",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "publisher": "CityNews",
+        "title": "CityNews",
+        "url": "https://vancouver.citynews.ca/2026/12/23/holiday-spending-stays-resilient-as-economy-strengthens-visa-report-shows/",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "publisher": "Quan Su Marketing",
+        "title": "Quan Su Marketing",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "Tuoi Tre",
+        "title": "Tuoi Tre",
+        "url": "https://tuoitre.vn/cac-san-sale-tet-ram-ro-nguoi-dan-quan-tam-mua-gi-100261223211137086.htm",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "publisher": "LGC",
+        "title": "LGC",
+        "url": "https://lgcvn.com.vn/roadshow-cafe-pho-2026-khuay-dong-nhip-pho-cuoi-nam/",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "publisher": "Tiep Thi & Gia Dinh",
+        "title": "Tiep Thi & Gia Dinh",
+        "url": "https://tiepthigiadinh.vn/hon-mot-nua-nguoi-viet-du-dinh-tang-chi-tieu-tet-2027-san-online-tang-toc-d38324.html",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "publisher": "VietVance",
+        "title": "VietVance",
+        "url": "https://vietvance.com/en/posts/vietnam-tet-online-sales-forecast-2027-17986",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "publisher": "Associated Press",
+        "title": "Associated Press",
+        "url": "https://apnews.com/article/holiday-sales-inflation-92b5e74a89c5ac9f01c9c49f797cea67",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "publisher": "CityNews",
+        "title": "CityNews",
+        "url": "https://vancouver.citynews.ca/2026/12/23/holiday-spending-stays-resilient-as-economy-strengthens-visa-report-shows/",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "publisher": "Quan Su Marketing",
+        "title": "Quan Su Marketing",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2026-12-24"
+      }
+    ]
+  },
+  "seo": {
+    "title": {
+      "vi": "Tin Marketing 24/12: Sàn chuẩn bị Tết, mua sắm Mỹ tăng",
+      "en": "Marketing news, Dec 24: Tet campaigns and US retail",
+      "zh": "12月24日营销简报：春节促销与美国零售"
+    },
+    "description": {
+      "vi": "Lazada lên lịch Tết, Café PHỐ quảng bá ngoài trời và dữ liệu mua sắm mùa lễ tại Mỹ, Canada.",
+      "en": "Lazada plans a Tet campaign, Cafe PHO promotes outdoors and holiday sales data arrive from the US and Canada.",
+      "zh": "Lazada筹备春节促销，Cafe PHO开展户外推广，美国与加拿大公布节日销售数据。"
+    }
+  }
+}
