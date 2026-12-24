@@ -620,6 +620,33 @@ async function main() {
       footerTag: 'Annual Marketing Yearbooks',
       theme: 'brand',
     },
+    {
+      route: '/thi-truong',
+      ogFile: 'og/hub/thi-truong.png',
+      title: 'Số liệu thị trường marketing Việt Nam',
+      description: 'Từ khóa đang tăng theo ngày, tuần và số liệu thương mại điện tử theo quý, có nguồn và ngày cập nhật.',
+      badge: 'THỊ TRƯỜNG MARKETING',
+      footerTag: 'Ngày • Tuần • Quý',
+      theme: 'brand',
+    },
+    {
+      route: '/thi-truong/xu-huong-tim-kiem',
+      ogFile: 'og/hub/thi-truong-xu-huong-tim-kiem.png',
+      title: 'Xu hướng tìm kiếm Việt Nam hôm nay và trong tuần',
+      description: 'Từ khóa đang tăng trên Google tại Việt Nam theo ngày và tuần, kèm cách dùng để lên ý tưởng nội dung.',
+      badge: 'THỊ TRƯỜNG • TÌM KIẾM',
+      footerTag: 'Nguồn: Google Trends',
+      theme: 'brand',
+    },
+    {
+      route: '/thi-truong/thuong-mai-dien-tu',
+      ogFile: 'og/hub/thi-truong-thuong-mai-dien-tu.png',
+      title: 'Thương mại điện tử Việt Nam theo quý',
+      description: 'Doanh số, ngành hàng, mức giá và cạnh tranh giữa Shopee, TikTok Shop, Lazada, Tiki.',
+      badge: 'THỊ TRƯỜNG • THƯƠNG MẠI ĐIỆN TỬ',
+      footerTag: 'Nguồn: metric.vn',
+      theme: 'brand',
+    },
   ];
 
   for (const page of hubPages) {

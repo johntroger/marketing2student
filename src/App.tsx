@@ -42,6 +42,9 @@ const CaseStudiesCatalogPage = lazy(() => import('./pages/CaseStudiesCatalogPage
 const CaseStudyDetailPage = lazy(() => import('./pages/CaseStudyDetailPage').then((m) => ({ default: m.CaseStudyDetailPage })));
 const MarketingNewsPage = lazy(() => import('./pages/MarketingNewsPage').then((m) => ({ default: m.MarketingNewsPage })));
 const MarketingNewsDetailPage = lazy(() => import('./pages/MarketingNewsDetailPage').then((m) => ({ default: m.MarketingNewsDetailPage })));
+const MarketPage = lazy(() => import('./pages/MarketPage').then((m) => ({ default: m.MarketPage })));
+const MarketSearchTrendsPage = lazy(() => import('./pages/MarketSearchTrendsPage').then((m) => ({ default: m.MarketSearchTrendsPage })));
+const MarketEcommercePage = lazy(() => import('./pages/MarketEcommercePage').then((m) => ({ default: m.MarketEcommercePage })));
 const AgencyCatalogPage = lazy(() => import('./pages/AgencyCatalogPage').then((m) => ({ default: m.AgencyCatalogPage })));
 const AgencyDetailPage = lazy(() => import('./pages/AgencyDetailPage').then((m) => ({ default: m.AgencyDetailPage })));
 
@@ -148,6 +151,9 @@ export function App() {
                     <Route path="/tin-tuc-marketing/theo-thang" element={<MarketingNewsPage cadenceFilter="monthly" />} />
                     <Route path="/tin-tuc-marketing/theo-nam" element={<MarketingNewsPage cadenceFilter="yearly" />} />
                     <Route path="/tin-tuc-marketing/:slug" element={<MarketingNewsDetailPage />} />
+                    <Route path="/thi-truong" element={<MarketPage />} />
+                    <Route path="/thi-truong/xu-huong-tim-kiem" element={<MarketSearchTrendsPage />} />
+                    <Route path="/thi-truong/thuong-mai-dien-tu" element={<MarketEcommercePage />} />
                     <Route path="/blog" element={<BlogCatalogPage />} />
                     <Route path="/tai-nguyen" element={<ToolsCatalogPage />} />
 

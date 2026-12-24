@@ -1,0 +1,72 @@
+name: Market data (Google Trends)
+
+# Thu thập nhiều lần trong ngày vì RSS chỉ giữ từ khóa gần nhất; đưa lên web 2 lần/ngày.
+# Dữ liệu nằm ở nhánh riêng `market-data` (chỉ 1 commit), không đụng vào main. Xem docs/MARKET_DATA.md.
+on:
+  schedule:
+    - cron: '23 0,12 * * *' # 07:23 và 19:23 giờ Việt Nam: thu thập và cập nhật web
+    - cron: '23 4,8,16,20 * * *' # chỉ thu thập
+  workflow_dispatch:
+
+concurrency:
+  group: market-data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  collect:
+    name: Collect search trends
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Load previous data
+        run: |
+          mkdir -p "$RUNNER_TEMP/data"
+          # Lỗi mạng làm bước này dừng, tránh nhầm là chưa có dữ liệu rồi ghi đè lịch sử.
+          REFS=$(git ls-remote origin refs/heads/market-data)
+          if [ -n "$REFS" ]; then
+            git fetch --depth=1 origin market-data
+            git show FETCH_HEAD:store.json > "$RUNNER_TEMP/data/store.json"
+          fi
+
+      - name: Collect
+        run: node scripts/collect-search-trends.mjs "$RUNNER_TEMP/data"
+
+      - name: Save to market-data branch
+        run: |
+          cd "$RUNNER_TEMP/data"
+          git init -q -b market-data
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add store.json trends.json
+          git commit -q -m "data: search trends $(date -u +%FT%RZ)"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" market-data
+
+      - name: Publish to website
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '23 0,12 * * *'
+        run: |
+          # Chờ bản đang triển khai xong: triển khai mới sẽ hủy bản đang chạy.
+          for _ in $(seq 1 30); do
+            BUSY=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-plesk.yml/runs?per_page=5" -q '[.workflow_runs[] | select(.status != "completed")] | length')
+            [ "$BUSY" = "0" ] && break
+            sleep 20
+          done
+          # Chỉ triển khai lại khi web đang chạy đúng main; nếu web vừa được quay lui về bản cũ thì để yên.
+          MAIN=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" -q .sha)
+          LIVE=$(gh api "repos/$GITHUB_REPOSITORY/commits/release-production" -q .commit.message)
+          if [ "$BUSY" != "0" ] || [[ "$LIVE" != *"(${MAIN::7})"* ]]; then
+            echo "::warning::Web không chạy bản main mới nhất hoặc đang triển khai; dữ liệu sẽ lên ở lần triển khai kế tiếp."
+            exit 0
+          fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-plesk.yml/dispatches" -f ref=main

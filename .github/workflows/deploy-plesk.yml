@@ -81,6 +81,18 @@ jobs:
           restore-keys: |
             og-cache-v2-
 
+      - name: 4c. Load market data (branch market-data)
+        run: |
+          # Không lấy được nhánh dữ liệu thì dùng lại bản đang có trên web; không chặn việc triển khai.
+          OUT=public/data/market/trends.json
+          mkdir -p public/data/market
+          { git fetch --depth=1 origin market-data && git show FETCH_HEAD:trends.json > "$OUT"; } \
+            || curl -fsS --max-time 30 https://marketing2student.com/data/market/trends.json -o "$OUT" || true
+          if ! jq -e '.days | length > 0' "$OUT" > /dev/null 2>&1; then
+            echo "::warning::Chưa có dữ liệu xu hướng tìm kiếm."
+            rm -f "$OUT"
+          fi
+
       - name: 5. Build Vite SPA & OG pages
         run: npm run build
 
