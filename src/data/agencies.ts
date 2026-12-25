@@ -26,6 +26,10 @@ import { batch6SocialKolMcnAgencies } from './agencies/batch6SocialKolMcn';
 import { batch6EventActivationBtlAgencies } from './agencies/batch6EventActivationBtl';
 import { batch6ProductionPhotoVfxAgencies } from './agencies/batch6ProductionPhotoVfx';
 import { batch6MartechRegionalAgencies } from './agencies/batch6MartechRegional';
+import { batch7DigitalCommerceAgencies } from './agencies/batch7DigitalCommerce';
+import { batch7BrandingCreativeAgencies } from './agencies/batch7BrandingCreative';
+import { batch7ImcResearchProdAgencies } from './agencies/batch7ImcResearchProd';
+import { batch7BtlGroupsGlobalAgencies } from './agencies/batch7BtlGroupsGlobal';
 
 export { agencyCategories };
 
@@ -56,6 +60,10 @@ export const agencies: Agency[] = [
   ...batch6EventActivationBtlAgencies,
   ...batch6ProductionPhotoVfxAgencies,
   ...batch6MartechRegionalAgencies,
+  ...batch7DigitalCommerceAgencies,
+  ...batch7BrandingCreativeAgencies,
+  ...batch7ImcResearchProdAgencies,
+  ...batch7BtlGroupsGlobalAgencies,
 ];
 
 export function getAgencyBySlug(slug: string): Agency | undefined {
