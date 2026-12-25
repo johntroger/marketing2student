@@ -356,7 +356,7 @@ export async function mintTestnetNft(params: {
     tokenId,
     txHash,
     sha256Proof,
-    ownerName: auth.currentUser?.displayName || 'Sinh viên Marketing2Student',
+    ownerName: auth.currentUser?.displayName || tx({ vi: 'Sinh viên Marketing2Student', en: 'Marketing2Student Student', zh: 'Marketing2Student 学生' }),
     walletAddress:
       params.chainFamily === 'evm' ? params.evmState?.address : params.cardanoState?.addressHex,
     mintedAt: new Date().toISOString(),

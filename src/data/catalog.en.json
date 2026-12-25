@@ -4933,299 +4933,487 @@
   "books": {
     "principles-of-marketing-openstax-2023": {
       "title": "Principles of Marketing",
-      "short_description": "An internationally recognized open-access university textbook from Rice University, systematically covering foundational concepts from market research, STP strategy, and the 4Ps to digital marketing and professional ethics."
+      "short_description": "An internationally recognized open-access university textbook from Rice University, systematically covering foundational concepts from market research, STP strategy, and the 4Ps to digital marketing and professional ethics.",
+      "author": "OpenStax (Rice University)",
+      "publisher": "OpenStax Rice University",
+      "pages": "758 pages (Full-color university PDF edition)"
     },
     "digital-marketing-va-su-dich-chuyen-sang-ai-marketing": {
       "title": "Digital Marketing and the Shift to AI Marketing",
-      "short_description": "An open monograph mapping the transition from traditional digital marketing to AI-first marketing, encompassing customer data governance, content automation, and performance measurement."
+      "short_description": "An open monograph mapping the transition from traditional digital marketing to AI-first marketing, encompassing customer data governance, content automation, and performance measurement.",
+      "author": "Tung Tran, MBA",
+      "publisher": "VNEconomics & Marketing2Student Ecosystem",
+      "pages": "Open PDF monograph"
     },
     "emarketing-the-essential-guide-to-marketing-in-a-digital-world": {
       "title": "eMarketing: The Essential Guide to Marketing in a Digital World",
-      "short_description": "Rob Stokes's comprehensive open-source digital marketing textbook, providing practical grounding across SEO, Google Ads, UX/UI, social media, and conversion analytics."
+      "short_description": "Rob Stokes's comprehensive open-source digital marketing textbook, providing practical grounding across SEO, Google Ads, UX/UI, social media, and conversion analytics.",
+      "author": "Rob Stokes & Red and Yellow Creative School of Business",
+      "publisher": "Red & Yellow School of Business",
+      "pages": "580 pages (open e-book)"
     },
     "launch-advertising-and-promotion-in-real-time-open-textbook": {
       "title": "Launch! Advertising and Promotion in Real Time",
-      "short_description": "An open textbook on integrated marketing communications (IMC) guiding students through creative message development, media planning, PR, and campaign evaluation via a continuous case study."
+      "short_description": "An open textbook on integrated marketing communications (IMC) guiding students through creative message development, media planning, PR, and campaign evaluation via a continuous case study.",
+      "author": "Michael Solomon, Lisa Duke Cornell, Amit Nizan",
+      "publisher": "Saylor Foundation / Open Textbook Library",
+      "pages": "462 pages"
     },
     "digital-marketing-the-gioi-ao-tao-dong-tien-that-suc-manh-cua-viec-xay-dung-tuong-tac-tren-cac-nen-tang-so-philip-kotler-marc-oliver-opresnik-svend-hollensen-hanh-phan-dich": {
       "title": "Social Media Marketing: A Practitioner Approach – Building Engagement on Digital Platforms",
-      "short_description": "Authored by Philip Kotler, Marc Oliver Opresnik, and Svend Hollensen, this volume systematizes digital engagement strategies that convert online community momentum into sustainable revenue."
+      "short_description": "Authored by Philip Kotler, Marc Oliver Opresnik, and Svend Hollensen, this volume systematizes digital engagement strategies that convert online community momentum into sustainable revenue.",
+      "author": "Philip Kotler, Marc Oliver Opresnik, Svend Hollensen (trans. Hanh Phan)"
     },
     "digital-marketing-tu-chien-luoc-den-thuc-thi-nen-tang-thanh-cong-cho-chien-dich-marketing-thoi-dai-so-ha-anh-tuan-va-nh-ng-khac": {
       "title": "Digital Marketing: From Strategy to Execution – Foundations for Campaign Success in the Digital Era",
-      "short_description": "Provides an end-to-end digital marketing framework bridging strategic planning and real-world campaign execution, enabling practitioners to master digital tools and media efficiency."
+      "short_description": "Provides an end-to-end digital marketing framework bridging strategic planning and real-world campaign execution, enabling practitioners to master digital tools and media efficiency.",
+      "author": "Ha Anh Tuan et al."
     },
     "digital-marketing-cho-doanh-nghiep-nho-avery-swartz-phi-mai-dich": {
       "title": "Digital Marketing for Small Business (See You on the Internet)",
-      "short_description": "Avery Swartz's lean, practical guide helping small businesses build websites, optimize social channels, and grow online sales under tight resource constraints."
+      "short_description": "Avery Swartz's lean, practical guide helping small businesses build websites, optimize social channels, and grow online sales under tight resource constraints.",
+      "author": "Avery Swartz (trans. Phi Mai)"
     },
     "tri-tue-nhan-tao-trong-marketing-katie-king-le-tuong-van-dich": {
       "title": "Using Artificial Intelligence in Marketing",
-      "short_description": "Katie King's comprehensive guide helping marketers grasp core AI principles, integrate artificial intelligence into marketing strategy, streamline operations, and sustain competitive advantage."
+      "short_description": "Katie King's comprehensive guide helping marketers grasp core AI principles, integrate artificial intelligence into marketing strategy, streamline operations, and sustain competitive advantage.",
+      "author": "Katie King (trans. Le Tuong Van)"
     },
     "ai-trong-marketing-tri-tue-nhan-tao-da-thay-doi-nganh-quang-cao-dich-vu-va-ban-hang-nhu-the-nao-peter-gentsch-le-dung-dich": {
       "title": "AI in Marketing, Sales and Service: How Marketers without a Data Science Degree Can Use AI, Big Data and Bots",
-      "short_description": "Peter Gentsch examines how artificial intelligence reshapes advertising, customer service, and sales through automated customer profiling and data-driven media planning."
+      "short_description": "Peter Gentsch examines how artificial intelligence reshapes advertising, customer service, and sales through automated customer profiling and data-driven media planning.",
+      "author": "Peter Gentsch (trans. Le Dung)"
     },
     "chien-luoc-digital-marketing-trong-ky-nguyen-tri-tue-nhan-tao-frederick-vallaeys-vu-thu-hien-dich": {
       "title": "Digital Marketing in an AI World",
-      "short_description": "Frederick Vallaeys analyzes the shift toward automation in paid and digital marketing, showing practitioners how to supervise AI algorithms and elevate strategic human value."
+      "short_description": "Frederick Vallaeys analyzes the shift toward automation in paid and digital marketing, showing practitioners how to supervise AI algorithms and elevate strategic human value.",
+      "author": "Frederick Vallaeys (trans. Vu Thu Hien)"
     },
     "metaverse-tai-dinh-hinh-khong-gian-marketing-zhao-guang-yi-van-khanh-dich": {
       "title": "Metaverse: Redefining the Marketing Space",
-      "short_description": "Examines how the metaverse reconfigures marketing environments by bridging physical and virtual worlds to foster immersive brand experiences."
+      "short_description": "Examines how the metaverse reconfigures marketing environments by bridging physical and virtual worlds to foster immersive brand experiences.",
+      "author": "Zhao Guang-Yi (trans. Van Khanh)"
     },
     "marketing-de-canh-tranh-tu-chau-a-vuon-ra-the-gioi-trong-ky-nguyen-tieu-dung-so": {
       "title": "Marketing for Competitiveness: Asia to the World in the Age of Digital Consumers",
-      "short_description": "Philip Kotler, Hermawan Kartajaya, and Hooi Den Huan analyze how Asian enterprises leverage digital transformation and regional dynamism to compete on the global stage."
+      "short_description": "Philip Kotler, Hermawan Kartajaya, and Hooi Den Huan analyze how Asian enterprises leverage digital transformation and regional dynamism to compete on the global stage.",
+      "author": "Philip Kotler"
     },
     "marketing-trong-cuoc-cach-mang-cong-nghe-4-0": {
       "title": "Marketing in the Fourth Industrial Revolution (4.0)",
-      "short_description": "Examines the structural transformation of marketing practices amid Industry 4.0 technologies, guiding firms and practitioners in adapting to rapid technological disruption."
+      "short_description": "Examines the structural transformation of marketing practices amid Industry 4.0 technologies, guiding firms and practitioners in adapting to rapid technological disruption.",
+      "author": "To be updated"
     },
     "quan-tri-marketing-philip-kotler-15th-edition": {
       "title": "Marketing Management (15th Edition)",
-      "short_description": "Philip Kotler and Kevin Lane Keller's canonical text synthesizing modern marketing management theory and practice across strategic planning, market analysis, and sustainable value creation."
+      "short_description": "Philip Kotler and Kevin Lane Keller's canonical text synthesizing modern marketing management theory and practice across strategic planning, market analysis, and sustainable value creation.",
+      "author": "Philip Kotler"
     },
     "kotler-ban-ve-tiep-thi": {
       "title": "Kotler on Marketing",
-      "short_description": "Philip Kotler's classic distillation of modern marketing thought, equipping executives and marketers to master STP, the 4Ps, and long-term customer value creation."
+      "short_description": "Philip Kotler's classic distillation of modern marketing thought, equipping executives and marketers to master STP, the 4Ps, and long-term customer value creation.",
+      "author": "Philip Kotler"
     },
     "10-sai-lam-chet-nguoi-trong-tiep-thi-cac-dau-hieu-va-giai-phap": {
       "title": "Ten Deadly Marketing Sins: Signs and Solutions",
-      "short_description": "Philip Kotler identifies the ten most prevalent strategic pitfalls behind marketing failures, pairing early diagnostic indicators with actionable remedies."
+      "short_description": "Philip Kotler identifies the ten most prevalent strategic pitfalls behind marketing failures, pairing early diagnostic indicators with actionable remedies.",
+      "author": "Philip Kotler"
     },
     "phieu-luu-trong-the-gioi-marketing": {
       "title": "My Adventures in Marketing",
-      "short_description": "An autobiographical collection of essays by Philip Kotler chronicling his scholarly journey, strategic insights, and the evolution of foundational marketing concepts."
+      "short_description": "An autobiographical collection of essays by Philip Kotler chronicling his scholarly journey, strategic insights, and the evolution of foundational marketing concepts.",
+      "author": "Philip Kotler"
     },
     "tiep-thi-4-0": {
       "title": "Marketing 4.0: Moving from Traditional to Digital",
-      "short_description": "Philip Kotler, Hermawan Kartajaya, and Iwan Setiawan's landmark framework decoding the connected customer journey from awareness to brand advocacy."
+      "short_description": "Philip Kotler, Hermawan Kartajaya, and Iwan Setiawan's landmark framework decoding the connected customer journey from awareness to brand advocacy.",
+      "author": "Philip Kotler, Hermawan Kartajaya, Iwan Setiawan"
     },
     "thau-hieu-tiep-thi-tu-a-den-z-80-khai-niem-nha-quan-ly-can-biet": {
       "title": "Marketing Insights from A to Z: 80 Concepts Every Manager Needs to Know",
-      "short_description": "Philip Kotler's concise A-to-Z synthesis of 80 essential marketing principles designed for managers, students, and business decision-makers."
+      "short_description": "Philip Kotler's concise A-to-Z synthesis of 80 essential marketing principles designed for managers, students, and business decision-makers.",
+      "author": "Philip Kotler"
     },
     "branding-4-0": {
       "title": "Branding 4.0",
-      "short_description": "Philip Kotler and co-authors examine how brand building evolves amid Industry 4.0, guiding marketers to engage connected consumers and build enduring brand equity."
+      "short_description": "Philip Kotler and co-authors examine how brand building evolves amid Industry 4.0, guiding marketers to engage connected consumers and build enduring brand equity.",
+      "author": "Philip Kotler"
     },
     "cuon-marketing-research-cua-alvin-burns-500-trang-ban-mau-dep": {
       "title": "Marketing Research",
-      "short_description": "Alvin C. Burns's foundational textbook providing a rigorous methodological framework for designing, collecting, and analyzing market research data to inform managerial decisions."
+      "short_description": "Alvin C. Burns's foundational textbook providing a rigorous methodological framework for designing, collecting, and analyzing market research data to inform managerial decisions.",
+      "author": "Alvin Burns"
     },
     "nang-luc-quan-tri-marketing-cua-cac-doanh-nghiep-nho-va-vua-nganh-hang-tieu-dung-tai-t-p-ho-chi": {
       "title": "Marketing Management Capabilities of Consumer Goods SMEs in Ho Chi Minh City: Current State and Solutions",
-      "short_description": "A research monograph evaluating current marketing management capabilities and proposing strategic upgrades for consumer goods SMEs in Ho Chi Minh City."
+      "short_description": "A research monograph evaluating current marketing management capabilities and proposing strategic upgrades for consumer goods SMEs in Ho Chi Minh City.",
+      "author": "Pham Hung Cuong",
+      "publisher": "Vietnam National University Ho Chi Minh City Press",
+      "pages": "118 pages"
     },
     "quan-tri-marketing-hien-dai-dinh-huong-moi-quan-he-2016": {
       "title": "Modern Marketing Management: A Relationship-Oriented Approach",
-      "short_description": "Synthesizes contemporary relationship-marketing theory paired with applied business case studies drawn from Vietnamese enterprises."
+      "short_description": "Synthesizes contemporary relationship-marketing theory paired with applied business case studies drawn from Vietnamese enterprises.",
+      "author": "Luu Dan Tho, Cao Minh Nhut",
+      "publisher": "Finance Publishing House",
+      "pages": "306 pages"
     },
     "quan-tri-marketing-2012": {
       "title": "Marketing Management",
-      "short_description": "A comprehensive academic reference covering marketing strategy formulation through operational execution for undergraduate students, MBA candidates, and executives."
+      "short_description": "A comprehensive academic reference covering marketing strategy formulation through operational execution for undergraduate students, MBA candidates, and executives.",
+      "author": "Nguyen Van Dung et al.",
+      "publisher": "Lao Dong Publishing House",
+      "pages": "394 pages"
     },
     "giao-trinh-quan-tri-marketing-2012": {
       "title": "Textbook of Marketing Management",
-      "short_description": "A standard university textbook establishing systematic theoretical foundations across market analysis, strategic planning, implementation, and marketing control."
+      "short_description": "A standard university textbook establishing systematic theoretical foundations across market analysis, strategic planning, implementation, and marketing control.",
+      "author": "Pham Thi Huyen, Truong Dinh Chien",
+      "publisher": "Vietnam Education Publishing House",
+      "pages": "251 pages"
     },
     "chien-luoc-marketing-thuc-chien-2025": {
       "title": "The Smart Marketing Book: Practical Marketing Strategy",
-      "short_description": "Dan White provides a structured, visual roadmap for planning and executing real-world marketing strategies that bridge academic theory and commercial growth."
+      "short_description": "Dan White provides a structured, visual roadmap for planning and executing real-world marketing strategies that bridge academic theory and commercial growth.",
+      "author": "Dan White (trans. Nguyen Son Thanh)",
+      "publisher": "Cong Thuong Publishing House",
+      "pages": "239 pages"
     },
     "doanh-nghiep-cong-hien-2024": {
       "title": "Good Works!: Marketing and Corporate Initiatives that Build a Better World... and the Bottom Line",
-      "short_description": "Outlines six strategic corporate social marketing frameworks enabling firms to align social impact initiatives with sustainable business performance."
+      "short_description": "Outlines six strategic corporate social marketing frameworks enabling firms to align social impact initiatives with sustainable business performance.",
+      "author": "Philip Kotler, David Hessekiel, Nancy R. Lee (trans. Nguyen Thuy Khanh Chuong)",
+      "publisher": "Cong Thuong Publishing House",
+      "pages": "350 pages"
     },
     "ban-hang-5-0-2023": {
       "title": "The Customer of the Future (Sales 5.0)",
-      "short_description": "Blake Morgan offers a strategic perspective on decoding buyer psychology, behavioral shifts, and frictionless customer experience design to cultivate lasting brand loyalty."
+      "short_description": "Blake Morgan offers a strategic perspective on decoding buyer psychology, behavioral shifts, and frictionless customer experience design to cultivate lasting brand loyalty.",
+      "author": "Blake Morgan (trans. Nguyen Huu Tai, Truong Ben Ha)",
+      "publisher": "Cong Thuong Publishing House",
+      "pages": "303 pages"
     },
     "chien-luoc-marketing-hoan-thien-he-thong-ban-le-tai-viet-nam-2009": {
       "title": "Marketing Strategy: Advancing the Retail Distribution System in Vietnam",
-      "short_description": "Examines theoretical foundations of retail marketing strategy alongside empirical developments in Vietnam's domestic trade to propose modern distribution reforms."
+      "short_description": "Examines theoretical foundations of retail marketing strategy alongside empirical developments in Vietnam's domestic trade to propose modern distribution reforms.",
+      "author": "Ngo Cong Thanh",
+      "publisher": "Lao Dong Publishing House",
+      "pages": "147 pages"
     },
     "digital-marketing-cho-nha-quan-ly-2025": {
       "title": "Digital Marketing for Managers: Lean Marketing for Business Efficiency (2025 Edition)",
-      "short_description": "Distilling 15 years of practitioner experience by Quan Vo, this guide equips managers with lean digital marketing principles to optimize budgets and eliminate wasted spend."
+      "short_description": "Distilling 15 years of practitioner experience by Quan Vo, this guide equips managers with lean digital marketing principles to optimize budgets and eliminate wasted spend.",
+      "author": "Quan Vo",
+      "publisher": "The Gioi Publishers",
+      "pages": "251 pages"
     },
     "digital-marketing-danh-cho-nguoi-moi-2024": {
       "title": "Digital Marketing for Beginners",
-      "short_description": "An accessible introductory handbook organizing essential concepts across strategic planning, social media execution, and internet marketing optimization."
+      "short_description": "An accessible introductory handbook organizing essential concepts across strategic planning, social media execution, and internet marketing optimization.",
+      "author": "Benjamin Sweeney (trans. Hoang Huan)",
+      "publisher": "Ho Chi Minh City General Publishing House",
+      "pages": "485 pages"
     },
     "marketing-trong-ky-nguyen-so-2024": {
       "title": "Marketing in the Digital Era",
-      "short_description": "Systematizes core digital tools and tactics—spanning SEO, social media, and e-commerce—linking technological capabilities with evolving consumer behavior."
+      "short_description": "Systematizes core digital tools and tactics—spanning SEO, social media, and e-commerce—linking technological capabilities with evolving consumer behavior.",
+      "author": "Alan Charlesworth (trans. Nha Phong)",
+      "publisher": "Thanh Hoa Publishing House",
+      "pages": "213 pages"
     },
     "thong-thao-digital-marketing-2024": {
       "title": "Understanding Digital Marketing",
-      "short_description": "Damian Ryan's comprehensive guide helping marketers master digital strategy, evaluate online media channels, and execute high-impact customer acquisition campaigns."
+      "short_description": "Damian Ryan's comprehensive guide helping marketers master digital strategy, evaluate online media channels, and execute high-impact customer acquisition campaigns.",
+      "author": "Damian Ryan (trans. Cam Thanh)",
+      "publisher": "Hong Duc Publishing House",
+      "pages": "502 pages"
     },
     "digital-marketing-cho-nha-quan-ly-2023": {
       "title": "Digital Marketing for Managers: Lean Marketing for Business Efficiency",
-      "short_description": "Drawing on 15 years of field experience by Quan Vo, this volume introduces lean digital marketing frameworks for budget optimization and social brand building."
+      "short_description": "Drawing on 15 years of field experience by Quan Vo, this volume introduces lean digital marketing frameworks for budget optimization and social brand building.",
+      "author": "Quan Vo",
+      "publisher": "The Gioi Publishers",
+      "pages": "251 pages"
     },
     "digital-marketing-thuc-chien-2023": {
       "title": "Practical Digital Marketing",
-      "short_description": "Presents structured methodologies for deploying online marketing campaigns that integrate brand equity building with performance-driven social media execution."
+      "short_description": "Presents structured methodologies for deploying online marketing campaigns that integrate brand equity building with performance-driven social media execution.",
+      "author": "Multiple authors (trans. Nguyen Nhien)",
+      "publisher": "Lao Dong Publishing House",
+      "pages": "294 pages"
     },
     "digital-marketing-2020": {
       "title": "Digital Marketing: Strategic Foundations and Digital Tool Mastery",
-      "short_description": "Helps students and early-career marketers connect core marketing principles with hands-on digital platform execution to build a structured career path."
+      "short_description": "Helps students and early-career marketers connect core marketing principles with hands-on digital platform execution to build a structured career path.",
+      "author": "Nguyen Hong Ly",
+      "publisher": "The Gioi Publishers",
+      "pages": "178 pages"
     },
     "xu-huong-marketing-tat-yeu-trong-thoi-dai-4-0-2019": {
       "title": "Inevitable Marketing Trends in the Industry 4.0 Era",
-      "short_description": "Compiles multidimensional perspectives on shifting marketing, e-commerce, and brand-building paradigms amid Fourth Industrial Revolution technologies."
+      "short_description": "Compiles multidimensional perspectives on shifting marketing, e-commerce, and brand-building paradigms amid Fourth Industrial Revolution technologies.",
+      "author": "Multiple authors (trans. Nguyen Nhien)",
+      "publisher": "Lao Dong Publishing House",
+      "pages": "315 pages"
     },
     "tiep-thi-so-tu-a-den-z-2015": {
       "title": "Understanding Digital Marketing from A to Z",
-      "short_description": "Damian Ryan's foundational guide spanning strategic digital planning and core execution channels including SEO, paid search, social media, and email marketing."
+      "short_description": "Damian Ryan's foundational guide spanning strategic digital planning and core execution channels including SEO, paid search, social media, and email marketing.",
+      "author": "Damian Ryan (trans. Thao Nguyen)",
+      "publisher": "Lao Dong Publishing House",
+      "pages": "551 pages"
     },
     "thuong-hieu-buoc-qua-thao-tung-de-chua-lanh-2026": {
       "title": "Branding Beyond Manipulation: Toward Empathetic Healing",
-      "short_description": "Applies depth psychology to brand management, exploring unconscious consumer motivations to foster authentic human connection rather than emotional manipulation."
+      "short_description": "Applies depth psychology to brand management, exploring unconscious consumer motivations to foster authentic human connection rather than emotional manipulation.",
+      "author": "Nguyen Khoa Hong Thanh",
+      "publisher": "Tre Publishing House",
+      "pages": "253 pages"
     },
     "xay-dung-thuong-hieu-ca-nhan-da-kenh-2026": {
       "title": "Building an Omnichannel Personal Brand",
-      "short_description": "Equips marketers and professionals with positioning frameworks to build cohesive cross-platform personal brands that translate expertise into sustainable business value."
+      "short_description": "Equips marketers and professionals with positioning frameworks to build cohesive cross-platform personal brands that translate expertise into sustainable business value.",
+      "author": "Vo Gioi, Do Boi Boi (trans. Trangdvh)",
+      "publisher": "Lao Dong Publishing House",
+      "pages": "343 pages"
     },
     "brand-flow-cham-chay-lan-toa-2025": {
       "title": "Brand Flow: Touch, Flow, Resonate – Water-Inspired Thinking in Brand Building",
-      "short_description": "Uses the metaphor of flowing water to reframe modern brand building around adaptive resilience, emotional resonance, and sustainable value diffusion in volatile markets."
+      "short_description": "Uses the metaphor of flowing water to reframe modern brand building around adaptive resilience, emotional resonance, and sustainable value diffusion in volatile markets.",
+      "author": "An Dang",
+      "publisher": "Cong Thuong Publishing House",
+      "pages": "261 pages"
     },
     "nhung-ngo-nhan-ve-xay-dung-thuong-hieu-2024": {
       "title": "Branding Myths Debunked: Clearing Misconceptions to Master Brand Strategy",
-      "short_description": "Dismantles pervasive misconceptions—such as conflating a brand with a logo or ad campaign—to establish a rigorous, long-term brand management foundation."
+      "short_description": "Dismantles pervasive misconceptions—such as conflating a brand with a logo or ad campaign—to establish a rigorous, long-term brand management foundation.",
+      "author": "Simon Bailey, Andy Milligan (trans. Bui Thu Ha)",
+      "publisher": "Cong Thuong Publishing House",
+      "pages": "321 pages"
     },
     "22-quy-luat-bat-bien-trong-xay-dung-thuong-hieu-2023": {
       "title": "The 22 Immutable Laws of Branding & The 11 Immutable Laws of Internet Branding",
-      "short_description": "Al and Laura Ries's classic treatise codifying enduring principles of brand positioning, category focus, and differentiation across offline and online markets."
+      "short_description": "Al and Laura Ries's classic treatise codifying enduring principles of brand positioning, category focus, and differentiation across offline and online markets.",
+      "author": "Al Ries & Laura Ries (trans. Minh Huong et al.; rev. Tuong Van)",
+      "publisher": "Cong Thuong Publishing House",
+      "pages": "347 pages"
     },
     "chien-luoc-xa-xi-2023": {
       "title": "The Luxury Strategy: Break the Rules of Marketing to Build Luxury Brands",
-      "short_description": "Jean-Noël Kapferer and Vincent Bastien decode the economics and semiotics of luxury, demonstrating how prestige brands deliberately invert mass-market marketing rules."
+      "short_description": "Jean-Noël Kapferer and Vincent Bastien decode the economics and semiotics of luxury, demonstrating how prestige brands deliberately invert mass-market marketing rules.",
+      "author": "J.N. Kapferer, V. Bastien (trans. Quang Thieu)",
+      "publisher": "Cong Thuong Publishing House",
+      "pages": "645 pages"
     },
     "brand-bricks-xay-dung-thuong-hieu-tu-nhung-vien-gach-dau-tien-2019": {
       "title": "Brand & Bricks: Building a Brand from the Ground Up",
-      "short_description": "A foundational handbook guiding marketers and founders step by step from initial brand positioning architecture to consistent visual and verbal identity execution."
+      "short_description": "A foundational handbook guiding marketers and founders step by step from initial brand positioning architecture to consistent visual and verbal identity execution.",
+      "author": "Rio Book (ed. Nguyet Anh et al.)",
+      "publisher": "Lao Dong Publishing House",
+      "pages": "319 pages"
     },
     "xay-dung-thuong-hieu-ca-nhan-trong-thoi-dai-so-2019": {
       "title": "Personal Branding in the Digital Age",
-      "short_description": "Demonstrates how to apply strategic positioning principles to cultivate a credible professional identity, expand networks, and strengthen career competitiveness online."
+      "short_description": "Demonstrates how to apply strategic positioning principles to cultivate a credible professional identity, expand networks, and strengthen career competitiveness online.",
+      "author": "Dawn Graham (trans. Le Thanh Tuan)",
+      "publisher": "Lao Dong Publishing House",
+      "pages": "478 pages"
     },
     "hanh-vi-nguoi-tieu-dung-2023": {
       "title": "Consumer Behavior: Essential Foundations for Marketers",
-      "short_description": "Covers core psychological and behavioral theories helping students and practitioners decode buying motivations and design responsive marketing strategies."
+      "short_description": "Covers core psychological and behavioral theories helping students and practitioners decode buying motivations and design responsive marketing strategies.",
+      "author": "Nguyen Thi Hoang Yen",
+      "publisher": "Information and Communications Publishing House",
+      "pages": "166 pages"
     },
     "hanh-vi-nguoi-tieu-dung-2013": {
       "title": "Consumer Behavior",
-      "short_description": "Systematizes psychological, sociocultural, and decision-process frameworks governing consumer choices to inform evidence-based marketing segmentation and positioning."
+      "short_description": "Systematizes psychological, sociocultural, and decision-process frameworks governing consumer choices to inform evidence-based marketing segmentation and positioning.",
+      "author": "Nguyen Xuan Lan, Pham Thi Lan Huong, Duong Thi Lien Ha",
+      "publisher": "Finance Publishing House",
+      "pages": "xi, 366 pages"
     },
     "thao-tung-tam-ly-trong-marketing-2024": {
       "title": "Psychological Persuasion and Manipulation in Marketing",
-      "short_description": "Examines the cognitive biases and behavioral mechanisms underlying persuasive marketing tactics, clarifying the ethical boundary between persuasion and manipulation."
+      "short_description": "Examines the cognitive biases and behavioral mechanisms underlying persuasive marketing tactics, clarifying the ethical boundary between persuasion and manipulation.",
+      "author": "Michael Kamins (trans. Bui Thi Thu Huong)",
+      "publisher": "Lao Dong Publishing House",
+      "pages": "355 pages"
     },
     "phan-tich-tam-ly-hanh-vi-khach-hang-2023": {
       "title": "Analyzing Consumer Psychology and Behavior: Decoding Buyers and Elevating Experience",
-      "short_description": "Provides analytical frameworks for interpreting buyer motivations, elevating customer experience touchpoints, and improving commercial conversion outcomes."
+      "short_description": "Provides analytical frameworks for interpreting buyer motivations, elevating customer experience touchpoints, and improving commercial conversion outcomes.",
+      "author": "Vu Vinh Mai (trans. Huyen Trang)",
+      "publisher": "Cong Thuong Publishing House",
+      "pages": "330 pages"
     },
     "hanh-vi-khach-hang-2017": {
       "title": "Customer Behavior",
-      "short_description": "An academic reference synthesizing foundational theories of buyer decision-making, preference formation, and consumer psychology for strategic marketing planning."
+      "short_description": "An academic reference synthesizing foundational theories of buyer decision-making, preference formation, and consumer psychology for strategic marketing planning.",
+      "author": "Vo Thi Ngoc Thuy et al.",
+      "publisher": "Vietnam National University Ho Chi Minh City Press",
+      "pages": "xviii, 259 pages"
     },
     "nghien-cuu-marketing-2016": {
       "title": "Marketing Research: Theory and Practice",
-      "short_description": "A structured university textbook detailing research design, sampling, data collection, and statistical analysis for rigorous managerial decision-making."
+      "short_description": "A structured university textbook detailing research design, sampling, data collection, and statistical analysis for rigorous managerial decision-making.",
+      "author": "Nguyen Thi Hoang Yen",
+      "publisher": "Information and Communications Publishing House",
+      "pages": "201 pages"
     },
     "nghien-cuu-thi-truong-2014": {
       "title": "Market Research: A Pragmatic Strategy",
-      "short_description": "Presents practical, decision-focused market research methodologies enabling marketers to gather reliable empirical insights and formulate sound business strategies."
+      "short_description": "Presents practical, decision-focused market research methodologies enabling marketers to gather reliable empirical insights and formulate sound business strategies.",
+      "author": "Uyen Minh",
+      "publisher": "Labour and Social Affairs Publishing House",
+      "pages": "291 pages"
     },
     "luat-thuong-mai-dien-tu-nam-2025-2026": {
       "title": "Law on E-Commerce 2025",
-      "short_description": "Official statutory publication issued by the National Political Publishing House in 2026, codifying Vietnam's legal framework for digital commerce, platform governance, and online marketing."
+      "short_description": "Official statutory publication issued by the National Political Publishing House in 2026, codifying Vietnam's legal framework for digital commerce, platform governance, and online marketing.",
+      "author": "National Political Publishing House",
+      "publisher": "National Political Publishing House",
+      "pages": "63 pages"
     },
     "cam-nang-huong-dan-ban-hang-qua-san-thuong-mai-dien-tu-2025": {
       "title": "Practical Handbook for Selling on E-Commerce Marketplaces",
-      "short_description": "A step-by-step operational guide detailing storefront setup, merchandising, fulfillment workflows, and conversion optimization across major e-commerce marketplaces."
+      "short_description": "A step-by-step operational guide detailing storefront setup, merchandising, fulfillment workflows, and conversion optimization across major e-commerce marketplaces.",
+      "author": "Dinh Sy Minh Lang, Nguyen Ngoc Linh, Nguyen Dinh Ly Duc",
+      "publisher": "Cong Thuong Publishing House",
+      "pages": "249 pages"
     },
     "ung-dung-chatgpt-trong-thuong-mai-dien-tu-2025": {
       "title": "Applying ChatGPT in E-Commerce",
-      "short_description": "Demonstrates how to deploy ChatGPT as a strategic e-commerce co-pilot across market research, product selection, persuasive listing copy, customer support, and cross-border expansion."
+      "short_description": "Demonstrates how to deploy ChatGPT as a strategic e-commerce co-pilot across market research, product selection, persuasive listing copy, customer support, and cross-border expansion.",
+      "author": "Kua-Jing Tang Bohu (trans. Lan Phuong)",
+      "publisher": "Cong Thuong Publishing House",
+      "pages": "467 pages"
     },
     "jeff-bezos-ga-phu-thuy-nganh-thuong-mai-dien-tu-2025": {
       "title": "Jeff Bezos and the Architecture of an E-Commerce Empire",
-      "short_description": "Traces Jeff Bezos's strategic principles in scaling an online bookstore into Amazon, offering enduring lessons in customer obsession and retail business-model innovation."
+      "short_description": "Traces Jeff Bezos's strategic principles in scaling an online bookstore into Amazon, offering enduring lessons in customer obsession and retail business-model innovation.",
+      "author": "The Gurus (rev. Nguyen Hoang Phuong)",
+      "publisher": "Hong Duc Publishing House",
+      "pages": "283 pages"
     },
     "thuong-mai-dien-tu-2024": {
       "title": "Electronic Commerce (2024 Edition)",
-      "short_description": "An academic text organizing core e-commerce concepts across platform operations, digital business models, payment systems, and online marketing strategy."
+      "short_description": "An academic text organizing core e-commerce concepts across platform operations, digital business models, payment systems, and online marketing strategy.",
+      "author": "Ao Thu Hoai, Nguyen Viet Khoi (co-editors-in-chief)",
+      "publisher": "Information and Communications Publishing House",
+      "pages": "438 pages"
     },
     "phap-luat-ve-hoat-dong-moi-gioi-thuong-mai-dien-tu-2024": {
       "title": "Legal Regulations on E-Commerce Intermediary and Brokerage Activities",
-      "short_description": "Analyzes Vietnam's regulatory framework governing e-commerce intermediaries, equipping students and platform operators to manage legal risk and ensure compliance."
+      "short_description": "Analyzes Vietnam's regulatory framework governing e-commerce intermediaries, equipping students and platform operators to manage legal risk and ensure compliance.",
+      "author": "Nguyen Ngoc Anh, Nguyen Ngoc Yen",
+      "publisher": "Judicial Publishing House",
+      "pages": "331 pages"
     },
     "nhap-mon-thuong-mai-dien-tu-2024": {
       "title": "Introduction to E-Commerce",
-      "short_description": "A foundational guide introducing digital commerce architecture, online business planning, electronic transactions, and structured digital marketing execution."
+      "short_description": "A foundational guide introducing digital commerce architecture, online business planning, electronic transactions, and structured digital marketing execution.",
+      "author": "Bui Van Danh",
+      "publisher": "Finance Publishing House",
+      "pages": "269 pages"
     },
     "nhung-dieu-can-biet-ve-phat-trien-ung-dung-va-quan-ly-hoat-dong-thuong-mai-dien-tu-2023": {
       "title": "Essential Guide to Developing, Applying, and Regulating E-Commerce Operations",
-      "short_description": "Authored in an accessible Q&A format by Nguyen Thi Thanh Thao, clarifying operational fundamentals and regulatory compliance for e-commerce in Vietnam."
+      "short_description": "Authored in an accessible Q&A format by Nguyen Thi Thanh Thao, clarifying operational fundamentals and regulatory compliance for e-commerce in Vietnam.",
+      "author": "Nguyen Thi Thanh Thao",
+      "publisher": "Cong Thuong Publishing House",
+      "pages": "282 pages"
     },
     "giao-trinh-thuong-mai-dien-tu-can-ban-2015": {
       "title": "Fundamentals of E-Commerce: University Textbook",
-      "short_description": "A comprehensive university textbook covering theoretical foundations, digital business models, technical infrastructure, electronic payments, and online marketing."
+      "short_description": "A comprehensive university textbook covering theoretical foundations, digital business models, technical infrastructure, electronic payments, and online marketing.",
+      "author": "Tran Van Hoe (editor-in-chief)",
+      "publisher": "National Economics University Press",
+      "pages": "447 pages"
     },
     "thuong-mai-dien-tu-2015": {
       "title": "Electronic Commerce",
-      "short_description": "Provides foundational knowledge of digital business models, online customer acquisition channels, and end-to-end e-commerce sales optimization."
+      "short_description": "Provides foundational knowledge of digital business models, online customer acquisition channels, and end-to-end e-commerce sales optimization.",
+      "author": "Ao Thu Hoai, Nguyen Viet Khoi",
+      "publisher": "Information and Communications Publishing House",
+      "pages": "425 pages"
     },
     "thuong-mai-dien-tu-2013": {
       "title": "E-Commerce: A Comprehensive Handbook",
-      "short_description": "An extensive 658-page reference compiled by Nguyen Van Hung and co-authors detailing theoretical principles and operational workflows for online enterprises."
+      "short_description": "An extensive 658-page reference compiled by Nguyen Van Hung and co-authors detailing theoretical principles and operational workflows for online enterprises.",
+      "author": "Nguyen Van Hung et al.",
+      "publisher": "Ho Chi Minh City Economics Publishing House",
+      "pages": "658 pages"
     },
     "he-thong-van-ban-quan-ly-nha-nuoc-ve-thuong-mai-dien-tu-2012": {
       "title": "Compendium of State Regulatory Documents on E-Commerce",
-      "short_description": "Compiles key statutory decrees and state regulatory instruments governing electronic commerce in Vietnam as a legal reference for digital business practitioners."
+      "short_description": "Compiles key statutory decrees and state regulatory instruments governing electronic commerce in Vietnam as a legal reference for digital business practitioners.",
+      "author": "Le Duc Linh, Ton Nu Thanh Binh (eds.)",
+      "publisher": "Cong Thuong Publishing House",
+      "pages": "423 pages"
     },
     "kinh-doanh-truc-tuyen-2012": {
       "title": "Online Business: Optimizing E-Commerce Tools",
-      "short_description": "Introduces essential frameworks and optimization methods for e-commerce platforms to build sustainable, high-performing online retail operations."
+      "short_description": "Introduces essential frameworks and optimization methods for e-commerce platforms to build sustainable, high-performing online retail operations.",
+      "author": "Nguyen Dang Tuan Minh",
+      "publisher": "Dan Tri Publishing House",
+      "pages": "155 pages"
     },
     "marketing-nguoc-2026": {
       "title": "Reverse Marketing",
-      "short_description": "Jennifer R. Farmer introduces an inverted strategic planning lens, challenging marketers and students to rethink conventional market-entry assumptions for sustainable growth."
+      "short_description": "Jennifer R. Farmer introduces an inverted strategic planning lens, challenging marketers and students to rethink conventional market-entry assumptions for sustainable growth.",
+      "author": "Jennifer R. Farmer (trans. Nguyen Thao Nguyen)",
+      "publisher": "Lao Dong Publishing House",
+      "pages": "287 pages"
     },
     "marketing-my-pham-2026": {
       "title": "Cosmetics Marketing: Strategy and Innovation in the Beauty Industry",
-      "short_description": "Provides an in-depth examination of brand positioning, product storytelling, and innovation strategy within the highly competitive global cosmetics and beauty sector."
+      "short_description": "Provides an in-depth examination of brand positioning, product storytelling, and innovation strategy within the highly competitive global cosmetics and beauty sector.",
+      "author": "Lindsay Karchin, Delphine Horvath (trans. Thanh Trung)",
+      "publisher": "Hong Duc Publishing House",
+      "pages": "215 pages"
     },
     "tao-bao-va-lieu-linh-trong-marketing-2026": {
       "title": "Bold and Audacious Marketing: Brand Momentum and Sales Leaps",
-      "short_description": "Presents creative frameworks and an Audacity Index to help brands cut through AI-saturated content feeds and achieve distinctive commercial breakthroughs."
+      "short_description": "Presents creative frameworks and an Audacity Index to help brands cut through AI-saturated content feeds and achieve distinctive commercial breakthroughs.",
+      "author": "Mark W. Schaefer (trans. Trang Anh)",
+      "publisher": "Cong Thuong Publishing House",
+      "pages": "387 pages"
     },
     "marketing-sales-chien-luoc-thu-hut-va-chuyen-doi-khi-kinh-doanh-chuyen-mon-2025": {
       "title": "Marketing & Sales: Attraction and Conversion Strategies for Professional Services",
-      "short_description": "Bridges marketing positioning and consultative selling to help knowledge professionals attract ideal clients and sustain high conversion rates."
+      "short_description": "Bridges marketing positioning and consultative selling to help knowledge professionals attract ideal clients and sustain high conversion rates.",
+      "author": "Linh Phan",
+      "publisher": "Dan Tri Publishing House",
+      "pages": "165 pages"
     },
     "viral-24-7-2025": {
       "title": "The New Rules of Marketing and PR (Viral 24/7)",
-      "short_description": "David Meerman Scott's classic practitioner guide explaining how organizations connect directly with audiences through digital content, social media, and real-time PR."
+      "short_description": "David Meerman Scott's classic practitioner guide explaining how organizations connect directly with audiences through digital content, social media, and real-time PR.",
+      "author": "David Meerman Scott (trans. Thien Kim, Thanh Tram)",
+      "publisher": "Tre Publishing House",
+      "pages": "451 pages"
     },
     "diem-cham-tuyet-voi-2025": {
       "title": "Remarkable Touchpoints: Connecting AI and Marketing to Lead the Curve",
-      "short_description": "Explores how integrating artificial intelligence across customer journey touchpoints elevates digital campaign precision and competitive responsiveness."
+      "short_description": "Explores how integrating artificial intelligence across customer journey touchpoints elevates digital campaign precision and competitive responsiveness.",
+      "author": "Hannah D. Walters, Rachel M. Hammond (trans. Duc Chien)",
+      "publisher": "Cong Thuong Publishing House",
+      "pages": "426 pages"
     },
     "marketing-tinh-gon-2025": {
       "title": "Lean Marketing: More Leads, More Profit, Less Marketing",
-      "short_description": "Outlines nine lean marketing principles combining direct-response copywriting with disciplined LTV and CAC management to maximize profit without wasteful ad spend."
+      "short_description": "Outlines nine lean marketing principles combining direct-response copywriting with disciplined LTV and CAC management to maximize profit without wasteful ad spend.",
+      "author": "Allan Dib (trans. An Du)",
+      "publisher": "Cong Thuong Publishing House",
+      "pages": "463 pages"
     },
     "marketing-metrics-chi-so-do-luong-trong-marketing-2025": {
       "title": "Marketing Metrics: The Definitive Guide to Measuring Marketing Performance",
-      "short_description": "Systematizes essential quantitative marketing metrics enabling students and managers to evaluate campaign ROI, allocate budgets rigorously, and make data-driven decisions."
+      "short_description": "Systematizes essential quantitative marketing metrics enabling students and managers to evaluate campaign ROI, allocate budgets rigorously, and make data-driven decisions.",
+      "author": "Paul W. Farris et al. (trans. Hai Dinh)",
+      "publisher": "Cong Thuong Publishing House",
+      "pages": "519 pages"
     }
   }
 }

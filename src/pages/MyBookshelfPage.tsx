@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useTranslation } from '../i18n';
+import { localizeBook, useTranslation } from '../i18n';
 import { Link, useParams } from 'react-router-dom';
 import {
   Award,
@@ -242,7 +242,20 @@ export const MyBookshelfPage: React.FC = () => {
     };
   }, [isPublicRoute, user?.uid]);
 
-  const activeBooks = isPublicRoute ? publicPayload?.books ?? [] : books;
+  // Kệ lưu tên sách theo ngôn ngữ lúc thêm; hiển thị lại theo ngôn ngữ đang xem.
+  const catalogBySlug = useMemo(
+    () => new Map(catalogBooks.map((c) => [c.slug, localizeBook(c, lang)])),
+    [catalogBooks, lang],
+  );
+  const shelfBooks = isPublicRoute ? publicPayload?.books : books;
+  const activeBooks = useMemo(
+    () =>
+      (shelfBooks ?? []).map((b) => {
+        const cat = b.bookSlug ? catalogBySlug.get(b.bookSlug) : undefined;
+        return cat ? { ...b, title: cat.title, authorOrCategory: `${cat.author} • ${cat.category_name}` } : b;
+      }),
+    [shelfBooks, catalogBySlug],
+  );
   const activeNotes = isPublicRoute ? publicPayload?.notes ?? [] : notes;
   const canManageShelf = !isPublicRoute || Boolean(publicPayload?.isMe);
   const effectiveOwnerHandle = isPublicRoute
@@ -315,12 +328,13 @@ export const MyBookshelfPage: React.FC = () => {
         return;
       }
       addCatalogBookToShelf(found, newStatus, newGoal);
+      const foundTitle = catalogBySlug.get(found.slug)?.title || found.title;
       setToast({
         ok: true,
         msg: tx({
-          vi: `Đã thêm "${found.title}" vào Tủ sách của bạn (+10 EXP)!`,
-          en: `Added "${found.title}" to your bookshelf (+10 EXP)!`,
-          zh: `已将《${found.title}》加入您的书架（+10 EXP）！`,
+          vi: `Đã thêm "${foundTitle}" vào Tủ sách của bạn (+10 EXP)!`,
+          en: `Added "${foundTitle}" to your bookshelf (+10 EXP)!`,
+          zh: `已将《${foundTitle}》加入您的书架（+10 EXP）！`,
         }),
       });
     } else {
@@ -793,7 +807,7 @@ export const MyBookshelfPage: React.FC = () => {
                   >
                     <img
                       src={src}
-                      alt={nft.book_title}
+                      alt={catalogBySlug.get(nft.book_slug)?.title || nft.book_title}
                       onError={handleBookCoverError}
                       className="w-16 h-22 object-cover rounded-lg border border-slate-200 bg-white shrink-0"
                     />
@@ -805,7 +819,7 @@ export const MyBookshelfPage: React.FC = () => {
                         to={`/sach/${nft.book_slug}`}
                         className="block text-xs font-extrabold text-ink-900 hover:text-brand-600 line-clamp-2"
                       >
-                        {nft.book_title}
+                        {catalogBySlug.get(nft.book_slug)?.title || nft.book_title}
                       </Link>
                       <div className="text-[11px] font-mono text-ink-500">{formatShortWallet(nft.owner_address)}</div>
                       <Link
@@ -1117,7 +1131,7 @@ export const MyBookshelfPage: React.FC = () => {
                             </span>
                           )}
                         </div>
-                        <h3 className="text-sm font-extrabold text-ink-900">{note.bookTitle}</h3>
+                        <h3 className="text-sm font-extrabold text-ink-900">{activeBooks.find((b) => b.id === note.bookId)?.title || note.bookTitle}</h3>
                         <div className="text-[11px] text-ink-400">
                           {tx({
                             vi: <>Đăng ngày {new Date(note.createdAt).toLocaleDateString(dateLocale)} bởi <strong className="text-ink-600">{ownerDisplay.displayName}</strong></>,
@@ -1328,7 +1342,7 @@ export const MyBookshelfPage: React.FC = () => {
                     onChange={(e) => setSelectedCatalogSlug(e.target.value)}
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-ink-900"
                   >
-                    {catalogBooks.map((c) => (
+                    {[...catalogBySlug.values()].map((c) => (
                       <option key={c.slug} value={c.slug}>
                         {c.title} ({c.category_name})
                       </option>

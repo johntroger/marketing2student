@@ -128,6 +128,23 @@ async function main() {
     }
   }
 
+  // Bản dịch EN/ZH của Thư viện sách: tên, mô tả, tác giả và bài điểm sách.
+  const readJson = (file) => JSON.parse(fs.readFileSync(path.resolve(file), 'utf8'));
+  const booksEn = readJson('src/data/catalog.en.json').books || {};
+  const booksZh = readJson('src/data/booksCatalog.zh.json');
+  for (const slug of bookSlugs) {
+    const contentFile = `public/books-content/${slug}.json`;
+    const content = fs.existsSync(path.resolve(contentFile)) ? readJson(contentFile) : {};
+    for (const [code, entry] of [
+      ['en', booksEn[slug]],
+      ['zh', booksZh[slug]],
+    ]) {
+      const missing = ['title', 'short_description', 'author'].filter((k) => !entry?.[k]);
+      if (!content[`description_html_${code}`]) missing.push(`description_html_${code}`);
+      if (missing.length > 0) warnings.push(`[book:${slug}] missing ${code} translation: ${missing.join(', ')}`);
+    }
+  }
+
   // Bản đồ chủ đề trang chuyên mục (src/data/topicMaps.ts)
   const categorySlugs = new Set(data.categories.map((c) => c.slug));
   for (const map of data.categoryTopicMaps) {

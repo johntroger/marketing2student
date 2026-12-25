@@ -1,0 +1,486 @@
+{
+  "principles-of-marketing-openstax-2023": {
+    "title": "市场营销原理（Principles of Marketing）",
+    "short_description": "OpenStax（莱斯大学）推出的开放获取标准教材，系统讲解市场营销战略、消费者行为、STP 与 4Ps 营销组合。",
+    "author": "OpenStax（莱斯大学）",
+    "publisher": "OpenStax Rice University",
+    "pages": "758 页（全彩大学标准 PDF 版）"
+  },
+  "digital-marketing-va-su-dich-chuyen-sang-ai-marketing": {
+    "title": "数字营销与向 AI 营销的转型",
+    "short_description": "一部开放专著，系统梳理从传统数字营销迈向 AI 优先营销的转型路径，涵盖客户数据治理、内容自动化与效果衡量。",
+    "author": "Tung Tran（MBA）",
+    "publisher": "VNEconomics 与 Marketing2Student 生态系统",
+    "pages": "开放 PDF 专著"
+  },
+  "emarketing-the-essential-guide-to-marketing-in-a-digital-world": {
+    "title": "eMarketing：数字世界营销必备指南",
+    "short_description": "Rob Stokes 编写的综合性开源数字营销教材，涵盖 SEO、Google Ads、UX/UI、社交媒体与转化分析等实用基础。",
+    "author": "Rob Stokes & Red and Yellow Creative School of Business",
+    "publisher": "Red & Yellow School of Business",
+    "pages": "580 页（开放电子书）"
+  },
+  "launch-advertising-and-promotion-in-real-time-open-textbook": {
+    "title": "Launch! 实时广告与整合传播",
+    "short_description": "一部整合营销传播（IMC）开放教材，以贯穿全书的案例，引导学生学习创意信息开发、媒介策划、公关与活动评估。",
+    "author": "Michael Solomon、Lisa Duke Cornell、Amit Nizan",
+    "publisher": "Saylor Foundation / Open Textbook Library",
+    "pages": "462 页"
+  },
+  "digital-marketing-the-gioi-ao-tao-dong-tien-that-suc-manh-cua-viec-xay-dung-tuong-tac-tren-cac-nen-tang-so-philip-kotler-marc-oliver-opresnik-svend-hollensen-hanh-phan-dich": {
+    "title": "社交媒体营销：在数字平台上构建互动、将流量转化为收益",
+    "short_description": "由菲利普·科特勒、Marc Oliver Opresnik 与 Svend Hollensen 合著，系统讲解如何以数字互动策略将线上社群势能转化为可持续收入。",
+    "author": "Philip Kotler、Marc Oliver Opresnik、Svend Hollensen（译者：Hanh Phan）"
+  },
+  "digital-marketing-tu-chien-luoc-den-thuc-thi-nen-tang-thanh-cong-cho-chien-dich-marketing-thoi-dai-so-ha-anh-tuan-va-nh-ng-khac": {
+    "title": "数字营销：从战略到执行——数字时代营销活动的成功基石",
+    "short_description": "提供贯通战略规划与活动实操的端到端数字营销框架，帮助从业者掌握数字工具与媒介效率。",
+    "author": "Ha Anh Tuan 等"
+  },
+  "digital-marketing-cho-doanh-nghiep-nho-avery-swartz-phi-mai-dich": {
+    "title": "小企业数字营销指南",
+    "short_description": "Avery Swartz 的精简实用指南，帮助小企业在资源有限的条件下搭建网站、优化社交渠道并提升线上销售。",
+    "author": "Avery Swartz（译者：Phi Mai）"
+  },
+  "tri-tue-nhan-tao-trong-marketing-katie-king-le-tuong-van-dich": {
+    "title": "人工智能营销应用",
+    "short_description": "Katie King 的全面指南，帮助营销人掌握 AI 核心原理，将人工智能融入营销战略、优化运营并保持竞争优势。",
+    "author": "Katie King（译者：Le Tuong Van）"
+  },
+  "ai-trong-marketing-tri-tue-nhan-tao-da-thay-doi-nganh-quang-cao-dich-vu-va-ban-hang-nhu-the-nao-peter-gentsch-le-dung-dich": {
+    "title": "AI 营销：人工智能如何改变广告、服务与销售",
+    "short_description": "Peter Gentsch 探讨人工智能如何通过自动化客户画像与数据驱动的媒介策划，重塑广告、客户服务与销售。",
+    "author": "Peter Gentsch（译者：Le Dung）"
+  },
+  "chien-luoc-digital-marketing-trong-ky-nguyen-tri-tue-nhan-tao-frederick-vallaeys-vu-thu-hien-dich": {
+    "title": "AI 世界中的数字营销",
+    "short_description": "Frederick Vallaeys 分析付费与数字营销走向自动化的转变，指导从业者如何监督 AI 算法并提升人的战略价值。",
+    "author": "Frederick Vallaeys（译者：Vu Thu Hien）"
+  },
+  "metaverse-tai-dinh-hinh-khong-gian-marketing-zhao-guang-yi-van-khanh-dich": {
+    "title": "元宇宙：重塑营销空间",
+    "short_description": "探讨元宇宙如何连接现实与虚拟世界、重构营销环境，打造沉浸式品牌体验。",
+    "author": "Zhao Guang-Yi（译者：Van Khanh）"
+  },
+  "marketing-de-canh-tranh-tu-chau-a-vuon-ra-the-gioi-trong-ky-nguyen-tieu-dung-so": {
+    "title": "竞争力营销：数字消费时代从亚洲走向世界",
+    "short_description": "菲利普·科特勒、Hermawan Kartajaya 与 Hooi Den Huan 分析亚洲企业如何借助数字化转型与区域活力参与全球竞争。",
+    "author": "Philip Kotler"
+  },
+  "marketing-trong-cuoc-cach-mang-cong-nghe-4-0": {
+    "title": "第四次工业革命中的营销",
+    "short_description": "探讨工业 4.0 技术下营销实践的结构性变革，指导企业与从业者适应快速的技术冲击。",
+    "author": "待更新"
+  },
+  "quan-tri-marketing-philip-kotler-15th-edition": {
+    "title": "营销管理（第 15 版）",
+    "short_description": "菲利普·科特勒与凯文·莱恩·凯勒的经典教材，融汇现代营销管理的理论与实践，涵盖战略规划、市场分析与可持续价值创造。",
+    "author": "Philip Kotler"
+  },
+  "kotler-ban-ve-tiep-thi": {
+    "title": "科特勒谈营销",
+    "short_description": "菲利普·科特勒对现代营销思想的经典提炼，助力高管与营销人掌握 STP、4P 与长期客户价值创造。",
+    "author": "Philip Kotler"
+  },
+  "10-sai-lam-chet-nguoi-trong-tiep-thi-cac-dau-hieu-va-giai-phap": {
+    "title": "营销十宗罪：征兆与对策",
+    "short_description": "菲利普·科特勒指出导致营销失败的十大常见战略误区，并给出早期诊断征兆与可行的补救方案。",
+    "author": "Philip Kotler"
+  },
+  "phieu-luu-trong-the-gioi-marketing": {
+    "title": "我的营销人生",
+    "short_description": "菲利普·科特勒的自传式随笔集，记录其学术历程、战略洞见以及营销基础概念的演进。",
+    "author": "Philip Kotler"
+  },
+  "tiep-thi-4-0": {
+    "title": "营销革命 4.0：从传统到数字",
+    "short_description": "菲利普·科特勒、Hermawan Kartajaya 与 Iwan Setiawan 的里程碑框架，解读从认知到品牌拥护的互联客户旅程。",
+    "author": "Philip Kotler、Hermawan Kartajaya、Iwan Setiawan"
+  },
+  "thau-hieu-tiep-thi-tu-a-den-z-80-khai-niem-nha-quan-ly-can-biet": {
+    "title": "营销洞察 A 到 Z：经理人必知的 80 个概念",
+    "short_description": "菲利普·科特勒以 A 到 Z 的方式精炼阐述 80 个核心营销原理，专为管理者、学生与商业决策者而作。",
+    "author": "Philip Kotler"
+  },
+  "branding-4-0": {
+    "title": "品牌 4.0",
+    "short_description": "菲利普·科特勒等作者探讨工业 4.0 下品牌建设的演变，指导营销人连接互联消费者并打造持久品牌资产。",
+    "author": "Philip Kotler"
+  },
+  "cuon-marketing-research-cua-alvin-burns-500-trang-ban-mau-dep": {
+    "title": "营销调研",
+    "short_description": "Alvin C. Burns 的基础教材，为设计、收集与分析市场调研数据提供严谨的方法框架，支持管理决策。",
+    "author": "Alvin Burns"
+  },
+  "nang-luc-quan-tri-marketing-cua-cac-doanh-nghiep-nho-va-vua-nganh-hang-tieu-dung-tai-t-p-ho-chi": {
+    "title": "胡志明市消费品行业中小企业的营销管理能力：现状与对策",
+    "short_description": "一部研究专著，评估胡志明市消费品行业中小企业的营销管理能力现状，并提出战略提升方案。",
+    "author": "Pham Hung Cuong",
+    "publisher": "胡志明市国家大学出版社",
+    "pages": "118 页"
+  },
+  "quan-tri-marketing-hien-dai-dinh-huong-moi-quan-he-2016": {
+    "title": "现代营销管理：关系导向",
+    "short_description": "融合当代关系营销理论与来自越南企业的应用型商业案例。",
+    "author": "Luu Dan Tho、Cao Minh Nhut",
+    "publisher": "财政出版社",
+    "pages": "306 页"
+  },
+  "quan-tri-marketing-2012": {
+    "title": "营销管理",
+    "short_description": "一部综合性学术参考书，涵盖从营销战略制定到运营执行，适合本科生、MBA 学员与企业管理者。",
+    "author": "Nguyen Van Dung 等",
+    "publisher": "劳动出版社",
+    "pages": "394 页"
+  },
+  "giao-trinh-quan-tri-marketing-2012": {
+    "title": "营销管理教程",
+    "short_description": "标准大学教材，为市场分析、战略规划、实施与营销控制奠定系统的理论基础。",
+    "author": "Pham Thi Huyen、Truong Dinh Chien",
+    "publisher": "越南教育出版社",
+    "pages": "251 页"
+  },
+  "chien-luoc-marketing-thuc-chien-2025": {
+    "title": "实战营销战略",
+    "short_description": "Dan White 提供结构化、可视化的路线图，用于规划并执行真实营销战略，连接学术理论与商业增长。",
+    "author": "Dan White（译者：Nguyen Son Thanh）",
+    "publisher": "工贸出版社",
+    "pages": "239 页"
+  },
+  "doanh-nghiep-cong-hien-2024": {
+    "title": "正向营销：构建更美好世界的企业社会营销战略",
+    "short_description": "阐述六种企业社会营销战略框架，帮助企业将社会影响力举措与可持续经营绩效相结合。",
+    "author": "Philip Kotler、David Hessekiel、Nancy R. Lee（译者：Nguyen Thuy Khanh Chuong）",
+    "publisher": "工贸出版社",
+    "pages": "350 页"
+  },
+  "ban-hang-5-0-2023": {
+    "title": "未来的客户（销售 5.0）",
+    "short_description": "Blake Morgan 以战略视角解读购买心理、行为变迁与无摩擦客户体验设计，培养持久的品牌忠诚度。",
+    "author": "Blake Morgan（译者：Nguyen Huu Tai、Truong Ben Ha）",
+    "publisher": "工贸出版社",
+    "pages": "303 页"
+  },
+  "chien-luoc-marketing-hoan-thien-he-thong-ban-le-tai-viet-nam-2009": {
+    "title": "营销战略：完善越南零售体系",
+    "short_description": "结合零售营销战略的理论基础与越南国内贸易的实际发展，提出现代分销改革方案。",
+    "author": "Ngo Cong Thanh",
+    "publisher": "劳动出版社",
+    "pages": "147 页"
+  },
+  "digital-marketing-cho-nha-quan-ly-2025": {
+    "title": "管理者的数字营销：精益营销，高效经营（2025 版）",
+    "short_description": "凝聚 Quan Vo 15 年从业经验，帮助管理者以精益数字营销原则优化预算、消除无效支出。",
+    "author": "Quan Vo",
+    "publisher": "世界出版社",
+    "pages": "251 页"
+  },
+  "digital-marketing-danh-cho-nguoi-moi-2024": {
+    "title": "数字营销入门",
+    "short_description": "一本易读的入门手册，梳理战略规划、社交媒体执行与互联网营销优化的核心概念。",
+    "author": "Benjamin Sweeney（译者：Hoang Huan）",
+    "publisher": "胡志明市综合出版社",
+    "pages": "485 页"
+  },
+  "marketing-trong-ky-nguyen-so-2024": {
+    "title": "数字时代的营销",
+    "short_description": "系统梳理核心数字工具与策略，涵盖 SEO、社交媒体与电子商务，将技术能力与消费者行为变化相连接。",
+    "author": "Alan Charlesworth（译者：Nha Phong）",
+    "publisher": "清化出版社",
+    "pages": "213 页"
+  },
+  "thong-thao-digital-marketing-2024": {
+    "title": "精通数字营销",
+    "short_description": "Damian Ryan 的综合指南，帮助营销人掌握数字战略、评估线上媒体渠道并开展高效的获客活动。",
+    "author": "Damian Ryan（译者：Cam Thanh）",
+    "publisher": "洪德出版社",
+    "pages": "502 页"
+  },
+  "digital-marketing-cho-nha-quan-ly-2023": {
+    "title": "管理者的数字营销：精益营销，高效经营",
+    "short_description": "基于 Quan Vo 15 年一线经验，介绍用于预算优化与社交品牌建设的精益数字营销框架。",
+    "author": "Quan Vo",
+    "publisher": "世界出版社",
+    "pages": "251 页"
+  },
+  "digital-marketing-thuc-chien-2023": {
+    "title": "数字营销实战",
+    "short_description": "提供开展线上营销活动的系统方法，将品牌资产建设与效果导向的社交媒体执行相融合。",
+    "author": "多位作者（译者：Nguyen Nhien）",
+    "publisher": "劳动出版社",
+    "pages": "294 页"
+  },
+  "digital-marketing-2020": {
+    "title": "数字营销：上通营销原理，下精数字工具",
+    "short_description": "帮助学生与初级营销人将核心营销原理与数字平台实操相连接，规划清晰的职业路径。",
+    "author": "Nguyen Hong Ly",
+    "publisher": "世界出版社",
+    "pages": "178 页"
+  },
+  "xu-huong-marketing-tat-yeu-trong-thoi-dai-4-0-2019": {
+    "title": "4.0 时代营销的必然趋势",
+    "short_description": "汇集多维视角，探讨第四次工业革命技术下营销、电子商务与品牌建设范式的转变。",
+    "author": "多位作者（译者：Nguyen Nhien）",
+    "publisher": "劳动出版社",
+    "pages": "315 页"
+  },
+  "tiep-thi-so-tu-a-den-z-2015": {
+    "title": "数字营销从 A 到 Z",
+    "short_description": "Damian Ryan 的基础指南，涵盖数字战略规划以及 SEO、付费搜索、社交媒体与邮件营销等核心执行渠道。",
+    "author": "Damian Ryan（译者：Thao Nguyen）",
+    "publisher": "劳动出版社",
+    "pages": "551 页"
+  },
+  "thuong-hieu-buoc-qua-thao-tung-de-chua-lanh-2026": {
+    "title": "品牌：超越操控，走向疗愈",
+    "short_description": "将深层心理学应用于品牌管理，探索消费者的无意识动机，建立真诚的人际连接而非情感操控。",
+    "author": "Nguyen Khoa Hong Thanh",
+    "publisher": "年轻出版社",
+    "pages": "253 页"
+  },
+  "xay-dung-thuong-hieu-ca-nhan-da-kenh-2026": {
+    "title": "打造全渠道个人品牌",
+    "short_description": "为营销人与专业人士提供定位框架，打造跨平台一致的个人品牌，将专业能力转化为可持续的商业价值。",
+    "author": "Vo Gioi、Do Boi Boi（译者：Trangdvh）",
+    "publisher": "劳动出版社",
+    "pages": "343 页"
+  },
+  "brand-flow-cham-chay-lan-toa-2025": {
+    "title": "品牌之流：触动、流动、扩散——以水的思维建设品牌",
+    "short_description": "以流水为隐喻重新诠释现代品牌建设，强调适应韧性、情感共鸣与动荡市场中的可持续价值扩散。",
+    "author": "An Dang",
+    "publisher": "工贸出版社",
+    "pages": "261 页"
+  },
+  "nhung-ngo-nhan-ve-xay-dung-thuong-hieu-2024": {
+    "title": "品牌迷思：澄清误解，成为品牌专家",
+    "short_description": "破除将品牌等同于标志或广告活动等常见误区，奠定严谨而长期的品牌管理基础。",
+    "author": "Simon Bailey、Andy Milligan（译者：Bui Thu Ha）",
+    "publisher": "工贸出版社",
+    "pages": "321 页"
+  },
+  "22-quy-luat-bat-bien-trong-xay-dung-thuong-hieu-2023": {
+    "title": "品牌 22 律与互联网品牌 11 律",
+    "short_description": "艾·里斯与劳拉·里斯的经典之作，总结线下与线上市场中品牌定位、品类聚焦与差异化的恒久法则。",
+    "author": "Al Ries & Laura Ries（译者：Minh Huong 等；审校：Tuong Van）",
+    "publisher": "工贸出版社",
+    "pages": "347 页"
+  },
+  "chien-luoc-xa-xi-2023": {
+    "title": "奢侈品战略：打破营销法则，打造奢侈品牌",
+    "short_description": "让-诺埃尔·卡普费雷尔与文森特·巴斯蒂安解读奢侈品的经济学与符号学，展示高端品牌如何有意反转大众营销法则。",
+    "author": "J.N. Kapferer、V. Bastien（译者：Quang Thieu）",
+    "publisher": "工贸出版社",
+    "pages": "645 页"
+  },
+  "brand-bricks-xay-dung-thuong-hieu-tu-nhung-vien-gach-dau-tien-2019": {
+    "title": "Brand & Bricks：从第一块砖开始建设品牌",
+    "short_description": "一本基础手册，逐步引导营销人与创始人从最初的品牌定位架构，走向一致的视觉与语言识别执行。",
+    "author": "Rio Book（编辑：Nguyet Anh 等）",
+    "publisher": "劳动出版社",
+    "pages": "319 页"
+  },
+  "xay-dung-thuong-hieu-ca-nhan-trong-thoi-dai-so-2019": {
+    "title": "数字时代的个人品牌建设",
+    "short_description": "展示如何运用战略定位原理塑造可信的职业形象、拓展人脉，并增强线上职业竞争力。",
+    "author": "Dawn Graham（译者：Le Thanh Tuan）",
+    "publisher": "劳动出版社",
+    "pages": "478 页"
+  },
+  "hanh-vi-nguoi-tieu-dung-2023": {
+    "title": "消费者行为：营销人的基础知识",
+    "short_description": "涵盖核心心理与行为理论，帮助学生与从业者解读购买动机，设计响应式营销战略。",
+    "author": "Nguyen Thi Hoang Yen",
+    "publisher": "信息与传媒出版社",
+    "pages": "166 页"
+  },
+  "hanh-vi-nguoi-tieu-dung-2013": {
+    "title": "消费者行为学",
+    "short_description": "系统梳理支配消费者选择的心理、社会文化与决策过程框架，为循证的市场细分与定位提供依据。",
+    "author": "Nguyen Xuan Lan、Pham Thi Lan Huong、Duong Thi Lien Ha",
+    "publisher": "财政出版社",
+    "pages": "xi, 366 页"
+  },
+  "thao-tung-tam-ly-trong-marketing-2024": {
+    "title": "营销中的心理操控",
+    "short_description": "剖析说服性营销策略背后的认知偏差与行为机制，厘清说服与操控之间的伦理界限。",
+    "author": "Michael Kamins（译者：Bui Thi Thu Huong）",
+    "publisher": "劳动出版社",
+    "pages": "355 页"
+  },
+  "phan-tich-tam-ly-hanh-vi-khach-hang-2023": {
+    "title": "客户行为心理分析：读懂买家、提升体验、促成订单",
+    "short_description": "提供解读购买动机、提升客户体验触点并改善商业转化效果的分析框架。",
+    "author": "Vu Vinh Mai（译者：Huyen Trang）",
+    "publisher": "工贸出版社",
+    "pages": "330 页"
+  },
+  "hanh-vi-khach-hang-2017": {
+    "title": "客户行为学",
+    "short_description": "一部学术参考书，综合购买决策、偏好形成与消费心理的基础理论，服务于战略营销规划。",
+    "author": "Vo Thi Ngoc Thuy 等",
+    "publisher": "胡志明市国家大学出版社",
+    "pages": "xviii, 259 页"
+  },
+  "nghien-cuu-marketing-2016": {
+    "title": "营销调研：理论与实务",
+    "short_description": "结构清晰的大学教材，详述研究设计、抽样、数据收集与统计分析，支持严谨的管理决策。",
+    "author": "Nguyen Thi Hoang Yen",
+    "publisher": "信息与传媒出版社",
+    "pages": "201 页"
+  },
+  "nghien-cuu-thi-truong-2014": {
+    "title": "市场调研：务实战略",
+    "short_description": "介绍以决策为导向的实用市场调研方法，帮助营销人获取可靠的实证洞察并制定稳健的商业战略。",
+    "author": "Uyen Minh",
+    "publisher": "劳动与社会出版社",
+    "pages": "291 页"
+  },
+  "luat-thuong-mai-dien-tu-nam-2025-2026": {
+    "title": "2025 年电子商务法",
+    "short_description": "由国家政治出版社于 2026 年出版的官方法规文本，汇编越南关于数字商务、平台治理与网络营销的法律框架。",
+    "author": "国家政治出版社",
+    "publisher": "国家政治出版社",
+    "pages": "63 页"
+  },
+  "cam-nang-huong-dan-ban-hang-qua-san-thuong-mai-dien-tu-2025": {
+    "title": "电商平台销售实用手册",
+    "short_description": "分步操作指南，详解主要电商平台上的店铺搭建、商品陈列、履约流程与转化优化。",
+    "author": "Dinh Sy Minh Lang、Nguyen Ngoc Linh、Nguyen Dinh Ly Duc",
+    "publisher": "工贸出版社",
+    "pages": "249 页"
+  },
+  "ung-dung-chatgpt-trong-thuong-mai-dien-tu-2025": {
+    "title": "ChatGPT 在电子商务中的应用",
+    "short_description": "展示如何将 ChatGPT 作为电商战略助手，应用于市场调研、选品、说服性商品文案、客户服务与跨境拓展。",
+    "author": "Kua-Jing Tang Bohu（译者：Lan Phuong）",
+    "publisher": "工贸出版社",
+    "pages": "467 页"
+  },
+  "jeff-bezos-ga-phu-thuy-nganh-thuong-mai-dien-tu-2025": {
+    "title": "杰夫·贝索斯：电子商务“奇才”",
+    "short_description": "追溯杰夫·贝索斯将线上书店发展为亚马逊的战略原则，呈现客户至上与零售商业模式创新的持久启示。",
+    "author": "The Gurus（审校：Nguyen Hoang Phuong）",
+    "publisher": "洪德出版社",
+    "pages": "283 页"
+  },
+  "thuong-mai-dien-tu-2024": {
+    "title": "电子商务（2024 版）",
+    "short_description": "一部学术教材，系统组织电子商务核心概念，涵盖平台运营、数字商业模式、支付系统与网络营销战略。",
+    "author": "Ao Thu Hoai、Nguyen Viet Khoi（联合主编）",
+    "publisher": "信息与传媒出版社",
+    "pages": "438 页"
+  },
+  "phap-luat-ve-hoat-dong-moi-gioi-thuong-mai-dien-tu-2024": {
+    "title": "电子商务中介活动法律制度",
+    "short_description": "分析越南规范电子商务中介机构的监管框架，帮助学生与平台运营者管理法律风险并确保合规。",
+    "author": "Nguyen Ngoc Anh、Nguyen Ngoc Yen",
+    "publisher": "司法出版社",
+    "pages": "331 页"
+  },
+  "nhap-mon-thuong-mai-dien-tu-2024": {
+    "title": "电子商务入门",
+    "short_description": "一本基础指南，介绍数字商务架构、线上经营规划、电子交易与系统的数字营销执行。",
+    "author": "Bui Van Danh",
+    "publisher": "财政出版社",
+    "pages": "269 页"
+  },
+  "nhung-dieu-can-biet-ve-phat-trien-ung-dung-va-quan-ly-hoat-dong-thuong-mai-dien-tu-2023": {
+    "title": "电子商务发展、应用与管理须知",
+    "short_description": "Nguyen Thi Thanh Thao 以通俗的问答形式撰写，阐明越南电子商务的运营基础与监管合规要点。",
+    "author": "Nguyen Thi Thanh Thao",
+    "publisher": "工贸出版社",
+    "pages": "282 页"
+  },
+  "giao-trinh-thuong-mai-dien-tu-can-ban-2015": {
+    "title": "电子商务基础教程",
+    "short_description": "综合性大学教材，涵盖理论基础、数字商业模式、技术基础设施、电子支付与网络营销。",
+    "author": "Tran Van Hoe（主编）",
+    "publisher": "国民经济大学出版社",
+    "pages": "447 页"
+  },
+  "thuong-mai-dien-tu-2015": {
+    "title": "电子商务",
+    "short_description": "提供数字商业模式、线上获客渠道以及端到端电商销售优化的基础知识。",
+    "author": "Ao Thu Hoai、Nguyen Viet Khoi",
+    "publisher": "信息与传媒出版社",
+    "pages": "425 页"
+  },
+  "thuong-mai-dien-tu-2013": {
+    "title": "电子商务手册",
+    "short_description": "Nguyen Van Hung 及合作者编写的 658 页大型参考书，详述线上企业的理论原理与运营流程。",
+    "author": "Nguyen Van Hung 等",
+    "publisher": "胡志明市经济出版社",
+    "pages": "658 页"
+  },
+  "he-thong-van-ban-quan-ly-nha-nuoc-ve-thuong-mai-dien-tu-2012": {
+    "title": "电子商务国家管理法规汇编",
+    "short_description": "汇编越南规范电子商务的主要法令与国家管理文件，供数字商务从业者作法律参考。",
+    "author": "Le Duc Linh、Ton Nu Thanh Binh（编辑）",
+    "publisher": "工贸出版社",
+    "pages": "423 页"
+  },
+  "kinh-doanh-truc-tuyen-2012": {
+    "title": "线上经营：优化电子商务工具",
+    "short_description": "介绍电商平台的核心框架与优化方法，打造可持续、高绩效的线上零售运营。",
+    "author": "Nguyen Dang Tuan Minh",
+    "publisher": "民智出版社",
+    "pages": "155 页"
+  },
+  "marketing-nguoc-2026": {
+    "title": "逆向营销",
+    "short_description": "Jennifer R. Farmer 提出逆向的战略规划视角，促使营销人与学生重新思考传统的市场进入假设，实现可持续增长。",
+    "author": "Jennifer R. Farmer（译者：Nguyen Thao Nguyen）",
+    "publisher": "劳动出版社",
+    "pages": "287 页"
+  },
+  "marketing-my-pham-2026": {
+    "title": "化妆品营销：美妆行业的战略与创新",
+    "short_description": "深入剖析竞争激烈的全球化妆品与美妆行业中的品牌定位、产品叙事与创新战略。",
+    "author": "Lindsay Karchin、Delphine Horvath（译者：Thanh Trung）",
+    "publisher": "洪德出版社",
+    "pages": "215 页"
+  },
+  "tao-bao-va-lieu-linh-trong-marketing-2026": {
+    "title": "大胆营销：品牌助推，业绩跃升",
+    "short_description": "提出创意框架与“大胆指数”，帮助品牌突破 AI 内容泛滥的信息流，实现独特的商业突破。",
+    "author": "Mark W. Schaefer（译者：Trang Anh）",
+    "publisher": "工贸出版社",
+    "pages": "387 页"
+  },
+  "marketing-sales-chien-luoc-thu-hut-va-chuyen-doi-khi-kinh-doanh-chuyen-mon-2025": {
+    "title": "营销与销售：专业型业务的吸引与转化战略",
+    "short_description": "连接营销定位与顾问式销售，帮助知识型专业人士吸引理想客户并保持高转化率。",
+    "author": "Linh Phan",
+    "publisher": "民智出版社",
+    "pages": "165 页"
+  },
+  "viral-24-7-2025": {
+    "title": "营销与公关新规则（Viral 24/7）",
+    "short_description": "大卫·米尔曼·斯科特的经典实务指南，阐述组织如何通过数字内容、社交媒体与实时公关直接连接受众。",
+    "author": "David Meerman Scott（译者：Thien Kim、Thanh Tram）",
+    "publisher": "年轻出版社",
+    "pages": "451 页"
+  },
+  "diem-cham-tuyet-voi-2025": {
+    "title": "卓越触点：连接 AI 与营销，引领潮流",
+    "short_description": "探讨如何在客户旅程触点中融入人工智能，提升数字营销活动的精准度与竞争响应力。",
+    "author": "Hannah D. Walters、Rachel M. Hammond（译者：Duc Chien）",
+    "publisher": "工贸出版社",
+    "pages": "426 页"
+  },
+  "marketing-tinh-gon-2025": {
+    "title": "精益营销：更多利润，更少广告",
+    "short_description": "阐述九大精益营销原则，将直接响应文案与严谨的 LTV、CAC 管理相结合，在不浪费广告支出的前提下实现利润最大化。",
+    "author": "Allan Dib（译者：An Du）",
+    "publisher": "工贸出版社",
+    "pages": "463 页"
+  },
+  "marketing-metrics-chi-so-do-luong-trong-marketing-2025": {
+    "title": "营销量化指标",
+    "short_description": "系统梳理核心营销量化指标，帮助学生与管理者评估活动投资回报、严谨分配预算并做出数据驱动的决策。",
+    "author": "Paul W. Farris 等（译者：Hai Dinh）",
+    "publisher": "工贸出版社",
+    "pages": "519 页"
+  }
+}

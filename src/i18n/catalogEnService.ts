@@ -28,6 +28,9 @@ export interface EnglishToolEntry {
 export interface EnglishBookEntry {
   title?: string;
   short_description: string;
+  author?: string;
+  publisher?: string;
+  pages?: string;
 }
 
 export interface EnglishCatalogBundle {
@@ -39,13 +42,27 @@ export interface EnglishCatalogBundle {
 
 let cachedCatalogEn: EnglishCatalogBundle | null = null;
 let loadingCatalogEnPromise: Promise<void> | null = null;
+let cachedBooksZh: Record<string, EnglishBookEntry> | null = null;
 
+const isTranslationReady = (lang: SupportedLanguage) =>
+  Boolean(cachedCatalogEn) && (lang !== 'zh' || Boolean(cachedBooksZh));
+
+/** Tải bản dịch EN; ở giao diện tiếng Trung tải thêm bản dịch ZH của Thư viện sách. */
 export function ensureEnglishCatalogLoaded(): Promise<void> {
-  if (cachedCatalogEn) return Promise.resolve();
+  if (isTranslationReady(getLanguage())) return Promise.resolve();
   if (!loadingCatalogEnPromise) {
-    loadingCatalogEnPromise = import('../data/catalog.en.json')
-      .then((mod) => {
+    const loadBooksZh =
+      getLanguage() === 'zh' && !cachedBooksZh
+        ? import('../data/booksCatalog.zh.json')
+            .then((mod) => {
+              cachedBooksZh = (mod.default || mod) as Record<string, EnglishBookEntry>;
+            })
+            .catch(() => undefined) // Lỗi thì sách hiển thị bản tiếng Anh.
+        : Promise.resolve();
+    loadingCatalogEnPromise = Promise.all([import('../data/catalog.en.json'), loadBooksZh])
+      .then(([mod]) => {
         cachedCatalogEn = (mod.default || mod) as unknown as EnglishCatalogBundle;
+        loadingCatalogEnPromise = null;
         if (typeof window !== 'undefined') {
           window.dispatchEvent(new CustomEvent(CATALOG_EN_LOADED_EVENT));
         }
@@ -64,7 +81,7 @@ let catalogEnTried = false;
  * giữ mãi tên tiếng Việt. Tải lỗi thì vẫn cho vẽ bằng tiếng Việt.
  */
 export function suspendUntilEnglishCatalog(lang: SupportedLanguage): void {
-  if (lang === 'vi' || cachedCatalogEn || catalogEnTried) return;
+  if (lang === 'vi' || isTranslationReady(lang) || catalogEnTried) return;
   throw ensureEnglishCatalogLoaded().then(() => {
     catalogEnTried = true;
   });
@@ -891,11 +908,15 @@ export function localizeBook(book: MarketingBook, lang?: SupportedLanguage): Mar
     void ensureEnglishCatalogLoaded();
   }
   const enEntry = cachedCatalogEn?.books?.[book.slug];
+  const entry = (active === 'zh' && cachedBooksZh?.[book.slug]) || enEntry;
   const locCat = active === 'zh' ? BOOK_CATEGORIES_ZH[book.category_slug] || BOOK_CATEGORIES_EN[book.category_slug] : BOOK_CATEGORIES_EN[book.category_slug];
   return {
     ...book,
-    title: enEntry?.title || book.title,
-    short_description: enEntry?.short_description || book.short_description,
+    title: entry?.title || book.title,
+    short_description: entry?.short_description || book.short_description,
+    author: entry?.author || book.author,
+    publisher: entry?.publisher || book.publisher,
+    pages: entry?.pages || book.pages,
     category_name: locCat?.name || book.category_name,
   };
 }

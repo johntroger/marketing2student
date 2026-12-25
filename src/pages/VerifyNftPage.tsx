@@ -13,13 +13,14 @@ import {
   getBookNftByVerifyCode,
   syncBookNftsFromFirestore,
 } from '../services/bookNftRegistryService';
-import { handleBookCoverError, resolveBookCover } from '../services/booksCatalogCore';
+import { getStaticMarketingBooks, handleBookCoverError, resolveBookCover } from '../services/booksCatalogCore';
 import { fetchNftByVerifyCode, type M2sUserNft } from '../services/web3Service';
 import { useSEO } from '../utils/useSEO';
+import { localizeBook } from '../i18n/catalogEnService';
 import { useTranslation } from '../i18n/LanguageContext';
 
 export const VerifyNftPage: React.FC = () => {
-  const { tx } = useTranslation();
+  const { tx, lang } = useTranslation();
   const { code = '' } = useParams<{ code: string }>();
   const [nft, setNft] = useState<M2sUserNft | null>(null);
   const [loading, setLoading] = useState(true);
@@ -89,6 +90,12 @@ export const VerifyNftPage: React.FC = () => {
     };
   }, [code]);
 
+  // Tên trên chứng nhận lưu theo ngôn ngữ lúc đúc; sách trong thư viện hiển thị theo ngôn ngữ đang xem.
+  const catalogBook = nft?.bookSlug ? getStaticMarketingBooks().find((b) => b.slug === nft.bookSlug) : undefined;
+  const bookTitle = catalogBook && localizeBook(catalogBook, lang).title;
+  const nftTitle = bookTitle
+    ? tx({ vi: `Sách NFT Độc bản 1/1: ${bookTitle}`, en: `1-of-1 Book NFT: ${bookTitle}`, zh: `1/1 限量图书 NFT：${bookTitle}` })
+    : nft?.title;
   const isBookNft = nft?.nftType === 'book' || code.toUpperCase().startsWith('M2S-BOOK-');
   const { src: coverSrc, isFallbackLogo } = resolveBookCover(nft?.coverImage);
   const hasErc721Contract =
@@ -138,7 +145,7 @@ export const VerifyNftPage: React.FC = () => {
                 <div className="w-20 h-28 rounded-xl bg-slate-50 border border-slate-200 overflow-hidden flex items-center justify-center p-1.5 shrink-0">
                   <img
                     src={coverSrc}
-                    alt={nft.title}
+                    alt={nftTitle}
                     onError={handleBookCoverError}
                     className={isFallbackLogo ? 'w-full h-full object-contain p-2' : 'w-full h-full object-contain'}
                   />
@@ -167,7 +174,7 @@ export const VerifyNftPage: React.FC = () => {
                   </span>
                 </span>
                 <h1 className="text-lg sm:text-xl font-extrabold text-ink-900 leading-snug">
-                  {nft.title}
+                  {nftTitle}
                 </h1>
               </div>
             </div>
