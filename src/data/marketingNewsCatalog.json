@@ -1,7 +1,107 @@
 {
-  "generated_at": "2026-12-24T00:45:58.588Z",
-  "count": 14,
+  "generated_at": "2026-12-25T00:43:49.498Z",
+  "count": 15,
   "items": [
+    {
+      "slug": "tin-marketing-ngay-2026-12-25",
+      "published_at": "2026-12-25T07:50:00+07:00",
+      "reading_minutes": 6,
+      "author_name": "Marketing2Student Editorial Team",
+      "cadence": "daily",
+      "period_key": "2026-12-25",
+      "period_range": {
+        "from": "2026-12-25",
+        "to": "2026-12-25"
+      },
+      "focus_tags": [
+        "thuong-hieu-chien-dich",
+        "thuong-mai-dien-tu-social",
+        "ai-martech",
+        "chinh-sach-bao-mat-du-lieu"
+      ],
+      "chart_count": 1,
+      "vi": {
+        "title": "Tin Marketing 25/12: City Sale Metro Bến Thành, sự cố Yotpo và AI mua sắm",
+        "excerpt": "TP.HCM khai mạc City Sale 2026 tại ga Metro Bến Thành; Casio cảnh báo sự cố dữ liệu qua Yotpo và Amazon mở tích hợp trợ lý AI Instinct.",
+        "tldr": "Sở Công Thương TP.HCM khai mạc City Sale 2026 với hơn 500 thương hiệu tại ga Metro Bến Thành. Ở quốc tế, Casio tạm ngưng Yotpo sau sự cố ảnh hưởng 1,35 triệu hồ sơ, còn Amazon hợp tác trợ lý AI Instinct nhưng giữ bước thanh toán qua Alexa.",
+        "seo_title": "Tin Marketing 25/12: City Sale Metro Bến Thành, sự cố Yotpo và AI mua sắm",
+        "seo_description": "TP.HCM khai mạc City Sale 2026 tại ga Metro Bến Thành; Casio cảnh báo sự cố dữ liệu qua Yotpo và Amazon mở tích hợp trợ lý AI Instinct.",
+        "kpi_strip": [
+          {
+            "label": "Thương hiệu tại City Sale TP.HCM",
+            "value": "500+",
+            "change": "Ưu đãi đến 80%, kéo dài tới 5/2/2027",
+            "trend": "up"
+          },
+          {
+            "label": "Hồ sơ ảnh hưởng vụ Casio–Yotpo",
+            "value": "1.35M",
+            "change": "Nhật Bản, Mỹ và Anh; chưa lộ thẻ",
+            "trend": "down"
+          },
+          {
+            "label": "Lưu lượng AI vào bán lẻ Mỹ",
+            "value": "+91%",
+            "change": "Cyber Monday 2026 so với cùng kỳ",
+            "trend": "up"
+          }
+        ]
+      },
+      "en": {
+        "title": "Marketing news, Dec 25: HCMC City Sale, Casio-Yotpo breach and AI shopping",
+        "excerpt": "Ho Chi Minh City opens City Sale 2026 at Ben Thanh Metro Station; Casio flags a Yotpo data incident and Amazon partners with AI assistant Instinct.",
+        "tldr": "Ho Chi Minh City launched City Sale 2026 with over 500 brands at Ben Thanh Metro Station. Globally, Casio paused Yotpo after an incident affecting 1.35 million records, while Amazon partnered with AI assistant Instinct while keeping checkout inside Alexa.",
+        "seo_title": "Marketing news, Dec 25: HCMC City Sale, Casio-Yotpo breach and AI shopping",
+        "seo_description": "Ho Chi Minh City opens City Sale 2026 at Ben Thanh Metro Station; Casio flags a Yotpo data incident and Amazon partners with AI assistant Instinct.",
+        "kpi_strip": [
+          {
+            "label": "Brands in HCMC City Sale",
+            "value": "500+",
+            "change": "Up to 80% off through Feb 5, 2027",
+            "trend": "up"
+          },
+          {
+            "label": "Records in Casio–Yotpo incident",
+            "value": "1.35M",
+            "change": "Japan, US and UK; no card data",
+            "trend": "down"
+          },
+          {
+            "label": "US retail AI referral traffic",
+            "value": "+91%",
+            "change": "Cyber Monday 2026, year over year",
+            "trend": "up"
+          }
+        ]
+      },
+      "zh": {
+        "title": "12月25日营销简报：胡志明市地铁促销、Casio数据事件与AI购物",
+        "excerpt": "胡志明市在滨城地铁站启动2026年City Sale；Casio披露Yotpo第三方数据事件，Amazon与AI购物助手Instinct合作。",
+        "tldr": "胡志明市在滨城地铁站启动City Sale 2026，吸引逾500个品牌。国际方面，Casio在涉及135万条记录的事件后暂停Yotpo服务；Amazon与AI助手Instinct合作，但结账仍须通过Alexa完成。",
+        "seo_title": "12月25日营销简报：胡志明市地铁促销、Casio数据事件与AI购物",
+        "seo_description": "胡志明市在滨城地铁站启动2026年City Sale；Casio披露Yotpo第三方数据事件，Amazon与AI购物助手Instinct合作。",
+        "kpi_strip": [
+          {
+            "label": "胡志明市City Sale参与品牌",
+            "value": "500+",
+            "change": "最高折扣80%，持续至2027年2月5日",
+            "trend": "up"
+          },
+          {
+            "label": "Casio–Yotpo事件涉及记录",
+            "value": "1.35M",
+            "change": "日本、美国与英国；未涉及支付卡",
+            "trend": "down"
+          },
+          {
+            "label": "美国零售网站AI引流增幅",
+            "value": "+91%",
+            "change": "2026年Cyber Monday同比",
+            "trend": "up"
+          }
+        ]
+      }
+    },
     {
       "slug": "tin-marketing-ngay-2026-12-24",
       "published_at": "2026-12-24T07:45:56+07:00",

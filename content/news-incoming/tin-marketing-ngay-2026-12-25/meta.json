@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-marketing-ngay-2026-12-25",
+  "published_at": "2026-12-25T07:50:00+07:00",
+  "reading_minutes": 6,
+  "author_name": "Marketing2Student Editorial Team",
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-25",
+    "period_range": {
+      "from": "2026-12-25",
+      "to": "2026-12-25"
+    },
+    "focus_tags": [
+      "thuong-hieu-chien-dich",
+      "thuong-mai-dien-tu-social",
+      "ai-martech",
+      "chinh-sach-bao-mat-du-lieu"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Thương hiệu tại City Sale TP.HCM",
+          "en": "Brands in HCMC City Sale",
+          "zh": "胡志明市City Sale参与品牌"
+        },
+        "value": "500+",
+        "change": {
+          "vi": "Ưu đãi đến 80%, kéo dài tới 5/2/2027",
+          "en": "Up to 80% off through Feb 5, 2027",
+          "zh": "最高折扣80%，持续至2027年2月5日"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Hồ sơ ảnh hưởng vụ Casio–Yotpo",
+          "en": "Records in Casio–Yotpo incident",
+          "zh": "Casio–Yotpo事件涉及记录"
+        },
+        "value": "1.35M",
+        "change": {
+          "vi": "Nhật Bản, Mỹ và Anh; chưa lộ thẻ",
+          "en": "Japan, US and UK; no card data",
+          "zh": "日本、美国与英国；未涉及支付卡"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Lưu lượng AI vào bán lẻ Mỹ",
+          "en": "US retail AI referral traffic",
+          "zh": "美国零售网站AI引流增幅"
+        },
+        "value": "+91%",
+        "change": {
+          "vi": "Cyber Monday 2026 so với cùng kỳ",
+          "en": "Cyber Monday 2026, year over year",
+          "zh": "2026年Cyber Monday同比"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "us-cyber-week-2026-spend",
+      "type": "bar",
+      "title": {
+        "vi": "Chi tiêu trực tuyến tại Mỹ theo ngày trong Cyber Week 2026",
+        "en": "US online spending by day during Cyber Week 2026",
+        "zh": "2026年Cyber Week美国分日线上消费额"
+      },
+      "subtitle": {
+        "vi": "Tổng 5 ngày đạt 48,6 tỷ USD (+9,9% so với cùng kỳ); công bố ngày 1/12/2026",
+        "en": "Five-day total reached $48.6 billion (+9.9% YoY); released December 1, 2026",
+        "zh": "五日总额达486亿美元（同比+9.9%）；2026年12月1日公布"
+      },
+      "unit": {
+        "vi": "tỷ USD",
+        "en": "USD billion",
+        "zh": "十亿美元"
+      },
+      "x_labels": {
+        "vi": [
+          "Lễ Tạ ơn",
+          "Black Friday",
+          "Cuối tuần (T7–CN)",
+          "Cyber Monday"
+        ],
+        "en": [
+          "Thanksgiving",
+          "Black Friday",
+          "Weekend (Sat–Sun)",
+          "Cyber Monday"
+        ],
+        "zh": [
+          "感恩节",
+          "黑色星期五",
+          "周末（周六至周日）",
+          "网络星期一"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Chi tiêu trực tuyến",
+            "en": "Online spending",
+            "zh": "线上消费额"
+          },
+          "values": [
+            7.1,
+            13.1,
+            12.8,
+            15.6
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Adobe Analytics, thông cáo báo chí ngày 1/12/2026",
+        "en": "Adobe Analytics press release, December 1, 2026",
+        "zh": "Adobe Analytics，2026年12月1日新闻稿"
+      },
+      "as_of": "2026-12-01"
+    }
+  ],
+  "title": {
+    "vi": "Tin Marketing 25/12: City Sale Metro Bến Thành, sự cố Yotpo và AI mua sắm",
+    "en": "Marketing news, Dec 25: HCMC City Sale, Casio-Yotpo breach and AI shopping",
+    "zh": "12月25日营销简报：胡志明市地铁促销、Casio数据事件与AI购物"
+  },
+  "excerpt": {
+    "vi": "TP.HCM khai mạc City Sale 2026 tại ga Metro Bến Thành; Casio cảnh báo sự cố dữ liệu qua Yotpo và Amazon mở tích hợp trợ lý AI Instinct.",
+    "en": "Ho Chi Minh City opens City Sale 2026 at Ben Thanh Metro Station; Casio flags a Yotpo data incident and Amazon partners with AI assistant Instinct.",
+    "zh": "胡志明市在滨城地铁站启动2026年City Sale；Casio披露Yotpo第三方数据事件，Amazon与AI购物助手Instinct合作。"
+  },
+  "tldr": {
+    "vi": "Sở Công Thương TP.HCM khai mạc City Sale 2026 với hơn 500 thương hiệu tại ga Metro Bến Thành. Ở quốc tế, Casio tạm ngưng Yotpo sau sự cố ảnh hưởng 1,35 triệu hồ sơ, còn Amazon hợp tác trợ lý AI Instinct nhưng giữ bước thanh toán qua Alexa.",
+    "en": "Ho Chi Minh City launched City Sale 2026 with over 500 brands at Ben Thanh Metro Station. Globally, Casio paused Yotpo after an incident affecting 1.35 million records, while Amazon partnered with AI assistant Instinct while keeping checkout inside Alexa.",
+    "zh": "胡志明市在滨城地铁站启动City Sale 2026，吸引逾500个品牌。国际方面，Casio在涉及135万条记录的事件后暂停Yotpo服务；Amazon与AI助手Instinct合作，但结账仍须通过Alexa完成。"
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "Sự cố dữ liệu Casio–Yotpo có làm lộ thông tin thẻ thanh toán không?",
+        "a": "Không. Theo thông cáo của Casio ngày 22/12/2026, hãng không lưu và không chia sẻ thông tin thẻ tín dụng với Yotpo; dữ liệu có nguy cơ bị lộ gồm họ tên, email và số điện thoại."
+      },
+      {
+        "q": "Người dùng trợ lý AI Instinct mua hàng Amazon có cần dùng hệ thống của Amazon không?",
+        "a": "Có ở bước thanh toán. Người dùng tại Mỹ có thể tìm sản phẩm mà không cần liên kết tài khoản Amazon trước, nhưng phải kết nối qua Alexa for Shopping để hoàn tất đơn hàng."
+      }
+    ],
+    "en": [
+      {
+        "q": "Did the Casio-Yotpo data incident expose payment card details?",
+        "a": "No. In its December 22, 2026 notice, Casio stated that credit card details are neither retained by Casio nor shared with Yotpo; potentially exposed fields were names, email addresses and phone numbers."
+      },
+      {
+        "q": "Do Instinct AI users need Amazon's system to complete a purchase?",
+        "a": "Yes at checkout. US users can browse products without linking an Amazon account first, but they must connect through Alexa for Shopping to place an order."
+      }
+    ],
+    "zh": [
+      {
+        "q": "Casio与Yotpo的数据事件是否泄露了支付卡信息？",
+        "a": "没有。Casio在2026年12月22日的公告中表示，公司既未留存也未向Yotpo共享信用卡信息；可能受影响的字段包括姓名、电子邮箱和电话号码。"
+      },
+      {
+        "q": "使用Instinct AI助手购买Amazon商品时是否需要接入Amazon系统？",
+        "a": "结账环节需要。美国用户无需先绑定Amazon账号即可浏览商品，但必须通过Alexa for Shopping完成下单结账。"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong sự cố bảo mật liên quan đến nền tảng đánh giá sản phẩm Yotpo, Casio đã thực hiện biện pháp phòng ngừa nào ngay lập tức?",
+      "options": [
+        "Tạm dừng tính năng gửi đánh giá và thu thập dữ liệu marketing qua Yotpo",
+        "Đóng toàn bộ cửa hàng trực tuyến tại Nhật Bản, Mỹ và Anh",
+        "Yêu cầu toàn bộ khách hàng đổi thẻ tín dụng và hủy đơn hàng"
+      ],
+      "correctIndex": 0,
+      "explanation": "Casio tạm dừng gửi đánh giá sản phẩm và thu thập dữ liệu marketing qua Yotpo trong khi vẫn duy trì khả năng mua hàng bình thường.",
+      "diagnosticTag": "martech-data-governance"
+    },
+    "en": {
+      "prompt": "What immediate precaution did Casio take after the security incident at product-review vendor Yotpo?",
+      "options": [
+        "Suspended product review submissions and marketing data collection via Yotpo",
+        "Shut down all online stores in Japan, the US and the UK",
+        "Required all customers to replace credit cards and cancel orders"
+      ],
+      "correctIndex": 0,
+      "explanation": "Casio suspended review submissions and marketing data collection via Yotpo while keeping online purchasing available.",
+      "diagnosticTag": "martech-data-governance"
+    },
+    "zh": {
+      "prompt": "在商品评论服务商Yotpo发生安全事件后，Casio立即采取了哪项预防措施？",
+      "options": [
+        "暂停通过Yotpo提交商品评论及收集营销数据",
+        "关闭日本、美国和英国的全部线上商店",
+        "要求所有客户更换信用卡并取消订单"
+      ],
+      "correctIndex": 0,
+      "explanation": "Casio暂停了Yotpo的商品评论提交与营销数据收集功能，但线上购物功能保持正常开放。",
+      "diagnosticTag": "martech-data-governance"
+    }
+  },
+  "citations": {
+    "vi": [
+      {
+        "publisher": "BNEWS / TTXVN",
+        "title": "Kích cầu mua sắm cuối năm với ưu đãi hàng hiệu đến 80%",
+        "url": "https://bnews.vn/kich-cau-mua-sam-cuoi-nam-voi-uu-dai-hang-hieu-den-80/468482.html",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "Báo Sài Gòn Giải Phóng",
+        "title": "Săn sale hơn 500 thương hiệu, ưu đãi lên đến 80% tại TPHCM",
+        "url": "https://www.sggp.org.vn/san-sale-hon-500-thuong-hieu-uu-dai-len-den-80-tai-tphcm-post888317.html",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "Tạp chí Nghiên cứu Công nghiệp và Thương mại (VIOIT)",
+        "title": "Công bố Ngày Thương mại điện tử quốc gia 12/12 và Online Friday 2026",
+        "url": "https://vioit.vn/cong-bo-ngay-thuong-mai-dien-tu-quoc-gia-1212-va-tuan-le-thuong-mai-dien-tu-quoc-gia-online-friday-2026.html",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "Casio Computer Co., Ltd.",
+        "title": "Important Information Regarding a Data Security Incident Involving Yotpo",
+        "url": "https://world.casio.com/news/2026/1222-yotpo/",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "Bitdefender",
+        "title": "Casio data breach puts 1.35 million records at risk",
+        "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/casio-data-breach",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "Retail Dive",
+        "title": "Amazon finds an outside shopping bot it can live with",
+        "url": "https://www.retaildive.com/news/amazon-ai-agent-instinct-shopping-bot-partnership/886546/",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "Adobe Newsroom",
+        "title": "Adobe: U.S. Cyber Monday Hits Record $15.6 Billion Online with AI Traffic to Retail Sites Up 91% YoY",
+        "url": "https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "Quân Sư Marketing",
+        "title": "Workshop Marketing cho lãnh đạo – sáng 06/01/2027, TP.HCM",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "MM Research",
+        "title": "Hội thảo: Lập kế hoạch kinh doanh 2027 với AI",
+        "url": "https://mmresearch.vn/hoi-thao/",
+        "accessed_at": "2026-12-25"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "BNEWS / Vietnam News Agency",
+        "title": "Year-end shopping stimulus with branded discounts up to 80%",
+        "url": "https://bnews.vn/kich-cau-mua-sam-cuoi-nam-voi-uu-dai-hang-hieu-den-80/468482.html",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "Sai Gon Giai Phong",
+        "title": "Over 500 brands join up to 80% off sale in Ho Chi Minh City",
+        "url": "https://www.sggp.org.vn/san-sale-hon-500-thuong-hieu-uu-dai-len-den-80-tai-tphcm-post888317.html",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "Vietnam Institute of Industry and Trade Strategy and Policy (VIOIT)",
+        "title": "Announcement of National E-Commerce Day 12/12 and Online Friday 2026",
+        "url": "https://vioit.vn/cong-bo-ngay-thuong-mai-dien-tu-quoc-gia-1212-va-tuan-le-thuong-mai-dien-tu-quoc-gia-online-friday-2026.html",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "Casio Computer Co., Ltd.",
+        "title": "Important Information Regarding a Data Security Incident Involving Yotpo",
+        "url": "https://world.casio.com/news/2026/1222-yotpo/",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "Bitdefender",
+        "title": "Casio data breach puts 1.35 million records at risk",
+        "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/casio-data-breach",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "Retail Dive",
+        "title": "Amazon finds an outside shopping bot it can live with",
+        "url": "https://www.retaildive.com/news/amazon-ai-agent-instinct-shopping-bot-partnership/886546/",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "Adobe Newsroom",
+        "title": "Adobe: U.S. Cyber Monday Hits Record $15.6 Billion Online with AI Traffic to Retail Sites Up 91% YoY",
+        "url": "https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "Quan Su Marketing",
+        "title": "Marketing for Leaders workshop - January 6, 2027, Ho Chi Minh City",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "MM Research",
+        "title": "Webinar: 2027 Business Planning with AI",
+        "url": "https://mmresearch.vn/hoi-thao/",
+        "accessed_at": "2026-12-25"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "BNEWS / 越通社",
+        "title": "年末消费刺激活动提供高达80%的品牌折扣",
+        "url": "https://bnews.vn/kich-cau-mua-sam-cuoi-nam-voi-uu-dai-hang-hieu-den-80/468482.html",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "西贡解放日报 (SGGP)",
+        "title": "胡志明市逾500个品牌参与最高80%折扣促销",
+        "url": "https://www.sggp.org.vn/san-sale-hon-500-thuong-hieu-uu-dai-len-den-80-tai-tphcm-post888317.html",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "越南工贸战略与政策研究院 (VIOIT)",
+        "title": "公布12/12国家电子商务日与2026年Online Friday活动",
+        "url": "https://vioit.vn/cong-bo-ngay-thuong-mai-dien-tu-quoc-gia-1212-va-tuan-le-thuong-mai-dien-tu-quoc-gia-online-friday-2026.html",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "Casio Computer Co., Ltd.",
+        "title": "关于Yotpo数据安全事件的重要通知",
+        "url": "https://world.casio.com/news/2026/1222-yotpo/",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "Bitdefender",
+        "title": "Casio数据泄露事件使135万条记录面临风险",
+        "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/casio-data-breach",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "Retail Dive",
+        "title": "Amazon与外部AI购物机器人Instinct达成合作",
+        "url": "https://www.retaildive.com/news/amazon-ai-agent-instinct-shopping-bot-partnership/886546/",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "Adobe Newsroom",
+        "title": "Adobe：美国网络星期一线上消费创156亿美元纪录，AI引流同比增长91%",
+        "url": "https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "Quan Su Marketing",
+        "title": "领导者营销工作坊（2027年1月6日，胡志明市）",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "publisher": "MM Research",
+        "title": "2027年AI商业规划线上研讨会",
+        "url": "https://mmresearch.vn/hoi-thao/",
+        "accessed_at": "2026-12-25"
+      }
+    ]
+  },
+  "seo": {
+    "title": {
+      "vi": "Tin Marketing 25/12: City Sale Metro Bến Thành, sự cố Yotpo và AI mua sắm",
+      "en": "Marketing news, Dec 25: HCMC City Sale, Casio-Yotpo breach and AI shopping",
+      "zh": "12月25日营销简报：胡志明市地铁促销、Casio数据事件与AI购物"
+    },
+    "description": {
+      "vi": "TP.HCM khai mạc City Sale 2026 tại ga Metro Bến Thành; Casio cảnh báo sự cố dữ liệu qua Yotpo và Amazon mở tích hợp trợ lý AI Instinct.",
+      "en": "Ho Chi Minh City opens City Sale 2026 at Ben Thanh Metro Station; Casio flags a Yotpo data incident and Amazon partners with AI assistant Instinct.",
+      "zh": "胡志明市在滨城地铁站启动2026年City Sale；Casio披露Yotpo第三方数据事件，Amazon与AI购物助手Instinct合作。"
+    }
+  }
+}
