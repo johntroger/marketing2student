@@ -29,6 +29,8 @@ import { expansionAutoTravelMediaSportsCases } from './case-studies/expansionAut
 import { expansionB2bFinanceHealthcareCases } from './case-studies/expansionB2bFinanceHealthcare';
 import { expansionIconicCampaignsCannesCases } from './case-studies/expansionIconicCampaignsCannes';
 import { expansionClassicFailuresCrisesCases } from './case-studies/expansionClassicFailuresCrises';
+import { expansionBrandsVietnamVnCases } from './case-studies/expansionBrandsVietnamVn';
+import { expansionBrandsVietnamGlobalCases } from './case-studies/expansionBrandsVietnamGlobal';
 
 export * from './caseStudyMeta';
 
@@ -67,6 +69,8 @@ export const caseStudies: MarketingCaseStudy[] = [
   ...expansionB2bFinanceHealthcareCases,
   ...expansionIconicCampaignsCannesCases,
   ...expansionClassicFailuresCrisesCases,
+  ...expansionBrandsVietnamVnCases,
+  ...expansionBrandsVietnamGlobalCases,
 ];
 
 export function getCaseStudyIndustries(): string[] {
