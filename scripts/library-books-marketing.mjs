@@ -936,9 +936,12 @@ function apply() {
     }
 
     const descHtml = buildBookDescriptionHtml(b);
+    // Giữ bản dịch description_html_en / description_html_zh đã có.
+    const contentFile = path.join(contentDestDir, `${b.slug}.json`);
+    const existing = fs.existsSync(contentFile) ? JSON.parse(fs.readFileSync(contentFile, 'utf8')) : {};
     fs.writeFileSync(
-      path.join(contentDestDir, `${b.slug}.json`),
-      JSON.stringify({ slug: b.slug, description_html: descHtml }),
+      contentFile,
+      JSON.stringify({ ...existing, slug: b.slug, description_html: descHtml }),
       'utf8',
     );
 

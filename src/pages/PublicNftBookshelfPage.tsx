@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useTranslation } from '../i18n';
+import { localizeBook, useTranslation } from '../i18n';
 import { Link } from 'react-router-dom';
 import {
   Award,
@@ -113,7 +113,8 @@ export const PublicNftBookshelfPage: React.FC = () => {
 
   const enrichedNfts = useMemo(() => {
     return bookNfts.map((nft) => {
-      const book = getMarketingBookBySlug(nft.book_slug);
+      const catalogBook = getMarketingBookBySlug(nft.book_slug);
+      const book = catalogBook && localizeBook(catalogBook, lang);
       const category =
         book?.category_name ||
         tx({ vi: 'Sách Chuyên ngành Marketing', en: 'Marketing Books', zh: '营销专业图书' });
@@ -129,7 +130,7 @@ export const PublicNftBookshelfPage: React.FC = () => {
         netGroup,
       };
     });
-  }, [bookNfts]);
+  }, [bookNfts, lang]);
 
   const categoriesWithCounts = useMemo(() => {
     const counts = new Map<string, number>();

@@ -109,7 +109,11 @@ function ensureDailyPointsReset(): number {
           events.unshift({
             id: `pts_reset_${Date.now()}`,
             delta: nextTotal - total,
-            reason: `Tự động nạp tối thiểu ${DAILY_RESET_POINTS} VNE Points mỗi ngày`,
+            reason: tx({
+              vi: `Tự động nạp tối thiểu ${DAILY_RESET_POINTS} VNE Points mỗi ngày`,
+              en: `Daily top-up to a minimum of ${DAILY_RESET_POINTS} VNE Points`,
+              zh: `每日自动补足至最低 ${DAILY_RESET_POINTS} VNE Points`,
+            }),
             createdAt: new Date().toISOString(),
           });
           safeWriteJson(KEY_EVENTS, events.slice(0, 40));

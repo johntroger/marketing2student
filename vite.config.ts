@@ -46,6 +46,7 @@ export default defineConfig({
             // Chỉ trang danh sách tương ứng dùng: để đi cùng trang đó.
             if (/\/(toolCategories|aiToolCategories|aiToolFacets)\.ts$|\/agencies\/categories\.ts$/.test(norm)) return undefined;
             if (norm.includes('catalog.en.json')) return 'data-i18n-en';
+            if (norm.includes('booksCatalog.zh.json')) return 'data-books-zh';
             if (norm.includes('booksCatalog.json')) return 'data-books';
             if (norm.endsWith('/caseStudyMeta.ts')) return 'data-case-meta';
             if (norm.includes('/case-studies/') || norm.endsWith('/caseStudies.ts')) return 'data-case-studies';

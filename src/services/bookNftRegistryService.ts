@@ -105,13 +105,25 @@ export function formatWalletError(err: unknown, fallback: string): string {
   if (err && typeof err === 'object' && 'message' in err) {
     const msg = String((err as { message: unknown }).message || '');
     if (msg.toLowerCase().includes('user rejected') || msg.toLowerCase().includes('user denied')) {
-      return 'Bạn đã từ chối xác nhận giao dịch trên ví Testnet.';
+      return t({
+        vi: 'Bạn đã từ chối xác nhận giao dịch trên ví Testnet.',
+        en: 'You rejected the transaction in your Testnet wallet.',
+        zh: '您已在测试网钱包中拒绝该交易。',
+      });
     }
     if (msg.toLowerCase().includes('already claimed by first minter')) {
-      return 'Cuốn sách này đã được một độc giả khác đúc NFT Độc bản trên Smart Contract!';
+      return t({
+        vi: 'Cuốn sách này đã được một độc giả khác đúc NFT Độc bản trên Smart Contract!',
+        en: 'Another reader has already minted the 1-of-1 NFT for this book on the Smart Contract!',
+        zh: '此书的独版 NFT 已被其他读者在智能合约上铸造！',
+      });
     }
     if (msg.toLowerCase().includes('insufficient funds')) {
-      return 'Ví Testnet chưa đủ phí gas (0đ tiền thật). Hãy nhận ETH Sepolia miễn phí từ Faucet rồi thử lại.';
+      return t({
+        vi: 'Ví Testnet chưa đủ phí gas (0đ tiền thật). Hãy nhận ETH Sepolia miễn phí từ Faucet rồi thử lại.',
+        en: 'Your Testnet wallet does not have enough gas (no real money needed). Get free Sepolia ETH from a Faucet and try again.',
+        zh: '测试网钱包 Gas 不足（无需真实资金）。请从 Faucet 免费领取 Sepolia ETH 后重试。',
+      });
     }
     return msg.slice(0, 220);
   }
@@ -176,7 +188,11 @@ export async function mintExclusiveBookNft(params: {
     return {
       ok: false,
       existingOwner: existing,
-      message: `Cuốn sách này đã thuộc sở hữu Độc bản 1/1 của ${existing.owner_name} (${formatShortWallet(existing.owner_address)}).`,
+      message: t({
+        vi: `Cuốn sách này đã thuộc sở hữu Độc bản 1/1 của ${existing.owner_name} (${formatShortWallet(existing.owner_address)}).`,
+        en: `The 1-of-1 edition of this book already belongs to ${existing.owner_name} (${formatShortWallet(existing.owner_address)}).`,
+        zh: `此书的 1/1 独版已归 ${existing.owner_name}（${formatShortWallet(existing.owner_address)}）所有。`,
+      }),
     };
   }
 
@@ -184,7 +200,7 @@ export async function mintExclusiveBookNft(params: {
   const ownerName = (
     params.customOwnerName?.trim() ||
     currentUser?.displayName ||
-    'Sinh viên Marketing2Student'
+    t({ vi: 'Sinh viên Marketing2Student', en: 'Marketing2Student Student', zh: 'Marketing2Student 学生' })
   ).slice(0, 28);
 
   let evmState: EvmWalletState | null = null;
@@ -200,8 +216,11 @@ export async function mintExclusiveBookNft(params: {
     if (evmState.isMainnetDanger || !evmState.isTestnet) {
       return {
         ok: false,
-        message:
-          'AN TOÀN TESTNET: Vui lòng chuyển ví EVM sang Ethereum Sepolia hoặc Base Sepolia (hệ thống chặn tuyệt đối Mainnet).',
+        message: t({
+          vi: 'AN TOÀN TESTNET: Vui lòng chuyển ví EVM sang Ethereum Sepolia hoặc Base Sepolia (hệ thống chặn tuyệt đối Mainnet).',
+          en: 'TESTNET SAFETY: Please switch your EVM wallet to Ethereum Sepolia or Base Sepolia (Mainnet is always blocked).',
+          zh: '测试网安全提示：请将 EVM 钱包切换至 Ethereum Sepolia 或 Base Sepolia（已拦截主网）。',
+        }),
       };
     }
     ownerAddress = evmState.address;
@@ -213,7 +232,11 @@ export async function mintExclusiveBookNft(params: {
     if (cardanoState.isMainnetDanger) {
       return {
         ok: false,
-        message: 'AN TOÀN TESTNET: Ví Cardano đang ở Mainnet. Vui lòng chuyển sang Preprod Testnet.',
+        message: t({
+          vi: 'AN TOÀN TESTNET: Ví Cardano đang ở Mainnet. Vui lòng chuyển sang Preprod Testnet.',
+          en: 'TESTNET SAFETY: Your Cardano wallet is on Mainnet. Please switch to the Preprod Testnet.',
+          zh: '测试网安全提示：Cardano 钱包当前位于主网，请切换至 Preprod 测试网。',
+        }),
       };
     }
     ownerAddress = cardanoState.addressHex;
@@ -259,7 +282,14 @@ export async function mintExclusiveBookNft(params: {
 
   if (params.mode === 'evm') {
     if (!evmState || !window.ethereum) {
-      return { ok: false, message: 'Vui lòng kết nối ví EVM Testnet (MetaMask / Rabby / OKX) trước.' };
+      return {
+        ok: false,
+        message: t({
+          vi: 'Vui lòng kết nối ví EVM Testnet (MetaMask / Rabby / OKX) trước.',
+          en: 'Please connect an EVM Testnet wallet (MetaMask / Rabby / OKX) first.',
+          zh: '请先连接 EVM 测试网钱包（MetaMask / Rabby / OKX）。',
+        }),
+      };
     }
     const realContract = VNE_CONTRACT_ADDRESSES[evmState.chainId]?.nft || '';
 
@@ -402,7 +432,11 @@ export async function mintExclusiveBookNft(params: {
         return {
           ok: false,
           existingOwner: winner,
-          message: 'Một độc giả khác vừa đúc NFT cuốn sách này trước bạn vài giây! Nguyên tắc ai đúc trước sở hữu trước.',
+          message: t({
+            vi: 'Một độc giả khác vừa đúc NFT cuốn sách này trước bạn vài giây! Nguyên tắc ai đúc trước sở hữu trước.',
+            en: 'Another reader minted this book NFT a few seconds before you! The first to mint is the owner.',
+            zh: '另一位读者比您早几秒铸造了此书的 NFT！先铸造者先拥有。',
+          }),
         };
       }
       console.warn('Chưa ghi được sổ cái NFT sách:', err);
@@ -451,11 +485,19 @@ export async function mintExclusiveBookNft(params: {
 
   const current = safeReadRegistry();
   safeWriteRegistry([...current, record]);
-  claimPracticePoints(15, `Sở hữu NFT Sách Độc bản 1/1: ${params.bookTitle.slice(0, 44)}`);
+  claimPracticePoints(15, t({
+    vi: `Sở hữu NFT Sách Độc bản 1/1: ${params.bookTitle.slice(0, 44)}`,
+    en: `Minted 1-of-1 Book NFT: ${params.bookTitle.slice(0, 44)}`,
+    zh: `拥有 1/1 独版图书 NFT：${params.bookTitle.slice(0, 44)}`,
+  }));
 
   return {
     ok: true,
     record,
-    message: `Chúc mừng! Bạn đã trở thành Chủ sở hữu NFT Độc bản 1/1 đầu tiên của cuốn "${params.bookTitle}" (+15 VNE Points).`,
+    message: t({
+      vi: `Chúc mừng! Bạn đã trở thành Chủ sở hữu NFT Độc bản 1/1 đầu tiên của cuốn "${params.bookTitle}" (+15 VNE Points).`,
+      en: `Congratulations! You are the first owner of the 1-of-1 NFT edition of "${params.bookTitle}" (+15 VNE Points).`,
+      zh: `恭喜！您已成为《${params.bookTitle}》1/1 独版 NFT 的首位所有者（+15 VNE Points）。`,
+    }),
   };
 }
