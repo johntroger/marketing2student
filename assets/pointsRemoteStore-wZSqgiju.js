@@ -1,0 +1,1 @@
+import{e as n,f as r,h as o}from"./vendor-firebase-BbVqG9U9.js";import{a as c,d as a}from"./firebase-CS34oHZn.js";const e="m2s_user_points",m=()=>c.currentUser;async function d(s){const t=await n(r(a,e,s));return t.exists()?t.data():null}async function f(s,t){await o(r(a,e,s),t,{merge:!0})}export{m as getCurrentUser,d as readPoints,f as writePoints};

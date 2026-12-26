@@ -1,0 +1,1 @@
+import{A as n,$ as r}from"./index-pSQcjgAQ.js";const e=()=>{const t=r();return t==="zh"?"zh-CN":t==="en"?"en-US":"vi-VN"};function o(t){return Number.isFinite(t)?`${new Intl.NumberFormat(e(),{maximumFractionDigits:0}).format(Math.round(t))}${n({vi:"đ",en:" VND",zh:" 盾"})}`:"–"}export{o as f};
