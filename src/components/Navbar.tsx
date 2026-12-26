@@ -29,7 +29,8 @@ import {
   AlertTriangle,
   Newspaper,
   Building2,
-  LineChart
+  LineChart,
+  GraduationCap
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -1306,6 +1307,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               )}
             </div>
 
+            <a
+              href="https://staging-store.vneconomics.com/lms"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1 hover:text-brand-600 transition-colors text-ink-800 font-bold"
+            >
+              <GraduationCap className="w-3.5 h-3.5 text-brand-600" />
+              <span>{tx({ vi: 'Khóa học mở', en: 'Open Courses', zh: '开放课程' })}</span>
+              <ExternalLink className="w-3 h-3 text-ink-400" />
+            </a>
+
             <Link
               to="/gioi-thieu"
               title={t('nav.aboutFull')}
@@ -1488,6 +1500,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             <Coins className="w-4 h-4 text-amber-500" />
             <span>{tx({ vi: `Ví VNE Points & NFT (${pointsState.totalPoints} VNE)`, en: `VNE Points & NFT (${pointsState.totalPoints} VNE)`, zh: `VNE 积分与 NFT 钱包（${pointsState.totalPoints} VNE）` })}</span>
           </Link>
+          <a
+            href="https://staging-store.vneconomics.com/lms"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center justify-between py-1.5 font-bold text-brand-700"
+          >
+            <span className="flex items-center gap-1.5">
+              <GraduationCap className="w-4 h-4 text-brand-600" />
+              <span>{tx({ vi: 'Khóa học mở', en: 'Open Courses', zh: '开放课程' })}</span>
+            </span>
+            <ExternalLink className="w-3.5 h-3.5 text-ink-400" />
+          </a>
           <Link to="/gioi-thieu" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-ink-700">
             {t('nav.aboutFull')}
           </Link>
