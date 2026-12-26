@@ -1,6 +1,46 @@
 {
   "generatedAt": "2026-12-01T09:12:18.218Z",
   "articles": {
+    "ai-ho-tro-khach-hang-do-ca-giai-quyet": {
+      "title": "Does AI support actually resolve more issues?",
+      "excerpt": "Measure resolved cases per hour alongside repeat contacts and agent experience."
+    },
+    "ai-phan-loai-tin-nhan-khan-cap": {
+      "title": "When 98% accuracy misses every urgent message",
+      "excerpt": "Balance recall and precision against the number of alerts a team can review."
+    },
+    "ai-phan-tich-cam-xuc-theo-khia-canh": {
+      "title": "How should AI tag a mixed review?",
+      "excerpt": "Keep evidence for each aspect and route product and delivery feedback separately."
+    },
+    "kiem-tra-du-bao-nhu-cau-ai": {
+      "title": "Can an AI demand forecast beat last week’s sales?",
+      "excerpt": "Test rolling forecasts against a simple baseline and price the cost of shortages."
+    },
+    "he-goi-y-ai-do-do-phu-san-pham": {
+      "title": "Does your AI recommender keep showing the same products?",
+      "excerpt": "Measure catalog coverage and exposure concentration alongside customer outcomes."
+    },
+    "ga4-gio-hang-den-thanh-toan": {
+      "title": "Why do so few GA4 carts reach checkout?",
+      "excerpt": "Rebuild an ordered session funnel and audit events before blaming delivery fees."
+    },
+    "ga4-don-hang-trung-transaction-id": {
+      "title": "How to reconcile GA4 purchases by transaction ID",
+      "excerpt": "Match individual orders to separate repeat sends, missing purchases and value mismatches."
+    },
+    "ma-giam-gia-do-don-hang-tang-them": {
+      "title": "How many coupon orders are incremental?",
+      "excerpt": "Compare randomized groups and subtract discounts on every redemption before judging the offer."
+    },
+    "phan-tich-ty-le-tra-hang-theo-kich-co": {
+      "title": "Which clothing size should you investigate first?",
+      "excerpt": "Compare returns per delivered item across mature cohorts and read the reasons before changing a size chart."
+    },
+    "diem-hoa-von-quay-ca-phe-su-kien": {
+      "title": "How many coffees cover the cost of a pop-up stall?",
+      "excerpt": "Check break-even volume against service capacity and expected foot traffic before booking a stall."
+    },
     "full-funnel-marketing-tofu-mofu-bofu": {
       "title": "Design a Full Funnel with TOFU, MOFU and BOFU",
       "excerpt": "Choose content, signals and next steps for every funnel stage, then measure whether buyers receive the promised value."

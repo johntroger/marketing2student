@@ -1,4 +1,14 @@
 import { Article } from '../types';
+import { coffeeBreakEvenArticle } from './blog/coffeeBreakEven';
+import { sizeReturnsArticle } from './blog/sizeReturns';
+import { couponLiftArticle } from './blog/couponLift';
+import { duplicateGAArticle } from './blog/duplicateGA';
+import { cartGAArticle } from './blog/cartGA';
+import { recommendAIArticle } from './blog/recommendAI';
+import { demandAIArticle } from './blog/demandAI';
+import { aspectAIArticle } from './blog/aspectAI';
+import { urgentAIArticle } from './blog/urgentAI';
+import { supportAIArticle } from './blog/supportAI';
 import { digitalStrategyFullFunnelArticle } from './blog/digitalStrategyFullFunnel';
 import { digitalStrategyAidaArticle } from './blog/digitalStrategyAida';
 import { digitalStrategyAarrrArticle } from './blog/digitalStrategyAarrr';
@@ -32,6 +42,16 @@ import { customerInterviewInsightArticle } from './blog/customerInterviewInsight
 import { discountProfitArticle } from './blog/discountProfit';
 
 export const articles: Article[] = [
+  coffeeBreakEvenArticle,
+  sizeReturnsArticle,
+  couponLiftArticle,
+  duplicateGAArticle,
+  cartGAArticle,
+  recommendAIArticle,
+  demandAIArticle,
+  aspectAIArticle,
+  urgentAIArticle,
+  supportAIArticle,
   digitalStrategyFullFunnelArticle,
   digitalStrategyAidaArticle,
   digitalStrategyAarrrArticle,

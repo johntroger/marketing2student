@@ -31,6 +31,8 @@ Phân công cố định nằm trong `docs/RESPONSIBILITIES.md`. Codex chỉ ph�
 
 ## Banner Blog: SEO, dung lượng và chất lượng
 
+- Trong mỗi lô, thay đổi phong cách, góc nhìn, bố cục và bảng màu theo chủ đề. Tránh lặp cảnh ngồi trước laptop. Giữ logo VNeconomics gốc và kiểm tra độ rõ trên thẻ điện thoại.
+
 - Banner phải bám sát chủ đề bài, có điểm nhấn rõ và vẫn dễ nhận diện ở kích thước thẻ Blog trên điện thoại. Không nhồi từ khóa hoặc đưa quá nhiều chữ nhỏ vào ảnh; thông tin thiết yếu vẫn phải có trong nội dung HTML.
 - Tên file dùng slug mô tả, chữ thường không dấu, phân cách bằng dấu gạch ngang. Điền `coverAlt` mô tả đúng hình ảnh, tự nhiên và phù hợp ngữ cảnh bài; không lặp từ khóa. `featuredImage` trỏ đúng file qua URL HTTPS tuyệt đối để dùng cho SEO và chia sẻ.
 - Ưu tiên WebP theo quy ước hiện tại. Có thể cân nhắc AVIF hoặc định dạng khác nếu giảm dung lượng mà giữ chất lượng và đã kiểm tra khả năng hiển thị cùng ảnh xem trước khi chia sẻ; cập nhật phần mở rộng và mọi tham chiếu tương ứng. Tránh dùng PNG cho banner ảnh chụp thông thường nếu không có nhu cầu đặc biệt.

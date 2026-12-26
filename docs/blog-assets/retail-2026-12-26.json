@@ -1,0 +1,86 @@
+{
+  "mode": "ImageGen + original VNeconomics PNG, WebP 1280x720",
+  "info": [
+    {
+      "slug": "ai-ho-tro-khach-hang-do-ca-giai-quyet",
+      "original": "exec-7c8a8246-376d-4aaf-a788-51089bbb8a51.png",
+      "final": "public/images/blog/ai-ho-tro-khach-hang-do-ca-giai-quyet.webp",
+      "prompt": "Standalone wide 16:9 editorial blog cover. Cinematic documentary photo, Vietnamese customer support agent wearing a headset in profile, warm expression, cyan and amber window reflections. Bold simple focal point in center, full bleed, no lettering, no text, no logos. Keep lower right quiet for publisher branding.",
+      "bytes": 78708,
+      "quality": 88
+    },
+    {
+      "slug": "ai-phan-loai-tin-nhan-khan-cap",
+      "original": "exec-d73c1eff-d8eb-4b89-840b-679dfbe46624.png",
+      "final": "public/images/blog/ai-phan-loai-tin-nhan-khan-cap.webp",
+      "prompt": "Standalone wide 16:9 editorial blog cover. Isometric 3D toy mail sorting system diverging conveyors with red urgent envelope and blue ordinary envelopes, yellow backdrop. Bold simple focal point in center, full bleed, no lettering, no text, no logos. Keep lower right quiet for publisher branding.",
+      "bytes": 66174,
+      "quality": 88
+    },
+    {
+      "slug": "ai-phan-tich-cam-xuc-theo-khia-canh",
+      "original": "exec-7d12d1d4-f84b-40cc-a18b-aea5d70cced5.png",
+      "final": "public/images/blog/ai-phan-tich-cam-xuc-theo-khia-canh.webp",
+      "prompt": "Standalone wide 16:9 editorial blog cover. Japanese expressive ink and watercolor, two speech bubbles containing a smiling face and a frowning face growing from a single tea cup. Bold simple focal point in center, full bleed, no lettering, no text, no logos. Keep lower right quiet for publisher branding.",
+      "bytes": 158538,
+      "quality": 84
+    },
+    {
+      "slug": "kiem-tra-du-bao-nhu-cau-ai",
+      "original": "exec-bad62c07-4a68-4ae5-8989-8b0697e11b04.png",
+      "final": "public/images/blog/kiem-tra-du-bao-nhu-cau-ai.webp",
+      "prompt": "Standalone wide 16:9 editorial blog cover. Hand cut textured paper diorama, green retail demand curve rising over neatly stacked boxes with a red peak flag, mint landscape. Bold simple focal point in center, full bleed, no lettering, no text, no logos. Keep lower right quiet for publisher branding.",
+      "bytes": 186786,
+      "quality": 88
+    },
+    {
+      "slug": "he-goi-y-ai-do-do-phu-san-pham",
+      "original": "exec-e37e46b2-e052-488d-88df-c9e72678317d.png",
+      "final": "public/images/blog/he-goi-y-ai-do-do-phu-san-pham.webp",
+      "prompt": "Standalone wide 16:9 editorial blog cover. Avant garde fashion magazine torn collage, one orange sneaker surrounded by mismatched recommended accessories in black and white cutouts, violet. Bold simple focal point in center, full bleed, no lettering, no text, no logos. Keep lower right quiet for publisher branding.",
+      "bytes": 180448,
+      "quality": 84
+    },
+    {
+      "slug": "ga4-gio-hang-den-thanh-toan",
+      "original": "exec-64e99f6d-9c62-4378-aef0-8832c7226618.png",
+      "final": "public/images/blog/ga4-gio-hang-den-thanh-toan.webp",
+      "prompt": "Standalone wide 16:9 editorial blog cover. Macro studio photo of miniature shopping trolley with one red ball stopped at a gap between two blue plinths. Bold simple focal point in center, full bleed, no lettering, no text, no logos. Keep lower right quiet for publisher branding.",
+      "bytes": 72906,
+      "quality": 88
+    },
+    {
+      "slug": "ga4-don-hang-trung-transaction-id",
+      "original": "exec-f5ba35ac-7027-4887-955c-9428e2171320.png",
+      "final": "public/images/blog/ga4-don-hang-trung-transaction-id.webp",
+      "prompt": "Standalone wide 16:9 editorial blog cover. Retro 8 bit pixel art, golden coin dropping into a shop cash register with a ghost duplicate coin, deep navy. Bold simple focal point in center, full bleed, no lettering, no text, no logos. Keep lower right quiet for publisher branding.",
+      "bytes": 37784,
+      "quality": 88
+    },
+    {
+      "slug": "ma-giam-gia-do-don-hang-tang-them",
+      "original": "exec-79e7412b-25ba-4fdc-89ba-5b890cb735cd.png",
+      "final": "public/images/blog/ma-giam-gia-do-don-hang-tang-them.webp",
+      "prompt": "Standalone wide 16:9 editorial blog cover. Swiss graphic poster, gigantic percent symbol die-cut from a red coupon, geometric shadow, pale peach. Bold simple focal point in center, full bleed, no lettering, no text, no logos. Keep lower right quiet for publisher branding.",
+      "bytes": 78898,
+      "quality": 88
+    },
+    {
+      "slug": "phan-tich-ty-le-tra-hang-theo-kich-co",
+      "original": "exec-c23232d5-43e5-415a-88f3-cf018e03c7fc.png",
+      "final": "public/images/blog/phan-tich-ty-le-tra-hang-theo-kich-co.webp",
+      "prompt": "Standalone wide 16:9 editorial blog cover. Realistic overhead flat lay of an opened return parcel with a folded blue striped sweater, kraft wrapping on oak table, orange return arrow sticker. Bold simple focal point in center, full bleed, no lettering, no text, no logos. Keep lower right quiet for publisher branding.",
+      "bytes": 174404,
+      "quality": 80
+    },
+    {
+      "slug": "diem-hoa-von-quay-ca-phe-su-kien",
+      "original": "exec-10b4187f-d101-467e-bf30-be0deb52280f.png",
+      "final": "public/images/blog/diem-hoa-von-quay-ca-phe-su-kien.webp",
+      "prompt": "Standalone wide 16:9 editorial blog cover. Vintage woodcut print, scales balancing a large cluster of coffee beans against one takeaway cup, forest green and vanilla. Bold simple focal point in center, full bleed, no lettering, no text, no logos. Keep lower right quiet for publisher branding.",
+      "bytes": 231618,
+      "quality": 72
+    }
+  ],
+  "review": "Đã xem 10 ảnh sau nén trên bảng tổng hợp và kiểm tra tải trên trang chi tiết. Logo gốc ở góc phải dưới. Chủ thể và màu sắc phân biệt được ở kích thước thẻ."
+}

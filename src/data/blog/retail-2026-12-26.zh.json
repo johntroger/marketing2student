@@ -1,0 +1,44 @@
+{
+  "articles": {
+    "ai-ho-tro-khach-hang-do-ca-giai-quyet": {
+      "title": "AI 客服真的解决了更多问题吗？",
+      "excerpt": "按员工经验分组，结合每小时解决量与重复咨询率评估效果。"
+    },
+    "ai-phan-loai-tin-nhan-khan-cap": {
+      "title": "准确率达 98%，为何仍会漏掉所有紧急消息？",
+      "excerpt": "结合召回率、精确率和处理能力选择预警阈值。"
+    },
+    "ai-phan-tich-cam-xuc-theo-khia-canh": {
+      "title": "AI 如何标注褒贬不一的评价？",
+      "excerpt": "按维度保留原文证据，把产品和配送反馈交给相应团队。"
+    },
+    "kiem-tra-du-bao-nhu-cau-ai": {
+      "title": "AI 需求预测能胜过上周销量吗？",
+      "excerpt": "滚动检验预测结果，比较简单基准并估算缺货成本。"
+    },
+    "he-goi-y-ai-do-do-phu-san-pham": {
+      "title": "AI 总在推荐同几款商品吗？",
+      "excerpt": "结合目录覆盖率、曝光集中度与顾客行为评估推荐结果。"
+    },
+    "ga4-gio-hang-den-thanh-toan": {
+      "title": "为什么 GA4 中加购多而结账少？",
+      "excerpt": "按会话还原事件顺序，排查埋点后再分析运费影响。"
+    },
+    "ga4-don-hang-trung-transaction-id": {
+      "title": "如何用交易编号核对 GA4 订单？",
+      "excerpt": "逐单匹配，区分重复发送、事件缺失与金额不符。"
+    },
+    "ma-giam-gia-do-don-hang-tang-them": {
+      "title": "优惠券究竟带来多少新增订单？",
+      "excerpt": "比较随机分组结果，扣除全部核销成本后再判断活动成效。"
+    },
+    "phan-tich-ty-le-tra-hang-theo-kich-co": {
+      "title": "应该优先排查哪个服装尺码？",
+      "excerpt": "按已送达件数比较完整退货期内的退货率，再结合原因检查尺码表。"
+    },
+    "diem-hoa-von-quay-ca-phe-su-kien": {
+      "title": "快闪咖啡摊要卖多少杯才能保本？",
+      "excerpt": "预订摊位前，用出杯能力和预计客流检验盈亏平衡销量。"
+    }
+  }
+}

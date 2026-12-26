@@ -1,7 +1,407 @@
 {
-  "generatedAt": "2026-12-13T03:24:52.000Z",
-  "count": 150,
+  "generatedAt": "2026-12-26T00:55:52.273Z",
+  "count": 160,
   "items": [
+    {
+      "slug": "diem-hoa-von-quay-ca-phe-su-kien",
+      "title": "Bán bao nhiêu ly cà phê mới đủ tiền thuê gian hàng?",
+      "categorySlug": "san-pham-gia-phan-phoi",
+      "quiz": {
+        "vi": {
+          "prompt": "Định phí 3 triệu đồng, lãi góp 20.000 đồng mỗi ly. Cần bao nhiêu ly để hòa vốn?",
+          "options": [
+            "144",
+            "150",
+            "100",
+            "200"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lấy 3 triệu chia cho 20.000."
+        },
+        "en": {
+          "prompt": "Fixed costs are 3 million and contribution per cup is 20,000. How many cups break even?",
+          "options": [
+            "144",
+            "150",
+            "100",
+            "200"
+          ],
+          "correctIndex": 1,
+          "explanation": "Divide 3 million by 20,000."
+        },
+        "zh": {
+          "prompt": "固定成本为 300 万，每杯边际贡献为 2 万，需要卖多少杯才能保本？",
+          "options": [
+            "144",
+            "150",
+            "100",
+            "200"
+          ],
+          "correctIndex": 1,
+          "explanation": "300 万除以 2 万等于 150。"
+        }
+      }
+    },
+    {
+      "slug": "phan-tich-ty-le-tra-hang-theo-kich-co",
+      "title": "Cỡ áo nào đáng kiểm tra trước khi khách trả hàng?",
+      "categorySlug": "san-pham-gia-phan-phoi",
+      "quiz": {
+        "vi": {
+          "prompt": "16 áo trả trong 160 áo đã giao đủ hạn tương ứng tỷ lệ nào?",
+          "options": [
+            "5%",
+            "16%",
+            "10%",
+            "75%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Mẫu số là 160 chiếc đã quan sát đủ thời gian."
+        },
+        "en": {
+          "prompt": "After a full observation period, 16 of 160 delivered shirts had been returned. What was the return rate?",
+          "options": [
+            "5%",
+            "16%",
+            "10%",
+            "75%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Divide 16 by the 160 eligible shirts."
+        },
+        "zh": {
+          "prompt": "完整观察期内送达的 160 件衣服中退回 16 件，退货率是多少？",
+          "options": [
+            "5%",
+            "16%",
+            "10%",
+            "75%"
+          ],
+          "correctIndex": 2,
+          "explanation": "分母为观察期完整的 160 件。"
+        }
+      }
+    },
+    {
+      "slug": "ma-giam-gia-do-don-hang-tang-them",
+      "title": "Có 80 đơn dùng mã giảm giá, bao nhiêu đơn thực sự tăng thêm?",
+      "categorySlug": "do-luong-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Hai nhóm cùng quy mô có 120 và 100 đơn. Ước tính số đơn tăng thêm là bao nhiêu?",
+          "options": [
+            "80",
+            "100",
+            "120",
+            "20"
+          ],
+          "correctIndex": 3,
+          "explanation": "Chênh lệch giữa hai nhóm là 120 trừ 100."
+        },
+        "en": {
+          "prompt": "Equal groups place 120 and 100 orders. What is the estimated incremental order count?",
+          "options": [
+            "80",
+            "100",
+            "120",
+            "20"
+          ],
+          "correctIndex": 3,
+          "explanation": "Subtract 100 from 120."
+        },
+        "zh": {
+          "prompt": "两个等大组分别下单 120 笔和 100 笔，估计新增多少笔？",
+          "options": [
+            "80",
+            "100",
+            "120",
+            "20"
+          ],
+          "correctIndex": 3,
+          "explanation": "两组相差 20 笔。"
+        }
+      }
+    },
+    {
+      "slug": "ga4-don-hang-trung-transaction-id",
+      "title": "GA4 đếm lệch đơn hàng, đối soát transaction_id thế nào?",
+      "categorySlug": "do-luong-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Hai đơn độc lập của một khách cần bao nhiêu transaction_id khác nhau?",
+          "options": [
+            "2",
+            "1",
+            "3",
+            "0"
+          ],
+          "correctIndex": 0,
+          "explanation": "Mã gắn với đơn hàng, mỗi đơn có một mã riêng."
+        },
+        "en": {
+          "prompt": "How many distinct transaction IDs do two separate orders by one customer need?",
+          "options": [
+            "2",
+            "1",
+            "3",
+            "0"
+          ],
+          "correctIndex": 0,
+          "explanation": "Each order needs its own identifier."
+        },
+        "zh": {
+          "prompt": "同一顾客的两笔独立订单需要几个不同的交易编号？",
+          "options": [
+            "2",
+            "1",
+            "3",
+            "0"
+          ],
+          "correctIndex": 0,
+          "explanation": "每笔订单需要独立编号。"
+        }
+      }
+    },
+    {
+      "slug": "ga4-gio-hang-den-thanh-toan",
+      "title": "GA4 ghi nhận nhiều lượt thêm giỏ nhưng ít thanh toán, kiểm tra từ đâu?",
+      "categorySlug": "do-luong-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "240 trong 600 phiên thêm giỏ bắt đầu thanh toán. Tỷ lệ đi tiếp là bao nhiêu?",
+          "options": [
+            "30%",
+            "60%",
+            "40%",
+            "75%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Chia 240 phiên đi tiếp cho 600 phiên vào giỏ."
+        },
+        "en": {
+          "prompt": "Of 600 cart sessions, 240 start checkout. What share progressed?",
+          "options": [
+            "30%",
+            "60%",
+            "40%",
+            "75%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Divide the 240 progressing sessions by 600."
+        },
+        "zh": {
+          "prompt": "600 次加购会话中有 240 次开始结账，进入下一步的比例是多少？",
+          "options": [
+            "30%",
+            "60%",
+            "40%",
+            "75%"
+          ],
+          "correctIndex": 2,
+          "explanation": "用 240 除以 600。"
+        }
+      }
+    },
+    {
+      "slug": "he-goi-y-ai-do-do-phu-san-pham",
+      "title": "AI cứ gợi ý cùng vài món bán chạy, đo độ phủ ra sao?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "50 mẫu xuất hiện trong 200 mẫu đủ điều kiện. Độ phủ là bao nhiêu?",
+          "options": [
+            "5%",
+            "25%",
+            "50%",
+            "70%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Đếm mẫu riêng biệt rồi chia cho 200."
+        },
+        "en": {
+          "prompt": "Fifty distinct products appear out of 200 eligible products. What is coverage?",
+          "options": [
+            "5%",
+            "25%",
+            "50%",
+            "70%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Divide the distinct product count by 200."
+        },
+        "zh": {
+          "prompt": "200 款可推荐商品中出现了 50 款，覆盖率是多少？",
+          "options": [
+            "5%",
+            "25%",
+            "50%",
+            "70%"
+          ],
+          "correctIndex": 1,
+          "explanation": "将出现的不同款数除以 200。"
+        }
+      }
+    },
+    {
+      "slug": "kiem-tra-du-bao-nhu-cau-ai",
+      "title": "Kiểm tra dự báo nhu cầu bằng AI trước khi nhập hàng",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Sai số tuyệt đối 5, 10 và 5 hộp cho trung bình gần bao nhiêu?",
+          "options": [
+            "5",
+            "10",
+            "6,7",
+            "20"
+          ],
+          "correctIndex": 2,
+          "explanation": "Tổng 20 chia ba kỳ."
+        },
+        "en": {
+          "prompt": "What is the approximate mean absolute error for errors of 5, 10 and 5 units?",
+          "options": [
+            "5",
+            "10",
+            "6.7",
+            "20"
+          ],
+          "correctIndex": 2,
+          "explanation": "Divide the sum of 20 by three periods."
+        },
+        "zh": {
+          "prompt": "绝对误差为 5、10 和 5 件，平均值约为多少？",
+          "options": [
+            "5",
+            "10",
+            "6.7",
+            "20"
+          ],
+          "correctIndex": 2,
+          "explanation": "总和 20 除以 3。"
+        }
+      }
+    },
+    {
+      "slug": "ai-phan-tich-cam-xuc-theo-khia-canh",
+      "title": "AI đọc review “trà ngon nhưng giao chậm” nên gắn nhãn gì?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "12 trong 40 review nhắc giao hàng có lời chê. Tỷ lệ chê trong nhóm này là bao nhiêu?",
+          "options": [
+            "30%",
+            "12%",
+            "40%",
+            "70%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lấy 12 chia 40 đánh giá có nhắc giao hàng."
+        },
+        "en": {
+          "prompt": "Twelve of 40 delivery reviews are negative. What is the negative share within that group?",
+          "options": [
+            "30%",
+            "12%",
+            "40%",
+            "70%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Divide 12 by the 40 reviews mentioning delivery."
+        },
+        "zh": {
+          "prompt": "40 条提及配送的评价中有 12 条差评，组内差评率是多少？",
+          "options": [
+            "30%",
+            "12%",
+            "40%",
+            "70%"
+          ],
+          "correctIndex": 0,
+          "explanation": "用 12 除以提及配送的 40 条评价。"
+        }
+      }
+    },
+    {
+      "slug": "ai-phan-loai-tin-nhan-khan-cap",
+      "title": "AI phân loại tin nhắn đúng 98% vẫn có thể bỏ sót mọi ca khẩn",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Tìm thấy 18 trong 20 ca khẩn, recall bằng bao nhiêu?",
+          "options": [
+            "60%",
+            "98%",
+            "80%",
+            "90%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Mẫu số là toàn bộ 20 ca khẩn."
+        },
+        "en": {
+          "prompt": "What is recall if 18 out of 20 urgent cases are found?",
+          "options": [
+            "60%",
+            "98%",
+            "80%",
+            "90%"
+          ],
+          "correctIndex": 3,
+          "explanation": "The denominator is all 20 urgent cases."
+        },
+        "zh": {
+          "prompt": "20 件紧急事项中识别出 18 件，召回率是多少？",
+          "options": [
+            "60%",
+            "98%",
+            "80%",
+            "90%"
+          ],
+          "correctIndex": 3,
+          "explanation": "分母是全部 20 件紧急事项。"
+        }
+      }
+    },
+    {
+      "slug": "ai-ho-tro-khach-hang-do-ca-giai-quyet",
+      "title": "AI giúp trả lời nhanh hơn, nhưng vấn đề của khách đã được giải quyết chưa?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "44 ca đạt chuẩn trong 8 giờ tương ứng bao nhiêu ca mỗi giờ?",
+          "options": [
+            "5",
+            "5,5",
+            "6",
+            "7"
+          ],
+          "correctIndex": 1,
+          "explanation": "44 chia 8 bằng 5,5."
+        },
+        "en": {
+          "prompt": "How many cases per hour are 44 resolutions in eight hours?",
+          "options": [
+            "5",
+            "5.5",
+            "6",
+            "7"
+          ],
+          "correctIndex": 1,
+          "explanation": "Divide 44 by eight to get 5.5."
+        },
+        "zh": {
+          "prompt": "8 小时解决 44 件问题，每小时解决多少件？",
+          "options": [
+            "5",
+            "5.5",
+            "6",
+            "7"
+          ],
+          "correctIndex": 1,
+          "explanation": "44 除以 8 等于 5.5。"
+        }
+      }
+    },
     {
       "slug": "full-funnel-marketing-tofu-mofu-bofu",
       "title": "Thiết kế Full Funnel với TOFU, MOFU và BOFU",
