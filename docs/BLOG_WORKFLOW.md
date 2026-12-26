@@ -74,6 +74,8 @@ Phân công cố định nằm trong `docs/RESPONSIBILITIES.md`. Codex chỉ ph�
 
 ## Kiểm tra và xuất bản
 
+Trước khi push, đối chiếu `publishedArticles` trong `src/data/catalogStats.json` với số bài đã xuất bản từ bước tạo sitemap. Chỉ cập nhật trường Blog, giữ nguyên các mục khác. Chạy `npm test -- src/utils/__tests__/contentSplit.test.ts` vì CI kiểm tra bộ đếm trước bước build.
+
 1. Kiểm tra slug, id và khóa sắp xếp không trùng; chuyên mục/chủ đề hợp lệ; nguồn, ngày, đường dẫn ảnh và liên kết nội bộ đúng.
 2. Chạy `npx tsc --noEmit` (bắt buộc 0 lỗi) và `node scripts/generate-sitemap.mjs`, hoặc `npm run build` để kiểm tra build và sinh sitemap. Kiểm tra URL mới có trong sitemap và URL cũ không bị mất.
 3. Xem bài và danh sách Blog ở màn hình máy tính/điện thoại, cả VI và EN; kiểm tra ảnh, bảng, metadata EN, quiz song ngữ và lỗi hiển thị.
