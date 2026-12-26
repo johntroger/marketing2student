@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-marketing-ngay-2026-12-26",
+  "published_at": "2026-12-26T07:35:00+07:00",
+  "reading_minutes": 6,
+  "author_name": "Marketing2Student Editorial Team",
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-26",
+    "period_range": {
+      "from": "2026-12-26",
+      "to": "2026-12-26"
+    },
+    "focus_tags": [
+      "thi-truong-tieu-dung",
+      "thuong-hieu-chien-dich",
+      "thuong-mai-dien-tu-social",
+      "ai-martech"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Tăng chi tiêu mùa lễ Mỹ (Visa)",
+          "en": "US holiday spend growth (Visa)",
+          "zh": "美国节日零售支出增速（Visa）"
+        },
+        "value": "+5.0%",
+        "change": {
+          "vi": "Gấp đôi mức +2,5% của năm 2025",
+          "en": "Double the +2.5% pace in 2025",
+          "zh": "较2025年+2.5%翻倍"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Chi tiêu 25–31/12 tại Anh",
+          "en": "UK Dec 25–31 spend forecast",
+          "zh": "英国12月25–31日消费预测"
+        },
+        "value": "£14.03B",
+        "change": {
+          "vi": "-0,8% so với cùng kỳ (VoucherCodes)",
+          "en": "-0.8% YoY (VoucherCodes)",
+          "zh": "同比-0.8%（VoucherCodes）"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Người Mỹ sẵn sàng dùng AI mua sắm",
+          "en": "US shoppers open to AI",
+          "zh": "愿用AI辅助购物的美国消费者"
+        },
+        "value": "65%",
+        "change": {
+          "vi": "Khảo sát Visa & Morning Consult",
+          "en": "Visa & Morning Consult survey",
+          "zh": "Visa与Morning Consult调研"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "visa-holiday-spending-by-market-2026",
+      "type": "horizontal_bar",
+      "title": {
+        "vi": "Tăng trưởng chi tiêu bán lẻ mùa lễ 2026 theo thị trường",
+        "en": "2026 holiday retail spending growth by market",
+        "zh": "2026年各市场节日零售支出同比增长"
+      },
+      "subtitle": {
+        "vi": "Bao gồm mọi hình thức thanh toán (kể cả tiền mặt, séc); chưa điều chỉnh lạm phát",
+        "en": "Includes all payment forms (cash and check included); not adjusted for inflation",
+        "zh": "包含全部支付方式（含现金与支票）；未经通胀调整"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%",
+        "zh": "%"
+      },
+      "x_labels": {
+        "vi": [
+          "Peru",
+          "Chile",
+          "Nam Phi",
+          "Brazil",
+          "Mỹ",
+          "Anh",
+          "Canada"
+        ],
+        "en": [
+          "Peru",
+          "Chile",
+          "South Africa",
+          "Brazil",
+          "US",
+          "UK",
+          "Canada"
+        ],
+        "zh": [
+          "秘鲁",
+          "智利",
+          "南非",
+          "巴西",
+          "美国",
+          "英国",
+          "加拿大"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Tăng trưởng so với cùng kỳ",
+            "en": "Year-over-year growth",
+            "zh": "同比增长"
+          },
+          "values": [
+            11.3,
+            7.8,
+            6.5,
+            5.5,
+            5.0,
+            4.1,
+            3.5
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Visa Consulting & Analytics, Retail Spend Monitor 2026",
+        "en": "Visa Consulting & Analytics, 2026 Holiday Retail Spend Monitor",
+        "zh": "Visa Consulting & Analytics，2026年节日零售支出监测报告"
+      },
+      "as_of": "2026-12-22"
+    }
+  ],
+  "title": {
+    "vi": "Tin Marketing 26/12: Siêu thị Việt đẩy ưu đãi hội viên, Anh bước vào Boxing Day thận trọng",
+    "en": "Marketing news, Dec 26: Vietnam retail loyalty push and cautious UK Boxing Day",
+    "zh": "12月26日营销简报：越南商超发力会员促销，英国节礼日消费趋谨慎"
+  },
+  "excerpt": {
+    "vi": "Saigon Co.op và SCID kết hợp khuyến mãi Tết với thanh toán QR và hội viên; Anh dự báo tuần Boxing Day giảm 0,8% trong khi Visa ghi nhận 7 thị trường mùa lễ tăng trưởng.",
+    "en": "Saigon Co.op and SCID pair Tet deals with QR payments and loyalty tiers; the UK forecasts a 0.8% post-Christmas dip while Visa reports holiday growth across seven markets.",
+    "zh": "Saigon Co.op与SCID将春节促销与扫码支付及会员体系结合；英国预计节礼日周消费小降0.8%，Visa监测的七大市场节日支出均录得增长。"
+  },
+  "tldr": {
+    "vi": "Saigon Co.op triển khai chương trình Năm mới An Khang toàn quốc còn SCID gắn ưu đãi Sense City với VNPAY-QR và phân hạng hội viên. Ở quốc tế, VoucherCodes dự báo chi tiêu tuần Boxing Day tại Anh giảm 0,8%, trong khi Visa ghi nhận tăng trưởng mùa lễ tại 7 thị trường lớn.",
+    "en": "Saigon Co.op rolled out its nationwide New Year campaign while SCID tied Sense City deals to VNPAY-QR and loyalty tiers. Globally, VoucherCodes forecast a 0.8% drop in UK post-Christmas week spending, while Visa reported holiday retail growth across seven markets.",
+    "zh": "Saigon Co.op在越南全国推出新年促销，SCID将Sense City优惠与VNPAY-QR及会员等级挂钩。国际方面，VoucherCodes预计英国节后一周消费下降0.8%，Visa则报告七大市场节日零售均实现增长。"
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "Vì sao nhiều nhà bán lẻ tại Anh đánh giá Boxing Day đang giảm vai trò?",
+        "a": "Theo khảo sát tháng 12 của MRI Software, 73% quản lý cửa hàng cho biết Boxing Day kém quan trọng hơn trước và 77% ghi nhận khách hàng dàn trải chi tiêu Giáng sinh trong thời gian dài hơn thay vì dồn vào một ngày."
+      },
+      {
+        "q": "Số liệu mùa lễ của Visa có chỉ tính giao dịch qua thẻ Visa không?",
+        "a": "Không. Visa Consulting & Analytics cho biết ước tính tổng chi tiêu bán lẻ bao gồm mọi hình thức thanh toán (kể cả tiền mặt và séc) và chưa điều chỉnh theo lạm phát."
+      }
+    ],
+    "en": [
+      {
+        "q": "Why do UK retail managers say Boxing Day is becoming less central?",
+        "a": "In MRI Software's December survey, 73% of store managers said Boxing Day was less important to their festive sales strategy, while 77% reported shoppers spreading Christmas spending over a longer period."
+      },
+      {
+        "q": "Do Visa's holiday retail figures cover only Visa card transactions?",
+        "a": "No. Visa Consulting & Analytics states that its overall retail spending estimates include all forms of payment, including cash and check, and are not adjusted for inflation."
+      }
+    ],
+    "zh": [
+      {
+        "q": "为什么许多英国零售店经理认为节礼日的重要性在下降？",
+        "a": "根据MRI Software 12月的调研，73%的门店经理认为节礼日在节日销售策略中的地位下降，77%表示消费者正将圣诞支出分散到更长的时间段内。"
+      },
+      {
+        "q": "Visa的节日零售数据是否仅统计Visa卡交易？",
+        "a": "不是。Visa Consulting & Analytics说明，其整体零售支出估算涵盖现金和支票在内的所有支付方式，且未经通胀调整。"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Theo Visa Consulting & Analytics, kênh mua sắm trực tuyến tại Mỹ tăng trưởng bao nhiêu phần trăm trong mùa lễ 2026 so với cùng kỳ?",
+      "options": [
+        "9,8%",
+        "5,0%",
+        "3,2%"
+      ],
+      "correctIndex": 0,
+      "explanation": "Chi tiêu trực tuyến tại Mỹ tăng 9,8% so với cùng kỳ, cao hơn gấp ba lần mức tăng 3,2% của cửa hàng vật lý; tổng chi tiêu toàn thị trường tăng 5,0%.",
+      "diagnosticTag": "omnichannel-retail-data"
+    },
+    "en": {
+      "prompt": "According to Visa Consulting & Analytics, how much did US e-commerce holiday spending grow year over year in 2026?",
+      "options": [
+        "9.8%",
+        "5.0%",
+        "3.2%"
+      ],
+      "correctIndex": 0,
+      "explanation": "US online spending grew 9.8% year over year, more than tripling the 3.2% in-store growth; total US holiday retail spending rose 5.0%.",
+      "diagnosticTag": "omnichannel-retail-data"
+    },
+    "zh": {
+      "prompt": "根据Visa Consulting & Analytics数据，2026年节日季美国线上零售支出同比增长多少？",
+      "options": [
+        "9.8%",
+        "5.0%",
+        "3.2%"
+      ],
+      "correctIndex": 0,
+      "explanation": "美国线上支出同比增长9.8%，是实体店3.2%增速的三倍以上；美国整体节日零售支出增长5.0%。",
+      "diagnosticTag": "omnichannel-retail-data"
+    }
+  },
+  "citations": {
+    "vi": [
+      {
+        "publisher": "Báo Công Thương",
+        "title": "Saigon Co.op tung ưu đãi mua sắm Tết cơ hội trúng 70 iPhone 18 Pro Max",
+        "url": "https://congthuong.vn/saigon-co-op-tung-uu-dai-mua-sam-tet-co-hoi-trung-70-iphone-18-pro-max-486676.html",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "publisher": "Báo Sài Gòn Giải Phóng",
+        "title": "Gia tăng quyền lợi cho khách hàng dịp cuối năm",
+        "url": "https://www.sggp.org.vn/gia-tang-quyen-loi-cho-khach-hang-dip-cuoi-nam-post888539.html",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "publisher": "Báo Công an Nhân dân",
+        "title": "Vietnam Grand Sale 2026: Giảm giá đến 100% trong 2 tháng",
+        "url": "https://cand.vn/vietnam-grand-sale-2026-giam-gia-den-100-trong-2-thang-post829249.html",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "publisher": "TheIndustry.beauty",
+        "title": "Boxing Day spending expected to fall as shoppers tighten festive budgets",
+        "url": "https://theindustry.beauty/boxing-day-spending-expected-to-fall-as-shoppers-tighten-festive-budgets/",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "publisher": "Visa Newsroom",
+        "title": "Visa Reveals 2026 Holiday Spending Trends",
+        "url": "https://corporate.visa.com/en/sites/visa-perspectives/newsroom/vca-2026-retail-spend-monitor.html",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "publisher": "Quân Sư Marketing",
+        "title": "Workshop Marketing cho lãnh đạo – sáng 06/01/2027, TP.HCM",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "publisher": "MM Research",
+        "title": "Hội thảo: Lập kế hoạch kinh doanh 2027 với AI",
+        "url": "https://mmresearch.vn/hoi-thao/",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "Cong Thuong Newspaper",
+        "title": "Saigon Co.op launches Tet shopping deals with 70 iPhone 18 Pro Max prizes",
+        "url": "https://congthuong.vn/saigon-co-op-tung-uu-dai-mua-sam-tet-co-hoi-trung-70-iphone-18-pro-max-486676.html",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "publisher": "Sai Gon Giai Phong",
+        "title": "Expanding customer benefits for the year-end shopping season",
+        "url": "https://www.sggp.org.vn/gia-tang-quyen-loi-cho-khach-hang-dip-cuoi-nam-post888539.html",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "publisher": "Cong An Nhan Dan",
+        "title": "Vietnam Grand Sale 2026: Discounts up to 100% over two months",
+        "url": "https://cand.vn/vietnam-grand-sale-2026-giam-gia-den-100-trong-2-thang-post829249.html",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "publisher": "TheIndustry.beauty",
+        "title": "Boxing Day spending expected to fall as shoppers tighten festive budgets",
+        "url": "https://theindustry.beauty/boxing-day-spending-expected-to-fall-as-shoppers-tighten-festive-budgets/",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "publisher": "Visa Newsroom",
+        "title": "Visa Reveals 2026 Holiday Spending Trends",
+        "url": "https://corporate.visa.com/en/sites/visa-perspectives/newsroom/vca-2026-retail-spend-monitor.html",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "publisher": "Quan Su Marketing",
+        "title": "Marketing for Leaders workshop - January 6, 2027, Ho Chi Minh City",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "publisher": "MM Research",
+        "title": "Webinar: 2027 Business Planning with AI",
+        "url": "https://mmresearch.vn/hoi-thao/",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "越南工贸报 (Cong Thuong)",
+        "title": "Saigon Co.op推出春节促销并提供70台iPhone 18 Pro Max抽奖机会",
+        "url": "https://congthuong.vn/saigon-co-op-tung-uu-dai-mua-sam-tet-co-hoi-trung-70-iphone-18-pro-max-486676.html",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "publisher": "西贡解放日报 (SGGP)",
+        "title": "年末购物季持续加码消费者权益",
+        "url": "https://www.sggp.org.vn/gia-tang-quyen-loi-cho-khach-hang-dip-cuoi-nam-post888539.html",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "publisher": "越南人民公安报 (CAND)",
+        "title": "2026年Vietnam Grand Sale：两个月最高折扣达100%",
+        "url": "https://cand.vn/vietnam-grand-sale-2026-giam-gia-den-100-trong-2-thang-post829249.html",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "publisher": "TheIndustry.beauty",
+        "title": "消费者收紧节日预算，英国节礼日支出预计下滑",
+        "url": "https://theindustry.beauty/boxing-day-spending-expected-to-fall-as-shoppers-tighten-festive-budgets/",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "publisher": "Visa Newsroom",
+        "title": "Visa公布2026年节日消费趋势",
+        "url": "https://corporate.visa.com/en/sites/visa-perspectives/newsroom/vca-2026-retail-spend-monitor.html",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "publisher": "Quan Su Marketing",
+        "title": "领导者营销工作坊（2027年1月6日，胡志明市）",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "publisher": "MM Research",
+        "title": "2027年AI商业规划线上研讨会",
+        "url": "https://mmresearch.vn/hoi-thao/",
+        "accessed_at": "2026-12-26"
+      }
+    ]
+  },
+  "seo": {
+    "title": {
+      "vi": "Tin Marketing 26/12: Siêu thị Việt đẩy ưu đãi hội viên, Anh bước vào Boxing Day thận trọng",
+      "en": "Marketing news, Dec 26: Vietnam retail loyalty push and cautious UK Boxing Day",
+      "zh": "12月26日营销简报：越南商超发力会员促销，英国节礼日消费趋谨慎"
+    },
+    "description": {
+      "vi": "Saigon Co.op và SCID kết hợp khuyến mãi Tết với thanh toán QR và hội viên; Anh dự báo tuần Boxing Day giảm 0,8% trong khi Visa ghi nhận 7 thị trường mùa lễ tăng trưởng.",
+      "en": "Saigon Co.op and SCID pair Tet deals with QR payments and loyalty tiers; the UK forecasts a 0.8% post-Christmas dip while Visa reports holiday growth across seven markets.",
+      "zh": "Saigon Co.op与SCID将春节促销与扫码支付及会员体系结合；英国预计节礼日周消费小降0.8%，Visa监测的七大市场节日支出均录得增长。"
+    }
+  }
+}

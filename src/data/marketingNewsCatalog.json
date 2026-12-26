@@ -1,7 +1,107 @@
 {
-  "generated_at": "2026-12-25T00:43:49.498Z",
-  "count": 15,
+  "generated_at": "2026-12-26T00:26:30.484Z",
+  "count": 16,
   "items": [
+    {
+      "slug": "tin-marketing-ngay-2026-12-26",
+      "published_at": "2026-12-26T07:35:00+07:00",
+      "reading_minutes": 6,
+      "author_name": "Marketing2Student Editorial Team",
+      "cadence": "daily",
+      "period_key": "2026-12-26",
+      "period_range": {
+        "from": "2026-12-26",
+        "to": "2026-12-26"
+      },
+      "focus_tags": [
+        "thi-truong-tieu-dung",
+        "thuong-hieu-chien-dich",
+        "thuong-mai-dien-tu-social",
+        "ai-martech"
+      ],
+      "chart_count": 1,
+      "vi": {
+        "title": "Tin Marketing 26/12: Siêu thị Việt đẩy ưu đãi hội viên, Anh bước vào Boxing Day thận trọng",
+        "excerpt": "Saigon Co.op và SCID kết hợp khuyến mãi Tết với thanh toán QR và hội viên; Anh dự báo tuần Boxing Day giảm 0,8% trong khi Visa ghi nhận 7 thị trường mùa lễ tăng trưởng.",
+        "tldr": "Saigon Co.op triển khai chương trình Năm mới An Khang toàn quốc còn SCID gắn ưu đãi Sense City với VNPAY-QR và phân hạng hội viên. Ở quốc tế, VoucherCodes dự báo chi tiêu tuần Boxing Day tại Anh giảm 0,8%, trong khi Visa ghi nhận tăng trưởng mùa lễ tại 7 thị trường lớn.",
+        "seo_title": "Tin Marketing 26/12: Siêu thị Việt đẩy ưu đãi hội viên, Anh bước vào Boxing Day thận trọng",
+        "seo_description": "Saigon Co.op và SCID kết hợp khuyến mãi Tết với thanh toán QR và hội viên; Anh dự báo tuần Boxing Day giảm 0,8% trong khi Visa ghi nhận 7 thị trường mùa lễ tăng trưởng.",
+        "kpi_strip": [
+          {
+            "label": "Tăng chi tiêu mùa lễ Mỹ (Visa)",
+            "value": "+5.0%",
+            "change": "Gấp đôi mức +2,5% của năm 2025",
+            "trend": "up"
+          },
+          {
+            "label": "Chi tiêu 25–31/12 tại Anh",
+            "value": "£14.03B",
+            "change": "-0,8% so với cùng kỳ (VoucherCodes)",
+            "trend": "down"
+          },
+          {
+            "label": "Người Mỹ sẵn sàng dùng AI mua sắm",
+            "value": "65%",
+            "change": "Khảo sát Visa & Morning Consult",
+            "trend": "up"
+          }
+        ]
+      },
+      "en": {
+        "title": "Marketing news, Dec 26: Vietnam retail loyalty push and cautious UK Boxing Day",
+        "excerpt": "Saigon Co.op and SCID pair Tet deals with QR payments and loyalty tiers; the UK forecasts a 0.8% post-Christmas dip while Visa reports holiday growth across seven markets.",
+        "tldr": "Saigon Co.op rolled out its nationwide New Year campaign while SCID tied Sense City deals to VNPAY-QR and loyalty tiers. Globally, VoucherCodes forecast a 0.8% drop in UK post-Christmas week spending, while Visa reported holiday retail growth across seven markets.",
+        "seo_title": "Marketing news, Dec 26: Vietnam retail loyalty push and cautious UK Boxing Day",
+        "seo_description": "Saigon Co.op and SCID pair Tet deals with QR payments and loyalty tiers; the UK forecasts a 0.8% post-Christmas dip while Visa reports holiday growth across seven markets.",
+        "kpi_strip": [
+          {
+            "label": "US holiday spend growth (Visa)",
+            "value": "+5.0%",
+            "change": "Double the +2.5% pace in 2025",
+            "trend": "up"
+          },
+          {
+            "label": "UK Dec 25–31 spend forecast",
+            "value": "£14.03B",
+            "change": "-0.8% YoY (VoucherCodes)",
+            "trend": "down"
+          },
+          {
+            "label": "US shoppers open to AI",
+            "value": "65%",
+            "change": "Visa & Morning Consult survey",
+            "trend": "up"
+          }
+        ]
+      },
+      "zh": {
+        "title": "12月26日营销简报：越南商超发力会员促销，英国节礼日消费趋谨慎",
+        "excerpt": "Saigon Co.op与SCID将春节促销与扫码支付及会员体系结合；英国预计节礼日周消费小降0.8%，Visa监测的七大市场节日支出均录得增长。",
+        "tldr": "Saigon Co.op在越南全国推出新年促销，SCID将Sense City优惠与VNPAY-QR及会员等级挂钩。国际方面，VoucherCodes预计英国节后一周消费下降0.8%，Visa则报告七大市场节日零售均实现增长。",
+        "seo_title": "12月26日营销简报：越南商超发力会员促销，英国节礼日消费趋谨慎",
+        "seo_description": "Saigon Co.op与SCID将春节促销与扫码支付及会员体系结合；英国预计节礼日周消费小降0.8%，Visa监测的七大市场节日支出均录得增长。",
+        "kpi_strip": [
+          {
+            "label": "美国节日零售支出增速（Visa）",
+            "value": "+5.0%",
+            "change": "较2025年+2.5%翻倍",
+            "trend": "up"
+          },
+          {
+            "label": "英国12月25–31日消费预测",
+            "value": "£14.03B",
+            "change": "同比-0.8%（VoucherCodes）",
+            "trend": "down"
+          },
+          {
+            "label": "愿用AI辅助购物的美国消费者",
+            "value": "65%",
+            "change": "Visa与Morning Consult调研",
+            "trend": "up"
+          }
+        ]
+      }
+    },
     {
       "slug": "tin-marketing-ngay-2026-12-25",
       "published_at": "2026-12-25T07:50:00+07:00",
