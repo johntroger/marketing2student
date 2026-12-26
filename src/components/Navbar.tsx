@@ -113,7 +113,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
   const [topSearchOpen, setTopSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
-  const [openNavDropdown, setOpenNavDropdown] = useState<'news' | 'books' | 'caseStudies' | 'categories' | 'labs' | null>(null);
+  const [openNavDropdown, setOpenNavDropdown] = useState<'hubs' | 'news' | 'books' | 'caseStudies' | 'categories' | 'labs' | 'openResources' | null>(null);
   const [pointsState, setPointsState] = useState(() => getPointsState());
   const [hasAiKey, setHasAiKey] = useState(() => Boolean(getUserAIConfig().apiKey));
   const [walletAddress, setWalletAddress] = useState<string>('');
@@ -805,65 +805,129 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
 
       {/* Category & Lab Navigation Ribbon - Full Width */}
       <div ref={navRibbonRef} className="w-full bg-slate-50/80 border-t border-slate-200/80 text-xs hidden md:block">
-        <div className="w-full px-4 sm:px-6 lg:px-10 py-2 flex items-center justify-between gap-4 whitespace-nowrap text-ink-700">
-          <div className="flex items-center gap-3 lg:gap-4.5">
+        <div className="w-full px-4 sm:px-6 lg:px-10 py-2 flex items-center justify-between gap-3 whitespace-nowrap text-ink-700">
+          <div className="flex items-center gap-2.5 lg:gap-4 min-w-0">
             <Link
               to="/"
               className={
                 isHomeActive
                   ? activePillClass
-                  : 'font-bold text-ink-900 hover:text-brand-600 transition-colors'
+                  : 'font-bold uppercase tracking-[0.01em] text-ink-900 hover:text-brand-600 transition-colors'
               }
             >
               {t('nav.home')}
             </Link>
-            <Link
-              to="/cong-cu"
-              className={`flex items-center gap-1 ${
-                isToolsActive
-                  ? activePillClass
-                  : 'font-extrabold text-brand-600 hover:underline transition-colors'
-              }`}
-            >
-              <Wrench className="w-3.5 h-3.5" />
-              <span>{t('nav.toolsHub', { count: catalogStats.marketingTools })}</span>
-            </Link>
-            <Link
-              to="/ai-tools"
-              className={`flex items-center gap-1 ${
-                isAiToolsActive
-                  ? activePillClass
-                  : 'font-extrabold text-ink-800 hover:text-brand-600 transition-colors'
-              }`}
-            >
-              <Bot className={`w-3.5 h-3.5 ${isAiToolsActive ? 'text-brand-700' : 'text-brand-600'}`} />
-              <span>{t('nav.aiToolsHub', { count: catalogStats.aiTools })}</span>
-            </Link>
-            <Link
-              to="/san-agency"
-              className={`flex items-center gap-1 ${
-                isAgenciesActive
-                  ? activePillClass
-                  : 'font-extrabold text-ink-800 hover:text-brand-600 transition-colors'
-              }`}
-            >
-              <Building2 className={`w-3.5 h-3.5 ${isAgenciesActive ? 'text-brand-700' : 'text-indigo-600'}`} />
-              <span>{t('nav.agenciesHub')}</span>
-            </Link>
+
+            {/* Dropdown: Sàn & Công cụ (Martech / AI Tools / Agency) */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setOpenNavDropdown(openNavDropdown === 'hubs' ? null : 'hubs')}
+                className={`flex items-center gap-1 cursor-pointer uppercase tracking-[0.01em] ${
+                  isToolsActive || isAiToolsActive || isAgenciesActive
+                    ? activePillClass
+                    : 'font-bold text-ink-900 hover:text-brand-600 transition-colors'
+                }`}
+              >
+                <Wrench className="w-3.5 h-3.5 text-brand-600" />
+                <span>{tx({ vi: 'SÀN & CÔNG CỤ', en: 'HUBS & TOOLS', zh: '工具与平台' })}</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openNavDropdown === 'hubs' ? 'rotate-180' : ''}`} />
+              </button>
+
+              {openNavDropdown === 'hubs' && (
+                <div className="absolute left-0 top-full mt-2 w-80 bg-white rounded-xl shadow-xl border border-slate-200 p-2 z-50 whitespace-normal space-y-1">
+                  <Link
+                    to="/cong-cu"
+                    onClick={() => setOpenNavDropdown(null)}
+                    className={`flex items-start gap-2.5 p-2.5 rounded-lg transition-colors ${
+                      isToolsActive ? 'bg-brand-50 text-brand-700' : 'hover:bg-slate-50 text-ink-800'
+                    }`}
+                  >
+                    <Wrench className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold">
+                        {tx({
+                          vi: `Sàn Công Cụ Marketing (${catalogStats.marketingTools}+)`,
+                          en: `Marketing Tools Hub (${catalogStats.marketingTools}+)`,
+                          zh: `营销工具库（${catalogStats.marketingTools}+）`,
+                        })}
+                      </div>
+                      <div className="text-[11px] text-ink-500">
+                        {tx({
+                          vi: 'SEO, Analytics, CRM, Thiết kế & Martech VN',
+                          en: 'SEO, Analytics, CRM, Design & VN Martech',
+                          zh: 'SEO、数据分析、CRM、设计与本土营销工具',
+                        })}
+                      </div>
+                    </div>
+                  </Link>
+                  <Link
+                    to="/ai-tools"
+                    onClick={() => setOpenNavDropdown(null)}
+                    className={`flex items-start gap-2.5 p-2.5 rounded-lg transition-colors ${
+                      isAiToolsActive ? 'bg-brand-50 text-brand-700' : 'hover:bg-slate-50 text-ink-800'
+                    }`}
+                  >
+                    <Bot className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold">
+                        {tx({
+                          vi: `Sàn AI Tools (${catalogStats.aiTools}+)`,
+                          en: `AI Tools Hub (${catalogStats.aiTools}+)`,
+                          zh: `AI 工具库（${catalogStats.aiTools}+）`,
+                        })}
+                      </div>
+                      <div className="text-[11px] text-ink-500">
+                        {tx({
+                          vi: 'Chatbot, Nghiên cứu học thuật, Ảnh, Video & Agent',
+                          en: 'Chatbots, Academic AI, Image, Video & Agents',
+                          zh: '对话助手、学术研究、图像、视频与智能体',
+                        })}
+                      </div>
+                    </div>
+                  </Link>
+                  <Link
+                    to="/san-agency"
+                    onClick={() => setOpenNavDropdown(null)}
+                    className={`flex items-start gap-2.5 p-2.5 rounded-lg transition-colors ${
+                      isAgenciesActive ? 'bg-brand-50 text-brand-700' : 'hover:bg-slate-50 text-ink-800'
+                    }`}
+                  >
+                    <Building2 className="w-4 h-4 text-indigo-600 mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold">
+                        {tx({
+                          vi: `Sàn Agency Việt Nam (${catalogStats.agencies}+)`,
+                          en: `Vietnam Agency Hub (${catalogStats.agencies}+)`,
+                          zh: `越南代理商名录（${catalogStats.agencies}+）`,
+                        })}
+                      </div>
+                      <div className="text-[11px] text-ink-500">
+                        {tx({
+                          vi: 'Creative, Digital, PR, Media & Cơ hội thực tập',
+                          en: 'Creative, Digital, PR, Media & Internships',
+                          zh: '创意、数字、公关、媒介与实习机会',
+                        })}
+                      </div>
+                    </div>
+                  </Link>
+                </div>
+              )}
+            </div>
 
             {/* Dropdown: Sách Marketing (Thư viện / Tủ sách Công cộng NFT / Tủ sách Cá nhân) */}
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setOpenNavDropdown(openNavDropdown === 'books' ? null : 'books')}
-                className={`flex items-center gap-1 cursor-pointer ${
+                className={`flex items-center gap-1 cursor-pointer uppercase tracking-[0.01em] ${
                   isBooksActive
                     ? activePillClass
-                    : 'font-extrabold text-ink-900 hover:text-brand-600 transition-colors'
+                    : 'font-bold text-ink-900 hover:text-brand-600 transition-colors'
                 }`}
               >
                 <BookOpen className="w-3.5 h-3.5 text-amber-600" />
-                <span>{tx({ vi: 'SÁCH MARKETING', en: 'BOOKS', zh: '营销图书' })}</span>
+                <span>{tx({ vi: 'SÁCH', en: 'BOOKS', zh: '图书' })}</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openNavDropdown === 'books' ? 'rotate-180' : ''}`} />
               </button>
 
@@ -950,19 +1014,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               )}
             </div>
 
-            {/* Dropdown: Tin tức Marketing (4 Chu kỳ) */}
+            {/* Dropdown: Tin tức & Số liệu Thị trường */}
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setOpenNavDropdown(openNavDropdown === 'news' ? null : 'news')}
-                className={`flex items-center gap-1 cursor-pointer ${
-                  isNewsActive
+                className={`flex items-center gap-1 cursor-pointer uppercase tracking-[0.01em] ${
+                  isNewsActive || isMarketActive
                     ? activePillClass
-                    : 'font-extrabold text-ink-900 hover:text-brand-600 transition-colors'
+                    : 'font-bold text-ink-900 hover:text-brand-600 transition-colors'
                 }`}
               >
                 <Newspaper className="w-3.5 h-3.5 text-sky-600" />
-                <span>{tx({ vi: 'TIN MARKETING', en: 'NEWS', zh: '营销资讯' })}</span>
+                <span>{tx({ vi: 'TIN & THỊ TRƯỜNG', en: 'NEWS & MARKET', zh: '资讯与市场' })}</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openNavDropdown === 'news' ? 'rotate-180' : ''}`} />
               </button>
 
@@ -1016,42 +1080,41 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                   <Link
                     to="/thi-truong"
                     onClick={() => setOpenNavDropdown(null)}
-                    className={`min-[1360px]:hidden flex items-center gap-2.5 p-2.5 rounded-lg text-xs font-bold transition-colors ${
+                    className={`flex items-start gap-2.5 p-2.5 rounded-lg transition-colors border-t border-slate-100 mt-1 ${
                       isMarketActive ? 'bg-brand-50 text-brand-700' : 'hover:bg-slate-50 text-ink-800'
                     }`}
                   >
-                    <LineChart className="w-4 h-4 text-emerald-600 shrink-0" />
-                    {tx({ vi: 'Số liệu thị trường marketing', en: 'Marketing Market Data', zh: '营销市场数据' })}
+                    <LineChart className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold">
+                        {tx({ vi: 'Số liệu thị trường marketing', en: 'Marketing Market Data', zh: '营销市场数据' })}
+                      </div>
+                      <div className="text-[11px] text-ink-500">
+                        {tx({
+                          vi: 'Báo cáo, biểu đồ & xu hướng ngành',
+                          en: 'Reports, charts & industry trends',
+                          zh: '报告、图表与行业趋势',
+                        })}
+                      </div>
+                    </div>
                   </Link>
                 </div>
               )}
             </div>
-
-            <Link
-              to="/thi-truong"
-              className={`hidden min-[1360px]:flex items-center gap-1 ${
-                isMarketActive
-                  ? activePillClass
-                  : 'font-extrabold text-ink-900 hover:text-brand-600 transition-colors'
-              }`}
-            >
-              <LineChart className="w-3.5 h-3.5 text-emerald-600" />
-              <span>{tx({ vi: 'THỊ TRƯỜNG', en: 'MARKET', zh: '市场数据' })}</span>
-            </Link>
 
             {/* Dropdown: Case Study Kinh điển */}
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setOpenNavDropdown(openNavDropdown === 'caseStudies' ? null : 'caseStudies')}
-                className={`flex items-center gap-1 cursor-pointer ${
+                className={`flex items-center gap-1 cursor-pointer uppercase tracking-[0.01em] ${
                   isCaseStudyActive
                     ? activePillClass
-                    : 'font-extrabold text-ink-900 hover:text-brand-600 transition-colors'
+                    : 'font-bold text-ink-900 hover:text-brand-600 transition-colors'
                 }`}
               >
                 <Briefcase className="w-3.5 h-3.5 text-rose-600" />
-                <span>CASE STUDY</span>
+                <span>{tx({ vi: 'CASE STUDY', en: 'CASE STUDY', zh: '案例库' })}</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openNavDropdown === 'caseStudies' ? 'rotate-180' : ''}`} />
               </button>
 
@@ -1152,10 +1215,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               <button
                 type="button"
                 onClick={() => setOpenNavDropdown(openNavDropdown === 'categories' ? null : 'categories')}
-                className={`flex items-center gap-1 cursor-pointer ${
+                className={`flex items-center gap-1 cursor-pointer uppercase tracking-[0.01em] ${
                   isBlogActive
                     ? activePillClass
-                    : 'font-bold text-ink-800 hover:text-brand-600 transition-colors'
+                    : 'font-bold text-ink-900 hover:text-brand-600 transition-colors'
                 }`}
               >
                 <Layers className="w-3.5 h-3.5 text-brand-600" />
@@ -1205,10 +1268,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               <button
                 type="button"
                 onClick={() => setOpenNavDropdown(openNavDropdown === 'labs' ? null : 'labs')}
-                className={`flex items-center gap-1 ${
+                className={`flex items-center gap-1 cursor-pointer uppercase tracking-[0.01em] ${
                   isPracticeActive || isAiLabActive || isSimActive
                     ? activePillClass
-                    : 'font-bold text-ink-800 hover:text-brand-600 transition-colors'
+                    : 'font-bold text-ink-900 hover:text-brand-600 transition-colors'
                 }`}
               >
                 <FlaskConical className="w-3.5 h-3.5 text-brand-600" />
@@ -1308,35 +1371,75 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               )}
             </div>
 
-            <a
-              href="https://staging-store.vneconomics.com/lms"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1 hover:text-brand-600 transition-colors text-ink-800 font-bold"
-            >
-              <GraduationCap className="w-3.5 h-3.5 text-brand-600" />
-              <span>{tx({ vi: 'Khóa học mở', en: 'Open Courses', zh: '开放课程' })}</span>
-              <ExternalLink className="w-3 h-3 text-ink-400" />
-            </a>
+            {/* Dropdown: Tài nguyên mở (Khóa học mở & Kho dữ liệu mở) */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setOpenNavDropdown(openNavDropdown === 'openResources' ? null : 'openResources')}
+                className="flex items-center gap-1 cursor-pointer uppercase tracking-[0.01em] font-bold text-ink-900 hover:text-brand-600 transition-colors"
+              >
+                <GraduationCap className="w-3.5 h-3.5 text-brand-600" />
+                <span>{tx({ vi: 'TÀI NGUYÊN MỞ', en: 'OPEN RESOURCES', zh: '开放资源' })}</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openNavDropdown === 'openResources' ? 'rotate-180' : ''}`} />
+              </button>
 
-            <a
-              href="https://vnresearch-dictionary.vercel.app/data"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1 hover:text-brand-600 transition-colors text-ink-800 font-bold"
-            >
-              <Database className="w-3.5 h-3.5 text-brand-600" />
-              <span>{tx({ vi: 'Kho dữ liệu mở', en: 'Open Data Hub', zh: '开放数据库' })}</span>
-              <ExternalLink className="w-3 h-3 text-ink-400" />
-            </a>
+              {openNavDropdown === 'openResources' && (
+                <div className="absolute right-0 top-full mt-2 w-72 bg-white rounded-xl shadow-xl border border-slate-200 p-2 z-50 whitespace-normal space-y-1">
+                  <a
+                    href="https://staging-store.vneconomics.com/lms"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setOpenNavDropdown(null)}
+                    className="flex items-start gap-2.5 p-2.5 rounded-lg hover:bg-slate-50 text-ink-800 transition-colors"
+                  >
+                    <GraduationCap className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-bold flex items-center gap-1">
+                        <span>{tx({ vi: 'Khóa học mở', en: 'Open Courses', zh: '开放课程' })}</span>
+                        <ExternalLink className="w-3 h-3 text-ink-400" />
+                      </div>
+                      <div className="text-[11px] text-ink-500">
+                        {tx({
+                          vi: 'Hệ thống học tập trực tuyến VNEconomics LMS',
+                          en: 'VNEconomics LMS online learning portal',
+                          zh: 'VNEconomics LMS 在线学习平台',
+                        })}
+                      </div>
+                    </div>
+                  </a>
+                  <a
+                    href="https://vnresearch-dictionary.vercel.app/data"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setOpenNavDropdown(null)}
+                    className="flex items-start gap-2.5 p-2.5 rounded-lg hover:bg-slate-50 text-ink-800 transition-colors"
+                  >
+                    <Database className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-bold flex items-center gap-1">
+                        <span>{tx({ vi: 'Kho dữ liệu mở', en: 'Open Data Hub', zh: '开放数据库' })}</span>
+                        <ExternalLink className="w-3 h-3 text-ink-400" />
+                      </div>
+                      <div className="text-[11px] text-ink-500">
+                        {tx({
+                          vi: 'Bộ dữ liệu phục vụ nghiên cứu & thực hành',
+                          en: 'Datasets for research and practice',
+                          zh: '用于研究与实战的数据集',
+                        })}
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              )}
+            </div>
 
             <Link
               to="/gioi-thieu"
               title={t('nav.aboutFull')}
-              className={`flex items-center gap-1 ${
+              className={`flex items-center gap-1 uppercase tracking-[0.01em] ${
                 isAboutActive
                   ? activePillClass
-                  : 'hover:text-brand-600 transition-colors text-ink-700 font-medium'
+                  : 'hover:text-brand-600 transition-colors text-ink-700 font-bold'
               }`}
             >
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
