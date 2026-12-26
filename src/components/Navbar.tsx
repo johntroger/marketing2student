@@ -30,7 +30,8 @@ import {
   Newspaper,
   Building2,
   LineChart,
-  GraduationCap
+  GraduationCap,
+  Database
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -1318,6 +1319,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               <ExternalLink className="w-3 h-3 text-ink-400" />
             </a>
 
+            <a
+              href="https://vnresearch-dictionary.vercel.app/data"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1 hover:text-brand-600 transition-colors text-ink-800 font-bold"
+            >
+              <Database className="w-3.5 h-3.5 text-brand-600" />
+              <span>{tx({ vi: 'Kho dữ liệu mở', en: 'Open Data Hub', zh: '开放数据库' })}</span>
+              <ExternalLink className="w-3 h-3 text-ink-400" />
+            </a>
+
             <Link
               to="/gioi-thieu"
               title={t('nav.aboutFull')}
@@ -1510,6 +1522,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             <span className="flex items-center gap-1.5">
               <GraduationCap className="w-4 h-4 text-brand-600" />
               <span>{tx({ vi: 'Khóa học mở', en: 'Open Courses', zh: '开放课程' })}</span>
+            </span>
+            <ExternalLink className="w-3.5 h-3.5 text-ink-400" />
+          </a>
+          <a
+            href="https://vnresearch-dictionary.vercel.app/data"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center justify-between py-1.5 font-bold text-brand-700"
+          >
+            <span className="flex items-center gap-1.5">
+              <Database className="w-4 h-4 text-brand-600" />
+              <span>{tx({ vi: 'Kho dữ liệu mở', en: 'Open Data Hub', zh: '开放数据库' })}</span>
             </span>
             <ExternalLink className="w-3.5 h-3.5 text-ink-400" />
           </a>
