@@ -1,7 +1,106 @@
 {
-  "generated_at": "2026-12-26T00:26:30.484Z",
-  "count": 16,
+  "generated_at": "2026-12-27T02:22:28.810Z",
+  "count": 17,
   "items": [
+    {
+      "slug": "tin-marketing-ngay-2026-12-27",
+      "published_at": "2026-12-27T09:30:00+07:00",
+      "reading_minutes": 5,
+      "author_name": "Marketing2Student Editorial Team",
+      "cadence": "daily",
+      "period_key": "2026-12-27",
+      "period_range": {
+        "from": "2026-12-27",
+        "to": "2026-12-27"
+      },
+      "focus_tags": [
+        "thi-truong-tieu-dung",
+        "thuong-mai-dien-tu-social",
+        "chinh-sach-bao-mat-du-lieu"
+      ],
+      "chart_count": 1,
+      "vi": {
+        "title": "Tin Marketing 27/12: Chỉ thị 43 về Tết 2027, sắm Tết online và Boxing Day",
+        "excerpt": "Thủ tướng ban hành Chỉ thị 43/CT-TTg về Tết Đinh Mùi, trong đó có kiểm tra thương mại điện tử; Úc dự báo Boxing Day 1,64 tỷ AUD và Anh ghi nhận lượt khách giảm nhẹ.",
+        "tldr": "Chỉ thị 43/CT-TTg ngày 26/12 yêu cầu bảo đảm nguồn hàng, kiểm soát giá và tăng kiểm tra thương mại điện tử trước, trong và sau Tết. NielsenIQ cho biết 75% người mua đô thị dự định sắm Tết qua thương mại điện tử. Ở quốc tế, Úc dự báo Boxing Day đạt 1,64 tỷ AUD nhưng thấp hơn lạm phát, còn lượt khách tại Anh giảm 0,2% theo số liệu giữa ngày.",
+        "seo_title": "Tin Marketing 27/12: Chỉ thị 43 về Tết 2027, sắm Tết online và Boxing Day",
+        "seo_description": "Thủ tướng ban hành Chỉ thị 43/CT-TTg về Tết Đinh Mùi, trong đó có kiểm tra thương mại điện tử; Úc dự báo Boxing Day 1,64 tỷ AUD và Anh ghi nhận lượt khách giảm nhẹ.",
+        "kpi_strip": [
+          {
+            "label": "Người mua đô thị dự định sắm Tết online",
+            "value": "75%",
+            "change": "NielsenIQ, Báo cáo Tết Việt Nam 2027",
+            "trend": "up"
+          },
+          {
+            "label": "Chi tiêu Boxing Day Úc (dự báo)",
+            "value": "A$1.64B",
+            "change": "+3,6%, thấp hơn lạm phát 4,9%",
+            "trend": "up"
+          },
+          {
+            "label": "Lượt khách Boxing Day tại Anh",
+            "value": "-0.2%",
+            "change": "Trung tâm thương mại +6% (số liệu giữa ngày)",
+            "trend": "down"
+          }
+        ]
+      },
+      "en": {
+        "title": "Marketing news, Dec 27: Directive 43 on Tet, early online shopping and Boxing Day",
+        "excerpt": "Vietnam's Prime Minister issues Directive 43 on Tet, including e-commerce inspections; Australia forecasts A$1.64 billion for Boxing Day and UK footfall dips slightly.",
+        "tldr": "Directive 43/CT-TTg of December 26 requires secure supply, price control and tighter e-commerce inspection before, during and after Tet. NielsenIQ reports that 75% of urban shoppers plan to buy Tet goods online. Internationally, Australia forecasts A$1.64 billion for Boxing Day, below inflation, while UK footfall was down 0.2% in midday data.",
+        "seo_title": "Marketing news, Dec 27: Directive 43 on Tet, early online shopping and Boxing Day",
+        "seo_description": "Vietnam's Prime Minister issues Directive 43 on Tet, including e-commerce inspections; Australia forecasts A$1.64 billion for Boxing Day and UK footfall dips slightly.",
+        "kpi_strip": [
+          {
+            "label": "Urban shoppers planning Tet online",
+            "value": "75%",
+            "change": "NielsenIQ Vietnam Tet 2027 report",
+            "trend": "up"
+          },
+          {
+            "label": "Australia Boxing Day spend (forecast)",
+            "value": "A$1.64B",
+            "change": "+3.6%, below 4.9% inflation",
+            "trend": "up"
+          },
+          {
+            "label": "UK Boxing Day footfall",
+            "value": "-0.2%",
+            "change": "Shopping centres +6% (midday data)",
+            "trend": "down"
+          }
+        ]
+      },
+      "zh": {
+        "title": "12月27日营销简报：第43号指示、线上办年货与节礼日消费",
+        "excerpt": "越南总理发布关于丁未年春节的第43号指示，涵盖电商检查；澳大利亚预测节礼日消费16.4亿澳元，英国客流小幅下降。",
+        "tldr": "12月26日第43/CT-TTg号指示要求保障货源、管控价格，并在春节前、中、后加强电商检查。NielsenIQ显示75%的城市消费者计划线上办年货。国际方面，澳大利亚预测节礼日消费16.4亿澳元但低于通胀，英国午间客流同比下降0.2%。",
+        "seo_title": "12月27日营销简报：第43号指示、线上办年货与节礼日消费",
+        "seo_description": "越南总理发布关于丁未年春节的第43号指示，涵盖电商检查；澳大利亚预测节礼日消费16.4亿澳元，英国客流小幅下降。",
+        "kpi_strip": [
+          {
+            "label": "计划线上办年货的城市消费者",
+            "value": "75%",
+            "change": "NielsenIQ 2027越南春节报告",
+            "trend": "up"
+          },
+          {
+            "label": "澳大利亚节礼日消费预测",
+            "value": "A$1.64B",
+            "change": "同比+3.6%，低于4.9%通胀",
+            "trend": "up"
+          },
+          {
+            "label": "英国节礼日客流",
+            "value": "-0.2%",
+            "change": "购物中心+6%（午间数据）",
+            "trend": "down"
+          }
+        ]
+      }
+    },
     {
       "slug": "tin-marketing-ngay-2026-12-26",
       "published_at": "2026-12-26T07:35:00+07:00",

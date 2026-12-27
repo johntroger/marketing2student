@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-marketing-ngay-2026-12-27",
+  "published_at": "2026-12-27T09:30:00+07:00",
+  "reading_minutes": 5,
+  "author_name": "Marketing2Student Editorial Team",
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-27",
+    "period_range": { "from": "2026-12-27", "to": "2026-12-27" },
+    "focus_tags": ["thi-truong-tieu-dung", "thuong-mai-dien-tu-social", "chinh-sach-bao-mat-du-lieu"],
+    "kpi_strip": [
+      {
+        "label": { "vi": "Người mua đô thị dự định sắm Tết online", "en": "Urban shoppers planning Tet online", "zh": "计划线上办年货的城市消费者" },
+        "value": "75%",
+        "change": { "vi": "NielsenIQ, Báo cáo Tết Việt Nam 2027", "en": "NielsenIQ Vietnam Tet 2027 report", "zh": "NielsenIQ 2027越南春节报告" },
+        "trend": "up"
+      },
+      {
+        "label": { "vi": "Chi tiêu Boxing Day Úc (dự báo)", "en": "Australia Boxing Day spend (forecast)", "zh": "澳大利亚节礼日消费预测" },
+        "value": "A$1.64B",
+        "change": { "vi": "+3,6%, thấp hơn lạm phát 4,9%", "en": "+3.6%, below 4.9% inflation", "zh": "同比+3.6%，低于4.9%通胀" },
+        "trend": "up"
+      },
+      {
+        "label": { "vi": "Lượt khách Boxing Day tại Anh", "en": "UK Boxing Day footfall", "zh": "英国节礼日客流" },
+        "value": "-0.2%",
+        "change": { "vi": "Trung tâm thương mại +6% (số liệu giữa ngày)", "en": "Shopping centres +6% (midday data)", "zh": "购物中心+6%（午间数据）" },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "au-boxing-day-2026-category-forecast",
+      "type": "horizontal_bar",
+      "title": {
+        "vi": "Dự báo chi tiêu Boxing Day 2026 tại Úc theo nhóm hàng",
+        "en": "Australia Boxing Day 2026 spending forecast by category",
+        "zh": "2026年澳大利亚节礼日分品类消费预测"
+      },
+      "subtitle": {
+        "vi": "Dự báo cho ngày 26/12/2026; tổng cả ngày 1,64 tỷ AUD",
+        "en": "Forecast for December 26, 2026; day total A$1.64 billion",
+        "zh": "2026年12月26日预测；全天合计16.4亿澳元"
+      },
+      "unit": { "vi": "triệu AUD", "en": "A$ million", "zh": "百万澳元" },
+      "x_labels": {
+        "vi": ["Đồ gia dụng", "Thực phẩm", "Thời trang, giày dép, phụ kiện", "Nhà hàng, quán bar", "Bách hóa tổng hợp"],
+        "en": ["Household goods", "Food retailing", "Clothing, footwear and accessories", "Hospitality venues", "Department stores"],
+        "zh": ["家居用品", "食品零售", "服装鞋履配饰", "餐饮场所", "百货商店"]
+      },
+      "series": [
+        {
+          "name": { "vi": "Chi tiêu dự báo", "en": "Forecast spend", "zh": "预测消费额" },
+          "values": [499, 394, 232, 152, 125]
+        }
+      ],
+      "source": {
+        "vi": "Australian Retail Council và Roy Morgan, qua Australia Business Desk ngày 25/12/2026",
+        "en": "Australian Retail Council and Roy Morgan, via Australia Business Desk, December 25, 2026",
+        "zh": "澳大利亚零售协会与Roy Morgan，经Australia Business Desk 2026年12月25日报道"
+      },
+      "as_of": "2026-12-25"
+    }
+  ],
+  "title": {
+    "vi": "Tin Marketing 27/12: Chỉ thị 43 về Tết 2027, sắm Tết online và Boxing Day",
+    "en": "Marketing news, Dec 27: Directive 43 on Tet, early online shopping and Boxing Day",
+    "zh": "12月27日营销简报：第43号指示、线上办年货与节礼日消费"
+  },
+  "excerpt": {
+    "vi": "Thủ tướng ban hành Chỉ thị 43/CT-TTg về Tết Đinh Mùi, trong đó có kiểm tra thương mại điện tử; Úc dự báo Boxing Day 1,64 tỷ AUD và Anh ghi nhận lượt khách giảm nhẹ.",
+    "en": "Vietnam's Prime Minister issues Directive 43 on Tet, including e-commerce inspections; Australia forecasts A$1.64 billion for Boxing Day and UK footfall dips slightly.",
+    "zh": "越南总理发布关于丁未年春节的第43号指示，涵盖电商检查；澳大利亚预测节礼日消费16.4亿澳元，英国客流小幅下降。"
+  },
+  "tldr": {
+    "vi": "Chỉ thị 43/CT-TTg ngày 26/12 yêu cầu bảo đảm nguồn hàng, kiểm soát giá và tăng kiểm tra thương mại điện tử trước, trong và sau Tết. NielsenIQ cho biết 75% người mua đô thị dự định sắm Tết qua thương mại điện tử. Ở quốc tế, Úc dự báo Boxing Day đạt 1,64 tỷ AUD nhưng thấp hơn lạm phát, còn lượt khách tại Anh giảm 0,2% theo số liệu giữa ngày.",
+    "en": "Directive 43/CT-TTg of December 26 requires secure supply, price control and tighter e-commerce inspection before, during and after Tet. NielsenIQ reports that 75% of urban shoppers plan to buy Tet goods online. Internationally, Australia forecasts A$1.64 billion for Boxing Day, below inflation, while UK footfall was down 0.2% in midday data.",
+    "zh": "12月26日第43/CT-TTg号指示要求保障货源、管控价格，并在春节前、中、后加强电商检查。NielsenIQ显示75%的城市消费者计划线上办年货。国际方面，澳大利亚预测节礼日消费16.4亿澳元但低于通胀，英国午间客流同比下降0.2%。"
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "Chỉ thị 43/CT-TTg có đề cập thương mại điện tử không?",
+        "a": "Có. Theo Dân trí ngày 26/12/2026, chỉ thị yêu cầu tăng cường kiểm tra, giám sát kinh doanh trên môi trường thương mại điện tử, đặc biệt việc chấp hành quy định bảo vệ quyền lợi người tiêu dùng và cạnh tranh trước, trong và sau Tết."
+      },
+      {
+        "q": "Mức tăng 3,6% chi tiêu Boxing Day tại Úc có phải tăng thực?",
+        "a": "Không rõ là tăng thực. Đây là mức tăng danh nghĩa theo dự báo, thấp hơn lạm phát 4,9%, nên khối lượng bán thực tế có thể đi ngang hoặc giảm."
+      }
+    ],
+    "en": [
+      {
+        "q": "Does Directive 43/CT-TTg cover e-commerce?",
+        "a": "Yes. According to Dan Tri on December 26, 2026, the directive calls for stronger inspection and supervision of e-commerce business, especially compliance with consumer protection and competition rules before, during and after Tet."
+      },
+      {
+        "q": "Is the 3.6% rise in Australian Boxing Day spending a real increase?",
+        "a": "Not necessarily. It is a nominal forecast rise below 4.9% inflation, so real sales volumes may be flat or lower."
+      }
+    ],
+    "zh": [
+      {
+        "q": "第43/CT-TTg号指示是否涉及电子商务？",
+        "a": "涉及。据Dan Tri 2026年12月26日报道，该指示要求加强对电商经营的检查监督，尤其是春节前、中、后遵守消费者保护和竞争规定的情况。"
+      },
+      {
+        "q": "澳大利亚节礼日消费增长3.6%是实际增长吗？",
+        "a": "不一定。这是名义预测增幅，低于4.9%的通胀率，因此实际销量可能持平或下降。"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Theo dự báo của ARC và Roy Morgan, chi tiêu Boxing Day 2026 tại Úc tăng 3,6% so với mức lạm phát nào?",
+      "options": ["4,9%", "3,6%", "6,3%"],
+      "correctIndex": 0,
+      "explanation": "Mức tăng 3,6% thấp hơn lạm phát 4,9%, nên tăng trưởng thực có thể yếu hơn mức danh nghĩa.",
+      "diagnosticTag": "nominal-vs-real-growth"
+    },
+    "en": {
+      "prompt": "ARC and Roy Morgan forecast Australian Boxing Day 2026 spending up 3.6%. Against which inflation rate does that compare?",
+      "options": ["4.9%", "3.6%", "6.3%"],
+      "correctIndex": 0,
+      "explanation": "The 3.6% rise is below 4.9% inflation, so real growth may be weaker than the nominal figure.",
+      "diagnosticTag": "nominal-vs-real-growth"
+    },
+    "zh": {
+      "prompt": "ARC与Roy Morgan预测2026年澳大利亚节礼日消费增长3.6%，对应的通胀率是多少？",
+      "options": ["4.9%", "3.6%", "6.3%"],
+      "correctIndex": 0,
+      "explanation": "3.6%的增幅低于4.9%的通胀，因此实际增长可能弱于名义增长。",
+      "diagnosticTag": "nominal-vs-real-growth"
+    }
+  },
+  "citations": {
+    "vi": [
+      { "publisher": "Dân trí", "title": "Thủ tướng chỉ đạo kiểm soát giá hàng hóa, vé máy bay, tàu xe dịp Tết 2027", "url": "https://dantri.com.vn/kinh-doanh/thu-tuong-chi-dao-kiem-soat-gia-hang-hoa-ve-may-bay-tau-xe-dip-tet-2027-20261226201730892.htm", "accessed_at": "2026-12-27" },
+      { "publisher": "VnExpress", "title": "Người tiêu dùng sắm Tết 2027 sớm trên sàn trực tuyến", "url": "https://vnexpress.net/nguoi-tieu-dung-sam-tet-2027-som-tren-san-truc-tuyen-5159786.html", "accessed_at": "2026-12-27" },
+      { "publisher": "Australia Business Desk", "title": "Boxing Day 2026 retail spending forecast at $1.64 billion, up 3.6% but trailing 4.9% inflation", "url": "https://australiabusinessdesk.com/news/boxing-day-2026-retail-spending-forecast-1-64b-trails-inflation/", "accessed_at": "2026-12-27" },
+      { "publisher": "NewsCord", "title": "MRI Data Show UK Boxing Day Footfall Down 0.2%, Shopping Centres Up 6%", "url": "https://newscord.org/article/mri-data-show-uk-boxing-day-footfall-down-02-shopping-centres-up-6--Story_20261226_BoxingDaysalesofftosda264fd1", "accessed_at": "2026-12-27" },
+      { "publisher": "Quân Sư Marketing", "title": "Workshop Marketing cho lãnh đạo – sáng 06/01/2027, TP.HCM", "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky", "accessed_at": "2026-12-27" },
+      { "publisher": "MM Research", "title": "Hội thảo: Lập kế hoạch kinh doanh 2027 với AI", "url": "https://mmresearch.vn/hoi-thao/", "accessed_at": "2026-12-27" }
+    ],
+    "en": [
+      { "publisher": "Dan Tri", "title": "Prime Minister orders control of goods, air and rail fares for Tet 2027", "url": "https://dantri.com.vn/kinh-doanh/thu-tuong-chi-dao-kiem-soat-gia-hang-hoa-ve-may-bay-tau-xe-dip-tet-2027-20261226201730892.htm", "accessed_at": "2026-12-27" },
+      { "publisher": "VnExpress", "title": "Consumers shop early for Tet 2027 on online marketplaces", "url": "https://vnexpress.net/nguoi-tieu-dung-sam-tet-2027-som-tren-san-truc-tuyen-5159786.html", "accessed_at": "2026-12-27" },
+      { "publisher": "Australia Business Desk", "title": "Boxing Day 2026 retail spending forecast at $1.64 billion, up 3.6% but trailing 4.9% inflation", "url": "https://australiabusinessdesk.com/news/boxing-day-2026-retail-spending-forecast-1-64b-trails-inflation/", "accessed_at": "2026-12-27" },
+      { "publisher": "NewsCord", "title": "MRI Data Show UK Boxing Day Footfall Down 0.2%, Shopping Centres Up 6%", "url": "https://newscord.org/article/mri-data-show-uk-boxing-day-footfall-down-02-shopping-centres-up-6--Story_20261226_BoxingDaysalesofftosda264fd1", "accessed_at": "2026-12-27" },
+      { "publisher": "Quan Su Marketing", "title": "Marketing for Leaders workshop - January 6, 2027, Ho Chi Minh City", "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky", "accessed_at": "2026-12-27" },
+      { "publisher": "MM Research", "title": "Webinar: 2027 Business Planning with AI", "url": "https://mmresearch.vn/hoi-thao/", "accessed_at": "2026-12-27" }
+    ],
+    "zh": [
+      { "publisher": "Dan Tri", "title": "总理指示管控2027年春节期间商品及机票车票价格", "url": "https://dantri.com.vn/kinh-doanh/thu-tuong-chi-dao-kiem-soat-gia-hang-hoa-ve-may-bay-tau-xe-dip-tet-2027-20261226201730892.htm", "accessed_at": "2026-12-27" },
+      { "publisher": "VnExpress", "title": "消费者在电商平台提前办2027年年货", "url": "https://vnexpress.net/nguoi-tieu-dung-sam-tet-2027-som-tren-san-truc-tuyen-5159786.html", "accessed_at": "2026-12-27" },
+      { "publisher": "Australia Business Desk", "title": "2026年节礼日零售消费预测16.4亿美元，增3.6%但低于4.9%通胀", "url": "https://australiabusinessdesk.com/news/boxing-day-2026-retail-spending-forecast-1-64b-trails-inflation/", "accessed_at": "2026-12-27" },
+      { "publisher": "NewsCord", "title": "MRI数据：英国节礼日客流下降0.2%，购物中心上升6%", "url": "https://newscord.org/article/mri-data-show-uk-boxing-day-footfall-down-02-shopping-centres-up-6--Story_20261226_BoxingDaysalesofftosda264fd1", "accessed_at": "2026-12-27" },
+      { "publisher": "Quan Su Marketing", "title": "领导者营销工作坊（2027年1月6日，胡志明市）", "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky", "accessed_at": "2026-12-27" },
+      { "publisher": "MM Research", "title": "2027年AI商业规划线上研讨会", "url": "https://mmresearch.vn/hoi-thao/", "accessed_at": "2026-12-27" }
+    ]
+  },
+  "seo": {
+    "title": {
+      "vi": "Tin Marketing 27/12: Chỉ thị 43 về Tết 2027, sắm Tết online và Boxing Day",
+      "en": "Marketing news, Dec 27: Directive 43 on Tet, early online shopping and Boxing Day",
+      "zh": "12月27日营销简报：第43号指示、线上办年货与节礼日消费"
+    },
+    "description": {
+      "vi": "Thủ tướng ban hành Chỉ thị 43/CT-TTg về Tết Đinh Mùi, trong đó có kiểm tra thương mại điện tử; Úc dự báo Boxing Day 1,64 tỷ AUD và Anh ghi nhận lượt khách giảm nhẹ.",
+      "en": "Vietnam's Prime Minister issues Directive 43 on Tet, including e-commerce inspections; Australia forecasts A$1.64 billion for Boxing Day and UK footfall dips slightly.",
+      "zh": "越南总理发布关于丁未年春节的第43号指示，涵盖电商检查；澳大利亚预测节礼日消费16.4亿澳元，英国客流小幅下降。"
+    }
+  }
+}
