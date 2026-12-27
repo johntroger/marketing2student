@@ -1,6 +1,46 @@
 {
   "generatedAt": "2026-12-01T09:12:18.218Z",
   "articles": {
+    "du-bao-khach-roi-bo-ro-ri-du-lieu": {
+      "title": "Is your churn model seeing the answer in advance?",
+      "excerpt": "Audit when CRM fields actually became available before using a churn score."
+    },
+    "kiem-tra-xac-suat-roi-bo-cua-ai": {
+      "title": "What does a 70% churn probability mean?",
+      "excerpt": "Compare predicted probabilities with observed churn across risk groups before planning outreach."
+    },
+    "uplift-modeling-chon-khach-giu-chan": {
+      "title": "Who should get a retention call? An uplift modeling exercise",
+      "excerpt": "Compare incremental renewals with contact costs across risk segments."
+    },
+    "phan-cum-khach-hang-theo-nhip-mua": {
+      "title": "Why might AI separate two customers who spend the same amount?",
+      "excerpt": "Compare purchase patterns over time before naming segments or automating offers."
+    },
+    "ai-ma-hoa-phong-van-khach-hang": {
+      "title": "How to code customer interviews with AI without losing context",
+      "excerpt": "Trace each code to the transcript and preserve evidence that challenges your interpretation."
+    },
+    "cohort-retention-doc-bang-giu-chan": {
+      "title": "How to read a retention cohort table",
+      "excerpt": "Compare cohorts at the same age, exclude incomplete windows and weight the combined rate correctly."
+    },
+    "do-kich-hoat-nguoi-dung-sau-dang-ky": {
+      "title": "What counts as activation after signup?",
+      "excerpt": "Choose a first meaningful action and check how it relates to next-week retention."
+    },
+    "email-moi-khach-quay-lai-do-tai-kich-hoat": {
+      "title": "Did the win-back email work, or did opens just increase?",
+      "excerpt": "Measure incremental returns with a holdout group and check unsubscribe costs."
+    },
+    "clv-trung-binh-va-rui-ro-khach-hang": {
+      "title": "Same average CLV, different risks: which segment would you choose?",
+      "excerpt": "Compare expected contribution with downside risk and the effect of losing a high-value customer."
+    },
+    "thoi-gian-hoan-von-cac-theo-nhom-khach": {
+      "title": "How long does it take to recover customer acquisition costs?",
+      "excerpt": "Track monthly net cash from the original cohort to find the payback period as customers leave."
+    },
     "ai-ho-tro-khach-hang-do-ca-giai-quyet": {
       "title": "Does AI support actually resolve more issues?",
       "excerpt": "Measure resolved cases per hour alongside repeat contacts and agent experience."

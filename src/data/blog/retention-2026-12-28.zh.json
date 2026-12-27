@@ -1,0 +1,44 @@
+{
+  "articles": {
+    "du-bao-khach-roi-bo-ro-ri-du-lieu": {
+      "title": "流失预测模型是否提前看到了答案？",
+      "excerpt": "核对客户数据真正可用的时间，排查流失预测中的信息泄漏。"
+    },
+    "kiem-tra-xac-suat-roi-bo-cua-ai": {
+      "title": "流失概率为 70% 意味着什么？",
+      "excerpt": "分组比较预测概率与实际流失率，再安排客户回访。"
+    },
+    "uplift-modeling-chon-khach-giu-chan": {
+      "title": "用增量模型决定优先回访哪些客户",
+      "excerpt": "比较不同风险组的新增续费量与回访成本。"
+    },
+    "phan-cum-khach-hang-theo-nhip-mua": {
+      "title": "消费金额相同的顾客为何被分到不同群组？",
+      "excerpt": "先比较逐月购买节奏，再为群组命名并设置自动优惠。"
+    },
+    "ai-ma-hoa-phong-van-khach-hang": {
+      "title": "如何用 AI 编码客户访谈并保留原意？",
+      "excerpt": "把每个编码对应到原话，保留与初步解释相反的证据。"
+    },
+    "cohort-retention-doc-bang-giu-chan": {
+      "title": "如何读懂用户留存同期群表？",
+      "excerpt": "在相同周期比较各组，排除未完成的观察窗口并计算加权留存率。"
+    },
+    "do-kich-hoat-nguoi-dung-sau-dang-ky": {
+      "title": "注册后什么行为才算激活？",
+      "excerpt": "选择首次获得价值的行为，检验它与次周留存的关系。"
+    },
+    "email-moi-khach-quay-lai-do-tai-kich-hoat": {
+      "title": "召回邮件真的有效，还是只有打开率上升？",
+      "excerpt": "设置对照组估算新增回访，同时检查退订情况。"
+    },
+    "clv-trung-binh-va-rui-ro-khach-hang": {
+      "title": "平均客户终身价值相同，风险也相同吗？",
+      "excerpt": "比较预期贡献、无法收回成本的概率及高价值客户缺席的影响。"
+    },
+    "thoi-gian-hoan-von-cac-theo-nhom-khach": {
+      "title": "获客成本多久能收回？",
+      "excerpt": "逐月累计首批客户的净现金流，考虑客户流失后计算回收期。"
+    }
+  }
+}

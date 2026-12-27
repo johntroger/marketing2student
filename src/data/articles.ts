@@ -1,4 +1,14 @@
 import { Article } from '../types';
+import { cacRecoveryArticle } from './blog/cacRecovery';
+import { clvSpreadArticle } from './blog/clvSpread';
+import { winbackEmailArticle } from './blog/winbackEmail';
+import { firstValueArticle } from './blog/firstValue';
+import { cohortReadArticle } from './blog/cohortRead';
+import { interviewCodingArticle } from './blog/interviewCoding';
+import { purchaseRhythmArticle } from './blog/purchaseRhythm';
+import { retentionUpliftArticle } from './blog/retentionUplift';
+import { churnCalibrationArticle } from './blog/churnCalibration';
+import { churnLeakArticle } from './blog/churnLeak';
 import { coffeeBreakEvenArticle } from './blog/coffeeBreakEven';
 import { sizeReturnsArticle } from './blog/sizeReturns';
 import { couponLiftArticle } from './blog/couponLift';
@@ -42,6 +52,16 @@ import { customerInterviewInsightArticle } from './blog/customerInterviewInsight
 import { discountProfitArticle } from './blog/discountProfit';
 
 export const articles: Article[] = [
+  cacRecoveryArticle,
+  clvSpreadArticle,
+  winbackEmailArticle,
+  firstValueArticle,
+  cohortReadArticle,
+  interviewCodingArticle,
+  purchaseRhythmArticle,
+  retentionUpliftArticle,
+  churnCalibrationArticle,
+  churnLeakArticle,
   coffeeBreakEvenArticle,
   sizeReturnsArticle,
   couponLiftArticle,

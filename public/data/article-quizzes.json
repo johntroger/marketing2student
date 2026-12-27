@@ -1,7 +1,407 @@
 {
-  "generatedAt": "2026-12-26T00:55:52.273Z",
-  "count": 160,
+  "generatedAt": "2026-12-27T21:46:03.264Z",
+  "count": 170,
   "items": [
+    {
+      "slug": "thoi-gian-hoan-von-cac-theo-nhom-khach",
+      "title": "Bao lâu mới thu hồi được chi phí thu hút khách hàng?",
+      "categorySlug": "do-luong-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Đã thu 11 triệu sau ba tháng và thêm 2 triệu tháng thứ tư. Chi phí ban đầu 12 triệu được thu hồi trong tháng mấy?",
+          "options": [
+            "1",
+            "4",
+            "2",
+            "3"
+          ],
+          "correctIndex": 1,
+          "explanation": "Cuối tháng ba vẫn thiếu một triệu, tháng tư mới vượt 12 triệu."
+        },
+        "en": {
+          "prompt": "Net receipts reach 11 million after three months and rise by 2 million in month four. In which month is the initial 12 million recovered?",
+          "options": [
+            "1",
+            "4",
+            "2",
+            "3"
+          ],
+          "correctIndex": 1,
+          "explanation": "Receipts first exceed 12 million in month four."
+        },
+        "zh": {
+          "prompt": "前三个月累计净回款 1100 万，第四个月再收 200 万。第几个月收回最初的 1200 万？",
+          "options": [
+            "1",
+            "4",
+            "2",
+            "3"
+          ],
+          "correctIndex": 1,
+          "explanation": "第四个月累计回款首次超过 1200 万。"
+        }
+      }
+    },
+    {
+      "slug": "clv-trung-binh-va-rui-ro-khach-hang",
+      "title": "Cùng CLV trung bình, hai nhóm khách có đáng đầu tư như nhau?",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "quiz": {
+        "vi": {
+          "prompt": "CLV trước chi phí thu hút là 600 nghìn đồng, chi phí thu hút 400 nghìn. Còn bao nhiêu nghìn đồng?",
+          "options": [
+            "400",
+            "600",
+            "200",
+            "1000"
+          ],
+          "correctIndex": 2,
+          "explanation": "Trừ chi phí thu hút đúng một lần."
+        },
+        "en": {
+          "prompt": "Expected contribution is 600 before acquisition costs of 400. How much remains?",
+          "options": [
+            "400",
+            "600",
+            "200",
+            "1000"
+          ],
+          "correctIndex": 2,
+          "explanation": "Subtract acquisition costs once."
+        },
+        "zh": {
+          "prompt": "获客前预期贡献为 600，获客成本为 400，还剩多少？",
+          "options": [
+            "400",
+            "600",
+            "200",
+            "1000"
+          ],
+          "correctIndex": 2,
+          "explanation": "获客成本只扣除一次。"
+        }
+      }
+    },
+    {
+      "slug": "email-moi-khach-quay-lai-do-tai-kich-hoat",
+      "title": "Email mời khách quay lại có hiệu quả nếu tỷ lệ mở tăng?",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "quiz": {
+        "vi": {
+          "prompt": "Hai nhóm bằng nhau có 86 và 61 người quay lại. Ước tính tăng thêm bao nhiêu người?",
+          "options": [
+            "61",
+            "86",
+            "147",
+            "25"
+          ],
+          "correctIndex": 3,
+          "explanation": "Lấy số người quay lại ở nhóm gửi trừ nhóm đối chứng."
+        },
+        "en": {
+          "prompt": "Equal groups have 86 and 61 returning learners. What is the estimated incremental count?",
+          "options": [
+            "61",
+            "86",
+            "147",
+            "25"
+          ],
+          "correctIndex": 3,
+          "explanation": "Subtract the holdout count from the email group count."
+        },
+        "zh": {
+          "prompt": "两个等大组分别有 86 人和 61 人回访，估计新增多少人？",
+          "options": [
+            "61",
+            "86",
+            "147",
+            "25"
+          ],
+          "correctIndex": 3,
+          "explanation": "用邮件组回访人数减去对照组人数。"
+        }
+      }
+    },
+    {
+      "slug": "do-kich-hoat-nguoi-dung-sau-dang-ky",
+      "title": "Sau đăng ký, hành động nào cho thấy người dùng đã nhận được giá trị?",
+      "categorySlug": "do-luong-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "180 trong 500 người đăng ký đã mở phản hồi đúng hạn. Tỷ lệ kích hoạt là bao nhiêu?",
+          "options": [
+            "36%",
+            "60%",
+            "50%",
+            "20%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Mẫu số gồm đủ 500 người đăng ký đã qua thời hạn."
+        },
+        "en": {
+          "prompt": "Of 500 eligible signups, 180 opened feedback on time. What is the activation rate?",
+          "options": [
+            "36%",
+            "60%",
+            "50%",
+            "20%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Use all 500 eligible signups as the denominator."
+        },
+        "zh": {
+          "prompt": "500 名符合条件的注册用户中有 180 人按时查看反馈，激活率是多少？",
+          "options": [
+            "36%",
+            "60%",
+            "50%",
+            "20%"
+          ],
+          "correctIndex": 0,
+          "explanation": "分母为全部 500 名符合条件的注册用户。"
+        }
+      }
+    },
+    {
+      "slug": "cohort-retention-doc-bang-giu-chan",
+      "title": "Đọc bảng cohort thế nào để biết khách có quay lại?",
+      "categorySlug": "do-luong-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "A có 40/100 người quay lại, B có 90/300. Tỷ lệ gộp theo người là bao nhiêu?",
+          "options": [
+            "30%",
+            "35%",
+            "32,5%",
+            "40%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Có 130 người quay lại trên 400 người."
+        },
+        "en": {
+          "prompt": "Cohort A retains 40 of 100 and B retains 90 of 300. What is the pooled rate?",
+          "options": [
+            "30%",
+            "35%",
+            "32.5%",
+            "40%"
+          ],
+          "correctIndex": 2,
+          "explanation": "There are 130 returning users out of 400."
+        },
+        "zh": {
+          "prompt": "甲组留存 40/100，乙组留存 90/300，按人数合并的留存率是多少？",
+          "options": [
+            "30%",
+            "35%",
+            "32.5%",
+            "40%"
+          ],
+          "correctIndex": 2,
+          "explanation": "共 400 人，其中 130 人回访。"
+        }
+      }
+    },
+    {
+      "slug": "ai-ma-hoa-phong-van-khach-hang",
+      "title": "Dùng AI mã hóa phỏng vấn khách hàng mà vẫn giữ được ý người nói",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Một khách nhắc 5 lần, hai khách khác mỗi người nhắc một lần. Có bao nhiêu người nhắc chủ đề?",
+          "options": [
+            "5",
+            "3",
+            "7",
+            "8"
+          ],
+          "correctIndex": 1,
+          "explanation": "Đếm mã người tham gia riêng biệt."
+        },
+        "en": {
+          "prompt": "One participant mentions a topic five times and two others once each. How many people mentioned it?",
+          "options": [
+            "5",
+            "3",
+            "7",
+            "8"
+          ],
+          "correctIndex": 1,
+          "explanation": "Count distinct participants."
+        },
+        "zh": {
+          "prompt": "一人提及五次，另两人各提及一次，共有几人提及这个主题？",
+          "options": [
+            "5",
+            "3",
+            "7",
+            "8"
+          ],
+          "correctIndex": 1,
+          "explanation": "按参与者编号去重。"
+        }
+      }
+    },
+    {
+      "slug": "phan-cum-khach-hang-theo-nhip-mua",
+      "title": "Hai khách chi bằng nhau, vì sao AI xếp vào hai nhóm khác nhau?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Mua 2, 4, 6 thùng trong quý. Tháng cuối chiếm bao nhiêu?",
+          "options": [
+            "25%",
+            "33%",
+            "50%",
+            "60%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Tháng cuối có 6 trong tổng 12 thùng."
+        },
+        "en": {
+          "prompt": "A shop bought 2, 4 and 6 boxes. What share came in the final month?",
+          "options": [
+            "25%",
+            "33%",
+            "50%",
+            "60%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Six of the twelve boxes came in the final month."
+        },
+        "zh": {
+          "prompt": "三个月分别购买 2、4、6 箱，最后一个月占多少？",
+          "options": [
+            "25%",
+            "33%",
+            "50%",
+            "60%"
+          ],
+          "correctIndex": 2,
+          "explanation": "最后一个月购买 6 箱，合计 12 箱。"
+        }
+      }
+    },
+    {
+      "slug": "uplift-modeling-chon-khach-giu-chan",
+      "title": "Uplift modeling giúp chọn khách nào để gọi giữ chân?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong hai nhánh 100 người, có 68 và 55 lượt gia hạn. Ước tính tăng thêm bao nhiêu lượt?",
+          "options": [
+            "13",
+            "68",
+            "55",
+            "23"
+          ],
+          "correctIndex": 0,
+          "explanation": "Chênh lệch là 68 trừ 55."
+        },
+        "en": {
+          "prompt": "Two groups of 100 have 68 and 55 renewals. How many renewals are incremental by this estimate?",
+          "options": [
+            "13",
+            "68",
+            "55",
+            "23"
+          ],
+          "correctIndex": 0,
+          "explanation": "The difference is 68 minus 55."
+        },
+        "zh": {
+          "prompt": "两组各有 100 人，分别有 68 人和 55 人续费，估计新增多少人续费？",
+          "options": [
+            "13",
+            "68",
+            "55",
+            "23"
+          ],
+          "correctIndex": 0,
+          "explanation": "68 减去 55 等于 13。"
+        }
+      }
+    },
+    {
+      "slug": "kiem-tra-xac-suat-roi-bo-cua-ai",
+      "title": "AI báo nguy cơ rời bỏ 70%, nên hiểu con số này thế nào?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Dự báo 70%, thực tế 45%. Chênh lệch tính bằng điểm phần trăm là bao nhiêu?",
+          "options": [
+            "45",
+            "70",
+            "15",
+            "25"
+          ],
+          "correctIndex": 3,
+          "explanation": "Lấy 70 trừ 45."
+        },
+        "en": {
+          "prompt": "Predicted churn is 70% and observed churn is 45%. What is the gap in percentage points?",
+          "options": [
+            "45",
+            "70",
+            "15",
+            "25"
+          ],
+          "correctIndex": 3,
+          "explanation": "Subtract 45 from 70."
+        },
+        "zh": {
+          "prompt": "预测流失率为 70%，实际为 45%，相差多少个百分点？",
+          "options": [
+            "45",
+            "70",
+            "15",
+            "25"
+          ],
+          "correctIndex": 3,
+          "explanation": "70 减去 45 等于 25。"
+        }
+      }
+    },
+    {
+      "slug": "du-bao-khach-roi-bo-ro-ri-du-lieu",
+      "title": "AI dự báo khách rời bỏ hay đã nhìn thấy đáp án?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Có 15 ghi nhận, 3 ghi nhận đến sau lúc dự báo. Có thể dùng bao nhiêu?",
+          "options": [
+            "3",
+            "12",
+            "15",
+            "18"
+          ],
+          "correctIndex": 1,
+          "explanation": "Chỉ 12 ghi nhận đã có mặt khi chạy mô hình."
+        },
+        "en": {
+          "prompt": "Of 15 records, three arrived after scoring. How many were available?",
+          "options": [
+            "3",
+            "12",
+            "15",
+            "18"
+          ],
+          "correctIndex": 1,
+          "explanation": "Only 12 records were available at scoring time."
+        },
+        "zh": {
+          "prompt": "15 条记录中有 3 条在评分后到达，评分时可用几条？",
+          "options": [
+            "3",
+            "12",
+            "15",
+            "18"
+          ],
+          "correctIndex": 1,
+          "explanation": "评分时只有 12 条记录可用。"
+        }
+      }
+    },
     {
       "slug": "diem-hoa-von-quay-ca-phe-su-kien",
       "title": "Bán bao nhiêu ly cà phê mới đủ tiền thuê gian hàng?",
