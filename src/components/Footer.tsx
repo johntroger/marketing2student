@@ -283,7 +283,58 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="border-t border-slate-100 mt-10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-500">
-          <p>{t('footer.copyright', { year: new Date().getFullYear() })}</p>
+          <div className="space-y-1.5 text-center sm:text-left">
+            <p>{t('footer.copyright', { year: new Date().getFullYear() })}</p>
+            <p className="text-[11px] text-ink-500">
+              {tx({
+                vi: (
+                  <>
+                    Nội dung trên website được phát hành theo giấy phép{' '}
+                    <a
+                      href="https://creativecommons.org/licenses/by/4.0/deed.vi"
+                      target="_blank"
+                      rel="license noopener noreferrer"
+                      className="font-semibold text-brand-700 hover:underline inline-flex items-center gap-0.5"
+                    >
+                      CC BY 4.0 (Ghi công 4.0 Quốc tế)
+                      <ExternalLink className="w-3 h-3 inline shrink-0" />
+                    </a>
+                    .
+                  </>
+                ),
+                en: (
+                  <>
+                    Website content is licensed under{' '}
+                    <a
+                      href="https://creativecommons.org/licenses/by/4.0/"
+                      target="_blank"
+                      rel="license noopener noreferrer"
+                      className="font-semibold text-brand-700 hover:underline inline-flex items-center gap-0.5"
+                    >
+                      CC BY 4.0 (Attribution 4.0 International)
+                      <ExternalLink className="w-3 h-3 inline shrink-0" />
+                    </a>
+                    .
+                  </>
+                ),
+                zh: (
+                  <>
+                    本站内容采用{' '}
+                    <a
+                      href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans"
+                      target="_blank"
+                      rel="license noopener noreferrer"
+                      className="font-semibold text-brand-700 hover:underline inline-flex items-center gap-0.5"
+                    >
+                      CC BY 4.0（署名 4.0 国际许可协议）
+                      <ExternalLink className="w-3 h-3 inline shrink-0" />
+                    </a>{' '}
+                    发布。
+                  </>
+                ),
+              })}
+            </p>
+          </div>
           <p className="flex items-center gap-1">
             {tx({
               vi: (
