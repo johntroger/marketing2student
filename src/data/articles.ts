@@ -1,4 +1,14 @@
 import { Article } from '../types';
+import { cplCeilingArticle } from './blog/cplCeiling';
+import { buyingRolesArticle } from './blog/buyingRoles';
+import { queryQualityArticle } from './blog/queryQuality';
+import { webinarMeetingsArticle } from './blog/webinarMeetings';
+import { formReconcileArticle } from './blog/formReconcile';
+import { pipelineValueArticle } from './blog/pipelineValue';
+import { ragSalesArticle } from './blog/ragSales';
+import { callNotesArticle } from './blog/callNotes';
+import { companyMatchArticle } from './blog/companyMatch';
+import { leadRankArticle } from './blog/leadRank';
 import { cacRecoveryArticle } from './blog/cacRecovery';
 import { clvSpreadArticle } from './blog/clvSpread';
 import { winbackEmailArticle } from './blog/winbackEmail';
@@ -52,6 +62,16 @@ import { customerInterviewInsightArticle } from './blog/customerInterviewInsight
 import { discountProfitArticle } from './blog/discountProfit';
 
 export const articles: Article[] = [
+  cplCeilingArticle,
+  buyingRolesArticle,
+  queryQualityArticle,
+  webinarMeetingsArticle,
+  formReconcileArticle,
+  pipelineValueArticle,
+  ragSalesArticle,
+  callNotesArticle,
+  companyMatchArticle,
+  leadRankArticle,
   cacRecoveryArticle,
   clvSpreadArticle,
   winbackEmailArticle,

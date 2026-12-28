@@ -1,7 +1,407 @@
 {
-  "generatedAt": "2026-12-27T21:46:03.264Z",
-  "count": 170,
+  "generatedAt": "2026-12-28T11:59:26.940Z",
+  "count": 180,
   "items": [
+    {
+      "slug": "tinh-cpl-hoa-von-b2b",
+      "title": "Một lead B2B đáng giá bao nhiêu trước khi quảng cáo bắt đầu lỗ?",
+      "categorySlug": "quang-cao-b2b-tang-truong",
+      "quiz": {
+        "vi": {
+          "prompt": "Mỗi lead tạo 480 nghìn đồng trước tư vấn. Tư vấn tốn 80 nghìn. Trần CPL còn bao nhiêu nghìn đồng?",
+          "options": [
+            "80",
+            "480",
+            "400",
+            "560"
+          ],
+          "correctIndex": 2,
+          "explanation": "480 trừ 80 bằng 400."
+        },
+        "en": {
+          "prompt": "Each lead contributes 480 before follow-up costs of 80. What is the break-even CPL?",
+          "options": [
+            "80",
+            "480",
+            "400",
+            "560"
+          ],
+          "correctIndex": 2,
+          "explanation": "Subtract 80 from 480."
+        },
+        "zh": {
+          "prompt": "每条线索在跟进前贡献 480，跟进成本为 80，盈亏平衡 CPL 是多少？",
+          "options": [
+            "80",
+            "480",
+            "400",
+            "560"
+          ],
+          "correctIndex": 2,
+          "explanation": "480 减去 80 等于 400。"
+        }
+      }
+    },
+    {
+      "slug": "buying-center-b2b-ai-quyet-dinh-mua",
+      "title": "Buying Center trong B2B gồm những ai ngoài người ký hợp đồng?",
+      "categorySlug": "quang-cao-b2b-tang-truong",
+      "quiz": {
+        "vi": {
+          "prompt": "Một người vừa đề xuất nhu cầu vừa trực tiếp sử dụng sản phẩm. Người đó đang giữ bao nhiêu vai trò được nêu?",
+          "options": [
+            "2",
+            "1",
+            "3",
+            "6"
+          ],
+          "correctIndex": 0,
+          "explanation": "Đó là người khởi xướng và người sử dụng."
+        },
+        "en": {
+          "prompt": "One person raises the need and will use the product. How many roles are described?",
+          "options": [
+            "2",
+            "1",
+            "3",
+            "6"
+          ],
+          "correctIndex": 0,
+          "explanation": "The person is both initiator and user."
+        },
+        "zh": {
+          "prompt": "同一人提出需求并使用产品，题中涉及几个角色？",
+          "options": [
+            "2",
+            "1",
+            "3",
+            "6"
+          ],
+          "correctIndex": 0,
+          "explanation": "该人员既是发起者，也是使用者。"
+        }
+      }
+    },
+    {
+      "slug": "google-ads-cum-tu-tim-kiem-lead-b2b",
+      "title": "Google Ads mang về nhiều lead rẻ, vì sao đội bán hàng vẫn chê?",
+      "categorySlug": "quang-cao-b2b-tang-truong",
+      "quiz": {
+        "vi": {
+          "prompt": "Chi 6 triệu đồng cho 12 lead đạt chuẩn. Chi phí mỗi lead đạt chuẩn là bao nhiêu nghìn đồng?",
+          "options": [
+            "50",
+            "500",
+            "150",
+            "1000"
+          ],
+          "correctIndex": 1,
+          "explanation": "6.000 nghìn chia cho 12 bằng 500 nghìn."
+        },
+        "en": {
+          "prompt": "Spending 6,000 on 12 qualified leads gives what cost per qualified lead?",
+          "options": [
+            "50",
+            "500",
+            "150",
+            "1000"
+          ],
+          "correctIndex": 1,
+          "explanation": "Divide 6,000 by 12."
+        },
+        "zh": {
+          "prompt": "花费 6000 获得 12 条合格线索，每条成本是多少？",
+          "options": [
+            "50",
+            "500",
+            "150",
+            "1000"
+          ],
+          "correctIndex": 1,
+          "explanation": "6000 除以 12 等于 500。"
+        }
+      }
+    },
+    {
+      "slug": "do-hieu-qua-webinar-b2b-den-cuoc-hen",
+      "title": "Webinar B2B có 300 đăng ký, cuối cùng tạo được bao nhiêu cuộc hẹn?",
+      "categorySlug": "quang-cao-b2b-tang-truong",
+      "quiz": {
+        "vi": {
+          "prompt": "Có 180 người dự trên 300 đăng ký hợp lệ. Tỷ lệ tham dự là bao nhiêu?",
+          "options": [
+            "40%",
+            "55%",
+            "60%",
+            "75%"
+          ],
+          "correctIndex": 2,
+          "explanation": "180 chia cho 300 bằng 60%."
+        },
+        "en": {
+          "prompt": "Of 300 valid registrants, 180 attend. What is the attendance rate?",
+          "options": [
+            "40%",
+            "55%",
+            "60%",
+            "75%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Divide 180 by 300."
+        },
+        "zh": {
+          "prompt": "300 人有效报名，180 人参会，参会率是多少？",
+          "options": [
+            "40%",
+            "55%",
+            "60%",
+            "75%"
+          ],
+          "correctIndex": 2,
+          "explanation": "180 除以 300 等于 60%。"
+        }
+      }
+    },
+    {
+      "slug": "ga4-form-submit-va-lead-crm",
+      "title": "GA4 báo 120 lượt gửi biểu mẫu, vì sao CRM chỉ có 75 lead?",
+      "categorySlug": "do-luong-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Có 95 yêu cầu hợp lệ, 75 hồ sơ mới và 15 hồ sơ cập nhật. Còn bao nhiêu yêu cầu chưa xử lý?",
+          "options": [
+            "5",
+            "15",
+            "20",
+            "45"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lấy 95 trừ 75 và trừ tiếp 15."
+        },
+        "en": {
+          "prompt": "There are 95 accepted requests, 75 new records and 15 updates. How many are pending?",
+          "options": [
+            "5",
+            "15",
+            "20",
+            "45"
+          ],
+          "correctIndex": 0,
+          "explanation": "Subtract 75 and 15 from 95."
+        },
+        "zh": {
+          "prompt": "95 个有效请求中新增 75 条、更新 15 条，还有几个待处理？",
+          "options": [
+            "5",
+            "15",
+            "20",
+            "45"
+          ],
+          "correctIndex": 0,
+          "explanation": "95 减去 75 再减去 15 等于 5。"
+        }
+      }
+    },
+    {
+      "slug": "du-bao-doanh-so-b2b-ai-xac-suat-chot",
+      "title": "AI dự báo cơ hội chốt 80%, nên đưa bao nhiêu vào kế hoạch tháng?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Xác suất cuối cùng thắng là 80%. Trong số hợp đồng thắng, 50% ký tháng này. Xác suất thắng trong tháng là bao nhiêu?",
+          "options": [
+            "30%",
+            "50%",
+            "80%",
+            "40%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Nhân 80% với xác suất có điều kiện 50%."
+        },
+        "en": {
+          "prompt": "The win probability is 80%. Half of wins close this month. What is the chance of winning this month?",
+          "options": [
+            "30%",
+            "50%",
+            "80%",
+            "40%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Multiply 80% by the conditional probability of 50%."
+        },
+        "zh": {
+          "prompt": "最终成交概率为 80%，成交项目中有一半在本月签约，本月成交概率是多少？",
+          "options": [
+            "30%",
+            "50%",
+            "80%",
+            "40%"
+          ],
+          "correctIndex": 3,
+          "explanation": "80% 乘以 50% 等于 40%。"
+        }
+      }
+    },
+    {
+      "slug": "kiem-tra-chatbot-rag-bang-gia-cu",
+      "title": "Chatbot RAG vẫn báo giá cũ, lỗi nằm ở tài liệu hay câu trả lời?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong 10 câu thiếu thông tin, chatbot hỏi lại đúng lúc 6 lần. Tỷ lệ là bao nhiêu?",
+          "options": [
+            "20%",
+            "60%",
+            "40%",
+            "90%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Mẫu số là 10 câu cần hỏi thêm."
+        },
+        "en": {
+          "prompt": "The bot asks for clarification in six of ten incomplete requests. What is the rate?",
+          "options": [
+            "20%",
+            "60%",
+            "40%",
+            "90%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Use the ten incomplete requests as the denominator."
+        },
+        "zh": {
+          "prompt": "十个信息不全的请求中，机器人有六次追问，比例是多少？",
+          "options": [
+            "20%",
+            "60%",
+            "40%",
+            "90%"
+          ],
+          "correctIndex": 1,
+          "explanation": "分母为十个信息不全的请求。"
+        }
+      }
+    },
+    {
+      "slug": "kiem-tra-ai-tom-tat-cuoc-goi-ban-hang",
+      "title": "AI tóm tắt cuộc gọi bán hàng có biến lời hỏi giá thành cam kết mua?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "AI giữ 3 trong 5 điều kiện quan trọng. Tỷ lệ giữ điều kiện là bao nhiêu?",
+          "options": [
+            "40%",
+            "75%",
+            "80%",
+            "60%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Chia 3 điều kiện được giữ cho 5 điều kiện gốc."
+        },
+        "en": {
+          "prompt": "The summary retains three of five key conditions. What share is retained?",
+          "options": [
+            "40%",
+            "75%",
+            "80%",
+            "60%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Divide three retained conditions by five original conditions."
+        },
+        "zh": {
+          "prompt": "摘要保留了五个关键条件中的三个，保留率是多少？",
+          "options": [
+            "40%",
+            "75%",
+            "80%",
+            "60%"
+          ],
+          "correctIndex": 3,
+          "explanation": "3 除以 5 等于 60%。"
+        }
+      }
+    },
+    {
+      "slug": "ai-ghep-ho-so-doanh-nghiep-trung-crm",
+      "title": "AI phát hiện hai hồ sơ CRM giống nhau, khi nào nên gộp?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Bốn lần gộp sai, mỗi lần sửa mất 45 phút. Tổng thời gian sửa là bao nhiêu phút?",
+          "options": [
+            "180",
+            "45",
+            "100",
+            "135"
+          ],
+          "correctIndex": 0,
+          "explanation": "Nhân bốn lần với 45 phút."
+        },
+        "en": {
+          "prompt": "Four mistaken merges take 45 minutes each to fix. How many minutes are needed?",
+          "options": [
+            "180",
+            "45",
+            "100",
+            "135"
+          ],
+          "correctIndex": 0,
+          "explanation": "Multiply four by 45 minutes."
+        },
+        "zh": {
+          "prompt": "四次错误合并，每次修复耗时 45 分钟，共需几分钟？",
+          "options": [
+            "180",
+            "45",
+            "100",
+            "135"
+          ],
+          "correctIndex": 0,
+          "explanation": "4 乘以 45 等于 180。"
+        }
+      }
+    },
+    {
+      "slug": "ai-lead-scoring-chon-khach-goi-truoc",
+      "title": "AI Lead Scoring có chọn đúng 20 khách cần gọi trước?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Có 8 người đến hẹn trong 20 vị trí đầu. Precision@20 là bao nhiêu?",
+          "options": [
+            "15%",
+            "25%",
+            "40%",
+            "80%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Mẫu số là 20 vị trí được chọn."
+        },
+        "en": {
+          "prompt": "Eight of the top 20 leads attend a meeting. What is precision at 20?",
+          "options": [
+            "15%",
+            "25%",
+            "40%",
+            "80%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Divide eight by the 20 selected leads."
+        },
+        "zh": {
+          "prompt": "前 20 名潜客中有 8 人参会，前 20 名的精确率是多少？",
+          "options": [
+            "15%",
+            "25%",
+            "40%",
+            "80%"
+          ],
+          "correctIndex": 2,
+          "explanation": "8 除以 20 等于 40%。"
+        }
+      }
+    },
     {
       "slug": "thoi-gian-hoan-von-cac-theo-nhom-khach",
       "title": "Bao lâu mới thu hồi được chi phí thu hút khách hàng?",

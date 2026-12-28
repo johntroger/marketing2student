@@ -1,6 +1,46 @@
 {
   "generatedAt": "2026-12-01T09:12:18.218Z",
   "articles": {
+    "ai-lead-scoring-chon-khach-goi-truoc": {
+      "title": "Can AI pick the right 20 leads to call first?",
+      "excerpt": "Compare AI rankings with a baseline under the same call budget using completed meetings."
+    },
+    "ai-ghep-ho-so-doanh-nghiep-trung-crm": {
+      "title": "When should you merge two CRM records flagged by AI?",
+      "excerpt": "Separate company matches from contact matches and estimate the cost of false merges."
+    },
+    "kiem-tra-ai-tom-tat-cuoc-goi-ban-hang": {
+      "title": "Did the AI turn a price inquiry into a purchase commitment?",
+      "excerpt": "Check sales call summaries against the transcript for dropped conditions and invented promises."
+    },
+    "kiem-tra-chatbot-rag-bang-gia-cu": {
+      "title": "Why does a RAG chatbot still quote last year’s prices?",
+      "excerpt": "Trace retrieved documents and test whether the bot asks for missing details before quoting a price."
+    },
+    "du-bao-doanh-so-b2b-ai-xac-suat-chot": {
+      "title": "How much of an 80% sales opportunity belongs in this month’s plan?",
+      "excerpt": "Separate win probability from timing and stress-test the forecast if a large deal slips."
+    },
+    "ga4-form-submit-va-lead-crm": {
+      "title": "Why do 120 GA4 form submissions produce only 75 CRM leads?",
+      "excerpt": "Reconcile submit events, accepted requests and new leads before diagnosing data loss."
+    },
+    "do-hieu-qua-webinar-b2b-den-cuoc-hen": {
+      "title": "How many sales meetings came from 300 webinar registrations?",
+      "excerpt": "Separate registrants, attendees and companies that complete a follow-up meeting."
+    },
+    "google-ads-cum-tu-tim-kiem-lead-b2b": {
+      "title": "Why is the sales team unhappy with cheap Google Ads leads?",
+      "excerpt": "Group search terms by intent and compare costs per qualified lead before excluding traffic."
+    },
+    "buying-center-b2b-ai-quyet-dinh-mua": {
+      "title": "Who shapes a B2B purchase besides the signer?",
+      "excerpt": "Map buying roles to the questions and evidence each participant needs."
+    },
+    "tinh-cpl-hoa-von-b2b": {
+      "title": "How much can you pay for a B2B lead before losing money?",
+      "excerpt": "Calculate break-even CPL using contribution per deal, close rate and follow-up costs for all leads."
+    },
     "du-bao-khach-roi-bo-ro-ri-du-lieu": {
       "title": "Is your churn model seeing the answer in advance?",
       "excerpt": "Audit when CRM fields actually became available before using a churn score."

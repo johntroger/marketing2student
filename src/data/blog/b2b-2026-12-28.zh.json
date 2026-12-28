@@ -1,0 +1,44 @@
+{
+  "articles": {
+    "ai-lead-scoring-chon-khach-goi-truoc": {
+      "title": "AI 能选对最该先联系的 20 位潜客吗？",
+      "excerpt": "在相同的外呼名额下，用实际完成的会谈比较两种排序。"
+    },
+    "ai-ghep-ho-so-doanh-nghiep-trung-crm": {
+      "title": "AI 标记相似的 CRM 记录后，何时应该合并？",
+      "excerpt": "区分企业与联系人，估算错误合并的代价。"
+    },
+    "kiem-tra-ai-tom-tat-cuoc-goi-ban-hang": {
+      "title": "AI 是否把询价写成了购买承诺？",
+      "excerpt": "逐句核对销售通话摘要，找出遗漏的条件、错误的发言人和虚构的承诺。"
+    },
+    "kiem-tra-chatbot-rag-bang-gia-cu": {
+      "title": "为什么 RAG 聊天机器人还在引用旧价格？",
+      "excerpt": "追踪检索到的文件，测试机器人能否在报价前询问缺失条件。"
+    },
+    "du-bao-doanh-so-b2b-ai-xac-suat-chot": {
+      "title": "成交概率为 80% 的商机，本月该计入多少？",
+      "excerpt": "区分最终成交与本月签约，测试大单延期对预测的影响。"
+    },
+    "ga4-form-submit-va-lead-crm": {
+      "title": "GA4 记录了 120 次提交，为何 CRM 只有 75 条新线索？",
+      "excerpt": "逐层核对提交事件、服务器受理记录与新增线索。"
+    },
+    "do-hieu-qua-webinar-b2b-den-cuoc-hen": {
+      "title": "300 个网络研讨会报名带来了多少次有效会谈？",
+      "excerpt": "区分报名者、参会者与会后实际完成会谈的企业。"
+    },
+    "google-ads-cum-tu-tim-kiem-lead-b2b": {
+      "title": "为什么销售团队对低价 Google Ads 线索不满意？",
+      "excerpt": "按意图归类搜索词，在排除流量前比较合格线索成本。"
+    },
+    "buying-center-b2b-ai-quyet-dinh-mua": {
+      "title": "除了签约人，谁还会影响企业采购？",
+      "excerpt": "梳理采购角色，为使用者、评估者和决策者准备不同材料。"
+    },
+    "tinh-cpl-hoa-von-b2b": {
+      "title": "一条 B2B 线索最多值得花多少钱？",
+      "excerpt": "结合单笔边际贡献、成交率及全部线索的跟进成本，计算盈亏平衡 CPL。"
+    }
+  }
+}
