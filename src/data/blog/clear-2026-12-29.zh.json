@@ -1,0 +1,44 @@
+{
+  "articles": {
+    "viet-alt-anh-san-pham-bang-ai": {
+      "title": "用 AI 写商品图片替代文本时，何时应该留空？",
+      "excerpt": "对比同一张图片在三个位置的用途，避免重复并说明链接目的。"
+    },
+    "kiem-tra-phu-de-ai-video-quang-cao": {
+      "title": "AI 字幕错一个字，优惠条件会怎样改变？",
+      "excerpt": "统计转写错误，并单独核对价格、优惠条件和否定词。"
+    },
+    "ai-viet-lai-uu-dai-de-hieu-khong-mat-dieu-kien": {
+      "title": "如何用 AI 简化优惠文案又不遗漏条件？",
+      "excerpt": "列出原始条件，用临界订单测试改写后的文案。"
+    },
+    "diem-phat-hien-ai-khong-chung-minh-ai-viet": {
+      "title": "文章被 AI 检测器标记后，编辑该核查什么？",
+      "excerpt": "区分检测提示与作者证据，估算一批稿件中被误标的数量。"
+    },
+    "ai-doc-brief-dai-bo-sot-yeu-cau-o-giua": {
+      "title": "AI 为何会漏掉长简报中间的要求？",
+      "excerpt": "把同一项要求放在三个不同位置，分别检查检索与执行。"
+    },
+    "tim-bai-viet-mo-coi-thieu-lien-ket-noi-bo": {
+      "title": "如何找出已进站点地图却没有入口的孤立页面？",
+      "excerpt": "对比已发布网址和从首页可达的页面，补充有用的内部链接。"
+    },
+    "vi-sao-google-hien-thi-tieu-de-khac-title": {
+      "title": "为什么谷歌显示的标题与填写的 SEO 标题不同？",
+      "excerpt": "批量修改前，先核对标题元素、主标题和站内链接文字。"
+    },
+    "ga4-scroll-90-phan-tram-co-doc-het-bai": {
+      "title": "GA4 记录滚动到 90%，是否代表读完文章？",
+      "excerpt": "区分滚动深度与阅读行为，并结合学习结果评估内容。"
+    },
+    "bao-bi-cua-so-trong-suot-hay-anh-san-pham": {
+      "title": "包装应该开透明窗还是印产品图？",
+      "excerpt": "改版前分别测试注意力、产品识别和购买选择。"
+    },
+    "so-sanh-gia-don-vi-goi-lon-goi-nho": {
+      "title": "大包装真的更便宜吗？学会计算单位价格",
+      "excerpt": "统一计量单位，并在宣传节省金额前考虑实际用量。"
+    }
+  }
+}

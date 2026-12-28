@@ -1,7 +1,407 @@
 {
-  "generatedAt": "2026-12-28T12:15:49.282Z",
-  "count": 190,
+  "generatedAt": "2026-12-28T22:31:22.715Z",
+  "count": 200,
   "items": [
+    {
+      "slug": "so-sanh-gia-don-vi-goi-lon-goi-nho",
+      "title": "Gói lớn có thật sự rẻ hơn? Cách tính giá trên một đơn vị",
+      "categorySlug": "san-pham-gia-phan-phoi",
+      "quiz": {
+        "vi": {
+          "prompt": "Một túi 400 g giá 36.000 đồng. Giá 100 g là bao nhiêu đồng?",
+          "options": [
+            "9000",
+            "8500",
+            "10000",
+            "36000"
+          ],
+          "correctIndex": 0,
+          "explanation": "Chia 36.000 cho bốn phần bằng nhau."
+        },
+        "en": {
+          "prompt": "A 400 g pack costs 36,000. What is the price per 100 g?",
+          "options": [
+            "9000",
+            "8500",
+            "10000",
+            "36000"
+          ],
+          "correctIndex": 0,
+          "explanation": "Divide 36,000 by four equal portions."
+        },
+        "zh": {
+          "prompt": "一袋 400 克售价 36000，每 100 克的价格是多少？",
+          "options": [
+            "9000",
+            "8500",
+            "10000",
+            "36000"
+          ],
+          "correctIndex": 0,
+          "explanation": "将 36000 除以 4。"
+        }
+      }
+    },
+    {
+      "slug": "bao-bi-cua-so-trong-suot-hay-anh-san-pham",
+      "title": "Bao bì nên có cửa sổ trong suốt hay in ảnh sản phẩm?",
+      "categorySlug": "san-pham-gia-phan-phoi",
+      "quiz": {
+        "vi": {
+          "prompt": "38 trong 50 người nhận đúng dạng sản phẩm. Tỷ lệ nhận đúng là bao nhiêu?",
+          "options": [
+            "28%",
+            "76%",
+            "38%",
+            "60%"
+          ],
+          "correctIndex": 1,
+          "explanation": "38 chia cho 50 bằng 0,76."
+        },
+        "en": {
+          "prompt": "Thirty-eight of fifty shoppers identify the product format correctly. What is the recognition rate?",
+          "options": [
+            "28%",
+            "76%",
+            "38%",
+            "60%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Divide 38 by 50."
+        },
+        "zh": {
+          "prompt": "50 人中有 38 人正确识别产品形态，识别率是多少？",
+          "options": [
+            "28%",
+            "76%",
+            "38%",
+            "60%"
+          ],
+          "correctIndex": 1,
+          "explanation": "38 除以 50 等于 0.76。"
+        }
+      }
+    },
+    {
+      "slug": "ga4-scroll-90-phan-tram-co-doc-het-bai",
+      "title": "GA4 ghi nhận cuộn 90%, có phải khách đã đọc hết bài?",
+      "categorySlug": "do-luong-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Có 150 phiên hoàn thành, 90 phiên trong đó có cuộn tới mốc. Bao nhiêu phiên hoàn thành không ghi nhận mốc cuộn?",
+          "options": [
+            "90",
+            "150",
+            "60",
+            "240"
+          ],
+          "correctIndex": 2,
+          "explanation": "150 trừ 90 bằng 60."
+        },
+        "en": {
+          "prompt": "Of 150 sessions with a completion, 90 reached the scroll threshold. How many completed without it?",
+          "options": [
+            "90",
+            "150",
+            "60",
+            "240"
+          ],
+          "correctIndex": 2,
+          "explanation": "Subtract 90 from 150."
+        },
+        "zh": {
+          "prompt": "150 次完成练习的会话中有 90 次达到滚动阈值，多少次未达到？",
+          "options": [
+            "90",
+            "150",
+            "60",
+            "240"
+          ],
+          "correctIndex": 2,
+          "explanation": "150 减去 90 等于 60。"
+        }
+      }
+    },
+    {
+      "slug": "vi-sao-google-hien-thi-tieu-de-khac-title",
+      "title": "Vì sao tiêu đề trên Google khác tiêu đề SEO đã nhập?",
+      "categorySlug": "seo-content-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Có 12 trang và 5 trang còn tiêu đề chính cũ. Bao nhiêu trang không mắc lỗi này?",
+          "options": [
+            "5",
+            "12",
+            "17",
+            "7"
+          ],
+          "correctIndex": 3,
+          "explanation": "Lấy 12 trừ 5."
+        },
+        "en": {
+          "prompt": "Five of twelve pages retain an outdated heading. How many avoid this issue?",
+          "options": [
+            "5",
+            "12",
+            "17",
+            "7"
+          ],
+          "correctIndex": 3,
+          "explanation": "Subtract five from twelve."
+        },
+        "zh": {
+          "prompt": "十二页中有五页仍用旧主标题，几页没有这个问题？",
+          "options": [
+            "5",
+            "12",
+            "17",
+            "7"
+          ],
+          "correctIndex": 3,
+          "explanation": "12 减去 5 等于 7。"
+        }
+      }
+    },
+    {
+      "slug": "tim-bai-viet-mo-coi-thieu-lien-ket-noi-bo",
+      "title": "Bài có trong sitemap nhưng khách vào từ đâu? Cách tìm trang mồ côi",
+      "categorySlug": "seo-content-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Ban đầu thiếu 10 bài, tải thêm tìm được 4. Còn bao nhiêu bài cần kiểm tra?",
+          "options": [
+            "2",
+            "6",
+            "4",
+            "10"
+          ],
+          "correctIndex": 1,
+          "explanation": "10 trừ 4 bằng 6."
+        },
+        "en": {
+          "prompt": "Ten pages were missing and four appeared after loading more. How many still need review?",
+          "options": [
+            "2",
+            "6",
+            "4",
+            "10"
+          ],
+          "correctIndex": 1,
+          "explanation": "Subtract four from ten."
+        },
+        "zh": {
+          "prompt": "最初缺少十篇，加载更多后找到四篇，还需核查几篇？",
+          "options": [
+            "2",
+            "6",
+            "4",
+            "10"
+          ],
+          "correctIndex": 1,
+          "explanation": "10 减去 4 等于 6。"
+        }
+      }
+    },
+    {
+      "slug": "ai-doc-brief-dai-bo-sot-yeu-cau-o-giua",
+      "title": "AI đọc hết brief dài, vì sao vẫn bỏ sót điều kiện ở giữa?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong 13 lần trích đúng, 10 bản viết áp dụng đúng. Có bao nhiêu lần tìm đúng nhưng viết sai?",
+          "options": [
+            "3",
+            "2",
+            "5",
+            "13"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lấy 13 trừ 10."
+        },
+        "en": {
+          "prompt": "Of 13 correct retrievals, ten drafts apply the rule correctly. How many fail after retrieval?",
+          "options": [
+            "3",
+            "2",
+            "5",
+            "13"
+          ],
+          "correctIndex": 0,
+          "explanation": "Subtract ten from thirteen."
+        },
+        "zh": {
+          "prompt": "13 次检索正确，其中 10 篇正确应用了规则。检索正确后仍写错的有几篇？",
+          "options": [
+            "3",
+            "2",
+            "5",
+            "13"
+          ],
+          "correctIndex": 0,
+          "explanation": "13 减去 10 等于 3。"
+        }
+      }
+    },
+    {
+      "slug": "diem-phat-hien-ai-khong-chung-minh-ai-viet",
+      "title": "Công cụ báo bài viết giống AI, biên tập viên nên kiểm tra gì?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Có 8 cảnh báo đúng và 9 cảnh báo sai. Biên tập viên cần rà bao nhiêu bản bị gắn cờ?",
+          "options": [
+            "8",
+            "9",
+            "17",
+            "10"
+          ],
+          "correctIndex": 2,
+          "explanation": "Cộng cả cảnh báo đúng lẫn cảnh báo sai."
+        },
+        "en": {
+          "prompt": "Eight flags are correct and nine are false alarms. How many flagged drafts need review?",
+          "options": [
+            "8",
+            "9",
+            "17",
+            "10"
+          ],
+          "correctIndex": 2,
+          "explanation": "Count both correct and incorrect flags."
+        },
+        "zh": {
+          "prompt": "八次标记正确，九次误报，编辑需复核多少篇被标记的稿件？",
+          "options": [
+            "8",
+            "9",
+            "17",
+            "10"
+          ],
+          "correctIndex": 2,
+          "explanation": "正确标记和误报都要计入。"
+        }
+      }
+    },
+    {
+      "slug": "ai-viet-lai-uu-dai-de-hieu-khong-mat-dieu-kien",
+      "title": "Nhờ AI viết ưu đãi dễ hiểu hơn mà không làm mất điều kiện",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Phí giao 45 nghìn đồng, mức hỗ trợ tối đa 30 nghìn. Đơn đủ điều kiện còn trả bao nhiêu nghìn tiền giao?",
+          "options": [
+            "0",
+            "30",
+            "45",
+            "15"
+          ],
+          "correctIndex": 3,
+          "explanation": "45 trừ 30 bằng 15."
+        },
+        "en": {
+          "prompt": "Delivery costs 45 and the subsidy is capped at 30. What delivery fee remains on an eligible order?",
+          "options": [
+            "0",
+            "30",
+            "45",
+            "15"
+          ],
+          "correctIndex": 3,
+          "explanation": "Subtract the cap of 30 from 45."
+        },
+        "zh": {
+          "prompt": "配送费为 45，补贴上限为 30。符合条件的订单还需支付多少配送费？",
+          "options": [
+            "0",
+            "30",
+            "45",
+            "15"
+          ],
+          "correctIndex": 3,
+          "explanation": "45 减去 30 等于 15。"
+        }
+      }
+    },
+    {
+      "slug": "kiem-tra-phu-de-ai-video-quang-cao",
+      "title": "Phụ đề AI sai một chữ, vì sao phải xem lại cả lời chào hàng?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Có 8 lỗi trên 200 đơn vị bản chuẩn. Tỷ lệ lỗi là bao nhiêu?",
+          "options": [
+            "4%",
+            "2%",
+            "8%",
+            "16%"
+          ],
+          "correctIndex": 0,
+          "explanation": "8 chia 200 bằng 0,04."
+        },
+        "en": {
+          "prompt": "There are eight errors per 200 reference units. What is the error rate?",
+          "options": [
+            "4%",
+            "2%",
+            "8%",
+            "16%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Eight divided by 200 is 0.04."
+        },
+        "zh": {
+          "prompt": "参考文本有 200 个单位，出现 8 个错误，错误率是多少？",
+          "options": [
+            "4%",
+            "2%",
+            "8%",
+            "16%"
+          ],
+          "correctIndex": 0,
+          "explanation": "8 除以 200 等于 0.04。"
+        }
+      }
+    },
+    {
+      "slug": "viet-alt-anh-san-pham-bang-ai",
+      "title": "Dùng AI viết alt cho ảnh sản phẩm, khi nào nên để trống?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Ảnh chỉ trang trí và không mang thông tin mới. Nên dùng thuộc tính nào?",
+          "options": [
+            "alt=\"SEO\"",
+            "alt=\"\"",
+            "alt=\"IMG_482\"",
+            "alt=\"...\""
+          ],
+          "correctIndex": 1,
+          "explanation": "Alt rỗng cho biết có thể bỏ qua ảnh trang trí."
+        },
+        "en": {
+          "prompt": "Which attribute suits a purely decorative image?",
+          "options": [
+            "alt=\"SEO\"",
+            "alt=\"\"",
+            "alt=\"IMG_482\"",
+            "alt=\"...\""
+          ],
+          "correctIndex": 1,
+          "explanation": "Empty alt text marks the decorative image as skippable."
+        },
+        "zh": {
+          "prompt": "纯装饰性图片适合使用哪个属性？",
+          "options": [
+            "alt=\"SEO\"",
+            "alt=\"\"",
+            "alt=\"IMG_482\"",
+            "alt=\"...\""
+          ],
+          "correctIndex": 1,
+          "explanation": "空替代文本表示可跳过该装饰图。"
+        }
+      }
+    },
     {
       "slug": "tinh-trong-so-mau-khao-sat-khach-hang",
       "title": "Khảo sát có quá nhiều khách thân thiết, tính lại tỷ lệ hài lòng ra sao?",

@@ -1,6 +1,46 @@
 {
   "generatedAt": "2026-12-01T09:12:18.218Z",
   "articles": {
+    "viet-alt-anh-san-pham-bang-ai": {
+      "title": "When should AI-generated product image alt text be empty?",
+      "excerpt": "Test one image in three contexts to avoid repetition and preserve link purpose."
+    },
+    "kiem-tra-phu-de-ai-video-quang-cao": {
+      "title": "When one AI caption error changes the offer",
+      "excerpt": "Measure transcription errors and audit prices, conditions and negations before publishing."
+    },
+    "ai-viet-lai-uu-dai-de-hieu-khong-mat-dieu-kien": {
+      "title": "How to simplify an offer with AI without losing key conditions",
+      "excerpt": "Test the shorter copy against boundary cases and the original offer terms."
+    },
+    "diem-phat-hien-ai-khong-chung-minh-ai-viet": {
+      "title": "An AI detector flagged an article. What should an editor check?",
+      "excerpt": "Separate a flag from evidence of authorship and estimate false alarms across a batch."
+    },
+    "ai-doc-brief-dai-bo-sot-yeu-cau-o-giua": {
+      "title": "Why does AI miss a requirement in the middle of a long brief?",
+      "excerpt": "Move a test requirement across three positions to check retrieval and application."
+    },
+    "tim-bai-viet-mo-coi-thieu-lien-ket-noi-bo": {
+      "title": "How to find orphan pages that are already in your sitemap",
+      "excerpt": "Compare published URLs with pages reachable from navigation and add useful internal links."
+    },
+    "vi-sao-google-hien-thi-tieu-de-khac-title": {
+      "title": "Why does Google show a different title from the one you entered?",
+      "excerpt": "Compare the title element, main heading and internal link text before editing multiple pages."
+    },
+    "ga4-scroll-90-phan-tram-co-doc-het-bai": {
+      "title": "Does a 90% scroll in GA4 mean the article was read?",
+      "excerpt": "Distinguish scroll depth from reading and measure a learning outcome alongside it."
+    },
+    "bao-bi-cua-so-trong-suot-hay-anh-san-pham": {
+      "title": "Should packaging use a transparent window or a product photo?",
+      "excerpt": "Test attention, correct product recognition and purchase choice separately before redesigning a pack."
+    },
+    "so-sanh-gia-don-vi-goi-lon-goi-nho": {
+      "title": "Is the larger pack really cheaper? A unit pricing guide",
+      "excerpt": "Compare equal quantities and account for unused product before making a savings claim."
+    },
     "kiem-tra-nguon-ai-trich-dan-bao-cao-marketing": {
       "title": "How to verify an AI citation in a marketing report",
       "excerpt": "Match the DOI to the paper and check whether the study measured the metric on your slide."

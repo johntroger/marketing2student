@@ -1,4 +1,14 @@
 import { Article } from '../types';
+import { unitValueArticle } from './blog/unitValue';
+import { packWindowArticle } from './blog/packWindow';
+import { scrollReadingArticle } from './blog/scrollReading';
+import { titleRewriteArticle } from './blog/titleRewrite';
+import { orphanContentArticle } from './blog/orphanContent';
+import { longBriefArticle } from './blog/longBrief';
+import { detectorScoreArticle } from './blog/detectorScore';
+import { simplifyOfferArticle } from './blog/simplifyOffer';
+import { captionErrorsArticle } from './blog/captionErrors';
+import { altContextArticle } from './blog/altContext';
 import { surveyWeightsArticle } from './blog/surveyWeights';
 import { doubleQuestionArticle } from './blog/doubleQuestion';
 import { videoDipsArticle } from './blog/videoDips';
@@ -72,6 +82,16 @@ import { customerInterviewInsightArticle } from './blog/customerInterviewInsight
 import { discountProfitArticle } from './blog/discountProfit';
 
 export const articles: Article[] = [
+  unitValueArticle,
+  packWindowArticle,
+  scrollReadingArticle,
+  titleRewriteArticle,
+  orphanContentArticle,
+  longBriefArticle,
+  detectorScoreArticle,
+  simplifyOfferArticle,
+  captionErrorsArticle,
+  altContextArticle,
   surveyWeightsArticle,
   doubleQuestionArticle,
   videoDipsArticle,
