@@ -1,7 +1,407 @@
 {
-  "generatedAt": "2026-12-28T11:59:26.940Z",
-  "count": 180,
+  "generatedAt": "2026-12-28T12:15:49.282Z",
+  "count": 190,
   "items": [
+    {
+      "slug": "tinh-trong-so-mau-khao-sat-khach-hang",
+      "title": "Khảo sát có quá nhiều khách thân thiết, tính lại tỷ lệ hài lòng ra sao?",
+      "categorySlug": "nghien-cuu-thi-truong",
+      "quiz": {
+        "vi": {
+          "prompt": "Hai nhóm chiếm 40% và 60% tổng thể, có tỷ lệ hài lòng 90% và 50%. Tỷ lệ đã điều chỉnh là bao nhiêu?",
+          "options": [
+            "70%",
+            "66%",
+            "82%",
+            "90%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Cộng 36 và 30 điểm phần trăm từ hai nhóm."
+        },
+        "en": {
+          "prompt": "Two groups represent 40% and 60% of customers. Their satisfaction rates are 90% and 50%. What is the adjusted rate?",
+          "options": [
+            "70%",
+            "66%",
+            "82%",
+            "90%"
+          ],
+          "correctIndex": 1,
+          "explanation": "The two groups contribute 36 and 30 percentage points."
+        },
+        "zh": {
+          "prompt": "两组分别占总体的 40% 和 60%，满意率为 90% 和 50%。加权满意率是多少？",
+          "options": [
+            "70%",
+            "66%",
+            "82%",
+            "90%"
+          ],
+          "correctIndex": 1,
+          "explanation": "两组分别贡献 36 和 30 个百分点。"
+        }
+      }
+    },
+    {
+      "slug": "cau-hoi-kep-trong-khao-sat-khach-hang",
+      "title": "Khách chấm 3 điểm cho “giá và chất lượng”, đội nào cần sửa?",
+      "categorySlug": "nghien-cuu-thi-truong",
+      "quiz": {
+        "vi": {
+          "prompt": "Có 40 người chấm chất lượng cao nhưng giá thấp và 15 người theo chiều ngược lại. Bao nhiêu người đánh giá hai mặt trái chiều?",
+          "options": [
+            "25",
+            "40",
+            "55",
+            "85"
+          ],
+          "correctIndex": 2,
+          "explanation": "Cộng hai nhóm không trùng nhau."
+        },
+        "en": {
+          "prompt": "Forty respondents rate quality high and price low, while 15 do the reverse. How many give contrasting ratings?",
+          "options": [
+            "25",
+            "40",
+            "55",
+            "85"
+          ],
+          "correctIndex": 2,
+          "explanation": "Add the two distinct groups."
+        },
+        "zh": {
+          "prompt": "40 人对质量满意但对价格不满，另有 15 人相反。共有多少人评价相反？",
+          "options": [
+            "25",
+            "40",
+            "55",
+            "85"
+          ],
+          "correctIndex": 2,
+          "explanation": "两个群体不重叠，人数相加即可。"
+        }
+      }
+    },
+    {
+      "slug": "youtube-audience-retention-doan-tut-nguoi-xem",
+      "title": "YouTube tụt người xem ở giây 30, có nên cắt đoạn đó?",
+      "categorySlug": "social-video-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Từ 80% xuống 60%, mức giảm tương đối so với đầu đoạn là bao nhiêu?",
+          "options": [
+            "25%",
+            "20%",
+            "40%",
+            "60%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Chia mức chênh 20 cho mốc 80."
+        },
+        "en": {
+          "prompt": "Retention falls from 80% to 60%. What is the relative decrease from the starting level?",
+          "options": [
+            "25%",
+            "20%",
+            "40%",
+            "60%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Divide the gap of 20 by the starting level of 80."
+        },
+        "zh": {
+          "prompt": "留存率从 80% 降到 60%，相对降幅是多少？",
+          "options": [
+            "25%",
+            "20%",
+            "40%",
+            "60%"
+          ],
+          "correctIndex": 0,
+          "explanation": "差值 20 除以初始值 80。"
+        }
+      }
+    },
+    {
+      "slug": "google-trends-100-diem-la-bao-nhieu-luot-tim",
+      "title": "Google Trends đạt 100 điểm là bao nhiêu lượt tìm kiếm?",
+      "categorySlug": "seo-content-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Nếu đỉnh tỷ trọng là 1%, tỷ trọng 0,6% được bao nhiêu điểm trong ví dụ giản lược?",
+          "options": [
+            "6",
+            "40",
+            "120",
+            "60"
+          ],
+          "correctIndex": 3,
+          "explanation": "Lấy 0,6 chia 1 rồi nhân 100."
+        },
+        "en": {
+          "prompt": "If the peak share is 1%, what score does a 0.6% share receive in the simplified example?",
+          "options": [
+            "6",
+            "40",
+            "120",
+            "60"
+          ],
+          "correctIndex": 3,
+          "explanation": "Divide 0.6 by 1 and multiply by 100."
+        },
+        "zh": {
+          "prompt": "简化示例中峰值占比为 1%，占比 0.6% 对应多少分？",
+          "options": [
+            "6",
+            "40",
+            "120",
+            "60"
+          ],
+          "correctIndex": 3,
+          "explanation": "0.6 除以 1 再乘以 100。"
+        }
+      }
+    },
+    {
+      "slug": "ga4-tim-kiem-noi-bo-khong-co-ket-qua",
+      "title": "Khách tìm gì trên website mà không thấy kết quả? Cách đọc GA4",
+      "categorySlug": "do-luong-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Có 24 lượt trống trong 80 lượt tìm đã hoàn tất. Tỷ lệ không có kết quả là bao nhiêu?",
+          "options": [
+            "24%",
+            "56%",
+            "30%",
+            "80%"
+          ],
+          "correctIndex": 2,
+          "explanation": "24 chia 80 bằng 0,30."
+        },
+        "en": {
+          "prompt": "There are 24 empty results in 80 completed searches. What is the zero-result rate?",
+          "options": [
+            "24%",
+            "56%",
+            "30%",
+            "80%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Divide 24 by 80."
+        },
+        "zh": {
+          "prompt": "80 次完成的搜索中有 24 次无结果，无结果率是多少？",
+          "options": [
+            "24%",
+            "56%",
+            "30%",
+            "80%"
+          ],
+          "correctIndex": 2,
+          "explanation": "24 除以 80 等于 0.30。"
+        }
+      }
+    },
+    {
+      "slug": "kiem-tra-ai-dich-noi-dung-marketing-dai-tu",
+      "title": "AI dịch lời khách hàng có tự thêm giới tính và chức danh?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Bốn câu mắc lỗi A, ba câu mắc lỗi B, hai câu mắc cả hai. Có bao nhiêu câu cần sửa?",
+          "options": [
+            "2",
+            "5",
+            "7",
+            "9"
+          ],
+          "correctIndex": 1,
+          "explanation": "Cộng hai nhóm rồi trừ hai câu bị đếm hai lần."
+        },
+        "en": {
+          "prompt": "Four sentences have error A, three have error B and two have both. How many need correction?",
+          "options": [
+            "2",
+            "5",
+            "7",
+            "9"
+          ],
+          "correctIndex": 1,
+          "explanation": "Add the groups and subtract the two counted twice."
+        },
+        "zh": {
+          "prompt": "四句有甲类错误，三句有乙类错误，两句同时有两类错误。共需修改几句？",
+          "options": [
+            "2",
+            "5",
+            "7",
+            "9"
+          ],
+          "correctIndex": 1,
+          "explanation": "两组相加后减去重复计算的两句。"
+        }
+      }
+    },
+    {
+      "slug": "kiem-tra-khuon-mau-nghe-nghiep-anh-ai",
+      "title": "Ảnh AI cho chiến dịch tuyển sinh đang lặp lại khuôn mẫu nghề nghiệp nào?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong 12 ảnh có 6 ảnh cho thấy sinh viên vận hành máy. Tỷ lệ là bao nhiêu?",
+          "options": [
+            "50%",
+            "25%",
+            "60%",
+            "75%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Sáu ảnh trên mười hai bằng một nửa."
+        },
+        "en": {
+          "prompt": "Six of twelve images show students operating the equipment. What share is that?",
+          "options": [
+            "50%",
+            "25%",
+            "60%",
+            "75%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Six out of twelve is one half."
+        },
+        "zh": {
+          "prompt": "12 张图片中有 6 张展示学生操作设备，占比是多少？",
+          "options": [
+            "50%",
+            "25%",
+            "60%",
+            "75%"
+          ],
+          "correctIndex": 0,
+          "explanation": "6 除以 12 等于一半。"
+        }
+      }
+    },
+    {
+      "slug": "doi-thu-tu-khi-ai-cham-hai-mau-quang-cao",
+      "title": "Đổi thứ tự hai mẫu quảng cáo, AI còn chọn cùng một mẫu không?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong 12 cặp, 3 cặp đảo kết quả và 2 cặp chưa kết luận. Còn bao nhiêu cặp ổn định?",
+          "options": [
+            "3",
+            "5",
+            "7",
+            "9"
+          ],
+          "correctIndex": 2,
+          "explanation": "Loại 3 cặp đảo và 2 cặp chưa kết luận khỏi 12 cặp."
+        },
+        "en": {
+          "prompt": "Of 12 pairs, three flip and two are inconclusive. How many are stable?",
+          "options": [
+            "3",
+            "5",
+            "7",
+            "9"
+          ],
+          "correctIndex": 2,
+          "explanation": "Subtract three reversals and two inconclusive pairs from twelve."
+        },
+        "zh": {
+          "prompt": "12 组中有 3 组结果逆转、2 组无结论，多少组稳定？",
+          "options": [
+            "3",
+            "5",
+            "7",
+            "9"
+          ],
+          "correctIndex": 2,
+          "explanation": "12 减去 3 和 2 等于 7。"
+        }
+      }
+    },
+    {
+      "slug": "ai-dong-tinh-voi-gia-thuyet-marketing",
+      "title": "AI đồng ý với kế hoạch của bạn quá nhanh, thử hỏi lại thế nào?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Chi 15 triệu đồng và có 15 người đến học. Chi phí mỗi người là bao nhiêu nghìn đồng?",
+          "options": [
+            "100",
+            "500",
+            "1500",
+            "1000"
+          ],
+          "correctIndex": 3,
+          "explanation": "15.000 nghìn chia cho 15 bằng 1.000 nghìn."
+        },
+        "en": {
+          "prompt": "Spending 15,000 brings in 15 attendees. What is the cost per attendee?",
+          "options": [
+            "100",
+            "500",
+            "1500",
+            "1000"
+          ],
+          "correctIndex": 3,
+          "explanation": "Divide 15,000 by 15 attendees."
+        },
+        "zh": {
+          "prompt": "花费 15000，有 15 人到场，每人到场成本是多少？",
+          "options": [
+            "100",
+            "500",
+            "1500",
+            "1000"
+          ],
+          "correctIndex": 3,
+          "explanation": "15000 除以 15 等于 1000。"
+        }
+      }
+    },
+    {
+      "slug": "kiem-tra-nguon-ai-trich-dan-bao-cao-marketing",
+      "title": "AI đưa ra một nghiên cứu rất thuyết phục, kiểm tra nguồn từ đâu?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Tỷ lệ bấm tăng từ 20% lên 26%. Chênh lệch bao nhiêu điểm phần trăm?",
+          "options": [
+            "20",
+            "6",
+            "26",
+            "30"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lấy 26 trừ 20. Mức tăng tương đối 30% là một cách tính khác."
+        },
+        "en": {
+          "prompt": "A click rate rises from 20% to 26%. What is the gap in percentage points?",
+          "options": [
+            "20",
+            "6",
+            "26",
+            "30"
+          ],
+          "correctIndex": 1,
+          "explanation": "Subtract 20 from 26. The relative increase is a different measure."
+        },
+        "zh": {
+          "prompt": "点击率从 20% 升至 26%，相差多少个百分点？",
+          "options": [
+            "20",
+            "6",
+            "26",
+            "30"
+          ],
+          "correctIndex": 1,
+          "explanation": "26 减去 20 等于 6，相对增幅是另一个指标。"
+        }
+      }
+    },
     {
       "slug": "tinh-cpl-hoa-von-b2b",
       "title": "Một lead B2B đáng giá bao nhiêu trước khi quảng cáo bắt đầu lỗ?",

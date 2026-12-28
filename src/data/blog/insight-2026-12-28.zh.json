@@ -1,0 +1,44 @@
+{
+  "articles": {
+    "kiem-tra-nguon-ai-trich-dan-bao-cao-marketing": {
+      "title": "如何核实营销报告中 AI 提供的文献？",
+      "excerpt": "核对 DOI、论文原文和幻灯片中的指标，确认研究实际测量了什么。"
+    },
+    "ai-dong-tinh-voi-gia-thuyet-marketing": {
+      "title": "AI 是否太容易赞同你的营销计划？",
+      "excerpt": "保持数据不变，反转提问中的偏好，再比较建议。"
+    },
+    "doi-thu-tu-khi-ai-cham-hai-mau-quang-cao": {
+      "title": "调换两则广告的顺序，AI 还会选择同一则吗？",
+      "excerpt": "调换位置并跟踪素材编号，检查评审结果是否稳定。"
+    },
+    "kiem-tra-khuon-mau-nghe-nghiep-anh-ai": {
+      "title": "如何检查 AI 招生图片中的职业刻板印象？",
+      "excerpt": "逐张记录人物承担的任务，与课程中的实际活动进行对照。"
+    },
+    "kiem-tra-ai-dich-noi-dung-marketing-dai-tu": {
+      "title": "AI 翻译客户评价时擅自添加了性别或职位吗？",
+      "excerpt": "发布多语言评价前，逐项核对说话者、角色和代词。"
+    },
+    "ga4-tim-kiem-noi-bo-khong-co-ket-qua": {
+      "title": "如何用 GA4 找出站内搜索无结果的需求？",
+      "excerpt": "结合搜索词与空结果次数，确定优先修复的查询。"
+    },
+    "google-trends-100-diem-la-bao-nhieu-luot-tim": {
+      "title": "Google 趋势的 100 分代表多少次搜索？",
+      "excerpt": "理解相对刻度，在相同时间范围内比较搜索热度。"
+    },
+    "youtube-audience-retention-doan-tut-nguoi-xem": {
+      "title": "YouTube 留存曲线在第 30 秒下降，要剪掉这一段吗？",
+      "excerpt": "结合下滑与重复观看的峰值，为下一条视频选择一项可测试的改动。"
+    },
+    "cau-hoi-kep-trong-khao-sat-khach-hang": {
+      "title": "价格和质量合在一起打了三分，该改哪一项？",
+      "excerpt": "识别双重问题，把一个模糊分数拆成两项可执行的指标。"
+    },
+    "tinh-trong-so-mau-khao-sat-khach-hang": {
+      "title": "老顾客在问卷中占比过高，如何重新估算满意度？",
+      "excerpt": "根据已知客户结构计算权重，并识别加权无法消除的偏差。"
+    }
+  }
+}

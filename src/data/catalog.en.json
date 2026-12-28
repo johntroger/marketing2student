@@ -1,6 +1,46 @@
 {
   "generatedAt": "2026-12-01T09:12:18.218Z",
   "articles": {
+    "kiem-tra-nguon-ai-trich-dan-bao-cao-marketing": {
+      "title": "How to verify an AI citation in a marketing report",
+      "excerpt": "Match the DOI to the paper and check whether the study measured the metric on your slide."
+    },
+    "ai-dong-tinh-voi-gia-thuyet-marketing": {
+      "title": "Is AI agreeing too readily with your marketing plan?",
+      "excerpt": "Hold the evidence fixed, reverse the stated preference and compare the recommendations."
+    },
+    "doi-thu-tu-khi-ai-cham-hai-mau-quang-cao": {
+      "title": "Does an AI judge pick the same ad after the order changes?",
+      "excerpt": "Swap the two ads and track which creative wins independently of its position."
+    },
+    "kiem-tra-khuon-mau-nghe-nghiep-anh-ai": {
+      "title": "How to audit occupational stereotypes in AI campaign images",
+      "excerpt": "Review an entire image set and compare depicted roles with real course activities."
+    },
+    "kiem-tra-ai-dich-noi-dung-marketing-dai-tu": {
+      "title": "Did AI add a gender or a job title to your testimonial?",
+      "excerpt": "Check speakers, roles and pronouns before publishing translated customer quotes."
+    },
+    "ga4-tim-kiem-noi-bo-khong-co-ket-qua": {
+      "title": "What are visitors searching for but failing to find in GA4?",
+      "excerpt": "Pair internal search terms with empty result counts and prioritize fixes."
+    },
+    "google-trends-100-diem-la-bao-nhieu-luot-tim": {
+      "title": "How many searches does a Google Trends score of 100 represent?",
+      "excerpt": "Read the relative scale and compare search interest within a shared time window."
+    },
+    "youtube-audience-retention-doan-tut-nguoi-xem": {
+      "title": "Should you cut the section where YouTube retention drops?",
+      "excerpt": "Read dips and replay spikes before choosing one edit to test in the next video."
+    },
+    "cau-hoi-kep-trong-khao-sat-khach-hang": {
+      "title": "What does one score for price and quality tell you?",
+      "excerpt": "Spot double-barreled survey questions and split them into actionable measures."
+    },
+    "tinh-trong-so-mau-khao-sat-khach-hang": {
+      "title": "How to weight a survey with too many loyal customers",
+      "excerpt": "Use a known customer mix to adjust satisfaction estimates and identify remaining bias."
+    },
     "ai-lead-scoring-chon-khach-goi-truoc": {
       "title": "Can AI pick the right 20 leads to call first?",
       "excerpt": "Compare AI rankings with a baseline under the same call budget using completed meetings."

@@ -1,4 +1,14 @@
 import { Article } from '../types';
+import { surveyWeightsArticle } from './blog/surveyWeights';
+import { doubleQuestionArticle } from './blog/doubleQuestion';
+import { videoDipsArticle } from './blog/videoDips';
+import { trendScaleArticle } from './blog/trendScale';
+import { emptySearchArticle } from './blog/emptySearch';
+import { translationReviewArticle } from './blog/translationReview';
+import { visualRolesArticle } from './blog/visualRoles';
+import { judgeOrderArticle } from './blog/judgeOrder';
+import { aiAgreementArticle } from './blog/aiAgreement';
+import { aiReferencesArticle } from './blog/aiReferences';
 import { cplCeilingArticle } from './blog/cplCeiling';
 import { buyingRolesArticle } from './blog/buyingRoles';
 import { queryQualityArticle } from './blog/queryQuality';
@@ -62,6 +72,16 @@ import { customerInterviewInsightArticle } from './blog/customerInterviewInsight
 import { discountProfitArticle } from './blog/discountProfit';
 
 export const articles: Article[] = [
+  surveyWeightsArticle,
+  doubleQuestionArticle,
+  videoDipsArticle,
+  trendScaleArticle,
+  emptySearchArticle,
+  translationReviewArticle,
+  visualRolesArticle,
+  judgeOrderArticle,
+  aiAgreementArticle,
+  aiReferencesArticle,
   cplCeilingArticle,
   buyingRolesArticle,
   queryQualityArticle,
