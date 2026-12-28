@@ -31,7 +31,8 @@ import {
   Building2,
   LineChart,
   GraduationCap,
-  Database
+  Database,
+  Microscope
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -1371,7 +1372,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               )}
             </div>
 
-            {/* Dropdown: Tài nguyên mở (Khóa học mở & Kho dữ liệu mở) */}
+            {/* Dropdown: Tài nguyên mở (Khóa học mở, Kho dữ liệu mở & Nghiên cứu khoa học) */}
             <div className="relative">
               <button
                 type="button"
@@ -1425,6 +1426,28 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                           vi: 'Bộ dữ liệu phục vụ nghiên cứu & thực hành',
                           en: 'Datasets for research and practice',
                           zh: '用于研究与实战的数据集',
+                        })}
+                      </div>
+                    </div>
+                  </a>
+                  <a
+                    href="https://vnresearch-dictionary.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setOpenNavDropdown(null)}
+                    className="flex items-start gap-2.5 p-2.5 rounded-lg hover:bg-slate-50 text-ink-800 transition-colors"
+                  >
+                    <Microscope className="w-4 h-4 text-indigo-600 mt-0.5 shrink-0" />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-bold flex items-center gap-1">
+                        <span>{tx({ vi: 'Nghiên cứu khoa học', en: 'Scientific Research', zh: '科学研究' })}</span>
+                        <ExternalLink className="w-3 h-3 text-ink-400" />
+                      </div>
+                      <div className="text-[11px] text-ink-500">
+                        {tx({
+                          vi: 'Từ điển & tài nguyên nghiên cứu học thuật',
+                          en: 'Academic research dictionary and resources',
+                          zh: '学术研究词典与科研资源',
                         })}
                       </div>
                     </div>
@@ -1638,6 +1661,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             <span className="flex items-center gap-1.5">
               <Database className="w-4 h-4 text-brand-600" />
               <span>{tx({ vi: 'Kho dữ liệu mở', en: 'Open Data Hub', zh: '开放数据库' })}</span>
+            </span>
+            <ExternalLink className="w-3.5 h-3.5 text-ink-400" />
+          </a>
+          <a
+            href="https://vnresearch-dictionary.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center justify-between py-1.5 font-bold text-brand-700"
+          >
+            <span className="flex items-center gap-1.5">
+              <Microscope className="w-4 h-4 text-indigo-600" />
+              <span>{tx({ vi: 'Nghiên cứu khoa học', en: 'Scientific Research', zh: '科学研究' })}</span>
             </span>
             <ExternalLink className="w-3.5 h-3.5 text-ink-400" />
           </a>
