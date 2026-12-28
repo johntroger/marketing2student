@@ -1,7 +1,224 @@
 {
-  "generated_at": "2026-12-27T02:22:28.810Z",
-  "count": 17,
+  "generated_at": "2026-12-28T02:23:15.350Z",
+  "count": 19,
   "items": [
+    {
+      "slug": "tin-marketing-tuan-52-2026",
+      "published_at": "2026-12-28T09:35:00+07:00",
+      "reading_minutes": 8,
+      "author_name": "Marketing2Student Editorial Team",
+      "cadence": "weekly",
+      "period_key": "2026-W52",
+      "period_range": {
+        "from": "2026-12-21",
+        "to": "2026-12-27"
+      },
+      "focus_tags": [
+        "thi-truong-tieu-dung",
+        "thuong-mai-dien-tu-social",
+        "thuong-hieu-chien-dich",
+        "chinh-sach-bao-mat-du-lieu"
+      ],
+      "chart_count": 2,
+      "vi": {
+        "title": "Bản tin Tuần 52/2026: Việt Nam tăng tốc Tết 2027, mùa lễ quốc tế bứt phá kênh số",
+        "excerpt": "Tổng hợp tuần 21–27/12/2026: TP.HCM mở City Sale tại ga Metro, Chỉ thị 43 siết kiểm tra TMĐT; Mỹ tăng mạnh kênh số, Boxing Day thận trọng và sự cố bảo mật Casio–Yotpo.",
+        "tldr": "Trong tuần 52 (21–27/12/2026), bán lẻ Việt Nam chuyển hẳn sang guồng Tết 2027 qua City Sale ga Metro, chiến dịch hội viên Saigon Co.op, lịch sale Lazada và Chỉ thị 43/CT-TTg. Trên quốc tế, Mastercard và Visa đều ghi nhận trực tuyến Mỹ tăng nhanh gấp nhiều lần cửa hàng, Boxing Day tại Anh–Úc dè dặt hơn, còn Casio–Yotpo và Amazon–Instinct làm nổi bật bài toán quản trị dữ liệu và AI mua sắm.",
+        "seo_title": "Bản tin Tuần 52/2026: Việt Nam tăng tốc Tết 2027, mùa lễ quốc tế bứt phá kênh số",
+        "seo_description": "Tổng hợp tuần 21–27/12/2026: TP.HCM mở City Sale tại ga Metro, Chỉ thị 43 siết kiểm tra TMĐT; Mỹ tăng mạnh kênh số, Boxing Day thận trọng và sự cố bảo mật Casio–Yotpo.",
+        "kpi_strip": [
+          {
+            "label": "Thương hiệu tại City Sale TP.HCM",
+            "value": "500+",
+            "change": "Khai mạc 24/12 tại ga Metro Bến Thành",
+            "trend": "up"
+          },
+          {
+            "label": "Trực tuyến Mỹ (Mastercard)",
+            "value": "+13.7%",
+            "change": "1/11–20/12; cửa hàng +2,9%",
+            "trend": "up"
+          },
+          {
+            "label": "Hồ sơ sự cố Casio–Yotpo",
+            "value": "1.35M",
+            "change": "Nhật Bản, Mỹ và Anh; chưa lộ thẻ",
+            "trend": "down"
+          },
+          {
+            "label": "Dự báo Boxing Day tại Úc",
+            "value": "A$1.64B",
+            "change": "+3,6%, dưới mức lạm phát 4,9%",
+            "trend": "neutral"
+          }
+        ]
+      },
+      "en": {
+        "title": "Weekly Marketing Briefing W52/2026: Vietnam Tet ramp-up and global online holiday surge",
+        "excerpt": "Week of Dec 21–27, 2026: HCMC launches Metro City Sale and Directive 43 tightens e-commerce oversight; US online sales outpace stores while Boxing Day softens and Casio flags a Yotpo breach.",
+        "tldr": "During Week 52 (Dec 21–27, 2026), Vietnamese retail pivoted fully to Tet 2027 via HCMC's Metro City Sale, Saigon Co.op loyalty drives, Lazada's campaign schedule and Directive 43/CT-TTg. Globally, Mastercard and Visa both showed US online growth far outpacing stores, UK and Australian Boxing Day outlooks turned cautious, and Casio–Yotpo plus Amazon–Instinct spotlighted MarTech security and agentic commerce.",
+        "seo_title": "Weekly Marketing Briefing W52/2026: Vietnam Tet ramp-up and global online holiday surge",
+        "seo_description": "Week of Dec 21–27, 2026: HCMC launches Metro City Sale and Directive 43 tightens e-commerce oversight; US online sales outpace stores while Boxing Day softens and Casio flags a Yotpo breach.",
+        "kpi_strip": [
+          {
+            "label": "Brands in HCMC City Sale",
+            "value": "500+",
+            "change": "Opened Dec 24 at Ben Thanh Metro",
+            "trend": "up"
+          },
+          {
+            "label": "US online holiday sales (Mastercard)",
+            "value": "+13.7%",
+            "change": "Nov 1–Dec 20; in-store +2.9%",
+            "trend": "up"
+          },
+          {
+            "label": "Records in Casio–Yotpo incident",
+            "value": "1.35M",
+            "change": "Japan, US and UK; no card data",
+            "trend": "down"
+          },
+          {
+            "label": "Australia Boxing Day forecast",
+            "value": "A$1.64B",
+            "change": "+3.6%, below 4.9% inflation",
+            "trend": "neutral"
+          }
+        ]
+      },
+      "zh": {
+        "title": "2026年第52周营销周报：越南春节促销提速，海外节日季线上领跑",
+        "excerpt": "2026年12月21–27日周报：胡志明市在地铁站启动City Sale，越南第43号指示加强电商监管；美国线上增速领跑，节礼日趋谨慎，Casio披露Yotpo安全事件。",
+        "tldr": "第52周（2026年12月21–27日），越南零售通过胡志明市地铁City Sale、Saigon Co.op会员活动、Lazada促销日程及第43/CT-TTg号指示全面转入2027年春节周期。国际方面，Mastercard与Visa均显示美国线上增速远超实体店，英澳节礼日预期趋于审慎，Casio–Yotpo与Amazon–Instinct则凸显MarTech安全与AI购物治理议题。",
+        "seo_title": "2026年第52周营销周报：越南春节促销提速，海外节日季线上领跑",
+        "seo_description": "2026年12月21–27日周报：胡志明市在地铁站启动City Sale，越南第43号指示加强电商监管；美国线上增速领跑，节礼日趋谨慎，Casio披露Yotpo安全事件。",
+        "kpi_strip": [
+          {
+            "label": "胡志明市City Sale参与品牌",
+            "value": "500+",
+            "change": "12月24日于滨城地铁站启动",
+            "trend": "up"
+          },
+          {
+            "label": "美国线上节日销售（Mastercard）",
+            "value": "+13.7%",
+            "change": "11月1日至12月20日；实体店+2.9%",
+            "trend": "up"
+          },
+          {
+            "label": "Casio–Yotpo事件涉及记录",
+            "value": "1.35M",
+            "change": "日本、美国与英国；未涉及支付卡",
+            "trend": "down"
+          },
+          {
+            "label": "澳大利亚节礼日消费预测",
+            "value": "A$1.64B",
+            "change": "同比+3.6%，低于4.9%通胀",
+            "trend": "neutral"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "tin-marketing-ngay-2026-12-28",
+      "published_at": "2026-12-28T09:30:00+07:00",
+      "reading_minutes": 6,
+      "author_name": "Marketing2Student Editorial Team",
+      "cadence": "daily",
+      "period_key": "2026-12-28",
+      "period_range": {
+        "from": "2026-12-28",
+        "to": "2026-12-28"
+      },
+      "focus_tags": [
+        "thi-truong-tieu-dung",
+        "thuong-mai-dien-tu-social",
+        "chinh-sach-bao-mat-du-lieu"
+      ],
+      "chart_count": 1,
+      "vi": {
+        "title": "Tin Marketing 28/12: Tuần trả hàng mùa lễ Mỹ 18,6%, siêu thị Việt tăng tốc Tết Dương lịch",
+        "excerpt": "NRF dự báo 18,6% doanh số mùa lễ Mỹ bị hoàn trả với chi phí xử lý 15% giá bán; tại Việt Nam, siêu thị đẩy ưu đãi Tết Dương lịch và sàn TMĐT siết gian hàng vi phạm.",
+        "tldr": "Vào tuần cuối năm, siêu thị Việt Nam đẩy mạnh ưu đãi Tết Dương lịch trên nền bán lẻ 11 tháng tăng 13,9%, trong khi cơ quan quản lý đã gỡ 118.021 sản phẩm vi phạm trên sàn TMĐT. Tại Mỹ, NRF dự báo tỷ lệ trả hàng mùa lễ tăng lên 18,6% nhưng 80% người mua sẵn sàng chọn hàng mở hộp hoặc tân trang.",
+        "seo_title": "Tin Marketing 28/12: Tuần trả hàng mùa lễ Mỹ 18,6%, siêu thị Việt tăng tốc Tết Dương lịch",
+        "seo_description": "NRF dự báo 18,6% doanh số mùa lễ Mỹ bị hoàn trả với chi phí xử lý 15% giá bán; tại Việt Nam, siêu thị đẩy ưu đãi Tết Dương lịch và sàn TMĐT siết gian hàng vi phạm.",
+        "kpi_strip": [
+          {
+            "label": "Tỷ lệ trả hàng mùa lễ Mỹ (dự báo)",
+            "value": "18.6%",
+            "change": "Tăng từ 16,8% năm trước (NRF)",
+            "trend": "up"
+          },
+          {
+            "label": "Chi phí xử lý hàng hoàn trả",
+            "value": "15%",
+            "change": "Trên giá bán sản phẩm (NRF)",
+            "trend": "neutral"
+          },
+          {
+            "label": "Bán lẻ và dịch vụ VN 11 tháng",
+            "value": "+13.9%",
+            "change": "Đạt 7,343 triệu tỷ đồng (Cục Thống kê)",
+            "trend": "up"
+          }
+        ]
+      },
+      "en": {
+        "title": "Marketing news, Dec 28: US holiday returns hit 18.6% outlook, Vietnam retail ramps up",
+        "excerpt": "NRF projects 18.6% of US holiday sales will be returned at a 15% processing cost; in Vietnam, supermarkets expand New Year deals as e-commerce platforms remove violating listings.",
+        "tldr": "In the final week of 2026, Vietnamese supermarkets expanded New Year discounts atop 13.9% 11-month retail growth while regulators removed 118,021 violating e-commerce listings. In the US, NRF expects holiday returns to reach 18.6%, though 80% of shoppers are open to open-box or refurbished items.",
+        "seo_title": "Marketing news, Dec 28: US holiday returns hit 18.6% outlook, Vietnam retail ramps up",
+        "seo_description": "NRF projects 18.6% of US holiday sales will be returned at a 15% processing cost; in Vietnam, supermarkets expand New Year deals as e-commerce platforms remove violating listings.",
+        "kpi_strip": [
+          {
+            "label": "Expected US holiday return rate",
+            "value": "18.6%",
+            "change": "Up from 16.8% last year (NRF)",
+            "trend": "up"
+          },
+          {
+            "label": "Average return processing cost",
+            "value": "15%",
+            "change": "Of product sales price (NRF)",
+            "trend": "neutral"
+          },
+          {
+            "label": "Vietnam 11-month retail & services",
+            "value": "+13.9%",
+            "change": "VND 7,343T, current prices",
+            "trend": "up"
+          }
+        ]
+      },
+      "zh": {
+        "title": "12月28日营销简报：美国节日季退货预期升至18.6%，越南商超冲刺元旦促销",
+        "excerpt": "NRF预计美国节日季18.6%的销售额将被退回，处理成本占售价15%；越南商超扩大元旦促销，电商平台持续清理违规商品。",
+        "tldr": "年末最后一周，越南商超在前11月零售增长13.9%的背景下加码元旦优惠，监管部门已下架118,021件违规电商商品。美国方面，NRF预计节日季退货率升至18.6%，但80%的消费者愿意购买开箱或翻新商品。",
+        "seo_title": "12月28日营销简报：美国节日季退货预期升至18.6%，越南商超冲刺元旦促销",
+        "seo_description": "NRF预计美国节日季18.6%的销售额将被退回，处理成本占售价15%；越南商超扩大元旦促销，电商平台持续清理违规商品。",
+        "kpi_strip": [
+          {
+            "label": "美国节日季退货率预期",
+            "value": "18.6%",
+            "change": "高于去年的16.8%（NRF）",
+            "trend": "up"
+          },
+          {
+            "label": "单件退货平均处理成本",
+            "value": "15%",
+            "change": "占商品售价比例（NRF）",
+            "trend": "neutral"
+          },
+          {
+            "label": "越南前11月零售与服务总额",
+            "value": "+13.9%",
+            "change": "达7,343万亿越南盾（现价）",
+            "trend": "up"
+          }
+        ]
+      }
+    },
     {
       "slug": "tin-marketing-ngay-2026-12-27",
       "published_at": "2026-12-27T09:30:00+07:00",

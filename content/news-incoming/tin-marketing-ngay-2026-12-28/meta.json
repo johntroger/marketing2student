@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-marketing-ngay-2026-12-28",
+  "published_at": "2026-12-28T09:30:00+07:00",
+  "reading_minutes": 6,
+  "author_name": "Marketing2Student Editorial Team",
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-28",
+    "period_range": {
+      "from": "2026-12-28",
+      "to": "2026-12-28"
+    },
+    "focus_tags": [
+      "thi-truong-tieu-dung",
+      "thuong-mai-dien-tu-social",
+      "chinh-sach-bao-mat-du-lieu"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Tỷ lệ trả hàng mùa lễ Mỹ (dự báo)",
+          "en": "Expected US holiday return rate",
+          "zh": "美国节日季退货率预期"
+        },
+        "value": "18.6%",
+        "change": {
+          "vi": "Tăng từ 16,8% năm trước (NRF)",
+          "en": "Up from 16.8% last year (NRF)",
+          "zh": "高于去年的16.8%（NRF）"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Chi phí xử lý hàng hoàn trả",
+          "en": "Average return processing cost",
+          "zh": "单件退货平均处理成本"
+        },
+        "value": "15%",
+        "change": {
+          "vi": "Trên giá bán sản phẩm (NRF)",
+          "en": "Of product sales price (NRF)",
+          "zh": "占商品售价比例（NRF）"
+        },
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "Bán lẻ và dịch vụ VN 11 tháng",
+          "en": "Vietnam 11-month retail & services",
+          "zh": "越南前11月零售与服务总额"
+        },
+        "value": "+13.9%",
+        "change": {
+          "vi": "Đạt 7,343 triệu tỷ đồng (Cục Thống kê)",
+          "en": "VND 7,343T, current prices",
+          "zh": "达7,343万亿越南盾（现价）"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "nrf-holiday-returns-policies-2026",
+      "type": "horizontal_bar",
+      "title": {
+        "vi": "Phản ứng của nhà bán lẻ Mỹ trước làn sóng trả hàng mùa lễ 2026",
+        "en": "How US retailers are responding to 2026 holiday returns",
+        "zh": "美国零售商应对2026年节日季退货潮的举措比例"
+      },
+      "subtitle": {
+        "vi": "Tỷ lệ nhà bán lẻ tham gia khảo sát áp dụng hoặc dự báo (%)",
+        "en": "Share of surveyed retailers reporting each expectation or policy (%)",
+        "zh": "受访零售商持该预期或采取该措施的比例（%）"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%",
+        "zh": "%"
+      },
+      "x_labels": {
+        "vi": [
+          "Dự báo gian lận trả hàng tăng",
+          "Thuê nhân sự thời vụ xử lý trả hàng",
+          "Kéo dài thời hạn đổi trả",
+          "Hợp tác đơn vị logistics 3PL",
+          "Siết điều kiện tem nhãn, hóa đơn",
+          "Áp dụng bán không đổi trả (final sale)"
+        ],
+        "en": [
+          "Expect higher return fraud",
+          "Hire seasonal returns staff",
+          "Extend return windows",
+          "Partner with 3PL providers",
+          "Stricter tag & receipt rules",
+          "Make sale items final sale"
+        ],
+        "zh": [
+          "预计退货欺诈增加",
+          "雇佣季节性退货处理人员",
+          "延长退换货期限",
+          "与第三方物流3PL合作",
+          "收紧标签与收据要求",
+          "促销商品设为最终销售不可退"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Tỷ lệ nhà bán lẻ",
+            "en": "Share of retailers",
+            "zh": "零售商占比"
+          },
+          "values": [
+            78,
+            48,
+            46,
+            40,
+            37,
+            31
+          ]
+        }
+      ],
+      "source": {
+        "vi": "National Retail Federation (NRF), 2027 State of Retail Returns",
+        "en": "National Retail Federation (NRF), 2027 State of Retail Returns",
+        "zh": "美国全国零售联合会（NRF），2027年零售退货状况报告"
+      },
+      "as_of": "2026-12-28"
+    }
+  ],
+  "title": {
+    "vi": "Tin Marketing 28/12: Tuần trả hàng mùa lễ Mỹ 18,6%, siêu thị Việt tăng tốc Tết Dương lịch",
+    "en": "Marketing news, Dec 28: US holiday returns hit 18.6% outlook, Vietnam retail ramps up",
+    "zh": "12月28日营销简报：美国节日季退货预期升至18.6%，越南商超冲刺元旦促销"
+  },
+  "excerpt": {
+    "vi": "NRF dự báo 18,6% doanh số mùa lễ Mỹ bị hoàn trả với chi phí xử lý 15% giá bán; tại Việt Nam, siêu thị đẩy ưu đãi Tết Dương lịch và sàn TMĐT siết gian hàng vi phạm.",
+    "en": "NRF projects 18.6% of US holiday sales will be returned at a 15% processing cost; in Vietnam, supermarkets expand New Year deals as e-commerce platforms remove violating listings.",
+    "zh": "NRF预计美国节日季18.6%的销售额将被退回，处理成本占售价15%；越南商超扩大元旦促销，电商平台持续清理违规商品。"
+  },
+  "tldr": {
+    "vi": "Vào tuần cuối năm, siêu thị Việt Nam đẩy mạnh ưu đãi Tết Dương lịch trên nền bán lẻ 11 tháng tăng 13,9%, trong khi cơ quan quản lý đã gỡ 118.021 sản phẩm vi phạm trên sàn TMĐT. Tại Mỹ, NRF dự báo tỷ lệ trả hàng mùa lễ tăng lên 18,6% nhưng 80% người mua sẵn sàng chọn hàng mở hộp hoặc tân trang.",
+    "en": "In the final week of 2026, Vietnamese supermarkets expanded New Year discounts atop 13.9% 11-month retail growth while regulators removed 118,021 violating e-commerce listings. In the US, NRF expects holiday returns to reach 18.6%, though 80% of shoppers are open to open-box or refurbished items.",
+    "zh": "年末最后一周，越南商超在前11月零售增长13.9%的背景下加码元旦优惠，监管部门已下架118,021件违规电商商品。美国方面，NRF预计节日季退货率升至18.6%，但80%的消费者愿意购买开箱或翻新商品。"
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "Chi phí xử lý hàng hoàn trả tại Mỹ trung bình chiếm bao nhiêu phần trăm giá bán?",
+        "a": "Theo khảo sát 2027 State of Retail Returns của NRF, chi phí xử lý một món hàng hoàn trả (gồm nhân công và vận chuyển) trung bình bằng 15% giá bán sản phẩm."
+      },
+      {
+        "q": "Vì sao cơ hội recommerce (bán lại hàng mở hộp, tân trang) được NRF nhấn mạnh?",
+        "a": "Vì 80% người tiêu dùng tham gia khảo sát của NRF sẵn sàng mua hàng đã trả lại, mở hộp hoặc do nhà bán lẻ tân trang, giúp thương hiệu thu hồi giá trị và bù đắp chi phí xử lý hoàn trả."
+      }
+    ],
+    "en": [
+      {
+        "q": "How much does it cost US retailers on average to process a returned item?",
+        "a": "According to NRF's 2027 State of Retail Returns preview, processing a return costs an average of 15% of the item's sales price, including labor and transportation."
+      },
+      {
+        "q": "Why does NRF highlight recommerce as a key opportunity?",
+        "a": "Because 80% of surveyed consumers are open to buying previously returned, open-box or retailer-refurbished goods, helping retailers offset return costs and recover value."
+      }
+    ],
+    "zh": [
+      {
+        "q": "美国零售商处理一件退货的平均成本占售价多少？",
+        "a": "根据NRF《2027年零售退货状况》预览数据，处理退货的平均成本占商品售价的15%，涵盖人工与运输费用。"
+      },
+      {
+        "q": "为何NRF强调再商业（recommerce）是重要机会？",
+        "a": "因为80%的受访消费者愿意购买退回、开箱或零售商翻新商品，这有助于商家抵消退货处理成本并回收商品价值。"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Theo dữ liệu 2027 State of Retail Returns của NRF, tỷ lệ người tiêu dùng Mỹ sẵn sàng mua hàng trả lại, mở hộp hoặc tân trang là bao nhiêu?",
+      "options": [
+        "80%",
+        "46%",
+        "18,6%"
+      ],
+      "correctIndex": 0,
+      "explanation": "80% người tiêu dùng sẵn sàng mua hàng đã trả lại, mở hộp hoặc tân trang; 46% là tỷ lệ nhà bán lẻ kéo dài thời hạn đổi trả và 18,6% là tỷ lệ trả hàng mùa lễ dự kiến.",
+      "diagnosticTag": "returns-and-recommerce"
+    },
+    "en": {
+      "prompt": "In NRF's 2027 State of Retail Returns data, what share of consumers are open to buying returned, open-box or refurbished merchandise?",
+      "options": [
+        "80%",
+        "46%",
+        "18.6%"
+      ],
+      "correctIndex": 0,
+      "explanation": "80% of consumers are open to returned, open-box or refurbished items; 46% is the share of retailers extending return windows and 18.6% is the expected holiday return rate.",
+      "diagnosticTag": "returns-and-recommerce"
+    },
+    "zh": {
+      "prompt": "根据NRF《2027年零售退货状况》数据，有多少比例的消费者愿意购买退回、开箱或翻新商品？",
+      "options": [
+        "80%",
+        "46%",
+        "18.6%"
+      ],
+      "correctIndex": 0,
+      "explanation": "80%的消费者愿意购买退回、开箱或翻新商品；46%是延长退货期的零售商比例，18.6%是节日季预期退货率。",
+      "diagnosticTag": "returns-and-recommerce"
+    }
+  },
+  "citations": {
+    "vi": [
+      {
+        "publisher": "VTV.vn",
+        "title": "Thị trường Tết Dương lịch: Siêu thị tăng hàng, mạnh tay giảm giá",
+        "url": "https://vtv.vn/thi-truong-tet-duong-lich-sieu-thi-tang-hang-manh-tay-giam-gia-100261224112724273.htm",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "publisher": "Báo Sài Gòn Giải Phóng",
+        "title": "Thương mại điện tử song hành với bảo vệ người tiêu dùng",
+        "url": "https://www.sggp.org.vn/thuong-mai-dien-tu-song-hanh-voi-bao-ve-nguoi-tieu-dung-post886208.html",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "publisher": "National Retail Federation (NRF)",
+        "title": "2027 State of Retail Returns",
+        "url": "https://nrf.com/research/2027-state-of-retail-returns",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "publisher": "Quân Sư Marketing",
+        "title": "Workshop Marketing cho lãnh đạo – sáng 06/01/2027, TP.HCM",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "publisher": "MM Research",
+        "title": "Hội thảo: Lập kế hoạch kinh doanh 2027 với AI",
+        "url": "https://mmresearch.vn/hoi-thao/",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "VTV.vn",
+        "title": "New Year holiday market: Supermarkets increase stock and cut prices",
+        "url": "https://vtv.vn/thi-truong-tet-duong-lich-sieu-thi-tang-hang-manh-tay-giam-gia-100261224112724273.htm",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "publisher": "Sai Gon Giai Phong",
+        "title": "E-commerce growth alongside consumer protection",
+        "url": "https://www.sggp.org.vn/thuong-mai-dien-tu-song-hanh-voi-bao-ve-nguoi-tieu-dung-post886208.html",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "publisher": "National Retail Federation (NRF)",
+        "title": "2027 State of Retail Returns",
+        "url": "https://nrf.com/research/2027-state-of-retail-returns",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "publisher": "Quan Su Marketing",
+        "title": "Marketing for Leaders workshop - January 6, 2027, Ho Chi Minh City",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "publisher": "MM Research",
+        "title": "Webinar: 2027 Business Planning with AI",
+        "url": "https://mmresearch.vn/hoi-thao/",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "VTV.vn",
+        "title": "元旦市场：超市加大备货并推出大幅折扣",
+        "url": "https://vtv.vn/thi-truong-tet-duong-lich-sieu-thi-tang-hang-manh-tay-giam-gia-100261224112724273.htm",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "publisher": "西贡解放日报 (SGGP)",
+        "title": "电子商务发展与消费者保护并行",
+        "url": "https://www.sggp.org.vn/thuong-mai-dien-tu-song-hanh-voi-bao-ve-nguoi-tieu-dung-post886208.html",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "publisher": "National Retail Federation (NRF)",
+        "title": "2027年零售退货状况报告",
+        "url": "https://nrf.com/research/2027-state-of-retail-returns",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "publisher": "Quan Su Marketing",
+        "title": "领导者营销工作坊（2027年1月6日，胡志明市）",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "publisher": "MM Research",
+        "title": "2027年AI商业规划线上研讨会",
+        "url": "https://mmresearch.vn/hoi-thao/",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "seo": {
+    "title": {
+      "vi": "Tin Marketing 28/12: Tuần trả hàng mùa lễ Mỹ 18,6%, siêu thị Việt tăng tốc Tết Dương lịch",
+      "en": "Marketing news, Dec 28: US holiday returns hit 18.6% outlook, Vietnam retail ramps up",
+      "zh": "12月28日营销简报：美国节日季退货预期升至18.6%，越南商超冲刺元旦促销"
+    },
+    "description": {
+      "vi": "NRF dự báo 18,6% doanh số mùa lễ Mỹ bị hoàn trả với chi phí xử lý 15% giá bán; tại Việt Nam, siêu thị đẩy ưu đãi Tết Dương lịch và sàn TMĐT siết gian hàng vi phạm.",
+      "en": "NRF projects 18.6% of US holiday sales will be returned at a 15% processing cost; in Vietnam, supermarkets expand New Year deals as e-commerce platforms remove violating listings.",
+      "zh": "NRF预计美国节日季18.6%的销售额将被退回，处理成本占售价15%；越南商超扩大元旦促销，电商平台持续清理违规商品。"
+    }
+  }
+}
