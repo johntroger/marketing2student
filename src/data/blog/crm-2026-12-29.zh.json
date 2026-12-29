@@ -1,0 +1,44 @@
+{
+  "articles": {
+    "ai-chia-luot-gui-email-multi-armed-bandit": {
+      "title": "AI 如何在三个邮件版本之间分配发送量？",
+      "excerpt": "用一千封邮件演练探索与利用的分配，并了解领先版本为何仍需对照。"
+    },
+    "ai-chon-gio-gui-email-do-don-hang": {
+      "title": "AI 推荐的发送时间能提高打开率还是订单量？",
+      "excerpt": "为不同发送时段设置等长的订单观察窗口，检验推荐时间的效果。"
+    },
+    "ai-du-bao-ngay-mua-lai-du-lieu-kiem-duyet": {
+      "title": "AI 预测复购时间时，如何处理尚未回购的顾客？",
+      "excerpt": "建立第二次购买时间表，保留观察期尚未结束的顾客信息。"
+    },
+    "dat-ten-chu-de-phan-hoi-khach-hang-bang-ai": {
+      "title": "AI 把反馈聚成主题后，谁来命名？",
+      "excerpt": "结合关键词和原始评论，区分配送延迟与物流信息更新缓慢。"
+    },
+    "ai-goi-y-gio-hang-mon-cu-mon-moi": {
+      "title": "购物篮推荐系统只擅长提醒复购吗？",
+      "excerpt": "分别评估常购商品和新商品的命中情况，找出模型的优势。"
+    },
+    "apple-mail-privacy-protection-ty-le-mo-email": {
+      "title": "Apple 邮件显示已打开，就代表读过了吗？",
+      "excerpt": "了解追踪像素的加载方式，检查由打开记录触发的自动邮件流程。"
+    },
+    "email-nguoi-nhap-va-tong-luot-nhap": {
+      "title": "邮件获得 300 次点击，实际有多少人点击？",
+      "excerpt": "区分点击人数、重复点击和两个链接的重合人群，再评估活动关注度。"
+    },
+    "email-hard-bounce-soft-bounce": {
+      "title": "邮件被退回后，何时应停止发送？",
+      "excerpt": "了解硬退信和软退信的原因，在下次发送前核查地址来源。"
+    },
+    "sai-lech-khong-phan-hoi-khao-sat": {
+      "title": "问卷回收了 300 份，哪些顾客没有发声？",
+      "excerpt": "在公布满意度之前，按顾客群体对照邀请名单与答卷。"
+    },
+    "tinh-nps-nhom-trung-lap": {
+      "title": "计算净推荐值时，为什么不能删掉打 7 分和 8 分的人？",
+      "excerpt": "按三个评分组计算净推荐值，并合并答卷数量不同的两家分店。"
+    }
+  }
+}

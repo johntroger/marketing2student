@@ -1,4 +1,14 @@
 import { Article } from '../types';
+import { npsPassiveArticle } from './blog/npsPassive';
+import { surveySilenceArticle } from './blog/surveySilence';
+import { mailBounceTypesArticle } from './blog/mailBounceTypes';
+import { uniqueMailClicksArticle } from './blog/uniqueMailClicks';
+import { mailPrivacyOpensArticle } from './blog/mailPrivacyOpens';
+import { repeatExploreArticle } from './blog/repeatExplore';
+import { feedbackTopicsArticle } from './blog/feedbackTopics';
+import { repeatCensorArticle } from './blog/repeatCensor';
+import { emailTimeTestArticle } from './blog/emailTimeTest';
+import { emailBanditArticle } from './blog/emailBandit';
 import { packRecognitionArticle } from './blog/packRecognition';
 import { bikeBrandRecallArticle } from './blog/bikeBrandRecall';
 import { ytEndCardArticle } from './blog/ytEndCard';
@@ -102,6 +112,16 @@ import { customerInterviewInsightArticle } from './blog/customerInterviewInsight
 import { discountProfitArticle } from './blog/discountProfit';
 
 export const articles: Article[] = [
+  npsPassiveArticle,
+  surveySilenceArticle,
+  mailBounceTypesArticle,
+  uniqueMailClicksArticle,
+  mailPrivacyOpensArticle,
+  repeatExploreArticle,
+  feedbackTopicsArticle,
+  repeatCensorArticle,
+  emailTimeTestArticle,
+  emailBanditArticle,
   packRecognitionArticle,
   bikeBrandRecallArticle,
   ytEndCardArticle,

@@ -1,7 +1,407 @@
 {
-  "generatedAt": "2026-12-29T05:51:05.111Z",
-  "count": 220,
+  "generatedAt": "2026-12-29T08:09:11.663Z",
+  "count": 230,
   "items": [
+    {
+      "slug": "tinh-nps-nhom-trung-lap",
+      "title": "Tính NPS, vì sao không được bỏ người chấm 7 và 8?",
+      "categorySlug": "nghien-cuu-thi-truong",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong 100 phản hồi có 50 người ủng hộ, 30 trung lập và 20 người chê. NPS bằng bao nhiêu điểm?",
+          "options": [
+            "30",
+            "43",
+            "50",
+            "70"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lấy 50% trừ 20% trên toàn bộ 100 phản hồi."
+        },
+        "en": {
+          "prompt": "Among 100 responses there are 50 promoters, 30 passives and 20 detractors. What is the NPS?",
+          "options": [
+            "30",
+            "43",
+            "50",
+            "70"
+          ],
+          "correctIndex": 0,
+          "explanation": "Subtract the 20% detractor share from the 50% promoter share."
+        },
+        "zh": {
+          "prompt": "100 人中有 50 名推荐者、30 名中立者和 20 名贬损者。净推荐值是多少？",
+          "options": [
+            "30",
+            "43",
+            "50",
+            "70"
+          ],
+          "correctIndex": 0,
+          "explanation": "用推荐者占比 50% 减去贬损者占比 20%。"
+        }
+      }
+    },
+    {
+      "slug": "sai-lech-khong-phan-hoi-khao-sat",
+      "title": "Khảo sát có 300 người trả lời, nhóm khách nào đang vắng mặt?",
+      "categorySlug": "nghien-cuu-thi-truong",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong 300 phiếu trả lời có 30 phiếu từ người đã nghỉ tập. Nhóm này chiếm bao nhiêu trong số người trả lời?",
+          "options": [
+            "7.5%",
+            "30%",
+            "10%",
+            "40%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Mẫu số là 300 phiếu đã nhận, không phải số lời mời."
+        },
+        "en": {
+          "prompt": "Former members submitted 30 of 300 responses. What share of respondents were former members?",
+          "options": [
+            "7.5%",
+            "30%",
+            "10%",
+            "40%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Divide 30 by the 300 responses received."
+        },
+        "zh": {
+          "prompt": "300 份答卷中有 30 份来自已退出的会员。他们占答卷人数的多少？",
+          "options": [
+            "7.5%",
+            "30%",
+            "10%",
+            "40%"
+          ],
+          "correctIndex": 2,
+          "explanation": "分母是收到的 300 份答卷。"
+        }
+      }
+    },
+    {
+      "slug": "email-hard-bounce-soft-bounce",
+      "title": "Email bị trả lại, khi nào nên dừng gửi đến một địa chỉ?",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "quiz": {
+        "vi": {
+          "prompt": "Có 25 lỗi vĩnh viễn trong 500 địa chỉ gửi từ phiếu giấy. Tỷ lệ lỗi vĩnh viễn là bao nhiêu?",
+          "options": [
+            "1%",
+            "5%",
+            "2%",
+            "25%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Chia 25 cho 500 địa chỉ từ cùng nguồn."
+        },
+        "en": {
+          "prompt": "There are 25 hard bounces among 500 addresses from paper forms. What is the hard bounce rate?",
+          "options": [
+            "1%",
+            "5%",
+            "2%",
+            "25%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Divide 25 by the 500 addresses from that source."
+        },
+        "zh": {
+          "prompt": "纸质表单的 500 个地址中有 25 个硬退信。硬退信率是多少？",
+          "options": [
+            "1%",
+            "5%",
+            "2%",
+            "25%"
+          ],
+          "correctIndex": 1,
+          "explanation": "用 25 除以同一来源的 500 个地址。"
+        }
+      }
+    },
+    {
+      "slug": "email-nguoi-nhap-va-tong-luot-nhap",
+      "title": "Email có 300 lượt nhấp, bao nhiêu người thực sự đã nhấp?",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "quiz": {
+        "vi": {
+          "prompt": "Có 120 người nhấp A, 90 người nhấp B và 50 người nhấp cả hai. Có bao nhiêu người nhấp ít nhất một liên kết?",
+          "options": [
+            "160",
+            "210",
+            "110",
+            "260"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lấy 120 cộng 90 rồi trừ 50 người bị đếm hai lần."
+        },
+        "en": {
+          "prompt": "A has 120 clickers and B has 90, with 50 in both groups. How many clicked at least one link?",
+          "options": [
+            "160",
+            "210",
+            "110",
+            "260"
+          ],
+          "correctIndex": 0,
+          "explanation": "Add 120 and 90, then subtract the 50 counted twice."
+        },
+        "zh": {
+          "prompt": "链接 A 有 120 人点击，B 有 90 人点击，其中 50 人都点过。至少点击一个链接的有多少人？",
+          "options": [
+            "160",
+            "210",
+            "110",
+            "260"
+          ],
+          "correctIndex": 0,
+          "explanation": "将 120 和 90 相加，再减去重复计算的 50 人。"
+        }
+      }
+    },
+    {
+      "slug": "apple-mail-privacy-protection-ty-le-mo-email",
+      "title": "Apple Mail báo đã mở thư, người nhận đã đọc chưa?",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "quiz": {
+        "vi": {
+          "prompt": "Có 80 người nhấp trong 1.000 thư phát thành công. Tỷ lệ nhấp trên số thư phát thành công là bao nhiêu?",
+          "options": [
+            "20%",
+            "13.3%",
+            "80%",
+            "8%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Chia 80 cho 1.000 thư đã phát thành công."
+        },
+        "en": {
+          "prompt": "There are 80 unique clickers across 1,000 delivered emails. What is the click rate per delivered email?",
+          "options": [
+            "20%",
+            "13.3%",
+            "80%",
+            "8%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Divide 80 by 1,000 delivered emails."
+        },
+        "zh": {
+          "prompt": "成功投递 1,000 封邮件，有 80 人点击。按照成功投递量计算，点击率是多少？",
+          "options": [
+            "20%",
+            "13.3%",
+            "80%",
+            "8%"
+          ],
+          "correctIndex": 3,
+          "explanation": "将 80 除以成功投递的 1,000 封邮件。"
+        }
+      }
+    },
+    {
+      "slug": "ai-goi-y-gio-hang-mon-cu-mon-moi",
+      "title": "AI gợi ý giỏ hàng tiếp theo có chỉ giỏi nhắc mua món cũ?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "AI tìm đúng 2 trong 20 món chưa từng mua. Tỷ lệ tìm được món mới là bao nhiêu?",
+          "options": [
+            "2%",
+            "20%",
+            "10%",
+            "62%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Chia 2 cho 20 món mới thực sự có trong giỏ."
+        },
+        "en": {
+          "prompt": "The model retrieves 2 of the 20 previously unseen products purchased. What is recall for new items?",
+          "options": [
+            "2%",
+            "20%",
+            "10%",
+            "62%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Divide the 2 hits by the 20 new items in the baskets."
+        },
+        "zh": {
+          "prompt": "模型命中实际购买的 20 件新商品中的 2 件。新商品召回率是多少？",
+          "options": [
+            "2%",
+            "20%",
+            "10%",
+            "62%"
+          ],
+          "correctIndex": 2,
+          "explanation": "将命中的 2 件除以实际购买的 20 件新商品。"
+        }
+      }
+    },
+    {
+      "slug": "dat-ten-chu-de-phan-hoi-khach-hang-bang-ai",
+      "title": "AI gom phản hồi thành chủ đề, ai nên đặt tên nhóm?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Hai nhóm có 30 và 18 phản hồi, trùng 6 phản hồi. Tổng số phản hồi riêng biệt là bao nhiêu?",
+          "options": [
+            "48",
+            "42",
+            "36",
+            "54"
+          ],
+          "correctIndex": 1,
+          "explanation": "Trừ 6 trường hợp trùng khỏi tổng 48."
+        },
+        "en": {
+          "prompt": "Two topics contain 30 and 18 comments, with 6 in both. How many distinct comments are there?",
+          "options": [
+            "48",
+            "42",
+            "36",
+            "54"
+          ],
+          "correctIndex": 1,
+          "explanation": "Subtract the 6 duplicates from 48."
+        },
+        "zh": {
+          "prompt": "两个主题分别有 30 条和 18 条反馈，其中 6 条重复。共有多少条不同反馈？",
+          "options": [
+            "48",
+            "42",
+            "36",
+            "54"
+          ],
+          "correctIndex": 1,
+          "explanation": "从 48 条中减去重复的 6 条。"
+        }
+      }
+    },
+    {
+      "slug": "ai-du-bao-ngay-mua-lai-du-lieu-kiem-duyet",
+      "title": "AI dự báo ngày mua lại, xử lý khách chưa quay lại ra sao?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong 60 khách có đủ thời gian theo dõi, 18 người mua lại đúng hạn. Tỷ lệ là bao nhiêu?",
+          "options": [
+            "18%",
+            "24%",
+            "60%",
+            "30%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Mẫu số là 60 khách đủ thời gian theo dõi."
+        },
+        "en": {
+          "prompt": "Among 60 customers with complete follow-up, 18 repurchased within the window. What is the rate?",
+          "options": [
+            "18%",
+            "24%",
+            "60%",
+            "30%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Use the 60 customers with complete follow-up as the denominator."
+        },
+        "zh": {
+          "prompt": "在观察期完整的 60 名顾客中，18 人在期限内复购。复购率是多少？",
+          "options": [
+            "18%",
+            "24%",
+            "60%",
+            "30%"
+          ],
+          "correctIndex": 3,
+          "explanation": "分母为观察期完整的 60 名顾客。"
+        }
+      }
+    },
+    {
+      "slug": "ai-chon-gio-gui-email-do-don-hang",
+      "title": "AI chọn giờ gửi email, nên đo lượt mở hay đơn hàng?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong 2.000 người được phân vào nhóm B có 44 người mua. Tỷ lệ mua của nhóm là bao nhiêu?",
+          "options": [
+            "2.2%",
+            "2.5%",
+            "22%",
+            "4.4%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Chia 44 cho 2.000 rồi đổi sang phần trăm."
+        },
+        "en": {
+          "prompt": "Of 2,000 people assigned to B, 44 purchased. What was the purchase rate?",
+          "options": [
+            "2.2%",
+            "2.5%",
+            "22%",
+            "4.4%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Divide 44 by 2,000 and convert to a percentage."
+        },
+        "zh": {
+          "prompt": "B 组分到 2,000 人，其中 44 人购买。购买率是多少？",
+          "options": [
+            "2.2%",
+            "2.5%",
+            "22%",
+            "4.4%"
+          ],
+          "correctIndex": 0,
+          "explanation": "将 44 除以 2,000，再换算为百分比。"
+        }
+      }
+    },
+    {
+      "slug": "ai-chia-luot-gui-email-multi-armed-bandit",
+      "title": "AI chia lượt gửi email giữa ba phương án thế nào?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong 1.000 lượt, 300 lượt chia đều cho ba mẫu và 700 lượt dành cho B. B nhận tổng cộng bao nhiêu lượt?",
+          "options": [
+            "700",
+            "750",
+            "800",
+            "900"
+          ],
+          "correctIndex": 2,
+          "explanation": "B nhận 100 lượt chia đều và 700 lượt ưu tiên."
+        },
+        "en": {
+          "prompt": "Out of 1,000 sends, 300 are split equally across three variants and 700 go to B. How many does B receive in total?",
+          "options": [
+            "700",
+            "750",
+            "800",
+            "900"
+          ],
+          "correctIndex": 2,
+          "explanation": "B receives 100 from the equal split plus 700 more."
+        },
+        "zh": {
+          "prompt": "一千封邮件中，三百封由三个版本平分，其余七百封给 B。B 共分到多少封？",
+          "options": [
+            "700",
+            "750",
+            "800",
+            "900"
+          ],
+          "correctIndex": 2,
+          "explanation": "B 先分到 100 封，再加上 700 封。"
+        }
+      }
+    },
     {
       "slug": "kiem-tra-nhan-nham-bao-bi-thuong-hieu",
       "title": "Khách nhận ra bao bì mới hay chỉ thấy chai nào cũng quen?",

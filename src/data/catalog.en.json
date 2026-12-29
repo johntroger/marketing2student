@@ -1,6 +1,46 @@
 {
   "generatedAt": "2026-12-01T09:12:18.218Z",
   "articles": {
+    "ai-chia-luot-gui-email-multi-armed-bandit": {
+      "title": "How should AI split email traffic across three variants?",
+      "excerpt": "Allocate 1,000 sends between exploration and exploitation and see why the leading variant still needs a control."
+    },
+    "ai-chon-gio-gui-email-do-don-hang": {
+      "title": "Does an AI send time improve opens or orders?",
+      "excerpt": "Test a recommended email schedule with equal order windows even when delivery times differ."
+    },
+    "ai-du-bao-ngay-mua-lai-du-lieu-kiem-duyet": {
+      "title": "How should repeat purchase models handle customers still waiting to return?",
+      "excerpt": "Build a time-to-second-order table that retains information from incomplete observation periods."
+    },
+    "dat-ten-chu-de-phan-hoi-khach-hang-bang-ai": {
+      "title": "Who should label the topics AI finds in customer feedback?",
+      "excerpt": "Read keywords alongside the original comments to distinguish late delivery from delayed tracking updates."
+    },
+    "ai-goi-y-gio-hang-mon-cu-mon-moi": {
+      "title": "Is your basket recommender only good at repeat purchases?",
+      "excerpt": "Score familiar products and new discoveries separately to see where the model helps."
+    },
+    "apple-mail-privacy-protection-ty-le-mo-email": {
+      "title": "Does an Apple Mail open mean someone read the email?",
+      "excerpt": "Learn how tracking pixels load and audit automations triggered by recorded opens."
+    },
+    "email-nguoi-nhap-va-tong-luot-nhap": {
+      "title": "How many people are behind 300 email clicks?",
+      "excerpt": "Separate unique recipients, repeated clicks and overlap between links before reporting event interest."
+    },
+    "email-hard-bounce-soft-bounce": {
+      "title": "When should you stop sending to a bounced address?",
+      "excerpt": "Read hard and soft bounce reasons and audit address sources before the next campaign."
+    },
+    "sai-lech-khong-phan-hoi-khao-sat": {
+      "title": "Who is missing from a survey with 300 responses?",
+      "excerpt": "Compare invitations with responses by customer group before publishing satisfaction results."
+    },
+    "tinh-nps-nhom-trung-lap": {
+      "title": "Why do ratings of 7 and 8 still count in NPS?",
+      "excerpt": "Calculate Net Promoter Score and combine two branches with different response counts."
+    },
     "ai-doc-gia-tren-video-quang-cao": {
       "title": "When AI reads the right price for the wrong product",
       "excerpt": "Check text, position and timing before approving a product video."
