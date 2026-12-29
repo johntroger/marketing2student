@@ -1,7 +1,407 @@
 {
-  "generatedAt": "2026-12-29T08:09:11.663Z",
-  "count": 230,
+  "generatedAt": "2026-12-29T11:44:48.295Z",
+  "count": 240,
   "items": [
+    {
+      "slug": "nguong-mien-phi-van-chuyen-lai-tren-gio",
+      "title": "Khách mua thêm để được miễn phí vận chuyển, cửa hàng có lãi hơn?",
+      "categorySlug": "san-pham-gia-phan-phoi",
+      "quiz": {
+        "vi": {
+          "prompt": "Món thêm tạo 12 nghìn đồng lãi gộp, cửa hàng mất 25 nghìn đồng phí thu. Nếu chi phí khác giữ nguyên, phần đóng góp giảm bao nhiêu nghìn đồng?",
+          "options": [
+            "13",
+            "12",
+            "25",
+            "37"
+          ],
+          "correctIndex": 0,
+          "explanation": "Khoản phí mất đi lớn hơn lãi gộp thêm 25 trừ 12, tức 13 nghìn đồng."
+        },
+        "en": {
+          "prompt": "An extra item adds 12 in gross profit but the store gives up 25 in shipping fees. Other costs stay fixed. By how much does contribution fall?",
+          "options": [
+            "13",
+            "12",
+            "25",
+            "37"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lost fee exceeds the added margin by 25 minus 12."
+        },
+        "zh": {
+          "prompt": "加购商品增加 12 元毛利，商家少收 25 元运费。其他成本不变，贡献利润减少多少元？",
+          "options": [
+            "13",
+            "12",
+            "25",
+            "37"
+          ],
+          "correctIndex": 0,
+          "explanation": "少收的运费比新增毛利多 25 减 12，即 13 元。"
+        }
+      }
+    },
+    {
+      "slug": "qua-nhieu-lua-chon-thu-nghiem-danh-muc",
+      "title": "Quá nhiều lựa chọn hay quá khó so sánh? Thử trước khi cắt danh mục",
+      "categorySlug": "san-pham-gia-phan-phoi",
+      "quiz": {
+        "vi": {
+          "prompt": "Tỷ lệ mua tăng từ 14% lên 23%. Chênh lệch là bao nhiêu điểm phần trăm?",
+          "options": [
+            "14",
+            "23",
+            "9",
+            "37"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lấy 23 trừ 14."
+        },
+        "en": {
+          "prompt": "Purchase rate rises from 14% to 23%. How many percentage points did it gain?",
+          "options": [
+            "14",
+            "23",
+            "9",
+            "37"
+          ],
+          "correctIndex": 2,
+          "explanation": "Subtract 14 from 23."
+        },
+        "zh": {
+          "prompt": "购买率从 14% 上升到 23%，提高了多少个百分点？",
+          "options": [
+            "14",
+            "23",
+            "9",
+            "37"
+          ],
+          "correctIndex": 2,
+          "explanation": "用 23 减去 14。"
+        }
+      }
+    },
+    {
+      "slug": "merchant-center-lich-gia-khuyen-mai",
+      "title": "Giá khuyến mãi trên Google lệch giờ với website, kiểm tra từ đâu?",
+      "categorySlug": "seo-content-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Khi tệp ghi 09:00Z, đồng hồ tại Việt Nam ở UTC+7 chỉ mấy giờ theo hệ 24 giờ?",
+          "options": [
+            "2",
+            "16",
+            "9",
+            "14"
+          ],
+          "correctIndex": 1,
+          "explanation": "Cộng bảy giờ vào 9 giờ UTC."
+        },
+        "en": {
+          "prompt": "The feed says 09:00Z. What is the local hour at UTC+7 on a 24-hour clock?",
+          "options": [
+            "2",
+            "16",
+            "9",
+            "14"
+          ],
+          "correctIndex": 1,
+          "explanation": "Add seven hours to 09:00 UTC."
+        },
+        "zh": {
+          "prompt": "数据源写着 09:00Z，在 UTC+7 时区按二十四小时制是几点？",
+          "options": [
+            "2",
+            "16",
+            "9",
+            "14"
+          ],
+          "correctIndex": 1,
+          "explanation": "在协调世界时 9 点的基础上加 7 小时。"
+        }
+      }
+    },
+    {
+      "slug": "merchant-center-preorder-backorder-het-hang",
+      "title": "Hàng chưa về kho, chọn preorder, backorder hay out_of_stock?",
+      "categorySlug": "seo-content-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong 12 đầu sách, 3 đầu nhận đặt trước và 5 đầu nhận đặt khi chờ tái bản. Còn bao nhiêu đầu chỉ cho đăng ký báo hàng?",
+          "options": [
+            "4",
+            "3",
+            "5",
+            "8"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lấy 12 trừ 3 và 5."
+        },
+        "en": {
+          "prompt": "Of 12 titles, 3 accept preorders and 5 accept backorders. How many are left for notifications only?",
+          "options": [
+            "4",
+            "3",
+            "5",
+            "8"
+          ],
+          "correctIndex": 0,
+          "explanation": "Subtract 3 and 5 from 12."
+        },
+        "zh": {
+          "prompt": "12 本书中有 3 本接受预售，5 本接受补货预订。还有几本只能登记到货通知？",
+          "options": [
+            "4",
+            "3",
+            "5",
+            "8"
+          ],
+          "correctIndex": 0,
+          "explanation": "用 12 减去 3 和 5。"
+        }
+      }
+    },
+    {
+      "slug": "merchant-center-id-va-item-group-id",
+      "title": "Google Merchant Center cần bao nhiêu mã cho một áo có ba màu và bốn cỡ?",
+      "categorySlug": "seo-content-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Một mẫu có đủ ba màu và bốn cỡ. Cần bao nhiêu giá trị id riêng cho các biến thể?",
+          "options": [
+            "1",
+            "7",
+            "3",
+            "12"
+          ],
+          "correctIndex": 3,
+          "explanation": "Ba màu nhân bốn cỡ tạo ra 12 tổ hợp."
+        },
+        "en": {
+          "prompt": "One style comes in three colors and four sizes with all combinations available. How many distinct variant IDs are needed?",
+          "options": [
+            "1",
+            "7",
+            "3",
+            "12"
+          ],
+          "correctIndex": 3,
+          "explanation": "Three colors times four sizes gives 12 combinations."
+        },
+        "zh": {
+          "prompt": "同款上衣有三种颜色和四种尺码，组合齐全，需要多少个不同的变体编号？",
+          "options": [
+            "1",
+            "7",
+            "3",
+            "12"
+          ],
+          "correctIndex": 3,
+          "explanation": "三种颜色乘以四种尺码，共 12 种组合。"
+        }
+      }
+    },
+    {
+      "slug": "ai-goi-y-san-pham-moi-chua-co-luot-mua",
+      "title": "Sản phẩm mới chưa có lượt mua, AI dựa vào đâu để gợi ý?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong 20 mẫu mới có 5 mẫu từng được gợi ý. Độ phủ là bao nhiêu?",
+          "options": [
+            "5%",
+            "20%",
+            "25%",
+            "75%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Có 5 mã hàng khác nhau đã xuất hiện trên 20 mã đủ điều kiện."
+        },
+        "en": {
+          "prompt": "Five of 20 eligible new items received a recommendation. What was item coverage?",
+          "options": [
+            "5%",
+            "20%",
+            "25%",
+            "75%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Five distinct items appeared out of 20 eligible items."
+        },
+        "zh": {
+          "prompt": "20 款符合条件的新品中有 5 款获得推荐，覆盖率是多少？",
+          "options": [
+            "5%",
+            "20%",
+            "25%",
+            "75%"
+          ],
+          "correctIndex": 2,
+          "explanation": "用出现过的 5 款除以符合条件的 20 款。"
+        }
+      }
+    },
+    {
+      "slug": "tim-kiem-bang-hinh-anh-dung-mau-hay-giong-kieu",
+      "title": "Tìm kiếm bằng hình ảnh, khách muốn đúng mẫu hay chỉ cần giống kiểu?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Có 24 trong 40 ảnh tìm được đúng mã ở năm vị trí đầu. Tỷ lệ thành công là bao nhiêu?",
+          "options": [
+            "40%",
+            "60%",
+            "24%",
+            "90%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Chia 24 truy vấn thành công cho 40 truy vấn có mẫu gốc."
+        },
+        "en": {
+          "prompt": "For 24 of 40 photos the exact item appears in the top five. What is the success rate?",
+          "options": [
+            "40%",
+            "60%",
+            "24%",
+            "90%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Divide the 24 successful searches by 40 eligible searches."
+        },
+        "zh": {
+          "prompt": "40 张照片中有 24 张在前五个结果中找到同款，成功率是多少？",
+          "options": [
+            "40%",
+            "60%",
+            "24%",
+            "90%"
+          ],
+          "correctIndex": 1,
+          "explanation": "用 24 次成功搜索除以 40 次有效搜索。"
+        }
+      }
+    },
+    {
+      "slug": "ai-doi-chieu-cung-san-pham-giua-hai-shop",
+      "title": "AI so giá giữa hai shop, làm sao biết đó là cùng một sản phẩm?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong 50 cặp AI ghép có 6 cặp sai. Tỷ lệ cặp đúng là bao nhiêu?",
+          "options": [
+            "12%",
+            "44%",
+            "94%",
+            "88%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Có 44 cặp đúng trên 50 cặp được ghép."
+        },
+        "en": {
+          "prompt": "Six of 50 proposed matches are wrong. What percentage are correct?",
+          "options": [
+            "12%",
+            "44%",
+            "94%",
+            "88%"
+          ],
+          "correctIndex": 3,
+          "explanation": "There are 44 correct matches out of 50."
+        },
+        "zh": {
+          "prompt": "AI 匹配的 50 对商品中有 6 对错误，正确率是多少？",
+          "options": [
+            "12%",
+            "44%",
+            "94%",
+            "88%"
+          ],
+          "correctIndex": 3,
+          "explanation": "50 对中有 44 对正确。"
+        }
+      }
+    },
+    {
+      "slug": "ai-trich-xuat-thuoc-tinh-san-pham",
+      "title": "AI điền thuộc tính sản phẩm, khi nào nên để trống?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "AI điền 80 ô, có 64 ô đúng và đủ bằng chứng. Bao nhiêu phần trăm ô đã điền đạt yêu cầu?",
+          "options": [
+            "80%",
+            "64%",
+            "16%",
+            "20%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lấy 64 chia 80 ô đã điền."
+        },
+        "en": {
+          "prompt": "AI fills 80 fields and 64 are correct and supported. What percentage of filled fields pass?",
+          "options": [
+            "80%",
+            "64%",
+            "16%",
+            "20%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Divide 64 by the 80 completed fields."
+        },
+        "zh": {
+          "prompt": "AI 填了 80 个字段，64 个正确且有依据。已填字段的合格率是多少？",
+          "options": [
+            "80%",
+            "64%",
+            "16%",
+            "20%"
+          ],
+          "correctIndex": 0,
+          "explanation": "用 64 除以已填的 80 个字段。"
+        }
+      }
+    },
+    {
+      "slug": "ai-phan-loai-san-pham-dung-nganh-sai-nhom",
+      "title": "AI xếp đúng ngành hàng nhưng sai nhóm sản phẩm, tính điểm thế nào?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong 100 món có 84 món đúng đến tầng hai và 72 món đúng toàn bộ. Tỷ lệ đúng toàn bộ trên tập kiểm tra là bao nhiêu?",
+          "options": [
+            "84%",
+            "85.7%",
+            "72%",
+            "12%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Mẫu số là cả 100 món đã kiểm tra."
+        },
+        "en": {
+          "prompt": "Of 100 items, 84 pass level two and 72 pass all levels. What is the full-path accuracy on the test set?",
+          "options": [
+            "84%",
+            "85.7%",
+            "72%",
+            "12%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Use all 100 tested items as the denominator."
+        },
+        "zh": {
+          "prompt": "100 件商品中有 84 件通过第二层，72 件全部正确。完整路径准确率是多少？",
+          "options": [
+            "84%",
+            "85.7%",
+            "72%",
+            "12%"
+          ],
+          "correctIndex": 2,
+          "explanation": "分母是全部 100 件测试商品。"
+        }
+      }
+    },
     {
       "slug": "tinh-nps-nhom-trung-lap",
       "title": "Tính NPS, vì sao không được bỏ người chấm 7 và 8?",

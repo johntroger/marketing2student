@@ -1,0 +1,86 @@
+{
+  "mode": "ImageGen + original VNeconomics PNG, WebP 1280x720",
+  "info": [
+    {
+      "slug": "ai-phan-loai-san-pham-dung-nganh-sai-nhom",
+      "prompt": "Wide landscape 16:9 full bleed premium educational marketing blog banner. Isometric clay diorama, a branching coral sorting conveyor directs a single pale blue athletic running shoe toward three small mint cubby shelves holding sports gear on lavender. No text, no numbers, no watermark. Clear lower right for later logo.",
+      "original": "exec-fdee24ad-7b97-4391-81df-0e29c6cd49d6.png",
+      "final": "public/images/blog/ai-phan-loai-san-pham-dung-nganh-sai-nhom.webp",
+      "bytes": 86176,
+      "quality": 90
+    },
+    {
+      "slug": "ai-trich-xuat-thuoc-tinh-san-pham",
+      "prompt": "Wide landscape 16:9 full bleed premium educational marketing blog banner. Editorial fashion macro flat lay denim jacket with cotton twill label bearing tiny stitched cotton flower icon and blank paper swing tag, warm side light, golden background. No text, no numbers, no watermark. Clear lower right for later logo.",
+      "original": "exec-e9d342cd-83be-4045-bf1a-a6d56918c91a.png",
+      "final": "public/images/blog/ai-trich-xuat-thuoc-tinh-san-pham.webp",
+      "bytes": 192650,
+      "quality": 80
+    },
+    {
+      "slug": "ai-doi-chieu-cung-san-pham-giua-hai-shop",
+      "prompt": "Wide landscape 16:9 full bleed premium educational marketing blog banner. Bold vector spot the difference puzzle of two visually identical red insulated water bottles of slightly different heights with a yellow measuring ruler between them on deep teal background. No text, no numbers, no watermark. Clear lower right for later logo.",
+      "original": "exec-b7be1c05-47fd-4ecd-9a2d-3b1356acf532.png",
+      "final": "public/images/blog/ai-doi-chieu-cung-san-pham-giua-hai-shop.webp",
+      "bytes": 33308,
+      "quality": 90
+    },
+    {
+      "slug": "tim-kiem-bang-hinh-anh-dung-mau-hay-giong-kieu",
+      "prompt": "Wide landscape 16:9 full bleed premium educational marketing blog banner. Photo of hand holding smartphone showing one mustard yellow armchair, facing a matching real armchair in a stylish sunlit living room, Scandinavian decor. No text, no numbers, no watermark. Clear lower right for later logo.",
+      "original": "exec-cbe094c6-2902-4855-b3c9-5536947d20bd.png",
+      "final": "public/images/blog/tim-kiem-bang-hinh-anh-dung-mau-hay-giong-kieu.webp",
+      "bytes": 183190,
+      "quality": 90
+    },
+    {
+      "slug": "ai-goi-y-san-pham-moi-chua-co-luot-mua",
+      "prompt": "Wide landscape 16:9 full bleed premium educational marketing blog banner. Charming risograph poster one pristine new pink backpack on an empty spotlighted plinth at the start of a long queue of muted blue backpacks, dark background. No text, no numbers, no watermark. Clear lower right for later logo.",
+      "original": "exec-f4122b6b-57fe-4a66-afe4-3447f0f7a92a.png",
+      "final": "public/images/blog/ai-goi-y-san-pham-moi-chua-co-luot-mua.webp",
+      "bytes": 188656,
+      "quality": 85
+    },
+    {
+      "slug": "merchant-center-id-va-item-group-id",
+      "prompt": "Wide landscape 16:9 full bleed premium educational marketing blog banner. Cinematic tidy row of three identical hanging cotton t shirts red yellow teal on wooden hangers in minimal light cream boutique, product photography. No text, no numbers, no watermark. Clear lower right for later logo.",
+      "original": "exec-b0325621-5930-43a6-8b1f-b02c4b3e30dc.png",
+      "final": "public/images/blog/merchant-center-id-va-item-group-id.webp",
+      "bytes": 101578,
+      "quality": 90
+    },
+    {
+      "slug": "merchant-center-preorder-backorder-het-hang",
+      "prompt": "Wide landscape 16:9 full bleed premium educational marketing blog banner. Bright origami green storefront with a single empty shelf and a tiny delivery van carrying a parcel approaching, pastel sky, intricate handcrafted paper. No text, no numbers, no watermark. Clear lower right for later logo.",
+      "original": "exec-3465de21-4d00-4ba6-930a-2eac444a1286.png",
+      "final": "public/images/blog/merchant-center-preorder-backorder-het-hang.webp",
+      "bytes": 191808,
+      "quality": 90
+    },
+    {
+      "slug": "merchant-center-lich-gia-khuyen-mai",
+      "prompt": "Wide landscape 16:9 full bleed premium educational marketing blog banner. Pop art screen print, two overlapping blank swinging red and blue sale tags, tiny mechanical timer next to them, cream dotted backdrop. No text, no numbers, no watermark. Clear lower right for later logo.",
+      "original": "exec-cd37977c-de64-4128-adca-3b5159825441.png",
+      "final": "public/images/blog/merchant-center-lich-gia-khuyen-mai.webp",
+      "bytes": 190944,
+      "quality": 90
+    },
+    {
+      "slug": "qua-nhieu-lua-chon-thu-nghiem-danh-muc",
+      "prompt": "Wide landscape 16:9 full bleed premium educational marketing blog banner. Surreal colorful editorial illustration rear view of young adult shopper contemplating a huge rainbow wall of many small unbranded jam jars in a shop. No text, no numbers, no watermark. Clear lower right for later logo.",
+      "original": "exec-a6e5e483-9bfb-4dc0-aeca-4904618341be.png",
+      "final": "public/images/blog/qua-nhieu-lua-chon-thu-nghiem-danh-muc.webp",
+      "bytes": 179666,
+      "quality": 75
+    },
+    {
+      "slug": "nguong-mien-phi-van-chuyen-lai-tren-gio",
+      "prompt": "Wide landscape 16:9 full bleed premium educational marketing blog banner. Playful miniature 3D postal van on a balance scale opposite a kraft box filled with tiny stationery items on warm coral, studio photography. No text, no numbers, no watermark. Clear lower right for later logo.",
+      "original": "exec-01d120cb-e585-49d6-98f9-2ff941987527.png",
+      "final": "public/images/blog/nguong-mien-phi-van-chuyen-lai-tren-gio.webp",
+      "bytes": 70398,
+      "quality": 90
+    }
+  ],
+  "review": "Đã xem 10 ảnh sau nén tại kích thước thẻ. Logo gốc ở góc phải dưới."
+}

@@ -1,6 +1,46 @@
 {
   "generatedAt": "2026-12-01T09:12:18.218Z",
   "articles": {
+    "ai-phan-loai-san-pham-dung-nganh-sai-nhom": {
+      "title": "How to score AI that gets the department right but the category wrong",
+      "excerpt": "Measure accuracy at each level to find products that disappear when shoppers narrow their search."
+    },
+    "ai-trich-xuat-thuoc-tinh-san-pham": {
+      "title": "When should AI leave a product attribute blank?",
+      "excerpt": "Separate facts on product labels from model guesses when building material filters."
+    },
+    "ai-doi-chieu-cung-san-pham-giua-hai-shop": {
+      "title": "Is AI comparing prices for the same product across stores?",
+      "excerpt": "Test tricky product pairs for size, edition and pack count before comparing prices."
+    },
+    "tim-kiem-bang-hinh-anh-dung-mau-hay-giong-kieu": {
+      "title": "Visual search for the exact item or a similar style?",
+      "excerpt": "Grade phone photo searches against two different goals so a similar chair does not count as an exact match."
+    },
+    "ai-goi-y-san-pham-moi-chua-co-luot-mua": {
+      "title": "How can AI recommend a new product with no sales history?",
+      "excerpt": "Use launch attributes and separate exposure from shopper response when evaluating new items."
+    },
+    "merchant-center-id-va-item-group-id": {
+      "title": "How many Merchant Center IDs does a shirt with three colors and four sizes need?",
+      "excerpt": "Distinguish variant IDs from the shared item group ID and test each landing page selection."
+    },
+    "merchant-center-preorder-backorder-het-hang": {
+      "title": "Preorder, backorder or out of stock in Merchant Center?",
+      "excerpt": "Match availability to the release date and whether shoppers can actually place an order."
+    },
+    "merchant-center-lich-gia-khuyen-mai": {
+      "title": "Why does a Google sale start at a different time from your website?",
+      "excerpt": "Compare regular prices, sale prices and time zones across Merchant Center, the landing page and checkout."
+    },
+    "qua-nhieu-lua-chon-thu-nghiem-danh-muc": {
+      "title": "Too many options or too hard to compare?",
+      "excerpt": "Use four shelf layouts to separate assortment size from the way products are organized."
+    },
+    "nguong-mien-phi-van-chuyen-lai-tren-gio": {
+      "title": "Does a free shipping threshold improve profit when shoppers add an item?",
+      "excerpt": "Compare incremental margin against lost shipping fees and account for abandoned carts."
+    },
     "ai-chia-luot-gui-email-multi-armed-bandit": {
       "title": "How should AI split email traffic across three variants?",
       "excerpt": "Allocate 1,000 sends between exploration and exploitation and see why the leading variant still needs a control."

@@ -1,0 +1,44 @@
+{
+  "articles": {
+    "ai-phan-loai-san-pham-dung-nganh-sai-nhom": {
+      "title": "AI 选对大类却分错子类，如何评分？",
+      "excerpt": "逐层检查分类准确率，找出顾客深入筛选后看不到的商品。"
+    },
+    "ai-trich-xuat-thuoc-tinh-san-pham": {
+      "title": "AI 填写商品属性时，什么时候应该留空？",
+      "excerpt": "建立材质筛选项时，区分标签上的事实和模型的推测。"
+    },
+    "ai-doi-chieu-cung-san-pham-giua-hai-shop": {
+      "title": "AI 跨店比价时，怎样确认是同一件商品？",
+      "excerpt": "用容易混淆的商品对检查容量、版本和包装数量，再比较价格。"
+    },
+    "tim-kiem-bang-hinh-anh-dung-mau-hay-giong-kieu": {
+      "title": "拍照搜索时，顾客要同款还是相似款？",
+      "excerpt": "按两种需求评估手机照片搜索结果，避免把相似椅子算作同款。"
+    },
+    "ai-goi-y-san-pham-moi-chua-co-luot-mua": {
+      "title": "新品没有购买记录，AI 如何推荐？",
+      "excerpt": "利用上架时的商品属性，分开评估曝光机会和顾客反应。"
+    },
+    "merchant-center-id-va-item-group-id": {
+      "title": "三色四码的上衣需要多少个 Google Merchant Center 编号？",
+      "excerpt": "区分变体编号与共用商品组编号，并检查落地页的默认选项。"
+    },
+    "merchant-center-preorder-backorder-het-hang": {
+      "title": "商品还没到仓，应该标注预售、缺货可订还是无货？",
+      "excerpt": "根据上市时间和能否下单，选择 Google Merchant Center 的库存状态。"
+    },
+    "merchant-center-lich-gia-khuyen-mai": {
+      "title": "为什么 Google 促销价和网站生效时间不同？",
+      "excerpt": "核对 Merchant Center、落地页和结算页面的原价、促销价与时区。"
+    },
+    "qua-nhieu-lua-chon-thu-nghiem-danh-muc": {
+      "title": "选择太多，还是难以比较？",
+      "excerpt": "通过四种货架方案，分开检验商品数量和陈列方式的影响。"
+    },
+    "nguong-mien-phi-van-chuyen-lai-tren-gio": {
+      "title": "顾客凑单包邮，商家就能多赚钱吗？",
+      "excerpt": "比较加购带来的毛利和少收的运费，同时计入放弃结算的购物车。"
+    }
+  }
+}

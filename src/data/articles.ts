@@ -1,4 +1,14 @@
 import { Article } from '../types';
+import { shippingThresholdArticle } from './blog/shippingThreshold';
+import { assortmentTestArticle } from './blog/assortmentTest';
+import { saleClockArticle } from './blog/saleClock';
+import { stockPromiseArticle } from './blog/stockPromise';
+import { variantGroupArticle } from './blog/variantGroup';
+import { newItemExposureArticle } from './blog/newItemExposure';
+import { chairSearchArticle } from './blog/chairSearch';
+import { offerPairsArticle } from './blog/offerPairs';
+import { attributeEvidenceArticle } from './blog/attributeEvidence';
+import { productTreeArticle } from './blog/productTree';
 import { npsPassiveArticle } from './blog/npsPassive';
 import { surveySilenceArticle } from './blog/surveySilence';
 import { mailBounceTypesArticle } from './blog/mailBounceTypes';
@@ -112,6 +122,16 @@ import { customerInterviewInsightArticle } from './blog/customerInterviewInsight
 import { discountProfitArticle } from './blog/discountProfit';
 
 export const articles: Article[] = [
+  shippingThresholdArticle,
+  assortmentTestArticle,
+  saleClockArticle,
+  stockPromiseArticle,
+  variantGroupArticle,
+  newItemExposureArticle,
+  chairSearchArticle,
+  offerPairsArticle,
+  attributeEvidenceArticle,
+  productTreeArticle,
   npsPassiveArticle,
   surveySilenceArticle,
   mailBounceTypesArticle,
