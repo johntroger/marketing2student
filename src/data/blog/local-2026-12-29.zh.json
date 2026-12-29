@@ -1,0 +1,44 @@
+{
+  "articles": {
+    "ai-phat-hien-ke-trong-kiem-tra-canh-bao": {
+      "title": "为什么库存还有货，AI 却提示货架缺货？",
+      "excerpt": "把货架照片与现场盘点对照，区分识别错误和补货延迟。"
+    },
+    "kiem-dinh-ai-dem-luot-vao-ra-cua-hang": {
+      "title": "两拨人相向而行时，怎样核查 AI 客流计数？",
+      "excerpt": "分别核对进店和离店人次，找出店内人数看似准确时被掩盖的误差。"
+    },
+    "ai-du-bao-khach-dat-ban-khong-den": {
+      "title": "AI 预测订位爽约风险，应该先提醒谁？",
+      "excerpt": "区分提前取消与爽约，检验确认电话能否让餐厅及时重新安排座位。"
+    },
+    "phan-tich-gio-hang-lift-goi-y-mua-kem": {
+      "title": "六成买面包的顾客也买牛奶，值得推荐吗？",
+      "excerpt": "用 100 张小票计算支持度、置信度和提升度，再决定是否测试搭配推荐。"
+    },
+    "ai-quyet-dinh-me-banh-cuoi-ngay": {
+      "title": "最后一炉还要烤吗？用 AI 权衡剩货和提前售罄",
+      "excerpt": "比较剩货成本与缺货损失的毛利，按班次检验模型的烘焙建议。"
+    },
+    "google-business-profile-luot-goi-chi-duong": {
+      "title": "Google 商家资料显示 80 次来电，咖啡店实际接到多少？",
+      "excerpt": "对照电话点击、路线请求和订位记录，判断哪些数据可以证实到店。"
+    },
+    "seo-dia-phuong-thu-hang-google-maps-theo-vi-tri": {
+      "title": "为什么咖啡店在这条街排名第一，隔一条街却找不到？",
+      "excerpt": "在多个地点记录地图搜索结果，区分距离带来的变化和商家资料缺漏。"
+    },
+    "google-ads-nham-vi-tri-khach-ngoai-vung": {
+      "title": "Google Ads 已选对区域，为什么仍有外地咨询？",
+      "excerpt": "核查地理位置选项，先计算每条可服务咨询的成本，再决定是否缩小搜索广告范围。"
+    },
+    "mo-chi-nhanh-do-doanh-thu-bi-chia-se": {
+      "title": "增开分店到底带来了多少新增收入？",
+      "excerpt": "选择季节性相近的门店作对照，估算从老店转移到新店的销售额。"
+    },
+    "ty-le-mua-tai-cua-hang-luot-vao-hoa-don": {
+      "title": "进店客流增加，营业额却下降，先查什么？",
+      "excerpt": "把营业额拆成进店人次、每人次交易笔数和客单价，找出需要现场核查的环节。"
+    }
+  }
+}

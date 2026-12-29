@@ -1,6 +1,46 @@
 {
   "generatedAt": "2026-12-01T09:12:18.218Z",
   "articles": {
+    "ai-phat-hien-ke-trong-kiem-tra-canh-bao": {
+      "title": "Why does AI flag an empty shelf when stock remains?",
+      "excerpt": "Audit shelf photos against floor checks and separate detection errors from replenishment delays."
+    },
+    "kiem-dinh-ai-dem-luot-vao-ra-cua-hang": {
+      "title": "Testing AI footfall counts when groups cross paths",
+      "excerpt": "Audit arrivals and exits separately to catch errors hidden by a correct occupancy estimate."
+    },
+    "ai-du-bao-khach-dat-ban-khong-den": {
+      "title": "Who should get a reservation reminder first?",
+      "excerpt": "Separate cancellations from no-shows and test whether targeted calls free tables in time for another booking."
+    },
+    "phan-tich-gio-hang-lift-goi-y-mua-kem": {
+      "title": "Should you recommend milk if 60% of bread buyers buy it?",
+      "excerpt": "Calculate support, confidence and lift from 100 receipts before choosing a product pair for a recommendation test."
+    },
+    "ai-quyet-dinh-me-banh-cuoi-ngay": {
+      "title": "Should the bakery bake one last batch?",
+      "excerpt": "Weigh unsold stock against missed margin and evaluate a model’s final batch recommendation by shift."
+    },
+    "google-business-profile-luot-goi-chi-duong": {
+      "title": "Google Business Profile reports 80 calls. How many reached the cafe?",
+      "excerpt": "Compare call clicks, direction requests and booking logs to see what can actually confirm a visit."
+    },
+    "seo-dia-phuong-thu-hang-google-maps-theo-vi-tri": {
+      "title": "Why does a cafe rank first on one street and disappear on the next?",
+      "excerpt": "Map results from several locations to separate distance patterns from gaps in a business profile."
+    },
+    "google-ads-nham-vi-tri-khach-ngoai-vung": {
+      "title": "Why do search ads still bring leads from outside the service area?",
+      "excerpt": "Audit location settings and calculate cost per serviceable inquiry before narrowing a search campaign."
+    },
+    "mo-chi-nhanh-do-doanh-thu-bi-chia-se": {
+      "title": "How much revenue does a second store really add?",
+      "excerpt": "Use a comparable store to estimate seasonal growth and sales that may have shifted between branches."
+    },
+    "ty-le-mua-tai-cua-hang-luot-vao-hoa-don": {
+      "title": "More store visits but lower sales. What should you check first?",
+      "excerpt": "Break sales into visits, transactions per visit and average ticket size to locate the change on the shop floor."
+    },
     "viet-alt-anh-san-pham-bang-ai": {
       "title": "When should AI-generated product image alt text be empty?",
       "excerpt": "Test one image in three contexts to avoid repetition and preserve link purpose."

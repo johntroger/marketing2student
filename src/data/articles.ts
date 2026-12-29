@@ -1,4 +1,14 @@
 import { Article } from '../types';
+import { storeVisitSalesArticle } from './blog/storeVisitSales';
+import { secondShopSalesArticle } from './blog/secondShopSales';
+import { geoLeadQualityArticle } from './blog/geoLeadQuality';
+import { mapDistanceCheckArticle } from './blog/mapDistanceCheck';
+import { profileCallAuditArticle } from './blog/profileCallAudit';
+import { bakeryLastBatchArticle } from './blog/bakeryLastBatch';
+import { basketLiftRetailArticle } from './blog/basketLiftRetail';
+import { reservationReminderArticle } from './blog/reservationReminder';
+import { doorFlowAuditArticle } from './blog/doorFlowAudit';
+import { shelfGapAuditArticle } from './blog/shelfGapAudit';
 import { unitValueArticle } from './blog/unitValue';
 import { packWindowArticle } from './blog/packWindow';
 import { scrollReadingArticle } from './blog/scrollReading';
@@ -82,6 +92,16 @@ import { customerInterviewInsightArticle } from './blog/customerInterviewInsight
 import { discountProfitArticle } from './blog/discountProfit';
 
 export const articles: Article[] = [
+  storeVisitSalesArticle,
+  secondShopSalesArticle,
+  geoLeadQualityArticle,
+  mapDistanceCheckArticle,
+  profileCallAuditArticle,
+  bakeryLastBatchArticle,
+  basketLiftRetailArticle,
+  reservationReminderArticle,
+  doorFlowAuditArticle,
+  shelfGapAuditArticle,
   unitValueArticle,
   packWindowArticle,
   scrollReadingArticle,

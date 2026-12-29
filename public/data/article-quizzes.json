@@ -1,7 +1,407 @@
 {
-  "generatedAt": "2026-12-28T22:31:22.715Z",
-  "count": 200,
+  "generatedAt": "2026-12-29T00:19:26.311Z",
+  "count": 210,
   "items": [
+    {
+      "slug": "ty-le-mua-tai-cua-hang-luot-vao-hoa-don",
+      "title": "Cửa hàng đông hơn mà doanh thu giảm, nên kiểm tra gì trước?",
+      "categorySlug": "san-pham-gia-phan-phoi",
+      "quiz": {
+        "vi": {
+          "prompt": "Cửa hàng ghi 90 hóa đơn trên 600 lượt vào. Tỷ lệ hóa đơn trên lượt vào là bao nhiêu?",
+          "options": [
+            "15%",
+            "9%",
+            "10%",
+            "20%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lấy 90 chia cho 600 rồi nhân 100%."
+        },
+        "en": {
+          "prompt": "A shop records 90 transactions from 600 visits. What is the transaction rate per visit?",
+          "options": [
+            "15%",
+            "9%",
+            "10%",
+            "20%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Divide 90 by 600 and express the result as a percentage."
+        },
+        "zh": {
+          "prompt": "门店有 600 人次进店，产生 90 笔交易。交易转化率是多少？",
+          "options": [
+            "15%",
+            "9%",
+            "10%",
+            "20%"
+          ],
+          "correctIndex": 0,
+          "explanation": "将 90 除以 600，再换算为百分比。"
+        }
+      }
+    },
+    {
+      "slug": "mo-chi-nhanh-do-doanh-thu-bi-chia-se",
+      "title": "Mở thêm chi nhánh, bao nhiêu doanh thu thực sự tăng thêm?",
+      "categorySlug": "san-pham-gia-phan-phoi",
+      "quiz": {
+        "vi": {
+          "prompt": "Hai quầy thu tổng cộng 450 triệu. Nếu chỉ có quầy cũ, dự kiến thu 380 triệu. Phần tăng thêm ước tính là bao nhiêu triệu?",
+          "options": [
+            "30",
+            "70",
+            "380",
+            "450"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lấy tổng thực thu 450 trừ mốc dự kiến 380."
+        },
+        "en": {
+          "prompt": "Two stores earn 450 combined. One store alone was expected to earn 380. What is the estimated incremental revenue?",
+          "options": [
+            "30",
+            "70",
+            "380",
+            "450"
+          ],
+          "correctIndex": 1,
+          "explanation": "Subtract the expected 380 from the observed 450."
+        },
+        "zh": {
+          "prompt": "两家店合计收入 450，若只有老店预计收入 380。估计新增收入是多少？",
+          "options": [
+            "30",
+            "70",
+            "380",
+            "450"
+          ],
+          "correctIndex": 1,
+          "explanation": "用实际总收入 450 减去预计收入 380。"
+        }
+      }
+    },
+    {
+      "slug": "google-ads-nham-vi-tri-khach-ngoai-vung",
+      "title": "Google Ads đã chọn đúng quận, vì sao vẫn có khách ngoài vùng?",
+      "categorySlug": "quang-cao-b2b-tang-truong",
+      "quiz": {
+        "vi": {
+          "prompt": "Chi 900 nghìn đồng và xác nhận 15 yêu cầu đúng vùng. Mỗi yêu cầu đúng vùng tốn bao nhiêu nghìn đồng?",
+          "options": [
+            "15",
+            "90",
+            "60",
+            "135"
+          ],
+          "correctIndex": 2,
+          "explanation": "Chia 900 cho 15 được 60 nghìn đồng."
+        },
+        "en": {
+          "prompt": "A campaign spends 900 and gets 15 serviceable leads. What is the cost per serviceable lead?",
+          "options": [
+            "15",
+            "90",
+            "60",
+            "135"
+          ],
+          "correctIndex": 2,
+          "explanation": "Divide 900 by the 15 qualified leads."
+        },
+        "zh": {
+          "prompt": "广告花费 900，获得 15 条可服务的线索。每条成本是多少？",
+          "options": [
+            "15",
+            "90",
+            "60",
+            "135"
+          ],
+          "correctIndex": 2,
+          "explanation": "用 900 除以 15 得到 60。"
+        }
+      }
+    },
+    {
+      "slug": "seo-dia-phuong-thu-hang-google-maps-theo-vi-tri",
+      "title": "Vì sao quán đứng đầu Google Maps ở phố này nhưng biến mất ở phố bên?",
+      "categorySlug": "seo-content-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Quán nằm trong ba kết quả đầu ở 6 trên 8 điểm. Độ phủ trong mẫu là bao nhiêu?",
+          "options": [
+            "25%",
+            "60%",
+            "80%",
+            "75%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Có 6 điểm đạt tiêu chí trên 8 điểm đã đo."
+        },
+        "en": {
+          "prompt": "A cafe ranks in the top three at 6 of 8 locations. What is the sample coverage?",
+          "options": [
+            "25%",
+            "60%",
+            "80%",
+            "75%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Six of the eight observations meet the criterion."
+        },
+        "zh": {
+          "prompt": "咖啡店在 8 个观测点中有 6 个进入前三名，样本覆盖率是多少？",
+          "options": [
+            "25%",
+            "60%",
+            "80%",
+            "75%"
+          ],
+          "correctIndex": 3,
+          "explanation": "8 个观测点中有 6 个符合标准。"
+        }
+      }
+    },
+    {
+      "slug": "google-business-profile-luot-goi-chi-duong",
+      "title": "Google Business Profile báo 80 lượt gọi, quán đã nhận bao nhiêu cuộc?",
+      "categorySlug": "seo-content-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Nhật ký có 60 cuộc đến và 48 cuộc được trả lời. Tỷ lệ trả lời là bao nhiêu?",
+          "options": [
+            "20%",
+            "80%",
+            "48%",
+            "60%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Dùng 48 cuộc được trả lời chia cho 60 cuộc đến trong cùng hệ thống."
+        },
+        "en": {
+          "prompt": "A phone log shows 60 incoming calls and 48 answered calls. What is the answer rate?",
+          "options": [
+            "20%",
+            "80%",
+            "48%",
+            "60%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Divide 48 answered calls by 60 incoming calls in the same log."
+        },
+        "zh": {
+          "prompt": "电话记录显示有 60 次来电，接听 48 次。接听率是多少？",
+          "options": [
+            "20%",
+            "80%",
+            "48%",
+            "60%"
+          ],
+          "correctIndex": 1,
+          "explanation": "用同一份记录中的 48 次接听除以 60 次来电。"
+        }
+      }
+    },
+    {
+      "slug": "ai-quyet-dinh-me-banh-cuoi-ngay",
+      "title": "Có nên nướng mẻ cuối? Cách dùng AI để cân đối bánh dư và hết sớm",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Mẻ 10 chiếc bán được 6 chiếc, mỗi chiếc bán lãi 12 nghìn và mỗi chiếc dư mất 8 nghìn. Lãi cả mẻ là bao nhiêu nghìn đồng?",
+          "options": [
+            "40",
+            "72",
+            "32",
+            "48"
+          ],
+          "correctIndex": 0,
+          "explanation": "Sáu chiếc bán được mang về 72, bốn chiếc dư mất 32."
+        },
+        "en": {
+          "prompt": "A batch of 10 sells 6 units at a gain of 12 each. Each unsold unit costs 8. What is the net gain?",
+          "options": [
+            "40",
+            "72",
+            "32",
+            "48"
+          ],
+          "correctIndex": 0,
+          "explanation": "The six sales yield 72 and four leftovers cost 32."
+        },
+        "zh": {
+          "prompt": "一批 10 个，卖出 6 个，每个赚 12，剩下的每个损失 8。净收益是多少？",
+          "options": [
+            "40",
+            "72",
+            "32",
+            "48"
+          ],
+          "correctIndex": 0,
+          "explanation": "售出部分赚 72，剩下四个损失 32。"
+        }
+      }
+    },
+    {
+      "slug": "phan-tich-gio-hang-lift-goi-y-mua-kem",
+      "title": "60% khách mua bánh cũng mua sữa, có nên gợi ý mua kèm?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Confidence là 30% và tỷ lệ nền là 15%. Lift bằng bao nhiêu?",
+          "options": [
+            "0.5",
+            "15",
+            "2",
+            "45"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lấy 0,30 chia cho 0,15 được 2."
+        },
+        "en": {
+          "prompt": "Confidence is 30% and the baseline rate is 15%. What is the lift?",
+          "options": [
+            "0.5",
+            "15",
+            "2",
+            "45"
+          ],
+          "correctIndex": 2,
+          "explanation": "Dividing 0.30 by 0.15 gives 2."
+        },
+        "zh": {
+          "prompt": "置信度为 30%，基准购买率为 15%，提升度是多少？",
+          "options": [
+            "0.5",
+            "15",
+            "2",
+            "45"
+          ],
+          "correctIndex": 2,
+          "explanation": "将 0.30 除以 0.15 得到 2。"
+        }
+      }
+    },
+    {
+      "slug": "ai-du-bao-khach-dat-ban-khong-den",
+      "title": "AI dự báo khách đặt bàn không đến, nên nhắc ai trước?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong 80 lượt đặt có 12 lượt hủy và 8 lượt vắng không báo. Khách vắng không báo chiếm bao nhiêu trên toàn bộ lượt đặt?",
+          "options": [
+            "15%",
+            "25%",
+            "8%",
+            "10%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Có 8 lượt vắng không báo trên 80 lượt đặt ban đầu."
+        },
+        "en": {
+          "prompt": "Of 80 bookings, 12 cancelled and 8 were no-shows. What share of all bookings were no-shows?",
+          "options": [
+            "15%",
+            "25%",
+            "8%",
+            "10%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Divide the 8 no-shows by the original 80 bookings."
+        },
+        "zh": {
+          "prompt": "80 笔预订中有 12 笔取消，8 笔未取消也未到店。后者占全部预订的多少？",
+          "options": [
+            "15%",
+            "25%",
+            "8%",
+            "10%"
+          ],
+          "correctIndex": 3,
+          "explanation": "用 8 笔爽约预订除以最初的 80 笔预订。"
+        }
+      }
+    },
+    {
+      "slug": "kiem-dinh-ai-dem-luot-vao-ra-cua-hang",
+      "title": "Kiểm tra AI đếm khách khi hai nhóm đi ngược chiều",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Máy ghi 90 lượt vào trong khi thực tế có 100. Tỷ lệ đếm thiếu lượt vào là bao nhiêu?",
+          "options": [
+            "10%",
+            "9%",
+            "11%",
+            "90%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Thiếu 10 lượt trên 100 lượt thực tế."
+        },
+        "en": {
+          "prompt": "A counter records 90 of 100 actual entries. What share did it miss?",
+          "options": [
+            "10%",
+            "9%",
+            "11%",
+            "90%"
+          ],
+          "correctIndex": 0,
+          "explanation": "It missed 10 out of 100 actual entries."
+        },
+        "zh": {
+          "prompt": "实际进店 100 人次，设备记录了 90 人次，漏计比例是多少？",
+          "options": [
+            "10%",
+            "9%",
+            "11%",
+            "90%"
+          ],
+          "correctIndex": 0,
+          "explanation": "漏计 10 人次，除以实际的 100 人次。"
+        }
+      }
+    },
+    {
+      "slug": "ai-phat-hien-ke-trong-kiem-tra-canh-bao",
+      "title": "AI báo kệ trống, vì sao kho vẫn còn hàng?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong 50 cảnh báo có 40 cảnh báo đúng. Bao nhiêu phần trăm cảnh báo là đúng?",
+          "options": [
+            "20%",
+            "80%",
+            "40%",
+            "90%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lấy 40 lần xác nhận đúng chia cho 50 lần máy báo."
+        },
+        "en": {
+          "prompt": "Of 50 alerts, 40 were confirmed. What was the precision?",
+          "options": [
+            "20%",
+            "80%",
+            "40%",
+            "90%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Divide the 40 confirmed alerts by all 50 alerts."
+        },
+        "zh": {
+          "prompt": "50 次警报中有 40 次属实，查准率是多少？",
+          "options": [
+            "20%",
+            "80%",
+            "40%",
+            "90%"
+          ],
+          "correctIndex": 1,
+          "explanation": "用 40 次正确警报除以全部 50 次警报。"
+        }
+      }
+    },
     {
       "slug": "so-sanh-gia-don-vi-goi-lon-goi-nho",
       "title": "Gói lớn có thật sự rẻ hơn? Cách tính giá trên một đơn vị",
