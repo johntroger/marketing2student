@@ -26,6 +26,7 @@ import { useSEO } from '../utils/useSEO';
 import { ReviewSection } from '../components/ReviewSection';
 import { ArticleQuizBox } from '../components/ArticleQuizBox';
 import { ArticleAiCompanion } from '../components/ArticleAiCompanion';
+import { InternalLinkedHtml } from '../components/InternalLinkedHtml';
 import { VneUnlockGate } from '../components/VneUnlockGate';
 import { getPublishedArticles, getRelatedArticles, sortArticles } from '../utils/blog';
 import { sanitizeHtml } from '../utils/sanitizeHtml';
@@ -122,8 +123,19 @@ export const ArticleDetailPage: React.FC = () => {
 
   const relatedArticles = useMemo(() => {
     if (!rawArticle) return [];
+    const graphSlugs = body.status === 'ready' ? body.data.relatedArticleSlugs : undefined;
+    if (graphSlugs && graphSlugs.length > 0) {
+      const bySlug = new Map(sortedPublishedArticles.map((a) => [a.slug, a]));
+      const resolved = graphSlugs
+        .map((s) => bySlug.get(s))
+        .filter((a): a is (typeof sortedPublishedArticles)[number] => Boolean(a));
+      if (resolved.length > 0) return resolved;
+    }
     return getRelatedArticles(rawArticle, sortedPublishedArticles, 6);
-  }, [rawArticle, sortedPublishedArticles]);
+  }, [rawArticle, sortedPublishedArticles, body]);
+
+  const relatedCases = body.status === 'ready' ? body.data.relatedCases ?? [] : [];
+  const relatedTools = body.status === 'ready' ? body.data.relatedTools ?? [] : [];
 
   const latestSidebarArticles = useMemo(
     () => sortedPublishedArticles.slice(0, 5).map((a) => localizeArticle(a, lang)),
@@ -459,9 +471,9 @@ export const ArticleDetailPage: React.FC = () => {
                     </div>
 
                     {enBodyHtml ? (
-                      <div
+                      <InternalLinkedHtml
+                        html={enBodyHtml}
                         className="article-prose text-sm sm:text-base text-ink-800 leading-relaxed"
-                        dangerouslySetInnerHTML={{ __html: sanitizeHtml(enBodyHtml) }}
                       />
                     ) : (
                       <div className="rounded-xl border border-brand-200 bg-slate-50 p-5 space-y-3">
@@ -514,9 +526,9 @@ export const ArticleDetailPage: React.FC = () => {
                     )}
                   </>
                 ) : bodyHtml ? (
-                  <div
+                  <InternalLinkedHtml
+                    html={bodyHtml}
                     className="article-prose text-sm sm:text-base text-ink-800 leading-relaxed"
-                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(bodyHtml) }}
                   />
                 ) : (
                   <ContentDetailStatus onRetry={body.status === 'error' ? body.retry : undefined} />
@@ -680,6 +692,63 @@ export const ArticleDetailPage: React.FC = () => {
               excerpt={article.excerpt}
               contentHtml={enBodyHtml || bodyHtml}
             />
+
+            {(relatedCases.length > 0 || relatedTools.length > 0) && (
+              <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-5 space-y-4">
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-900 pb-2.5 border-b border-slate-100 flex items-center justify-between">
+                  <span>
+                    {tx({
+                      vi: 'CASE STUDY & CÔNG CỤ LIÊN QUAN',
+                      en: 'RELATED CASE STUDIES & TOOLS',
+                      zh: '相关经典案例与工具',
+                    })}
+                  </span>
+                  <Wrench className="w-3.5 h-3.5 text-brand-600" />
+                </h3>
+
+                {relatedCases.length > 0 && (
+                  <div className="space-y-2">
+                    <div className="text-[11px] font-bold text-ink-500">
+                      {tx({ vi: 'Case Study thực chiến', en: 'Case Studies', zh: '实战案例' })}
+                    </div>
+                    {relatedCases.map((cs) => (
+                      <Link
+                        key={cs.slug}
+                        to={`/case-study/${cs.slug}`}
+                        className="block p-2.5 rounded-xl bg-slate-50 hover:bg-brand-50 border border-slate-100 transition-colors"
+                      >
+                        <div className="text-[10px] font-extrabold text-brand-700 uppercase">
+                          {cs.brand} {cs.eraOrYear ? `• ${cs.eraOrYear}` : ''}
+                        </div>
+                        <div className="text-xs font-bold text-ink-900 line-clamp-2 mt-0.5">
+                          {isZh ? cs.titleZh || cs.titleEn || cs.title : isEn ? cs.titleEn || cs.title : cs.title}
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+
+                {relatedTools.length > 0 && (
+                  <div className="space-y-2">
+                    <div className="text-[11px] font-bold text-ink-500">
+                      {tx({ vi: 'Công cụ ứng dụng', en: 'Recommended Tools', zh: '推荐工具' })}
+                    </div>
+                    {relatedTools.map((tl) => (
+                      <Link
+                        key={`${tl.isAiTool ? 'ai' : 'm'}-${tl.slug}`}
+                        to={tl.isAiTool ? `/ai-tools/${tl.slug}` : `/cong-cu/${tl.slug}`}
+                        className="block p-2.5 rounded-xl bg-slate-50 hover:bg-brand-50 border border-slate-100 transition-colors"
+                      >
+                        <div className="text-xs font-bold text-ink-900">{tl.name}</div>
+                        <div className="text-[11px] text-ink-500 line-clamp-1 mt-0.5">
+                          {isZh ? tl.taglineZh || tl.taglineEn || tl.tagline : isEn ? tl.taglineEn || tl.tagline : tl.tagline}
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
 
             <div className="bg-white rounded-2xl shadow-soft border border-slate-200 p-5">
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-900 pb-3 border-b border-slate-100 mb-4 flex items-center justify-between">

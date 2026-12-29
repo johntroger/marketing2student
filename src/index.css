@@ -180,3 +180,18 @@
   color: #1c244b;
   font-weight: 700;
 }
+
+/* Tầng 1: Liên kết nội bộ ngữ cảnh (Two-Layer Hybrid Internal Linking Engine) */
+a.m2s-internal-link {
+  color: #046bd2;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(4, 107, 210, 0.35);
+  text-underline-offset: 3px;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+a.m2s-internal-link:hover {
+  color: #0353a4;
+  text-decoration-color: #0353a4;
+}

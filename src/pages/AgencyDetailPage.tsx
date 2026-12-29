@@ -47,6 +47,8 @@ const AgencyDetailView: React.FC<{ data?: AgencyDetailData }> = ({ data }) => {
   const { isEn, isZh, tx } = useTranslation();
   const agency = data?.item;
   const relatedAgencies = data?.relatedAgencies ?? [];
+  const relatedArticles = data?.relatedArticles ?? [];
+  const relatedCases = data?.relatedCases ?? [];
 
   const canonicalUrl = agency
     ? `https://marketing2student.com/san-agency/${agency.slug}`
@@ -457,6 +459,57 @@ const AgencyDetailView: React.FC<{ data?: AgencyDetailData }> = ({ data }) => {
                 </a>
               </div>
             </div>
+
+            {(relatedArticles.length > 0 || relatedCases.length > 0) && (
+              <div className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-soft space-y-4">
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-900 pb-2.5 border-b border-slate-100">
+                  {tx({
+                    vi: 'Kiến Thức & Case Study Liên Quan',
+                    en: 'Related Articles & Case Studies',
+                    zh: '相关文章与经典案例',
+                  })}
+                </h3>
+
+                {relatedArticles.length > 0 && (
+                  <div className="space-y-2">
+                    <div className="text-[11px] font-bold text-ink-500">
+                      {tx({ vi: 'Bài viết chuyên sâu', en: 'In-Depth Articles', zh: '深度文章' })}
+                    </div>
+                    {relatedArticles.map((art) => (
+                      <Link
+                        key={art.slug}
+                        to={`/${art.slug}`}
+                        className="block p-2.5 rounded-xl bg-slate-50 hover:bg-brand-50 border border-slate-100 text-xs font-bold text-ink-800 hover:text-brand-700 transition-colors"
+                      >
+                        {art.title}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+
+                {relatedCases.length > 0 && (
+                  <div className="space-y-2">
+                    <div className="text-[11px] font-bold text-ink-500">
+                      {tx({ vi: 'Case Study tiêu biểu', en: 'Featured Case Studies', zh: '精选案例' })}
+                    </div>
+                    {relatedCases.map((cs) => (
+                      <Link
+                        key={cs.slug}
+                        to={`/case-study/${cs.slug}`}
+                        className="block p-2.5 rounded-xl bg-slate-50 hover:bg-brand-50 border border-slate-100 transition-colors"
+                      >
+                        <div className="text-[10px] font-extrabold text-brand-700 uppercase">
+                          {cs.brand}
+                        </div>
+                        <div className="text-xs font-bold text-ink-800 hover:text-brand-700 line-clamp-2 mt-0.5">
+                          {isZh ? cs.titleZh || cs.titleEn || cs.title : isEn ? cs.titleEn || cs.title : cs.title}
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
 
             <Link
               to="/san-agency"

@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "validate:catalog": "node scripts/validate-catalog.mjs",
+    "audit:links": "node scripts/audit-internal-links.mjs",
     "test": "vitest run"
   },
   "devDependencies": {

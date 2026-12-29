@@ -99,6 +99,9 @@ jobs:
       - name: 5. Build Vite SPA & OG pages
         run: npm run build
 
+      - name: 5b. Audit Internal Linking Graph (CI Gate)
+        run: npm run audit:links
+
       - name: 6. Prepare Payload Info & Routing
         run: |
           cp public/.htaccess dist/.htaccess 2>/dev/null || true

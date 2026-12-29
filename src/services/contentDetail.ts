@@ -11,6 +11,39 @@ import type {
   ToolListItem,
 } from '../types';
 
+export interface CrossSiloCaseLink {
+  id: string;
+  slug: string;
+  brand: string;
+  title: string;
+  titleEn?: string;
+  titleZh?: string;
+  outcome?: string;
+  eraOrYear?: string;
+  headlineMetric?: string;
+  headlineMetricEn?: string;
+  headlineMetricZh?: string;
+}
+
+export interface CrossSiloToolLink {
+  id: string;
+  slug: string;
+  name: string;
+  tagline: string;
+  taglineEn?: string;
+  taglineZh?: string;
+  isAiTool?: boolean;
+  pricing?: string;
+}
+
+export interface CrossSiloArticleLink {
+  id: number;
+  slug: string;
+  title: string;
+  categorySlug?: string;
+  readTime?: string;
+}
+
 interface ToolDetail {
   item: MarketingTool;
   relatedTools: ToolListItem[];
@@ -20,16 +53,25 @@ interface ToolDetail {
 }
 
 interface DetailTypes {
-  blog: Pick<Article, 'content'>;
+  blog: Pick<Article, 'content'> & {
+    relatedArticleSlugs?: string[];
+    relatedCases?: CrossSiloCaseLink[];
+    relatedTools?: CrossSiloToolLink[];
+  };
   'case-study': {
     item: MarketingCaseStudy;
     relatedCases: CaseStudyListItem[];
-    relatedArticles: Pick<Article, 'id' | 'slug' | 'title'>[];
-    relatedTools: Pick<MarketingTool, 'id' | 'slug' | 'name' | 'tagline' | 'isAiTool'>[];
+    relatedArticles: CrossSiloArticleLink[];
+    relatedTools: CrossSiloToolLink[];
   };
   tool: ToolDetail;
   'ai-tool': ToolDetail;
-  agency: { item: Agency; relatedAgencies: AgencyListItem[] };
+  agency: {
+    item: Agency;
+    relatedAgencies: AgencyListItem[];
+    relatedArticles?: CrossSiloArticleLink[];
+    relatedCases?: CrossSiloCaseLink[];
+  };
 }
 type Kind = keyof DetailTypes;
 

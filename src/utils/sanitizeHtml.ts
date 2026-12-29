@@ -11,7 +11,7 @@ export function sanitizeHtml(html: string): string {
   }
   return DOMPurify.sanitize(html, {
     USE_PROFILES: { html: true },
-    ADD_ATTR: ['target', 'rel', 'loading', 'decoding', 'fetchpriority'],
+    ADD_ATTR: ['target', 'rel', 'loading', 'decoding', 'fetchpriority', 'data-internal-link'],
     FORBID_TAGS: ['script', 'iframe', 'object', 'embed', 'form'],
   });
 }

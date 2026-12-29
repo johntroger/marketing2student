@@ -35,6 +35,7 @@ import { VneUnlockGate } from '../components/VneUnlockGate';
 import { ArticleAiCompanion } from '../components/ArticleAiCompanion';
 import { ReviewSection } from '../components/ReviewSection';
 import { CaseStudyCard } from '../components/CaseStudyCard';
+import { InternalLinkedHtml } from '../components/InternalLinkedHtml';
 import { useSEO } from '../utils/useSEO';
 import { useTranslation } from '../i18n';
 import { getCaseStudyOverride } from '../i18n/staticContentOverrides';
@@ -329,9 +330,9 @@ const CaseStudyDetailView: React.FC<CaseStudyDetailData> = ({
                 <FileText className="w-5 h-5 text-brand-600" />
                 <span>{tx({ vi: '1. Bối cảnh & Bài toán Kinh doanh', en: '1. Context & Business Problem', zh: '1. 背景与商业挑战' })}</span>
               </h2>
-              <div
+              <InternalLinkedHtml
+                html={item.contextHtml}
                 className="prose prose-sm sm:prose-base max-w-none text-ink-800 leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.contextHtml) }}
               />
             </section>
 
@@ -391,9 +392,9 @@ const CaseStudyDetailView: React.FC<CaseStudyDetailData> = ({
                 <Layers className="w-5 h-5 text-brand-600" />
                 <span>{tx({ vi: '3. Chiến lược & Triển khai Thực thi', en: '3. Strategy & Execution', zh: '3. 战略制定与执行落地' })}</span>
               </h2>
-              <div
+              <InternalLinkedHtml
+                html={item.strategyAndExecutionHtml}
                 className="prose prose-sm sm:prose-base max-w-none text-ink-800 leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.strategyAndExecutionHtml) }}
               />
             </section>
 
@@ -403,9 +404,9 @@ const CaseStudyDetailView: React.FC<CaseStudyDetailData> = ({
                 <TrendingUp className="w-5 h-5 text-emerald-600" />
                 <span>{tx({ vi: '4. Kết quả Định lượng & Tác động', en: '4. Quantitative Results & Impact', zh: '4. 量化成果与影响' })}</span>
               </h2>
-              <div
+              <InternalLinkedHtml
+                html={item.resultsAndImpactHtml}
                 className="prose prose-sm sm:prose-base max-w-none text-ink-800 leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.resultsAndImpactHtml) }}
               />
             </section>
 
@@ -415,9 +416,9 @@ const CaseStudyDetailView: React.FC<CaseStudyDetailData> = ({
                 <MessageSquareQuote className="w-5 h-5 text-amber-600" />
                 <span>{tx({ vi: '5. Góc nhìn Phản biện & Bài học Hiện đại', en: '5. Critical Review & Modern Lessons', zh: '5. 批判性视角与现代启示' })}</span>
               </h2>
-              <div
+              <InternalLinkedHtml
+                html={item.criticalReviewHtml}
                 className="prose prose-sm sm:prose-base max-w-none text-ink-800 leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.criticalReviewHtml) }}
               />
             </section>
 
@@ -600,7 +601,14 @@ const CaseStudyDetailView: React.FC<CaseStudyDetailData> = ({
                         to={tl.isAiTool ? `/ai-tools/${tl.slug}` : `/cong-cu/${tl.slug}`}
                         className="block p-2.5 rounded-xl bg-slate-50 hover:bg-brand-50 border border-slate-100 text-xs font-bold text-ink-800 hover:text-brand-700 transition-colors"
                       >
-                        {tl.name} — <span className="font-normal text-ink-500">{tl.tagline}</span>
+                        {tl.name} —{' '}
+                        <span className="font-normal text-ink-500">
+                          {lang === 'zh'
+                            ? tl.taglineZh || tl.taglineEn || tl.tagline
+                            : lang === 'en'
+                              ? tl.taglineEn || tl.tagline
+                              : tl.tagline}
+                        </span>
                       </Link>
                     ))}
                   </div>
