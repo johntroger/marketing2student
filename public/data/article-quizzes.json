@@ -1,7 +1,407 @@
 {
-  "generatedAt": "2026-12-29T00:19:26.311Z",
-  "count": 210,
+  "generatedAt": "2026-12-29T05:51:05.111Z",
+  "count": 220,
   "items": [
+    {
+      "slug": "kiem-tra-nhan-nham-bao-bi-thuong-hieu",
+      "title": "Khách nhận ra bao bì mới hay chỉ thấy chai nào cũng quen?",
+      "categorySlug": "thuong-hieu-hanh-vi-khach-hang",
+      "quiz": {
+        "vi": {
+          "prompt": "Với 12 lần nhận nhầm trên 60 lượt đánh giá mẫu chưa xem, tỷ lệ nhận nhầm là bao nhiêu?",
+          "options": [
+            "20%",
+            "12%",
+            "30%",
+            "80%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Mẫu số gồm 60 lượt đánh giá mẫu chưa xuất hiện."
+        },
+        "en": {
+          "prompt": "There are 12 false alarms in 60 judgments of unseen packages. What is the false alarm rate?",
+          "options": [
+            "20%",
+            "12%",
+            "30%",
+            "80%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Divide 12 by the 60 judgments of unseen packages."
+        },
+        "zh": {
+          "prompt": "对未展示包装的 60 次判断中有 12 次误认。误认率是多少？",
+          "options": [
+            "20%",
+            "12%",
+            "30%",
+            "80%"
+          ],
+          "correctIndex": 0,
+          "explanation": "用 12 除以对未展示包装的 60 次判断。"
+        }
+      }
+    },
+    {
+      "slug": "do-nhan-biet-thuong-hieu-khong-goi-y",
+      "title": "Đo nhận biết thương hiệu, vì sao phải hỏi trước khi đưa danh sách?",
+      "categorySlug": "thuong-hieu-hanh-vi-khach-hang",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong 100 người, 18 người nhắc M đầu tiên và 12 người khác nhắc sau đó trước khi xem danh sách. Tỷ lệ tự nhớ là bao nhiêu?",
+          "options": [
+            "12%",
+            "18%",
+            "30%",
+            "65%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Cộng hai nhóm không trùng nhau rồi chia cho 100."
+        },
+        "en": {
+          "prompt": "Of 100 people, 18 name M first and 12 others mention it later without prompts. What is unaided recall?",
+          "options": [
+            "12%",
+            "18%",
+            "30%",
+            "65%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Add the two distinct groups and divide by 100."
+        },
+        "zh": {
+          "prompt": "100 人中有 18 人首先提及 M，另有 12 人在看到名单前提及。无提示回忆率是多少？",
+          "options": [
+            "12%",
+            "18%",
+            "30%",
+            "65%"
+          ],
+          "correctIndex": 2,
+          "explanation": "两组没有重叠，人数相加后除以 100。"
+        }
+      }
+    },
+    {
+      "slug": "youtube-do-luot-nhap-man-hinh-ket-thuc",
+      "title": "Ít người nhấp màn hình kết thúc YouTube, nên sửa đoạn nào?",
+      "categorySlug": "social-video-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Thẻ có 1.200 lần hiện và 60 lượt nhấp. Tỷ lệ nhấp của thẻ là bao nhiêu?",
+          "options": [
+            "0.6%",
+            "5%",
+            "12%",
+            "20%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lấy 60 chia cho 1.200 lần hiện của chính thẻ."
+        },
+        "en": {
+          "prompt": "An end screen element gets 60 clicks from 1,200 impressions. What is its click rate?",
+          "options": [
+            "0.6%",
+            "5%",
+            "12%",
+            "20%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Divide 60 by the 1,200 impressions of that element."
+        },
+        "zh": {
+          "prompt": "片尾元素展示 1,200 次，获得 60 次点击。点击率是多少？",
+          "options": [
+            "0.6%",
+            "5%",
+            "12%",
+            "20%"
+          ],
+          "correctIndex": 1,
+          "explanation": "用 60 除以该元素的 1,200 次展示。"
+        }
+      }
+    },
+    {
+      "slug": "thu-nghiem-anh-thu-nho-youtube-thoi-gian-xem",
+      "title": "Thử hai ảnh thu nhỏ trên YouTube, vì sao ảnh ít nhấp hơn có thể thắng?",
+      "categorySlug": "social-video-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Một ảnh tạo 300 lượt xem, trung bình 150 giây. Tổng thời gian xem là bao nhiêu phút?",
+          "options": [
+            "750",
+            "450",
+            "500",
+            "45000"
+          ],
+          "correctIndex": 0,
+          "explanation": "Nhân 300 với 150 rồi chia cho 60 giây mỗi phút."
+        },
+        "en": {
+          "prompt": "A cover generates 300 views averaging 150 seconds. How many minutes of watch time is that?",
+          "options": [
+            "750",
+            "450",
+            "500",
+            "45000"
+          ],
+          "correctIndex": 0,
+          "explanation": "Multiply 300 by 150 and divide by 60."
+        },
+        "zh": {
+          "prompt": "一张封面带来 300 次观看，平均每次 150 秒。总计多少分钟？",
+          "options": [
+            "750",
+            "450",
+            "500",
+            "45000"
+          ],
+          "correctIndex": 0,
+          "explanation": "将 300 乘以 150，再除以 60。"
+        }
+      }
+    },
+    {
+      "slug": "youtube-ctr-luot-hien-thi-va-luot-xem",
+      "title": "Vì sao lấy lượt xem chia lượt hiển thị lại sai CTR YouTube?",
+      "categorySlug": "social-video-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Có 200 lượt xem từ 5.000 lượt hiển thị và 450 lượt xem tổng cộng. CTR của lượt hiển thị là bao nhiêu?",
+          "options": [
+            "9%",
+            "5%",
+            "2%",
+            "4%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Tử số là 200 lượt xem gắn với 5.000 lượt hiển thị."
+        },
+        "en": {
+          "prompt": "There are 200 views from 5,000 impressions and 450 total views. What is the impressions CTR?",
+          "options": [
+            "9%",
+            "5%",
+            "2%",
+            "4%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Use the 200 views tied to 5,000 impressions."
+        },
+        "zh": {
+          "prompt": "展示 5,000 次带来 200 次观看，总观看次数为 450。展示点击率是多少？",
+          "options": [
+            "9%",
+            "5%",
+            "2%",
+            "4%"
+          ],
+          "correctIndex": 3,
+          "explanation": "将展示带来的 200 次观看除以 5,000 次展示。"
+        }
+      }
+    },
+    {
+      "slug": "ban-do-nhiet-ai-du-doan-su-chu-y",
+      "title": "Bản đồ nhiệt AI đỏ rực ở nắp chai, khách có nhớ tên nước hoa?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Nhóm A nhớ đúng 30%, nhóm B nhớ đúng 45%. Chênh lệch tính bằng điểm phần trăm là bao nhiêu?",
+          "options": [
+            "5",
+            "50",
+            "15",
+            "75"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lấy 45 trừ 30, cùng đơn vị phần trăm."
+        },
+        "en": {
+          "prompt": "Recall is 30% in A and 45% in B. What is the gap in percentage points?",
+          "options": [
+            "5",
+            "50",
+            "15",
+            "75"
+          ],
+          "correctIndex": 2,
+          "explanation": "Subtract 30 from 45."
+        },
+        "zh": {
+          "prompt": "甲组回忆正确率为 30%，乙组为 45%。相差多少个百分点？",
+          "options": [
+            "5",
+            "50",
+            "15",
+            "75"
+          ],
+          "correctIndex": 2,
+          "explanation": "用 45 减去 30。"
+        }
+      }
+    },
+    {
+      "slug": "ai-tim-canh-video-do-mrr",
+      "title": "AI tìm cảnh trong kho video có nhanh hơn? Thử chấm bằng MRR",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Kết quả dùng được đầu tiên ở hạng 4. Điểm nghịch đảo thứ hạng bằng bao nhiêu?",
+          "options": [
+            "0.2",
+            "0.25",
+            "0.5",
+            "4"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lấy 1 chia cho 4."
+        },
+        "en": {
+          "prompt": "The first usable result ranks fourth. What is its reciprocal rank?",
+          "options": [
+            "0.2",
+            "0.25",
+            "0.5",
+            "4"
+          ],
+          "correctIndex": 1,
+          "explanation": "Divide one by four."
+        },
+        "zh": {
+          "prompt": "首个可用结果排在第四位，倒数排名是多少？",
+          "options": [
+            "0.2",
+            "0.25",
+            "0.5",
+            "4"
+          ],
+          "correctIndex": 1,
+          "explanation": "用 1 除以 4。"
+        }
+      }
+    },
+    {
+      "slug": "ai-do-thoi-luong-logo-nha-tai-tro",
+      "title": "Ba logo cùng xuất hiện trong 5 giây, báo cáo tài trợ ghi bao nhiêu?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Hai logo cùng hãng đều hiện suốt một đoạn dài 5 giây. Thời gian có ít nhất một logo là bao nhiêu giây?",
+          "options": [
+            "2",
+            "10",
+            "15",
+            "5"
+          ],
+          "correctIndex": 3,
+          "explanation": "Cả hai cùng nằm trong một khoảng năm giây."
+        },
+        "en": {
+          "prompt": "Two logos of one brand appear throughout the same five seconds. How many seconds show at least one logo?",
+          "options": [
+            "2",
+            "10",
+            "15",
+            "5"
+          ],
+          "correctIndex": 3,
+          "explanation": "Both placements occupy the same five seconds."
+        },
+        "zh": {
+          "prompt": "同一品牌的两个标志同时出现五秒。至少有一个标志出现的时长是多少秒？",
+          "options": [
+            "2",
+            "10",
+            "15",
+            "5"
+          ],
+          "correctIndex": 3,
+          "explanation": "两个广告位覆盖的是同一个五秒区间。"
+        }
+      }
+    },
+    {
+      "slug": "ai-tach-canh-video-quang-cao",
+      "title": "AI tách một video thành 18 cảnh, có nên tin con số đó?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Một video liên tục có 11 điểm cắt bên trong. Có bao nhiêu shot?",
+          "options": [
+            "12",
+            "10",
+            "11",
+            "13"
+          ],
+          "correctIndex": 0,
+          "explanation": "Mỗi điểm cắt chia thêm một đoạn, bắt đầu từ một đoạn ban đầu."
+        },
+        "en": {
+          "prompt": "A continuous video has 11 internal cuts. How many shots are there?",
+          "options": [
+            "12",
+            "10",
+            "11",
+            "13"
+          ],
+          "correctIndex": 0,
+          "explanation": "Start with one shot and add one for each cut."
+        },
+        "zh": {
+          "prompt": "一段连续视频内部有 11 个切点，共有多少个镜头？",
+          "options": [
+            "12",
+            "10",
+            "11",
+            "13"
+          ],
+          "correctIndex": 0,
+          "explanation": "初始为一个镜头，每个切点增加一个。"
+        }
+      }
+    },
+    {
+      "slug": "ai-doc-gia-tren-video-quang-cao",
+      "title": "AI đọc đúng giá nhưng gắn nhầm sản phẩm, kiểm tra thế nào?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Có 20 đoạn, 19 đoạn đúng số và hai trong 19 đoạn đó sai sản phẩm. Bao nhiêu đoạn đạt?",
+          "options": [
+            "18",
+            "19",
+            "17",
+            "20"
+          ],
+          "correctIndex": 2,
+          "explanation": "Trừ hai trường hợp ghép sai khỏi 19 đoạn đúng số."
+        },
+        "en": {
+          "prompt": "Of 20 clips, 19 show correct digits but two of those show the wrong product. How many pass?",
+          "options": [
+            "18",
+            "19",
+            "17",
+            "20"
+          ],
+          "correctIndex": 2,
+          "explanation": "Subtract the two mismatches from the 19 correct readings."
+        },
+        "zh": {
+          "prompt": "20 段中有 19 段数字正确，其中两段商品配错。合格的有几段？",
+          "options": [
+            "18",
+            "19",
+            "17",
+            "20"
+          ],
+          "correctIndex": 2,
+          "explanation": "从数字正确的 19 段中减去配错商品的两段。"
+        }
+      }
+    },
     {
       "slug": "ty-le-mua-tai-cua-hang-luot-vao-hoa-don",
       "title": "Cửa hàng đông hơn mà doanh thu giảm, nên kiểm tra gì trước?",

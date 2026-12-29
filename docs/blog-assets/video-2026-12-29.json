@@ -1,0 +1,86 @@
+{
+  "mode": "ImageGen + original VNeconomics PNG, WebP 1280x720",
+  "info": [
+    {
+      "slug": "ai-doc-gia-tren-video-quang-cao",
+      "prompt": "Wide landscape 16:9 polished marketing education blog cover, full bleed. Extreme macro photo vivid red price tag with large clear numerals 590 inside cyan OCR corner markers hanging on a single elegant green handbag. No text, no branding or watermark. Uncluttered lower right corner for later logo.",
+      "original": "exec-5b1d4202-b371-48fa-911f-1eea42612765.png",
+      "final": "public/images/blog/ai-doc-gia-tren-video-quang-cao.webp",
+      "bytes": 181554,
+      "quality": 90
+    },
+    {
+      "slug": "ai-tach-canh-video-quang-cao",
+      "prompt": "Wide landscape 16:9 polished marketing education blog cover, full bleed. Vintage film strip on a rich vermilion background with consecutive frames changing from a lemon to lemonade pouring in glass, precise editorial cut paper collage. No text, no branding or watermark. Uncluttered lower right corner for later logo.",
+      "original": "exec-c4b560a3-89fe-4e74-a881-8aef26a05520.png",
+      "final": "public/images/blog/ai-tach-canh-video-quang-cao.webp",
+      "bytes": 160920,
+      "quality": 80
+    },
+    {
+      "slug": "ai-do-thoi-luong-logo-nha-tai-tro",
+      "prompt": "Wide landscape 16:9 polished marketing education blog cover, full bleed. Floodlit blue stadium at dusk a yellow sideline sign with a bold original violet star emblem in a glowing tracking box beside a rolling soccer ball. cinematic sports photo. No text, no branding or watermark. Uncluttered lower right corner for later logo.",
+      "original": "exec-5958a84d-e741-40b9-b8b9-1203e1bdbe76.png",
+      "final": "public/images/blog/ai-do-thoi-luong-logo-nha-tai-tro.webp",
+      "bytes": 171104,
+      "quality": 90
+    },
+    {
+      "slug": "ai-tim-canh-video-do-mrr",
+      "prompt": "Wide landscape 16:9 polished marketing education blog cover, full bleed. Isometric clay animation style mint film archive with a huge magnifier isolating one orange miniature frame of a jumping red sneaker from a stack of film stills. No text, no branding or watermark. Uncluttered lower right corner for later logo.",
+      "original": "exec-8b7c3c45-0c86-4bce-8972-96d40f0f09a0.png",
+      "final": "public/images/blog/ai-tim-canh-video-do-mrr.webp",
+      "bytes": 118126,
+      "quality": 90
+    },
+    {
+      "slug": "ban-do-nhiet-ai-du-doan-su-chu-y",
+      "prompt": "Wide landscape 16:9 polished marketing education blog cover, full bleed. Deep midnight navy studio photograph of a single perfume bottle with a luminous translucent red yellow green gaze heatmap overlay concentrated at the gold cap. No text, no branding or watermark. Uncluttered lower right corner for later logo.",
+      "original": "exec-61444a23-ea79-49cf-a237-8ec4d4ba34c0.png",
+      "final": "public/images/blog/ban-do-nhiet-ai-du-doan-su-chu-y.webp",
+      "bytes": 52884,
+      "quality": 90
+    },
+    {
+      "slug": "youtube-ctr-luot-hien-thi-va-luot-xem",
+      "prompt": "Wide landscape 16:9 polished marketing education blog cover, full bleed. Bold flat vector poster warm pastel peach, three blue preview rectangular landscape video cards falling into a translucent funnel with single red play triangle emerging beneath. No text, no branding or watermark. Uncluttered lower right corner for later logo.",
+      "original": "exec-ba7712d4-ecc9-40ed-a966-6ef30bb075ae.png",
+      "final": "public/images/blog/youtube-ctr-luot-hien-thi-va-luot-xem.webp",
+      "bytes": 37544,
+      "quality": 90
+    },
+    {
+      "slug": "thu-nghiem-anh-thu-nho-youtube-thoi-gian-xem",
+      "prompt": "Wide landscape 16:9 polished marketing education blog cover, full bleed. Diptych two thumbnail images of the same white ceramic cup of latte art, left extreme macro coffee swirl, right wide shot on marble table near a sunny window, editorial food photography. No text, no branding or watermark. Uncluttered lower right corner for later logo.",
+      "original": "exec-a46e02ec-bfe6-446a-97a4-b5d387dfdb2a.png",
+      "final": "public/images/blog/thu-nghiem-anh-thu-nho-youtube-thoi-gian-xem.webp",
+      "bytes": 126142,
+      "quality": 90
+    },
+    {
+      "slug": "youtube-do-luot-nhap-man-hinh-ket-thuc",
+      "prompt": "Wide landscape 16:9 polished marketing education blog cover, full bleed. Paper diorama magical dark movie theater seen from rear velvet red seats, two bright landscape image cards on final screen showing ocean and alpine forest, white arrow cursor over ocean. No text, no branding or watermark. Uncluttered lower right corner for later logo.",
+      "original": "exec-0e08c6f6-483b-4430-829c-b97082f020e5.png",
+      "final": "public/images/blog/youtube-do-luot-nhap-man-hinh-ket-thuc.webp",
+      "bytes": 155604,
+      "quality": 90
+    },
+    {
+      "slug": "do-nhan-biet-thuong-hieu-khong-goi-y",
+      "prompt": "Wide landscape 16:9 polished marketing education blog cover, full bleed. Surreal risograph editorial poster a thoughtful young woman in profile looking up, an orange bicycle emerging in a thought cloud on cobalt background, grain texture. No text, no branding or watermark. Uncluttered lower right corner for later logo.",
+      "original": "exec-56382ded-0a2f-404f-8336-19b83209e83a.png",
+      "final": "public/images/blog/do-nhan-biet-thuong-hieu-khong-goi-y.webp",
+      "bytes": 168420,
+      "quality": 75
+    },
+    {
+      "slug": "kiem-tra-nhan-nham-bao-bi-thuong-hieu",
+      "prompt": "Wide landscape 16:9 polished marketing education blog cover, full bleed. Minimalist 3D beauty still life three nearly identical plain pastel shampoo bottles differentiated by simple geometric icons circle triangle and square, one picked out by a dramatic diagonal spotlight on lavender backdrop. No text, no branding or watermark. Uncluttered lower right corner for later logo.",
+      "original": "exec-a5922190-3271-49ae-b7f1-dc22347c60ae.png",
+      "final": "public/images/blog/kiem-tra-nhan-nham-bao-bi-thuong-hieu.webp",
+      "bytes": 21652,
+      "quality": 90
+    }
+  ],
+  "review": "Đã xem 10 ảnh sau nén tại kích thước thẻ. Logo gốc ở góc phải dưới."
+}

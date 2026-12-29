@@ -1,6 +1,46 @@
 {
   "generatedAt": "2026-12-01T09:12:18.218Z",
   "articles": {
+    "ai-doc-gia-tren-video-quang-cao": {
+      "title": "When AI reads the right price for the wrong product",
+      "excerpt": "Check text, position and timing before approving a product video."
+    },
+    "ai-tach-canh-video-quang-cao": {
+      "title": "Did AI really find 18 shots in your ad?",
+      "excerpt": "Audit cuts, flash effects and dissolves before reporting editing pace."
+    },
+    "ai-do-thoi-luong-logo-nha-tai-tro": {
+      "title": "Three logos appear for five seconds. What should a sponsor report?",
+      "excerpt": "Merge overlapping detections to measure screen time and report placement exposure separately."
+    },
+    "ai-tim-canh-video-do-mrr": {
+      "title": "How useful is AI video search? Test it with MRR",
+      "excerpt": "Track the first usable clip for each query to compare two ways of searching a footage library."
+    },
+    "ban-do-nhiet-ai-du-doan-su-chu-y": {
+      "title": "A hot spot on the cap. Will anyone remember the perfume name?",
+      "excerpt": "Use predicted attention to plan a design test, then check whether people can read and recall the name."
+    },
+    "youtube-ctr-luot-hien-thi-va-luot-xem": {
+      "title": "Why total views divided by impressions gives the wrong YouTube CTR",
+      "excerpt": "Read the thumbnail funnel and separate external views before judging the cover image."
+    },
+    "thu-nghiem-anh-thu-nho-youtube-thoi-gian-xem": {
+      "title": "How can a YouTube thumbnail win with fewer clicks?",
+      "excerpt": "Compare watch time across two covers and decide what to do when the experiment has no clear winner."
+    },
+    "youtube-do-luot-nhap-man-hinh-ket-thuc": {
+      "title": "Few clicks on your YouTube end screen? Find the weak spot",
+      "excerpt": "Separate exposure from clicks before shortening the outro or replacing the suggested video."
+    },
+    "do-nhan-biet-thuong-hieu-khong-goi-y": {
+      "title": "Why ask about brand recall before showing a list?",
+      "excerpt": "Separate top-of-mind awareness, unaided recall and aided recognition in a short survey."
+    },
+    "kiem-tra-nhan-nham-bao-bi-thuong-hieu": {
+      "title": "Do shoppers remember the new pack or does every bottle look familiar?",
+      "excerpt": "Include unseen packages in a memory test to measure both hits and false alarms."
+    },
     "ai-phat-hien-ke-trong-kiem-tra-canh-bao": {
       "title": "Why does AI flag an empty shelf when stock remains?",
       "excerpt": "Audit shelf photos against floor checks and separate detection errors from replenishment delays."

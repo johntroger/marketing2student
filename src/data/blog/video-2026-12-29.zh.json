@@ -1,0 +1,44 @@
+{
+  "articles": {
+    "ai-doc-gia-tren-video-quang-cao": {
+      "title": "AI 读对价格却配错商品，如何检查？",
+      "excerpt": "发布商品视频前核对价格文字、位置和出现时间。"
+    },
+    "ai-tach-canh-video-quang-cao": {
+      "title": "AI 把广告分成了 18 个镜头，可信吗？",
+      "excerpt": "核对真实切点、闪光和叠化，避免误判剪辑节奏。"
+    },
+    "ai-do-thoi-luong-logo-nha-tai-tro": {
+      "title": "三个标志同时出现五秒，赞助报告该怎么算？",
+      "excerpt": "合并重叠的识别区间，分别统计品牌出镜时间与广告位曝光。"
+    },
+    "ai-tim-canh-video-do-mrr": {
+      "title": "AI 搜索视频片段好用吗？用 MRR 检验",
+      "excerpt": "记录每次搜索首个可用镜头的排名，比较两种素材检索方式。"
+    },
+    "ban-do-nhiet-ai-du-doan-su-chu-y": {
+      "title": "AI 热图聚焦瓶盖，顾客能记住香水名吗？",
+      "excerpt": "用预测注视区域设计实验，再检查受众能否读出并记住品牌名。"
+    },
+    "youtube-ctr-luot-hien-thi-va-luot-xem": {
+      "title": "为什么总观看次数除以展示次数算不出 YouTube 点击率？",
+      "excerpt": "先看缩略图展示漏斗，分清外部观看来源，再评价封面。"
+    },
+    "thu-nghiem-anh-thu-nho-youtube-thoi-gian-xem": {
+      "title": "为什么点击较少的 YouTube 缩略图也能胜出？",
+      "excerpt": "比较两种封面的观看时长，了解测试未分出胜负时如何处理。"
+    },
+    "youtube-do-luot-nhap-man-hinh-ket-thuc": {
+      "title": "YouTube 片尾画面点击少，应该改哪里？",
+      "excerpt": "分开分析元素展示和点击，再决定缩短结尾还是更换推荐视频。"
+    },
+    "do-nhan-biet-thuong-hieu-khong-goi-y": {
+      "title": "调查品牌认知时，为什么要先问再给名单？",
+      "excerpt": "用简短问卷区分第一提及、无提示回忆和提示识别。"
+    },
+    "kiem-tra-nhan-nham-bao-bi-thuong-hieu": {
+      "title": "顾客记得新包装，还是觉得每个瓶子都眼熟？",
+      "excerpt": "在记忆测试中加入未展示过的包装，同时记录正确识别和误认。"
+    }
+  }
+}

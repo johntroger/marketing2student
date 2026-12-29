@@ -1,4 +1,14 @@
 import { Article } from '../types';
+import { packRecognitionArticle } from './blog/packRecognition';
+import { bikeBrandRecallArticle } from './blog/bikeBrandRecall';
+import { ytEndCardArticle } from './blog/ytEndCard';
+import { ytCoverTrialArticle } from './blog/ytCoverTrial';
+import { ytImpressionBaseArticle } from './blog/ytImpressionBase';
+import { saliencyBottleArticle } from './blog/saliencyBottle';
+import { videoSearchRankArticle } from './blog/videoSearchRank';
+import { sponsorScreenTimeArticle } from './blog/sponsorScreenTime';
+import { shotBoundaryAuditArticle } from './blog/shotBoundaryAudit';
+import { videoPriceScanArticle } from './blog/videoPriceScan';
 import { storeVisitSalesArticle } from './blog/storeVisitSales';
 import { secondShopSalesArticle } from './blog/secondShopSales';
 import { geoLeadQualityArticle } from './blog/geoLeadQuality';
@@ -92,6 +102,16 @@ import { customerInterviewInsightArticle } from './blog/customerInterviewInsight
 import { discountProfitArticle } from './blog/discountProfit';
 
 export const articles: Article[] = [
+  packRecognitionArticle,
+  bikeBrandRecallArticle,
+  ytEndCardArticle,
+  ytCoverTrialArticle,
+  ytImpressionBaseArticle,
+  saliencyBottleArticle,
+  videoSearchRankArticle,
+  sponsorScreenTimeArticle,
+  shotBoundaryAuditArticle,
+  videoPriceScanArticle,
   storeVisitSalesArticle,
   secondShopSalesArticle,
   geoLeadQualityArticle,
