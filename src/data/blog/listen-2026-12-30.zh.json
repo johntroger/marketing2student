@@ -1,0 +1,44 @@
+{
+  "articles": {
+    "ai-loc-ten-thuong-hieu-trung-tu-thong-dung": {
+      "title": "品牌名与日常用词相同时，AI 如何统计提及量？",
+      "excerpt": "用一家与水果和颜色同名的咖啡店，检验社交聆听工具的筛选效果。"
+    },
+    "ai-nhan-dien-bot-gan-nham-nguoi-that": {
+      "title": "AI 标记为机器人的账号，都要从报告中删除吗？",
+      "excerpt": "估算真人账号被误判的数量，并对照筛选前后的活动结果。"
+    },
+    "ai-loc-bai-dang-gan-trung-jaccard": {
+      "title": "同一条通知被转发 200 次，代表多少种意见？",
+      "excerpt": "用杰卡德相似度归并近似重复文本，同时保留传播次数。"
+    },
+    "ai-phan-biet-cam-xuc-va-lap-truong": {
+      "title": "顾客在表扬还是反对？先让 AI 找准立场对象",
+      "excerpt": "汇总反馈前，区分文字情绪和对具体方案的支持程度。"
+    },
+    "ai-canh-bao-luot-nhac-thuong-hieu-tang-dot-bien": {
+      "title": "AI 提示品牌提及量增至三倍，需要升级处理吗？",
+      "excerpt": "选择可比时段并核查峰值来源，再决定是否通知传播团队。"
+    },
+    "youtube-unique-viewers-khong-cong-tung-video": {
+      "title": "为什么各视频独立观众数之和会超过频道总数？",
+      "excerpt": "用两个视频的重叠受众理解单条视频与频道层面的估算差异。"
+    },
+    "youtube-nguoi-xem-moi-thinh-thoang-thuong-xuyen": {
+      "title": "一晚看 20 条视频就算 YouTube 常客吗？",
+      "excerpt": "读懂三类观众，区分观看次数和回访月份。"
+    },
+    "youtube-livestream-nguoi-xem-dong-thoi": {
+      "title": "直播峰值达 2,000 人，产品介绍时有多少人在看？",
+      "excerpt": "按分钟查看同时在线人数，计算赞助环节的平均在线人数。"
+    },
+    "nguoi-ket-noi-giua-hai-cong-dong": {
+      "title": "谁把消息从一个社群带到了另一个社群？",
+      "excerpt": "追踪两个社团之间的分享，识别不显眼却能连接群体的成员。"
+    },
+    "thanh-vien-im-lang-trong-cong-dong": {
+      "title": "只读不发言的社群成员有收获吗？",
+      "excerpt": "区分安静阅读者与未回访者，观察评论之外的实际行动。"
+    }
+  }
+}

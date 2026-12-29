@@ -1,7 +1,407 @@
 {
-  "generatedAt": "2026-12-29T11:44:48.295Z",
-  "count": 240,
+  "generatedAt": "2026-12-29T21:52:28.659Z",
+  "count": 250,
   "items": [
+    {
+      "slug": "thanh-vien-im-lang-trong-cong-dong",
+      "title": "Thành viên chỉ đọc có nhận được giá trị từ cộng đồng?",
+      "categorySlug": "crm-trai-nghiem-khach-hang",
+      "quiz": {
+        "vi": {
+          "prompt": "Có 200 người mở tài liệu, trong đó 25 người bình luận. Bao nhiêu người đã mở nhưng không bình luận?",
+          "options": [
+            "175",
+            "225",
+            "25",
+            "150"
+          ],
+          "correctIndex": 0,
+          "explanation": "Trừ 25 người có cả hai hoạt động khỏi 200 người mở."
+        },
+        "en": {
+          "prompt": "Of 200 members who opened a resource, 25 also commented. How many opened it without commenting?",
+          "options": [
+            "175",
+            "225",
+            "25",
+            "150"
+          ],
+          "correctIndex": 0,
+          "explanation": "Subtract the 25 who did both from the 200 who opened it."
+        },
+        "zh": {
+          "prompt": "打开资料的 200 名成员中有 25 人也发表了评论。只打开而未评论的有多少人？",
+          "options": [
+            "175",
+            "225",
+            "25",
+            "150"
+          ],
+          "correctIndex": 0,
+          "explanation": "从 200 人中减去同时评论的 25 人。"
+        }
+      }
+    },
+    {
+      "slug": "nguoi-ket-noi-giua-hai-cong-dong",
+      "title": "Ai đưa thông tin từ cộng đồng này sang cộng đồng khác?",
+      "categorySlug": "social-video-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Hai nguồn ghi nhận 4 và 15 người mới, có 2 người trùng. Tổng số người mới riêng biệt là bao nhiêu?",
+          "options": [
+            "19",
+            "21",
+            "17",
+            "13"
+          ],
+          "correctIndex": 2,
+          "explanation": "Cộng 4 với 15 rồi trừ 2 người trùng."
+        },
+        "en": {
+          "prompt": "Two sources show 4 and 15 newcomers, with 2 in both. How many distinct newcomers are there?",
+          "options": [
+            "19",
+            "21",
+            "17",
+            "13"
+          ],
+          "correctIndex": 2,
+          "explanation": "Add 4 and 15, then subtract the 2 duplicates."
+        },
+        "zh": {
+          "prompt": "两个来源分别记录了 4 人和 15 名新成员，其中 2 人重复。共有多少名不同的新成员？",
+          "options": [
+            "19",
+            "21",
+            "17",
+            "13"
+          ],
+          "correctIndex": 2,
+          "explanation": "用 4 加 15，再减去重复的 2 人。"
+        }
+      }
+    },
+    {
+      "slug": "youtube-livestream-nguoi-xem-dong-thoi",
+      "title": "Livestream đạt đỉnh 2.000 người, bao nhiêu người thấy phần giới thiệu sản phẩm?",
+      "categorySlug": "social-video-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Ba phút có số người cùng xem trung bình lần lượt là 600, 900 và 750. Trung bình cả đoạn bằng bao nhiêu?",
+          "options": [
+            "2250",
+            "750",
+            "900",
+            "600"
+          ],
+          "correctIndex": 1,
+          "explanation": "Tổng ba mức là 2.250, chia đều cho ba phút."
+        },
+        "en": {
+          "prompt": "Three one-minute intervals average 600, 900 and 750 concurrent viewers. What is the combined average?",
+          "options": [
+            "2250",
+            "750",
+            "900",
+            "600"
+          ],
+          "correctIndex": 1,
+          "explanation": "Divide the sum of 2,250 by three equal minutes."
+        },
+        "zh": {
+          "prompt": "连续三分钟的平均同时在线人数分别为 600、900 和 750。整段平均是多少？",
+          "options": [
+            "2250",
+            "750",
+            "900",
+            "600"
+          ],
+          "correctIndex": 1,
+          "explanation": "将三个等长时段的数值相加得到 2,250，再除以 3。"
+        }
+      }
+    },
+    {
+      "slug": "youtube-nguoi-xem-moi-thinh-thoang-thuong-xuyen",
+      "title": "Xem 20 video trong một tối có thành người xem thường xuyên trên YouTube?",
+      "categorySlug": "social-video-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong 20.000 người xem tháng có 1.200 người thường xuyên. Tỷ trọng là bao nhiêu?",
+          "options": [
+            "6%",
+            "10%",
+            "12%",
+            "20%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Chia 1.200 cho 20.000 người xem tháng."
+        },
+        "en": {
+          "prompt": "Of 20,000 monthly viewers, 1,200 are regular viewers. What is their share?",
+          "options": [
+            "6%",
+            "10%",
+            "12%",
+            "20%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Divide 1,200 by the monthly audience of 20,000."
+        },
+        "zh": {
+          "prompt": "月度观众为 20,000 人，其中常看观众有 1,200 人。占比是多少？",
+          "options": [
+            "6%",
+            "10%",
+            "12%",
+            "20%"
+          ],
+          "correctIndex": 0,
+          "explanation": "用 1,200 除以月度观众总数 20,000。"
+        }
+      }
+    },
+    {
+      "slug": "youtube-unique-viewers-khong-cong-tung-video",
+      "title": "Vì sao cộng người xem riêng biệt từng video lại vượt số người xem kênh YouTube?",
+      "categorySlug": "social-video-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong một mẫu đếm chính xác, hai video có 800 và 600 người xem, trùng 250 người. Tổng số người khác nhau là bao nhiêu?",
+          "options": [
+            "1400",
+            "900",
+            "1050",
+            "1150"
+          ],
+          "correctIndex": 3,
+          "explanation": "Trừ 250 người được đếm hai lần khỏi tổng 1.400."
+        },
+        "en": {
+          "prompt": "In an exact count, two videos have 800 and 600 viewers with 250 in common. How many distinct viewers are there?",
+          "options": [
+            "1400",
+            "900",
+            "1050",
+            "1150"
+          ],
+          "correctIndex": 3,
+          "explanation": "Subtract the 250 counted twice from 1,400."
+        },
+        "zh": {
+          "prompt": "两条视频分别有 800 和 600 名观众，重叠 250 人。按精确人数计算，共有多少名不同观众？",
+          "options": [
+            "1400",
+            "900",
+            "1050",
+            "1150"
+          ],
+          "correctIndex": 3,
+          "explanation": "从 1,400 人次中减去重复的 250 人。"
+        }
+      }
+    },
+    {
+      "slug": "ai-canh-bao-luot-nhac-thuong-hieu-tang-dot-bien",
+      "title": "AI báo lượt nhắc thương hiệu tăng gấp ba, có cần báo động?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Từ mốc nền 250 lên 300 lượt nhắc, mức tăng tương đối là bao nhiêu?",
+          "options": [
+            "50%",
+            "16.7%",
+            "20%",
+            "120%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lấy 50 lượt tăng thêm chia cho mốc 250."
+        },
+        "en": {
+          "prompt": "Mentions rise from a baseline of 250 to 300. What is the relative increase?",
+          "options": [
+            "50%",
+            "16.7%",
+            "20%",
+            "120%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Divide the increase of 50 by the baseline of 250."
+        },
+        "zh": {
+          "prompt": "提及量从基准值 250 增至 300，相对增幅是多少？",
+          "options": [
+            "50%",
+            "16.7%",
+            "20%",
+            "120%"
+          ],
+          "correctIndex": 2,
+          "explanation": "用增加的 50 次除以基准值 250。"
+        }
+      }
+    },
+    {
+      "slug": "ai-phan-biet-cam-xuc-va-lap-truong",
+      "title": "Khách đang khen hay phản đối? Cách dạy AI đọc đúng lập trường",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Có 30 ý kiến ủng hộ và 20 phản đối. Trong nhóm nêu rõ lập trường, tỷ lệ ủng hộ là bao nhiêu?",
+          "options": [
+            "30%",
+            "60%",
+            "40%",
+            "50%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Chia 30 cho tổng 50 ý kiến có lập trường."
+        },
+        "en": {
+          "prompt": "There are 30 comments in favor and 20 against. What share of comments with a clear stance are in favor?",
+          "options": [
+            "30%",
+            "60%",
+            "40%",
+            "50%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Divide 30 by the 50 comments with a clear stance."
+        },
+        "zh": {
+          "prompt": "30 条评论支持，20 条反对。在立场明确的评论中，支持占多少？",
+          "options": [
+            "30%",
+            "60%",
+            "40%",
+            "50%"
+          ],
+          "correctIndex": 1,
+          "explanation": "用 30 除以立场明确的 50 条评论。"
+        }
+      }
+    },
+    {
+      "slug": "ai-loc-bai-dang-gan-trung-jaccard",
+      "title": "Một thông báo được đăng lại 200 lần, AI nên đếm mấy ý kiến?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Hai văn bản có 3 cụm chung trên 4 cụm phân biệt khi gộp lại. Điểm Jaccard là bao nhiêu?",
+          "options": [
+            "0.25",
+            "0.5",
+            "1",
+            "0.75"
+          ],
+          "correctIndex": 3,
+          "explanation": "Chia số cụm chung cho số cụm trong hợp hai tập."
+        },
+        "en": {
+          "prompt": "Two texts share 3 phrases and their union contains 4 distinct phrases. What is the Jaccard score?",
+          "options": [
+            "0.25",
+            "0.5",
+            "1",
+            "0.75"
+          ],
+          "correctIndex": 3,
+          "explanation": "Divide the intersection size by the union size."
+        },
+        "zh": {
+          "prompt": "两段文字共有 3 个相同短语，并集含 4 个不同短语。杰卡德相似度是多少？",
+          "options": [
+            "0.25",
+            "0.5",
+            "1",
+            "0.75"
+          ],
+          "correctIndex": 3,
+          "explanation": "用交集大小除以并集大小。"
+        }
+      }
+    },
+    {
+      "slug": "ai-nhan-dien-bot-gan-nham-nguoi-that",
+      "title": "AI gắn nhãn bot, có nên loại tài khoản khỏi báo cáo chiến dịch?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Có 40 tài khoản tự động và 10 người thật trong nhóm bị gắn cờ. Người thật chiếm bao nhiêu phần trăm nhóm đó?",
+          "options": [
+            "20%",
+            "10%",
+            "25%",
+            "80%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Có 10 người thật trong tổng số 50 tài khoản bị gắn cờ."
+        },
+        "en": {
+          "prompt": "A flagged group includes 40 automated accounts and 10 people. What share are people?",
+          "options": [
+            "20%",
+            "10%",
+            "25%",
+            "80%"
+          ],
+          "correctIndex": 0,
+          "explanation": "There are 10 people among 50 flagged accounts."
+        },
+        "zh": {
+          "prompt": "标记组中有 40 个自动账号和 10 个真人账号。真人账号占多少？",
+          "options": [
+            "20%",
+            "10%",
+            "25%",
+            "80%"
+          ],
+          "correctIndex": 0,
+          "explanation": "50 个被标记的账号中有 10 个真人账号。"
+        }
+      }
+    },
+    {
+      "slug": "ai-loc-ten-thuong-hieu-trung-tu-thong-dung",
+      "title": "AI đếm lượt nhắc thương hiệu thế nào khi tên trùng từ thông dụng?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "AI giữ 45 bài, trong đó 36 bài đúng thương hiệu. Tỷ lệ đúng trong danh sách giữ lại là bao nhiêu?",
+          "options": [
+            "90%",
+            "36%",
+            "80%",
+            "20%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Chia 36 bài đúng cho 45 bài được giữ."
+        },
+        "en": {
+          "prompt": "The filter keeps 45 posts and 36 mention the right brand. What is its precision?",
+          "options": [
+            "90%",
+            "36%",
+            "80%",
+            "20%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Divide the 36 correct posts by the 45 retained posts."
+        },
+        "zh": {
+          "prompt": "筛选器保留 45 条帖子，其中 36 条提到了目标品牌。查准率是多少？",
+          "options": [
+            "90%",
+            "36%",
+            "80%",
+            "20%"
+          ],
+          "correctIndex": 2,
+          "explanation": "用 36 条正确结果除以保留的 45 条。"
+        }
+      }
+    },
     {
       "slug": "nguong-mien-phi-van-chuyen-lai-tren-gio",
       "title": "Khách mua thêm để được miễn phí vận chuyển, cửa hàng có lãi hơn?",

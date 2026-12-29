@@ -1,0 +1,86 @@
+{
+  "mode": "ImageGen + original VNeconomics PNG, WebP 1280x720",
+  "info": [
+    {
+      "slug": "ai-loc-ten-thuong-hieu-trung-tu-thong-dung",
+      "prompt": "Wide landscape 16:9 full bleed polished editorial blog cover on social media marketing. A tiny magnifying glass framing a ripe bright orange, next to an orange-colored glass bottle and a miniature orange storefront, minimalist yellow studio still life with deep shadows. No text, no numbers, no branding. Keep lower right uncluttered for logo.",
+      "original": "exec-4e89dbef-53be-4cdc-bc36-a969f19f0584.png",
+      "final": "public/images/blog/ai-loc-ten-thuong-hieu-trung-tu-thong-dung.webp",
+      "bytes": 67106,
+      "quality": 90
+    },
+    {
+      "slug": "ai-nhan-dien-bot-gan-nham-nguoi-that",
+      "prompt": "Wide landscape 16:9 full bleed polished editorial blog cover on social media marketing. Editorial graphic poster robot mask held in front of a diverse crowd of illustrated people, geometric bold flat screen print teal coral cream. No text, no numbers, no branding. Keep lower right uncluttered for logo.",
+      "original": "exec-7e49dfa6-4c9e-4f7d-9e91-8fb6cfca488f.png",
+      "final": "public/images/blog/ai-nhan-dien-bot-gan-nham-nguoi-that.webp",
+      "bytes": 117632,
+      "quality": 90
+    },
+    {
+      "slug": "ai-loc-bai-dang-gan-trung-jaccard",
+      "prompt": "Wide landscape 16:9 full bleed polished editorial blog cover on social media marketing. Overhead realistic cyanotype print desk, many nearly identical blue paper speech bubble cutouts stacked neatly, one bright yellow original standing out, dramatic side light. No text, no numbers, no branding. Keep lower right uncluttered for logo.",
+      "original": "exec-cecb2d51-0a1b-436a-8d84-448354afce4d.png",
+      "final": "public/images/blog/ai-loc-bai-dang-gan-trung-jaccard.webp",
+      "bytes": 177098,
+      "quality": 85
+    },
+    {
+      "slug": "ai-phan-biet-cam-xuc-va-lap-truong",
+      "prompt": "Wide landscape 16:9 full bleed polished editorial blog cover on social media marketing. Two hands holding a green thumbs up and a red thumbs down on either side of a giant violet speech bubble, tactile felt toy craft on peach. No text, no numbers, no branding. Keep lower right uncluttered for logo.",
+      "original": "exec-728501d0-3275-425e-a5cb-f8bedb58c500.png",
+      "final": "public/images/blog/ai-phan-biet-cam-xuc-va-lap-truong.webp",
+      "bytes": 171430,
+      "quality": 90
+    },
+    {
+      "slug": "ai-canh-bao-luot-nhac-thuong-hieu-tang-dot-bien",
+      "prompt": "Wide landscape 16:9 full bleed polished editorial blog cover on social media marketing. Cinematic editorial data art, luminous smooth cobalt waves on dark midnight background with one dramatic orange spike rising above them, no axes. No text, no numbers, no branding. Keep lower right uncluttered for logo.",
+      "original": "exec-1788dcbf-2fa3-4c79-a044-776d32e4b5a7.png",
+      "final": "public/images/blog/ai-canh-bao-luot-nhac-thuong-hieu-tang-dot-bien.webp",
+      "bytes": 54802,
+      "quality": 90
+    },
+    {
+      "slug": "youtube-unique-viewers-khong-cong-tung-video",
+      "prompt": "Wide landscape 16:9 full bleed polished editorial blog cover on social media marketing. Three stacked phone screens show the same small sailboat at sunset, one young adult viewer from behind, painterly editorial gouache. No text, no numbers, no branding. Keep lower right uncluttered for logo.",
+      "original": "exec-819c09d4-a111-4dda-8ee6-ffb49aef726a.png",
+      "final": "public/images/blog/youtube-unique-viewers-khong-cong-tung-video.webp",
+      "bytes": 166358,
+      "quality": 85
+    },
+    {
+      "slug": "youtube-nguoi-xem-moi-thinh-thoang-thuong-xuyen",
+      "prompt": "Wide landscape 16:9 full bleed polished editorial blog cover on social media marketing. Vintage screenprint of calendar pages flipping across a desk, recurring round stamps of one smiling face on teal dates, dark green cream and vermilion. No text, no numbers, no branding. Keep lower right uncluttered for logo.",
+      "original": "exec-7c5db15e-ecb1-4642-b1fc-a733dff2a53e.png",
+      "final": "public/images/blog/youtube-nguoi-xem-moi-thinh-thoang-thuong-xuyen.webp",
+      "bytes": 191260,
+      "quality": 80
+    },
+    {
+      "slug": "youtube-livestream-nguoi-xem-dong-thoi",
+      "prompt": "Wide landscape 16:9 full bleed polished editorial blog cover on social media marketing. Dynamic isometric miniature live streaming studio with microphone under red light and rows of little audience avatars arriving and departing via doors, mint background. No text, no numbers, no branding. Keep lower right uncluttered for logo.",
+      "original": "exec-ae463cbe-4420-42d6-b3aa-ffe99ae42a17.png",
+      "final": "public/images/blog/youtube-livestream-nguoi-xem-dong-thoi.webp",
+      "bytes": 143988,
+      "quality": 90
+    },
+    {
+      "slug": "nguoi-ket-noi-giua-hai-cong-dong",
+      "prompt": "Wide landscape 16:9 full bleed polished editorial blog cover on social media marketing. Surreal wide bright aerial photo two islands of colorful tiny houses linked only by one thin red pedestrian bridge above turquoise water. No text, no numbers, no branding. Keep lower right uncluttered for logo.",
+      "original": "exec-6607d760-c8fb-49af-8a73-5769437058d7.png",
+      "final": "public/images/blog/nguoi-ket-noi-giua-hai-cong-dong.webp",
+      "bytes": 203366,
+      "quality": 85
+    },
+    {
+      "slug": "thanh-vien-im-lang-trong-cong-dong",
+      "prompt": "Wide landscape 16:9 full bleed polished editorial blog cover on social media marketing. Warm hand painted watercolor scene of a small book club with one participant in foreground quietly listening with an open notebook while others talk, mustard chairs and leafy window. No text, no numbers, no branding. Keep lower right uncluttered for logo.",
+      "original": "exec-8a06462e-d0b4-4a78-a221-4a9ac08abc0b.png",
+      "final": "public/images/blog/thanh-vien-im-lang-trong-cong-dong.webp",
+      "bytes": 178528,
+      "quality": 80
+    }
+  ],
+  "review": "Đã xem 10 ảnh sau nén tại kích thước thẻ. Logo gốc ở góc phải dưới."
+}

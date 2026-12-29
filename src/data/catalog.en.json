@@ -1,6 +1,46 @@
 {
   "generatedAt": "2026-12-01T09:12:18.218Z",
   "articles": {
+    "ai-loc-ten-thuong-hieu-trung-tu-thong-dung": {
+      "title": "How can AI count brand mentions when the name is an everyday word?",
+      "excerpt": "Audit a listening filter with examples involving a cafe, a fruit and a color that share a name."
+    },
+    "ai-nhan-dien-bot-gan-nham-nguoi-that": {
+      "title": "Should you exclude every account an AI tool flags as a bot?",
+      "excerpt": "Estimate false positives and compare campaign results before and after filtering."
+    },
+    "ai-loc-bai-dang-gan-trung-jaccard": {
+      "title": "When one post is repeated 200 times, how many opinions are there?",
+      "excerpt": "Use Jaccard similarity to group near duplicates while preserving sharing activity."
+    },
+    "ai-phan-biet-cam-xuc-va-lap-truong": {
+      "title": "Praise or opposition? Teach AI to identify the target first",
+      "excerpt": "Separate emotional tone from support for a specific proposal before summarizing feedback."
+    },
+    "ai-canh-bao-luot-nhac-thuong-hieu-tang-dot-bien": {
+      "title": "AI reports three times as many mentions. Should you escalate?",
+      "excerpt": "Use a comparable time window and inspect the source of the spike before escalating an alert."
+    },
+    "youtube-unique-viewers-khong-cong-tung-video": {
+      "title": "Why do unique viewers across videos add up to more than the channel total?",
+      "excerpt": "Use overlapping audiences to understand the difference between video and channel estimates."
+    },
+    "youtube-nguoi-xem-moi-thinh-thoang-thuong-xuyen": {
+      "title": "Do 20 videos in one night make a regular YouTube viewer?",
+      "excerpt": "Read the three audience segments and distinguish viewing frequency from months of return visits."
+    },
+    "youtube-livestream-nguoi-xem-dong-thoi": {
+      "title": "The stream peaked at 2,000 viewers. Who saw the product segment?",
+      "excerpt": "Read concurrent viewers by minute and average the actual sponsor window."
+    },
+    "nguoi-ket-noi-giua-hai-cong-dong": {
+      "title": "Who carries a message from one community to another?",
+      "excerpt": "Trace shares between two clubs to identify less visible members who connect them."
+    },
+    "thanh-vien-im-lang-trong-cong-dong": {
+      "title": "Do silent readers get value from a community?",
+      "excerpt": "Separate quiet readers from absent members and track a useful action beyond posting."
+    },
     "ai-phan-loai-san-pham-dung-nganh-sai-nhom": {
       "title": "How to score AI that gets the department right but the category wrong",
       "excerpt": "Measure accuracy at each level to find products that disappear when shoppers narrow their search."
