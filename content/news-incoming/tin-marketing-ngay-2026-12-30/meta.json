@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-marketing-ngay-2026-12-30",
+  "published_at": "2026-12-30T08:30:00+07:00",
+  "reading_minutes": 6,
+  "author_name": "Marketing2Student Editorial Team",
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-30",
+    "period_range": { "from": "2026-12-30", "to": "2026-12-30" },
+    "focus_tags": ["thuong-mai-dien-tu-social", "thuong-hieu-chien-dich", "ai-martech"],
+    "kpi_strip": [
+      {
+        "label": { "vi": "Doanh thu Richy trên Shopee dịp 12/12", "en": "Richy Shopee revenue on 12.12", "zh": "Richy在Shopee双12期间销售额" },
+        "value": "8.3x",
+        "change": { "vi": "So với cùng kỳ năm trước (số liệu thương hiệu)", "en": "Versus a year earlier (brand-reported)", "zh": "同比（品牌方数据）" },
+        "trend": "up"
+      },
+      {
+        "label": { "vi": "Người dùng mạng xã hội toàn cầu", "en": "Global social media users", "zh": "全球社交媒体用户" },
+        "value": "5.81B",
+        "change": { "vi": "+2,7% YoY, 69,7% dân số (SEJ)", "en": "+2.7% YoY, 69.7% of population (SEJ)", "zh": "同比+2.7%，占全球人口69.7%（SEJ）" },
+        "trend": "up"
+      },
+      {
+        "label": { "vi": "Nhà quảng cáo mất tín hiệu truy vấn tìm kiếm", "en": "Advertisers losing search query signal", "zh": "搜索查询数据信号丢失的广告主" },
+        "value": "39%",
+        "change": { "vi": "Do AI agent; dữ liệu chuyển đổi chỉ 19% (IAB)", "en": "Due to AI agents; conversion data 19% (IAB)", "zh": "因AI代理所致；转化数据为19%（IAB）" },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "sej-social-ad-reach-dec-2026",
+      "type": "horizontal_bar",
+      "title": {
+        "vi": "Tiềm năng tiếp cận quảng cáo của năm nền tảng mạng xã hội, 12/2026",
+        "en": "Potential ad reach of five social platforms, December 2026",
+        "zh": "2026年12月五大社交平台潜在广告触达规模"
+      },
+      "subtitle": {
+        "vi": "YouTube và Snapchat chỉ báo cáo ở một số thị trường chọn lọc nên không so sánh tuyệt đối",
+        "en": "YouTube and Snapchat report ad reach for selected markets only, so comparisons are indicative",
+        "zh": "YouTube与Snapchat仅披露部分市场的广告触达，数据仅供参考对比"
+      },
+      "unit": { "vi": "tỷ người", "en": "billion people", "zh": "十亿人" },
+      "x_labels": {
+        "vi": ["YouTube", "TikTok", "Facebook", "Instagram", "Snapchat"],
+        "en": ["YouTube", "TikTok", "Facebook", "Instagram", "Snapchat"],
+        "zh": ["YouTube", "TikTok", "Facebook", "Instagram", "Snapchat"]
+      },
+      "series": [
+        {
+          "name": { "vi": "Tiềm năng tiếp cận quảng cáo", "en": "Potential ad reach", "zh": "潜在广告触达" },
+          "values": [2.77, 2.33, 2.32, 1.96, 0.749]
+        }
+      ],
+      "source": {
+        "vi": "Search Engine Journal, Top 10 Social Media Sites & Platforms (12/2026), đăng 29/12/2026",
+        "en": "Search Engine Journal, Top 10 Social Media Sites & Platforms (December 2026), published December 29, 2026",
+        "zh": "Search Engine Journal《2026年12月十大社交媒体平台》，2026年12月29日发布"
+      },
+      "as_of": "2026-12-29"
+    }
+  ],
+  "title": {
+    "vi": "Tin Marketing 30/12: Richy và PL Clothing đẩy livestream Tết, AI agent làm mờ dữ liệu quảng cáo",
+    "en": "Marketing news, Dec 30: Richy and PL Clothing scale Tet livestreams as AI agents blur ad data",
+    "zh": "12月30日营销简报：Richy与PL Clothing发力春节直播，AI代理令广告数据变模糊"
+  },
+  "excerpt": {
+    "vi": "Richy báo doanh thu Shopee dịp 12/12 tăng 8,3 lần, PL Clothing dồn lực cho áo dài Tết; quốc tế có 5,81 tỷ người dùng mạng xã hội và 39% nhà quảng cáo mất tín hiệu truy vấn do AI agent.",
+    "en": "Richy reports Shopee 12.12 revenue up 8.3x and PL Clothing focuses on Tet ao dai; globally, social users reach 5.81 billion and 39% of advertisers lose search-query signal to AI agents.",
+    "zh": "Richy称Shopee双12期间销售额增长8.3倍，PL Clothing主推春节奥黛；国际方面，社交媒体用户达58.1亿，39%的广告主因AI代理丢失搜索查询信号。"
+  },
+  "tldr": {
+    "vi": "Hai thương hiệu Việt chia sẻ cách dùng livestream, video ngắn và nhà sáng tạo nội dung để đón Tết 2027 trên Shopee, với số liệu do chính doanh nghiệp công bố. Ở quốc tế, Search Engine Journal ghi nhận 5,81 tỷ người dùng mạng xã hội, còn báo cáo IAB cho thấy 39% nhà quảng cáo mất tín hiệu truy vấn tìm kiếm vì AI agent.",
+    "en": "Two Vietnamese brands describe how livestreams, short video and creators drive their Tet 2027 plans on Shopee, using company-reported figures. Globally, Search Engine Journal counts 5.81 billion social media users, while an IAB report finds 39% of advertisers losing search-query signal to AI agents.",
+    "zh": "两家越南品牌介绍如何借助直播、短视频与内容创作者在Shopee备战2027年春节，数据均为企业自报。国际方面，Search Engine Journal统计全球社交媒体用户达58.1亿，IAB报告显示39%的广告主因AI代理丢失搜索查询信号。"
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "Số liệu tăng 8,3 lần của Richy có phải là số liệu độc lập không?",
+        "a": "Không. Đây là kết quả do đại diện Richy cung cấp cho VnExpress, nên cần hiểu là số liệu do thương hiệu tự báo cáo và chưa được bên thứ ba kiểm toán."
+      },
+      {
+        "q": "AI agent ảnh hưởng đến dữ liệu quảng cáo ở khâu nào nhiều nhất?",
+        "a": "Theo IAB và Advertiser Perceptions, dữ liệu truy vấn tìm kiếm bị ảnh hưởng nhiều nhất (39% người ra quyết định đo lường báo mất tín hiệu), trong khi dữ liệu chuyển đổi chỉ bị ảnh hưởng ở mức 19%."
+      }
+    ],
+    "en": [
+      {
+        "q": "Is Richy's 8.3x growth figure independently verified?",
+        "a": "No. It was provided by a Richy representative to VnExpress, so it should be read as brand-reported and not audited by a third party."
+      },
+      {
+        "q": "Where do AI agents hurt advertising data most?",
+        "a": "According to the IAB and Advertiser Perceptions, search query data is hit hardest, with 39% of measurement decision-makers reporting signal loss, versus 19% for conversion data."
+      }
+    ],
+    "zh": [
+      {
+        "q": "Richy的8.3倍增长数据是否经过独立核实？",
+        "a": "没有。该数据由Richy代表向VnExpress提供，应视为品牌自报数据，未经第三方审计。"
+      },
+      {
+        "q": "AI代理对广告数据影响最大的环节是什么？",
+        "a": "据IAB与Advertiser Perceptions调研，搜索查询数据受影响最大（39%的衡量决策者报告信号丢失），转化数据则为19%。"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Theo báo cáo IAB và Advertiser Perceptions, loại dữ liệu nào bị nhà quảng cáo báo mất tín hiệu nhiều nhất do AI agent?",
+      "options": ["Dữ liệu truy vấn tìm kiếm (39%)", "Dữ liệu chuyển đổi (19%)", "Dữ liệu doanh thu cuối ngày"],
+      "correctIndex": 0,
+      "explanation": "39% người ra quyết định đo lường báo mất tín hiệu truy vấn tìm kiếm, cao hơn mức 19% của dữ liệu chuyển đổi.",
+      "diagnosticTag": "ai-agent-measurement"
+    },
+    "en": {
+      "prompt": "According to the IAB and Advertiser Perceptions report, which data type did advertisers most often report losing to AI agents?",
+      "options": ["Search query data (39%)", "Conversion data (19%)", "End-of-day revenue data"],
+      "correctIndex": 0,
+      "explanation": "39% of measurement decision-makers reported losing search query signal, higher than the 19% for conversion data.",
+      "diagnosticTag": "ai-agent-measurement"
+    },
+    "zh": {
+      "prompt": "根据IAB与Advertiser Perceptions报告，广告主因AI代理丢失最多的是哪类数据？",
+      "options": ["搜索查询数据（39%）", "转化数据（19%）", "日终收入数据"],
+      "correctIndex": 0,
+      "explanation": "39%的衡量决策者报告搜索查询信号丢失，高于转化数据的19%。",
+      "diagnosticTag": "ai-agent-measurement"
+    }
+  },
+  "citations": {
+    "vi": [
+      { "publisher": "VnExpress", "title": "Chiến lược tăng trưởng của Richy và PL Clothing trên sàn thương mại điện tử", "url": "https://vnexpress.net/chien-luoc-tang-truong-cua-richy-va-pl-clothing-tren-san-thuong-mai-dien-tu-5161104.html", "accessed_at": "2026-12-30" },
+      { "publisher": "Search Engine Journal", "title": "The Top 10 Social Media Sites & Platforms (December 2026)", "url": "https://www.searchenginejournal.com/social-media/the-top-10-social-media-sites-platforms/", "accessed_at": "2026-12-30" },
+      { "publisher": "Marketing Dive", "title": "AI agents obscure advertisers' view into customer journey data: report", "url": "https://www.marketingdive.com/news/ai-agents-obscure-advertisers-view-into-customer-journey-data-report/876282/", "accessed_at": "2026-12-30" },
+      { "publisher": "Quân Sư Marketing", "title": "Workshop Marketing cho lãnh đạo – sáng 06/01/2027, TP.HCM", "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky", "accessed_at": "2026-12-30" },
+      { "publisher": "MM Research", "title": "Hội thảo: Lập kế hoạch kinh doanh 2027 với AI", "url": "https://mmresearch.vn/hoi-thao/", "accessed_at": "2026-12-30" }
+    ],
+    "en": [
+      { "publisher": "VnExpress", "title": "Growth strategies of Richy and PL Clothing on e-commerce platforms", "url": "https://vnexpress.net/chien-luoc-tang-truong-cua-richy-va-pl-clothing-tren-san-thuong-mai-dien-tu-5161104.html", "accessed_at": "2026-12-30" },
+      { "publisher": "Search Engine Journal", "title": "The Top 10 Social Media Sites & Platforms (December 2026)", "url": "https://www.searchenginejournal.com/social-media/the-top-10-social-media-sites-platforms/", "accessed_at": "2026-12-30" },
+      { "publisher": "Marketing Dive", "title": "AI agents obscure advertisers' view into customer journey data: report", "url": "https://www.marketingdive.com/news/ai-agents-obscure-advertisers-view-into-customer-journey-data-report/876282/", "accessed_at": "2026-12-30" },
+      { "publisher": "Quan Su Marketing", "title": "Marketing for Leaders workshop - January 6, 2027, Ho Chi Minh City", "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky", "accessed_at": "2026-12-30" },
+      { "publisher": "MM Research", "title": "Webinar: 2027 Business Planning with AI", "url": "https://mmresearch.vn/hoi-thao/", "accessed_at": "2026-12-30" }
+    ],
+    "zh": [
+      { "publisher": "VnExpress", "title": "Richy与PL Clothing在电商平台的增长策略", "url": "https://vnexpress.net/chien-luoc-tang-truong-cua-richy-va-pl-clothing-tren-san-thuong-mai-dien-tu-5161104.html", "accessed_at": "2026-12-30" },
+      { "publisher": "Search Engine Journal", "title": "2026年12月十大社交媒体网站与平台", "url": "https://www.searchenginejournal.com/social-media/the-top-10-social-media-sites-platforms/", "accessed_at": "2026-12-30" },
+      { "publisher": "Marketing Dive", "title": "AI代理让广告主难以看清客户旅程数据：报告", "url": "https://www.marketingdive.com/news/ai-agents-obscure-advertisers-view-into-customer-journey-data-report/876282/", "accessed_at": "2026-12-30" },
+      { "publisher": "Quan Su Marketing", "title": "领导者营销工作坊（2027年1月6日，胡志明市）", "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky", "accessed_at": "2026-12-30" },
+      { "publisher": "MM Research", "title": "2027年AI商业规划线上研讨会", "url": "https://mmresearch.vn/hoi-thao/", "accessed_at": "2026-12-30" }
+    ]
+  },
+  "seo": {
+    "title": {
+      "vi": "Tin Marketing 30/12: Richy và PL Clothing đẩy livestream Tết, AI agent làm mờ dữ liệu quảng cáo",
+      "en": "Marketing news, Dec 30: Richy and PL Clothing scale Tet livestreams as AI agents blur ad data",
+      "zh": "12月30日营销简报：Richy与PL Clothing发力春节直播，AI代理令广告数据变模糊"
+    },
+    "description": {
+      "vi": "Richy báo doanh thu Shopee dịp 12/12 tăng 8,3 lần, PL Clothing dồn lực cho áo dài Tết; quốc tế có 5,81 tỷ người dùng mạng xã hội và 39% nhà quảng cáo mất tín hiệu truy vấn do AI agent.",
+      "en": "Richy reports Shopee 12.12 revenue up 8.3x and PL Clothing focuses on Tet ao dai; globally, social users reach 5.81 billion and 39% of advertisers lose search-query signal to AI agents.",
+      "zh": "Richy称Shopee双12期间销售额增长8.3倍，PL Clothing主推春节奥黛；国际方面，社交媒体用户达58.1亿，39%的广告主因AI代理丢失搜索查询信号。"
+    }
+  }
+}

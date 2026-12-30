@@ -1,7 +1,106 @@
 {
-  "generated_at": "2026-12-29T00:26:09.236Z",
-  "count": 20,
+  "generated_at": "2026-12-30T01:10:56.692Z",
+  "count": 21,
   "items": [
+    {
+      "slug": "tin-marketing-ngay-2026-12-30",
+      "published_at": "2026-12-30T08:30:00+07:00",
+      "reading_minutes": 6,
+      "author_name": "Marketing2Student Editorial Team",
+      "cadence": "daily",
+      "period_key": "2026-12-30",
+      "period_range": {
+        "from": "2026-12-30",
+        "to": "2026-12-30"
+      },
+      "focus_tags": [
+        "thuong-mai-dien-tu-social",
+        "thuong-hieu-chien-dich",
+        "ai-martech"
+      ],
+      "chart_count": 1,
+      "vi": {
+        "title": "Tin Marketing 30/12: Richy và PL Clothing đẩy livestream Tết, AI agent làm mờ dữ liệu quảng cáo",
+        "excerpt": "Richy báo doanh thu Shopee dịp 12/12 tăng 8,3 lần, PL Clothing dồn lực cho áo dài Tết; quốc tế có 5,81 tỷ người dùng mạng xã hội và 39% nhà quảng cáo mất tín hiệu truy vấn do AI agent.",
+        "tldr": "Hai thương hiệu Việt chia sẻ cách dùng livestream, video ngắn và nhà sáng tạo nội dung để đón Tết 2027 trên Shopee, với số liệu do chính doanh nghiệp công bố. Ở quốc tế, Search Engine Journal ghi nhận 5,81 tỷ người dùng mạng xã hội, còn báo cáo IAB cho thấy 39% nhà quảng cáo mất tín hiệu truy vấn tìm kiếm vì AI agent.",
+        "seo_title": "Tin Marketing 30/12: Richy và PL Clothing đẩy livestream Tết, AI agent làm mờ dữ liệu quảng cáo",
+        "seo_description": "Richy báo doanh thu Shopee dịp 12/12 tăng 8,3 lần, PL Clothing dồn lực cho áo dài Tết; quốc tế có 5,81 tỷ người dùng mạng xã hội và 39% nhà quảng cáo mất tín hiệu truy vấn do AI agent.",
+        "kpi_strip": [
+          {
+            "label": "Doanh thu Richy trên Shopee dịp 12/12",
+            "value": "8.3x",
+            "change": "So với cùng kỳ năm trước (số liệu thương hiệu)",
+            "trend": "up"
+          },
+          {
+            "label": "Người dùng mạng xã hội toàn cầu",
+            "value": "5.81B",
+            "change": "+2,7% YoY, 69,7% dân số (SEJ)",
+            "trend": "up"
+          },
+          {
+            "label": "Nhà quảng cáo mất tín hiệu truy vấn tìm kiếm",
+            "value": "39%",
+            "change": "Do AI agent; dữ liệu chuyển đổi chỉ 19% (IAB)",
+            "trend": "down"
+          }
+        ]
+      },
+      "en": {
+        "title": "Marketing news, Dec 30: Richy and PL Clothing scale Tet livestreams as AI agents blur ad data",
+        "excerpt": "Richy reports Shopee 12.12 revenue up 8.3x and PL Clothing focuses on Tet ao dai; globally, social users reach 5.81 billion and 39% of advertisers lose search-query signal to AI agents.",
+        "tldr": "Two Vietnamese brands describe how livestreams, short video and creators drive their Tet 2027 plans on Shopee, using company-reported figures. Globally, Search Engine Journal counts 5.81 billion social media users, while an IAB report finds 39% of advertisers losing search-query signal to AI agents.",
+        "seo_title": "Marketing news, Dec 30: Richy and PL Clothing scale Tet livestreams as AI agents blur ad data",
+        "seo_description": "Richy reports Shopee 12.12 revenue up 8.3x and PL Clothing focuses on Tet ao dai; globally, social users reach 5.81 billion and 39% of advertisers lose search-query signal to AI agents.",
+        "kpi_strip": [
+          {
+            "label": "Richy Shopee revenue on 12.12",
+            "value": "8.3x",
+            "change": "Versus a year earlier (brand-reported)",
+            "trend": "up"
+          },
+          {
+            "label": "Global social media users",
+            "value": "5.81B",
+            "change": "+2.7% YoY, 69.7% of population (SEJ)",
+            "trend": "up"
+          },
+          {
+            "label": "Advertisers losing search query signal",
+            "value": "39%",
+            "change": "Due to AI agents; conversion data 19% (IAB)",
+            "trend": "down"
+          }
+        ]
+      },
+      "zh": {
+        "title": "12月30日营销简报：Richy与PL Clothing发力春节直播，AI代理令广告数据变模糊",
+        "excerpt": "Richy称Shopee双12期间销售额增长8.3倍，PL Clothing主推春节奥黛；国际方面，社交媒体用户达58.1亿，39%的广告主因AI代理丢失搜索查询信号。",
+        "tldr": "两家越南品牌介绍如何借助直播、短视频与内容创作者在Shopee备战2027年春节，数据均为企业自报。国际方面，Search Engine Journal统计全球社交媒体用户达58.1亿，IAB报告显示39%的广告主因AI代理丢失搜索查询信号。",
+        "seo_title": "12月30日营销简报：Richy与PL Clothing发力春节直播，AI代理令广告数据变模糊",
+        "seo_description": "Richy称Shopee双12期间销售额增长8.3倍，PL Clothing主推春节奥黛；国际方面，社交媒体用户达58.1亿，39%的广告主因AI代理丢失搜索查询信号。",
+        "kpi_strip": [
+          {
+            "label": "Richy在Shopee双12期间销售额",
+            "value": "8.3x",
+            "change": "同比（品牌方数据）",
+            "trend": "up"
+          },
+          {
+            "label": "全球社交媒体用户",
+            "value": "5.81B",
+            "change": "同比+2.7%，占全球人口69.7%（SEJ）",
+            "trend": "up"
+          },
+          {
+            "label": "搜索查询数据信号丢失的广告主",
+            "value": "39%",
+            "change": "因AI代理所致；转化数据为19%（IAB）",
+            "trend": "down"
+          }
+        ]
+      }
+    },
     {
       "slug": "tin-marketing-ngay-2026-12-29",
       "published_at": "2026-12-29T07:35:00+07:00",
