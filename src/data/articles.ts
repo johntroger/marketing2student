@@ -1,4 +1,14 @@
 import { Article } from '../types';
+import { taskTimeFailureArticle } from './blog/taskTimeFailure';
+import { navigationFirstClickArticle } from './blog/navigationFirstClick';
+import { gaUsersOverlapArticle } from './blog/gaUsersOverlap';
+import { midnightVisitArticle } from './blog/midnightVisit';
+import { gaBounceCheckArticle } from './blog/gaBounceCheck';
+import { gaPurchaseWindowArticle } from './blog/gaPurchaseWindow';
+import { channelShapleyArticle } from './blog/channelShapley';
+import { permutationSignalsArticle } from './blog/permutationSignals';
+import { pageTransitionArticle } from './blog/pageTransition';
+import { earlyCartIntentArticle } from './blog/earlyCartIntent';
 import { quietMembersArticle } from './blog/quietMembers';
 import { communityBridgeArticle } from './blog/communityBridge';
 import { streamPeakArticle } from './blog/streamPeak';
@@ -132,6 +142,16 @@ import { customerInterviewInsightArticle } from './blog/customerInterviewInsight
 import { discountProfitArticle } from './blog/discountProfit';
 
 export const articles: Article[] = [
+  taskTimeFailureArticle,
+  navigationFirstClickArticle,
+  gaUsersOverlapArticle,
+  midnightVisitArticle,
+  gaBounceCheckArticle,
+  gaPurchaseWindowArticle,
+  channelShapleyArticle,
+  permutationSignalsArticle,
+  pageTransitionArticle,
+  earlyCartIntentArticle,
   quietMembersArticle,
   communityBridgeArticle,
   streamPeakArticle,

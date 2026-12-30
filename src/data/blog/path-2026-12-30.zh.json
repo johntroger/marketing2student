@@ -1,0 +1,44 @@
+{
+  "articles": {
+    "ai-du-doan-mua-hang-sau-ba-luot-nhap": {
+      "title": "点击三次后，AI 能预测顾客会购买吗？",
+      "excerpt": "确定预测时点并与简单规则比较，判断购买信号是否足够早。"
+    },
+    "ai-du-doan-trang-tiep-theo-markov": {
+      "title": "预测下一页需要记住多少步？",
+      "excerpt": "建立页面转移表，检验加入上一页信息能否改善链接推荐。"
+    },
+    "ai-giai-thich-du-doan-hoan-vi-bien": {
+      "title": "AI 根据哪些信号预测购买？试着打乱一列数据",
+      "excerpt": "观察置换特征后预测评分的变化，区分模型依赖和因果影响。"
+    },
+    "shapley-phan-bo-dong-gop-kenh-marketing": {
+      "title": "邮件还是搜索带来收入？用夏普利值分配贡献",
+      "excerpt": "手算两种渠道加入顺序，理解渠道协同时模型收入的分配方法。"
+    },
+    "ga4-ai-xac-suat-mua-hang-bay-ngay": {
+      "title": "为什么部分用户没有 GA4 七天购买概率？",
+      "excerpt": "区分低概率和缺少预测，在使用预测受众前计算覆盖率。"
+    },
+    "ga4-ty-le-thoat-phien-tuong-tac": {
+      "title": "只看一页就离开，GA4 一定算跳出吗？",
+      "excerpt": "结合时长、关键事件和浏览次数判断落地页跳出率。"
+    },
+    "ga4-phien-qua-nua-dem": {
+      "title": "顾客深夜访问并在零点后购买，GA4 算几次会话？",
+      "excerpt": "用三个时间点区分报告日期变化和新会话开始。"
+    },
+    "ga4-nguoi-dung-moi-va-quay-lai-bi-trung": {
+      "title": "为什么 GA4 新用户与回访用户之和会超过总用户数？",
+      "excerpt": "追踪三名访客的会话，理解同一用户如何在报告期内同时进入两组。"
+    },
+    "kiem-thu-luot-nhap-dau-tien-dieu-huong": {
+      "title": "顾客想换货时，第一下会点哪里？",
+      "excerpt": "设计导航测试，区分入口选择错误与后续流程障碍。"
+    },
+    "do-thoi-gian-hoan-thanh-tac-vu-ux": {
+      "title": "新版界面真的更快，还是只有熟练用户能完成？",
+      "excerpt": "同时查看完成用时与放弃率，再决定采用哪个网站版本。"
+    }
+  }
+}

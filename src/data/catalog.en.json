@@ -1,6 +1,46 @@
 {
   "generatedAt": "2026-12-01T09:12:18.218Z",
   "articles": {
+    "ai-du-doan-mua-hang-sau-ba-luot-nhap": {
+      "title": "Can AI predict a purchase after three clicks?",
+      "excerpt": "Choose a prediction point and compare against a simple rule to see whether buying signals arrive early enough."
+    },
+    "ai-du-doan-trang-tiep-theo-markov": {
+      "title": "How much history helps predict the next page?",
+      "excerpt": "Build a transition table and check whether the previous page helps select a useful next link."
+    },
+    "ai-giai-thich-du-doan-hoan-vi-bien": {
+      "title": "Which signals does a purchase model rely on? Shuffle one column",
+      "excerpt": "Read changes in prediction quality after permuting a feature and distinguish model reliance from causal impact."
+    },
+    "shapley-phan-bo-dong-gop-kenh-marketing": {
+      "title": "Email or search? Split modeled revenue with Shapley values",
+      "excerpt": "Calculate both channel orders to see how shared gains are divided when channels interact."
+    },
+    "ga4-ai-xac-suat-mua-hang-bay-ngay": {
+      "title": "Why are some users missing a seven-day purchase probability in GA4?",
+      "excerpt": "Separate low scores from missing predictions and measure coverage before using a predictive audience."
+    },
+    "ga4-ty-le-thoat-phien-tuong-tac": {
+      "title": "Does a single page visit always count as a bounce in GA4?",
+      "excerpt": "Check time, key events and page views before interpreting a landing page bounce rate."
+    },
+    "ga4-phien-qua-nua-dem": {
+      "title": "A visit starts at 11:58 PM and converts after midnight. How many GA4 sessions is that?",
+      "excerpt": "Reconstruct a short timeline to distinguish a new reporting date from a new session."
+    },
+    "ga4-nguoi-dung-moi-va-quay-lai-bi-trung": {
+      "title": "Why can new and returning users add up to more than total GA4 users?",
+      "excerpt": "Follow three visitors across sessions to see how one person can belong to both groups in a reporting period."
+    },
+    "kiem-thu-luot-nhap-dau-tien-dieu-huong": {
+      "title": "Where do shoppers click first when they want an exchange?",
+      "excerpt": "Design a navigation test that separates a wrong first turn from friction later in the process."
+    },
+    "do-thoi-gian-hoan-thanh-tac-vu-ux": {
+      "title": "Is the new design faster or are only expert users finishing?",
+      "excerpt": "Compare completion time with abandonment before choosing a website design."
+    },
     "ai-loc-ten-thuong-hieu-trung-tu-thong-dung": {
       "title": "How can AI count brand mentions when the name is an everyday word?",
       "excerpt": "Audit a listening filter with examples involving a cafe, a fruit and a color that share a name."

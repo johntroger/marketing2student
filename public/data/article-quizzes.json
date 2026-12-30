@@ -1,7 +1,407 @@
 {
-  "generatedAt": "2026-12-29T21:52:28.659Z",
-  "count": 250,
+  "generatedAt": "2026-12-29T22:09:25.048Z",
+  "count": 260,
   "items": [
+    {
+      "slug": "do-thoi-gian-hoan-thanh-tac-vu-ux",
+      "title": "Giao diện mới nhanh hơn hay chỉ còn người giỏi làm xong?",
+      "categorySlug": "nghien-cuu-thi-truong",
+      "quiz": {
+        "vi": {
+          "prompt": "Năm người làm xong sau trung bình 50 giây và năm người bỏ sau trung bình 20 giây. Trung bình toàn nhóm là bao nhiêu giây?",
+          "options": [
+            "35",
+            "20",
+            "50",
+            "70"
+          ],
+          "correctIndex": 0,
+          "explanation": "Hai nhóm bằng nhau nên lấy trung bình của 50 và 20."
+        },
+        "en": {
+          "prompt": "Five people finish in 50 seconds on average and five stop early after 20 seconds on average. What is the overall mean in seconds?",
+          "options": [
+            "35",
+            "20",
+            "50",
+            "70"
+          ],
+          "correctIndex": 0,
+          "explanation": "The groups are equally sized, so average 50 and 20."
+        },
+        "zh": {
+          "prompt": "五人平均用 50 秒完成，另五人平均在 20 秒后放弃。全组平均用时是多少秒？",
+          "options": [
+            "35",
+            "20",
+            "50",
+            "70"
+          ],
+          "correctIndex": 0,
+          "explanation": "两组人数相同，取 50 和 20 的平均值。"
+        }
+      }
+    },
+    {
+      "slug": "kiem-thu-luot-nhap-dau-tien-dieu-huong",
+      "title": "Khách nhấp vào đâu đầu tiên khi muốn đổi hàng?",
+      "categorySlug": "nghien-cuu-thi-truong",
+      "quiz": {
+        "vi": {
+          "prompt": "Có 20 người tham gia, 12 người nhấp đúng ngay. Tỷ lệ chọn đúng ở lượt đầu bằng bao nhiêu?",
+          "options": [
+            "70%",
+            "50%",
+            "60%",
+            "40%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Chia 12 lần chọn đúng đầu tiên cho 20 người tham gia."
+        },
+        "en": {
+          "prompt": "Of 20 participants, 12 chose a valid path on their first click. What was the first-click success rate?",
+          "options": [
+            "70%",
+            "50%",
+            "60%",
+            "40%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Divide the 12 correct first choices by 20 participants."
+        },
+        "zh": {
+          "prompt": "20 名参与者中有 12 人首次点击就选对路径。首次点击成功率是多少？",
+          "options": [
+            "70%",
+            "50%",
+            "60%",
+            "40%"
+          ],
+          "correctIndex": 2,
+          "explanation": "用首次选对的 12 人除以 20 名参与者。"
+        }
+      }
+    },
+    {
+      "slug": "ga4-nguoi-dung-moi-va-quay-lai-bi-trung",
+      "title": "Vì sao người dùng mới cộng người quay lại vượt tổng người dùng GA4?",
+      "categorySlug": "do-luong-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Hai nhóm có 120 và 90 người, với 30 người chung. Hợp của hai nhóm có bao nhiêu người?",
+          "options": [
+            "210",
+            "180",
+            "240",
+            "150"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lấy 210 trừ 30 người trùng."
+        },
+        "en": {
+          "prompt": "Two groups contain 120 and 90 users, including 30 in both. How many distinct users are in their union?",
+          "options": [
+            "210",
+            "180",
+            "240",
+            "150"
+          ],
+          "correctIndex": 1,
+          "explanation": "Subtract the 30 duplicates from 210."
+        },
+        "zh": {
+          "prompt": "两组分别有 120 人和 90 人，其中 30 人重叠。并集共有多少人？",
+          "options": [
+            "210",
+            "180",
+            "240",
+            "150"
+          ],
+          "correctIndex": 1,
+          "explanation": "用 210 减去重复的 30 人。"
+        }
+      }
+    },
+    {
+      "slug": "ga4-phien-qua-nua-dem",
+      "title": "Khách vào lúc 23 giờ 58 và mua sau nửa đêm, GA4 tính mấy phiên?",
+      "categorySlug": "do-luong-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Ba thao tác cách nhau bốn phút, đi qua nửa đêm trên cùng trình duyệt với ngưỡng mặc định và nhận diện liên tục. GA4 ghi mấy phiên?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "correctIndex": 0,
+          "explanation": "Đổi ngày không tạo phiên mới khi hai khoảng nghỉ đều chỉ bốn phút."
+        },
+        "en": {
+          "prompt": "Three events occur four minutes apart across midnight with continuous identity and the default timeout. How many GA4 sessions result?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "correctIndex": 0,
+          "explanation": "Midnight does not reset the session and both gaps are only four minutes."
+        },
+        "zh": {
+          "prompt": "同一用户连续跨过午夜，每隔四分钟操作一次，共三次，使用默认超时设置。GA4 记录几次会话？",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "correctIndex": 0,
+          "explanation": "午夜不会重置会话，两次间隔都只有四分钟。"
+        }
+      }
+    },
+    {
+      "slug": "ga4-ty-le-thoat-phien-tuong-tac",
+      "title": "Khách chỉ xem một trang rồi rời đi, GA4 có tính là thoát?",
+      "categorySlug": "do-luong-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Một trang có tỷ lệ tương tác 75% trong GA4. Tỷ lệ thoát là bao nhiêu?",
+          "options": [
+            "75%",
+            "50%",
+            "15%",
+            "25%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Tỷ lệ thoát bằng 100% trừ tỷ lệ tương tác."
+        },
+        "en": {
+          "prompt": "A page has a GA4 engagement rate of 75%. What is its bounce rate?",
+          "options": [
+            "75%",
+            "50%",
+            "15%",
+            "25%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Subtract the engagement rate from 100%."
+        },
+        "zh": {
+          "prompt": "某页面的 GA4 互动率为 75%，跳出率是多少？",
+          "options": [
+            "75%",
+            "50%",
+            "15%",
+            "25%"
+          ],
+          "correctIndex": 3,
+          "explanation": "用 100% 减去互动率。"
+        }
+      }
+    },
+    {
+      "slug": "ga4-ai-xac-suat-mua-hang-bay-ngay",
+      "title": "GA4 dự báo xác suất mua trong bảy ngày, vì sao có người không có điểm?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong 10.000 người dùng có 6.000 người có dự báo. Độ phủ dự báo là bao nhiêu?",
+          "options": [
+            "40%",
+            "15%",
+            "60%",
+            "9%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lấy 6.000 người có điểm chia cho 10.000 người trong báo cáo."
+        },
+        "en": {
+          "prompt": "A report includes 10,000 users and 6,000 have predictions. What is prediction coverage?",
+          "options": [
+            "40%",
+            "15%",
+            "60%",
+            "9%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Divide the 6,000 scored users by all 10,000 users."
+        },
+        "zh": {
+          "prompt": "报告有 10,000 名用户，其中 6,000 人有预测值。预测覆盖率是多少？",
+          "options": [
+            "40%",
+            "15%",
+            "60%",
+            "9%"
+          ],
+          "correctIndex": 2,
+          "explanation": "用有预测的 6,000 人除以全部 10,000 人。"
+        }
+      }
+    },
+    {
+      "slug": "shapley-phan-bo-dong-gop-kenh-marketing",
+      "title": "Email hay tìm kiếm tạo doanh thu? Thử chia phần đóng góp bằng Shapley",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Email đóng góp 30 triệu khi vào trước và 50 triệu khi vào sau. Giá trị Shapley của email tính bằng triệu đồng là bao nhiêu?",
+          "options": [
+            "20",
+            "40",
+            "50",
+            "80"
+          ],
+          "correctIndex": 1,
+          "explanation": "Hai thứ tự có trọng số bằng nhau nên lấy trung bình 30 và 50."
+        },
+        "en": {
+          "prompt": "Email adds 30 million when first and 50 million when second. What is its Shapley value in millions?",
+          "options": [
+            "20",
+            "40",
+            "50",
+            "80"
+          ],
+          "correctIndex": 1,
+          "explanation": "Both orders have equal weight, so average 30 and 50."
+        },
+        "zh": {
+          "prompt": "邮件渠道先加入时增加 30 万，后加入时增加 50 万。夏普利值是多少万？",
+          "options": [
+            "20",
+            "40",
+            "50",
+            "80"
+          ],
+          "correctIndex": 1,
+          "explanation": "两种顺序权重相同，取 30 和 50 的平均值。"
+        }
+      }
+    },
+    {
+      "slug": "ai-giai-thich-du-doan-hoan-vi-bien",
+      "title": "AI dựa vào tín hiệu nào để đoán khách mua? Thử xáo trộn một cột",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Tỷ lệ trong nhóm đầu giảm từ 32% xuống 26%. Mức giảm tính bằng điểm phần trăm là bao nhiêu?",
+          "options": [
+            "26",
+            "18.75",
+            "58",
+            "6"
+          ],
+          "correctIndex": 3,
+          "explanation": "Lấy 32 trừ 26."
+        },
+        "en": {
+          "prompt": "The purchase rate in the top group drops from 32% to 26%. How many percentage points did it fall?",
+          "options": [
+            "26",
+            "18.75",
+            "58",
+            "6"
+          ],
+          "correctIndex": 3,
+          "explanation": "Subtract 26 from 32."
+        },
+        "zh": {
+          "prompt": "排名靠前组的购买率从 32% 降至 26%，下降了多少个百分点？",
+          "options": [
+            "26",
+            "18.75",
+            "58",
+            "6"
+          ],
+          "correctIndex": 3,
+          "explanation": "用 32 减去 26。"
+        }
+      }
+    },
+    {
+      "slug": "ai-du-doan-trang-tiep-theo-markov",
+      "title": "AI đoán trang khách sẽ mở tiếp theo, cần nhớ mấy bước trước đó?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong 20 lượt đến từ trang bảo hành có 14 lượt đi tới trang địa chỉ. Tỷ lệ trên cả 20 lượt là bao nhiêu?",
+          "options": [
+            "70%",
+            "14%",
+            "60%",
+            "80%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Chia 14 cho 20, kể cả những lượt kết thúc phiên."
+        },
+        "en": {
+          "prompt": "Of 20 visits from the warranty page, 14 continued to the store locator. What share of all 20 visits is that?",
+          "options": [
+            "70%",
+            "14%",
+            "60%",
+            "80%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Divide 14 by 20, including visits that ended there."
+        },
+        "zh": {
+          "prompt": "来自保修页的 20 次访问中，有 14 次随后进入门店查询页。占全部访问的多少？",
+          "options": [
+            "70%",
+            "14%",
+            "60%",
+            "80%"
+          ],
+          "correctIndex": 0,
+          "explanation": "用 14 除以全部 20 次访问。"
+        }
+      }
+    },
+    {
+      "slug": "ai-du-doan-mua-hang-sau-ba-luot-nhap",
+      "title": "Sau ba lượt nhấp, AI đã có thể đoán khách sẽ mua hàng?",
+      "categorySlug": "ai-marketing",
+      "quiz": {
+        "vi": {
+          "prompt": "Trong 150 phiên AI chọn có 36 phiên mua. Tỷ lệ mua trong nhóm được chọn là bao nhiêu?",
+          "options": [
+            "20%",
+            "36%",
+            "24%",
+            "4%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lấy 36 chia cho 150 phiên được chọn."
+        },
+        "en": {
+          "prompt": "The model selected 150 sessions and 36 ended in a purchase. What was the purchase rate in that group?",
+          "options": [
+            "20%",
+            "36%",
+            "24%",
+            "4%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Divide 36 by the 150 selected sessions."
+        },
+        "zh": {
+          "prompt": "模型选出 150 次会话，其中 36 次产生购买。该组购买率是多少？",
+          "options": [
+            "20%",
+            "36%",
+            "24%",
+            "4%"
+          ],
+          "correctIndex": 2,
+          "explanation": "用 36 除以选出的 150 次会话。"
+        }
+      }
+    },
     {
       "slug": "thanh-vien-im-lang-trong-cong-dong",
       "title": "Thành viên chỉ đọc có nhận được giá trị từ cộng đồng?",
