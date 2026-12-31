@@ -1,7 +1,107 @@
 {
-  "generated_at": "2026-12-30T01:10:56.692Z",
-  "count": 21,
+  "generated_at": "2026-12-31T00:48:08.189Z",
+  "count": 22,
   "items": [
+    {
+      "slug": "tin-marketing-ngay-2026-12-31",
+      "published_at": "2026-12-31T08:00:00+07:00",
+      "reading_minutes": 6,
+      "author_name": "Marketing2Student Editorial Team",
+      "cadence": "daily",
+      "period_key": "2026-12-31",
+      "period_range": {
+        "from": "2026-12-31",
+        "to": "2026-12-31"
+      },
+      "focus_tags": [
+        "thi-truong-tieu-dung",
+        "quang-cao-truyen-thong",
+        "thuong-hieu-chien-dich",
+        "ai-martech"
+      ],
+      "chart_count": 1,
+      "vi": {
+        "title": "Tin Marketing 31/12: Phát động “Hàng Việt vì người Việt”, TTTM hút khách và bản đồ quảng cáo 2027",
+        "excerpt": "Bộ Công Thương phát động chương trình “Hàng Việt vì người Việt” 2026–2030; TTTM TP.HCM và Hà Nội lấp đầy 90%–92% trong khi Google và dentsu định hình lộ trình quảng cáo 2027.",
+        "tldr": "Khép lại năm 2026, Bộ Công Thương phát động chương trình “Hàng Việt vì người Việt” 2026–2030 hướng vào chất lượng và minh bạch xuất xứ, còn báo cáo ngày 31/12 cho thấy TTTM tại TP.HCM (92%) và Hà Nội (90%) vượt trội nhà phố. Ở quốc tế, Google Marketing Platform mở rộng Commerce Media Suite cùng Gemini cho năm 2027, trong khi dentsu dự báo chi tiêu quảng cáo toàn cầu tăng 5,5% năm 2027.",
+        "seo_title": "Tin Marketing 31/12: Phát động “Hàng Việt vì người Việt”, TTTM hút khách và bản đồ quảng cáo 2027",
+        "seo_description": "Bộ Công Thương phát động chương trình “Hàng Việt vì người Việt” 2026–2030; TTTM TP.HCM và Hà Nội lấp đầy 90%–92% trong khi Google và dentsu định hình lộ trình quảng cáo 2027.",
+        "kpi_strip": [
+          {
+            "label": "Công suất thuê TTTM TP.HCM (Q3)",
+            "value": "92%",
+            "change": "Hà Nội đạt 90% (Savills Việt Nam)",
+            "trend": "up"
+          },
+          {
+            "label": "Chi tiêu quảng cáo toàn cầu 2026",
+            "value": "$1.06T",
+            "change": "+5,0% năm 2026, +5,5% năm 2027 (dentsu)",
+            "trend": "up"
+          },
+          {
+            "label": "Thị phần quảng cáo số toàn cầu",
+            "value": "69%",
+            "change": "56 thị trường; 75% do thuật toán vào 2028",
+            "trend": "up"
+          }
+        ]
+      },
+      "en": {
+        "title": "Marketing news, Dec 31: Vietnam local-brand push, mall occupancy and 2027 ad outlook",
+        "excerpt": "Vietnam's MOIT launches the 2026–2030 Vietnamese Goods program; HCMC and Hanoi malls hold 90%–92% occupancy while Google and dentsu frame 2027 ad planning.",
+        "tldr": "Closing 2026, Vietnam's Ministry of Industry and Trade launched its 2026–2030 local-goods program focused on quality and origin transparency, while December 31 data show HCMC (92%) and Hanoi (90%) malls outperforming streetfront retail. Globally, Google Marketing Platform expanded its Commerce Media Suite and Gemini tools for 2027 as dentsu forecasts 5.5% global ad spend growth in 2027.",
+        "seo_title": "Marketing news, Dec 31: Vietnam local-brand push, mall occupancy and 2027 ad outlook",
+        "seo_description": "Vietnam's MOIT launches the 2026–2030 Vietnamese Goods program; HCMC and Hanoi malls hold 90%–92% occupancy while Google and dentsu frame 2027 ad planning.",
+        "kpi_strip": [
+          {
+            "label": "HCMC modern retail occupancy (Q3)",
+            "value": "92%",
+            "change": "Hanoi at 90% (Savills Vietnam)",
+            "trend": "up"
+          },
+          {
+            "label": "Global ad spend forecast 2026",
+            "value": "$1.06T",
+            "change": "+5.0% in 2026, +5.5% in 2027 (dentsu)",
+            "trend": "up"
+          },
+          {
+            "label": "Global digital ad spend share",
+            "value": "69%",
+            "change": "56 markets; 75% algorithmic by 2028",
+            "trend": "up"
+          }
+        ]
+      },
+      "zh": {
+        "title": "12月31日营销简报：越南启动本土品牌计划、商场出租率领跑与2027广告展望",
+        "excerpt": "越南工贸部启动2026–2030年“越南货为越南人”计划；胡志明市与河内商场出租率达90%–92%，Google与dentsu勾勒2027年广告布局。",
+        "tldr": "2026年收官之际，越南工贸部启动聚焦品质与溯源的2026–2030年“越南货为越南人”计划，12月31日数据显示胡志明市（92%）与河内（90%）购物中心明显跑赢街铺。国际方面，Google Marketing Platform推出面向2027年的商业媒体与Gemini更新，dentsu预计2027年全球广告支出增长5.5%。",
+        "seo_title": "12月31日营销简报：越南启动本土品牌计划、商场出租率领跑与2027广告展望",
+        "seo_description": "越南工贸部启动2026–2030年“越南货为越南人”计划；胡志明市与河内商场出租率达90%–92%，Google与dentsu勾勒2027年广告布局。",
+        "kpi_strip": [
+          {
+            "label": "胡志明市现代零售出租率（Q3）",
+            "value": "92%",
+            "change": "河内为90%（Savills越南）",
+            "trend": "up"
+          },
+          {
+            "label": "2026年全球广告支出预测",
+            "value": "$1.06T",
+            "change": "2026年+5.0%，2027年+5.5%（dentsu）",
+            "trend": "up"
+          },
+          {
+            "label": "全球数字广告支出占比",
+            "value": "69%",
+            "change": "56个市场；2028年75%由算法驱动",
+            "trend": "up"
+          }
+        ]
+      }
+    },
     {
       "slug": "tin-marketing-ngay-2026-12-30",
       "published_at": "2026-12-30T08:30:00+07:00",

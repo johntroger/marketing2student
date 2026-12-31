@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-marketing-ngay-2026-12-31",
+  "published_at": "2026-12-31T08:00:00+07:00",
+  "reading_minutes": 6,
+  "author_name": "Marketing2Student Editorial Team",
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-31",
+    "period_range": {
+      "from": "2026-12-31",
+      "to": "2026-12-31"
+    },
+    "focus_tags": [
+      "thi-truong-tieu-dung",
+      "quang-cao-truyen-thong",
+      "thuong-hieu-chien-dich",
+      "ai-martech"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Công suất thuê TTTM TP.HCM (Q3)",
+          "en": "HCMC modern retail occupancy (Q3)",
+          "zh": "胡志明市现代零售出租率（Q3）"
+        },
+        "value": "92%",
+        "change": {
+          "vi": "Hà Nội đạt 90% (Savills Việt Nam)",
+          "en": "Hanoi at 90% (Savills Vietnam)",
+          "zh": "河内为90%（Savills越南）"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Chi tiêu quảng cáo toàn cầu 2026",
+          "en": "Global ad spend forecast 2026",
+          "zh": "2026年全球广告支出预测"
+        },
+        "value": "$1.06T",
+        "change": {
+          "vi": "+5,0% năm 2026, +5,5% năm 2027 (dentsu)",
+          "en": "+5.0% in 2026, +5.5% in 2027 (dentsu)",
+          "zh": "2026年+5.0%，2027年+5.5%（dentsu）"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Thị phần quảng cáo số toàn cầu",
+          "en": "Global digital ad spend share",
+          "zh": "全球数字广告支出占比"
+        },
+        "value": "69%",
+        "change": {
+          "vi": "56 thị trường; 75% do thuật toán vào 2028",
+          "en": "56 markets; 75% algorithmic by 2028",
+          "zh": "56个市场；2028年75%由算法驱动"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "dentsu-global-ad-spend-growth-2025-2027",
+      "type": "bar",
+      "title": {
+        "vi": "Tăng trưởng chi tiêu quảng cáo toàn cầu (dentsu) so với GDP 2026 (IMF)",
+        "en": "Global ad spend growth (dentsu) versus 2026 global GDP forecast (IMF)",
+        "zh": "全球广告支出增速（dentsu）与2026年全球GDP预测（IMF）对比"
+      },
+      "subtitle": {
+        "vi": "56 thị trường theo báo cáo cập nhật giữa năm của dentsu; đơn vị: % so với cùng kỳ",
+        "en": "56 markets from dentsu's midyear forecast update; unit: % year over year",
+        "zh": "dentsu年中预测更新覆盖56个市场；单位：同比增长%"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%",
+        "zh": "%"
+      },
+      "x_labels": {
+        "vi": [
+          "Quảng cáo 2025",
+          "Quảng cáo 2026 (dự báo)",
+          "Quảng cáo 2027 (dự báo)",
+          "GDP toàn cầu 2026 (IMF)"
+        ],
+        "en": [
+          "Ad spend 2025",
+          "Ad spend 2026 (forecast)",
+          "Ad spend 2027 (forecast)",
+          "Global GDP 2026 (IMF)"
+        ],
+        "zh": [
+          "2025年广告支出",
+          "2026年广告支出（预测）",
+          "2027年广告支出（预测）",
+          "2026年全球GDP（IMF）"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Tốc độ tăng trưởng",
+            "en": "Growth rate",
+            "zh": "增长率"
+          },
+          "values": [
+            5.8,
+            5.0,
+            5.5,
+            3.1
+          ]
+        }
+      ],
+      "source": {
+        "vi": "dentsu Global Ad Spend Forecasts (cập nhật giữa năm 2026) và IMF",
+        "en": "dentsu Global Ad Spend Forecasts (2026 midyear update) and IMF",
+        "zh": "dentsu全球广告支出预测（2026年年中更新）与IMF"
+      },
+      "as_of": "2026-05-27"
+    }
+  ],
+  "title": {
+    "vi": "Tin Marketing 31/12: Phát động “Hàng Việt vì người Việt”, TTTM hút khách và bản đồ quảng cáo 2027",
+    "en": "Marketing news, Dec 31: Vietnam local-brand push, mall occupancy and 2027 ad outlook",
+    "zh": "12月31日营销简报：越南启动本土品牌计划、商场出租率领跑与2027广告展望"
+  },
+  "excerpt": {
+    "vi": "Bộ Công Thương phát động chương trình “Hàng Việt vì người Việt” 2026–2030; TTTM TP.HCM và Hà Nội lấp đầy 90%–92% trong khi Google và dentsu định hình lộ trình quảng cáo 2027.",
+    "en": "Vietnam's MOIT launches the 2026–2030 Vietnamese Goods program; HCMC and Hanoi malls hold 90%–92% occupancy while Google and dentsu frame 2027 ad planning.",
+    "zh": "越南工贸部启动2026–2030年“越南货为越南人”计划；胡志明市与河内商场出租率达90%–92%，Google与dentsu勾勒2027年广告布局。"
+  },
+  "tldr": {
+    "vi": "Khép lại năm 2026, Bộ Công Thương phát động chương trình “Hàng Việt vì người Việt” 2026–2030 hướng vào chất lượng và minh bạch xuất xứ, còn báo cáo ngày 31/12 cho thấy TTTM tại TP.HCM (92%) và Hà Nội (90%) vượt trội nhà phố. Ở quốc tế, Google Marketing Platform mở rộng Commerce Media Suite cùng Gemini cho năm 2027, trong khi dentsu dự báo chi tiêu quảng cáo toàn cầu tăng 5,5% năm 2027.",
+    "en": "Closing 2026, Vietnam's Ministry of Industry and Trade launched its 2026–2030 local-goods program focused on quality and origin transparency, while December 31 data show HCMC (92%) and Hanoi (90%) malls outperforming streetfront retail. Globally, Google Marketing Platform expanded its Commerce Media Suite and Gemini tools for 2027 as dentsu forecasts 5.5% global ad spend growth in 2027.",
+    "zh": "2026年收官之际，越南工贸部启动聚焦品质与溯源的2026–2030年“越南货为越南人”计划，12月31日数据显示胡志明市（92%）与河内（90%）购物中心明显跑赢街铺。国际方面，Google Marketing Platform推出面向2027年的商业媒体与Gemini更新，dentsu预计2027年全球广告支出增长5.5%。"
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "Vì sao trung tâm thương mại tại TP.HCM và Hà Nội giữ tỷ lệ lấp đầy cao hơn nhà phố?",
+        "a": "Theo Nhà đầu tư (31/12) dẫn Savills và CBRE, TTTM có hệ sinh thái đồng bộ gồm bãi đỗ xe, an ninh, sự kiện và nhu cầu mạnh từ F&B, giải trí, còn nhà phố phải tự hút khách và chịu áp lực lớn từ thương mại điện tử ở ngành thời trang, mỹ phẩm."
+      },
+      {
+        "q": "Google Commerce Media Suite mới trong Display & Video 360 giúp marketer làm gì?",
+        "a": "Theo Google (16/12/2026), công cụ này giúp tiếp cận khách hàng có ý định mua cao từ các mạng bán lẻ như Walmart Connect, Costco, Kroger Precision Marketing trên YouTube và CTV, kèm đo lường khép kín đến cấp độ mã sản phẩm (SKU)."
+      }
+    ],
+    "en": [
+      {
+        "q": "Why are malls in Ho Chi Minh City and Hanoi outperforming streetfront shops?",
+        "a": "According to Nha Dau Tu (Dec 31) citing Savills and CBRE, malls offer integrated parking, security, events and strong F&B and entertainment demand, whereas streetfront shops face self-funded marketing costs and heavy e-commerce pressure in fashion and cosmetics."
+      },
+      {
+        "q": "What does Google's Commerce Media Suite in Display & Video 360 enable?",
+        "a": "Per Google (Dec 16, 2026), it lets advertisers reach high-intent shoppers from retail networks such as Walmart Connect, Costco and Kroger Precision Marketing across YouTube and CTV with closed-loop, SKU-level measurement."
+      }
+    ],
+    "zh": [
+      {
+        "q": "为何胡志明市与河内的购物中心表现优于传统街铺？",
+        "a": "据Nha Dau Tu（12月31日）援引Savills和CBRE分析，购物中心具备停车、安保与营销活动配套，且餐饮娱乐需求旺盛；而传统街铺需自行获客，并在服饰美妆领域面临电商的直接冲击。"
+      },
+      {
+        "q": "Google在Display & Video 360中的Commerce Media Suite有什么作用？",
+        "a": "据Google（2026年12月16日）介绍，该套件可帮助广告主在YouTube和CTV上触达来自Walmart Connect、Costco及Kroger Precision Marketing的高意向购物者，并提供SKU级闭环效果衡量。"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Theo dữ liệu quý III của Savills Việt Nam được Nhà đầu tư dẫn ngày 31/12/2026, công suất thuê mặt bằng bán lẻ hiện đại tại TP.HCM và Hà Nội lần lượt là bao nhiêu?",
+      "options": [
+        "92% tại TP.HCM và 90% tại Hà Nội",
+        "90% tại TP.HCM và 92% tại Hà Nội",
+        "75% tại TP.HCM và 69% tại Hà Nội"
+      ],
+      "correctIndex": 0,
+      "explanation": "Savills ghi nhận công suất thuê mặt bằng bán lẻ hiện đại quý III đạt 92% tại TP.HCM (gần 1,6 triệu m2) và 90% tại Hà Nội (xấp xỉ 1,8 triệu m2).",
+      "diagnosticTag": "retail-channel-structure"
+    },
+    "en": {
+      "prompt": "According to Savills Vietnam Q3 data cited by Nha Dau Tu on December 31, 2026, what were modern retail occupancy rates in Ho Chi Minh City and Hanoi?",
+      "options": [
+        "92% in Ho Chi Minh City and 90% in Hanoi",
+        "90% in Ho Chi Minh City and 92% in Hanoi",
+        "75% in Ho Chi Minh City and 69% in Hanoi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Savills reported Q3 modern retail occupancy at 92% in Ho Chi Minh City (nearly 1.6 million sqm) and 90% in Hanoi (roughly 1.8 million sqm).",
+      "diagnosticTag": "retail-channel-structure"
+    },
+    "zh": {
+      "prompt": "根据Nha Dau Tu于2026年12月31日援引的Savills越南三季度数据，胡志明市与河内现代零售物业的出租率分别是多少？",
+      "options": [
+        "胡志明市92%，河内90%",
+        "胡志明市90%，河内92%",
+        "胡志明市75%，河内69%"
+      ],
+      "correctIndex": 0,
+      "explanation": "Savills数据显示，三季度胡志明市现代零售出租率为92%（约160万平方米），河内为90%（约180万平方米）。",
+      "diagnosticTag": "retail-channel-structure"
+    }
+  },
+  "citations": {
+    "vi": [
+      {
+        "publisher": "Báo Tin tức / TTXVN",
+        "title": "Hàng Việt chinh phục người tiêu dùng bằng chất lượng, uy tín",
+        "url": "https://baotintuc.vn/hang-viet-phai-chinh-phuc-nguoi-tieu-dung-bang-chat-luong-va-uy-tin-post1415060.html",
+        "accessed_at": "2026-12-31"
+      },
+      {
+        "publisher": "Tạp chí Nhà đầu tư",
+        "title": "Dòng chảy mặt bằng bán lẻ: Sự đối lập của nhà phố và trung tâm thương mại",
+        "url": "https://nhadautu.vn/dong-chay-mat-bang-ban-le-su-doi-lap-cua-nha-pho-va-trung-tam-thuong-mai-d109668.html",
+        "accessed_at": "2026-12-31"
+      },
+      {
+        "publisher": "Google Blog",
+        "title": "Drive more ROI in 2027 with December's Google Marketing Platform Drop",
+        "url": "https://blog.google/products/marketingplatform/360/google-marketing-platform-drop-december-2026/",
+        "accessed_at": "2026-12-31"
+      },
+      {
+        "publisher": "dentsu",
+        "title": "dentsu Global Ad Spend Forecasts (2026 Midyear Update)",
+        "url": "https://insight.dentsu.com/ad-spend-dec-2026/",
+        "accessed_at": "2026-12-31"
+      },
+      {
+        "publisher": "Quân Sư Marketing",
+        "title": "Workshop Marketing cho lãnh đạo – sáng 06/01/2027, TP.HCM",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2026-12-31"
+      },
+      {
+        "publisher": "MM Research",
+        "title": "Hội thảo: Lập kế hoạch kinh doanh 2027 với AI",
+        "url": "https://mmresearch.vn/hoi-thao/",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "Bao Tin tuc / Vietnam News Agency",
+        "title": "Vietnamese goods win over consumers through quality and trust",
+        "url": "https://baotintuc.vn/hang-viet-phai-chinh-phuc-nguoi-tieu-dung-bang-chat-luong-va-uy-tin-post1415060.html",
+        "accessed_at": "2026-12-31"
+      },
+      {
+        "publisher": "Nha Dau Tu",
+        "title": "Retail space trends: The contrast between streetfront shops and malls",
+        "url": "https://nhadautu.vn/dong-chay-mat-bang-ban-le-su-doi-lap-cua-nha-pho-va-trung-tam-thuong-mai-d109668.html",
+        "accessed_at": "2026-12-31"
+      },
+      {
+        "publisher": "Google Blog",
+        "title": "Drive more ROI in 2027 with December's Google Marketing Platform Drop",
+        "url": "https://blog.google/products/marketingplatform/360/google-marketing-platform-drop-december-2026/",
+        "accessed_at": "2026-12-31"
+      },
+      {
+        "publisher": "dentsu",
+        "title": "dentsu Global Ad Spend Forecasts (2026 Midyear Update)",
+        "url": "https://insight.dentsu.com/ad-spend-dec-2026/",
+        "accessed_at": "2026-12-31"
+      },
+      {
+        "publisher": "Quan Su Marketing",
+        "title": "Marketing for Leaders workshop - January 6, 2027, Ho Chi Minh City",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2026-12-31"
+      },
+      {
+        "publisher": "MM Research",
+        "title": "Webinar: 2027 Business Planning with AI",
+        "url": "https://mmresearch.vn/hoi-thao/",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "越通社新闻报 (Bao Tin tuc)",
+        "title": "越南商品以品质与信誉赢得消费者信赖",
+        "url": "https://baotintuc.vn/hang-viet-phai-chinh-phuc-nguoi-tieu-dung-bang-chat-luong-va-uy-tin-post1415060.html",
+        "accessed_at": "2026-12-31"
+      },
+      {
+        "publisher": "投资者杂志 (Nha Dau Tu)",
+        "title": "零售物业流向：传统街铺与购物中心的分化",
+        "url": "https://nhadautu.vn/dong-chay-mat-bang-ban-le-su-doi-lap-cua-nha-pho-va-trung-tam-thuong-mai-d109668.html",
+        "accessed_at": "2026-12-31"
+      },
+      {
+        "publisher": "Google Blog",
+        "title": "借助12月Google Marketing Platform更新在2027年提升ROI",
+        "url": "https://blog.google/products/marketingplatform/360/google-marketing-platform-drop-december-2026/",
+        "accessed_at": "2026-12-31"
+      },
+      {
+        "publisher": "dentsu",
+        "title": "dentsu全球广告支出预测（2026年年中更新）",
+        "url": "https://insight.dentsu.com/ad-spend-dec-2026/",
+        "accessed_at": "2026-12-31"
+      },
+      {
+        "publisher": "Quan Su Marketing",
+        "title": "领导者营销工作坊（2027年1月6日，胡志明市）",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2026-12-31"
+      },
+      {
+        "publisher": "MM Research",
+        "title": "2027年AI商业规划线上研讨会",
+        "url": "https://mmresearch.vn/hoi-thao/",
+        "accessed_at": "2026-12-31"
+      }
+    ]
+  },
+  "seo": {
+    "title": {
+      "vi": "Tin Marketing 31/12: Phát động “Hàng Việt vì người Việt”, TTTM hút khách và bản đồ quảng cáo 2027",
+      "en": "Marketing news, Dec 31: Vietnam local-brand push, mall occupancy and 2027 ad outlook",
+      "zh": "12月31日营销简报：越南启动本土品牌计划、商场出租率领跑与2027广告展望"
+    },
+    "description": {
+      "vi": "Bộ Công Thương phát động chương trình “Hàng Việt vì người Việt” 2026–2030; TTTM TP.HCM và Hà Nội lấp đầy 90%–92% trong khi Google và dentsu định hình lộ trình quảng cáo 2027.",
+      "en": "Vietnam's MOIT launches the 2026–2030 Vietnamese Goods program; HCMC and Hanoi malls hold 90%–92% occupancy while Google and dentsu frame 2027 ad planning.",
+      "zh": "越南工贸部启动2026–2030年“越南货为越南人”计划；胡志明市与河内商场出租率达90%–92%，Google与dentsu勾勒2027年广告布局。"
+    }
+  }
+}
