@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-marketing-ngay-2027-01-01",
+  "published_at": "2027-01-01T07:10:00+07:00",
+  "reading_minutes": 6,
+  "author_name": "Marketing2Student Editorial Team",
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2027-01-01",
+    "period_range": {
+      "from": "2027-01-01",
+      "to": "2027-01-01"
+    },
+    "focus_tags": [
+      "chinh-sach-bao-mat-du-lieu",
+      "thi-truong-tieu-dung",
+      "thuong-mai-dien-tu-social",
+      "ai-martech"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Thuế VAT phổ thông Việt Nam",
+          "en": "Vietnam standard VAT rate",
+          "zh": "越南标准增值税率"
+        },
+        "value": "10%",
+        "change": {
+          "vi": "Tăng từ 8% từ 01/01/2027",
+          "en": "Up from 8% effective Jan 1, 2027",
+          "zh": "2027年1月1日起由8%恢复"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Thuế TTĐB nước ngọt có đường",
+          "en": "Sugary drink excise tax",
+          "zh": "含糖饮料消费税"
+        },
+        "value": "8%",
+        "change": {
+          "vi": "Lần đầu áp dụng từ 01/01/2027 (>5g/100ml)",
+          "en": "First applied Jan 1, 2027 (>5g/100ml)",
+          "zh": "2027年1月1日起首次征收（>5g/100ml）"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Ngưỡng chọn cách tính thuế VN",
+          "en": "Vietnam tax-method threshold",
+          "zh": "越南计税方式选择门槛"
+        },
+        "value": "10 tỷ đ",
+        "change": {
+          "vi": "Nâng từ 3 tỷ đồng/năm (Luật 33/2026)",
+          "en": "Raised from VND 3B/yr (Law 33/2026)",
+          "zh": "由年30亿越南盾提至100亿（第33/2026号法）"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "vn-tax-rate-changes-2027",
+      "type": "grouped_bar",
+      "title": {
+        "vi": "Thay đổi một số mức thuế tiêu dùng tại Việt Nam từ 01/01/2027",
+        "en": "Selected consumer tax rate changes in Vietnam from January 1, 2027",
+        "zh": "2027年1月1日起越南部分消费类税率变化"
+      },
+      "subtitle": {
+        "vi": "So sánh thuế suất năm 2026 với mức áp dụng từ 01/01/2027 (%)",
+        "en": "Comparison of 2026 rates versus rates effective January 1, 2027 (%)",
+        "zh": "2026年税率与2027年1月1日起适用税率对比（%）"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%",
+        "zh": "%"
+      },
+      "x_labels": {
+        "vi": [
+          "VAT phổ thông",
+          "TTĐB nước ngọt (>5g/100ml)",
+          "TTĐB rượu dưới 20 độ",
+          "TTĐB bia & rượu từ 20 độ"
+        ],
+        "en": [
+          "Standard VAT",
+          "Excise: sugary drinks (>5g/100ml)",
+          "Excise: spirits under 20% ABV",
+          "Excise: beer & spirits 20%+ ABV"
+        ],
+        "zh": [
+          "标准增值税",
+          "含糖饮料消费税（>5g/100ml）",
+          "20度以下酒类消费税",
+          "啤酒及20度以上酒类消费税"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Năm 2026",
+            "en": "2026",
+            "zh": "2026年"
+          },
+          "values": [
+            8,
+            0,
+            35,
+            65
+          ]
+        },
+        {
+          "name": {
+            "vi": "Từ 01/01/2027",
+            "en": "From Jan 1, 2027",
+            "zh": "2027年1月1日起"
+          },
+          "values": [
+            10,
+            8,
+            40,
+            70
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Tuổi Trẻ tổng hợp theo Nghị quyết 204/2025 và Luật Thuế TTĐB 2025 (31/12/2026)",
+        "en": "Tuoi Tre summary of Resolution 204/2025 and 2025 Excise Tax Law (Dec 31, 2026)",
+        "zh": "Tuoi Tre综合第204/2025号决议与2025年消费税法（2026年12月31日）"
+      },
+      "as_of": "2027-01-01"
+    }
+  ],
+  "title": {
+    "vi": "Tin Marketing 01/01/2027: VAT trở lại 10%, thuế nước ngọt 8% và nút từ chối theo dõi trên trình duyệt Mỹ",
+    "en": "Marketing news, Jan 1, 2027: Vietnam VAT returns to 10%, 8% sugary drink tax and US browser opt-outs",
+    "zh": "2027年1月1日营销简报：越南增值税恢复10%、含糖饮料开征8%税与美国浏览器隐私新规"
+  },
+  "excerpt": {
+    "vi": "Từ 01/01/2027, VAT tại Việt Nam quay lại 10% khiến UNIQLO, Grab, J&T Express điều chỉnh giá; nước ngọt có đường chịu thuế 8%, còn California áp dụng quy định nút opt-out trên trình duyệt.",
+    "en": "Effective Jan 1, 2027, Vietnam's VAT returns to 10% as UNIQLO, Grab and J&T Express adjust prices, sugary drinks face an 8% excise tax, and California enforces browser-level privacy opt-outs.",
+    "zh": "2027年1月1日起，越南增值税恢复至10%，UNIQLO、Grab与J&T Express同步调价，含糖饮料开征8%消费税；美国加州开始实施浏览器一键隐私退出新规。"
+  },
+  "tldr": {
+    "vi": "Từ hôm nay 01/01/2027, thuế VAT phổ thông tại Việt Nam trở lại 10%, nước ngọt có đường (>5g/100ml) lần đầu chịu thuế TTĐB 8%, và ngưỡng chọn cách tính thuế nâng lên 10 tỷ đồng/năm. Tại Mỹ, đạo luật AB 566 của California bắt buộc trình duyệt web tích hợp nút từ chối chia sẻ dữ liệu 1-chạm và Delaware hạ ngưỡng luật quyền riêng tư xuống 10.000 người dùng.",
+    "en": "Starting January 1, 2027, Vietnam's standard VAT returns to 10%, sugary drinks (>5g/100ml) face a new 8% excise tax, and the tax-method threshold rises to VND 10 billion/year. In the US, California's AB 566 mandates one-click browser privacy opt-out switches while Delaware lowers its privacy law threshold to 10,000 consumers.",
+    "zh": "自2027年1月1日起，越南标准增值税恢复至10%，含糖饮料（>5g/100ml）首次征收8%消费税，计税方式选择门槛提高至年营收100亿越南盾。美国方面，加州AB 566法案要求浏览器内置一键隐私退出开关，特拉华州将隐私法适用门槛降至1万名消费者。"
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "Vì sao nhiều thương hiệu bán lẻ và giao nhận tại Việt Nam đổi bảng giá từ 01/01/2027?",
+        "a": "Vì chính sách giảm 2% thuế VAT theo Nghị quyết 204/2025 đã kết thúc ngày 31/12/2026. Từ 01/01/2027, thuế VAT phổ thông trở lại 10%, nên các thương hiệu như UNIQLO, Grab, Vietnam Airlines và J&T Express điều chỉnh giá bán và biểu phí tương ứng."
+      },
+      {
+        "q": "Đạo luật AB 566 của California tác động thế nào đến quảng cáo số từ 01/01/2027?",
+        "a": "AB 566 yêu cầu các trình duyệt web phổ biến (Chrome, Safari, Edge) tích hợp nút từ chối chia sẻ/bán dữ liệu cá nhân 1-chạm (như GPC), buộc nhà quảng cáo tôn trọng tín hiệu từ chối xuyên các định danh liên kết và dựa nhiều hơn vào dữ liệu bên thứ nhất."
+      }
+    ],
+    "en": [
+      {
+        "q": "Why are Vietnamese retail and delivery brands updating prices on January 1, 2027?",
+        "a": "Because the 2-percentage-point VAT reduction under Resolution 204/2025 expired on December 31, 2026. With VAT returning to 10%, brands including UNIQLO, Grab, Vietnam Airlines and J&T Express updated retail prices and service fees."
+      },
+      {
+        "q": "How does California's AB 566 affect digital advertising starting January 1, 2027?",
+        "a": "AB 566 requires mainstream browsers (Chrome, Safari, Edge) to include a one-click opt-out preference switch (such as GPC), requiring advertisers to honor opt-outs across linked identifiers and lean more heavily on first-party data."
+      }
+    ],
+    "zh": [
+      {
+        "q": "为何多家越南零售与配送品牌在2027年1月1日调整售价？",
+        "a": "因为第204/2025号决议下的2%增值税减免政策已于2026年12月31日到期。2027年1月1日起税率恢复至10%，UNIQLO、Grab、Vietnam Airlines及J&T Express等随之更新价目表与费率。"
+      },
+      {
+        "q": "加州AB 566法案自2027年1月1日起对数字广告有何影响？",
+        "a": "AB 566要求主流浏览器（Chrome、Safari、Edge）内置一键隐私退出开关（如GPC），迫使广告主跨关联标识尊重用户的退出选择，并更依赖第一方数据。"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Từ 01/01/2027, mức thuế tiêu thụ đặc biệt áp dụng lần đầu cho nước giải khát có hàm lượng đường trên 5g/100ml tại Việt Nam là bao nhiêu?",
+      "options": [
+        "8% (tăng lên 10% từ năm 2028)",
+        "10% ngay trong năm 2027",
+        "5% trong suốt giai đoạn 2027–2030"
+      ],
+      "correctIndex": 0,
+      "explanation": "Theo Luật Thuế tiêu thụ đặc biệt 2025, nước giải khát có hàm lượng đường trên 5g/100ml chịu thuế 8% trong năm 2027 và tăng lên 10% từ năm 2028.",
+      "diagnosticTag": "pricing-and-tax-policy"
+    },
+    "en": {
+      "prompt": "Starting January 1, 2027, what is the initial excise tax rate in Vietnam on sugary beverages containing over 5g of sugar per 100ml?",
+      "options": [
+        "8% (rising to 10% from 2028)",
+        "10% immediately in 2027",
+        "5% throughout 2027–2030"
+      ],
+      "correctIndex": 0,
+      "explanation": "Under the 2025 Excise Tax Law, beverages with more than 5g of sugar per 100ml carry an 8% excise tax in 2027, rising to 10% in 2028.",
+      "diagnosticTag": "pricing-and-tax-policy"
+    },
+    "zh": {
+      "prompt": "自2027年1月1日起，越南对含糖量超过5g/100ml的饮料首次征收的消费税率是多少？",
+      "options": [
+        "8%（2028年起提至10%）",
+        "2027年即按10%征收",
+        "2027–2030年维持5%"
+      ],
+      "correctIndex": 0,
+      "explanation": "依据2025年消费税法，含糖量超5g/100ml的饮料2027年适用8%消费税，2028年起升至10%。",
+      "diagnosticTag": "pricing-and-tax-policy"
+    }
+  },
+  "citations": {
+    "vi": [
+      {
+        "publisher": "Tuổi Trẻ",
+        "title": "Từ ngày 1-1-2027, hàng loạt chính sách thuế thay đổi, người dân cần biết",
+        "url": "https://tuoitre.vn/tu-hom-nay-1-1-2027-hang-loat-chinh-sach-thue-thay-doi-nguoi-dan-can-biet-100261231215233774.htm",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "publisher": "Doanh nghiệp & Hội nhập",
+        "title": "Hộ kinh doanh được lựa chọn cách tính thuế từ năm 2027 theo quy định mới",
+        "url": "https://doanhnghiephoinhap.vn/ho-kinh-doanh-duoc-lua-chon-cach-tinh-thue-tu-nam-2027-theo-quy-dinh-moi-158116.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "publisher": "ArentFox Schiff",
+        "title": "New Year, New Rules: State Privacy Changes Taking Effect in 2027",
+        "url": "https://www.afslaw.com/perspectives/privacy-counsel/new-year-new-rules-state-privacy-changes-taking-effect-2027",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "publisher": "Transcend",
+        "title": "State privacy laws in 2027: What businesses need to know",
+        "url": "https://transcend.io/blog/state-privacy-laws-2027",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "publisher": "Quân Sư Marketing",
+        "title": "Workshop Marketing cho lãnh đạo – sáng 06/01/2027, TP.HCM",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "publisher": "MM Research",
+        "title": "Hội thảo: Lập kế hoạch kinh doanh 2027 với AI",
+        "url": "https://mmresearch.vn/hoi-thao/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "Tuoi Tre",
+        "title": "Key tax policy changes taking effect January 1, 2027",
+        "url": "https://tuoitre.vn/tu-hom-nay-1-1-2027-hang-loat-chinh-sach-thue-thay-doi-nguoi-dan-can-biet-100261231215233774.htm",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "publisher": "Doanh nghiep & Hoi nhap",
+        "title": "Household businesses can choose tax calculation methods from 2027",
+        "url": "https://doanhnghiephoinhap.vn/ho-kinh-doanh-duoc-lua-chon-cach-tinh-thue-tu-nam-2027-theo-quy-dinh-moi-158116.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "publisher": "ArentFox Schiff",
+        "title": "New Year, New Rules: State Privacy Changes Taking Effect in 2027",
+        "url": "https://www.afslaw.com/perspectives/privacy-counsel/new-year-new-rules-state-privacy-changes-taking-effect-2027",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "publisher": "Transcend",
+        "title": "State privacy laws in 2027: What businesses need to know",
+        "url": "https://transcend.io/blog/state-privacy-laws-2027",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "publisher": "Quan Su Marketing",
+        "title": "Marketing for Leaders workshop - January 6, 2027, Ho Chi Minh City",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "publisher": "MM Research",
+        "title": "Webinar: 2027 Business Planning with AI",
+        "url": "https://mmresearch.vn/hoi-thao/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "Tuoi Tre",
+        "title": "2027年1月1日起多项税制新政生效",
+        "url": "https://tuoitre.vn/tu-hom-nay-1-1-2027-hang-loat-chinh-sach-thue-thay-doi-nguoi-dan-can-biet-100261231215233774.htm",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "publisher": "Doanh nghiep & Hoi nhap",
+        "title": "2027年起个体工商户可根据新规自主选择计税方式",
+        "url": "https://doanhnghiephoinhap.vn/ho-kinh-doanh-duoc-lua-chon-cach-tinh-thue-tu-nam-2027-theo-quy-dinh-moi-158116.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "publisher": "ArentFox Schiff",
+        "title": "新年新规：2027年生效的美国各州隐私法规变化",
+        "url": "https://www.afslaw.com/perspectives/privacy-counsel/new-year-new-rules-state-privacy-changes-taking-effect-2027",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "publisher": "Transcend",
+        "title": "2027年美国各州隐私法：企业须知要点",
+        "url": "https://transcend.io/blog/state-privacy-laws-2027",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "publisher": "Quan Su Marketing",
+        "title": "领导者营销工作坊（2027年1月6日，胡志明市）",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "publisher": "MM Research",
+        "title": "2027年AI商业规划线上研讨会",
+        "url": "https://mmresearch.vn/hoi-thao/",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "seo": {
+    "title": {
+      "vi": "Tin Marketing 01/01/2027: VAT trở lại 10%, thuế nước ngọt 8% và nút từ chối theo dõi trên trình duyệt Mỹ",
+      "en": "Marketing news, Jan 1, 2027: Vietnam VAT returns to 10%, 8% sugary drink tax and US browser opt-outs",
+      "zh": "2027年1月1日营销简报：越南增值税恢复10%、含糖饮料开征8%税与美国浏览器隐私新规"
+    },
+    "description": {
+      "vi": "Từ 01/01/2027, VAT tại Việt Nam quay lại 10% khiến UNIQLO, Grab, J&T Express điều chỉnh giá; nước ngọt có đường chịu thuế 8%, còn California áp dụng quy định nút opt-out trên trình duyệt.",
+      "en": "Effective Jan 1, 2027, Vietnam's VAT returns to 10% as UNIQLO, Grab and J&T Express adjust prices, sugary drinks face an 8% excise tax, and California enforces browser-level privacy opt-outs.",
+      "zh": "2027年1月1日起，越南增值税恢复至10%，UNIQLO、Grab与J&T Express同步调价，含糖饮料开征8%消费税；美国加州开始实施浏览器一键隐私退出新规。"
+    }
+  }
+}
