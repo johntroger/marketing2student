@@ -1,7 +1,225 @@
 {
-  "generated_at": "2026-12-31T23:59:56.300Z",
-  "count": 23,
+  "generated_at": "2027-01-01T23:40:55.878Z",
+  "count": 25,
   "items": [
+    {
+      "slug": "toan-canh-marketing-nam-2026",
+      "published_at": "2027-01-02T07:10:00+07:00",
+      "reading_minutes": 14,
+      "author_name": "Marketing2Student Editorial Team",
+      "cadence": "yearly",
+      "period_key": "2026",
+      "period_range": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "focus_tags": [
+        "thi-truong-tieu-dung",
+        "thuong-mai-dien-tu-social",
+        "quang-cao-truyen-thong",
+        "ai-martech"
+      ],
+      "chart_count": 4,
+      "vi": {
+        "title": "Toàn cảnh Marketing năm 2026: Năm bản lề pháp lý TMĐT, kỷ nguyên AI mua sắm và triển vọng 2027",
+        "excerpt": "Tổng kết năm 2026: TMĐT Việt Nam chạm mốc 37,5 tỷ USD cùng Luật TMĐT có hiệu lực từ 1/7; quảng cáo toàn cầu đạt 1,35 nghìn tỷ USD, AI mua sắm bùng nổ và lộ trình thay đổi lớn bước sang 2027.",
+        "tldr": "Năm 2026 ghi dấu bước chuyển của Marketing từ tăng trưởng nóng sang minh bạch dữ liệu và hiệu quả thực chất. Tại Việt Nam, TMĐT đạt 37,5 tỷ USD (+21,1%) cùng Luật TMĐT 122/2025/QH15 và Nghị định 248/2026/NĐ-CP; trên toàn cầu, quảng cáo đạt 1,35 nghìn tỷ USD (WARC), lưu lượng AI vào bán lẻ Mỹ tăng 91% nhưng bài toán hoàn trả (18,6%), mất tín hiệu đo lường (39%) và bảo mật MarTech bộc lộ rõ. Bước sang 2027, VAT 10%, thuế nước ngọt 8% tại Việt Nam cùng luật quyền riêng tư trình duyệt tại Mỹ sẽ tái định hình chiến lược giá và dữ liệu.",
+        "seo_title": "Toàn cảnh Marketing năm 2026: Năm bản lề pháp lý TMĐT, kỷ nguyên AI mua sắm và triển vọng 2027",
+        "seo_description": "Tổng kết năm 2026: TMĐT Việt Nam chạm mốc 37,5 tỷ USD cùng Luật TMĐT có hiệu lực từ 1/7; quảng cáo toàn cầu đạt 1,35 nghìn tỷ USD, AI mua sắm bùng nổ và lộ trình thay đổi lớn bước sang 2027.",
+        "kpi_strip": [
+          {
+            "label": "Quy mô TMĐT Việt Nam 2026",
+            "value": "$37.5B",
+            "change": "+21,1% YoY; 64% DN ứng dụng (Bộ Công Thương)",
+            "trend": "up"
+          },
+          {
+            "label": "Chi tiêu quảng cáo toàn cầu 2026",
+            "value": "$1.35T",
+            "change": "+12,5% YoY; Social đạt $403,5B (+23,9%)",
+            "trend": "up"
+          },
+          {
+            "label": "Người dùng mạng xã hội toàn cầu",
+            "value": "5.81B",
+            "change": "69,7% dân số thế giới (+2,7% YoY)",
+            "trend": "up"
+          },
+          {
+            "label": "Lưu lượng AI vào bán lẻ Mỹ",
+            "value": "+91%",
+            "change": "Cyber Monday 2026 đạt kỷ lục $15,6B (Adobe)",
+            "trend": "up"
+          }
+        ]
+      },
+      "en": {
+        "title": "2026 Annual Marketing Review: E-commerce governance, agentic AI shopping and 2027 outlook",
+        "excerpt": "2026 in review: Vietnam e-commerce reaches $37.5B under new July 1 governance rules; global ad spend hits $1.35T as agentic AI surges, setting up major tax and privacy shifts for 2027.",
+        "tldr": "2026 shifted marketing from raw growth chasing to data transparency and margin discipline. Vietnam's e-commerce reached $37.5B (+21.1%) under E-Commerce Law 122/2025/QH15 and Decree 248/2026/ND-CP, while global ad spend hit $1.35T (WARC) and AI retail traffic surged 91% alongside rising return rates (18.6%), search signal loss (39%) and MarTech security risks. Entering 2027, Vietnam's 10% VAT and 8% sugary drink tax plus US browser privacy mandates will reshape pricing and first-party data strategies.",
+        "seo_title": "2026 Annual Marketing Review: E-commerce governance, agentic AI shopping and 2027 outlook",
+        "seo_description": "2026 in review: Vietnam e-commerce reaches $37.5B under new July 1 governance rules; global ad spend hits $1.35T as agentic AI surges, setting up major tax and privacy shifts for 2027.",
+        "kpi_strip": [
+          {
+            "label": "Vietnam 2026 e-commerce market",
+            "value": "$37.5B",
+            "change": "+21.1% YoY; 64% firm adoption (MOIT)",
+            "trend": "up"
+          },
+          {
+            "label": "Global ad spend 2026 (WARC)",
+            "value": "$1.35T",
+            "change": "+12.5% YoY; Social hits $403.5B (+23.9%)",
+            "trend": "up"
+          },
+          {
+            "label": "Global social media users (Dec 2026)",
+            "value": "5.81B",
+            "change": "69.7% of global population (+2.7% YoY)",
+            "trend": "up"
+          },
+          {
+            "label": "US retail AI referral traffic",
+            "value": "+91%",
+            "change": "Record $15.6B Cyber Monday (Adobe)",
+            "trend": "up"
+          }
+        ]
+      },
+      "zh": {
+        "title": "2026年营销全景年度回顾：越南电商法治化拐点、AI代理购物与2027年展望",
+        "excerpt": "2026年度回顾：越南电商规模达375亿美元并迎来7月1日法治化转折；全球广告支出达1.35万亿美元、AI购物提速，2027年迎来税制与隐私合规新周期。",
+        "tldr": "2026年标志着营销行业从粗放增长迈向数据透明与真实回报。越南电商规模达375亿美元（+21.1%）并落实第122/2025/QH15号电商法及第248/2026/ND-CP号法令；全球广告支出达1.35万亿美元（WARC），美国零售AI引流大增91%，但退货率（18.6%）、搜索信号流失（39%）与MarTech安全风险同步凸显。迈入2027年，越南10%增值税与8%含糖饮料税以及美国浏览器隐私新规将重塑定价与第一方数据战略。",
+        "seo_title": "2026年营销全景年度回顾：越南电商法治化拐点、AI代理购物与2027年展望",
+        "seo_description": "2026年度回顾：越南电商规模达375亿美元并迎来7月1日法治化转折；全球广告支出达1.35万亿美元、AI购物提速，2027年迎来税制与隐私合规新周期。",
+        "kpi_strip": [
+          {
+            "label": "2026年越南电商市场规模",
+            "value": "$37.5B",
+            "change": "同比+21.1%；企业应用率64%（工贸部）",
+            "trend": "up"
+          },
+          {
+            "label": "2026年全球广告支出（WARC）",
+            "value": "$1.35T",
+            "change": "同比+12.5%；社媒达4,035亿美元（+23.9%）",
+            "trend": "up"
+          },
+          {
+            "label": "全球社交媒体用户（2026年12月）",
+            "value": "5.81B",
+            "change": "占全球人口69.7%（同比+2.7%）",
+            "trend": "up"
+          },
+          {
+            "label": "美国零售网站AI引流增幅",
+            "value": "+91%",
+            "change": "网络星期一创156亿美元纪录（Adobe）",
+            "trend": "up"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "tin-marketing-ngay-2027-01-02",
+      "published_at": "2027-01-02T07:00:00+07:00",
+      "reading_minutes": 6,
+      "author_name": "Marketing2Student Editorial Team",
+      "cadence": "daily",
+      "period_key": "2027-01-02",
+      "period_range": {
+        "from": "2027-01-02",
+        "to": "2027-01-02"
+      },
+      "focus_tags": [
+        "thi-truong-tieu-dung",
+        "quang-cao-truyen-thong",
+        "thuong-hieu-chien-dich",
+        "thuong-mai-dien-tu-social"
+      ],
+      "chart_count": 1,
+      "vi": {
+        "title": "Tin Marketing 02/01/2027: Bán lẻ công nghệ tung gói bù VAT 10%, WARC dự báo quảng cáo toàn cầu chậm lại",
+        "excerpt": "Di Động Việt và CellphoneS đẩy mạnh trợ giá thu cũ đổi mới, trả góp 0% dịp 1–3/1 khi VAT trở lại 10%; trên toàn cầu, WARC ghi nhận quảng cáo 2026 đạt 1,35 nghìn tỷ USD và dự báo 2027 hạ nhiệt.",
+        "tldr": "Trong kỳ nghỉ Tết Dương lịch 1–3/1/2027, các chuỗi bán lẻ công nghệ Việt Nam tung ưu đãi thu cũ đổi mới và trả góp 0% để giảm tâm lý e ngại khi VAT trở lại 10%, trong khi Cục TMĐT cho biết 64% doanh nghiệp đã ứng dụng TMĐT. Trên quốc tế, WARC ước tính chi tiêu quảng cáo toàn cầu năm 2026 đạt 1,35 nghìn tỷ USD (+12,5%) nhưng dự báo hạ nhiệt xuống 7,9% trong năm 2027.",
+        "seo_title": "Tin Marketing 02/01/2027: Bán lẻ công nghệ tung gói bù VAT 10%, WARC dự báo quảng cáo toàn cầu chậm lại",
+        "seo_description": "Di Động Việt và CellphoneS đẩy mạnh trợ giá thu cũ đổi mới, trả góp 0% dịp 1–3/1 khi VAT trở lại 10%; trên toàn cầu, WARC ghi nhận quảng cáo 2026 đạt 1,35 nghìn tỷ USD và dự báo 2027 hạ nhiệt.",
+        "kpi_strip": [
+          {
+            "label": "DN Việt Nam ứng dụng TMĐT (2026)",
+            "value": "64%",
+            "change": "Vượt chỉ tiêu Nghị quyết 01/NQ-CP",
+            "trend": "up"
+          },
+          {
+            "label": "Quảng cáo toàn cầu 2026 (WARC)",
+            "value": "$1.35T",
+            "change": "+12,5% YoY; dự báo 2027 chậm lại +7,9%",
+            "trend": "up"
+          },
+          {
+            "label": "Chi quảng cáo ngành bán lẻ toàn cầu",
+            "value": "$231.5B",
+            "change": "Ngành chi tiêu quảng cáo lớn nhất 2026",
+            "trend": "up"
+          }
+        ]
+      },
+      "en": {
+        "title": "Marketing news, Jan 2, 2027: Vietnam tech retailers offset 10% VAT as WARC sees slower ad growth",
+        "excerpt": "Di Dong Viet and CellphoneS push trade-in subsidies and 0% installments during Jan 1–3 as 10% VAT returns; globally, WARC pegs 2026 ad spend at $1.35T with slower 2027 growth.",
+        "tldr": "Over the Jan 1–3 New Year break, Vietnamese tech retailers rolled out trade-in subsidies and 0% financing to cushion the return of 10% VAT, while MOIT reported 64% e-commerce adoption among businesses. Globally, WARC estimates 2026 ad spend at $1.35 trillion (+12.5%) before moderating to 7.9% in 2027.",
+        "seo_title": "Marketing news, Jan 2, 2027: Vietnam tech retailers offset 10% VAT as WARC sees slower ad growth",
+        "seo_description": "Di Dong Viet and CellphoneS push trade-in subsidies and 0% installments during Jan 1–3 as 10% VAT returns; globally, WARC pegs 2026 ad spend at $1.35T with slower 2027 growth.",
+        "kpi_strip": [
+          {
+            "label": "Vietnam firms using e-commerce (2026)",
+            "value": "64%",
+            "change": "Exceeded Resolution 01/NQ-CP target",
+            "trend": "up"
+          },
+          {
+            "label": "Global ad spend 2026 (WARC)",
+            "value": "$1.35T",
+            "change": "+12.5% YoY; 2027 forecast slows to +7.9%",
+            "trend": "up"
+          },
+          {
+            "label": "Global retail ad spend (WARC)",
+            "value": "$231.5B",
+            "change": "Largest advertising category in 2026",
+            "trend": "up"
+          }
+        ]
+      },
+      "zh": {
+        "title": "2027年1月2日营销简报：越南数码零售以旧换新对冲10%增值税，WARC预计全球广告增速放缓",
+        "excerpt": "随10%增值税回归，Di Dong Viet与CellphoneS在1月1–3日发力以旧换新补贴与免息分期；国际方面，WARC预计2026年全球广告达1.35万亿美元，2027年增速放缓。",
+        "tldr": "2027年1月1–3日元旦假期，越南数码零售商推出以旧换新补贴与0息分期以缓解10%增值税压力，工贸部同时公布越南企业电商应用率达64%。国际方面，WARC估算2026年全球广告支出达1.35万亿美元（+12.5%），预计2027年放缓至7.9%。",
+        "seo_title": "2027年1月2日营销简报：越南数码零售以旧换新对冲10%增值税，WARC预计全球广告增速放缓",
+        "seo_description": "随10%增值税回归，Di Dong Viet与CellphoneS在1月1–3日发力以旧换新补贴与免息分期；国际方面，WARC预计2026年全球广告达1.35万亿美元，2027年增速放缓。",
+        "kpi_strip": [
+          {
+            "label": "应用电商的越南企业比例（2026）",
+            "value": "64%",
+            "change": "超额完成第01/NQ-CP号决议目标",
+            "trend": "up"
+          },
+          {
+            "label": "2026年全球广告支出（WARC）",
+            "value": "$1.35T",
+            "change": "同比+12.5%；2027年预计放缓至+7.9%",
+            "trend": "up"
+          },
+          {
+            "label": "全球零售行业广告支出（WARC）",
+            "value": "$231.5B",
+            "change": "2026年最大广告投放品类",
+            "trend": "up"
+          }
+        ]
+      }
+    },
     {
       "slug": "tin-marketing-ngay-2027-01-01",
       "published_at": "2027-01-01T07:10:00+07:00",

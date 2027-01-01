@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-marketing-ngay-2027-01-02",
+  "published_at": "2027-01-02T07:00:00+07:00",
+  "reading_minutes": 6,
+  "author_name": "Marketing2Student Editorial Team",
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2027-01-02",
+    "period_range": {
+      "from": "2027-01-02",
+      "to": "2027-01-02"
+    },
+    "focus_tags": [
+      "thi-truong-tieu-dung",
+      "quang-cao-truyen-thong",
+      "thuong-hieu-chien-dich",
+      "thuong-mai-dien-tu-social"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "DN Việt Nam ứng dụng TMĐT (2026)",
+          "en": "Vietnam firms using e-commerce (2026)",
+          "zh": "应用电商的越南企业比例（2026）"
+        },
+        "value": "64%",
+        "change": {
+          "vi": "Vượt chỉ tiêu Nghị quyết 01/NQ-CP",
+          "en": "Exceeded Resolution 01/NQ-CP target",
+          "zh": "超额完成第01/NQ-CP号决议目标"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Quảng cáo toàn cầu 2026 (WARC)",
+          "en": "Global ad spend 2026 (WARC)",
+          "zh": "2026年全球广告支出（WARC）"
+        },
+        "value": "$1.35T",
+        "change": {
+          "vi": "+12,5% YoY; dự báo 2027 chậm lại +7,9%",
+          "en": "+12.5% YoY; 2027 forecast slows to +7.9%",
+          "zh": "同比+12.5%；2027年预计放缓至+7.9%"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Chi quảng cáo ngành bán lẻ toàn cầu",
+          "en": "Global retail ad spend (WARC)",
+          "zh": "全球零售行业广告支出（WARC）"
+        },
+        "value": "$231.5B",
+        "change": {
+          "vi": "Ngành chi tiêu quảng cáo lớn nhất 2026",
+          "en": "Largest advertising category in 2026",
+          "zh": "2026年最大广告投放品类"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "warc-global-ad-spend-categories-2026",
+      "type": "horizontal_bar",
+      "title": {
+        "vi": "Chi tiêu quảng cáo toàn cầu năm 2026 ở 5 nhóm ngành nổi bật",
+        "en": "Global advertising spend in 2026 across five leading categories",
+        "zh": "2026年全球五大重点行业广告支出规模"
+      },
+      "subtitle": {
+        "vi": "Đơn vị: tỷ USD; Bán lẻ dẫn đầu quy mô, Du lịch & vận tải (+25,8%) dẫn đầu tốc độ tăng",
+        "en": "Unit: USD billion; Retail leads in size, Travel & transport (+25.8%) leads in growth",
+        "zh": "单位：十亿美元；零售业规模居首，旅游与交通（+25.8%）增速最快"
+      },
+      "unit": {
+        "vi": "tỷ USD",
+        "en": "USD billion",
+        "zh": "十亿美元"
+      },
+      "x_labels": {
+        "vi": [
+          "Bán lẻ",
+          "Công nghiệp & doanh nghiệp",
+          "Thực phẩm",
+          "Thời trang & phụ kiện",
+          "Du lịch & vận tải"
+        ],
+        "en": [
+          "Retail",
+          "Business & industrial",
+          "Food",
+          "Clothing & accessories",
+          "Travel & transport"
+        ],
+        "zh": [
+          "零售业",
+          "商业与工业",
+          "食品",
+          "服装与配饰",
+          "旅游与交通"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Chi tiêu quảng cáo 2026",
+            "en": "2026 ad spend",
+            "zh": "2026年广告支出"
+          },
+          "values": [
+            231.5,
+            125.2,
+            103.2,
+            46.7,
+            43.2
+          ]
+        }
+      ],
+      "source": {
+        "vi": "WARC Global Ad Trends, qua Bizcommunity ngày 15/12/2026",
+        "en": "WARC Global Ad Trends, via Bizcommunity, December 15, 2026",
+        "zh": "WARC全球广告趋势，经Bizcommunity 2026年12月15日报道"
+      },
+      "as_of": "2026-12-15"
+    }
+  ],
+  "title": {
+    "vi": "Tin Marketing 02/01/2027: Bán lẻ công nghệ tung gói bù VAT 10%, WARC dự báo quảng cáo toàn cầu chậm lại",
+    "en": "Marketing news, Jan 2, 2027: Vietnam tech retailers offset 10% VAT as WARC sees slower ad growth",
+    "zh": "2027年1月2日营销简报：越南数码零售以旧换新对冲10%增值税，WARC预计全球广告增速放缓"
+  },
+  "excerpt": {
+    "vi": "Di Động Việt và CellphoneS đẩy mạnh trợ giá thu cũ đổi mới, trả góp 0% dịp 1–3/1 khi VAT trở lại 10%; trên toàn cầu, WARC ghi nhận quảng cáo 2026 đạt 1,35 nghìn tỷ USD và dự báo 2027 hạ nhiệt.",
+    "en": "Di Dong Viet and CellphoneS push trade-in subsidies and 0% installments during Jan 1–3 as 10% VAT returns; globally, WARC pegs 2026 ad spend at $1.35T with slower 2027 growth.",
+    "zh": "随10%增值税回归，Di Dong Viet与CellphoneS在1月1–3日发力以旧换新补贴与免息分期；国际方面，WARC预计2026年全球广告达1.35万亿美元，2027年增速放缓。"
+  },
+  "tldr": {
+    "vi": "Trong kỳ nghỉ Tết Dương lịch 1–3/1/2027, các chuỗi bán lẻ công nghệ Việt Nam tung ưu đãi thu cũ đổi mới và trả góp 0% để giảm tâm lý e ngại khi VAT trở lại 10%, trong khi Cục TMĐT cho biết 64% doanh nghiệp đã ứng dụng TMĐT. Trên quốc tế, WARC ước tính chi tiêu quảng cáo toàn cầu năm 2026 đạt 1,35 nghìn tỷ USD (+12,5%) nhưng dự báo hạ nhiệt xuống 7,9% trong năm 2027.",
+    "en": "Over the Jan 1–3 New Year break, Vietnamese tech retailers rolled out trade-in subsidies and 0% financing to cushion the return of 10% VAT, while MOIT reported 64% e-commerce adoption among businesses. Globally, WARC estimates 2026 ad spend at $1.35 trillion (+12.5%) before moderating to 7.9% in 2027.",
+    "zh": "2027年1月1–3日元旦假期，越南数码零售商推出以旧换新补贴与0息分期以缓解10%增值税压力，工贸部同时公布越南企业电商应用率达64%。国际方面，WARC估算2026年全球广告支出达1.35万亿美元（+12.5%），预计2027年放缓至7.9%。"
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "Các chuỗi bán lẻ công nghệ Việt Nam dùng cách gì để kích cầu khi VAT quay lại 10%?",
+        "a": "Thay vì chỉ giảm giá niêm yết, Di Động Việt và CellphoneS kết hợp giảm giá trực tiếp, trợ giá thu cũ đổi mới (lên đến 2 triệu đồng), ưu đãi thanh toán và trả góp 0% lãi suất tới 18 tháng trong kỳ nghỉ 1–3/1/2027."
+      },
+      {
+        "q": "Theo WARC, vì sao ngành du lịch và vận tải dẫn đầu tốc độ tăng chi tiêu quảng cáo năm 2026?",
+        "a": "WARC ghi nhận ngành du lịch và vận tải tăng 25,8% lên 43,2 tỷ USD, chủ yếu nhờ chi tiêu quảng cáo mạng xã hội tăng 51% khi doanh nghiệp chuyển từ chiến dịch theo mùa sang hiện diện số liên tục (always-on)."
+      }
+    ],
+    "en": [
+      {
+        "q": "How are Vietnamese tech retailers stimulating demand after VAT returned to 10%?",
+        "a": "Beyond headline discounts, Di Dong Viet and CellphoneS pair trade-in subsidies (up to VND 2 million), payment perks and 0% interest installments up to 18 months across January 1–3, 2027."
+      },
+      {
+        "q": "Why did travel and transport lead global ad spend growth in 2026 according to WARC?",
+        "a": "WARC reports travel and transport ad spend rose 25.8% to $43.2 billion, driven by a 51% jump in social media spend as tourism brands shifted from seasonal bursts to always-on digital strategies."
+      }
+    ],
+    "zh": [
+      {
+        "q": "越南数码零售商如何在增值税恢复10%后拉动消费？",
+        "a": "除直接降价外，Di Dong Viet与CellphoneS在2027年1月1–3日叠加高达200万越南盾的以旧换新补贴、支付立减及最长18个月0息分期。"
+      },
+      {
+        "q": "根据WARC报告，为何旅游与交通成为2026年全球广告增速最快的行业？",
+        "a": "WARC指出该行业广告支出增长25.8%至432亿美元，主要由社交媒体投放激增51%推动，旅游品牌正从季节性投放转向全天候（always-on）数字策略。"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Theo WARC (qua Bizcommunity), ngành hàng nào chiếm quy mô chi tiêu quảng cáo toàn cầu lớn nhất trong năm 2026?",
+      "options": [
+        "Bán lẻ (231,5 tỷ USD)",
+        "Công nghiệp và doanh nghiệp (125,2 tỷ USD)",
+        "Thực phẩm (103,2 tỷ USD)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bán lẻ dẫn đầu về quy mô với 231,5 tỷ USD, tiếp theo là công nghiệp & doanh nghiệp (125,2 tỷ USD) và thực phẩm (103,2 tỷ USD).",
+      "diagnosticTag": "global-ad-spend-categories"
+    },
+    "en": {
+      "prompt": "According to WARC (via Bizcommunity), which product category accounted for the largest global ad spend in 2026?",
+      "options": [
+        "Retail ($231.5 billion)",
+        "Business and industrial ($125.2 billion)",
+        "Food ($103.2 billion)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Retail remained the largest advertising category at $231.5 billion, ahead of business and industrial ($125.2 billion) and food ($103.2 billion).",
+      "diagnosticTag": "global-ad-spend-categories"
+    },
+    "zh": {
+      "prompt": "根据WARC（经Bizcommunity报道），2026年全球广告支出规模最大的行业是哪一个？",
+      "options": [
+        "零售业（2,315亿美元）",
+        "商业与工业（1,252亿美元）",
+        "食品（1,032亿美元）"
+      ],
+      "correctIndex": 0,
+      "explanation": "零售业以2,315亿美元居全球广告支出首位，其次是商业与工业（1,252亿美元）和食品（1,032亿美元）。",
+      "diagnosticTag": "global-ad-spend-categories"
+    }
+  },
+  "citations": {
+    "vi": [
+      {
+        "publisher": "VietNamNet",
+        "title": "Nhiều sản phẩm công nghệ giảm giá mạnh dịp Tết Dương lịch 2027",
+        "url": "https://vietnamnet.vn/nhieu-san-pham-cong-nghe-giam-gia-manh-dip-tet-duong-lich-2027-2590152.html",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "publisher": "Bộ Công Thương (MOIT)",
+        "title": "Cục Thương mại điện tử tổng kết công tác năm 2026 và triển khai nhiệm vụ năm 2027",
+        "url": "https://moit.gov.vn/tin-tuc/cuc-thuong-mai-dien-tu-tong-ket-cong-tac-nam-2026-va-trien-khai-nhiem-vu-nam-2027.html",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "publisher": "Bizcommunity (dẫn WARC)",
+        "title": "Global advertising spend grows in 2026, set to moderate in 2027",
+        "url": "https://www.bizcommunity.com/article/global-advertising-spend-grows-in-2026-set-to-moderate-in-2027-415089a",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "publisher": "Manifest Media (dẫn WARC)",
+        "title": "Global ad spend to hit USD 1.35 trillion in 2026 as social media leads",
+        "url": "https://www.manifest-media.in/advertising/141226/global-ad-spend-to-hit-usd-135-trillion-in-2026-as-social-media-leads.html",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "publisher": "Quân Sư Marketing",
+        "title": "Workshop Marketing cho lãnh đạo – sáng 06/01/2027, TP.HCM",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "publisher": "MM Research",
+        "title": "Hội thảo: Lập kế hoạch kinh doanh 2027 với AI",
+        "url": "https://mmresearch.vn/hoi-thao/",
+        "accessed_at": "2027-01-02"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "VietNamNet",
+        "title": "Tech products see steep discounts during the 2027 New Year holiday",
+        "url": "https://vietnamnet.vn/nhieu-san-pham-cong-nghe-giam-gia-manh-dip-tet-duong-lich-2027-2590152.html",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "publisher": "Ministry of Industry and Trade (MOIT)",
+        "title": "E-Commerce Agency reviews 2026 performance and sets 2027 priorities",
+        "url": "https://moit.gov.vn/tin-tuc/cuc-thuong-mai-dien-tu-tong-ket-cong-tac-nam-2026-va-trien-khai-nhiem-vu-nam-2027.html",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "publisher": "Bizcommunity (citing WARC)",
+        "title": "Global advertising spend grows in 2026, set to moderate in 2027",
+        "url": "https://www.bizcommunity.com/article/global-advertising-spend-grows-in-2026-set-to-moderate-in-2027-415089a",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "publisher": "Manifest Media (citing WARC)",
+        "title": "Global ad spend to hit USD 1.35 trillion in 2026 as social media leads",
+        "url": "https://www.manifest-media.in/advertising/141226/global-ad-spend-to-hit-usd-135-trillion-in-2026-as-social-media-leads.html",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "publisher": "Quan Su Marketing",
+        "title": "Marketing for Leaders workshop - January 6, 2027, Ho Chi Minh City",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "publisher": "MM Research",
+        "title": "Webinar: 2027 Business Planning with AI",
+        "url": "https://mmresearch.vn/hoi-thao/",
+        "accessed_at": "2027-01-02"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "VietNamNet",
+        "title": "2027年元旦假期多款数码产品大幅降价促销",
+        "url": "https://vietnamnet.vn/nhieu-san-pham-cong-nghe-giam-gia-manh-dip-tet-duong-lich-2027-2590152.html",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "publisher": "越南工贸部 (MOIT)",
+        "title": "电子商务局总结2026年工作并部署2027年任务",
+        "url": "https://moit.gov.vn/tin-tuc/cuc-thuong-mai-dien-tu-tong-ket-cong-tac-nam-2026-va-trien-khai-nhiem-vu-nam-2027.html",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "publisher": "Bizcommunity（援引WARC）",
+        "title": "2026年全球广告支出强劲增长，2027年预计放缓",
+        "url": "https://www.bizcommunity.com/article/global-advertising-spend-grows-in-2026-set-to-moderate-in-2027-415089a",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "publisher": "Manifest Media（援引WARC）",
+        "title": "社交媒体领跑，2026年全球广告支出预计达1.35万亿美元",
+        "url": "https://www.manifest-media.in/advertising/141226/global-ad-spend-to-hit-usd-135-trillion-in-2026-as-social-media-leads.html",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "publisher": "Quan Su Marketing",
+        "title": "领导者营销工作坊（2027年1月6日，胡志明市）",
+        "url": "https://quansumarketing.vn/workshop-marketing-lanh-dao/#dang-ky",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "publisher": "MM Research",
+        "title": "2027年AI商业规划线上研讨会",
+        "url": "https://mmresearch.vn/hoi-thao/",
+        "accessed_at": "2027-01-02"
+      }
+    ]
+  },
+  "seo": {
+    "title": {
+      "vi": "Tin Marketing 02/01/2027: Bán lẻ công nghệ tung gói bù VAT 10%, WARC dự báo quảng cáo toàn cầu chậm lại",
+      "en": "Marketing news, Jan 2, 2027: Vietnam tech retailers offset 10% VAT as WARC sees slower ad growth",
+      "zh": "2027年1月2日营销简报：越南数码零售以旧换新对冲10%增值税，WARC预计全球广告增速放缓"
+    },
+    "description": {
+      "vi": "Di Động Việt và CellphoneS đẩy mạnh trợ giá thu cũ đổi mới, trả góp 0% dịp 1–3/1 khi VAT trở lại 10%; trên toàn cầu, WARC ghi nhận quảng cáo 2026 đạt 1,35 nghìn tỷ USD và dự báo 2027 hạ nhiệt.",
+      "en": "Di Dong Viet and CellphoneS push trade-in subsidies and 0% installments during Jan 1–3 as 10% VAT returns; globally, WARC pegs 2026 ad spend at $1.35T with slower 2027 growth.",
+      "zh": "随10%增值税回归，Di Dong Viet与CellphoneS在1月1–3日发力以旧换新补贴与免息分期；国际方面，WARC预计2026年全球广告达1.35万亿美元，2027年增速放缓。"
+    }
+  }
+}

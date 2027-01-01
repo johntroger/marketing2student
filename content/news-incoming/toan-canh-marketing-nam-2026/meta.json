@@ -1,0 +1,472 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "toan-canh-marketing-nam-2026",
+  "published_at": "2027-01-02T07:10:00+07:00",
+  "reading_minutes": 14,
+  "author_name": "Marketing2Student Editorial Team",
+  "news_meta": {
+    "cadence": "yearly",
+    "period_key": "2026",
+    "period_range": {
+      "from": "2026-01-01",
+      "to": "2026-12-31"
+    },
+    "focus_tags": [
+      "thi-truong-tieu-dung",
+      "thuong-mai-dien-tu-social",
+      "quang-cao-truyen-thong",
+      "ai-martech"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Quy mô TMĐT Việt Nam 2026",
+          "en": "Vietnam 2026 e-commerce market",
+          "zh": "2026年越南电商市场规模"
+        },
+        "value": "$37.5B",
+        "change": {
+          "vi": "+21,1% YoY; 64% DN ứng dụng (Bộ Công Thương)",
+          "en": "+21.1% YoY; 64% firm adoption (MOIT)",
+          "zh": "同比+21.1%；企业应用率64%（工贸部）"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Chi tiêu quảng cáo toàn cầu 2026",
+          "en": "Global ad spend 2026 (WARC)",
+          "zh": "2026年全球广告支出（WARC）"
+        },
+        "value": "$1.35T",
+        "change": {
+          "vi": "+12,5% YoY; Social đạt $403,5B (+23,9%)",
+          "en": "+12.5% YoY; Social hits $403.5B (+23.9%)",
+          "zh": "同比+12.5%；社媒达4,035亿美元（+23.9%）"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Người dùng mạng xã hội toàn cầu",
+          "en": "Global social media users (Dec 2026)",
+          "zh": "全球社交媒体用户（2026年12月）"
+        },
+        "value": "5.81B",
+        "change": {
+          "vi": "69,7% dân số thế giới (+2,7% YoY)",
+          "en": "69.7% of global population (+2.7% YoY)",
+          "zh": "占全球人口69.7%（同比+2.7%）"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Lưu lượng AI vào bán lẻ Mỹ",
+          "en": "US retail AI referral traffic",
+          "zh": "美国零售网站AI引流增幅"
+        },
+        "value": "+91%",
+        "change": {
+          "vi": "Cyber Monday 2026 đạt kỷ lục $15,6B (Adobe)",
+          "en": "Record $15.6B Cyber Monday (Adobe)",
+          "zh": "网络星期一创156亿美元纪录（Adobe）"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "y2026-vn-ecommerce-scale",
+      "type": "bar",
+      "title": {
+        "vi": "Quy mô thương mại điện tử bán lẻ Việt Nam giai đoạn 2015–2026",
+        "en": "Vietnam retail e-commerce market size, 2015–2026",
+        "zh": "2015–2026年越南零售电子商务市场规模"
+      },
+      "subtitle": {
+        "vi": "Đơn vị: tỷ USD; năm 2026 tăng 21,1% so với 2025, đạt mục tiêu 20%–22% của Chính phủ",
+        "en": "Unit: USD billion; 2026 grew 21.1% vs. 2025, meeting the 20%–22% government target",
+        "zh": "单位：十亿美元；2026年较2025年增长21.1%，完成政府20%–22%目标"
+      },
+      "unit": {
+        "vi": "tỷ USD",
+        "en": "USD billion",
+        "zh": "十亿美元"
+      },
+      "x_labels": {
+        "vi": [
+          "2015",
+          "2025",
+          "2026 (ước tính)"
+        ],
+        "en": [
+          "2015",
+          "2025",
+          "2026 (est.)"
+        ],
+        "zh": [
+          "2015年",
+          "2025年",
+          "2026年（预计）"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Doanh thu bán lẻ TMĐT",
+            "en": "Retail e-commerce revenue",
+            "zh": "零售电商规模"
+          },
+          "values": [
+            4.0,
+            31.0,
+            37.5
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Cục Thương mại điện tử và Kinh tế số (Bộ Công Thương), qua SGGP và BNEWS (12/2026)",
+        "en": "Vietnam E-Commerce and Digital Economy Agency (MOIT), via SGGP and BNEWS (Dec 2026)",
+        "zh": "越南工贸部电子商务与数字经济局，经SGGP与BNEWS报道（2026年12月）"
+      },
+      "as_of": "2026-12-27"
+    },
+    {
+      "id": "y2026-warc-channel-growth",
+      "type": "horizontal_bar",
+      "title": {
+        "vi": "Tốc độ tăng trưởng chi tiêu quảng cáo toàn cầu năm 2026 theo phân khúc",
+        "en": "Global advertising spend growth in 2026 by selected segment",
+        "zh": "2026年全球广告支出分板块同比增长率"
+      },
+      "subtitle": {
+        "vi": "Tăng trưởng năm 2026 so với 2025 (%); mạng xã hội và video xã hội dẫn đầu",
+        "en": "2026 growth versus 2025 (%); social media and social video lead expansion",
+        "zh": "2026年较2025年增速（%）；社交媒体与社交视频领跑"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%",
+        "zh": "%"
+      },
+      "x_labels": {
+        "vi": [
+          "Video mạng xã hội (Social video)",
+          "Du lịch & vận tải",
+          "Mạng xã hội (Social media)",
+          "Toàn thị trường quảng cáo",
+          "Quảng cáo YouTube"
+        ],
+        "en": [
+          "Social video",
+          "Travel & transport",
+          "Social media",
+          "Total global ad spend",
+          "YouTube advertising"
+        ],
+        "zh": [
+          "社交视频",
+          "旅游与交通行业",
+          "社交媒体整体",
+          "全球广告总支出",
+          "YouTube广告"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Tăng trưởng 2026",
+            "en": "2026 YoY growth",
+            "zh": "2026年同比增速"
+          },
+          "values": [
+            30.6,
+            25.8,
+            23.9,
+            12.5,
+            8.9
+          ]
+        }
+      ],
+      "source": {
+        "vi": "WARC Global Ad Trends, qua Bizcommunity và Manifest Media (12/2026)",
+        "en": "WARC Global Ad Trends, via Bizcommunity and Manifest Media (Dec 2026)",
+        "zh": "WARC全球广告趋势，经Bizcommunity与Manifest Media报道（2026年12月）"
+      },
+      "as_of": "2026-12-15"
+    },
+    {
+      "id": "y2026-us-cyber-week-spend",
+      "type": "bar",
+      "title": {
+        "vi": "Chi tiêu trực tuyến tại Mỹ trong 5 ngày Cyber Week 2026",
+        "en": "US online spending across the five days of Cyber Week 2026",
+        "zh": "2026年Cyber Week五日美国线上消费额"
+      },
+      "subtitle": {
+        "vi": "Tổng 5 ngày đạt 48,6 tỷ USD (+9,9% YoY); lưu lượng AI vào bán lẻ tăng 91% ngày Cyber Monday",
+        "en": "Five-day total reached $48.6B (+9.9% YoY); AI traffic to retail sites rose 91% on Cyber Monday",
+        "zh": "五日总额达486亿美元（同比+9.9%）；网络星期一AI引流同比增长91%"
+      },
+      "unit": {
+        "vi": "tỷ USD",
+        "en": "USD billion",
+        "zh": "十亿美元"
+      },
+      "x_labels": {
+        "vi": [
+          "Lễ Tạ ơn",
+          "Black Friday",
+          "Cuối tuần (T7–CN)",
+          "Cyber Monday"
+        ],
+        "en": [
+          "Thanksgiving",
+          "Black Friday",
+          "Weekend (Sat–Sun)",
+          "Cyber Monday"
+        ],
+        "zh": [
+          "感恩节",
+          "黑色星期五",
+          "周末（周六至周日）",
+          "网络星期一"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Chi tiêu trực tuyến",
+            "en": "Online spending",
+            "zh": "线上消费额"
+          },
+          "values": [
+            7.1,
+            13.1,
+            12.8,
+            15.6
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Adobe Analytics, thông cáo báo chí ngày 01/12/2026",
+        "en": "Adobe Analytics press release, December 1, 2026",
+        "zh": "Adobe Analytics，2026年12月1日新闻稿"
+      },
+      "as_of": "2026-12-01"
+    },
+    {
+      "id": "y2026-visa-global-holiday-markets",
+      "type": "horizontal_bar",
+      "title": {
+        "vi": "Tăng trưởng chi tiêu bán lẻ mùa lễ 2026 tại 7 thị trường lớn (Visa)",
+        "en": "2026 holiday retail spending growth across seven major markets (Visa)",
+        "zh": "2026年七大市场节日零售支出同比增长（Visa）"
+      },
+      "subtitle": {
+        "vi": "Gồm mọi hình thức thanh toán (kể cả tiền mặt, séc); chưa điều chỉnh lạm phát",
+        "en": "Includes all payment methods (cash and check included); not inflation-adjusted",
+        "zh": "包含现金和支票在内的全部支付方式；未经通胀调整"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%",
+        "zh": "%"
+      },
+      "x_labels": {
+        "vi": [
+          "Peru",
+          "Chile",
+          "Nam Phi",
+          "Brazil",
+          "Mỹ",
+          "Anh",
+          "Canada"
+        ],
+        "en": [
+          "Peru",
+          "Chile",
+          "South Africa",
+          "Brazil",
+          "US",
+          "UK",
+          "Canada"
+        ],
+        "zh": [
+          "秘鲁",
+          "智利",
+          "南非",
+          "巴西",
+          "美国",
+          "英国",
+          "加拿大"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Tăng trưởng so với cùng kỳ",
+            "en": "Year-over-year growth",
+            "zh": "同比增长"
+          },
+          "values": [
+            11.3,
+            7.8,
+            6.5,
+            5.5,
+            5.0,
+            4.1,
+            3.5
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Visa Consulting & Analytics, 2026 Holiday Retail Spend Monitor (22/12/2026)",
+        "en": "Visa Consulting & Analytics, 2026 Holiday Retail Spend Monitor (Dec 22, 2026)",
+        "zh": "Visa Consulting & Analytics，2026年节日零售支出监测报告（2026年12月22日）"
+      },
+      "as_of": "2026-12-22"
+    }
+  ],
+  "title": {
+    "vi": "Toàn cảnh Marketing năm 2026: Năm bản lề pháp lý TMĐT, kỷ nguyên AI mua sắm và triển vọng 2027",
+    "en": "2026 Annual Marketing Review: E-commerce governance, agentic AI shopping and 2027 outlook",
+    "zh": "2026年营销全景年度回顾：越南电商法治化拐点、AI代理购物与2027年展望"
+  },
+  "excerpt": {
+    "vi": "Tổng kết năm 2026: TMĐT Việt Nam chạm mốc 37,5 tỷ USD cùng Luật TMĐT có hiệu lực từ 1/7; quảng cáo toàn cầu đạt 1,35 nghìn tỷ USD, AI mua sắm bùng nổ và lộ trình thay đổi lớn bước sang 2027.",
+    "en": "2026 in review: Vietnam e-commerce reaches $37.5B under new July 1 governance rules; global ad spend hits $1.35T as agentic AI surges, setting up major tax and privacy shifts for 2027.",
+    "zh": "2026年度回顾：越南电商规模达375亿美元并迎来7月1日法治化转折；全球广告支出达1.35万亿美元、AI购物提速，2027年迎来税制与隐私合规新周期。"
+  },
+  "tldr": {
+    "vi": "Năm 2026 ghi dấu bước chuyển của Marketing từ tăng trưởng nóng sang minh bạch dữ liệu và hiệu quả thực chất. Tại Việt Nam, TMĐT đạt 37,5 tỷ USD (+21,1%) cùng Luật TMĐT 122/2025/QH15 và Nghị định 248/2026/NĐ-CP; trên toàn cầu, quảng cáo đạt 1,35 nghìn tỷ USD (WARC), lưu lượng AI vào bán lẻ Mỹ tăng 91% nhưng bài toán hoàn trả (18,6%), mất tín hiệu đo lường (39%) và bảo mật MarTech bộc lộ rõ. Bước sang 2027, VAT 10%, thuế nước ngọt 8% tại Việt Nam cùng luật quyền riêng tư trình duyệt tại Mỹ sẽ tái định hình chiến lược giá và dữ liệu.",
+    "en": "2026 shifted marketing from raw growth chasing to data transparency and margin discipline. Vietnam's e-commerce reached $37.5B (+21.1%) under E-Commerce Law 122/2025/QH15 and Decree 248/2026/ND-CP, while global ad spend hit $1.35T (WARC) and AI retail traffic surged 91% alongside rising return rates (18.6%), search signal loss (39%) and MarTech security risks. Entering 2027, Vietnam's 10% VAT and 8% sugary drink tax plus US browser privacy mandates will reshape pricing and first-party data strategies.",
+    "zh": "2026年标志着营销行业从粗放增长迈向数据透明与真实回报。越南电商规模达375亿美元（+21.1%）并落实第122/2025/QH15号电商法及第248/2026/ND-CP号法令；全球广告支出达1.35万亿美元（WARC），美国零售AI引流大增91%，但退货率（18.6%）、搜索信号流失（39%）与MarTech安全风险同步凸显。迈入2027年，越南10%增值税与8%含糖饮料税以及美国浏览器隐私新规将重塑定价与第一方数据战略。"
+  },
+  "faq": {
+    "vi": [
+      {
+        "q": "Bước ngoặt lớn nhất của thương mại điện tử Việt Nam trong năm 2026 là gì?",
+        "a": "Ngày 01/07/2026, Luật Thương mại điện tử 122/2025/QH15 và Nghị định 248/2026/NĐ-CP đồng loạt có hiệu lực, yêu cầu xác thực danh tính người bán trước khi hiển thị hàng hóa và thiết lập ngày 12/12 là Ngày Thương mại điện tử quốc gia. Trong năm, 118.021 sản phẩm và 31.270 gian hàng vi phạm đã bị xử lý."
+      },
+      {
+        "q": "Ba thách thức đo lường và vận hành lớn nhất của Marketing toàn cầu bước sang năm 2027 là gì?",
+        "a": "Thứ nhất là mất tín hiệu truy vấn tìm kiếm do AI agent (39% nhà quảng cáo Mỹ theo IAB); thứ hai là làn sóng hoàn trả hàng hóa (18,6% doanh số mùa lễ Mỹ theo NRF, chi phí xử lý 15% giá bán); và thứ ba là nút từ chối chia sẻ dữ liệu trên trình duyệt phổ thông như California AB 566 từ 01/01/2027."
+      }
+    ],
+    "en": [
+      {
+        "q": "What was the defining turning point for Vietnam's e-commerce in 2026?",
+        "a": "On July 1, 2026, E-Commerce Law 122/2025/QH15 and Decree 248/2026/ND-CP took effect, mandating seller identity verification prior to listing and establishing December 12 as National E-Commerce Day. Regulators removed 118,021 violating products and blocked 31,270 storefronts during the year."
+      },
+      {
+        "q": "What are the three biggest global marketing measurement and operational headwinds entering 2027?",
+        "a": "Search-query signal loss driven by AI agents (39% of US advertisers per IAB), elevated retail returns (18.6% expected US holiday return rate at a 15% processing cost per NRF), and browser-level privacy opt-outs such as California's AB 566 effective January 1, 2027."
+      }
+    ],
+    "zh": [
+      {
+        "q": "2026年越南电子商务最核心的转折点是什么？",
+        "a": "2026年7月1日，第122/2025/QH15号《电子商务法》与第248/2026/ND-CP号法令正式生效，要求卖家上架前完成实名核验，并确立12月12日为国家电子商务日。全年共下架118,021件违规商品、拦截31,270家违规店铺。"
+      },
+      {
+        "q": "步入2027年，全球营销衡量与运营面临哪三大核心挑战？",
+        "a": "一是AI代理导致的搜索查询信号流失（据IAB为39%的美国广告主）；二是高企的退货率（据NRF美国节日季预期18.6%，单件处理成本占售价15%）；三是2027年1月1日起生效的加州AB 566等浏览器级隐私退出机制。"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong năm 2026, sự kiện thể chế nào đánh dấu bước ngoặt chấm dứt “vùng xám” định danh người bán trên sàn TMĐT Việt Nam?",
+      "options": [
+        "Luật TMĐT 122/2025/QH15 và Nghị định 248/2026/NĐ-CP có hiệu lực từ 01/07/2026",
+        "Chương trình Vietnam Grand Sale 2026 cho phép giảm giá 100%",
+        "Chỉ thị 43/CT-TTg về bình ổn giá Tết Đinh Mùi 2027"
+      ],
+      "correctIndex": 0,
+      "explanation": "Từ 01/07/2026, Luật TMĐT 122/2025/QH15 và Nghị định 248/2026/NĐ-CP có hiệu lực, bắt buộc xác thực danh tính người bán trước khi hàng hóa, dịch vụ được hiển thị.",
+      "diagnosticTag": "annual-2026-governance"
+    },
+    "en": {
+      "prompt": "Which 2026 regulatory milestone ended the gray zone for seller identity verification on Vietnamese e-commerce platforms?",
+      "options": [
+        "E-Commerce Law 122/2025/QH15 and Decree 248/2026/ND-CP taking effect July 1, 2026",
+        "Vietnam Grand Sale 2026 permitting discounts up to 100%",
+        "Directive 43/CT-TTg on Tet 2027 price stabilization"
+      ],
+      "correctIndex": 0,
+      "explanation": "Effective July 1, 2026, Law 122/2025/QH15 and Decree 248/2026/ND-CP mandated seller identity verification before products or services can be displayed.",
+      "diagnosticTag": "annual-2026-governance"
+    },
+    "zh": {
+      "prompt": "2026年哪项制度里程碑终结了越南电商平台卖家身份核验的“灰色地带”？",
+      "options": [
+        "第122/2025/QH15号电商法与第248/2026/ND-CP号法令于2026年7月1日生效",
+        "Vietnam Grand Sale 2026允许最高100%折扣",
+        "关于2027年春节稳价的第43/CT-TTg号指示"
+      ],
+      "correctIndex": 0,
+      "explanation": "2026年7月1日起生效的第122/2025/QH15号电商法与第248/2026/ND-CP号法令规定，卖家必须在商品和服务展示前完成实名核验。",
+      "diagnosticTag": "annual-2026-governance"
+    }
+  },
+  "citations": {
+    "vi": [
+      { "publisher": "BNEWS / TTXVN", "title": "Thương mại điện tử Việt dần bước qua vùng xám", "url": "https://bnews.vn/thuong-mai-dien-tu-viet-dan-buoc-qua-vung-xam/468878.html", "accessed_at": "2027-01-02" },
+      { "publisher": "Bộ Công Thương (MOIT)", "title": "Cục Thương mại điện tử tổng kết công tác năm 2026 và triển khai nhiệm vụ năm 2027", "url": "https://moit.gov.vn/tin-tuc/cuc-thuong-mai-dien-tu-tong-ket-cong-tac-nam-2026-va-trien-khai-nhiem-vu-nam-2027.html", "accessed_at": "2027-01-02" },
+      { "publisher": "Báo Sài Gòn Giải Phóng", "title": "Thương mại điện tử song hành với bảo vệ người tiêu dùng", "url": "https://www.sggp.org.vn/thuong-mai-dien-tu-song-hanh-voi-bao-ve-nguoi-tieu-dung-post886208.html", "accessed_at": "2027-01-02" },
+      { "publisher": "Tạp chí Nhà đầu tư", "title": "Dòng chảy mặt bằng bán lẻ: Sự đối lập của nhà phố và trung tâm thương mại", "url": "https://nhadautu.vn/dong-chay-mat-bang-ban-le-su-doi-lap-cua-nha-pho-va-trung-tam-thuong-mai-d109668.html", "accessed_at": "2027-01-02" },
+      { "publisher": "Tuổi Trẻ", "title": "Từ ngày 1-1-2027, hàng loạt chính sách thuế thay đổi, người dân cần biết", "url": "https://tuoitre.vn/tu-hom-nay-1-1-2027-hang-loat-chinh-sach-thue-thay-doi-nguoi-dan-can-biet-100261231215233774.htm", "accessed_at": "2027-01-02" },
+      { "publisher": "Bizcommunity (dẫn WARC)", "title": "Global advertising spend grows in 2026, set to moderate in 2027", "url": "https://www.bizcommunity.com/article/global-advertising-spend-grows-in-2026-set-to-moderate-in-2027-415089a", "accessed_at": "2027-01-02" },
+      { "publisher": "Adobe Newsroom", "title": "Adobe: U.S. Cyber Monday Hits Record $15.6 Billion Online with AI Traffic to Retail Sites Up 91% YoY", "url": "https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record", "accessed_at": "2027-01-02" },
+      { "publisher": "Visa Newsroom", "title": "Visa Reveals 2026 Holiday Spending Trends", "url": "https://corporate.visa.com/en/sites/visa-perspectives/newsroom/vca-2026-retail-spend-monitor.html", "accessed_at": "2027-01-02" },
+      { "publisher": "National Retail Federation (NRF)", "title": "2027 State of Retail Returns", "url": "https://nrf.com/research/2027-state-of-retail-returns", "accessed_at": "2027-01-02" },
+      { "publisher": "Marketing Dive", "title": "AI agents obscure advertisers' view into customer journey data: report", "url": "https://www.marketingdive.com/news/ai-agents-obscure-advertisers-view-into-customer-journey-data-report/876282/", "accessed_at": "2027-01-02" },
+      { "publisher": "Casio Computer Co., Ltd.", "title": "Important Information Regarding a Data Security Incident Involving Yotpo", "url": "https://world.casio.com/news/2026/1222-yotpo/", "accessed_at": "2027-01-02" },
+      { "publisher": "ArentFox Schiff", "title": "New Year, New Rules: State Privacy Changes Taking Effect in 2027", "url": "https://www.afslaw.com/perspectives/privacy-counsel/new-year-new-rules-state-privacy-changes-taking-effect-2027", "accessed_at": "2027-01-02" }
+    ],
+    "en": [
+      { "publisher": "BNEWS / Vietnam News Agency", "title": "Vietnam e-commerce gradually moves past the gray zone", "url": "https://bnews.vn/thuong-mai-dien-tu-viet-dan-buoc-qua-vung-xam/468878.html", "accessed_at": "2027-01-02" },
+      { "publisher": "Ministry of Industry and Trade (MOIT)", "title": "E-Commerce Agency reviews 2026 performance and sets 2027 priorities", "url": "https://moit.gov.vn/tin-tuc/cuc-thuong-mai-dien-tu-tong-ket-cong-tac-nam-2026-va-trien-khai-nhiem-vu-nam-2027.html", "accessed_at": "2027-01-02" },
+      { "publisher": "Sai Gon Giai Phong", "title": "E-commerce growth alongside consumer protection", "url": "https://www.sggp.org.vn/thuong-mai-dien-tu-song-hanh-voi-bao-ve-nguoi-tieu-dung-post886208.html", "accessed_at": "2027-01-02" },
+      { "publisher": "Nha Dau Tu", "title": "Retail space trends: The contrast between streetfront shops and malls", "url": "https://nhadautu.vn/dong-chay-mat-bang-ban-le-su-doi-lap-cua-nha-pho-va-trung-tam-thuong-mai-d109668.html", "accessed_at": "2027-01-02" },
+      { "publisher": "Tuoi Tre", "title": "Key tax policy changes taking effect January 1, 2027", "url": "https://tuoitre.vn/tu-hom-nay-1-1-2027-hang-loat-chinh-sach-thue-thay-doi-nguoi-dan-can-biet-100261231215233774.htm", "accessed_at": "2027-01-02" },
+      { "publisher": "Bizcommunity (citing WARC)", "title": "Global advertising spend grows in 2026, set to moderate in 2027", "url": "https://www.bizcommunity.com/article/global-advertising-spend-grows-in-2026-set-to-moderate-in-2027-415089a", "accessed_at": "2027-01-02" },
+      { "publisher": "Adobe Newsroom", "title": "Adobe: U.S. Cyber Monday Hits Record $15.6 Billion Online with AI Traffic to Retail Sites Up 91% YoY", "url": "https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record", "accessed_at": "2027-01-02" },
+      { "publisher": "Visa Newsroom", "title": "Visa Reveals 2026 Holiday Spending Trends", "url": "https://corporate.visa.com/en/sites/visa-perspectives/newsroom/vca-2026-retail-spend-monitor.html", "accessed_at": "2027-01-02" },
+      { "publisher": "National Retail Federation (NRF)", "title": "2027 State of Retail Returns", "url": "https://nrf.com/research/2027-state-of-retail-returns", "accessed_at": "2027-01-02" },
+      { "publisher": "Marketing Dive", "title": "AI agents obscure advertisers' view into customer journey data: report", "url": "https://www.marketingdive.com/news/ai-agents-obscure-advertisers-view-into-customer-journey-data-report/876282/", "accessed_at": "2027-01-02" },
+      { "publisher": "Casio Computer Co., Ltd.", "title": "Important Information Regarding a Data Security Incident Involving Yotpo", "url": "https://world.casio.com/news/2026/1222-yotpo/", "accessed_at": "2027-01-02" },
+      { "publisher": "ArentFox Schiff", "title": "New Year, New Rules: State Privacy Changes Taking Effect in 2027", "url": "https://www.afslaw.com/perspectives/privacy-counsel/new-year-new-rules-state-privacy-changes-taking-effect-2027", "accessed_at": "2027-01-02" }
+    ],
+    "zh": [
+      { "publisher": "BNEWS / 越通社", "title": "越南电子商务逐步走出监管灰色地带", "url": "https://bnews.vn/thuong-mai-dien-tu-viet-dan-buoc-qua-vung-xam/468878.html", "accessed_at": "2027-01-02" },
+      { "publisher": "越南工贸部 (MOIT)", "title": "电子商务局总结2026年工作并部署2027年任务", "url": "https://moit.gov.vn/tin-tuc/cuc-thuong-mai-dien-tu-tong-ket-cong-tac-nam-2026-va-trien-khai-nhiem-vu-nam-2027.html", "accessed_at": "2027-01-02" },
+      { "publisher": "西贡解放日报 (SGGP)", "title": "电子商务发展与消费者保护并行", "url": "https://www.sggp.org.vn/thuong-mai-dien-tu-song-hanh-voi-bao-ve-nguoi-tieu-dung-post886208.html", "accessed_at": "2027-01-02" },
+      { "publisher": "投资者杂志 (Nha Dau Tu)", "title": "零售物业流向：传统街铺与购物中心的分化", "url": "https://nhadautu.vn/dong-chay-mat-bang-ban-le-su-doi-lap-cua-nha-pho-va-trung-tam-thuong-mai-d109668.html", "accessed_at": "2027-01-02" },
+      { "publisher": "Tuoi Tre", "title": "2027年1月1日起多项税制新政生效", "url": "https://tuoitre.vn/tu-hom-nay-1-1-2027-hang-loat-chinh-sach-thue-thay-doi-nguoi-dan-can-biet-100261231215233774.htm", "accessed_at": "2027-01-02" },
+      { "publisher": "Bizcommunity（援引WARC）", "title": "2026年全球广告支出强劲增长，2027年预计放缓", "url": "https://www.bizcommunity.com/article/global-advertising-spend-grows-in-2026-set-to-moderate-in-2027-415089a", "accessed_at": "2027-01-02" },
+      { "publisher": "Adobe Newsroom", "title": "Adobe：美国网络星期一线上消费创156亿美元纪录，AI引流同比增长91%", "url": "https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record", "accessed_at": "2027-01-02" },
+      { "publisher": "Visa Newsroom", "title": "Visa公布2026年节日消费趋势", "url": "https://corporate.visa.com/en/sites/visa-perspectives/newsroom/vca-2026-retail-spend-monitor.html", "accessed_at": "2027-01-02" },
+      { "publisher": "National Retail Federation (NRF)", "title": "2027年零售退货状况报告", "url": "https://nrf.com/research/2027-state-of-retail-returns", "accessed_at": "2027-01-02" },
+      { "publisher": "Marketing Dive", "title": "AI代理让广告主难以看清客户旅程数据：报告", "url": "https://www.marketingdive.com/news/ai-agents-obscure-advertisers-view-into-customer-journey-data-report/876282/", "accessed_at": "2027-01-02" },
+      { "publisher": "Casio Computer Co., Ltd.", "title": "关于Yotpo数据安全事件的重要通知", "url": "https://world.casio.com/news/2026/1222-yotpo/", "accessed_at": "2027-01-02" },
+      { "publisher": "ArentFox Schiff", "title": "新年新规：2027年生效的美国各州隐私法规变化", "url": "https://www.afslaw.com/perspectives/privacy-counsel/new-year-new-rules-state-privacy-changes-taking-effect-2027", "accessed_at": "2027-01-02" }
+    ]
+  },
+  "seo": {
+    "title": {
+      "vi": "Toàn cảnh Marketing năm 2026: Năm bản lề pháp lý TMĐT, kỷ nguyên AI mua sắm và triển vọng 2027",
+      "en": "2026 Annual Marketing Review: E-commerce governance, agentic AI shopping and 2027 outlook",
+      "zh": "2026年营销全景年度回顾：越南电商法治化拐点、AI代理购物与2027年展望"
+    },
+    "description": {
+      "vi": "Tổng kết năm 2026: TMĐT Việt Nam chạm mốc 37,5 tỷ USD cùng Luật TMĐT có hiệu lực từ 1/7; quảng cáo toàn cầu đạt 1,35 nghìn tỷ USD, AI mua sắm bùng nổ và lộ trình thay đổi lớn bước sang 2027.",
+      "en": "2026 in review: Vietnam e-commerce reaches $37.5B under new July 1 governance rules; global ad spend hits $1.35T as agentic AI surges, setting up major tax and privacy shifts for 2027.",
+      "zh": "2026年度回顾：越南电商规模达375亿美元并迎来7月1日法治化转折；全球广告支出达1.35万亿美元、AI购物提速，2027年迎来税制与隐私合规新周期。"
+    }
+  }
+}
