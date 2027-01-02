@@ -1,0 +1,1 @@
+import{t as o,v as i,x as a,y as e}from"./vendor-firebase-BbVqG9U9.js";import{a as t,g as s}from"./firebase-CS34oHZn.js";const c=n=>e(t,n),h=()=>o(t,s),p=()=>i(t,s),u=()=>a(t);export{h as signInPopup,p as signInRedirect,u as signOutUser,c as watchAuth};

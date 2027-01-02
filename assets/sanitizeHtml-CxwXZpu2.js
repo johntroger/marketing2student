@@ -1,0 +1,1 @@
+import{p as i}from"./purify.es-OCMfzXPk.js";function t(e){return e?typeof window>"u"?e:i.sanitize(e,{USE_PROFILES:{html:!0},ADD_ATTR:["target","rel","loading","decoding","fetchpriority","data-internal-link"],FORBID_TAGS:["script","iframe","object","embed","form"]}):""}export{t as s};
